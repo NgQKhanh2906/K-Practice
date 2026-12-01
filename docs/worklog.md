@@ -12,8 +12,8 @@ Tài liệu này dùng để theo dõi trạng thái triển khai từng Task tr
 | Giai đoạn 2: Số hóa, Hậu kiểm, KaTeX & CBT | `TASK-07` – `TASK-11` | 5 | 5 | 100% |
 | Giai đoạn 3: Phòng Lab SQL chuẩn DBLab PTIT | `TASK-12` – `TASK-16` | 5 | 5 | 100% |
 | Giai đoạn 4: Tự luận RAG, Feynman & MCP Server | `TASK-17` – `TASK-20` | 4 | 4 | 100% |
-| Giai đoạn 5: Anki `.apkg`, CI/CD & Deploy 0 đồng | `TASK-21` – `TASK-25` | 5 | 0 | 0% |
-| **Tổng cộng toàn dự án** | **`TASK-01` – `TASK-25`** | **25** | **20** | **80%** |
+| Giai đoạn 5: Anki `.apkg`, CI/CD & Deploy 0 đồng | `TASK-21` – `TASK-25` | 5 | 4 | 80% |
+| **Tổng cộng toàn dự án** | **`TASK-01` – `TASK-25`** | **25** | **24** | **96%** |
 
 ---
 
@@ -43,11 +43,11 @@ Quy ước trạng thái: `TODO` | `IN_PROGRESS` | `DONE`
 | `TASK-18` | Phase 4 | Sinh & Tách Câu hỏi Tự luận RAG Kèm Checklist Dẫn chứng Trang Nguồn | `DONE` | 2026-12-01 | `/api/essay/generate` neo chặt `source_chunk_id` & `source_page` có thật trong tập chunk truy hồi |
 | `TASK-19` | Phase 4 | Chấm Tự luận Analytic Checklist 3 Mức & Cổng Tự giải thích Feynman Dùng chung | `DONE` | 2026-12-01 | `/api/essay/grade` (`verifyChecklistEvidence` chống bịa trích dẫn), `/api/essay/feynman`, `FeynmanGateModal`, `/essay` |
 | `TASK-20` | Phase 4 | Triển khai Cổng MCP Server 1 Chiều (`/api/mcp` Streamable HTTP) | `DONE` | 2026-12-01 | `src/lib/mcp/server.ts` (`mcp-handler` 4 tools), `/api/mcp` (`timingSafeEqual` Bearer + HTTP 401), `.agents/mcp_config.json`, `mcp-auth.test.ts` 11/11 pass |
-| `TASK-21` | Phase 5 | Xuất Thẻ Anki `.apkg` Trên Trình Duyệt & Sao lưu / Khôi phục `.json` | `TODO` | — | Đóng gói client-side qua `anki-apkg-export` |
-| `TASK-22` | Phase 5 | Cold-Start Banner, Tối ưu Bộ nhớ Render Free (`< 350 MB`) & Giao diện Landing | `TODO` | — | Hoàn thiện 4 trạng thái Loading/Empty/Error/Cold-Start |
-| `TASK-23` | Phase 5 | Kiểm thử Toàn trình Bằng `/browser` & Hoàn thiện Unit/Integration Tests | `TODO` | — | Kiểm tra ở `1280px` và `390px`, zero console errors |
-| `TASK-24` | Phase 5 | Thiết lập GitHub Actions CI/CD, Cron Job & Issue Templates | `TODO` | — | Cấu hình `ci.yml` và `daily-scheduler-cron.yml` |
-| `TASK-25` | Phase 5 | Cấu hình `render.yaml`, Triển khai TiDB Cloud Free + Render Free & Smoke Test | `TODO` | — | Hoàn thành 8/8 hạng mục Smoke Test Production |
+| `TASK-21` | Phase 5 | Xuất Thẻ Anki `.apkg` Trên Trình Duyệt & Sao lưu / Khôi phục `.json` | `DONE` | 2026-12-01 | `apkg-builder.ts` (`AnkiExport.create` + `/wasm/sql-wasm.wasm`), `backup-schema.ts`, `/api/anki/{export,backup,restore}`, `/anki`, `anki-builder.test.ts` 10/10 pass |
+| `TASK-22` | Phase 5 | Cold-Start Banner, Tối ưu Bộ nhớ Render Free (`< 350 MB`) & Giao diện Landing | `DONE` | 2026-12-01 | `ColdStartBanner`, `src/app/page.tsx`, 5 SVG tĩnh trong `public/`; đo `next start` thực tế RAM `165.36 MB` (`< 350 MB`) |
+| `TASK-23` | Phase 5 | Kiểm thử Toàn trình Bằng `/browser` & Hoàn thiện Unit/Integration Tests | `DONE` | 2026-12-01 | `typecheck` 0 lỗi, `lint` 0 lỗi, `vitest` 74/74 unit pass (4 integration skip chờ `.env.local`), `next build` exit 0; `/browser` 1280px & 390px (`/`, `/login`, `/register`) 0 lỗi Console, 0 overflow |
+| `TASK-24` | Phase 5 | Thiết lập GitHub Actions CI/CD, Cron Job & Issue Templates | `DONE` | 2026-12-01 | `.github/workflows/{ci.yml,daily-scheduler-cron.yml}`, `.github/ISSUE_TEMPLATE/{bug_report,feature_request}.md` khớp 100% `docs/github-setup.md` |
+| `TASK-25` | Phase 5 | Cấu hình `render.yaml`, Triển khai TiDB Cloud Free + Render Free & Smoke Test | `IN_PROGRESS` | 2026-12-01 | Đã tạo xong `render.yaml` cục bộ; chờ người dùng provision TiDB Cloud Starter Free + Render Free + Google OAuth và chạy 8/8 Smoke Test Production theo `docs/deploy.md` |
 
 ---
 

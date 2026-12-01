@@ -1,0 +1,53 @@
+services:
+  - type: web
+    name: k-practice
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: npm ci && npx drizzle-kit push --force && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_OPTIONS
+        value: "--max-old-space-size=384"
+      - key: GEMINI_MODEL_LITE
+        value: gemini-2.5-flash-lite
+      - key: GEMINI_MODEL_STANDARD
+        value: gemini-2.5-flash
+      - key: GEMINI_MODEL_EMBEDDING
+        value: text-embedding-004
+      - key: GEMINI_BATCH_COOLDOWN_MS
+        value: "5000"
+      - key: DATABASE_URL
+        sync: false
+      - key: SANDBOX_DATABASE_URL
+        sync: false
+      - key: BETTER_AUTH_SECRET
+        sync: false
+      - key: BETTER_AUTH_URL
+        sync: false
+      - key: NEXT_PUBLIC_APP_URL
+        sync: false
+      - key: ENCRYPTION_SECRET
+        sync: false
+      - key: GEMINI_API_KEY_PRIMARY
+        sync: false
+      - key: GEMINI_API_KEY_SQL
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: NEXT_PUBLIC_GOOGLE_API_KEY
+        sync: false
+      - key: NEXT_PUBLIC_GOOGLE_APP_ID
+        sync: false
+      - key: UPLOADTHING_TOKEN
+        sync: false
+      - key: MCP_SERVER_TOKEN
+        sync: false
+      - key: CRON_SECRET
+        sync: false
