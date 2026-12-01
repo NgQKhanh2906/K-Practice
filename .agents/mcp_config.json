@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "k-practice-mcp": {
+      "serverUrl": "http://localhost:3000/api/mcp",
+      "headers": {
+        "Authorization": "Bearer <MCP_SERVER_TOKEN>"
+      },
+      "timeoutSeconds": 120,
+      "tools": {
+        "get_weak_topics": {
+          "eager": true
+        },
+        "get_daily_study_plan": {
+          "eager": true
+        }
+      }
+    }
+  }
+}
