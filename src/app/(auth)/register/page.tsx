@@ -6,25 +6,46 @@ import { useRouter } from "next/navigation";
 import {
   AlertTriangle,
   ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  Eye,
+  EyeOff,
   KeyRound,
+  Layers,
   Lock,
   Mail,
+  ShieldCheck,
   User,
 } from "lucide-react";
 import { signIn, signUp } from "@/lib/auth/auth-client";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
+
+const ACCOUNT_BENEFITS = [
+  {
+    icon: ShieldCheck,
+    title: "Cô lập dữ liệu và khóa BYOK",
+    detail: "Khóa Gemini Free của bạn được mã hóa AES-256-GCM trước khi lưu trữ.",
+  },
+  {
+    icon: BookOpen,
+    title: "Lưu giáo trình và đề thi riêng tư",
+    detail: "Tất cả môn học, tài liệu và lịch sử chấm bài gắn chặt theo tài khoản.",
+  },
+  {
+    icon: Layers,
+    title: "Đồng bộ FSRS và xuất Anki .apkg",
+    detail: "Sao lưu toàn bộ tiến độ dưới dạng JSON và xuất thẻ ôn ngoại tuyến.",
+  },
+  {
+    icon: CheckCircle2,
+    title: "Tích hợp Google Drive Picker",
+    detail: "Chọn trực tiếp đề PDF và ảnh bài tập bằng phạm vi tối thiểu drive.file.",
+  },
+] as const;
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -32,6 +53,8 @@ export default function RegisterPage() {
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
   const [confirmPassword, setConfirmPassword] = React.useState("");
+  const [showPassword, setShowPassword] = React.useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = React.useState(false);
   const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
   const [loading, setLoading] = React.useState(false);
   const [googleLoading, setGoogleLoading] = React.useState(false);
@@ -92,153 +115,221 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)] px-4 py-8">
-      <div className="mx-auto flex w-full max-w-md items-center justify-between pb-6">
+    <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)] px-4 py-6 sm:px-6 sm:py-8">
+      <div className="mx-auto flex w-full max-w-5xl items-center justify-between pb-6">
         <Link
           href="/"
-          className="flex items-center gap-2 font-semibold text-[var(--text-primary)]"
+          className="flex items-center gap-2.5 font-semibold text-[var(--text-primary)]"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-[var(--brand-primary)] font-mono text-sm font-bold text-white">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--brand-primary)] font-mono text-sm font-bold text-white shadow-[0_6px_14px_-6px_rgba(15,92,98,0.45)]">
             K
           </span>
-          <span>K-Practice</span>
+          <span className="text-base tracking-tight">K-Practice</span>
         </Link>
         <ThemeToggle />
       </div>
 
-      <div className="mx-auto flex w-full max-w-md flex-1 items-center justify-center">
-        <Card className="w-full">
-          <CardHeader>
-            <CardTitle className="text-xl">Tạo tài khoản K-Practice</CardTitle>
-            <CardDescription>
-              Kho học liệu, lịch FSRS và khóa Gemini BYOK của bạn được cô lập riêng tư.
-            </CardDescription>
-          </CardHeader>
-
-          <CardContent className="space-y-4">
-            {errorMsg && (
-              <Alert variant="danger">
-                <AlertDescription className="flex items-start gap-2">
-                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-                  <span>{errorMsg}</span>
-                </AlertDescription>
-              </Alert>
-            )}
-
-            <form onSubmit={handleRegister} className="space-y-4">
-              <div className="space-y-1.5">
-                <Label htmlFor="register-name">Họ và tên</Label>
-                <div className="relative">
-                  <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
-                  <Input
-                    id="register-name"
-                    type="text"
-                    required
-                    maxLength={120}
-                    placeholder="Nguyễn Văn An"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    className="pl-9"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-1.5">
-                <Label htmlFor="register-email">Email</Label>
-                <div className="relative">
-                  <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
-                  <Input
-                    id="register-email"
-                    type="email"
-                    autoComplete="email"
-                    required
-                    placeholder="sinhvien@ptit.edu.vn"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="pl-9"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-1.5">
-                <Label htmlFor="register-password">Mật khẩu</Label>
-                <div className="relative">
-                  <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
-                  <Input
-                    id="register-password"
-                    type="password"
-                    autoComplete="new-password"
-                    required
-                    minLength={8}
-                    placeholder="Tối thiểu 8 ký tự"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="pl-9"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-1.5">
-                <Label htmlFor="register-confirm">Xác nhận mật khẩu</Label>
-                <div className="relative">
-                  <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
-                  <Input
-                    id="register-confirm"
-                    type="password"
-                    autoComplete="new-password"
-                    required
-                    minLength={8}
-                    placeholder="Nhập lại mật khẩu"
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="pl-9"
-                  />
-                </div>
-              </div>
-
-              <Button type="submit" className="w-full" disabled={loading}>
-                {loading ? "Đang tạo tài khoản..." : "Đăng ký tài khoản"}
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-            </form>
-
-            <div className="relative py-1">
-              <div className="absolute inset-0 flex items-center">
-                <span className="w-full border-t border-[var(--border-default)]" />
-              </div>
-              <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-[var(--bg-surface)] px-2 text-[var(--text-muted)]">
-                  Hoặc
-                </span>
-              </div>
+      <div className="mx-auto flex w-full max-w-5xl flex-1 items-center justify-center">
+        <div className="grid w-full grid-cols-1 overflow-hidden rounded-[28px] border border-[var(--border-default)] bg-[var(--bg-surface)] p-2.5 shadow-[var(--shadow-bento-float)] lg:grid-cols-12 lg:gap-3 lg:p-3">
+          <aside className="hidden flex-col justify-between rounded-[24px] bg-gradient-to-br from-[var(--bg-editorial)] to-[var(--bg-editorial-deep)] p-8 text-white lg:col-span-5 lg:flex">
+            <div className="space-y-4">
+              <h2 className="text-2xl font-bold leading-snug tracking-tight">
+                Khởi tạo không gian ôn thi CNTT cá nhân
+              </h2>
+              <p className="text-sm leading-6 text-white/80">
+                Thiết lập môn học kèm ngày thi, nhập đề từ PDF hoặc Google Drive
+                và bắt đầu luyện tập ngay.
+              </p>
             </div>
 
-            <Button
-              type="button"
-              variant="outline"
-              className="w-full"
-              onClick={handleGoogleLogin}
-              disabled={googleLoading}
-            >
-              <KeyRound className="h-4 w-4 text-[var(--brand-primary)]" />
-              {googleLoading
-                ? "Đang chuyển hướng Google..."
-                : "Đăng ký nhanh với Google"}
-            </Button>
-          </CardContent>
+            <ul className="mt-8 space-y-4">
+              {ACCOUNT_BENEFITS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <li key={item.title} className="flex items-start gap-3">
+                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/12 text-white">
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-white">
+                        {item.title}
+                      </p>
+                      <p className="text-xs leading-5 text-white/75">
+                        {item.detail}
+                      </p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </aside>
 
-          <CardFooter className="justify-center border-t border-[var(--border-default)] pt-4">
-            <p className="text-sm text-[var(--text-secondary)]">
-              Đã có tài khoản?{" "}
-              <Link
-                href="/login"
-                className="font-medium text-[var(--brand-primary)] hover:underline"
+          <div className="flex flex-col justify-center rounded-[22px] p-5 sm:p-8 lg:col-span-7">
+            <div className="mx-auto w-full max-w-md space-y-5">
+              <div className="space-y-1.5">
+                <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+                  Tạo tài khoản K-Practice
+                </h1>
+                <p className="text-sm text-[var(--text-secondary)]">
+                  Kho học liệu, lịch FSRS và khóa Gemini BYOK của bạn được cô lập
+                  riêng tư.
+                </p>
+              </div>
+
+              {errorMsg && (
+                <Alert variant="danger">
+                  <AlertDescription className="flex items-start gap-2">
+                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                    <span>{errorMsg}</span>
+                  </AlertDescription>
+                </Alert>
+              )}
+
+              <form onSubmit={handleRegister} className="space-y-4">
+                <div className="space-y-1.5">
+                  <Label htmlFor="register-name">Họ và tên</Label>
+                  <div className="relative">
+                    <User className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
+                    <Input
+                      id="register-name"
+                      type="text"
+                      required
+                      maxLength={120}
+                      placeholder="Nguyễn Văn An"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      className="pl-10"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="register-email">Email</Label>
+                  <div className="relative">
+                    <Mail className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
+                    <Input
+                      id="register-email"
+                      type="email"
+                      autoComplete="email"
+                      required
+                      placeholder="sinhvien@ptit.edu.vn"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="pl-10"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="register-password">Mật khẩu</Label>
+                  <div className="relative">
+                    <Lock className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
+                    <Input
+                      id="register-password"
+                      type={showPassword ? "text" : "password"}
+                      autoComplete="new-password"
+                      required
+                      minLength={8}
+                      placeholder="Tối thiểu 8 ký tự"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      className="pl-10 pr-11"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((prev) => !prev)}
+                      aria-label={
+                        showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"
+                      }
+                      className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-[var(--text-muted)] transition-[background-color,color] duration-150 hover:bg-[var(--bg-surface-muted)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]"
+                    >
+                      {showPassword ? (
+                        <EyeOff className="h-4 w-4" aria-hidden="true" />
+                      ) : (
+                        <Eye className="h-4 w-4" aria-hidden="true" />
+                      )}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="register-confirm">Xác nhận mật khẩu</Label>
+                  <div className="relative">
+                    <Lock className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
+                    <Input
+                      id="register-confirm"
+                      type={showConfirmPassword ? "text" : "password"}
+                      autoComplete="new-password"
+                      required
+                      minLength={8}
+                      placeholder="Nhập lại mật khẩu"
+                      value={confirmPassword}
+                      onChange={(e) => setConfirmPassword(e.target.value)}
+                      className="pl-10 pr-11"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowConfirmPassword((prev) => !prev)}
+                      aria-label={
+                        showConfirmPassword
+                          ? "Ẩn mật khẩu xác nhận"
+                          : "Hiện mật khẩu xác nhận"
+                      }
+                      className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-[var(--text-muted)] transition-[background-color,color] duration-150 hover:bg-[var(--bg-surface-muted)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]"
+                    >
+                      {showConfirmPassword ? (
+                        <EyeOff className="h-4 w-4" aria-hidden="true" />
+                      ) : (
+                        <Eye className="h-4 w-4" aria-hidden="true" />
+                      )}
+                    </button>
+                  </div>
+                </div>
+
+                <Button type="submit" className="w-full" disabled={loading}>
+                  {loading ? "Đang tạo tài khoản..." : "Đăng ký tài khoản"}
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </form>
+
+              <div className="relative py-1">
+                <div className="absolute inset-0 flex items-center">
+                  <span className="w-full border-t border-[var(--border-default)]" />
+                </div>
+                <div className="relative flex justify-center text-xs uppercase">
+                  <span className="bg-[var(--bg-surface)] px-3 text-[var(--text-muted)]">
+                    Hoặc
+                  </span>
+                </div>
+              </div>
+
+              <Button
+                type="button"
+                variant="outline"
+                className="h-auto min-h-10 w-full whitespace-normal px-4 py-2.5 text-center leading-5"
+                onClick={handleGoogleLogin}
+                disabled={googleLoading}
               >
-                Đăng nhập
-              </Link>
-            </p>
-          </CardFooter>
-        </Card>
+                <KeyRound className="h-4 w-4 shrink-0 text-[var(--brand-primary)]" />
+                <span>
+                  {googleLoading
+                    ? "Đang chuyển hướng Google..."
+                    : "Đăng ký nhanh với Google (kèm quyền Drive Picker)"}
+                </span>
+              </Button>
+
+              <p className="pt-1 text-center text-sm text-[var(--text-secondary)]">
+                Đã có tài khoản?{" "}
+                <Link
+                  href="/login"
+                  className="font-medium text-[var(--brand-primary)] hover:underline"
+                >
+                  Đăng nhập
+                </Link>
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

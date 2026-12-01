@@ -315,7 +315,7 @@ export function ParsonsSqlBuilder({
         <Card>
           <CardHeader className="border-b border-[var(--border-default)] bg-[var(--bg-surface-muted)]/60 px-4 py-3">
             <CardTitle className="flex flex-wrap items-center justify-between gap-2 text-sm">
-              <span>Mức 2 — Điền khuyết câu lệnh (Faded SQL)</span>
+              <span>Mức 2: Điền khuyết câu lệnh (Faded SQL)</span>
               <Button
                 type="button"
                 variant="ghost"
@@ -323,7 +323,7 @@ export function ParsonsSqlBuilder({
                 onClick={() =>
                   setFadedInputs(Array.from({ length: blankCount }, () => ""))
                 }
-                className="h-7 px-2 text-xs text-[var(--text-secondary)]"
+                className="h-7 px-2.5 text-xs text-[var(--text-secondary)]"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Xóa ô trống
@@ -338,7 +338,7 @@ export function ParsonsSqlBuilder({
                 <strong>SQL Parsons</strong> hoặc <strong>Free Coding</strong>.
               </p>
             ) : (
-              <div className="overflow-x-auto rounded-md border border-[var(--border-default)] bg-[var(--bg-editor)] p-4 font-mono text-sm leading-loose text-[var(--text-primary)]">
+              <div className="overflow-x-auto rounded-[18px] border border-[var(--border-default)] bg-[var(--bg-editor)] p-4 font-mono text-sm leading-loose text-[var(--text-primary)]">
                 <div className="flex flex-wrap items-center gap-x-1.5 gap-y-2">
                   {templateTokens.map((token, idx) => {
                     if (token.type === "blank") {
@@ -362,7 +362,7 @@ export function ParsonsSqlBuilder({
                           style={{
                             width: `${Math.max(110, Math.min(260, val.length * 9 + 40))}px`,
                           }}
-                          className="inline-block h-8 rounded-md border border-[var(--border-focus)]/60 bg-[var(--bg-surface)] px-2.5 font-mono text-xs text-[var(--text-primary)] focus:border-[var(--border-focus)] focus:outline-none focus:ring-2 focus:ring-[var(--border-focus)]/20"
+                          className="inline-block h-8 rounded-full border border-[var(--border-focus)]/60 bg-[var(--bg-surface)] px-3 font-mono text-xs text-[var(--text-primary)] focus:border-[var(--border-focus)] focus:outline-none focus:ring-2 focus:ring-[var(--border-focus)]/20"
                         />
                       );
                     }
@@ -383,7 +383,7 @@ export function ParsonsSqlBuilder({
               <p className="text-xs font-medium text-[var(--text-secondary)]">
                 Xem trước câu lệnh SQL hoàn chỉnh:
               </p>
-              <pre className="overflow-x-auto rounded-md border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/60 p-3 font-mono text-xs text-[var(--text-primary)]">
+              <pre className="overflow-x-auto rounded-[18px] border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/60 p-3.5 font-mono text-xs text-[var(--text-primary)]">
                 {assembledFadedSql || "-- Điền vào các ô trống ở trên"}
               </pre>
             </div>
@@ -426,7 +426,7 @@ export function ParsonsSqlBuilder({
                     setDragPayload({ id: block.id, source: "pool" })
                   }
                   onDragEnd={() => setDragPayload(null)}
-                  className="flex items-start justify-between gap-2 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] p-2.5 text-xs transition-colors hover:border-[var(--border-focus)]"
+                  className="flex items-start justify-between gap-2 rounded-[16px] border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/35 p-3 text-xs transition-[border-color,background-color] duration-150 hover:border-[var(--border-focus)] hover:bg-[var(--bg-surface)]"
                 >
                   <div className="flex min-w-0 flex-1 items-start gap-2">
                     <GripVertical className="mt-0.5 h-4 w-4 shrink-0 cursor-grab text-[var(--text-muted)]" />
@@ -477,7 +477,7 @@ export function ParsonsSqlBuilder({
           </CardHeader>
           <CardContent className="space-y-2 p-3">
             {selectedBlocks.length === 0 ? (
-              <div className="rounded-md border border-dashed border-[var(--border-default)] px-4 py-8 text-center text-xs text-[var(--text-secondary)]">
+              <div className="rounded-[18px] border border-dashed border-[var(--border-default)] bg-[var(--bg-surface-muted)]/35 px-4 py-8 text-center text-xs text-[var(--text-secondary)]">
                 Kéo khối lệnh từ bên trái hoặc bấm nút <strong>Thêm</strong> để
                 lắp ghép truy vấn theo đúng thứ tự (bỏ qua khối nhiễu).
               </div>
@@ -497,11 +497,11 @@ export function ParsonsSqlBuilder({
                     handleDropIntoSelected(index);
                   }}
                   className={cn(
-                    "flex items-start justify-between gap-2 rounded-md border border-[var(--border-focus)]/50 bg-[var(--bg-editor)] p-2.5 text-xs"
+                    "flex items-start justify-between gap-2 rounded-[16px] border border-[var(--border-focus)]/50 bg-[var(--bg-editor)] p-3 text-xs"
                   )}
                 >
                   <div className="flex min-w-0 flex-1 items-start gap-2">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded bg-[var(--brand-primary)] font-mono text-[11px] font-semibold text-white">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--brand-primary)] font-mono text-[11px] font-semibold text-white tabular-nums">
                       {index + 1}
                     </span>
                     <code className="break-words font-mono text-[12px] leading-relaxed text-[var(--text-primary)]">
@@ -554,7 +554,7 @@ export function ParsonsSqlBuilder({
         <p className="text-xs font-medium text-[var(--text-secondary)]">
           SQL ghép từ các khối Parsons:
         </p>
-        <pre className="overflow-x-auto rounded-md border border-[var(--border-default)] bg-[var(--bg-editor)] p-3 font-mono text-xs text-[var(--text-primary)]">
+        <pre className="overflow-x-auto rounded-[18px] border border-[var(--border-default)] bg-[var(--bg-editor)] p-3.5 font-mono text-xs text-[var(--text-primary)]">
           {assembledParsonsSql || "-- Chưa chọn khối lệnh nào"}
         </pre>
       </div>

@@ -2,19 +2,25 @@ import crypto from "node:crypto";
 import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { and, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
+import { AlertTriangle, BookOpen, RefreshCw } from "lucide-react";
 import {
-  AlertTriangle,
-  BookOpen,
-  CalendarClock,
-  LayoutDashboard,
-  RefreshCw,
-} from "lucide-react";
+  BentoDashboardClient,
+  type DashboardAnalyticsProp,
+  type DashboardScheduleProp,
+  type DashboardTaxonomyStatProp,
+} from "@/components/planner/bento-dashboard-client";
+import { EmptyState } from "@/components/shared/empty-state";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Skeleton } from "@/components/ui/skeleton";
+import { computeAnalyticsSummary } from "@/lib/analytics/overview";
 import { AppError } from "@/lib/api-response";
 import { requireSession } from "@/lib/auth/session";
 import { appDb } from "@/lib/db";
 import {
+  examAttempts,
   fsrsCards,
+  reviewLogs,
   studyItems,
   studyPlansDaily,
   subjects,
@@ -29,14 +35,7 @@ import {
   type DailyScheduleResult,
   type RecoveryMode,
 } from "@/lib/fsrs/scheduler";
-import { BacklogRecoveryBanner } from "@/components/planner/backlog-recovery-banner";
-import { CountdownCard } from "@/components/planner/countdown-card";
-import { PomodoroActionList } from "@/components/planner/pomodoro-action-list";
-import { EmptyState } from "@/components/shared/empty-state";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
+import { SQL_TAXONOMY_LIST } from "@/lib/sql-judge/taxonomy";
 
 export const dynamic = "force-dynamic";
 
@@ -44,106 +43,178 @@ interface LoadedDashboardData {
   hasSubjects: boolean;
   schedule: DailyScheduleResult | null;
   totalCompletedMins: number;
+  analytics: DashboardAnalyticsProp;
+  sqlTaxonomies: DashboardTaxonomyStatProp[];
 }
 
 function DashboardSkeleton() {
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {[1, 2, 3].map((i) => (
-          <Card key={i}>
-            <CardHeader className="space-y-2">
-              <Skeleton className="h-4 w-20" />
-              <Skeleton className="h-5 w-44" />
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <Skeleton className="h-16 w-full" />
-              <Skeleton className="h-2 w-full" />
-              <Skeleton className="h-4 w-32" />
-            </CardContent>
-          </Card>
-        ))}
+    <div className="grid grid-cols-1 gap-4 md:gap-5 xl:grid-cols-12">
+      <div className="flex flex-col gap-4 md:gap-5 xl:col-span-8">
+        <Skeleton className="h-60 w-full rounded-[24px]" />
+        <Skeleton className="h-80 w-full rounded-[24px]" />
+        <Skeleton className="h-64 w-full rounded-[24px]" />
       </div>
-      <Card>
-        <CardHeader className="space-y-2">
-          <Skeleton className="h-6 w-64" />
-          <Skeleton className="h-16 w-full" />
-        </CardHeader>
-        <CardContent className="space-y-3">
-          <Skeleton className="h-14 w-full" />
-          <Skeleton className="h-14 w-full" />
-        </CardContent>
-      </Card>
+      <div className="flex flex-col gap-4 md:gap-5 xl:col-span-4">
+        <Skeleton className="h-72 w-full rounded-[24px]" />
+        <Skeleton className="h-56 w-full rounded-[24px]" />
+        <Skeleton className="h-64 w-full rounded-[24px]" />
+      </div>
     </div>
   );
+}
+
+function getTaxonomySlug(tagId: string): string {
+  return tagId.replace(/_/g, "-");
 }
 
 async function loadDashboardData(userId: string): Promise<LoadedDashboardData> {
   const now = new Date();
   const planDate = getVietnamDateString(now);
 
-  const [userRows, subjectRows, itemRows, cardRows, existingPlanRows] =
-    await Promise.all([
-      appDb
-        .select({
-          id: users.id,
-          dailyBudgetMins: users.dailyBudgetMins,
-        })
-        .from(users)
-        .where(eq(users.id, userId))
-        .limit(1),
-      appDb
-        .select({
-          id: subjects.id,
-          name: subjects.name,
-          code: subjects.code,
-          examDate: subjects.examDate,
-          bufferDays: subjects.bufferDays,
-          severityWeight: subjects.severityWeight,
-          dailyUnitMinutes: subjects.dailyUnitMinutes,
-          masteryScore: subjects.masteryScore,
-          color: subjects.color,
-        })
-        .from(subjects)
-        .where(eq(subjects.userId, userId)),
-      appDb
-        .select({
-          id: studyItems.id,
-          subjectId: studyItems.subjectId,
-          itemType: studyItems.itemType,
-          taxonomyTag: studyItems.taxonomyTag,
-        })
-        .from(studyItems)
-        .where(
-          and(eq(studyItems.userId, userId), eq(studyItems.isVerified, true))
-        ),
-      appDb
-        .select({
-          studyItemId: fsrsCards.studyItemId,
-          state: fsrsCards.state,
-          due: fsrsCards.due,
-        })
-        .from(fsrsCards)
-        .where(eq(fsrsCards.userId, userId)),
-      appDb
-        .select()
-        .from(studyPlansDaily)
-        .where(
-          and(
-            eq(studyPlansDaily.userId, userId),
-            eq(studyPlansDaily.planDate, planDate)
-          )
+  const [
+    userRows,
+    subjectRows,
+    allItemRows,
+    cardRows,
+    existingPlanRows,
+    logRows,
+    attemptRows,
+  ] = await Promise.all([
+    appDb
+      .select({
+        id: users.id,
+        dailyBudgetMins: users.dailyBudgetMins,
+      })
+      .from(users)
+      .where(eq(users.id, userId))
+      .limit(1),
+    appDb
+      .select({
+        id: subjects.id,
+        name: subjects.name,
+        code: subjects.code,
+        examDate: subjects.examDate,
+        bufferDays: subjects.bufferDays,
+        severityWeight: subjects.severityWeight,
+        dailyUnitMinutes: subjects.dailyUnitMinutes,
+        masteryScore: subjects.masteryScore,
+        color: subjects.color,
+      })
+      .from(subjects)
+      .where(eq(subjects.userId, userId)),
+    appDb
+      .select({
+        id: studyItems.id,
+        subjectId: studyItems.subjectId,
+        itemType: studyItems.itemType,
+        topicTag: studyItems.topicTag,
+        taxonomyTag: studyItems.taxonomyTag,
+        isVerified: studyItems.isVerified,
+      })
+      .from(studyItems)
+      .where(eq(studyItems.userId, userId)),
+    appDb
+      .select({
+        id: fsrsCards.id,
+        studyItemId: fsrsCards.studyItemId,
+        state: fsrsCards.state,
+        due: fsrsCards.due,
+        lapses: fsrsCards.lapses,
+        consecutiveAgain: fsrsCards.consecutiveAgain,
+      })
+      .from(fsrsCards)
+      .where(eq(fsrsCards.userId, userId)),
+    appDb
+      .select()
+      .from(studyPlansDaily)
+      .where(
+        and(
+          eq(studyPlansDaily.userId, userId),
+          eq(studyPlansDaily.planDate, planDate)
         )
-        .limit(1),
-    ]);
+      )
+      .limit(1),
+    appDb
+      .select({
+        id: reviewLogs.id,
+        cardId: reviewLogs.cardId,
+        rating: reviewLogs.rating,
+        reviewedAt: reviewLogs.reviewedAt,
+        durationMs: reviewLogs.durationMs,
+      })
+      .from(reviewLogs)
+      .where(eq(reviewLogs.userId, userId)),
+    appDb
+      .select({
+        id: examAttempts.id,
+        subjectId: examAttempts.subjectId,
+        mode: examAttempts.mode,
+        score: examAttempts.score,
+        correctCount: examAttempts.correctCount,
+        totalCount: examAttempts.totalCount,
+        timeSpentSec: examAttempts.timeSpentSec,
+        startedAt: examAttempts.startedAt,
+        completedAt: examAttempts.completedAt,
+      })
+      .from(examAttempts)
+      .where(eq(examAttempts.userId, userId))
+      .orderBy(desc(examAttempts.startedAt))
+      .limit(30),
+  ]);
+
+  const analyticsSummary = computeAnalyticsSummary({
+    subjects: subjectRows,
+    items: allItemRows,
+    cards: cardRows,
+    logs: logRows,
+    attempts: attemptRows,
+    now,
+  });
+
+  const analytics: DashboardAnalyticsProp = {
+    study_streak_days: analyticsSummary.study_streak_days,
+    reviews_today: analyticsSummary.reviews_today,
+    reviews_last_7_days: analyticsSummary.reviews_last_7_days,
+    fsrs_distribution: analyticsSummary.fsrs_distribution,
+    due_now_count: analyticsSummary.due_now_count,
+    leech_count: analyticsSummary.leech_count,
+    pending_verify_count: analyticsSummary.pending_verify_count,
+    weak_topics: analyticsSummary.weak_topics,
+    totals: analyticsSummary.totals,
+  };
+
+  const taxonomyCounts = new Map<string, number>();
+  for (const item of allItemRows) {
+    if (item.isVerified && item.itemType === "sql" && item.taxonomyTag) {
+      taxonomyCounts.set(
+        item.taxonomyTag,
+        (taxonomyCounts.get(item.taxonomyTag) ?? 0) + 1
+      );
+    }
+  }
+
+  const sqlTaxonomies: DashboardTaxonomyStatProp[] = [...SQL_TAXONOMY_LIST]
+    .map((tax) => ({
+      id: tax.id,
+      code: tax.code,
+      name: tax.name,
+      slug: getTaxonomySlug(tax.id),
+      count: taxonomyCounts.get(tax.id) ?? 0,
+    }))
+    .sort((a, b) => b.count - a.count || a.code.localeCompare(b.code));
 
   if (subjectRows.length === 0) {
     return {
       hasSubjects: false,
       schedule: null,
       totalCompletedMins: 0,
+      analytics,
+      sqlTaxonomies,
     };
   }
+
+  const verifiedItems = allItemRows.filter((item) => item.isVerified);
 
   const user = userRows[0];
   const existingPlan = existingPlanRows[0];
@@ -165,7 +236,7 @@ async function loadDashboardData(userId: string): Promise<LoadedDashboardData> {
 
   const schedulerInputs = buildSchedulerInputsFromRecords(
     subjectRows,
-    itemRows,
+    verifiedItems,
     cardRows,
     now
   );
@@ -212,10 +283,18 @@ async function loadDashboardData(userId: string): Promise<LoadedDashboardData> {
     hasSubjects: true,
     schedule,
     totalCompletedMins,
+    analytics,
+    sqlTaxonomies,
   };
 }
 
-async function DashboardContent({ userId }: { userId: string }) {
+async function DashboardContent({
+  userId,
+  userName,
+}: {
+  userId: string;
+  userName: string;
+}) {
   let data: LoadedDashboardData | null = null;
   let loadFailed = false;
 
@@ -228,7 +307,7 @@ async function DashboardContent({ userId }: { userId: string }) {
 
   if (loadFailed || !data) {
     return (
-      <Alert variant="danger" className="space-y-3">
+      <Alert variant="danger" className="space-y-3 rounded-[22px]">
         <div className="flex items-start gap-3">
           <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" />
           <div className="min-w-0 flex-1 space-y-1">
@@ -242,7 +321,7 @@ async function DashboardContent({ userId }: { userId: string }) {
         <div>
           <Link
             href="/dashboard"
-            className="inline-flex h-9 items-center gap-2 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)]"
+            className="inline-flex h-9 items-center gap-2 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)]"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Thử lại
@@ -264,49 +343,45 @@ async function DashboardContent({ userId }: { userId: string }) {
     );
   }
 
-  const { schedule, totalCompletedMins } = data;
+  const scheduleProp: DashboardScheduleProp = {
+    planDate: data.schedule.planDate,
+    dailyBudgetMins: data.schedule.dailyBudgetMins,
+    overloadRatio: data.schedule.overloadRatio,
+    recoveryMode: data.schedule.recoveryMode,
+    recoveryOptions: data.schedule.recoveryOptions.map((opt) => ({
+      mode: opt.mode,
+      label: opt.label,
+      suggested_budget_mins: opt.suggested_budget_mins,
+      extra_mins: opt.extra_mins,
+      target_subject_id: opt.target_subject_id,
+    })),
+    allocations: data.schedule.allocations.map((alloc) => ({
+      subject_id: alloc.subject_id,
+      subject_name: alloc.subject_name,
+      color: alloc.color,
+      code: alloc.code,
+      exam_date: alloc.exam_date,
+      days_left: alloc.days_left,
+      effective_days: alloc.effective_days,
+      target_retention: alloc.target_retention,
+      allocated_mins: alloc.allocated_mins,
+      completed_mins: alloc.completed_mins,
+      mastery_score: alloc.mastery_score,
+      due_cards_count: alloc.due_cards_count,
+      pending_units: alloc.pending_units,
+      is_core_80_20: alloc.is_core_80_20,
+      pomodoro_blocks: alloc.pomodoro_blocks,
+    })),
+  };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-secondary)]">
-        <Badge variant="outline" className="gap-1.5 font-mono tabular-nums">
-          <CalendarClock className="h-3.5 w-3.5" />
-          Ngày học: {schedule.planDate}
-        </Badge>
-        <Badge variant="secondary" className="font-mono tabular-nums">
-          Quỹ học: {schedule.dailyBudgetMins} phút/ngày
-        </Badge>
-        <Badge
-          variant={schedule.overloadRatio > 1.0 ? "danger" : "success"}
-          className="font-mono tabular-nums"
-        >
-          Áp lực: {schedule.overloadRatio.toFixed(2)}x
-        </Badge>
-      </div>
-
-      <BacklogRecoveryBanner
-        overloadRatio={schedule.overloadRatio}
-        recoveryMode={schedule.recoveryMode}
-        recoveryOptions={schedule.recoveryOptions}
-        dailyBudgetMins={schedule.dailyBudgetMins}
-      />
-
-      <section aria-label="Đếm ngược kỳ thi theo môn học">
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {schedule.allocations.map((alloc) => (
-            <CountdownCard key={alloc.subject_id} subject={alloc} />
-          ))}
-        </div>
-      </section>
-
-      <section aria-label="Danh sách phiên Pomodoro hôm nay">
-        <PomodoroActionList
-          allocations={schedule.allocations}
-          dailyBudgetMins={schedule.dailyBudgetMins}
-          totalCompletedMins={totalCompletedMins}
-        />
-      </section>
-    </div>
+    <BentoDashboardClient
+      userName={userName}
+      schedule={scheduleProp}
+      totalCompletedMins={data.totalCompletedMins}
+      analytics={data.analytics}
+      sqlTaxonomies={data.sqlTaxonomies}
+    />
   );
 }
 
@@ -326,37 +401,9 @@ export default async function DashboardPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-6">
-      <header className="flex flex-wrap items-center justify-between gap-4">
-        <div className="min-w-0 space-y-1">
-          <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-[var(--text-primary)]">
-            <LayoutDashboard className="h-6 w-6 shrink-0 text-[var(--brand-primary)]" />
-            <span>Dashboard Ôn thi &amp; Lịch Pomodoro</span>
-          </h1>
-          <p className="text-sm text-[var(--text-secondary)]">
-            Xin chào {userName}. Theo dõi đếm ngược ngày thi, cân bằng tải và
-            lịch FSRS hàng ngày.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <Link
-            href="/subjects"
-            className="inline-flex h-9 items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-muted)]"
-          >
-            Quản lý môn học
-          </Link>
-          <Link
-            href="/settings"
-            className="inline-flex h-9 items-center justify-center rounded-md bg-[var(--brand-primary)] px-3 text-sm font-medium text-white transition-colors hover:bg-[var(--brand-primary-hover)]"
-          >
-            Điều chỉnh quỹ phút
-          </Link>
-        </div>
-      </header>
-
+    <div className="mx-auto w-full max-w-7xl">
       <Suspense fallback={<DashboardSkeleton />}>
-        <DashboardContent userId={userId} />
+        <DashboardContent userId={userId} userName={userName} />
       </Suspense>
     </div>
   );

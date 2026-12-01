@@ -451,13 +451,13 @@ export function EssayPracticePane({
           </div>
 
           <div className="relative md:col-span-8">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
             <Input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Tìm theo chủ đề hoặc nội dung câu hỏi tự luận..."
-              className="pl-9"
+              className="pl-10"
             />
           </div>
         </CardContent>
@@ -474,14 +474,18 @@ export function EssayPracticePane({
       ) : (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Left Column: Essay Bank List */}
-          <aside className="space-y-2.5 lg:col-span-4">
+          <aside className="min-w-0 space-y-2.5 lg:col-span-4">
             <div className="flex items-center justify-between px-1">
               <span className="text-xs font-semibold uppercase tracking-wide text-[var(--text-secondary)]">
-                Danh sách câu tự luận ({filteredEssays.length})
+                Danh sách câu tự luận (
+                <span className="font-mono tabular-nums">
+                  {filteredEssays.length}
+                </span>
+                )
               </span>
             </div>
 
-            <div className="max-h-[70vh] space-y-2 overflow-y-auto pr-0.5">
+            <div className="max-h-[70vh] space-y-2.5 overflow-y-auto pr-0.5">
               {filteredEssays.map((item) => {
                 const isSelected = item.id === selectedEssay?.id;
                 const stateMeta = FSRS_STATE_BADGE[item.fsrs_state];
@@ -494,10 +498,10 @@ export function EssayPracticePane({
                     type="button"
                     onClick={() => setSelectedEssayId(item.id)}
                     className={cn(
-                      "w-full rounded-lg border p-3.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
+                      "w-full rounded-[20px] border p-4 text-left transition-[background-color,border-color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
                       isSelected
-                        ? "border-[var(--brand-primary)] bg-[var(--brand-primary)]/5"
-                        : "border-[var(--border-default)] bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-muted)]/50"
+                        ? "border-[var(--brand-primary)] bg-[var(--brand-primary)]/10 shadow-[var(--shadow-bento-card)]"
+                        : "border-[var(--border-default)] bg-[var(--bg-surface)] hover:border-[var(--border-focus)]/40 hover:bg-[var(--bg-surface-muted)]/60"
                     )}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-1.5">
@@ -547,7 +551,7 @@ export function EssayPracticePane({
           </aside>
 
           {/* Right Column: Practice Editor & Checklist Grader */}
-          <section className="space-y-4 lg:col-span-8">
+          <section className="min-w-0 space-y-4 lg:col-span-8">
             {selectedEssay && (
               <>
                 <Card>
@@ -568,13 +572,13 @@ export function EssayPracticePane({
                         )}
                       </div>
 
-                      <span className="font-mono text-xs text-[var(--text-muted)]">
+                      <span className="rounded-full bg-[var(--bg-surface-muted)] px-2.5 py-0.5 font-mono text-xs text-[var(--text-secondary)] tabular-nums">
                         {selectedEssay.rubric_checklist.length} tiêu chí
                       </span>
                     </div>
 
                     <CardTitle className="pt-2 text-base font-semibold leading-relaxed">
-                      <div className="overflow-x-auto">
+                      <div className="min-w-0 overflow-x-auto">
                         <KatexRenderer content={selectedEssay.prompt_markdown} />
                       </div>
                     </CardTitle>
@@ -582,7 +586,7 @@ export function EssayPracticePane({
 
                   <CardContent className="space-y-4">
                     {/* Optional Rubric Structure Preview (without answer reveal) */}
-                    <div className="rounded-md border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/40">
+                    <div className="rounded-[18px] border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/45">
                       <button
                         type="button"
                         onClick={() => setShowRubricHint((prev) => !prev)}

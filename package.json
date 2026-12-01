@@ -11,7 +11,9 @@
     "test": "vitest run",
     "test:integration": "RUN_DB_INTEGRATION=true vitest run tests/integration",
     "db:push": "drizzle-kit push",
-    "db:seed": "tsx src/lib/db/seed.ts"
+    "db:generate": "drizzle-kit generate",
+    "db:seed": "tsx src/lib/db/seed.ts",
+    "db:verify": "tsx scripts/verify-db.ts"
   },
   "dependencies": {
     "@aidalinfo/office-to-markdown": "latest",

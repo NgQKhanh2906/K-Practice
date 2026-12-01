@@ -1,8 +1,10 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import {
   AlertTriangle,
+  ArrowUpRight,
   BookOpen,
   CalendarClock,
   Check,
@@ -34,6 +36,7 @@ import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/shared/empty-state";
+import { cn } from "@/lib/utils";
 
 const COLOR_PRESETS = [
   { hex: "#2563EB", label: "Xanh dương" },
@@ -43,6 +46,8 @@ const COLOR_PRESETS = [
   { hex: "#DC2626", label: "Đỏ thẫm" },
   { hex: "#4F46E5", label: "Chàm" },
 ] as const;
+
+type SubjectFilterTab = "all" | "urgent" | "due" | "pending_verify";
 
 interface SubjectItem {
   id: string;
@@ -101,6 +106,7 @@ export default function SubjectsPage() {
   const [subjectsList, setSubjectsList] = React.useState<SubjectItem[]>([]);
   const [loading, setLoading] = React.useState(true);
   const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
+  const [activeFilter, setActiveFilter] = React.useState<SubjectFilterTab>("all");
 
   const [formOpen, setFormOpen] = React.useState(false);
   const [editingSubject, setEditingSubject] =
@@ -288,23 +294,115 @@ export default function SubjectsPage() {
     }
   };
 
+  const urgentCount = subjectsList.filter((s) => s.days_left <= 14).length;
+  const totalDueCount = subjectsList.reduce(
+    (sum, s) => sum + s.due_cards_count,
+    0
+  );
+  const totalPendingVerifyCount = subjectsList.reduce(
+    (sum, s) => sum + s.pending_verify_count,
+    0
+  );
+
+  const filteredSubjects = React.useMemo(() => {
+    if (activeFilter === "urgent") {
+      return subjectsList.filter((s) => s.days_left <= 14);
+    }
+    if (activeFilter === "due") {
+      return subjectsList.filter((s) => s.due_cards_count > 0);
+    }
+    if (activeFilter === "pending_verify") {
+      return subjectsList.filter((s) => s.pending_verify_count > 0);
+    }
+    return subjectsList;
+  }, [subjectsList, activeFilter]);
+
+  const filterPills: Array<{
+    key: SubjectFilterTab;
+    label: string;
+    count: number;
+  }> = [
+    { key: "all", label: "Tất cả", count: subjectsList.length },
+    { key: "urgent", label: "Sắp thi <= 14 ngày", count: urgentCount },
+    {
+      key: "due",
+      label: "Có thẻ đến hạn",
+      count: subjectsList.filter((s) => s.due_cards_count > 0).length,
+    },
+    {
+      key: "pending_verify",
+      label: "Chờ hậu kiểm",
+      count: subjectsList.filter((s) => s.pending_verify_count > 0).length,
+    },
+  ];
+
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
-            Quản lý Môn học &amp; Kỳ thi
-          </h1>
-          <p className="mt-1 text-sm text-[var(--text-secondary)]">
-            Thiết lập ngày thi, số ngày đệm và trọng số ưu tiên để thuật toán FSRS chia lịch mỗi ngày.
-          </p>
+    <div className="space-y-5">
+      {/* Bento Header Card */}
+      <section className="rounded-[24px] border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-bento-card)] md:p-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0 space-y-1">
+            <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+              Quản lý Môn học &amp; Kỳ thi
+            </h1>
+            <p className="text-sm text-[var(--text-secondary)]">
+              Thiết lập ngày thi, số ngày đệm và trọng số ưu tiên để thuật toán
+              FSRS chia lịch mỗi ngày.
+            </p>
+          </div>
+
+          <Button type="button" onClick={openCreateModal} className="shrink-0">
+            <Plus className="h-4 w-4" />
+            Thêm môn học
+          </Button>
         </div>
 
-        <Button type="button" onClick={openCreateModal}>
-          <Plus className="h-4 w-4" />
-          Thêm môn học
-        </Button>
-      </div>
+        {subjectsList.length > 0 && (
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-default)] pt-4">
+            <div className="flex flex-wrap gap-1.5">
+              {filterPills.map((pill) => {
+                const selected = activeFilter === pill.key;
+                return (
+                  <button
+                    key={pill.key}
+                    type="button"
+                    onClick={() => setActiveFilter(pill.key)}
+                    className={cn(
+                      "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-[background-color,color] duration-150",
+                      selected
+                        ? "bg-[var(--brand-primary)] text-white"
+                        : "bg-[var(--bg-surface-muted)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    )}
+                  >
+                    <span>{pill.label}</span>
+                    <span
+                      className={cn(
+                        "rounded-full px-1.5 py-0.5 font-mono text-[11px] tabular-nums",
+                        selected
+                          ? "bg-white/20 text-white"
+                          : "bg-[var(--bg-surface)] text-[var(--text-primary)]"
+                      )}
+                    >
+                      {pill.count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <Badge variant="secondary" className="font-mono tabular-nums">
+                {totalDueCount} thẻ đến hạn
+              </Badge>
+              {totalPendingVerifyCount > 0 && (
+                <Badge variant="warning" className="font-mono tabular-nums">
+                  {totalPendingVerifyCount} chờ hậu kiểm
+                </Badge>
+              )}
+            </div>
+          </div>
+        )}
+      </section>
 
       {errorMsg && (
         <Alert variant="danger">
@@ -330,14 +428,14 @@ export default function SubjectsPage() {
       {loading ? (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {[1, 2, 3].map((idx) => (
-            <Card key={idx}>
+            <Card key={idx} className="rounded-[22px]">
               <CardHeader className="space-y-2">
                 <Skeleton className="h-5 w-2/3" />
                 <Skeleton className="h-4 w-1/3" />
               </CardHeader>
               <CardContent className="space-y-3">
                 <Skeleton className="h-2 w-full" />
-                <Skeleton className="h-8 w-full" />
+                <Skeleton className="h-16 w-full" />
               </CardContent>
             </Card>
           ))}
@@ -350,38 +448,53 @@ export default function SubjectsPage() {
           actionLabel="Tạo môn học đầu tiên"
           onAction={openCreateModal}
         />
+      ) : filteredSubjects.length === 0 ? (
+        <EmptyState
+          title="Không có môn học khớp bộ lọc"
+          description="Thử chuyển sang bộ lọc Tất cả để xem toàn bộ danh sách môn học hiện có."
+          icon={<BookOpen className="h-6 w-6" />}
+          actionLabel="Xem tất cả môn học"
+          onAction={() => setActiveFilter("all")}
+        />
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {subjectsList.map((subj) => {
+          {filteredSubjects.map((subj) => {
             const masteryPct = Math.round(subj.mastery_score * 100);
             const isUrgent = subj.days_left <= 14;
 
             return (
-              <Card key={subj.id} className="overflow-hidden">
-                <div
-                  className="h-1.5 w-full"
-                  style={{ backgroundColor: subj.color }}
-                />
+              <Card key={subj.id} className="flex flex-col justify-between rounded-[22px]">
                 <CardHeader className="pb-3">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <CardTitle className="truncate text-base">
-                        {subj.name}
-                      </CardTitle>
-                      <CardDescription className="mt-1 flex flex-wrap items-center gap-2">
-                        {subj.code && (
-                          <span className="font-mono text-xs font-medium text-[var(--text-primary)]">
-                            {subj.code}
+                  <div className="flex items-start justify-between gap-2.5">
+                    <div className="flex min-w-0 items-start gap-2.5">
+                      <span
+                        className="mt-1.5 h-3 w-3 shrink-0 rounded-full"
+                        style={{ backgroundColor: subj.color }}
+                      />
+                      <div className="min-w-0">
+                        <CardTitle className="truncate text-base">
+                          {subj.name}
+                        </CardTitle>
+                        <CardDescription className="mt-1 flex flex-wrap items-center gap-1.5">
+                          {subj.code && (
+                            <span className="rounded-full bg-[var(--bg-surface-muted)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--text-primary)]">
+                              {subj.code}
+                            </span>
+                          )}
+                          <span className="text-xs">
+                            Thi{" "}
+                            <span className="font-mono tabular-nums">
+                              {subj.exam_date}
+                            </span>
                           </span>
-                        )}
-                        <span className="text-xs">
-                          Thi ngày{" "}
-                          <span className="font-mono">{subj.exam_date}</span>
-                        </span>
-                      </CardDescription>
+                        </CardDescription>
+                      </div>
                     </div>
 
-                    <Badge variant={isUrgent ? "warning" : "info"}>
+                    <Badge
+                      variant={isUrgent ? "warning" : "info"}
+                      className="shrink-0 font-mono tabular-nums"
+                    >
                       <CalendarClock className="mr-1 h-3 w-3" />
                       {subj.days_left} ngày
                     </Badge>
@@ -394,80 +507,90 @@ export default function SubjectsPage() {
                       <span className="text-[var(--text-secondary)]">
                         Độ thành thạo (Mastery)
                       </span>
-                      <span className="font-mono font-semibold text-[var(--text-primary)]">
+                      <span className="font-mono font-semibold text-[var(--text-primary)] tabular-nums">
                         {masteryPct}%
                       </span>
                     </div>
                     <Progress value={masteryPct} />
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 rounded-md bg-[var(--bg-surface-muted)] p-3 text-xs">
+                  <div className="grid grid-cols-2 gap-2.5 rounded-[18px] bg-[var(--bg-surface-muted)] p-3.5 text-xs">
                     <div>
-                      <span className="text-[var(--text-secondary)]">
-                        Ngưỡng FSRS:
-                      </span>{" "}
-                      <span className="font-mono font-semibold">
+                      <p className="text-[11px] text-[var(--text-muted)]">
+                        Ngưỡng FSRS
+                      </p>
+                      <p className="mt-0.5 font-mono font-semibold text-[var(--text-primary)] tabular-nums">
                         {Math.round(subj.target_retention * 100)}%
-                      </span>
+                      </p>
                     </div>
                     <div>
-                      <span className="text-[var(--text-secondary)]">
-                        Ngày đệm:
-                      </span>{" "}
-                      <span className="font-mono font-semibold">
+                      <p className="text-[11px] text-[var(--text-muted)]">
+                        Ngày đệm
+                      </p>
+                      <p className="mt-0.5 font-mono font-semibold text-[var(--text-primary)] tabular-nums">
                         {subj.buffer_days} ngày
-                      </span>
+                      </p>
                     </div>
                     <div>
-                      <span className="text-[var(--text-secondary)]">
-                        Trọng số:
-                      </span>{" "}
-                      <span className="font-mono font-semibold">
+                      <p className="text-[11px] text-[var(--text-muted)]">
+                        Trọng số
+                      </p>
+                      <p className="mt-0.5 font-mono font-semibold text-[var(--text-primary)] tabular-nums">
                         {subj.severity_weight.toFixed(2)}
-                      </span>
+                      </p>
                     </div>
                     <div>
-                      <span className="text-[var(--text-secondary)]">
-                        Phút/đơn vị:
-                      </span>{" "}
-                      <span className="font-mono font-semibold">
+                      <p className="text-[11px] text-[var(--text-muted)]">
+                        Phút/đơn vị
+                      </p>
+                      <p className="mt-0.5 font-mono font-semibold text-[var(--text-primary)] tabular-nums">
                         {subj.daily_unit_minutes}p
-                      </span>
+                      </p>
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-default)] pt-3">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Badge variant="secondary">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <Badge variant="secondary" className="font-mono tabular-nums">
                         Đến hạn: {subj.due_cards_count}
                       </Badge>
                       {subj.pending_verify_count > 0 && (
-                        <Badge variant="warning">
-                          Chờ hậu kiểm: {subj.pending_verify_count}
+                        <Badge variant="warning" className="font-mono tabular-nums">
+                          Hậu kiểm: {subj.pending_verify_count}
                         </Badge>
                       )}
                     </div>
 
                     <div className="flex items-center gap-1">
+                      <Link
+                        href={`/quiz?subject_id=${encodeURIComponent(subj.id)}`}
+                        aria-label={`Ôn tập môn ${subj.name}`}
+                        title="Vào ôn tập"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--bg-surface-muted)] text-[var(--text-primary)] transition-[background-color,color] duration-150 hover:bg-[var(--brand-primary)] hover:text-white"
+                      >
+                        <ArrowUpRight className="h-4 w-4" />
+                      </Link>
                       <Button
                         type="button"
                         variant="ghost"
                         size="icon"
+                        className="h-8 w-8 rounded-full"
                         onClick={() => openEditModal(subj)}
                         aria-label={`Sửa môn ${subj.name}`}
                         title="Chỉnh sửa"
                       >
-                        <Pencil className="h-4 w-4" />
+                        <Pencil className="h-3.5 w-3.5" />
                       </Button>
                       <Button
                         type="button"
                         variant="ghost"
                         size="icon"
+                        className="h-8 w-8 rounded-full"
                         onClick={() => setDeletingSubject(subj)}
                         aria-label={`Xóa môn ${subj.name}`}
                         title="Xóa môn học"
                       >
-                        <Trash2 className="h-4 w-4 text-[var(--status-danger)]" />
+                        <Trash2 className="h-3.5 w-3.5 text-[var(--status-danger)]" />
                       </Button>
                     </div>
                   </div>
@@ -486,7 +609,8 @@ export default function SubjectsPage() {
               {editingSubject ? "Cập nhật môn học" : "Thêm môn học mới"}
             </DialogTitle>
             <DialogDescription>
-              Các tham số này quyết định trực tiếp thứ tự ưu tiên trên Dashboard và ngưỡng ghi nhớ FSRS.
+              Các tham số này quyết định trực tiếp thứ tự ưu tiên trên Dashboard
+              và ngưỡng ghi nhớ FSRS.
             </DialogDescription>
           </DialogHeader>
 
@@ -542,7 +666,7 @@ export default function SubjectsPage() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="subj-buffer">Số ngày đệm tổng hợp (0–7)</Label>
+                <Label htmlFor="subj-buffer">Số ngày đệm tổng hợp (0-7)</Label>
                 <Input
                   id="subj-buffer"
                   type="number"
@@ -561,7 +685,7 @@ export default function SubjectsPage() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label htmlFor="subj-severity">
-                  Trọng số mức độ (0.80–1.50)
+                  Trọng số mức độ (0.80-1.50)
                 </Label>
                 <Input
                   id="subj-severity"
@@ -582,7 +706,7 @@ export default function SubjectsPage() {
 
               <div className="space-y-1.5">
                 <Label htmlFor="subj-unit-mins">
-                  Phút / 1 câu hoặc bài (1–60)
+                  Phút / 1 câu hoặc bài (1-60)
                 </Label>
                 <Input
                   id="subj-unit-mins"
@@ -616,7 +740,7 @@ export default function SubjectsPage() {
                       }
                       aria-label={preset.label}
                       title={preset.label}
-                      className="flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border-default)] transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]"
+                      className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-default)] transition-transform duration-150 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]"
                       style={{ backgroundColor: preset.hex }}
                     >
                       {selected && <Check className="h-4 w-4 text-white" />}
@@ -661,7 +785,8 @@ export default function SubjectsPage() {
               <span className="font-semibold text-[var(--text-primary)]">
                 {deletingSubject?.name}
               </span>
-              ? Toàn bộ tài liệu, câu hỏi và thẻ FSRS thuộc môn này sẽ bị xóa vĩnh viễn.
+              ? Toàn bộ tài liệu, câu hỏi và thẻ FSRS thuộc môn này sẽ bị xóa
+              vĩnh viễn.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>

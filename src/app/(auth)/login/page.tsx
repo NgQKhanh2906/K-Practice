@@ -3,26 +3,54 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AlertTriangle, ArrowRight, KeyRound, Lock, Mail } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowRight,
+  BookOpen,
+  CalendarClock,
+  Database,
+  Eye,
+  EyeOff,
+  FileQuestion,
+  KeyRound,
+  Lock,
+  Mail,
+} from "lucide-react";
 import { signIn } from "@/lib/auth/auth-client";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
+
+const STUDIO_HIGHLIGHTS = [
+  {
+    icon: FileQuestion,
+    title: "Số hóa đề KaTeX và thi CBT",
+    detail: "Đối chiếu ảnh gốc từng câu, phím tắt 1-4 và phòng thi toàn màn hình.",
+  },
+  {
+    icon: Database,
+    title: "SQL Lab Sandbox DBLab PTIT",
+    detail: "Chấm cô lập DQL, DML, DDL trên MySQL 8.0 với đối chiếu Diff từng ô.",
+  },
+  {
+    icon: BookOpen,
+    title: "Tự luận RAG và cổng Feynman",
+    detail: "Chấm Analytic Checklist 3 mức kèm liên kết trang giáo trình gốc.",
+  },
+  {
+    icon: CalendarClock,
+    title: "Lịch học FSRS theo ngày thi",
+    detail: "Tự động phân bổ phiên Pomodoro 25 phút và nâng ngưỡng ghi nhớ.",
+  },
+] as const;
 
 export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
+  const [showPassword, setShowPassword] = React.useState(false);
   const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
   const [loading, setLoading] = React.useState(false);
   const [googleLoading, setGoogleLoading] = React.useState(false);
@@ -74,118 +102,169 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)] px-4 py-8">
-      <div className="mx-auto flex w-full max-w-md items-center justify-between pb-6">
+    <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)] px-4 py-6 sm:px-6 sm:py-8">
+      <div className="mx-auto flex w-full max-w-5xl items-center justify-between pb-6">
         <Link
           href="/"
-          className="flex items-center gap-2 font-semibold text-[var(--text-primary)]"
+          className="flex items-center gap-2.5 font-semibold text-[var(--text-primary)]"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-[var(--brand-primary)] font-mono text-sm font-bold text-white">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--brand-primary)] font-mono text-sm font-bold text-white shadow-[0_6px_14px_-6px_rgba(15,92,98,0.45)]">
             K
           </span>
-          <span>K-Practice</span>
+          <span className="text-base tracking-tight">K-Practice</span>
         </Link>
         <ThemeToggle />
       </div>
 
-      <div className="mx-auto flex w-full max-w-md flex-1 items-center justify-center">
-        <Card className="w-full">
-          <CardHeader>
-            <CardTitle className="text-xl">Đăng nhập K-Practice</CardTitle>
-            <CardDescription>
-              Truy cập không gian ôn thi, SQL Lab Sandbox và lịch ôn tập FSRS.
-            </CardDescription>
-          </CardHeader>
-
-          <CardContent className="space-y-4">
-            {errorMsg && (
-              <Alert variant="danger">
-                <AlertDescription className="flex items-start gap-2">
-                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-                  <span>{errorMsg}</span>
-                </AlertDescription>
-              </Alert>
-            )}
-
-            <form onSubmit={handleEmailLogin} className="space-y-4">
-              <div className="space-y-1.5">
-                <Label htmlFor="login-email">Email</Label>
-                <div className="relative">
-                  <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
-                  <Input
-                    id="login-email"
-                    type="email"
-                    autoComplete="email"
-                    required
-                    placeholder="sinhvien@ptit.edu.vn"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="pl-9"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-1.5">
-                <Label htmlFor="login-password">Mật khẩu</Label>
-                <div className="relative">
-                  <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
-                  <Input
-                    id="login-password"
-                    type="password"
-                    autoComplete="current-password"
-                    required
-                    minLength={8}
-                    placeholder="Tối thiểu 8 ký tự"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="pl-9"
-                  />
-                </div>
-              </div>
-
-              <Button type="submit" className="w-full" disabled={loading}>
-                {loading ? "Đang đăng nhập..." : "Đăng nhập bằng Email"}
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-            </form>
-
-            <div className="relative py-1">
-              <div className="absolute inset-0 flex items-center">
-                <span className="w-full border-t border-[var(--border-default)]" />
-              </div>
-              <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-[var(--bg-surface)] px-2 text-[var(--text-muted)]">
-                  Hoặc
-                </span>
-              </div>
+      <div className="mx-auto flex w-full max-w-5xl flex-1 items-center justify-center">
+        <div className="grid w-full grid-cols-1 overflow-hidden rounded-[28px] border border-[var(--border-default)] bg-[var(--bg-surface)] p-2.5 shadow-[var(--shadow-bento-float)] lg:grid-cols-12 lg:gap-3 lg:p-3">
+          <aside className="hidden flex-col justify-between rounded-[24px] bg-gradient-to-br from-[var(--bg-editorial)] to-[var(--bg-editorial-deep)] p-8 text-white lg:col-span-5 lg:flex">
+            <div className="space-y-4">
+              <h2 className="text-2xl font-bold leading-snug tracking-tight">
+                Không gian ôn thi và thực hành SQL tập trung
+              </h2>
+              <p className="text-sm leading-6 text-white/80">
+                Đăng nhập để tiếp tục lịch ôn tập FSRS, kho câu hỏi đã hậu kiểm
+                và phòng Lab MySQL 8.0 của riêng bạn.
+              </p>
             </div>
 
-            <Button
-              type="button"
-              variant="outline"
-              className="w-full"
-              onClick={handleGoogleLogin}
-              disabled={googleLoading}
-            >
-              <KeyRound className="h-4 w-4 text-[var(--brand-primary)]" />
-              {googleLoading
-                ? "Đang chuyển hướng Google..."
-                : "Tiếp tục với Google (kèm Drive Picker)"}
-            </Button>
-          </CardContent>
+            <ul className="mt-8 space-y-4">
+              {STUDIO_HIGHLIGHTS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <li key={item.title} className="flex items-start gap-3">
+                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/12 text-white">
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-white">
+                        {item.title}
+                      </p>
+                      <p className="text-xs leading-5 text-white/75">
+                        {item.detail}
+                      </p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </aside>
 
-          <CardFooter className="justify-center border-t border-[var(--border-default)] pt-4">
-            <p className="text-sm text-[var(--text-secondary)]">
-              Chưa có tài khoản?{" "}
-              <Link
-                href="/register"
-                className="font-medium text-[var(--brand-primary)] hover:underline"
+          <div className="flex flex-col justify-center rounded-[22px] p-5 sm:p-8 lg:col-span-7">
+            <div className="mx-auto w-full max-w-md space-y-6">
+              <div className="space-y-1.5">
+                <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+                  Đăng nhập K-Practice
+                </h1>
+                <p className="text-sm text-[var(--text-secondary)]">
+                  Truy cập không gian ôn thi, SQL Lab Sandbox và lịch ôn tập FSRS.
+                </p>
+              </div>
+
+              {errorMsg && (
+                <Alert variant="danger">
+                  <AlertDescription className="flex items-start gap-2">
+                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                    <span>{errorMsg}</span>
+                  </AlertDescription>
+                </Alert>
+              )}
+
+              <form onSubmit={handleEmailLogin} className="space-y-4">
+                <div className="space-y-1.5">
+                  <Label htmlFor="login-email">Email</Label>
+                  <div className="relative">
+                    <Mail className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
+                    <Input
+                      id="login-email"
+                      type="email"
+                      autoComplete="email"
+                      required
+                      placeholder="sinhvien@ptit.edu.vn"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="pl-10"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="login-password">Mật khẩu</Label>
+                  <div className="relative">
+                    <Lock className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
+                    <Input
+                      id="login-password"
+                      type={showPassword ? "text" : "password"}
+                      autoComplete="current-password"
+                      required
+                      minLength={8}
+                      placeholder="Tối thiểu 8 ký tự"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      className="pl-10 pr-11"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((prev) => !prev)}
+                      aria-label={
+                        showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"
+                      }
+                      className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-[var(--text-muted)] transition-[background-color,color] duration-150 hover:bg-[var(--bg-surface-muted)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]"
+                    >
+                      {showPassword ? (
+                        <EyeOff className="h-4 w-4" aria-hidden="true" />
+                      ) : (
+                        <Eye className="h-4 w-4" aria-hidden="true" />
+                      )}
+                    </button>
+                  </div>
+                </div>
+
+                <Button type="submit" className="w-full" disabled={loading}>
+                  {loading ? "Đang đăng nhập..." : "Đăng nhập bằng Email"}
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </form>
+
+              <div className="relative py-1">
+                <div className="absolute inset-0 flex items-center">
+                  <span className="w-full border-t border-[var(--border-default)]" />
+                </div>
+                <div className="relative flex justify-center text-xs uppercase">
+                  <span className="bg-[var(--bg-surface)] px-3 text-[var(--text-muted)]">
+                    Hoặc
+                  </span>
+                </div>
+              </div>
+
+              <Button
+                type="button"
+                variant="outline"
+                className="h-auto min-h-10 w-full whitespace-normal px-4 py-2.5 text-center leading-5"
+                onClick={handleGoogleLogin}
+                disabled={googleLoading}
               >
-                Đăng ký ngay
-              </Link>
-            </p>
-          </CardFooter>
-        </Card>
+                <KeyRound className="h-4 w-4 shrink-0 text-[var(--brand-primary)]" />
+                <span>
+                  {googleLoading
+                    ? "Đang chuyển hướng Google..."
+                    : "Tiếp tục với Google (kèm quyền Drive Picker)"}
+                </span>
+              </Button>
+
+              <p className="pt-2 text-center text-sm text-[var(--text-secondary)]">
+                Chưa có tài khoản?{" "}
+                <Link
+                  href="/register"
+                  className="font-medium text-[var(--brand-primary)] hover:underline"
+                >
+                  Đăng ký ngay
+                </Link>
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, CheckCircle2, RefreshCw } from "lucide-react";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 export type RecoveryModeValue =
@@ -26,6 +26,7 @@ export interface BacklogRecoveryBannerProps {
   recoveryOptions: RecoveryOptionItem[];
   dailyBudgetMins: number;
   onRecovered?: () => void;
+  sectionId?: string;
 }
 
 const RECOVERY_MODE_LABELS: Record<Exclude<RecoveryModeValue, "none">, string> = {
@@ -40,6 +41,7 @@ export function BacklogRecoveryBanner({
   recoveryOptions,
   dailyBudgetMins,
   onRecovered,
+  sectionId = "backlog-recovery-banner",
 }: BacklogRecoveryBannerProps) {
   const router = useRouter();
   const [submittingMode, setSubmittingMode] = React.useState<string | null>(null);
@@ -86,52 +88,66 @@ export function BacklogRecoveryBanner({
 
   if (overloadRatio <= 1.0 && recoveryMode !== "none") {
     return (
-      <Alert variant="success">
-        <div className="flex items-start gap-3">
-          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" />
-          <div className="min-w-0 flex-1">
-            <AlertTitle>Đã kích hoạt chế độ cân bằng tải học tập</AlertTitle>
-            <AlertDescription>
-              Đang áp dụng phương án:{" "}
-              <span className="font-semibold">
-                {RECOVERY_MODE_LABELS[recoveryMode]}
-              </span>
-              . Tỷ lệ áp lực hiện tại:{" "}
-              <span className="font-mono font-semibold tabular-nums">
-                {overloadRatio.toFixed(2)}x
-              </span>{" "}
-              (quỹ {dailyBudgetMins} phút/ngày).
-            </AlertDescription>
-          </div>
+      <div
+        id={sectionId}
+        role="status"
+        className="flex items-start gap-3 rounded-[22px] border border-[var(--status-success)]/25 bg-[var(--status-success-bg)] p-4 text-sm text-[var(--status-success)] shadow-[var(--shadow-bento-card)]"
+      >
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--bg-surface)] text-[var(--status-success)]">
+          <CheckCircle2 className="h-4 w-4" />
+        </span>
+        <div className="min-w-0 flex-1 space-y-1">
+          <p className="font-semibold text-[var(--text-primary)]">
+            Đã kích hoạt chế độ cân bằng tải học tập
+          </p>
+          <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+            Đang áp dụng phương án{" "}
+            <span className="font-semibold text-[var(--text-primary)]">
+              {RECOVERY_MODE_LABELS[recoveryMode]}
+            </span>
+            . Tỷ lệ áp lực hiện tại là{" "}
+            <span className="font-mono font-semibold text-[var(--text-primary)] tabular-nums">
+              {overloadRatio.toFixed(2)}x
+            </span>{" "}
+            với quỹ {dailyBudgetMins} phút/ngày.
+          </p>
         </div>
-      </Alert>
+      </div>
     );
   }
 
   return (
-    <Alert variant="danger" className="space-y-3">
+    <div
+      id={sectionId}
+      role="alert"
+      className="space-y-3.5 rounded-[22px] border border-[var(--status-danger)]/25 bg-[var(--status-danger-bg)] p-4 shadow-[var(--shadow-bento-card)] md:p-5"
+    >
       <div className="flex items-start gap-3">
-        <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" />
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--bg-surface)] text-[var(--status-danger)]">
+          <AlertTriangle className="h-4 w-4" />
+        </span>
         <div className="min-w-0 flex-1 space-y-1">
-          <AlertTitle className="flex flex-wrap items-center gap-2">
-            <span>Cảnh báo quá tải lịch học</span>
-            <span className="rounded bg-[var(--status-danger)] px-2 py-0.5 font-mono text-xs font-semibold text-white tabular-nums">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="text-sm font-semibold text-[var(--text-primary)]">
+              Cảnh báo quá tải lịch học
+            </h3>
+            <Badge variant="danger" className="font-mono tabular-nums">
               Overload {overloadRatio.toFixed(2)}x
-            </span>
-          </AlertTitle>
-          <AlertDescription>
+            </Badge>
+          </div>
+          <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
             Khối lượng bài tồn đọng đang vượt quá quỹ{" "}
-            <span className="font-mono font-semibold tabular-nums">
+            <span className="font-mono font-semibold text-[var(--text-primary)] tabular-nums">
               {dailyBudgetMins}
             </span>{" "}
-            phút/ngày. Chọn một phương án cứu nguy dưới đây để tự động phân bổ
-            lại các phiên Pomodoro:
-          </AlertDescription>
+            phút/ngày. Chọn một phương án điều chỉnh trực tiếp để cân bằng lại
+            các phiên Pomodoro:
+          </p>
         </div>
       </div>
 
       {errorMessage && (
-        <p className="rounded-md bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium text-[var(--status-danger)]">
+        <p className="rounded-[16px] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-medium text-[var(--status-danger)]">
           {errorMessage}
         </p>
       )}
@@ -147,7 +163,7 @@ export function BacklogRecoveryBanner({
               size="sm"
               disabled={submittingMode !== null}
               onClick={() => void handleApplyRecovery(option)}
-              className="h-auto whitespace-normal border-[var(--status-danger)]/40 bg-[var(--bg-surface)] py-2 text-left text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)]"
+              className="h-auto whitespace-normal rounded-full border-[var(--status-danger)]/30 bg-[var(--bg-surface)] px-4 py-2 text-left text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)]"
             >
               {isLoading && (
                 <RefreshCw className="h-3.5 w-3.5 shrink-0 animate-spin" />
@@ -157,6 +173,6 @@ export function BacklogRecoveryBanner({
           );
         })}
       </div>
-    </Alert>
+    </div>
   );
 }

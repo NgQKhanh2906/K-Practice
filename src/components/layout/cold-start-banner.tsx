@@ -133,12 +133,12 @@ export function ColdStartBanner() {
     <div
       role="status"
       aria-live="polite"
-      className="sticky top-0 z-50 w-full border-b border-[var(--status-info)]/30 bg-[var(--status-info-bg)] px-4 py-2.5 text-sm text-[var(--status-info)]"
+      className="pointer-events-none sticky top-2 z-50 flex w-full justify-center px-3"
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-center gap-2.5 text-center md:text-left">
+      <div className="pointer-events-auto flex max-w-2xl items-center gap-2.5 rounded-full border border-[var(--status-info)]/30 bg-[var(--status-info-bg)]/95 px-4 py-2 text-xs font-medium text-[var(--status-info)] shadow-[var(--shadow-bento-float)] backdrop-blur-md sm:text-sm">
         <RefreshCw className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" />
         <span>
-          Đang đánh thức máy chủ Render Free (thường mất 30–50 giây ở lần truy
+          Đang đánh thức máy chủ Render Free (thường mất 30-50 giây ở lần truy
           cập đầu). Nội dung bạn đang nhập được giữ an toàn.
         </span>
       </div>

@@ -85,7 +85,13 @@ export function SidebarNav({
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Điều hướng chính" className="flex flex-col gap-1 px-2 py-3">
+    <nav
+      aria-label="Điều hướng chính"
+      className={cn(
+        "flex flex-col gap-1.5 py-2",
+        collapsed ? "items-center px-2" : "px-3"
+      )}
+    >
       {SIDEBAR_NAV_ITEMS.map((item) => {
         const Icon = item.icon;
         const prefixes = item.matchPrefixes ?? [item.href];
@@ -100,18 +106,21 @@ export function SidebarNav({
             href={item.href}
             onClick={onNavigate}
             title={collapsed ? item.label : undefined}
+            aria-label={collapsed ? item.label : undefined}
             className={cn(
-              "group flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
+              "group flex items-center rounded-full text-sm font-medium transition-[background-color,color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
+              collapsed
+                ? "h-11 w-11 justify-center"
+                : "w-full gap-3 px-3.5 py-2.5",
               isActive
-                ? "bg-[var(--brand-primary)] text-white"
-                : "text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)] hover:text-[var(--text-primary)]",
-              collapsed && "justify-center px-2"
+                ? "bg-[var(--brand-primary)] text-white shadow-[0_8px_18px_-8px_rgba(15,92,98,0.55)]"
+                : "text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)] hover:text-[var(--text-primary)]"
             )}
           >
             <Icon
               aria-hidden="true"
               className={cn(
-                "h-4 w-4 shrink-0",
+                "h-4 w-4 shrink-0 transition-[color] duration-150",
                 isActive
                   ? "text-white"
                   : "text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]"

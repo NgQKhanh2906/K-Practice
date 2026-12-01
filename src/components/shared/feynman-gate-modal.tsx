@@ -137,13 +137,17 @@ function FeynmanGateModalBody({
   };
 
   return (
-    <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto">
+    <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto rounded-[24px]">
       <DialogHeader>
         <DialogTitle className="flex items-center gap-2 text-base">
           {unlockResult ? (
-            <Unlock className="h-5 w-5 text-[var(--status-success)]" />
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--status-success-bg)] text-[var(--status-success)]">
+              <Unlock className="h-4 w-4" />
+            </span>
           ) : (
-            <Lock className="h-5 w-5 text-[var(--status-warning)]" />
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--status-warning-bg)] text-[var(--status-warning)]">
+              <Lock className="h-4 w-4" />
+            </span>
           )}
           Cổng Tự giải thích kiểu Feynman
         </DialogTitle>
@@ -155,14 +159,14 @@ function FeynmanGateModalBody({
 
       <div className="space-y-4 py-2">
         {(itemTitle || questionContext) && (
-          <div className="rounded-md border border-[var(--border-default)] bg-[var(--bg-surface-muted)] p-3">
+          <div className="rounded-[18px] border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/60 p-3.5">
             {itemTitle && (
               <p className="mb-1 text-xs font-semibold text-[var(--text-secondary)]">
                 {itemTitle}
               </p>
             )}
             {questionContext && (
-              <div className="max-h-36 overflow-y-auto overflow-x-auto text-sm text-[var(--text-primary)]">
+              <div className="max-h-36 min-w-0 overflow-y-auto overflow-x-auto text-sm text-[var(--text-primary)]">
                 <KatexRenderer content={questionContext} />
               </div>
             )}
@@ -272,11 +276,11 @@ function FeynmanGateModalBody({
             </Alert>
 
             {unlockResult.unlocked_answer.model_answer_markdown && (
-              <div className="rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] p-3">
+              <div className="rounded-[18px] border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/45 p-3.5">
                 <p className="mb-1.5 text-xs font-semibold text-[var(--text-secondary)]">
                   Đáp án chuẩn đã mở khóa:
                 </p>
-                <div className="overflow-x-auto text-sm">
+                <div className="min-w-0 overflow-x-auto text-sm">
                   <KatexRenderer
                     content={unlockResult.unlocked_answer.model_answer_markdown}
                   />

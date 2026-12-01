@@ -8,7 +8,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-[0_1px_2px_rgba(15,23,42,0.05)]",
+        "rounded-[22px] border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-[var(--shadow-bento-card)] transition-[box-shadow,border-color] duration-200",
         className
       )}
       {...props}
@@ -22,7 +22,7 @@ export function CardHeader({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("flex flex-col space-y-1.5 p-4 md:p-6", className)}
+      className={cn("flex flex-col space-y-1.5 p-5 md:p-6", className)}
       {...props}
     />
   );
@@ -61,7 +61,7 @@ export function CardContent({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("p-4 pt-0 md:p-6 md:pt-0", className)}
+      className={cn("p-5 pt-0 md:p-6 md:pt-0", className)}
       {...props}
     />
   );
@@ -73,7 +73,7 @@ export function CardFooter({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("flex items-center p-4 pt-0 md:p-6 md:pt-0", className)}
+      className={cn("flex items-center p-5 pt-0 md:p-6 md:pt-0", className)}
       {...props}
     />
   );

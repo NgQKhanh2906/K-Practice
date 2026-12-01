@@ -56,7 +56,7 @@ export function TabsList({
     <div
       role="tablist"
       className={cn(
-        "inline-flex items-center gap-1 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface-muted)] p-1 text-[var(--text-secondary)]",
+        "inline-flex flex-wrap items-center gap-1 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface-muted)] p-1 text-[var(--text-secondary)]",
         className
       )}
       {...props}
@@ -88,7 +88,7 @@ export function TabsTrigger({
         ctx?.onValueChange(value);
       }}
       className={cn(
-        "inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] disabled:pointer-events-none disabled:opacity-50",
+        "inline-flex items-center justify-center whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition-[background-color,color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] disabled:pointer-events-none disabled:opacity-50",
         isActive
           ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-sm"
           : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
