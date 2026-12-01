@@ -8,12 +8,12 @@ Tài liệu này dùng để theo dõi trạng thái triển khai từng Task tr
 
 | Giai đoạn | Phạm vi Task | Tổng số Task | Đã hoàn thành | Tiến độ |
 | :--- | :--- | :---: | :---: | :---: |
-| Giai đoạn 1: Khung lõi, MySQL 8.0, Auth, Planner & FSRS | `TASK-01` – `TASK-06` | 6 | 0 | 0% |
+| Giai đoạn 1: Khung lõi, MySQL 8.0, Auth, Planner & FSRS | `TASK-01` – `TASK-06` | 6 | 6 | 100% |
 | Giai đoạn 2: Số hóa, Hậu kiểm, KaTeX & CBT | `TASK-07` – `TASK-11` | 5 | 0 | 0% |
 | Giai đoạn 3: Phòng Lab SQL chuẩn DBLab PTIT | `TASK-12` – `TASK-16` | 5 | 0 | 0% |
 | Giai đoạn 4: Tự luận RAG, Feynman & MCP Server | `TASK-17` – `TASK-20` | 4 | 0 | 0% |
 | Giai đoạn 5: Anki `.apkg`, CI/CD & Deploy 0 đồng | `TASK-21` – `TASK-25` | 5 | 0 | 0% |
-| **Tổng cộng toàn dự án** | **`TASK-01` – `TASK-25`** | **25** | **0** | **0%** |
+| **Tổng cộng toàn dự án** | **`TASK-01` – `TASK-25`** | **25** | **6** | **24%** |
 
 ---
 
@@ -23,12 +23,12 @@ Quy ước trạng thái: `TODO` | `IN_PROGRESS` | `DONE`
 
 | Mã Task | Giai đoạn | Tên Task | Trạng thái | Ngày cập nhật | Ghi chú kỹ thuật / Lỗi phát sinh |
 | :--- | :---: | :--- | :---: | :---: | :--- |
-| `TASK-01` | Phase 1 | Khởi tạo khung Next.js, Tailwind CSS 4, shadcn/ui, `AGENTS.md` và Agent Skills | `TODO` | — | Chờ khởi tạo từ bộ Spec |
-| `TASK-02` | Phase 1 | Thiết kế Drizzle MySQL 8.0 Schema, Dual Connection Pools & Seed Data | `TODO` | — | Kiểm chứng trên MySQL Workbench 8.0 Local |
-| `TASK-03` | Phase 1 | Cấu hình Better Auth (Google OAuth `drive.file`) & Quản lý BYOK Gemini Keys | `TODO` | — | Mã hóa AES-256-GCM cho khóa BYOK |
-| `TASK-04` | Phase 1 | Xây dựng AppShell Layout & CRUD Quản lý Môn học (`/subjects`) | `TODO` | — | Responsive Drawer Mobile 390px |
-| `TASK-05` | Phase 1 | Thuật toán Chia lịch Động Đa môn, Backlog Recovery & Dashboard Pomodoro | `TODO` | — | Kiểm thử Largest Remainder Method |
-| `TASK-06` | Phase 1 | Tích hợp `ts-fsrs` Engine, Hàng đợi Học/Ôn & Nhật ký Bất biến `review_logs` | `TODO` | — | Nâng ngưỡng 0.90 -> 0.95 trong 14 ngày cuối |
+| `TASK-01` | Phase 1 | Khởi tạo khung Next.js, Tailwind CSS 4, shadcn/ui, `AGENTS.md` và Agent Skills | `DONE` | 2026-12-01 | Khởi tạo Next.js 16 + Tailwind v4 + 13 UI primitives + 3 Skills; `typecheck`, `lint`, `build` đạt 0 lỗi |
+| `TASK-02` | Phase 1 | Thiết kế Drizzle MySQL 8.0 Schema, Dual Connection Pools & Seed Data | `DONE` | 2026-12-01 | 12 bảng MySQL 8.0 + tách `appDb`/`sandboxPool` + `seed.ts` (`ensureFulltextIndex()`) + `/api/health`; chờ `.env.local` để push MySQL thật |
+| `TASK-03` | Phase 1 | Cấu hình Better Auth (Google OAuth `drive.file`) & Quản lý BYOK Gemini Keys | `DONE` | 2026-12-01 | Better Auth + `crypto.ts` AES-256-GCM (`crypto.test.ts` 5/5 pass) + `/api/settings/keys` + `/login`, `/register`, `/settings` |
+| `TASK-04` | Phase 1 | Xây dựng AppShell Layout & CRUD Quản lý Môn học (`/subjects`) | `DONE` | 2026-12-01 | `AppShell`/`SidebarNav` 9 mục + Dark/Light toggle + `/api/subjects` & `src/lib/subjects/helpers.ts` + `/subjects` |
+| `TASK-05` | Phase 1 | Thuật toán Chia lịch Động Đa môn, Backlog Recovery & Dashboard Pomodoro | `DONE` | 2026-12-01 | `scheduler.ts` Largest Remainder + 3 Recovery modes + Web Audio Pomodoro; `scheduler.test.ts` 6/6 pass; `/dashboard` |
+| `TASK-06` | Phase 1 | Tích hợp `ts-fsrs` Engine, Hàng đợi Học/Ôn & Nhật ký Bất biến `review_logs` | `DONE` | 2026-12-01 | `fsrs-engine.ts` (retention 0.90->0.95 trong 14 ngày cuối, đẩy giờ ngủ 22:00-07:59 -> 08:00 UTC+7); `fsrs-engine.test.ts` 5/5 pass |
 | `TASK-07` | Phase 2 | Gemini Free Key Rotator, Cooldown Queue & Zod Schemas | `TODO` | — | Xử lý tự động backoff & xoay khóa khi HTTP 429 |
 | `TASK-08` | Phase 2 | Bộ Tiền xử lý Zero-Token (`.docx` OMML, `pdfjs-dist`), Storage Free & Google Picker | `TODO` | — | Dùng UploadThing/Supabase Free không thẻ |
 | `TASK-09` | Phase 2 | Pipeline Ingestion theo Lô (`/api/documents/[id]/process`) & Theo dõi Tiến trình | `TODO` | — | Chia lô 12 trang, hỗ trợ resume khi `paused_rate_limit` |
