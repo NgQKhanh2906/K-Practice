@@ -10,10 +10,10 @@ Tài liệu này dùng để theo dõi trạng thái triển khai từng Task tr
 | :--- | :--- | :---: | :---: | :---: |
 | Giai đoạn 1: Khung lõi, MySQL 8.0, Auth, Planner & FSRS | `TASK-01` – `TASK-06` | 6 | 6 | 100% |
 | Giai đoạn 2: Số hóa, Hậu kiểm, KaTeX & CBT | `TASK-07` – `TASK-11` | 5 | 5 | 100% |
-| Giai đoạn 3: Phòng Lab SQL chuẩn DBLab PTIT | `TASK-12` – `TASK-16` | 5 | 0 | 0% |
+| Giai đoạn 3: Phòng Lab SQL chuẩn DBLab PTIT | `TASK-12` – `TASK-16` | 5 | 5 | 100% |
 | Giai đoạn 4: Tự luận RAG, Feynman & MCP Server | `TASK-17` – `TASK-20` | 4 | 0 | 0% |
 | Giai đoạn 5: Anki `.apkg`, CI/CD & Deploy 0 đồng | `TASK-21` – `TASK-25` | 5 | 0 | 0% |
-| **Tổng cộng toàn dự án** | **`TASK-01` – `TASK-25`** | **25** | **11** | **44%** |
+| **Tổng cộng toàn dự án** | **`TASK-01` – `TASK-25`** | **25** | **16** | **64%** |
 
 ---
 
@@ -34,11 +34,11 @@ Quy ước trạng thái: `TODO` | `IN_PROGRESS` | `DONE`
 | `TASK-09` | Phase 2 | Pipeline Ingestion theo Lô (`/api/documents/[id]/process`) & Theo dõi Tiến trình | `DONE` | 2026-12-01 | Xử lý lô 12 trang có cooldown, `paused_rate_limit` resume, `GET /api/documents/[id]/chunks`, `/ingest` |
 | `TASK-10` | Phase 2 | Màn hình Hậu kiểm Split-View (`/verify`) & Trình dựng `KatexRenderer` | `DONE` | 2026-12-01 | `KatexRenderer` + ErrorBoundary + `validateLatexSyntax`, Split-View `/verify`, `/api/study-items` & `[id]` |
 | `TASK-11` | Phase 2 | Ngân hàng Trắc nghiệm, Bộ tạo đề & Phòng thi Interleaved CBT Mode | `DONE` | 2026-12-01 | `/api/quiz/generate` & `/submit` (4 modes + leech `feynman_locked`), `/quiz`, `/cbt`, `/cbt/session/[id]` full-screen + `localStorage` |
-| `TASK-12` | Phase 3 | SQL Pre-Execution Guard & Sandbox Runner (`sbx_<uuid>`) trên MySQL 8.0 | `TODO` | — | Luôn `DROP DATABASE` trong khối `finally` |
-| `TASK-13` | Phase 3 | SQL Comparator Engine Đủ 3 Chế độ (DQL / DML / DDL) & Route `/run`, `/judge` | `TODO` | — | Kiểm chứng đủ 3 bài Seed `db-pshit` |
-| `TASK-14` | Phase 3 | Import Đề `.html` DBLab PTIT & AI Sinh Kịch bản Sandbox Tự Kiểm Chứng | `TODO` | — | Gán 10 nhóm Taxonomy chuẩn `db-pshit` |
-| `TASK-15` | Phase 3 | Giao diện SQL Lab (`/sql-lab`, `/sql-lab/[id]`): Schema Explorer, Adaptive Editor & Result Diff | `TODO` | — | Monaco (`>= 768px`) / CodeMirror 6 (`< 768px`) |
-| `TASK-16` | Phase 3 | Ba Mức Sư phạm SQL (Parsons / Faded / Free) & Gia sư Socratic 3 Nấc | `TODO` | — | Khóa lời giải mẫu trước 3 nấc Socratic |
+| `TASK-12` | Phase 3 | SQL Pre-Execution Guard & Sandbox Runner (`sbx_<uuid>`) trên MySQL 8.0 | `DONE` | 2026-12-01 | `taxonomy.ts` (10 nhóm), `guard.ts` (`sql-guard.test.ts` pass), `runner.ts` (`sandboxPool` + `KILL QUERY` 3s + `DROP DATABASE` trong `finally`) |
+| `TASK-13` | Phase 3 | SQL Comparator Engine Đủ 3 Chế độ (DQL / DML / DDL) & Route `/run`, `/judge` | `DONE` | 2026-12-01 | `comparator.ts` (DQL/DML/DDL), `/api/sql-lab/run`, `/api/sql-lab/judge`; `sql-comparator.test.ts` pass; `sql-judge-sandbox.test.ts` (4 case) sẵn sàng khi bật `RUN_DB_INTEGRATION=true` |
+| `TASK-14` | Phase 3 | Import Đề `.html` DBLab PTIT & AI Sinh Kịch bản Sandbox Tự Kiểm Chứng | `DONE` | 2026-12-01 | `dblab-html-parser.ts` (`cheerio`) + `/api/sql-lab/import-html` sinh & tự kiểm chứng qua Sandbox |
+| `TASK-15` | Phase 3 | Giao diện SQL Lab (`/sql-lab`, `/sql-lab/[id]`): Schema Explorer, Adaptive Editor & Result Diff | `DONE` | 2026-12-01 | `SchemaExplorerSidebar`, `AdaptiveSqlEditor` (`next/dynamic` Monaco `>=768px` / CodeMirror 6 `<768px`), `ResultDiffTable`, `/sql-lab`, `/sql-lab/[id]` |
+| `TASK-16` | Phase 3 | Ba Mức Sư phạm SQL (Parsons / Faded / Free) & Gia sư Socratic 3 Nấc | `DONE` | 2026-12-01 | `ParsonsSqlBuilder` (Parsons + Faded), `SocraticHintDrawer`, `/api/sql-lab/hint`, `SqlLabWorkspace` |
 | `TASK-17` | Phase 4 | Bộ tách Chunk & Hybrid Search Tiếng Việt trên MySQL 8.0 (`FULLTEXT` + Cosine RRF) | `TODO` | — | RRF `k = 60`, kiểm soát RAM `< 15 MB` |
 | `TASK-18` | Phase 4 | Sinh & Tách Câu hỏi Tự luận RAG Kèm Checklist Dẫn chứng Trang Nguồn | `TODO` | — | Xác thực `source_chunk_id` và `source_page` hợp lệ |
 | `TASK-19` | Phase 4 | Chấm Tự luận Analytic Checklist 3 Mức & Cổng Tự giải thích Feynman Dùng chung | `TODO` | — | Cổng Feynman kích hoạt khi `lapses >= 2` |
