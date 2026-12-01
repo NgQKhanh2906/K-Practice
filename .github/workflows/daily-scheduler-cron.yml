@@ -1,0 +1,26 @@
+name: Daily FSRS & TiDB Keep-Alive Cron
+
+on:
+  schedule:
+    # Chạy lúc 17:05 UTC hàng ngày = 00:05 sáng giờ Việt Nam (UTC+7)
+    - cron: "5 17 * * *"
+  workflow_dispatch:
+
+jobs:
+  trigger-daily-plan:
+    name: Wake Render & Trigger Health + Daily Planner
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Wake Render Free & check MySQL / TiDB health
+        run: |
+          echo "Checking health endpoint (allow up to 90s for Render cold start)..."
+          curl --fail --retry 3 --retry-delay 15 --max-time 90 \
+            -H "x-cron-secret: ${{ secrets.CRON_SECRET }}" \
+            "${{ secrets.RENDER_APP_URL }}/api/health"
+
+      - name: Trigger daily study plan recomputation
+        run: |
+          curl --fail --max-time 60 \
+            -H "x-cron-secret: ${{ secrets.CRON_SECRET }}" \
+            "${{ secrets.RENDER_APP_URL }}/api/planner/daily"
