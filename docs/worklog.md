@@ -1,0 +1,59 @@
+# Nhật Ký Tiến Độ Dự Án (Worklog) — K-Practice
+
+Tài liệu này dùng để theo dõi trạng thái triển khai từng Task trong `docs/roadmap.md`. Mọi mã Task (`TASK-01` đến `TASK-25`) khớp 1-1 với lộ trình phát triển 5 giai đoạn.
+
+---
+
+## 1. Bảng Tổng hợp Tiến độ theo Giai đoạn
+
+| Giai đoạn | Phạm vi Task | Tổng số Task | Đã hoàn thành | Tiến độ |
+| :--- | :--- | :---: | :---: | :---: |
+| Giai đoạn 1: Khung lõi, MySQL 8.0, Auth, Planner & FSRS | `TASK-01` – `TASK-06` | 6 | 0 | 0% |
+| Giai đoạn 2: Số hóa, Hậu kiểm, KaTeX & CBT | `TASK-07` – `TASK-11` | 5 | 0 | 0% |
+| Giai đoạn 3: Phòng Lab SQL chuẩn DBLab PTIT | `TASK-12` – `TASK-16` | 5 | 0 | 0% |
+| Giai đoạn 4: Tự luận RAG, Feynman & MCP Server | `TASK-17` – `TASK-20` | 4 | 0 | 0% |
+| Giai đoạn 5: Anki `.apkg`, CI/CD & Deploy 0 đồng | `TASK-21` – `TASK-25` | 5 | 0 | 0% |
+| **Tổng cộng toàn dự án** | **`TASK-01` – `TASK-25`** | **25** | **0** | **0%** |
+
+---
+
+## 2. Bảng Theo dõi Chi tiết 25 Task
+
+Quy ước trạng thái: `TODO` | `IN_PROGRESS` | `DONE`
+
+| Mã Task | Giai đoạn | Tên Task | Trạng thái | Ngày cập nhật | Ghi chú kỹ thuật / Lỗi phát sinh |
+| :--- | :---: | :--- | :---: | :---: | :--- |
+| `TASK-01` | Phase 1 | Khởi tạo khung Next.js, Tailwind CSS 4, shadcn/ui, `AGENTS.md` và Agent Skills | `TODO` | — | Chờ khởi tạo từ bộ Spec |
+| `TASK-02` | Phase 1 | Thiết kế Drizzle MySQL 8.0 Schema, Dual Connection Pools & Seed Data | `TODO` | — | Kiểm chứng trên MySQL Workbench 8.0 Local |
+| `TASK-03` | Phase 1 | Cấu hình Better Auth (Google OAuth `drive.file`) & Quản lý BYOK Gemini Keys | `TODO` | — | Mã hóa AES-256-GCM cho khóa BYOK |
+| `TASK-04` | Phase 1 | Xây dựng AppShell Layout & CRUD Quản lý Môn học (`/subjects`) | `TODO` | — | Responsive Drawer Mobile 390px |
+| `TASK-05` | Phase 1 | Thuật toán Chia lịch Động Đa môn, Backlog Recovery & Dashboard Pomodoro | `TODO` | — | Kiểm thử Largest Remainder Method |
+| `TASK-06` | Phase 1 | Tích hợp `ts-fsrs` Engine, Hàng đợi Học/Ôn & Nhật ký Bất biến `review_logs` | `TODO` | — | Nâng ngưỡng 0.90 -> 0.95 trong 14 ngày cuối |
+| `TASK-07` | Phase 2 | Gemini Free Key Rotator, Cooldown Queue & Zod Schemas | `TODO` | — | Xử lý tự động backoff & xoay khóa khi HTTP 429 |
+| `TASK-08` | Phase 2 | Bộ Tiền xử lý Zero-Token (`.docx` OMML, `pdfjs-dist`), Storage Free & Google Picker | `TODO` | — | Dùng UploadThing/Supabase Free không thẻ |
+| `TASK-09` | Phase 2 | Pipeline Ingestion theo Lô (`/api/documents/[id]/process`) & Theo dõi Tiến trình | `TODO` | — | Chia lô 12 trang, hỗ trợ resume khi `paused_rate_limit` |
+| `TASK-10` | Phase 2 | Màn hình Hậu kiểm Split-View (`/verify`) & Trình dựng `KatexRenderer` | `TODO` | — | Gắn cờ câu `confidence_score < 0.85` |
+| `TASK-11` | Phase 2 | Ngân hàng Trắc nghiệm, Bộ tạo đề & Phòng thi Interleaved CBT Mode | `TODO` | — | Giao diện toàn màn hình, lưu nháp `localStorage` |
+| `TASK-12` | Phase 3 | SQL Pre-Execution Guard & Sandbox Runner (`sbx_<uuid>`) trên MySQL 8.0 | `TODO` | — | Luôn `DROP DATABASE` trong khối `finally` |
+| `TASK-13` | Phase 3 | SQL Comparator Engine Đủ 3 Chế độ (DQL / DML / DDL) & Route `/run`, `/judge` | `TODO` | — | Kiểm chứng đủ 3 bài Seed `db-pshit` |
+| `TASK-14` | Phase 3 | Import Đề `.html` DBLab PTIT & AI Sinh Kịch bản Sandbox Tự Kiểm Chứng | `TODO` | — | Gán 10 nhóm Taxonomy chuẩn `db-pshit` |
+| `TASK-15` | Phase 3 | Giao diện SQL Lab (`/sql-lab`, `/sql-lab/[id]`): Schema Explorer, Adaptive Editor & Result Diff | `TODO` | — | Monaco (`>= 768px`) / CodeMirror 6 (`< 768px`) |
+| `TASK-16` | Phase 3 | Ba Mức Sư phạm SQL (Parsons / Faded / Free) & Gia sư Socratic 3 Nấc | `TODO` | — | Khóa lời giải mẫu trước 3 nấc Socratic |
+| `TASK-17` | Phase 4 | Bộ tách Chunk & Hybrid Search Tiếng Việt trên MySQL 8.0 (`FULLTEXT` + Cosine RRF) | `TODO` | — | RRF `k = 60`, kiểm soát RAM `< 15 MB` |
+| `TASK-18` | Phase 4 | Sinh & Tách Câu hỏi Tự luận RAG Kèm Checklist Dẫn chứng Trang Nguồn | `TODO` | — | Xác thực `source_chunk_id` và `source_page` hợp lệ |
+| `TASK-19` | Phase 4 | Chấm Tự luận Analytic Checklist 3 Mức & Cổng Tự giải thích Feynman Dùng chung | `TODO` | — | Cổng Feynman kích hoạt khi `lapses >= 2` |
+| `TASK-20` | Phase 4 | Triển khai Cổng MCP Server 1 Chiều (`/api/mcp` Streamable HTTP) | `TODO` | — | Công bố 4 tools cho Google Antigravity |
+| `TASK-21` | Phase 5 | Xuất Thẻ Anki `.apkg` Trên Trình Duyệt & Sao lưu / Khôi phục `.json` | `TODO` | — | Đóng gói client-side qua `anki-apkg-export` |
+| `TASK-22` | Phase 5 | Cold-Start Banner, Tối ưu Bộ nhớ Render Free (`< 350 MB`) & Giao diện Landing | `TODO` | — | Hoàn thiện 4 trạng thái Loading/Empty/Error/Cold-Start |
+| `TASK-23` | Phase 5 | Kiểm thử Toàn trình Bằng `/browser` & Hoàn thiện Unit/Integration Tests | `TODO` | — | Kiểm tra ở `1280px` và `390px`, zero console errors |
+| `TASK-24` | Phase 5 | Thiết lập GitHub Actions CI/CD, Cron Job & Issue Templates | `TODO` | — | Cấu hình `ci.yml` và `daily-scheduler-cron.yml` |
+| `TASK-25` | Phase 5 | Cấu hình `render.yaml`, Triển khai TiDB Cloud Free + Render Free & Smoke Test | `TODO` | — | Hoàn thành 8/8 hạng mục Smoke Test Production |
+
+---
+
+## 3. Quy tắc Cập nhật Nhật ký Phiên làm việc (Dành cho Google Antigravity)
+
+Sau mỗi lần hoàn thành hoặc tạm dừng một Task:
+1. Cập nhật cột **Trạng thái** (`IN_PROGRESS` hoặc `DONE`), **Ngày cập nhật** (`YYYY-MM-DD`) và tóm tắt ngắn kết quả chạy lệnh kiểm chứng (`npm run typecheck && npm test` hoặc kết quả `/browser`) vào cột **Ghi chú kỹ thuật**.
+2. Cập nhật lại số lượng **Đã hoàn thành** và tỷ lệ **Tiến độ (%)** ở Bảng Tổng hợp tại Mục 1.
+3. Nếu phát sinh lỗi hoặc thay đổi quyết định kiến trúc, ghi rõ nguyên nhân gốc và giải pháp đã áp dụng để các phiên làm việc sau (hoặc sau khi `/compact`) nắm bắt ngay ngữ cảnh.
