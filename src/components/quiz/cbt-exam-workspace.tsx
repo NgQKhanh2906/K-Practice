@@ -766,12 +766,12 @@ export function CbtExamWorkspace({
   return (
     <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       {/* Sticky Distraction-Free CBT Header */}
-      <header className="sticky top-0 z-30 border-b border-[var(--border-default)] bg-[var(--bg-surface)] px-3 py-2.5 md:px-6">
+      <header className="sticky top-0 z-30 border-b border-[var(--border-default)] bg-[var(--bg-glass)] px-3 py-2.5 backdrop-blur-md md:px-6">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2.5">
             <Link
               href={mode === "interleaved" ? "/cbt" : "/quiz"}
-              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)] hover:text-[var(--text-primary)]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-3.5 text-xs font-medium text-[var(--text-secondary)] transition-[background-color,color] duration-150 hover:bg-[var(--bg-surface-muted)] hover:text-[var(--text-primary)]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Thoát</span>
@@ -802,12 +802,12 @@ export function CbtExamWorkspace({
             {/* Countdown or Elapsed Timer */}
             <div
               className={cn(
-                "flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 font-mono text-sm font-semibold tabular-nums",
+                "flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 font-mono text-sm font-semibold tabular-nums shadow-sm",
                 isCriticalTime && !isCompleted
                   ? "border-[var(--status-danger)] bg-[var(--status-danger-bg)] text-[var(--status-danger)]"
                   : isLowTime && !isCompleted
                     ? "border-[var(--status-warning)] bg-[var(--status-warning-bg)] text-[var(--status-warning)]"
-                    : "border-[var(--border-default)] bg-[var(--bg-surface-muted)] text-[var(--text-primary)]"
+                    : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-primary)]"
               )}
               title={
                 timeLimitSec !== null
@@ -946,7 +946,7 @@ export function CbtExamWorkspace({
                 </Button>
                 <Link
                   href={mode === "interleaved" ? "/cbt" : "/quiz"}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)]"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-3.5 text-xs font-medium text-[var(--text-primary)] transition-[background-color] duration-150 hover:bg-[var(--bg-surface-muted)]"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   Làm đề mới
@@ -957,14 +957,14 @@ export function CbtExamWorkspace({
         )}
 
         {/* Main 2-Column Exam Workspace */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_290px]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
           {/* Question Area */}
           <div className="min-w-0 space-y-4">
-            <Card>
+            <Card className="rounded-[22px]">
               <CardHeader className="border-b border-[var(--border-default)] pb-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-md bg-[var(--bg-surface-muted)] px-2.5 py-1 font-mono text-xs font-semibold text-[var(--text-primary)] tabular-nums">
+                    <span className="rounded-full bg-[var(--bg-surface-muted)] px-3 py-1 font-mono text-xs font-semibold text-[var(--text-primary)] tabular-nums">
                       Câu {currentIndex + 1} / {questions.length}
                     </span>
                     <Badge variant="outline">{currentQuestion.topic_tag}</Badge>
@@ -1000,7 +1000,7 @@ export function CbtExamWorkspace({
                   <KatexRenderer content={currentQuestion.question_markdown} />
                 </div>
 
-                {/* Options List */}
+                {/* Pill Options List */}
                 <div className="space-y-2.5">
                   {currentQuestion.options.map((optionText, optIdx) => {
                     const isSelected = currentAnswer.selected_index === optIdx;
@@ -1010,7 +1010,7 @@ export function CbtExamWorkspace({
                       checkingItemId === currentQuestion.study_item_id;
 
                     let optionStyle =
-                      "border-[var(--border-default)] bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-muted)]";
+                      "border-[var(--border-default)] bg-[var(--bg-surface-muted)]/35 hover:border-[var(--border-focus)]/45 hover:bg-[var(--bg-surface-muted)]/75";
 
                     if (currentResult) {
                       const isCorrectOption =
@@ -1028,7 +1028,7 @@ export function CbtExamWorkspace({
                       }
                     } else if (isSelected) {
                       optionStyle =
-                        "border-[var(--brand-primary)] bg-[var(--brand-primary)]/10";
+                        "border-[var(--brand-primary)] bg-[var(--brand-primary)]/12 shadow-[var(--shadow-bento-card)]";
                     }
 
                     return (
@@ -1038,16 +1038,16 @@ export function CbtExamWorkspace({
                         disabled={isOptionDisabled}
                         onClick={() => handleSelectOption(optIdx)}
                         className={cn(
-                          "flex w-full items-start gap-3 rounded-lg border p-3.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] disabled:cursor-default",
+                          "flex w-full items-center gap-3.5 rounded-[22px] border px-4 py-3.5 text-left transition-[background-color,border-color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] disabled:cursor-default",
                           optionStyle
                         )}
                       >
                         <span
                           className={cn(
-                            "mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border font-mono text-xs font-semibold",
+                            "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border font-mono text-xs font-semibold transition-[background-color,border-color,color] duration-150",
                             isSelected
                               ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white"
-                              : "border-[var(--border-default)] bg-[var(--bg-surface-muted)] text-[var(--text-secondary)]"
+                              : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)]"
                           )}
                         >
                           {OPTION_LETTERS[optIdx] ?? optIdx + 1}
@@ -1055,7 +1055,7 @@ export function CbtExamWorkspace({
                         <div className="min-w-0 flex-1 overflow-x-auto text-sm leading-relaxed text-[var(--text-primary)]">
                           <KatexRenderer content={optionText} />
                         </div>
-                        <span className="hidden shrink-0 rounded bg-[var(--bg-surface-muted)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--text-muted)] sm:inline-block">
+                        <span className="hidden shrink-0 rounded-full bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-muted)] sm:inline-block">
                           {optIdx + 1}
                         </span>
                       </button>
@@ -1178,7 +1178,7 @@ export function CbtExamWorkspace({
                             <AlertTitle>
                               Chưa chính xác
                               {currentResult.correct_index !== null &&
-                                ` — Đáp án đúng: ${OPTION_LETTERS[currentResult.correct_index] ?? currentResult.correct_index + 1}`}
+                                `: Đáp án đúng là ${OPTION_LETTERS[currentResult.correct_index] ?? currentResult.correct_index + 1}`}
                             </AlertTitle>
                             {currentResult.explanation && (
                               <div className="min-w-0 overflow-x-auto text-sm">
@@ -1217,9 +1217,13 @@ export function CbtExamWorkspace({
                     Câu trước
                   </Button>
 
-                  <div className="hidden items-center gap-3 text-xs text-[var(--text-muted)] md:flex">
-                    <span>Phím tắt: 1-4 chọn đáp án</span>
-                    <span>Left / Right chuyển câu</span>
+                  <div className="hidden items-center gap-2 text-xs text-[var(--text-muted)] md:flex">
+                    <span className="rounded-full bg-[var(--bg-surface-muted)] px-2.5 py-1 font-mono text-[11px]">
+                      1-4: Chọn đáp án
+                    </span>
+                    <span className="rounded-full bg-[var(--bg-surface-muted)] px-2.5 py-1 font-mono text-[11px]">
+                      Left / Right: Chuyển câu
+                    </span>
                   </div>
 
                   {currentIndex < questions.length - 1 ? (
@@ -1342,7 +1346,7 @@ export function CbtExamWorkspace({
             </DialogDescription>
           </DialogHeader>
 
-          <div className="my-3 space-y-2 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface-muted)] p-3 text-sm">
+          <div className="my-3 space-y-2 rounded-[18px] border border-[var(--border-default)] bg-[var(--bg-surface-muted)] p-4 text-sm">
             <div className="flex justify-between">
               <span className="text-[var(--text-secondary)]">Đã trả lời:</span>
               <span className="font-mono font-semibold tabular-nums">

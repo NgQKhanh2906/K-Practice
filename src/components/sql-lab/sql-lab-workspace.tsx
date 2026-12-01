@@ -326,18 +326,18 @@ export function SqlLabWorkspace({
       )}
 
       {/* Workspace Top Bar */}
-      <div className="flex flex-wrap items-start justify-between gap-3 rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] p-4">
+      <div className="flex flex-wrap items-start justify-between gap-3 rounded-[22px] border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-bento-card)] md:p-5">
         <div className="min-w-0 flex-1 space-y-2">
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href="/sql-lab"
-              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)] hover:text-[var(--text-primary)]"
+              className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/50 px-3.5 text-xs font-medium text-[var(--text-secondary)] transition-[background-color,color] duration-150 hover:bg-[var(--bg-surface-muted)] hover:text-[var(--text-primary)]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Danh sách SQL Lab
             </Link>
 
-            <span className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-default)] px-2.5 py-1 text-xs font-medium text-[var(--text-primary)]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-medium text-[var(--text-primary)]">
               <span
                 className="h-2 w-2 rounded-full"
                 style={{ backgroundColor: subjectColor }}
@@ -347,7 +347,7 @@ export function SqlLabWorkspace({
 
             {taxonomyMeta && taxonomySlug && (
               <span
-                className="inline-flex items-center rounded-md px-2.5 py-0.5 text-xs font-medium"
+                className="inline-flex items-center rounded-full px-3 py-0.5 text-xs font-medium"
                 style={{
                   color: `var(--tax-${taxonomySlug}-text)`,
                   backgroundColor: `var(--tax-${taxonomySlug}-bg)`,
@@ -407,7 +407,9 @@ export function SqlLabWorkspace({
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3 p-4">
-              <KatexRenderer content={sqlContent.prompt_markdown} />
+              <div className="min-w-0 overflow-x-auto">
+                <KatexRenderer content={sqlContent.prompt_markdown} />
+              </div>
               {sqlContent.target_tables.length > 0 && (
                 <div className="flex flex-wrap items-center gap-1.5 border-t border-[var(--border-default)] pt-2.5">
                   <span className="text-[11px] font-medium text-[var(--text-secondary)]">
@@ -442,19 +444,19 @@ export function SqlLabWorkspace({
             value={activeTab}
             onValueChange={(v) => setActiveTab(v as SqlScaffoldingTab)}
           >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <TabsList className="w-full overflow-x-auto sm:w-auto">
-                <TabsTrigger value="parsons" className="gap-1.5">
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
+              <TabsList className="w-full overflow-x-auto bg-[var(--bg-glass)] p-1.5 shadow-[var(--shadow-bento-float)] backdrop-blur-md sm:w-auto">
+                <TabsTrigger value="parsons" className="gap-1.5 text-xs sm:text-sm">
                   <Puzzle className="h-3.5 w-3.5" />
-                  <span>1. SQL Parsons</span>
+                  <span>SQL Parsons</span>
                 </TabsTrigger>
-                <TabsTrigger value="faded" className="gap-1.5">
+                <TabsTrigger value="faded" className="gap-1.5 text-xs sm:text-sm">
                   <Type className="h-3.5 w-3.5" />
-                  <span>2. Faded SQL</span>
+                  <span>Faded SQL</span>
                 </TabsTrigger>
-                <TabsTrigger value="free_coding" className="gap-1.5">
+                <TabsTrigger value="free_coding" className="gap-1.5 text-xs sm:text-sm">
                   <Code2 className="h-3.5 w-3.5" />
-                  <span>3. Free Coding</span>
+                  <span>Free Coding</span>
                 </TabsTrigger>
               </TabsList>
 
@@ -504,7 +506,7 @@ export function SqlLabWorkspace({
           </Tabs>
 
           {/* Action Toolbar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[22px] border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-3 shadow-[var(--shadow-bento-card)]">
             <div className="flex flex-wrap items-center gap-2">
               <Button
                 type="button"
@@ -545,10 +547,9 @@ export function SqlLabWorkspace({
               </Button>
             </div>
 
-            <span className="hidden text-xs text-[var(--text-muted)] md:inline">
-              Mẹo: Nhấn <kbd className="rounded border px-1 font-mono">Ctrl</kbd>{" "}
-              + <kbd className="rounded border px-1 font-mono">Enter</kbd> trong
-              Monaco Editor để chạy thử nhanh
+            <span className="hidden items-center gap-1 rounded-full bg-[var(--bg-surface-muted)] px-3 py-1 text-xs text-[var(--text-muted)] md:inline-flex">
+              Mẹo: <kbd className="rounded-full bg-[var(--bg-surface)] px-1.5 font-mono text-[11px] text-[var(--text-primary)]">Ctrl</kbd>{" "}
+              + <kbd className="rounded-full bg-[var(--bg-surface)] px-1.5 font-mono text-[11px] text-[var(--text-primary)]">Enter</kbd> để chạy thử
             </span>
           </div>
 

@@ -6,14 +6,20 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   ChevronLeft,
   ChevronRight,
+  Database,
+  FileQuestion,
+  FileText,
+  LayoutDashboard,
   LogOut,
   Menu,
+  Search,
   X,
 } from "lucide-react";
 import { signOut } from "@/lib/auth/auth-client";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { SidebarNav } from "./sidebar-nav";
+import { CommandPalette } from "./command-palette";
+import { SIDEBAR_NAV_ITEMS, SidebarNav } from "./sidebar-nav";
 import { ThemeToggle } from "./theme-toggle";
 
 export interface AppShellUser {
@@ -29,19 +35,39 @@ interface AppShellProps {
 
 function BrandMark() {
   return (
-    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[var(--brand-primary)] font-mono text-sm font-bold text-white">
+    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--brand-primary)] font-mono text-sm font-bold text-white shadow-[0_6px_14px_-6px_rgba(15,92,98,0.55)]">
       K
     </span>
   );
 }
 
+function getUserInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "KP";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0] ?? ""}${parts[parts.length - 1][0] ?? ""}`.toUpperCase();
+}
+
+function resolvePageTitle(pathname: string | null): string {
+  if (!pathname) return "K-Practice Studio";
+  if (pathname.startsWith("/cbt")) return "Phòng thi Interleaved CBT";
+  const matched = SIDEBAR_NAV_ITEMS.find((item) => {
+    const prefixes = item.matchPrefixes ?? [item.href];
+    return prefixes.some(
+      (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
+    );
+  });
+  return matched ? matched.label : "K-Practice Studio";
+}
+
 export function AppShell({ user, children }: AppShellProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const [collapsed, setCollapsed] = React.useState(false);
+  const [collapsed, setCollapsed] = React.useState(true);
   const [mobileOpenedPath, setMobileOpenedPath] = React.useState<string | null>(
     null
   );
+  const [paletteOpen, setPaletteOpen] = React.useState(false);
   const [signingOut, setSigningOut] = React.useState(false);
 
   const mobileOpen = mobileOpenedPath === (pathname ?? "");
@@ -49,6 +75,18 @@ export function AppShell({ user, children }: AppShellProps) {
     setMobileOpenedPath(open ? (pathname ?? "") : null);
   };
   const isFullscreenCbt = pathname?.startsWith("/cbt/session") ?? false;
+
+  React.useEffect(() => {
+    if (isFullscreenCbt) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isFullscreenCbt]);
 
   if (isFullscreenCbt) {
     return (
@@ -69,69 +107,97 @@ export function AppShell({ user, children }: AppShellProps) {
     }
   };
 
+  const pageTitle = resolvePageTitle(pathname);
+  const initials = getUserInitials(user.name);
+
+  const mobileDockItems = [
+    {
+      label: "Dashboard",
+      href: "/dashboard",
+      icon: LayoutDashboard,
+      active:
+        pathname === "/dashboard" || pathname?.startsWith("/dashboard/"),
+    },
+    {
+      label: "CBT",
+      href: "/quiz",
+      icon: FileQuestion,
+      active:
+        pathname === "/quiz" ||
+        pathname?.startsWith("/quiz/") ||
+        pathname === "/cbt" ||
+        pathname?.startsWith("/cbt/"),
+    },
+    {
+      label: "SQL Lab",
+      href: "/sql-lab",
+      icon: Database,
+      active: pathname === "/sql-lab" || pathname?.startsWith("/sql-lab/"),
+    },
+    {
+      label: "Tự luận",
+      href: "/essay",
+      icon: FileText,
+      active: pathname === "/essay" || pathname?.startsWith("/essay/"),
+    },
+  ];
+
   return (
-    <div className="flex min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
-      {/* Desktop Sidebar */}
+    <div className="flex min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] md:gap-4 md:p-4">
+      {/* Desktop Floating Pill Rail */}
       <aside
+        aria-label="Thanh điều hướng studio"
         className={cn(
-          "hidden shrink-0 flex-col border-r border-[var(--border-default)] bg-[var(--bg-surface)] transition-all duration-200 md:flex",
-          collapsed ? "w-16" : "w-60"
+          "relative hidden shrink-0 flex-col rounded-[28px] border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-[var(--shadow-bento-float)] transition-[width] duration-200 ease-out md:sticky md:top-4 md:flex md:h-[calc(100vh-2rem)]",
+          collapsed ? "w-[78px]" : "w-[238px]"
         )}
       >
+        <button
+          type="button"
+          onClick={() => setCollapsed((prev) => !prev)}
+          aria-label={
+            collapsed ? "Mở rộng thanh điều hướng" : "Thu gọn thanh điều hướng"
+          }
+          title={
+            collapsed ? "Mở rộng thanh điều hướng" : "Thu gọn thanh điều hướng"
+          }
+          className="absolute -right-3.5 top-7 z-20 flex h-7 w-7 items-center justify-center rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] shadow-sm transition-[background-color,color] duration-150 hover:bg-[var(--bg-surface-muted)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]"
+        >
+          {collapsed ? (
+            <ChevronRight className="h-3.5 w-3.5" />
+          ) : (
+            <ChevronLeft className="h-3.5 w-3.5" />
+          )}
+        </button>
+
         <div
           className={cn(
-            "flex h-14 items-center border-b border-[var(--border-default)] px-3",
-            collapsed ? "justify-center" : "justify-between"
+            "flex h-16 shrink-0 items-center px-4",
+            collapsed ? "justify-center" : "justify-start"
           )}
         >
           <Link
             href="/dashboard"
-            className="flex items-center gap-2.5 font-semibold tracking-tight text-[var(--text-primary)]"
+            className="flex items-center gap-2.5 font-semibold tracking-tight text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] rounded-full"
           >
             <BrandMark />
             {!collapsed && <span className="text-base">K-Practice</span>}
           </Link>
-          {!collapsed && (
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              onClick={() => setCollapsed(true)}
-              aria-label="Thu gọn thanh điều hướng"
-              title="Thu gọn thanh điều hướng"
-              className="h-8 w-8"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </Button>
-          )}
         </div>
 
-        <div className="flex-1 overflow-y-auto">
+        <div className="flex-1 overflow-y-auto overflow-x-hidden">
           <SidebarNav collapsed={collapsed} />
         </div>
 
-        <div className="border-t border-[var(--border-default)] p-2">
+        <div className="shrink-0 p-3">
           {collapsed ? (
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              onClick={() => setCollapsed(false)}
-              aria-label="Mở rộng thanh điều hướng"
-              title="Mở rộng thanh điều hướng"
-              className="w-full"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </Button>
-          ) : (
-            <div className="flex items-center justify-between gap-2 rounded-md bg-[var(--bg-surface-muted)] px-2.5 py-2">
-              <div className="min-w-0">
-                <p className="truncate text-xs font-semibold text-[var(--text-primary)]">
-                  {user.name}
-                </p>
-                <p className="truncate text-[11px] text-[var(--text-secondary)]">
-                  {user.email}
-                </p>
+            <div className="flex flex-col items-center gap-2 rounded-[22px] bg-[var(--bg-surface-muted)] py-2.5">
+              <ThemeToggle className="h-9 w-9 border-transparent bg-[var(--bg-surface)]" />
+              <div
+                title={`${user.name} (${user.email})`}
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--brand-primary)]/12 text-xs font-semibold text-[var(--brand-primary)]"
+              >
+                {initials}
               </div>
               <Button
                 type="button"
@@ -141,10 +207,46 @@ export function AppShell({ user, children }: AppShellProps) {
                 disabled={signingOut}
                 aria-label="Đăng xuất"
                 title="Đăng xuất"
-                className="h-8 w-8 shrink-0"
+                className="h-9 w-9 rounded-full"
               >
                 <LogOut className="h-4 w-4" />
               </Button>
+            </div>
+          ) : (
+            <div className="space-y-2 rounded-[20px] bg-[var(--bg-surface-muted)] p-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="pl-1.5 text-xs font-medium text-[var(--text-secondary)]">
+                  Giao diện
+                </span>
+                <ThemeToggle className="h-8 w-8 border-transparent bg-[var(--bg-surface)]" />
+              </div>
+              <div className="flex items-center justify-between gap-2 rounded-[16px] bg-[var(--bg-surface)] px-2.5 py-2">
+                <div className="flex min-w-0 items-center gap-2">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--brand-primary)]/12 text-xs font-semibold text-[var(--brand-primary)]">
+                    {initials}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-xs font-semibold text-[var(--text-primary)]">
+                      {user.name}
+                    </p>
+                    <p className="truncate text-[11px] text-[var(--text-secondary)]">
+                      {user.email}
+                    </p>
+                  </div>
+                </div>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  onClick={handleSignOut}
+                  disabled={signingOut}
+                  aria-label="Đăng xuất"
+                  title="Đăng xuất"
+                  className="h-8 w-8 shrink-0 rounded-full"
+                >
+                  <LogOut className="h-4 w-4" />
+                </Button>
+              </div>
             </div>
           )}
         </div>
@@ -159,13 +261,14 @@ export function AppShell({ user, children }: AppShellProps) {
           aria-label="Menu điều hướng"
         >
           <div
-            className="fixed inset-0 bg-black/50"
+            className="fixed inset-0 bg-black/45 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-10 flex w-64 max-w-[80vw] flex-col border-r border-[var(--border-default)] bg-[var(--bg-surface)]">
-            <div className="flex h-14 items-center justify-between border-b border-[var(--border-default)] px-4">
+          <aside className="relative z-10 m-3 flex w-72 max-w-[82vw] flex-col rounded-[28px] border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-[var(--shadow-bento-float)]">
+            <div className="flex h-16 items-center justify-between px-4">
               <Link
                 href="/dashboard"
+                onClick={() => setMobileOpen(false)}
                 className="flex items-center gap-2.5 font-semibold text-[var(--text-primary)]"
               >
                 <BrandMark />
@@ -173,10 +276,11 @@ export function AppShell({ user, children }: AppShellProps) {
               </Link>
               <Button
                 type="button"
-                variant="ghost"
+                variant="secondary"
                 size="icon"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Đóng menu"
+                className="h-8 w-8 rounded-full"
               >
                 <X className="h-4 w-4" />
               </Button>
@@ -186,15 +290,20 @@ export function AppShell({ user, children }: AppShellProps) {
               <SidebarNav onNavigate={() => setMobileOpen(false)} />
             </div>
 
-            <div className="border-t border-[var(--border-default)] p-3">
-              <div className="flex items-center justify-between gap-2 rounded-md bg-[var(--bg-surface-muted)] px-3 py-2">
-                <div className="min-w-0">
-                  <p className="truncate text-xs font-semibold text-[var(--text-primary)]">
-                    {user.name}
-                  </p>
-                  <p className="truncate text-[11px] text-[var(--text-secondary)]">
-                    {user.email}
-                  </p>
+            <div className="p-3">
+              <div className="flex items-center justify-between gap-2 rounded-[20px] bg-[var(--bg-surface-muted)] px-3 py-2.5">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--brand-primary)]/12 text-xs font-semibold text-[var(--brand-primary)]">
+                    {initials}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-xs font-semibold text-[var(--text-primary)]">
+                      {user.name}
+                    </p>
+                    <p className="truncate text-[11px] text-[var(--text-secondary)]">
+                      {user.email}
+                    </p>
+                  </div>
                 </div>
                 <Button
                   type="button"
@@ -203,7 +312,7 @@ export function AppShell({ user, children }: AppShellProps) {
                   onClick={handleSignOut}
                   disabled={signingOut}
                   aria-label="Đăng xuất"
-                  className="h-8 w-8 shrink-0"
+                  className="h-8 w-8 shrink-0 rounded-full"
                 >
                   <LogOut className="h-4 w-4" />
                 </Button>
@@ -215,32 +324,54 @@ export function AppShell({ user, children }: AppShellProps) {
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[var(--border-default)] bg-[var(--bg-surface)] px-4 md:px-6">
-          <div className="flex items-center gap-3">
+        <header className="sticky top-2 z-30 mx-3 mt-3 flex h-14 items-center justify-between gap-2 rounded-full border border-[var(--border-default)] bg-[var(--bg-glass)] px-3 shadow-[var(--shadow-bento-card)] backdrop-blur-md md:top-4 md:mx-0 md:mt-0 md:px-5">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <Link
+              href="/dashboard"
+              className="flex shrink-0 items-center md:hidden"
+              aria-label="Về Dashboard"
+            >
+              <BrandMark />
+            </Link>
+            <span className="truncate text-sm font-semibold tracking-tight text-[var(--text-primary)]">
+              {pageTitle}
+            </span>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onClick={() => setPaletteOpen(true)}
+              aria-label="Tìm kiếm nhanh (Ctrl K)"
+              className="inline-flex h-9 items-center gap-2 rounded-full bg-[var(--bg-surface-muted)] px-3 text-xs font-medium text-[var(--text-secondary)] transition-[background-color,color] duration-150 hover:bg-[var(--border-default)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] sm:px-3.5"
+            >
+              <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span className="hidden sm:inline">Tìm nhanh</span>
+              <kbd className="hidden rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-muted)] sm:inline">
+                Ctrl K
+              </kbd>
+            </button>
+
+            <ThemeToggle className="h-9 w-9" />
+
             <Button
               type="button"
               variant="outline"
               size="icon"
-              className="md:hidden"
+              className="h-9 w-9 rounded-full md:hidden"
               onClick={() => setMobileOpen(true)}
               aria-label="Mở menu điều hướng"
             >
               <Menu className="h-4 w-4" />
             </Button>
-            <span className="text-sm font-medium text-[var(--text-secondary)]">
-              Academic Focus Studio
-            </span>
-          </div>
 
-          <div className="flex items-center gap-2">
-            <ThemeToggle />
             <Button
               type="button"
               variant="outline"
               size="sm"
               onClick={handleSignOut}
               disabled={signingOut}
-              className="hidden sm:inline-flex"
+              className="hidden h-9 rounded-full px-3.5 md:inline-flex"
             >
               <LogOut className="h-3.5 w-3.5" />
               {signingOut ? "Đang thoát..." : "Đăng xuất"}
@@ -248,10 +379,45 @@ export function AppShell({ user, children }: AppShellProps) {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-7xl flex-1 p-4 md:p-6">
+        <main className="mx-auto w-full max-w-7xl flex-1 px-3 pt-4 pb-24 md:px-1 md:pt-5 md:pb-6">
           {children}
         </main>
       </div>
+
+      {/* Mobile Floating Bottom Pill Dock */}
+      <nav
+        aria-label="Thanh truy cập nhanh di động"
+        className="fixed inset-x-3 bottom-3 z-40 flex items-center justify-around rounded-full border border-[var(--border-default)] bg-[var(--bg-glass)] px-2 py-1.5 shadow-[var(--shadow-bento-float)] backdrop-blur-md md:hidden"
+      >
+        {mobileDockItems.map((item) => {
+          const Icon = item.icon;
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={cn(
+                "flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-full py-1.5 text-[11px] font-medium transition-[background-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
+                item.active
+                  ? "bg-[var(--brand-primary)] text-white"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              )}
+            >
+              <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="truncate">{item.label}</span>
+            </Link>
+          );
+        })}
+        <button
+          type="button"
+          onClick={() => setMobileOpen(true)}
+          className="flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-full py-1.5 text-[11px] font-medium text-[var(--text-secondary)] transition-[background-color,color] duration-150 hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]"
+        >
+          <Menu className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span className="truncate">Menu</span>
+        </button>
+      </nav>
+
+      <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
     </div>
   );
 }

@@ -26,7 +26,7 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center rounded-lg border border-dashed border-[var(--border-default)] bg-[var(--bg-surface)] px-6 py-12 text-center",
+        "flex flex-col items-center justify-center rounded-[22px] border border-dashed border-[var(--border-default)] bg-[var(--bg-surface)] px-6 py-12 text-center shadow-[var(--shadow-bento-card)]",
         className
       )}
     >
@@ -42,7 +42,7 @@ export function EmptyState({
       {actionLabel && actionHref && (
         <Link
           href={actionHref}
-          className="mt-5 inline-flex h-10 items-center justify-center rounded-md bg-[var(--brand-primary)] px-4 text-sm font-medium text-white transition-colors hover:bg-[var(--brand-primary-hover)]"
+          className="mt-5 inline-flex h-10 items-center justify-center rounded-full bg-[var(--brand-primary)] px-5 text-sm font-medium text-white shadow-[0_6px_16px_-6px_rgba(15,92,98,0.45)] transition-[background-color,transform] duration-150 hover:bg-[var(--brand-primary-hover)] active:scale-[0.98]"
         >
           {actionLabel}
         </Link>

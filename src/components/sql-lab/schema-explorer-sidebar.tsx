@@ -379,9 +379,9 @@ export function SchemaExplorerSidebar({
             return (
               <div
                 key={table.name}
-                className="rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)]"
+                className="overflow-hidden rounded-[18px] border border-[var(--border-default)] bg-[var(--bg-surface)]"
               >
-                <div className="flex items-center justify-between gap-2 border-b border-[var(--border-default)] bg-[var(--bg-surface-muted)]/40 px-3 py-2">
+                <div className="flex items-center justify-between gap-2 border-b border-[var(--border-default)] bg-[var(--bg-surface-muted)]/55 px-3.5 py-2.5">
                   <button
                     type="button"
                     onClick={() => toggleExpand(table.name)}
@@ -399,7 +399,7 @@ export function SchemaExplorerSidebar({
                   </button>
 
                   {table.columns.length > 0 && (
-                    <span className="shrink-0 font-mono text-[11px] text-[var(--text-muted)]">
+                    <span className="shrink-0 rounded-full bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-muted)] tabular-nums">
                       {table.columns.length} cột
                     </span>
                   )}
@@ -416,13 +416,13 @@ export function SchemaExplorerSidebar({
                         {table.columns.map((col) => (
                           <li
                             key={col.name}
-                            className="flex items-center justify-between gap-2 rounded px-1.5 py-1 text-xs hover:bg-[var(--bg-surface-muted)]/70"
+                            className="flex items-center justify-between gap-2 rounded-full px-2.5 py-1 text-xs transition-[background-color] duration-150 hover:bg-[var(--bg-surface-muted)]/75"
                           >
                             <div className="flex min-w-0 items-center gap-1.5">
                               {col.isPrimaryKey && (
                                 <span
                                   title="Primary Key (PK)"
-                                  className="inline-flex items-center gap-0.5 rounded bg-[var(--status-warning-bg)] px-1 py-0.5 text-[10px] font-semibold text-[var(--status-warning)]"
+                                  className="inline-flex items-center gap-0.5 rounded-full bg-[var(--status-warning-bg)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--status-warning)]"
                                 >
                                   <KeyRound className="h-2.5 w-2.5" />
                                   PK
@@ -435,7 +435,7 @@ export function SchemaExplorerSidebar({
                                       ? `Foreign Key -> ${col.referencesTable}(${col.referencesColumn ?? ""})`
                                       : "Foreign Key (FK)"
                                   }
-                                  className="inline-flex items-center gap-0.5 rounded bg-[var(--status-info-bg)] px-1 py-0.5 text-[10px] font-semibold text-[var(--status-info)]"
+                                  className="inline-flex items-center gap-0.5 rounded-full bg-[var(--status-info-bg)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--status-info)]"
                                 >
                                   <Link2 className="h-2.5 w-2.5" />
                                   FK
@@ -505,7 +505,7 @@ export function SchemaExplorerSidebar({
                         </Button>
 
                         {isPreviewOpen && (
-                          <div className="mt-2 w-full overflow-x-auto rounded border border-[var(--border-default)]">
+                          <div className="mt-2 w-full overflow-x-auto rounded-[14px] border border-[var(--border-default)]">
                             <table className="min-w-full border-collapse text-left font-mono text-[11px]">
                               <thead className="bg-[var(--bg-surface-muted)] text-[var(--text-secondary)]">
                                 <tr>

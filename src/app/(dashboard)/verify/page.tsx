@@ -246,15 +246,15 @@ export default function VerifyPage() {
         />
       ) : (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[22px] border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-3 shadow-[var(--shadow-bento-card)]">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-medium text-[var(--text-secondary)]">
                 Câu{" "}
-                <strong className="font-mono text-[var(--text-primary)]">
+                <strong className="font-mono text-[var(--text-primary)] tabular-nums">
                   {activeIndex + 1}/{items.length}
                 </strong>
               </span>
-              <div className="flex flex-wrap gap-1">
+              <div className="flex flex-wrap gap-1.5">
                 {items.slice(0, 12).map((it, idx) => (
                   <button
                     key={it.id}
@@ -262,8 +262,8 @@ export default function VerifyPage() {
                     onClick={() => setActiveIndex(idx)}
                     className={
                       idx === activeIndex
-                        ? "h-7 min-w-7 rounded bg-[var(--brand-primary)] px-2 font-mono text-xs font-semibold text-white"
-                        : "h-7 min-w-7 rounded border border-[var(--border-default)] bg-[var(--bg-surface-muted)] px-2 font-mono text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                        ? "h-7 min-w-7 rounded-full bg-[var(--brand-primary)] px-2.5 font-mono text-xs font-semibold text-white shadow-sm tabular-nums"
+                        : "h-7 min-w-7 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface-muted)] px-2.5 font-mono text-xs text-[var(--text-secondary)] transition-[background-color,color] duration-150 hover:text-[var(--text-primary)] tabular-nums"
                     }
                   >
                     {idx + 1}
@@ -272,7 +272,10 @@ export default function VerifyPage() {
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="hidden rounded-full bg-[var(--bg-surface-muted)] px-3 py-1 font-mono text-[11px] text-[var(--text-secondary)] md:inline-flex">
+                Ctrl/Cmd + Enter: Duyệt &amp; qua câu kế
+              </span>
               <Button
                 type="button"
                 variant="outline"
@@ -297,7 +300,7 @@ export default function VerifyPage() {
               </Button>
               <Link
                 href="/ingest"
-                className="hidden h-8 items-center gap-1.5 rounded-md border border-[var(--border-default)] px-2.5 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)] sm:inline-flex"
+                className="hidden h-8 items-center gap-1.5 rounded-full border border-[var(--border-default)] px-3 text-xs font-medium text-[var(--text-secondary)] transition-[background-color,color] duration-150 hover:bg-[var(--bg-surface-muted)] hover:text-[var(--text-primary)] sm:inline-flex"
               >
                 <UploadCloud className="h-3.5 w-3.5" />
                 <span>Nạp thêm</span>

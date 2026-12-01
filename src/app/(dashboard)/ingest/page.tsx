@@ -150,7 +150,7 @@ export default function IngestPage() {
 
         <Link
           href="/verify"
-          className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-muted)]"
+          className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-5 text-sm font-medium text-[var(--text-primary)] shadow-[var(--shadow-bento-card)] transition-[background-color,border-color] duration-150 hover:bg-[var(--bg-surface-muted)]"
         >
           <CheckSquare className="h-4 w-4 text-[var(--brand-primary)]" />
           <span>Đi tới Hàng đợi Hậu kiểm</span>
@@ -209,6 +209,9 @@ export default function IngestPage() {
           <BatchProgressTracker
             documents={documents}
             onRefreshDocuments={refreshDocuments}
+            onDocumentDeleted={(deletedId) =>
+              setDocuments((prev) => prev.filter((doc) => doc.id !== deletedId))
+            }
           />
         </div>
       )}

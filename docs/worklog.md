@@ -48,6 +48,7 @@ Quy ước trạng thái: `TODO` | `IN_PROGRESS` | `DONE`
 | `TASK-23` | Phase 5 | Kiểm thử Toàn trình Bằng `/browser` & Hoàn thiện Unit/Integration Tests | `DONE` | 2026-12-01 | `typecheck` 0 lỗi, `lint` 0 lỗi, `vitest` 74/74 unit pass (4 integration skip chờ `.env.local`), `next build` exit 0; `/browser` 1280px & 390px (`/`, `/login`, `/register`) 0 lỗi Console, 0 overflow |
 | `TASK-24` | Phase 5 | Thiết lập GitHub Actions CI/CD, Cron Job & Issue Templates | `DONE` | 2026-12-01 | `.github/workflows/{ci.yml,daily-scheduler-cron.yml}`, `.github/ISSUE_TEMPLATE/{bug_report,feature_request}.md` khớp 100% `docs/github-setup.md` |
 | `TASK-25` | Phase 5 | Cấu hình `render.yaml`, Triển khai TiDB Cloud Free + Render Free & Smoke Test | `IN_PROGRESS` | 2026-12-01 | Đã tạo xong `render.yaml` cục bộ; chờ người dùng provision TiDB Cloud Starter Free + Render Free + Google OAuth và chạy 8/8 Smoke Test Production theo `docs/deploy.md` |
+| `UPGRADE-06` | Phase 6 (Song song) | Gia cố Database/Backend (`drizzle/`, `scripts/init-local-mysql.sql`, `scripts/verify-db.ts`, `/api/search`, `/api/analytics/overview`, `/api/exam-attempts`, `/api/documents/[id]`) & Tái thiết kế **Soft Organic Bento Studio UI/UX** | `DONE` | 2026-12-01 | `typecheck` 0 lỗi, `lint` 0 lỗi, `vitest` 83/83 unit pass (+9 test Analytics & Search), `next build` exit 0, `next start` RAM `175.84 MB` (`< 350 MB`), kiểm thử `/browser` (`1280x800` & `390x844`) & vá lỗi tràn nút Google/Header trên `390px` |
 
 ---
 

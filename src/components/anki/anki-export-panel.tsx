@@ -29,6 +29,7 @@ import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { Select } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
+import { cn } from "@/lib/utils";
 
 interface SubjectOption {
   id: string;
@@ -244,15 +245,15 @@ export function AnkiExportPanel() {
 
   if (loadingSubjects) {
     return (
-      <Card>
+      <Card className="rounded-[24px]">
         <CardHeader>
           <Skeleton className="h-6 w-56" />
           <Skeleton className="h-4 w-80" />
         </CardHeader>
         <CardContent className="space-y-4">
-          <Skeleton className="h-10 w-full" />
-          <Skeleton className="h-10 w-full" />
-          <Skeleton className="h-10 w-44" />
+          <Skeleton className="h-10 w-full rounded-full" />
+          <Skeleton className="h-10 w-full rounded-full" />
+          <Skeleton className="h-10 w-44 rounded-full" />
         </CardContent>
       </Card>
     );
@@ -260,7 +261,7 @@ export function AnkiExportPanel() {
 
   if (subjectsError) {
     return (
-      <Alert variant="danger">
+      <Alert variant="danger" className="rounded-[22px]">
         <AlertTriangle className="mb-2 h-4 w-4" />
         <AlertTitle>Không tải được danh sách môn học</AlertTitle>
         <AlertDescription className="space-y-3">
@@ -281,7 +282,7 @@ export function AnkiExportPanel() {
 
   if (subjects.length === 0) {
     return (
-      <Card>
+      <Card className="rounded-[24px]">
         <CardContent className="flex flex-col items-center justify-center py-10 text-center">
           <Image
             src="/images/empty-subjects.svg"
@@ -300,7 +301,7 @@ export function AnkiExportPanel() {
           </p>
           <Link
             href="/subjects"
-            className="mt-5 inline-flex h-10 items-center justify-center rounded-md bg-[var(--brand-primary)] px-4 text-sm font-medium text-white transition-colors hover:bg-[var(--brand-primary-hover)]"
+            className="mt-5 inline-flex h-10 items-center justify-center rounded-full bg-[var(--brand-primary)] px-5 text-sm font-medium text-white shadow-[0_6px_16px_-6px_rgba(15,92,98,0.45)] transition-[background-color,transform] duration-150 hover:bg-[var(--brand-primary-hover)] active:scale-[0.98]"
           >
             Tạo môn học ngay
           </Link>
@@ -312,11 +313,13 @@ export function AnkiExportPanel() {
   const sqlSelected = selectedTypes.includes("sql");
 
   return (
-    <Card>
+    <Card className="rounded-[24px]">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <Layers className="h-5 w-5 text-[var(--brand-primary)]" />
-          Xuất gói thẻ Anki (.apkg) trên trình duyệt
+        <CardTitle className="flex items-center gap-2.5">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--bg-surface-muted)] text-[var(--brand-primary)]">
+            <Layers className="h-4 w-4" />
+          </span>
+          <span>Xuất gói thẻ Anki (.apkg) trên trình duyệt</span>
         </CardTitle>
         <CardDescription>
           Đóng gói câu hỏi trắc nghiệm, tự luận Checklist và bài tập SQL thành
@@ -375,11 +378,12 @@ export function AnkiExportPanel() {
                   onClick={() => toggleItemType(option.value)}
                   disabled={exporting}
                   aria-pressed={active}
-                  className={`inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-sm font-medium transition-colors ${
+                  className={cn(
+                    "inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-[background-color,color,transform] duration-150 active:scale-[0.98]",
                     active
-                      ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white"
-                      : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)]"
-                  }`}
+                      ? "bg-[var(--brand-primary)] text-white shadow-[0_6px_14px_-6px_rgba(15,92,98,0.45)]"
+                      : "bg-[var(--bg-surface-muted)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  )}
                 >
                   {option.label}
                 </button>
@@ -388,7 +392,10 @@ export function AnkiExportPanel() {
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface-muted)] px-3 py-2.5">
+        <label
+          htmlFor="anki-only-weak"
+          className="flex cursor-pointer items-center gap-3 rounded-[18px] bg-[var(--bg-surface-muted)] px-4 py-3 text-sm text-[var(--text-primary)]"
+        >
           <input
             id="anki-only-weak"
             type="checkbox"
@@ -397,19 +404,18 @@ export function AnkiExportPanel() {
             disabled={exporting}
             className="h-4 w-4 rounded border-[var(--border-default)] accent-[var(--brand-primary)]"
           />
-          <Label
-            htmlFor="anki-only-weak"
-            className="cursor-pointer text-sm font-normal text-[var(--text-primary)]"
-          >
+          <span>
             Chỉ xuất thẻ yếu (thẻ có số lần quên lapses &gt;= 1)
-          </Label>
-        </div>
+          </span>
+        </label>
 
         {exporting && (
-          <div className="space-y-2 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface-muted)] p-3">
+          <div className="space-y-2 rounded-[18px] bg-[var(--bg-surface-muted)] p-4">
             <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
               <span>{statusMessage ?? "Đang xử lý..."}</span>
-              <span className="font-mono">{progressPct}%</span>
+              <span className="font-mono font-semibold text-[var(--text-primary)] tabular-nums">
+                {progressPct}%
+              </span>
             </div>
             <Progress value={progressPct} max={100} />
           </div>
@@ -429,8 +435,9 @@ export function AnkiExportPanel() {
             <AlertTitle>Đóng gói .apkg thành công</AlertTitle>
             <AlertDescription className="flex flex-wrap items-center gap-2">
               <span>
-                Đã tạo tệp <strong className="font-mono">{successInfo.fileName}</strong> gồm{" "}
-                <strong>{successInfo.totalCards}</strong> thẻ cho bộ bài{" "}
+                Đã tạo tệp{" "}
+                <strong className="font-mono">{successInfo.fileName}</strong>{" "}
+                gồm <strong>{successInfo.totalCards}</strong> thẻ cho bộ bài{" "}
                 <strong>{successInfo.deckName}</strong>.
               </span>
               <Badge variant="success">MathJax Ready</Badge>
@@ -438,7 +445,7 @@ export function AnkiExportPanel() {
           </Alert>
         )}
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3 pt-1">
           <Button
             type="button"
             onClick={() => void handleExport()}

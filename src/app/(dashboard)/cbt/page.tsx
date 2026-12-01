@@ -123,10 +123,10 @@ export default async function CbtLauncherPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <div className="mb-2">
+          <div className="mb-2.5">
             <Link
               href="/quiz"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)] transition-[background-color,color] duration-150 hover:bg-[var(--bg-surface-muted)] hover:text-[var(--text-primary)]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Quay lại Trắc nghiệm
@@ -145,39 +145,45 @@ export default async function CbtLauncherPage() {
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <Card>
-          <CardContent className="flex items-start gap-3 p-4">
-            <Shuffle className="mt-0.5 h-5 w-5 shrink-0 text-[var(--brand-primary)]" />
+          <CardContent className="flex items-start gap-3.5 p-5">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand-primary)]/12 text-[var(--brand-primary)]">
+              <Shuffle className="h-5 w-5" />
+            </span>
             <div>
               <h2 className="text-sm font-semibold text-[var(--text-primary)]">
                 Trộn tối thiểu 2 chương
               </h2>
-              <p className="mt-0.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+              <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
                 Ngăn não bộ đoán công thức theo quán tính vị trí chương học.
               </p>
             </div>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="flex items-start gap-3 p-4">
-            <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[var(--brand-secondary)]" />
+          <CardContent className="flex items-start gap-3.5 p-5">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand-secondary)]/12 text-[var(--brand-secondary)]">
+              <Clock className="h-5 w-5" />
+            </span>
             <div>
               <h2 className="text-sm font-semibold text-[var(--text-primary)]">
                 Toàn màn hình & Bấm giờ
               </h2>
-              <p className="mt-0.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+              <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
                 Ẩn thanh điều hướng chính, hỗ trợ phím tắt 1-4 và mũi tên trái/phải.
               </p>
             </div>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="flex items-start gap-3 p-4">
-            <Brain className="mt-0.5 h-5 w-5 shrink-0 text-[var(--status-warning)]" />
+          <CardContent className="flex items-start gap-3.5 p-5">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--status-warning-bg)] text-[var(--status-warning)]">
+              <Brain className="h-5 w-5" />
+            </span>
             <div>
               <h2 className="text-sm font-semibold text-[var(--text-primary)]">
                 Cập nhật FSRS & Cổng Feynman
               </h2>
-              <p className="mt-0.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+              <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
                 Câu sai lặp lại từ 2 lần trở lên tự động kích hoạt Cổng Feynman.
               </p>
             </div>
@@ -209,18 +215,18 @@ export default async function CbtLauncherPage() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="divide-y divide-[var(--border-default)]">
+            <div className="space-y-2.5">
               {recentInterleaved.map((att) => (
                 <div
                   key={att.id}
-                  className="flex flex-wrap items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0"
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-[18px] border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/45 p-3.5"
                 >
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-sm font-medium text-[var(--text-primary)]">
                       {att.subjectName}
                     </span>
                     {att.completedAt ? (
-                      <Badge variant="success" className="font-mono">
+                      <Badge variant="success" className="font-mono tabular-nums">
                         {att.score !== null
                           ? `${Number(att.score).toFixed(2)} / 10`
                           : "Đã nộp"}{" "}
@@ -233,9 +239,9 @@ export default async function CbtLauncherPage() {
 
                   <Link
                     href={`/cbt/session/${att.id}`}
-                    className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)]"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-3.5 text-xs font-medium text-[var(--text-primary)] transition-[background-color] duration-150 hover:bg-[var(--bg-surface-muted)]"
                   >
-                    <Play className="h-3.5 w-3.5" />
+                    <Play className="h-3.5 w-3.5 text-[var(--brand-primary)]" />
                     {att.completedAt ? "Xem kết quả" : "Quay lại phòng thi"}
                   </Link>
                 </div>

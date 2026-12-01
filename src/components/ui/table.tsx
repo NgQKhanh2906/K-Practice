@@ -6,7 +6,7 @@ export function Table({
   ...props
 }: React.TableHTMLAttributes<HTMLTableElement>) {
   return (
-    <div className="relative w-full overflow-x-auto">
+    <div className="relative w-full overflow-x-auto rounded-[16px]">
       <table
         className={cn("w-full caption-bottom text-sm", className)}
         {...props}
@@ -64,7 +64,7 @@ export function TableRow({
   return (
     <tr
       className={cn(
-        "border-b border-[var(--border-default)] transition-colors hover:bg-[var(--bg-surface-muted)]/60",
+        "border-b border-[var(--border-default)] transition-[background-color] duration-150 hover:bg-[var(--bg-surface-muted)]/70",
         className
       )}
       {...props}
@@ -79,7 +79,7 @@ export function TableHead({
   return (
     <th
       className={cn(
-        "h-10 px-3 text-left align-middle text-xs font-semibold text-[var(--text-secondary)]",
+        "h-10 px-3.5 text-left align-middle text-xs font-semibold text-[var(--text-secondary)]",
         className
       )}
       {...props}
@@ -93,7 +93,7 @@ export function TableCell({
 }: React.TdHTMLAttributes<HTMLTableCellElement>) {
   return (
     <td
-      className={cn("p-3 align-middle text-[var(--text-primary)]", className)}
+      className={cn("p-3.5 align-middle text-[var(--text-primary)]", className)}
       {...props}
     />
   );

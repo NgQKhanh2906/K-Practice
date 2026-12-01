@@ -6,6 +6,7 @@ import {
   Check,
   Eye,
   FileText,
+  Keyboard,
   Save,
   Trash2,
   ZoomIn,
@@ -30,6 +31,7 @@ import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
 
 export interface VerifyStudyItem {
   id: string;
@@ -196,7 +198,9 @@ export function SplitVerifyPanel({
       options.forEach((opt, idx) => {
         const optCheck = validateLatexSyntax(opt);
         if (!optCheck.valid) {
-          errors.push(`Phương án ${String.fromCharCode(65 + idx)}: ${optCheck.errors[0]}`);
+          errors.push(
+            `Phương án ${String.fromCharCode(65 + idx)}: ${optCheck.errors[0]}`
+          );
         }
       });
     }
@@ -207,7 +211,10 @@ export function SplitVerifyPanel({
     return errors;
   }, [explanationText, isMcq, options, questionText]);
 
-  const buildNextContentJson = (): Record<string, unknown> => {
+  const buildNextContentJson = React.useCallback((): Record<
+    string,
+    unknown
+  > => {
     if (isMcq) {
       return {
         ...item.content_json,
@@ -224,72 +231,111 @@ export function SplitVerifyPanel({
       prompt_markdown: questionText,
       model_answer_markdown: explanationText,
     };
-  };
+  }, [
+    correctAnswer,
+    explanationText,
+    isMcq,
+    item.content_json,
+    options,
+    questionText,
+    sourcePage,
+  ]);
 
-  const handleSave = async (approve: boolean) => {
-    setActionError(null);
-    if (!questionText.trim()) {
-      setActionError("Nội dung câu hỏi không được để trống.");
-      return;
-    }
-    if (isMcq && options.some((opt) => !opt.trim())) {
-      setActionError("Vui lòng nhập đủ 4 phương án A, B, C, D trước khi duyệt.");
-      return;
-    }
-    if (approve && latexErrors.length > 0) {
-      setActionError(
-        `Không thể duyệt khi còn lỗi cú pháp LaTeX: ${latexErrors[0]}`
-      );
-      return;
-    }
-
-    setSaving(true);
-    try {
-      const nextContent = buildNextContentJson();
-      const res = await fetch(`/api/study-items/${item.id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          is_verified: approve ? true : item.is_verified,
-          topic_tag: topicTag.trim() || "Chung",
-          difficulty_level: Number(difficultyLevel) || 2,
-          content_json: nextContent,
-        }),
-      });
-
-      const payload = (await res.json()) as {
-        data?: {
-          topic_tag: string;
-          difficulty_level: number;
-          content_json: Record<string, unknown>;
-          is_verified: boolean;
-        };
-        error?: { message?: string };
-      };
-
-      if (!res.ok || !payload.data) {
-        throw new Error(payload.error?.message || "Không thể lưu câu hỏi.");
+  const handleSave = React.useCallback(
+    async (approve: boolean) => {
+      if (saving || deleting) return;
+      setActionError(null);
+      if (!questionText.trim()) {
+        setActionError("Nội dung câu hỏi không được để trống.");
+        return;
+      }
+      if (isMcq && options.some((opt) => !opt.trim())) {
+        setActionError(
+          "Vui lòng nhập đủ 4 phương án A, B, C, D trước khi duyệt."
+        );
+        return;
+      }
+      if (approve && latexErrors.length > 0) {
+        setActionError(
+          `Không thể duyệt khi còn lỗi cú pháp LaTeX: ${latexErrors[0]}`
+        );
+        return;
       }
 
-      if (approve) {
-        onApproved(item.id);
-      } else {
-        onUpdated({
-          ...item,
-          topic_tag: payload.data.topic_tag,
-          difficulty_level: payload.data.difficulty_level,
-          content_json: payload.data.content_json,
-          is_verified: payload.data.is_verified,
+      setSaving(true);
+      try {
+        const nextContent = buildNextContentJson();
+        const res = await fetch(`/api/study-items/${item.id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            is_verified: approve ? true : item.is_verified,
+            topic_tag: topicTag.trim() || "Chung",
+            difficulty_level: Number(difficultyLevel) || 2,
+            content_json: nextContent,
+          }),
         });
+
+        const payload = (await res.json()) as {
+          data?: {
+            topic_tag: string;
+            difficulty_level: number;
+            content_json: Record<string, unknown>;
+            is_verified: boolean;
+          };
+          error?: { message?: string };
+        };
+
+        if (!res.ok || !payload.data) {
+          throw new Error(payload.error?.message || "Không thể lưu câu hỏi.");
+        }
+
+        if (approve) {
+          onApproved(item.id);
+        } else {
+          onUpdated({
+            ...item,
+            topic_tag: payload.data.topic_tag,
+            difficulty_level: payload.data.difficulty_level,
+            content_json: payload.data.content_json,
+            is_verified: payload.data.is_verified,
+          });
+        }
+      } catch (err) {
+        setActionError(
+          err instanceof Error ? err.message : "Lỗi khi cập nhật mục học tập."
+        );
+      } finally {
+        setSaving(false);
       }
-    } catch (err) {
-      setActionError(
-        err instanceof Error ? err.message : "Lỗi khi cập nhật mục học tập."
-      );
-    } finally {
-      setSaving(false);
-    }
-  };
+    },
+    [
+      buildNextContentJson,
+      deleting,
+      difficultyLevel,
+      isMcq,
+      item,
+      latexErrors,
+      onApproved,
+      onUpdated,
+      options,
+      questionText,
+      saving,
+      topicTag,
+    ]
+  );
+
+  // Keyboard shortcut: Ctrl+Enter or Cmd+Enter approves and advances to next item
+  React.useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+        event.preventDefault();
+        void handleSave(true);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [handleSave]);
 
   const handleDelete = async () => {
     setActionError(null);
@@ -319,35 +365,35 @@ export function SplitVerifyPanel({
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-      {/* Left Pane: Source Preview (Ảnh gốc hoặc Văn bản trang nguồn) */}
-      <Card className="flex flex-col">
-        <CardHeader>
+      {/* Left Pane: Source Preview */}
+      <Card className="flex min-w-0 flex-col rounded-[22px]">
+        <CardHeader className="border-b border-[var(--border-default)] bg-[var(--bg-surface-muted)]/45 pb-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
+            <div className="min-w-0">
               <CardTitle className="flex items-center gap-2">
-                <Eye className="h-4 w-4 text-[var(--brand-primary)]" />
+                <Eye className="h-4 w-4 shrink-0 text-[var(--brand-primary)]" />
                 <span>Tài liệu nguồn đối chiếu</span>
               </CardTitle>
-              <CardDescription className="mt-1">
+              <CardDescription className="mt-1 truncate">
                 {item.document_title || "Nguồn tài liệu"}
-                {sourcePage ? ` - Trang ${sourcePage}` : ""}
+                {sourcePage ? ` (Trang ${sourcePage})` : ""}
               </CardDescription>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="outline">{item.subject_name}</Badge>
               <Badge
-                variant={
-                  item.confidence_score < 0.85 ? "warning" : "success"
-                }
+                variant={item.confidence_score < 0.85 ? "warning" : "success"}
+                className="font-mono tabular-nums"
               >
                 Tin cậy {Math.round(item.confidence_score * 100)}%
               </Badge>
             </div>
           </div>
         </CardHeader>
-        <CardContent className="flex-1 space-y-4">
+
+        <CardContent className="flex-1 space-y-4 pt-5">
           {item.source_image_preview_url ? (
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium text-[var(--text-secondary)]">
                   Ảnh chụp gốc
@@ -371,15 +417,15 @@ export function SplitVerifyPanel({
                   )}
                 </Button>
               </div>
-              <div className="max-h-[520px] overflow-auto rounded-md border border-[var(--border-default)] bg-[var(--bg-surface-muted)] p-2">
+              <div className="max-h-[540px] overflow-auto rounded-[18px] border border-[var(--border-default)] bg-[var(--bg-surface-muted)] p-2.5">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={item.source_image_preview_url}
                   alt={item.document_title || "Ảnh trang gốc"}
                   className={
                     zoomedImage
-                      ? "w-[150%] max-w-none rounded"
-                      : "mx-auto max-h-[480px] w-auto max-w-full rounded object-contain"
+                      ? "w-[150%] max-w-none rounded-[12px]"
+                      : "mx-auto max-h-[480px] w-auto max-w-full rounded-[12px] object-contain"
                   }
                 />
               </div>
@@ -394,32 +440,34 @@ export function SplitVerifyPanel({
               {chunks.map((chunk) => (
                 <div
                   key={chunk.id}
-                  className="rounded-md border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/50 p-3.5"
+                  className="rounded-[18px] border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/55 p-4"
                 >
                   <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
-                    <span className="inline-flex items-center gap-1 font-medium">
-                      <FileText className="h-3.5 w-3.5" />
+                    <span className="inline-flex items-center gap-1.5 font-medium">
+                      <FileText className="h-3.5 w-3.5 text-[var(--brand-primary)]" />
                       {chunk.heading_path || "Đoạn nguồn"}
                     </span>
-                    <Badge variant="secondary">Trang {chunk.page_number}</Badge>
+                    <Badge variant="secondary" className="font-mono tabular-nums">
+                      Trang {chunk.page_number}
+                    </Badge>
                   </div>
-                  <div className="overflow-x-auto text-sm leading-relaxed text-[var(--text-primary)]">
+                  <div className="min-w-0 overflow-x-auto text-sm leading-relaxed text-[var(--text-primary)]">
                     <KatexRenderer content={chunk.content} />
                   </div>
                 </div>
               ))}
             </div>
           ) : fallbackExcerpt ? (
-            <div className="rounded-md border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/50 p-3.5">
+            <div className="rounded-[18px] border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/55 p-4">
               <div className="mb-2 text-xs font-medium text-[var(--text-secondary)]">
                 Nội dung trang nguồn đã tiền xử lý
               </div>
-              <div className="max-h-[460px] overflow-auto">
+              <div className="max-h-[480px] min-w-0 overflow-auto">
                 <KatexRenderer content={fallbackExcerpt} />
               </div>
             </div>
           ) : (
-            <div className="rounded-md border border-dashed border-[var(--border-default)] p-6 text-center text-sm text-[var(--text-secondary)]">
+            <div className="rounded-[18px] border border-dashed border-[var(--border-default)] bg-[var(--bg-surface-muted)]/35 p-6 text-center text-sm text-[var(--text-secondary)]">
               Mục này chưa có đoạn trích văn bản hoặc ảnh gốc đính kèm. Bạn có thể kiểm tra trực tiếp nội dung câu hỏi và công thức LaTeX ở khung bên phải.
             </div>
           )}
@@ -427,8 +475,8 @@ export function SplitVerifyPanel({
       </Card>
 
       {/* Right Pane: Edit Form + Real-time KaTeX Preview */}
-      <Card className="flex flex-col">
-        <CardHeader>
+      <Card className="flex min-w-0 flex-col rounded-[22px]">
+        <CardHeader className="border-b border-[var(--border-default)] bg-[var(--bg-surface-muted)]/45 pb-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <CardTitle>Chỉnh sửa & Xem trước KaTeX</CardTitle>
@@ -438,6 +486,7 @@ export function SplitVerifyPanel({
             </div>
             <Badge
               variant={latexErrors.length === 0 ? "success" : "danger"}
+              className="shrink-0"
             >
               {latexErrors.length === 0
                 ? "LaTeX hợp lệ"
@@ -445,7 +494,8 @@ export function SplitVerifyPanel({
             </Badge>
           </div>
         </CardHeader>
-        <CardContent className="space-y-4">
+
+        <CardContent className="space-y-4 pt-5">
           {latexErrors.length > 0 && (
             <Alert variant="danger">
               <AlertDescription className="flex items-start gap-2">
@@ -491,7 +541,9 @@ export function SplitVerifyPanel({
 
           <div className="space-y-1.5">
             <Label htmlFor="verify-question-md">
-              {isMcq ? "Nội dung câu hỏi (Markdown + LaTeX)" : "Đề bài tự luận"}
+              {isMcq
+                ? "Nội dung câu hỏi (Markdown + LaTeX)"
+                : "Đề bài tự luận"}
             </Label>
             <Textarea
               id="verify-question-md"
@@ -509,19 +561,17 @@ export function SplitVerifyPanel({
                 const letter = String.fromCharCode(65 + idx);
                 const isSelected = correctAnswer === idx;
                 return (
-                  <div
-                    key={idx}
-                    className="flex items-center gap-2"
-                  >
+                  <div key={idx} className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => setCorrectAnswer(idx)}
                       aria-label={`Chọn đáp án ${letter}`}
-                      className={
+                      className={cn(
+                        "flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-semibold transition-[background-color,border-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
                         isSelected
-                          ? "flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[var(--status-success)] text-xs font-semibold text-white"
-                          : "flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)]"
-                      }
+                          ? "bg-[var(--status-success)] text-white shadow-sm"
+                          : "border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)]"
+                      )}
                     >
                       {letter}
                     </button>
@@ -555,12 +605,14 @@ export function SplitVerifyPanel({
           </div>
 
           {/* Live KaTeX Preview Box */}
-          <div className="space-y-3 rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/40 p-4">
+          <div className="space-y-3 rounded-[18px] border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/55 p-4">
             <p className="text-xs font-semibold uppercase tracking-wide text-[var(--text-secondary)]">
               Xem trước hiển thị KaTeX thời gian thực
             </p>
-            <div className="rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] p-3">
-              <KatexRenderer content={questionText || "_Chưa có nội dung câu hỏi_"} />
+            <div className="min-w-0 overflow-x-auto rounded-[14px] border border-[var(--border-default)] bg-[var(--bg-surface)] p-3.5">
+              <KatexRenderer
+                content={questionText || "_Chưa có nội dung câu hỏi_"}
+              />
             </div>
 
             {isMcq && (
@@ -571,16 +623,17 @@ export function SplitVerifyPanel({
                   return (
                     <div
                       key={idx}
-                      className={
+                      className={cn(
+                        "flex items-start gap-2.5 rounded-[14px] border px-3.5 py-2.5 text-sm",
                         isCorrect
-                          ? "flex items-start gap-2 rounded-md border border-[var(--status-success)]/50 bg-[var(--status-success-bg)]/40 px-3 py-2 text-sm"
-                          : "flex items-start gap-2 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 py-2 text-sm"
-                      }
+                          ? "border-[var(--status-success)]/50 bg-[var(--status-success-bg)]/45"
+                          : "border-[var(--border-default)] bg-[var(--bg-surface)]"
+                      )}
                     >
                       <span className="mt-0.5 font-mono text-xs font-semibold">
                         {letter}.
                       </span>
-                      <div className="min-w-0 flex-1">
+                      <div className="min-w-0 flex-1 overflow-x-auto">
                         <KatexRenderer content={opt || "..."} />
                       </div>
                     </div>
@@ -590,7 +643,7 @@ export function SplitVerifyPanel({
             )}
 
             {explanationText.trim() && (
-              <div className="rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] p-3">
+              <div className="min-w-0 overflow-x-auto rounded-[14px] border border-[var(--border-default)] bg-[var(--bg-surface)] p-3.5">
                 <p className="mb-1 text-xs font-medium text-[var(--text-secondary)]">
                   {isMcq ? "Giải thích:" : "Đáp án mẫu:"}
                 </p>
@@ -599,7 +652,7 @@ export function SplitVerifyPanel({
             )}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-default)] pt-3">
             <Button
               type="button"
               variant="destructive"
@@ -612,6 +665,10 @@ export function SplitVerifyPanel({
             </Button>
 
             <div className="flex flex-wrap items-center gap-2">
+              <span className="hidden items-center gap-1 rounded-full bg-[var(--bg-surface-muted)] px-2.5 py-1 text-[11px] text-[var(--text-secondary)] sm:inline-flex">
+                <Keyboard className="h-3 w-3" />
+                <span className="font-mono">Ctrl/Cmd + Enter</span> để duyệt
+              </span>
               <Button
                 type="button"
                 variant="outline"

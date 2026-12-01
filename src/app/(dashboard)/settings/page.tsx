@@ -4,6 +4,7 @@ import * as React from "react";
 import {
   AlertTriangle,
   Check,
+  Clock,
   Copy,
   Key,
   RefreshCw,
@@ -115,7 +116,9 @@ export default function SettingsPage() {
 
     const budgetNum = Number(dailyBudget);
     if (!Number.isInteger(budgetNum) || budgetNum < 30 || budgetNum > 960) {
-      setErrorMsg("Quỹ thời gian học mỗi ngày phải là số nguyên từ 30 đến 960 phút.");
+      setErrorMsg(
+        "Quỹ thời gian học mỗi ngày phải là số nguyên từ 30 đến 960 phút."
+      );
       return;
     }
 
@@ -210,7 +213,9 @@ export default function SettingsPage() {
       };
 
       if (!res.ok || !payload.data) {
-        setErrorMsg(payload.error?.message || "Không thể tạo mới MCP Token.");
+        setErrorMsg(
+          payload.error?.message || "Không thể tạo mới MCP Token."
+        );
         return;
       }
 
@@ -236,16 +241,69 @@ export default function SettingsPage() {
     }
   };
 
+  const keySlots = [
+    {
+      slot: "primary" as const,
+      id: "key-primary",
+      label: "Khóa 1: Chính (OCR / RAG / Trích xuất đề)",
+      masked: data?.gemini_keys_masked.primary ?? null,
+      value: primaryKey,
+      onChange: setPrimaryKey,
+    },
+    {
+      slot: "sql" as const,
+      id: "key-sql",
+      label: "Khóa 2: SQL Lab & Gia sư Socratic",
+      masked: data?.gemini_keys_masked.sql ?? null,
+      value: sqlKey,
+      onChange: setSqlKey,
+    },
+    {
+      slot: "backup" as const,
+      id: "key-backup",
+      label: "Khóa 3: Dự phòng khi gặp HTTP 429",
+      masked: data?.gemini_keys_masked.backup ?? null,
+      value: backupKey,
+      onChange: setBackupKey,
+    },
+  ];
+
+  const configuredKeyCount = [
+    data?.gemini_keys_masked.primary,
+    data?.gemini_keys_masked.sql,
+    data?.gemini_keys_masked.backup,
+  ].filter(Boolean).length;
+
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
-          Cài đặt Hệ thống &amp; Khóa API (BYOK)
-        </h1>
-        <p className="mt-1 text-sm text-[var(--text-secondary)]">
-          Quản lý quỹ thời gian học mỗi ngày, tối đa 3 khóa Gemini API Free xoay vòng và Bearer Token cho Google Antigravity MCP.
-        </p>
-      </div>
+    <div className="space-y-5 md:space-y-6">
+      {/* Header Bento Card */}
+      <section className="rounded-[24px] border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-bento-card)] md:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="space-y-1">
+            <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+              Cài đặt Hệ thống &amp; Khóa API (BYOK)
+            </h1>
+            <p className="text-sm text-[var(--text-secondary)]">
+              Quản lý quỹ thời gian học mỗi ngày, tối đa 3 khóa Gemini API Free
+              xoay vòng và Bearer Token cho Google Antigravity MCP.
+            </p>
+          </div>
+
+          {data && (
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge variant="secondary" className="font-mono tabular-nums">
+                {data.daily_budget_mins} phút/ngày
+              </Badge>
+              <Badge
+                variant={configuredKeyCount > 0 ? "success" : "warning"}
+                className="font-mono tabular-nums"
+              >
+                {configuredKeyCount}/3 khóa BYOK
+              </Badge>
+            </div>
+          )}
+        </div>
+      </section>
 
       {errorMsg && (
         <Alert variant="danger">
@@ -280,39 +338,60 @@ export default function SettingsPage() {
       )}
 
       {loading ? (
-        <div className="space-y-4">
-          <Card>
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+          <div className="space-y-5 lg:col-span-2">
+            <Card className="rounded-[24px]">
+              <CardHeader>
+                <Skeleton className="h-5 w-1/3" />
+                <Skeleton className="h-4 w-2/3" />
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <Skeleton className="h-10 w-64 rounded-full" />
+              </CardContent>
+            </Card>
+            <Card className="rounded-[24px]">
+              <CardHeader>
+                <Skeleton className="h-5 w-1/2" />
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <Skeleton className="h-20 w-full" />
+                <Skeleton className="h-20 w-full" />
+              </CardContent>
+            </Card>
+          </div>
+          <Card className="rounded-[24px]">
             <CardHeader>
-              <Skeleton className="h-5 w-1/3" />
-              <Skeleton className="h-4 w-2/3" />
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <Skeleton className="h-10 w-full" />
-              <Skeleton className="h-10 w-full" />
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <Skeleton className="h-5 w-1/3" />
+              <Skeleton className="h-5 w-1/2" />
             </CardHeader>
             <CardContent>
-              <Skeleton className="h-16 w-full" />
+              <Skeleton className="h-24 w-full" />
             </CardContent>
           </Card>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <form onSubmit={handleSaveSettings} className="space-y-6 lg:col-span-2">
-            <Card>
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+          <form
+            onSubmit={handleSaveSettings}
+            className="space-y-5 lg:col-span-2"
+          >
+            <Card className="rounded-[24px]">
               <CardHeader>
-                <CardTitle>Quỹ thời gian học mục tiêu</CardTitle>
+                <CardTitle className="flex items-center gap-2.5">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--bg-surface-muted)] text-[var(--brand-primary)]">
+                    <Clock className="h-4 w-4" />
+                  </span>
+                  <span>Quỹ thời gian học mục tiêu</span>
+                </CardTitle>
                 <CardDescription>
-                  Tổng số phút mỗi ngày dành cho ôn thi (từ 30 đến 960 phút). Hệ thống sẽ chia đều vào các phiên Pomodoro 25 phút.
+                  Tổng số phút mỗi ngày dành cho ôn thi (từ 30 đến 960 phút). Hệ
+                  thống sẽ chia đều vào các phiên Pomodoro 25 phút.
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="max-w-xs space-y-1.5">
-                  <Label htmlFor="daily-budget">Quỹ thời gian / ngày (phút)</Label>
+                <div className="max-w-xs space-y-2 rounded-[18px] bg-[var(--bg-surface-muted)] p-4">
+                  <Label htmlFor="daily-budget">
+                    Quỹ thời gian / ngày (phút)
+                  </Label>
                   <Input
                     id="daily-budget"
                     type="number"
@@ -326,140 +405,64 @@ export default function SettingsPage() {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="rounded-[24px]">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Key className="h-4 w-4 text-[var(--brand-primary)]" />
-                  Đa khóa Gemini API Free (BYOK Rotation)
+                <CardTitle className="flex items-center gap-2.5">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--bg-surface-muted)] text-[var(--brand-primary)]">
+                    <Key className="h-4 w-4" />
+                  </span>
+                  <span>Đa khóa Gemini API Free (BYOK Rotation)</span>
                 </CardTitle>
                 <CardDescription>
-                  Khóa được mã hóa AES-256-GCM trước khi lưu MySQL và không bao giờ hiển thị lại bản rõ. Để trống nếu không muốn thay đổi khóa hiện có.
+                  Khóa được mã hóa AES-256-GCM trước khi lưu MySQL và không bao
+                  giờ hiển thị lại bản rõ. Để trống nếu không muốn thay đổi khóa
+                  hiện có.
                 </CardDescription>
               </CardHeader>
 
-              <CardContent className="space-y-5">
-                {/* Key 1: Primary */}
-                <div className="space-y-2">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <Label htmlFor="key-primary">
-                      Khóa 1 — Chính (OCR / RAG / Trích xuất đề)
-                    </Label>
-                    <div className="flex items-center gap-2">
-                      {data?.gemini_keys_masked.primary ? (
-                        <>
-                          <Badge variant="success" className="font-mono">
-                            {data.gemini_keys_masked.primary}
-                          </Badge>
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="sm"
-                            disabled={saving}
-                            onClick={() => void handleClearKey("primary")}
-                          >
-                            Xóa khóa
-                          </Button>
-                        </>
-                      ) : (
-                        <Badge variant="secondary">Chưa cấu hình</Badge>
-                      )}
+              <CardContent className="space-y-4">
+                {keySlots.map((item) => (
+                  <div
+                    key={item.slot}
+                    className="space-y-2.5 rounded-[18px] bg-[var(--bg-surface-muted)] p-4"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <Label htmlFor={item.id}>{item.label}</Label>
+                      <div className="flex items-center gap-2">
+                        {item.masked ? (
+                          <>
+                            <Badge variant="success" className="font-mono">
+                              {item.masked}
+                            </Badge>
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="sm"
+                              disabled={saving}
+                              onClick={() => void handleClearKey(item.slot)}
+                            >
+                              Xóa khóa
+                            </Button>
+                          </>
+                        ) : (
+                          <Badge variant="secondary">Chưa cấu hình</Badge>
+                        )}
+                      </div>
                     </div>
+                    <Input
+                      id={item.id}
+                      type="password"
+                      autoComplete="off"
+                      placeholder={
+                        item.masked
+                          ? `Đã lưu (${item.masked}) - nhập khóa mới để thay thế`
+                          : "AIzaSy..."
+                      }
+                      value={item.value}
+                      onChange={(e) => item.onChange(e.target.value)}
+                    />
                   </div>
-                  <Input
-                    id="key-primary"
-                    type="password"
-                    autoComplete="off"
-                    placeholder={
-                      data?.gemini_keys_masked.primary
-                        ? `Đã lưu (${data.gemini_keys_masked.primary}) — nhập khóa mới để thay thế`
-                        : "AIzaSy..."
-                    }
-                    value={primaryKey}
-                    onChange={(e) => setPrimaryKey(e.target.value)}
-                  />
-                </div>
-
-                {/* Key 2: SQL */}
-                <div className="space-y-2">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <Label htmlFor="key-sql">
-                      Khóa 2 — SQL Lab &amp; Gia sư Socratic
-                    </Label>
-                    <div className="flex items-center gap-2">
-                      {data?.gemini_keys_masked.sql ? (
-                        <>
-                          <Badge variant="success" className="font-mono">
-                            {data.gemini_keys_masked.sql}
-                          </Badge>
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="sm"
-                            disabled={saving}
-                            onClick={() => void handleClearKey("sql")}
-                          >
-                            Xóa khóa
-                          </Button>
-                        </>
-                      ) : (
-                        <Badge variant="secondary">Chưa cấu hình</Badge>
-                      )}
-                    </div>
-                  </div>
-                  <Input
-                    id="key-sql"
-                    type="password"
-                    autoComplete="off"
-                    placeholder={
-                      data?.gemini_keys_masked.sql
-                        ? `Đã lưu (${data.gemini_keys_masked.sql}) — nhập khóa mới để thay thế`
-                        : "AIzaSy..."
-                    }
-                    value={sqlKey}
-                    onChange={(e) => setSqlKey(e.target.value)}
-                  />
-                </div>
-
-                {/* Key 3: Backup */}
-                <div className="space-y-2">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <Label htmlFor="key-backup">
-                      Khóa 3 — Dự phòng khi gặp HTTP 429
-                    </Label>
-                    <div className="flex items-center gap-2">
-                      {data?.gemini_keys_masked.backup ? (
-                        <>
-                          <Badge variant="success" className="font-mono">
-                            {data.gemini_keys_masked.backup}
-                          </Badge>
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="sm"
-                            disabled={saving}
-                            onClick={() => void handleClearKey("backup")}
-                          >
-                            Xóa khóa
-                          </Button>
-                        </>
-                      ) : (
-                        <Badge variant="secondary">Chưa cấu hình</Badge>
-                      )}
-                    </div>
-                  </div>
-                  <Input
-                    id="key-backup"
-                    type="password"
-                    autoComplete="off"
-                    placeholder={
-                      data?.gemini_keys_masked.backup
-                        ? `Đã lưu (${data.gemini_keys_masked.backup}) — nhập khóa mới để thay thế`
-                        : "AIzaSy..."
-                    }
-                    value={backupKey}
-                    onChange={(e) => setBackupKey(e.target.value)}
-                  />
-                </div>
+                ))}
 
                 <div className="pt-2">
                   <Button type="submit" disabled={saving}>
@@ -472,16 +475,19 @@ export default function SettingsPage() {
           </form>
 
           {/* MCP Token Card */}
-          <div className="space-y-6">
-            <Card>
+          <div className="space-y-5">
+            <Card className="rounded-[24px]">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Terminal className="h-4 w-4 text-[var(--brand-secondary)]" />
-                  Cổng MCP Antigravity
+                <CardTitle className="flex items-center gap-2.5">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--bg-surface-muted)] text-[var(--brand-secondary)]">
+                    <Terminal className="h-4 w-4" />
+                  </span>
+                  <span>Cổng MCP Antigravity</span>
                 </CardTitle>
                 <CardDescription>
-                  Tạo Bearer Token cá nhân để kết nối Google Antigravity vào endpoint{" "}
-                  <code className="rounded bg-[var(--bg-surface-muted)] px-1 py-0.5 text-xs">
+                  Tạo Bearer Token cá nhân để kết nối Google Antigravity vào
+                  endpoint{" "}
+                  <code className="rounded-full bg-[var(--bg-surface-muted)] px-2 py-0.5 text-xs">
                     /api/mcp
                   </code>
                   .
@@ -489,8 +495,10 @@ export default function SettingsPage() {
               </CardHeader>
 
               <CardContent className="space-y-4">
-                <div className="flex items-center justify-between rounded-md bg-[var(--bg-surface-muted)] px-3 py-2 text-sm">
-                  <span className="text-[var(--text-secondary)]">Trạng thái:</span>
+                <div className="flex items-center justify-between rounded-[18px] bg-[var(--bg-surface-muted)] px-4 py-3 text-sm">
+                  <span className="text-[var(--text-secondary)]">
+                    Trạng thái:
+                  </span>
                   {data?.has_mcp_token ? (
                     <Badge variant="success">Đã cấp token</Badge>
                   ) : (
@@ -503,10 +511,11 @@ export default function SettingsPage() {
                     <AlertTitle>Sao chép MCP Token ngay bây giờ</AlertTitle>
                     <AlertDescription className="mt-2 space-y-2">
                       <p className="text-xs">
-                        Hệ thống chỉ lưu mã băm SHA-256 và không thể hiển thị lại token này sau khi bạn rời trang.
+                        Hệ thống chỉ lưu mã băm SHA-256 và không thể hiển thị
+                        lại token này sau khi bạn rời trang.
                       </p>
                       <div className="flex items-center gap-2">
-                        <code className="flex-1 overflow-x-auto rounded bg-[var(--bg-surface)] px-2.5 py-1.5 font-mono text-xs text-[var(--text-primary)]">
+                        <code className="flex-1 overflow-x-auto rounded-full bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-xs text-[var(--text-primary)]">
                           {plainMcpToken}
                         </code>
                         <Button

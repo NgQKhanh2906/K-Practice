@@ -184,7 +184,7 @@ export function SocraticHintDrawer({
 
       if (res.status === 404) {
         setFeynmanFeedback(
-          "Giải thích của bạn đã được ghi nhận. Cổng Feynman (/api/essay/feynman) sẽ kích hoạt đầy đủ ở Giai đoạn 4 — tạm thời mở khóa lời giải cục bộ."
+          "Giải thích của bạn đã được ghi nhận. Cổng Feynman (/api/essay/feynman) tạm thời mở khóa lời giải cục bộ."
         );
         setFeynmanUnlocked(true);
         setShowSolution(true);
@@ -269,10 +269,10 @@ export function SocraticHintDrawer({
               <div
                 key={meta.level}
                 className={cn(
-                  "rounded-md border p-3 transition-colors",
+                  "rounded-[18px] border p-3.5 transition-[background-color,border-color] duration-150",
                   hint
                     ? "border-[var(--status-info)]/40 bg-[var(--status-info-bg)]/35"
-                    : "border-[var(--border-default)] bg-[var(--bg-surface)]"
+                    : "border-[var(--border-default)] bg-[var(--bg-surface-muted)]/35"
                 )}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -368,7 +368,7 @@ export function SocraticHintDrawer({
           {isSolutionUnlocked && showSolution && (
             <div className="mt-3 space-y-3">
               {isFeynmanGateActive ? (
-                <div className="space-y-3 rounded-md border border-[var(--status-warning)]/50 bg-[var(--status-warning-bg)]/40 p-3">
+                <div className="space-y-3 rounded-[18px] border border-[var(--status-warning)]/50 bg-[var(--status-warning-bg)]/40 p-3.5">
                   <div className="flex items-start gap-2">
                     <Brain className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-warning)]" />
                     <div className="space-y-1">
@@ -425,7 +425,7 @@ export function SocraticHintDrawer({
                   )}
                 </div>
               ) : (
-                <div className="space-y-2.5 rounded-md border border-[var(--status-success)]/40 bg-[var(--bg-surface)] p-3">
+                <div className="space-y-2.5 rounded-[18px] border border-[var(--status-success)]/40 bg-[var(--bg-surface)] p-3.5">
                   {feynmanFeedback && (
                     <Alert variant="info">
                       <AlertTitle className="text-xs">
@@ -462,7 +462,7 @@ export function SocraticHintDrawer({
                     </Button>
                   </div>
 
-                  <pre className="overflow-x-auto rounded border border-[var(--border-default)] bg-[var(--bg-editor)] p-3 font-mono text-xs text-[var(--text-primary)]">
+                  <pre className="overflow-x-auto rounded-[14px] border border-[var(--border-default)] bg-[var(--bg-editor)] p-3 font-mono text-xs text-[var(--text-primary)]">
                     {effectiveReferenceSql ||
                       "Chưa có dữ liệu reference_sql cho bài tập này."}
                   </pre>

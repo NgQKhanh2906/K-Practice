@@ -347,7 +347,7 @@ export function ResultDiffTable({
                           </Badge>
                         </td>
                         <td className="px-3 py-2 text-[var(--text-secondary)]">
-                          {item.detail ?? "—"}
+                          {item.detail ?? "-"}
                         </td>
                       </tr>
                     ))}
@@ -368,11 +368,11 @@ export function ResultDiffTable({
                 )}
               </CardTitle>
               {diff.columns_match === false && (
-                <div className="mt-2 grid gap-1 text-xs font-mono sm:grid-cols-2">
-                  <div className="rounded bg-[var(--status-danger-bg)] px-2.5 py-1.5 text-[var(--status-danger)]">
+                <div className="mt-2 grid gap-2 text-xs font-mono sm:grid-cols-2">
+                  <div className="rounded-[14px] bg-[var(--status-danger-bg)] px-3 py-1.5 text-[var(--status-danger)]">
                     Thực tế: [{diff.actual_columns.join(", ") || "trống"}]
                   </div>
-                  <div className="rounded bg-[var(--status-success-bg)] px-2.5 py-1.5 text-[var(--status-success)]">
+                  <div className="rounded-[14px] bg-[var(--status-success-bg)] px-3 py-1.5 text-[var(--status-success)]">
                     Kỳ vọng: [{diff.expected_columns.join(", ") || "trống"}]
                   </div>
                 </div>

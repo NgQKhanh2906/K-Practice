@@ -210,10 +210,17 @@ export default function SqlLabListPage() {
       if (active) setColdStartBanner(true);
     }, 3000);
 
+    const urlTax = new URLSearchParams(window.location.search).get(
+      "taxonomy"
+    ) as SqlTaxonomyTag | null;
+
     fetchSqlLabPayload()
       .then((payload) => {
         if (!active) return;
         applyLoadedPayload(payload);
+        if (urlTax && SQL_TAXONOMY_LIST.some((t) => t.id === urlTax)) {
+          setSelectedTaxonomy(urlTax);
+        }
         setErrorMsg(null);
       })
       .catch((err: unknown) => {
@@ -471,42 +478,42 @@ export default function SqlLabListPage() {
           {/* Completion Summary Strip */}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Card>
-              <CardContent className="p-4">
+              <CardContent className="p-5">
                 <p className="text-xs font-medium text-[var(--text-secondary)]">
                   Tổng bài tập SQL
                 </p>
-                <p className="mt-1 font-mono text-2xl font-bold text-[var(--text-primary)]">
+                <p className="mt-1 font-mono text-2xl font-bold text-[var(--text-primary)] tabular-nums">
                   {completionStats.total}
                 </p>
               </CardContent>
             </Card>
             <Card>
-              <CardContent className="p-4">
+              <CardContent className="p-5">
                 <p className="text-xs font-medium text-[var(--text-secondary)]">
                   Đã hoàn thành (Review)
                 </p>
-                <p className="mt-1 font-mono text-2xl font-bold text-[var(--status-success)]">
+                <p className="mt-1 font-mono text-2xl font-bold text-[var(--status-success)] tabular-nums">
                   {completionStats.completed}
                 </p>
               </CardContent>
             </Card>
             <Card>
-              <CardContent className="p-4">
+              <CardContent className="p-5">
                 <p className="text-xs font-medium text-[var(--text-secondary)]">
                   Đang luyện / Chưa làm
                 </p>
-                <p className="mt-1 font-mono text-2xl font-bold text-[var(--text-primary)]">
+                <p className="mt-1 font-mono text-2xl font-bold text-[var(--text-primary)] tabular-nums">
                   {completionStats.inProgress} / {completionStats.notStarted}
                 </p>
               </CardContent>
             </Card>
             <Card>
-              <CardContent className="space-y-2 p-4">
+              <CardContent className="space-y-2 p-5">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-medium text-[var(--text-secondary)]">
                     Tỷ lệ hoàn thành
                   </span>
-                  <span className="font-mono font-semibold text-[var(--text-primary)]">
+                  <span className="font-mono font-semibold text-[var(--text-primary)] tabular-nums">
                     {completionStats.pct}%
                   </span>
                 </div>
@@ -525,32 +532,39 @@ export default function SqlLabListPage() {
             />
           ) : (
             <>
-              {/* 10 Taxonomy Filter Pills */}
+              {/* 10-Taxonomy Pill Matrix & Mode Filters */}
               <Card>
-                <CardHeader className="border-b border-[var(--border-default)] px-4 py-3">
-                  <CardTitle className="flex items-center gap-2 text-sm">
-                    <Filter className="h-4 w-4 text-[var(--brand-primary)]" />
-                    Bộ lọc 10 nhóm Taxonomy SQL (db-pshit) &amp; Trạng thái
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4 p-4">
-                  <div className="flex flex-wrap gap-2">
+                <CardHeader className="border-b border-[var(--border-default)] px-5 py-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <CardTitle className="flex items-center gap-2 text-sm">
+                      <Filter className="h-4 w-4 text-[var(--brand-primary)]" />
+                      Ma trận 10 nhóm Taxonomy SQL (db-pshit) &amp; Bộ lọc
+                    </CardTitle>
                     <button
                       type="button"
                       onClick={() => setSelectedTaxonomy("all")}
                       className={cn(
-                        "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors",
+                        "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-medium transition-[background-color,border-color,color] duration-150",
                         selectedTaxonomy === "all"
-                          ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white"
-                          : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)]"
+                          ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white shadow-sm"
+                          : "border-[var(--border-default)] bg-[var(--bg-surface-muted)]/60 text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)]"
                       )}
                     >
-                      Tất cả ({items.length})
+                      <span>Tất cả nhóm</span>
+                      <span className="font-mono tabular-nums opacity-85">
+                        ({items.length})
+                      </span>
                     </button>
+                  </div>
+                </CardHeader>
 
+                <CardContent className="space-y-4 p-5">
+                  {/* 10-Taxonomy Pill Matrix (2 cols mobile, 5 cols desktop) */}
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5">
                     {SQL_TAXONOMY_LIST.map((tax) => {
                       const active = selectedTaxonomy === tax.id;
                       const slug = getTaxonomySlug(tax.id);
+                      const count = taxonomyCounts[tax.id] ?? 0;
                       return (
                         <button
                           key={tax.id}
@@ -569,72 +583,104 @@ export default function SqlLabListPage() {
                               : undefined
                           }
                           className={cn(
-                            "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors",
-                            !active &&
-                              "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)]"
+                            "flex items-center justify-between gap-2 rounded-full border px-3 py-2 text-left text-xs font-medium transition-[background-color,border-color,color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
+                            active
+                              ? "shadow-[var(--shadow-bento-card)]"
+                              : "border-[var(--border-default)] bg-[var(--bg-surface-muted)]/40 text-[var(--text-secondary)] hover:border-[var(--border-focus)]/45 hover:bg-[var(--bg-surface-muted)]"
                           )}
                         >
-                          <span className="font-mono">{tax.code}</span>
-                          <span>{tax.name}</span>
-                          <span className="font-mono opacity-75">
-                            ({taxonomyCounts[tax.id] ?? 0})
+                          <span className="flex min-w-0 items-center gap-2">
+                            <span
+                              className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full font-mono text-[10px] font-semibold tabular-nums"
+                              style={{
+                                color: `var(--tax-${slug}-text)`,
+                                backgroundColor: `var(--tax-${slug}-bg)`,
+                              }}
+                            >
+                              {tax.code}
+                            </span>
+                            <span className="truncate">{tax.name}</span>
+                          </span>
+                          <span className="shrink-0 font-mono text-[11px] tabular-nums opacity-80">
+                            {count}
                           </span>
                         </button>
                       );
                     })}
                   </div>
 
-                  {/* Secondary Filters */}
-                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                    <div className="relative">
-                      <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
-                      <Input
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        placeholder="Tìm tên bài, mã bài..."
-                        className="pl-9"
-                        aria-label="Tìm kiếm bài tập SQL"
-                      />
+                  {/* Mode Pills + Secondary Filters */}
+                  <div className="flex flex-col gap-3 border-t border-[var(--border-default)] pt-4 lg:flex-row lg:items-center lg:justify-between">
+                    <div
+                      role="group"
+                      aria-label="Lọc theo chế độ chấm SQL"
+                      className="inline-flex flex-wrap items-center gap-1 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface-muted)] p-1"
+                    >
+                      {(
+                        [
+                          { value: "all", label: "Mọi chế độ" },
+                          { value: "dql", label: "DQL (SELECT)" },
+                          { value: "dml", label: "DML" },
+                          { value: "ddl", label: "DDL" },
+                        ] as const
+                      ).map((modeOpt) => {
+                        const isModeActive = selectedMode === modeOpt.value;
+                        return (
+                          <button
+                            key={modeOpt.value}
+                            type="button"
+                            onClick={() => setSelectedMode(modeOpt.value)}
+                            className={cn(
+                              "rounded-full px-3 py-1 text-xs font-medium transition-[background-color,color,box-shadow] duration-150",
+                              isModeActive
+                                ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-sm"
+                                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                            )}
+                          >
+                            {modeOpt.label}
+                          </button>
+                        );
+                      })}
                     </div>
 
-                    <Select
-                      value={selectedMode}
-                      onChange={(e) =>
-                        setSelectedMode(e.target.value as GradingModeFilter)
-                      }
-                      aria-label="Lọc theo chế độ chấm"
-                    >
-                      <option value="all">Tất cả chế độ (DQL/DML/DDL)</option>
-                      <option value="dql">DQL (SELECT)</option>
-                      <option value="dml">DML (INSERT/UPDATE/DELETE)</option>
-                      <option value="ddl">DDL (CREATE/ALTER TABLE)</option>
-                    </Select>
+                    <div className="grid flex-1 gap-3 sm:grid-cols-3">
+                      <div className="relative">
+                        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
+                        <Input
+                          value={searchQuery}
+                          onChange={(e) => setSearchQuery(e.target.value)}
+                          placeholder="Tìm tên bài, mã bài..."
+                          className="pl-10"
+                          aria-label="Tìm kiếm bài tập SQL"
+                        />
+                      </div>
 
-                    <Select
-                      value={selectedStatus}
-                      onChange={(e) =>
-                        setSelectedStatus(e.target.value as CompletionFilter)
-                      }
-                      aria-label="Lọc theo trạng thái hoàn thành"
-                    >
-                      <option value="all">Tất cả trạng thái</option>
-                      <option value="not_started">Chưa làm</option>
-                      <option value="in_progress">Đang luyện</option>
-                      <option value="completed">Đã hoàn thành</option>
-                    </Select>
+                      <Select
+                        value={selectedStatus}
+                        onChange={(e) =>
+                          setSelectedStatus(e.target.value as CompletionFilter)
+                        }
+                        aria-label="Lọc theo trạng thái hoàn thành"
+                      >
+                        <option value="all">Tất cả trạng thái</option>
+                        <option value="not_started">Chưa làm</option>
+                        <option value="in_progress">Đang luyện</option>
+                        <option value="completed">Đã hoàn thành</option>
+                      </Select>
 
-                    <Select
-                      value={selectedSubjectId}
-                      onChange={(e) => setSelectedSubjectId(e.target.value)}
-                      aria-label="Lọc theo môn học"
-                    >
-                      <option value="all">Tất cả môn học</option>
-                      {subjects.map((subj) => (
-                        <option key={subj.id} value={subj.id}>
-                          {subj.name}
-                        </option>
-                      ))}
-                    </Select>
+                      <Select
+                        value={selectedSubjectId}
+                        onChange={(e) => setSelectedSubjectId(e.target.value)}
+                        aria-label="Lọc theo môn học"
+                      >
+                        <option value="all">Tất cả môn học</option>
+                        {subjects.map((subj) => (
+                          <option key={subj.id} value={subj.id}>
+                            {subj.name}
+                          </option>
+                        ))}
+                      </Select>
+                    </div>
                   </div>
                 </CardContent>
               </Card>
@@ -669,14 +715,14 @@ export default function SqlLabListPage() {
                     return (
                       <Card
                         key={item.id}
-                        className="flex flex-col justify-between transition-colors hover:border-[var(--border-focus)]"
+                        className="flex flex-col justify-between rounded-[22px] transition-[border-color,box-shadow] duration-150 hover:border-[var(--border-focus)]"
                       >
                         <CardHeader className="space-y-2 pb-3">
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <div className="flex flex-wrap items-center gap-1.5">
                               {taxMeta && taxSlug && (
                                 <span
-                                  className="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium"
+                                  className="inline-flex items-center rounded-full px-3 py-0.5 text-xs font-medium"
                                   style={{
                                     color: `var(--tax-${taxSlug}-text)`,
                                     backgroundColor: `var(--tax-${taxSlug}-bg)`,
@@ -723,7 +769,7 @@ export default function SqlLabListPage() {
 
                             <Link
                               href={`/sql-lab/${item.id}`}
-                              className="inline-flex h-8 items-center gap-1.5 rounded-md bg-[var(--brand-primary)] px-3 text-xs font-medium text-white transition-colors hover:bg-[var(--brand-primary-hover)]"
+                              className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[var(--brand-primary)] px-4 text-xs font-medium text-white shadow-sm transition-[background-color] duration-150 hover:bg-[var(--brand-primary-hover)]"
                             >
                               Mở phòng Lab
                               <ArrowRight className="h-3.5 w-3.5" />
@@ -814,7 +860,7 @@ export default function SqlLabListPage() {
             )}
 
             {importResult && (
-              <div className="space-y-2 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/50 p-3 text-xs">
+              <div className="space-y-2 rounded-[18px] border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/50 p-3.5 text-xs">
                 <p className="font-semibold text-[var(--text-primary)]">
                   Kết quả nhập đề: {importResult.imported.length} thành công,{" "}
                   {importResult.failed.length} thất bại
@@ -822,7 +868,7 @@ export default function SqlLabListPage() {
                 {importResult.imported.map((imp) => (
                   <div
                     key={imp.study_item_id}
-                    className="flex items-center justify-between gap-2 rounded bg-[var(--status-success-bg)] px-2.5 py-1.5 text-[var(--status-success)]"
+                    className="flex items-center justify-between gap-2 rounded-[14px] bg-[var(--status-success-bg)] px-3 py-2 text-[var(--status-success)]"
                   >
                     <span className="truncate font-medium">
                       {imp.title} ({imp.taxonomy_tag})
@@ -838,7 +884,7 @@ export default function SqlLabListPage() {
                 {importResult.failed.map((fail, idx) => (
                   <div
                     key={idx}
-                    className="rounded bg-[var(--status-danger-bg)] px-2.5 py-1.5 text-[var(--status-danger)]"
+                    className="rounded-[14px] bg-[var(--status-danger-bg)] px-3 py-2 text-[var(--status-danger)]"
                   >
                     <strong>{fail.filename}:</strong> {fail.error}
                   </div>

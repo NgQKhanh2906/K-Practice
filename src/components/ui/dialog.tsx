@@ -75,7 +75,7 @@ export function DialogContent({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       onClick={(e) => {
@@ -86,7 +86,7 @@ export function DialogContent({
     >
       <div
         className={cn(
-          "relative w-full max-w-lg rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] p-6 text-[var(--text-primary)] shadow-[0_10px_25px_rgba(0,0,0,0.25)]",
+          "relative w-full max-w-lg rounded-[24px] border border-[var(--border-default)] bg-[var(--bg-surface)] p-6 text-[var(--text-primary)] shadow-[var(--shadow-bento-float)]",
           className
         )}
         {...props}
@@ -95,7 +95,7 @@ export function DialogContent({
           type="button"
           aria-label="Đóng hộp thoại"
           onClick={() => ctx.onOpenChange(false)}
-          className="absolute right-4 top-4 rounded-md p-1 text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]"
+          className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-[var(--bg-surface-muted)] text-[var(--text-secondary)] transition-[background-color,color] duration-150 hover:bg-[var(--border-default)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]"
         >
           <X className="h-4 w-4" />
         </button>

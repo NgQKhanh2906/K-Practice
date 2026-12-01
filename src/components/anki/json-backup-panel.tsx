@@ -175,13 +175,15 @@ export function JsonBackupPanel() {
   };
 
   return (
-    <div className="grid gap-6 md:grid-cols-2">
+    <div className="grid gap-5 md:grid-cols-2">
       {/* Backup Card */}
-      <Card>
+      <Card className="rounded-[24px]">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <HardDriveDownload className="h-5 w-5 text-[var(--brand-secondary)]" />
-            Sao lưu toàn bộ dữ liệu (.json)
+          <CardTitle className="flex items-center gap-2.5">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--bg-surface-muted)] text-[var(--brand-secondary)]">
+              <HardDriveDownload className="h-4 w-4" />
+            </span>
+            <span>Sao lưu toàn bộ dữ liệu (.json)</span>
           </CardTitle>
           <CardDescription>
             Tải xuống bản sao lưu ngoại tuyến gồm môn học, tài liệu Markdown
@@ -189,7 +191,7 @@ export function JsonBackupPanel() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="rounded-md border border-[var(--border-default)] bg-[var(--bg-surface-muted)] p-3 text-xs leading-relaxed text-[var(--text-secondary)]">
+          <div className="rounded-[18px] bg-[var(--bg-surface-muted)] p-3.5 text-xs leading-relaxed text-[var(--text-secondary)]">
             Khuyến nghị sao lưu định kỳ mỗi tuần hoặc trước kỳ thi để phòng
             ngừa gián đoạn cơ sở dữ liệu đám mây miễn phí.
           </div>
@@ -223,11 +225,13 @@ export function JsonBackupPanel() {
       </Card>
 
       {/* Restore Card */}
-      <Card>
+      <Card className="rounded-[24px]">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <FileArchive className="h-5 w-5 text-[var(--brand-primary)]" />
-            Khôi phục từ tệp sao lưu (.json)
+          <CardTitle className="flex items-center gap-2.5">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--bg-surface-muted)] text-[var(--brand-primary)]">
+              <FileArchive className="h-4 w-4" />
+            </span>
+            <span>Khôi phục từ tệp sao lưu (.json)</span>
           </CardTitle>
           <CardDescription>
             Nạp lại toàn bộ dữ liệu vào tài khoản hiện tại trong giao dịch MySQL
@@ -235,16 +239,16 @@ export function JsonBackupPanel() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="space-y-2">
+          <div className="space-y-2 rounded-[18px] bg-[var(--bg-surface-muted)] p-3.5">
             <input
               ref={fileInputRef}
               type="file"
               accept=".json,application/json"
               onChange={(e) => void handleFileChange(e)}
-              className="block w-full cursor-pointer rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--text-primary)] file:mr-3 file:rounded-md file:border-0 file:bg-[var(--bg-surface-muted)] file:px-3 file:py-1 file:text-xs file:font-medium file:text-[var(--text-primary)] hover:file:bg-[var(--border-default)]"
+              className="block w-full cursor-pointer rounded-full bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--text-primary)] file:mr-3 file:rounded-full file:border-0 file:bg-[var(--bg-surface-muted)] file:px-3.5 file:py-1 file:text-xs file:font-medium file:text-[var(--text-primary)] hover:file:bg-[var(--border-default)]"
             />
             {selectedFileName && (
-              <p className="text-xs text-[var(--text-secondary)]">
+              <p className="px-1 text-xs text-[var(--text-secondary)]">
                 Đã chọn: <span className="font-mono">{selectedFileName}</span>
               </p>
             )}
@@ -259,8 +263,8 @@ export function JsonBackupPanel() {
           )}
 
           {parsedPayload && (
-            <div className="space-y-3 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface-muted)] p-3">
-              <div className="flex flex-wrap gap-2">
+            <div className="space-y-3 rounded-[18px] bg-[var(--bg-surface-muted)] p-3.5">
+              <div className="flex flex-wrap gap-1.5">
                 <Badge variant="outline">
                   {parsedPayload.subjects.length} môn học
                 </Badge>
@@ -327,7 +331,7 @@ export function JsonBackupPanel() {
             </DialogDescription>
           </DialogHeader>
           {parsedPayload && (
-            <div className="mt-3 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface-muted)] p-3 text-sm text-[var(--text-secondary)]">
+            <div className="mt-3 rounded-[18px] bg-[var(--bg-surface-muted)] p-3.5 text-sm text-[var(--text-secondary)]">
               Sẵn sàng khôi phục{" "}
               <strong className="text-[var(--text-primary)]">
                 {parsedPayload.subjects.length}

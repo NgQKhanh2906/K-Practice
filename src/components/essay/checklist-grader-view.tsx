@@ -367,17 +367,19 @@ export function ChecklistGraderView({
             return (
               <div
                 key={item.checklist_id}
-                className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/35 p-3.5"
+                className="rounded-[20px] border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/45 p-4"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div className="min-w-0 flex-1 space-y-1">
+                  <div className="min-w-0 flex-1 space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-xs font-semibold text-[var(--text-secondary)]">
+                      <span className="rounded-full bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono text-xs font-semibold text-[var(--text-secondary)] tabular-nums">
                         Ý {idx + 1} ({Math.round(item.point_weight * 100)}%)
                       </span>
-                      <Badge variant={meta.variant}>{meta.label}</Badge>
+                      <Badge variant={meta.variant} className="rounded-full">
+                        {meta.label}
+                      </Badge>
                     </div>
-                    <div className="overflow-x-auto text-sm font-medium text-[var(--text-primary)]">
+                    <div className="min-w-0 overflow-x-auto text-sm font-medium text-[var(--text-primary)]">
                       <KatexRenderer content={item.key_concept} />
                     </div>
                   </div>
@@ -395,7 +397,7 @@ export function ChecklistGraderView({
                 </div>
 
                 {item.student_quote && (
-                  <div className="mt-2.5 flex items-start gap-2 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 py-2 text-xs text-[var(--text-primary)]">
+                  <div className="mt-2.5 flex items-start gap-2 rounded-[16px] border border-[var(--border-default)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-xs text-[var(--text-primary)]">
                     <Quote className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--brand-secondary)]" />
                     <p className="italic leading-relaxed">
                       &ldquo;{item.student_quote}&rdquo;
@@ -403,7 +405,7 @@ export function ChecklistGraderView({
                   </div>
                 )}
 
-                <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                <p className="mt-2.5 text-xs leading-relaxed text-[var(--text-secondary)]">
                   {item.comment}
                 </p>
               </div>
@@ -422,7 +424,7 @@ export function ChecklistGraderView({
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="max-h-72 overflow-y-auto overflow-x-auto rounded-md border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/40 p-3 text-sm leading-relaxed text-[var(--text-primary)] whitespace-pre-wrap">
+              <div className="max-h-72 overflow-y-auto overflow-x-auto rounded-[18px] border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/45 p-3.5 text-sm leading-relaxed text-[var(--text-primary)] whitespace-pre-wrap">
                 {studentAnswer}
               </div>
             </CardContent>
@@ -447,7 +449,7 @@ export function ChecklistGraderView({
             </CardHeader>
             <CardContent>
               {isLocked ? (
-                <div className="flex flex-col items-center justify-center rounded-md border border-dashed border-[var(--status-warning)]/60 bg-[var(--status-warning-bg)]/25 px-4 py-8 text-center">
+                <div className="flex flex-col items-center justify-center rounded-[18px] border border-dashed border-[var(--status-warning)]/60 bg-[var(--status-warning-bg)]/25 px-4 py-8 text-center">
                   <Lock className="mb-2 h-6 w-6 text-[var(--status-warning)]" />
                   <p className="text-xs text-[var(--text-secondary)]">
                     Hoàn thành bước tự giải thích Feynman để mở khóa đáp án
@@ -463,7 +465,7 @@ export function ChecklistGraderView({
                   </Button>
                 </div>
               ) : (
-                <div className="max-h-72 overflow-y-auto overflow-x-auto rounded-md border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/40 p-3 text-sm">
+                <div className="max-h-72 overflow-y-auto overflow-x-auto rounded-[18px] border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/45 p-3.5 text-sm">
                   <KatexRenderer content={effectiveModelAnswer ?? ""} />
                 </div>
               )}
@@ -544,17 +546,17 @@ export function ChecklistGraderView({
         </CardContent>
       </Card>
 
-      {/* Citation Dialog */}
+      {/* Glass-Backed Citation Dialog */}
       <Dialog open={citationOpen} onOpenChange={setCitationOpen}>
-        <DialogContent className="max-h-[85vh] max-w-2xl overflow-y-auto">
+        <DialogContent className="max-h-[85vh] max-w-2xl overflow-y-auto border-[var(--border-default)] bg-[var(--bg-glass)] backdrop-blur-xl">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-base">
               <BookMarked className="h-5 w-5 text-[var(--brand-primary)]" />
               Trích dẫn giáo trình gốc
             </DialogTitle>
             <DialogDescription>
-              {citationTarget?.source_document_title ?? "Tài liệu giáo trình"} —{" "}
-              Trang {citationChunk?.page_number ?? citationTarget?.source_page}
+              {citationTarget?.source_document_title ?? "Tài liệu giáo trình"} (
+              Trang {citationChunk?.page_number ?? citationTarget?.source_page})
             </DialogDescription>
           </DialogHeader>
 
@@ -562,7 +564,7 @@ export function ChecklistGraderView({
             {citationLoading ? (
               <div className="space-y-2">
                 <Skeleton className="h-4 w-2/3" />
-                <Skeleton className="h-24 w-full" />
+                <Skeleton className="h-24 w-full rounded-[18px]" />
               </div>
             ) : citationError ? (
               <Alert variant="warning">
@@ -576,7 +578,7 @@ export function ChecklistGraderView({
             ) : citationChunk ? (
               <div className="space-y-2.5">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <Badge variant="info" className="font-mono">
+                  <Badge variant="info" className="font-mono tabular-nums">
                     Trang {citationChunk.page_number}
                   </Badge>
                   {citationChunk.heading_path && (
@@ -588,7 +590,7 @@ export function ChecklistGraderView({
                     ID: {citationChunk.id}
                   </Badge>
                 </div>
-                <div className="overflow-x-auto rounded-md border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/40 p-4 text-sm leading-relaxed">
+                <div className="min-w-0 overflow-x-auto rounded-[18px] border border-[var(--border-default)] bg-[var(--bg-surface)]/85 p-4 text-sm leading-relaxed backdrop-blur-sm">
                   <KatexRenderer content={citationChunk.content} />
                 </div>
               </div>

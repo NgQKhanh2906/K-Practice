@@ -53,7 +53,7 @@ export function QuestionNavigatorGrid({
   return (
     <div
       className={cn(
-        "rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] p-4",
+        "rounded-[22px] border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-bento-card)]",
         className
       )}
     >
@@ -61,7 +61,7 @@ export function QuestionNavigatorGrid({
         <h3 className="text-sm font-semibold text-[var(--text-primary)]">
           Bảng điều hướng câu hỏi
         </h3>
-        <span className="font-mono text-xs text-[var(--text-secondary)] tabular-nums">
+        <span className="rounded-full bg-[var(--bg-surface-muted)] px-2.5 py-0.5 font-mono text-xs font-medium text-[var(--text-secondary)] tabular-nums">
           {answeredCount}/{questions.length}
         </span>
       </div>
@@ -75,7 +75,7 @@ export function QuestionNavigatorGrid({
           const result = resultsByItemId?.[q.study_item_id];
 
           let stateClasses =
-            "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)]";
+            "border-[var(--border-default)] bg-[var(--bg-surface-muted)]/45 text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)]";
 
           if (result) {
             stateClasses = result.is_correct
@@ -94,10 +94,10 @@ export function QuestionNavigatorGrid({
               aria-label={`Câu ${idx + 1}${isAnswered ? ", đã trả lời" : ", chưa làm"}${isFlagged ? ", đã gắn cờ" : ""}`}
               aria-current={isCurrent ? "step" : undefined}
               className={cn(
-                "relative flex h-9 items-center justify-center rounded-md border font-mono text-xs font-semibold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
+                "relative flex h-9 items-center justify-center rounded-full border font-mono text-xs font-semibold tabular-nums transition-[background-color,border-color,color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
                 stateClasses,
                 isCurrent &&
-                  "ring-2 ring-[var(--border-focus)] ring-offset-1 ring-offset-[var(--bg-surface)]"
+                  "ring-2 ring-[var(--border-focus)] ring-offset-2 ring-offset-[var(--bg-surface)]"
               )}
             >
               <span>{idx + 1}</span>
@@ -105,7 +105,7 @@ export function QuestionNavigatorGrid({
                 <Flag
                   aria-hidden="true"
                   className={cn(
-                    "absolute -right-1 -top-1 h-3.5 w-3.5 rounded-full bg-[var(--bg-surface)] p-0.5 text-[var(--status-warning)]",
+                    "absolute -right-1 -top-1 h-3.5 w-3.5 rounded-full bg-[var(--bg-surface)] p-0.5 text-[var(--status-warning)] shadow-sm",
                     isAnswered && !result && "text-[var(--status-warning)]"
                   )}
                 />
@@ -117,23 +117,23 @@ export function QuestionNavigatorGrid({
 
       <div className="mt-4 grid grid-cols-2 gap-2 border-t border-[var(--border-default)] pt-3 text-xs text-[var(--text-secondary)]">
         <div className="flex items-center gap-1.5">
-          <span className="inline-block h-2.5 w-2.5 rounded-sm bg-[var(--brand-primary)]" />
-          <span>Đã chọn ({answeredCount})</span>
+          <span className="inline-block h-2.5 w-2.5 rounded-full bg-[var(--brand-primary)]" />
+          <span className="tabular-nums">Đã chọn ({answeredCount})</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="inline-block h-2.5 w-2.5 rounded-sm border border-[var(--border-default)] bg-[var(--bg-surface)]" />
-          <span>Chưa làm ({unansweredCount})</span>
+          <span className="inline-block h-2.5 w-2.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface-muted)]" />
+          <span className="tabular-nums">Chưa làm ({unansweredCount})</span>
         </div>
         <div className="flex items-center gap-1.5">
           <Flag
             aria-hidden="true"
             className="h-3 w-3 text-[var(--status-warning)]"
           />
-          <span>Gắn cờ ({flaggedCount})</span>
+          <span className="tabular-nums">Gắn cờ ({flaggedCount})</span>
         </div>
         {resultsByItemId && Object.keys(resultsByItemId).length > 0 && (
           <div className="flex items-center gap-1.5">
-            <span className="inline-block h-2.5 w-2.5 rounded-sm bg-[var(--status-success)]" />
+            <span className="inline-block h-2.5 w-2.5 rounded-full bg-[var(--status-success)]" />
             <span>Đã chấm</span>
           </div>
         )}

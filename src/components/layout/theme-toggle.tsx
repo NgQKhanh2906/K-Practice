@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Moon, Sun } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
 const THEME_STORAGE_KEY = "kpractice-theme";
@@ -22,7 +23,7 @@ function getThemeSnapshot(): boolean {
     if (saved === "dark") return true;
     if (saved === "light") return false;
   } catch {
-    // Bỏ qua lỗi đọc localStorage
+    // Bo qua loi doc localStorage
   }
   return document.documentElement.classList.contains("dark");
 }
@@ -31,7 +32,11 @@ function getServerThemeSnapshot(): boolean {
   return false;
 }
 
-export function ThemeToggle() {
+export interface ThemeToggleProps {
+  className?: string;
+}
+
+export function ThemeToggle({ className }: ThemeToggleProps) {
   const isDark = React.useSyncExternalStore(
     subscribeTheme,
     getThemeSnapshot,
@@ -59,7 +64,7 @@ export function ThemeToggle() {
         nextDark ? "dark" : "light"
       );
     } catch {
-      // Bỏ qua lỗi lưu localStorage ở chế độ ẩn danh
+      // Bo qua loi luu localStorage o che do an danh
     }
     window.dispatchEvent(new Event(THEME_EVENT));
   };
@@ -70,6 +75,7 @@ export function ThemeToggle() {
       variant="outline"
       size="icon"
       onClick={toggleTheme}
+      className={cn("rounded-full", className)}
       aria-label={isDark ? "Chuyển sang chế độ Sáng" : "Chuyển sang chế độ Tối"}
       title={isDark ? "Chế độ Sáng (Light Mode)" : "Chế độ Tối (Dark Mode)"}
     >

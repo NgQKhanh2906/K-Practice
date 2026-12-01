@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import {
   AlertTriangle,
   BookOpen,
+  Calendar,
   Check,
   CheckCircle2,
   Clock,
@@ -13,8 +14,10 @@ import {
   EyeOff,
   FileQuestion,
   Filter,
+  History,
   Layers,
   Play,
+  RefreshCw,
   Search,
   Shuffle,
   Target,
@@ -34,6 +37,8 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 
 export type QuizModeOption = "chapter" | "mock" | "weakness" | "interleaved";
@@ -67,6 +72,21 @@ export interface QuizBankItem {
   options: string[];
   correctAnswer: number;
   explanation: string;
+}
+
+interface ExamAttemptHistoryItem {
+  id: string;
+  subject_id: string;
+  subject_name: string;
+  subject_color: string;
+  mode: QuizModeOption;
+  score: number | null;
+  correct_count: number;
+  total_count: number;
+  time_spent_sec: number;
+  started_at: string;
+  completed_at: string | null;
+  href: string;
 }
 
 interface ExamBuilderFormProps {
@@ -108,6 +128,13 @@ const MODE_META: Array<{
   },
 ];
 
+const MODE_LABELS: Record<QuizModeOption, string> = {
+  chapter: "Luyện theo chương",
+  mock: "Đề thi thử",
+  weakness: "Đánh điểm yếu",
+  interleaved: "Interleaved CBT",
+};
+
 const FSRS_STATE_LABELS: Record<FsrsCardState, string> = {
   new: "Thẻ mới",
   learning: "Đang học",
@@ -116,6 +143,28 @@ const FSRS_STATE_LABELS: Record<FsrsCardState, string> = {
 };
 
 const OPTION_LETTERS = ["A", "B", "C", "D", "E", "F"];
+
+function formatDurationClock(totalSec: number): string {
+  const safe = Math.max(0, Math.floor(totalSec));
+  const mins = Math.floor(safe / 60);
+  const secs = safe % 60;
+  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
+
+function formatAttemptDate(iso: string): string {
+  try {
+    return new Date(iso).toLocaleString("vi-VN", {
+      timeZone: "Asia/Ho_Chi_Minh",
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  } catch {
+    return iso;
+  }
+}
 
 export function ExamBuilderForm({
   subjects,
@@ -155,7 +204,6 @@ export function ExamBuilderForm({
   const [coldStartBanner, setColdStartBanner] = React.useState<boolean>(false);
   const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
 
-  // When subject changes, reset selectedTopics to all topics in that subject
   const handleSubjectChange = (nextSubjectId: string) => {
     setSubjectId(nextSubjectId);
     const nextSubj = subjects.find((s) => s.id === nextSubjectId);
@@ -304,7 +352,7 @@ export function ExamBuilderForm({
           {!lockedMode && (
             <Link
               href="/cbt"
-              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/60 px-4 text-xs font-medium text-[var(--text-primary)] transition-[background-color,border-color] duration-150 hover:bg-[var(--bg-surface-muted)]"
             >
               <Shuffle className="h-3.5 w-3.5 text-[var(--brand-primary)]" />
               Mở launcher Interleaved CBT
@@ -332,11 +380,11 @@ export function ExamBuilderForm({
             </Alert>
           )}
 
-          {/* Mode Selection */}
+          {/* Soft Bento Mode Cards */}
           {!lockedMode && (
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               <Label>Chế độ luyện tập / thi</Label>
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {MODE_META.map((item) => {
                   const Icon = item.icon;
                   const active = mode === item.value;
@@ -346,21 +394,23 @@ export function ExamBuilderForm({
                       type="button"
                       onClick={() => handleModeChange(item.value)}
                       className={cn(
-                        "flex flex-col items-start gap-1.5 rounded-lg border p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
+                        "flex flex-col items-start gap-2 rounded-[20px] border p-4 text-left transition-[background-color,border-color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
                         active
-                          ? "border-[var(--brand-primary)] bg-[var(--brand-primary)]/10"
-                          : "border-[var(--border-default)] bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-muted)]"
+                          ? "border-[var(--brand-primary)] bg-[var(--brand-primary)]/10 shadow-[var(--shadow-bento-card)]"
+                          : "border-[var(--border-default)] bg-[var(--bg-surface-muted)]/40 hover:border-[var(--border-focus)]/45 hover:bg-[var(--bg-surface-muted)]/75"
                       )}
                     >
-                      <div className="flex items-center gap-2">
-                        <Icon
+                      <div className="flex items-center gap-2.5">
+                        <span
                           className={cn(
-                            "h-4 w-4",
+                            "flex h-8 w-8 items-center justify-center rounded-full transition-[background-color,color] duration-150",
                             active
-                              ? "text-[var(--brand-primary)]"
-                              : "text-[var(--text-secondary)]"
+                              ? "bg-[var(--brand-primary)] text-white"
+                              : "bg-[var(--bg-surface)] text-[var(--text-secondary)]"
                           )}
-                        />
+                        >
+                          <Icon className="h-4 w-4" />
+                        </span>
                         <span className="text-sm font-semibold text-[var(--text-primary)]">
                           {item.label}
                         </span>
@@ -400,7 +450,11 @@ export function ExamBuilderForm({
 
             <div className="space-y-2">
               <Label htmlFor="quiz-count-input">
-                Số lượng câu hỏi (khả dụng: {availableVerifiedCount})
+                Số lượng câu hỏi (khả dụng:{" "}
+                <span className="font-mono tabular-nums">
+                  {availableVerifiedCount}
+                </span>
+                )
               </Label>
               <div className="flex items-center gap-2">
                 <Input
@@ -412,7 +466,7 @@ export function ExamBuilderForm({
                   onChange={(e) =>
                     setQuestionCount(Math.max(1, Number(e.target.value) || 1))
                   }
-                  className="font-mono"
+                  className="font-mono tabular-nums"
                 />
                 <div className="flex shrink-0 gap-1">
                   {[5, 10, 20].map((preset) => (
@@ -448,7 +502,7 @@ export function ExamBuilderForm({
             </div>
           </div>
 
-          {/* Topic Selection */}
+          {/* Pill Topic Chips */}
           <div className="space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <Label>
@@ -517,24 +571,27 @@ export function ExamBuilderForm({
                       type="button"
                       onClick={() => toggleTopic(topic.tag)}
                       className={cn(
-                        "inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
+                        "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-[background-color,border-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
                         isChecked
-                          ? "border-[var(--brand-primary)] bg-[var(--brand-primary)]/10 text-[var(--text-primary)]"
+                          ? "border-[var(--brand-primary)] bg-[var(--brand-primary)]/12 text-[var(--text-primary)]"
                           : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)]"
                       )}
                     >
                       <span
                         className={cn(
-                          "flex h-4 w-4 items-center justify-center rounded border",
+                          "flex h-4 w-4 items-center justify-center rounded-full border transition-[background-color,border-color] duration-150",
                           isChecked
                             ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white"
                             : "border-[var(--border-default)]"
                         )}
                       >
-                        {isChecked && <Check className="h-3 w-3" />}
+                        {isChecked && <Check className="h-2.5 w-2.5" />}
                       </span>
                       <span>{topic.tag}</span>
-                      <Badge variant="secondary" className="font-mono text-[11px]">
+                      <Badge
+                        variant="secondary"
+                        className="font-mono text-[11px] tabular-nums"
+                      >
                         {topic.verifiedCount}
                       </Badge>
                     </button>
@@ -560,7 +617,7 @@ export function ExamBuilderForm({
 
           {/* Options & Submit */}
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-default)] pt-4">
-            <label className="flex cursor-pointer items-center gap-2 text-sm text-[var(--text-primary)]">
+            <label className="flex cursor-pointer items-center gap-2.5 text-sm text-[var(--text-primary)]">
               <input
                 type="checkbox"
                 checked={shuffleOptions}
@@ -589,6 +646,212 @@ export function ExamBuilderForm({
         </form>
       </CardContent>
     </Card>
+  );
+}
+
+export function QuizStudioTabs({
+  subjects,
+  defaultMode = "chapter",
+}: {
+  subjects: BuilderSubjectOption[];
+  defaultMode?: QuizModeOption;
+}) {
+  const [activeTab, setActiveTab] = React.useState<"builder" | "history">(
+    "builder"
+  );
+  const [attempts, setAttempts] = React.useState<ExamAttemptHistoryItem[]>([]);
+  const [historyLoading, setHistoryLoading] = React.useState<boolean>(false);
+  const [historyError, setHistoryError] = React.useState<string | null>(null);
+  const [hasLoadedHistory, setHasLoadedHistory] = React.useState<boolean>(false);
+
+  const loadHistory = React.useCallback(async () => {
+    setHistoryLoading(true);
+    setHistoryError(null);
+    try {
+      const res = await fetch("/api/exam-attempts?limit=20", {
+        cache: "no-store",
+      });
+      const json = (await res.json()) as {
+        data?: ExamAttemptHistoryItem[];
+        error?: { message?: string };
+      };
+      if (!res.ok || !Array.isArray(json.data)) {
+        throw new Error(
+          json.error?.message || "Không tải được lịch sử làm bài."
+        );
+      }
+      setAttempts(json.data);
+      setHasLoadedHistory(true);
+    } catch (err) {
+      setHistoryError(
+        err instanceof Error
+          ? err.message
+          : "Lỗi kết nối khi tải lịch sử làm bài."
+      );
+    } finally {
+      setHistoryLoading(false);
+    }
+  }, []);
+
+  const handleTabChange = (val: string) => {
+    const nextTab = val as "builder" | "history";
+    setActiveTab(nextTab);
+    if (nextTab === "history" && !hasLoadedHistory && !historyLoading) {
+      void loadHistory();
+    }
+  };
+
+  return (
+    <Tabs value={activeTab} onValueChange={handleTabChange}>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <TabsList>
+          <TabsTrigger value="builder" className="gap-1.5">
+            <FileQuestion className="h-3.5 w-3.5" />
+            <span>Tạo đề thi</span>
+          </TabsTrigger>
+          <TabsTrigger value="history" className="gap-1.5">
+            <History className="h-3.5 w-3.5" />
+            <span>Lịch sử làm bài</span>
+          </TabsTrigger>
+        </TabsList>
+      </div>
+
+      <TabsContent value="builder">
+        <ExamBuilderForm subjects={subjects} defaultMode={defaultMode} />
+      </TabsContent>
+
+      <TabsContent value="history">
+        <Card>
+          <CardHeader>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <CardTitle className="flex items-center gap-2 text-lg">
+                  <History className="h-5 w-5 text-[var(--brand-primary)]" />
+                  Lịch sử làm bài gần đây (20 phiên)
+                </CardTitle>
+                <CardDescription className="mt-1">
+                  Xem lại điểm số, thời gian hoàn thành và mở lại từng phiên thi để đối chiếu đáp án.
+                </CardDescription>
+              </div>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => void loadHistory()}
+                disabled={historyLoading}
+              >
+                <RefreshCw
+                  className={cn(
+                    "h-3.5 w-3.5",
+                    historyLoading && "animate-spin"
+                  )}
+                />
+                <span>Làm mới</span>
+              </Button>
+            </div>
+          </CardHeader>
+
+          <CardContent>
+            {historyLoading && !hasLoadedHistory ? (
+              <div className="space-y-3">
+                {[1, 2, 3].map((row) => (
+                  <Skeleton key={row} className="h-16 w-full rounded-[18px]" />
+                ))}
+              </div>
+            ) : historyError ? (
+              <Alert variant="danger">
+                <AlertTitle className="flex items-center gap-2">
+                  <AlertTriangle className="h-4 w-4" />
+                  <span>Không thể tải lịch sử làm bài</span>
+                </AlertTitle>
+                <AlertDescription className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                  <span>{historyError}</span>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => void loadHistory()}
+                  >
+                    <RefreshCw className="h-3.5 w-3.5" />
+                    <span>Thử lại</span>
+                  </Button>
+                </AlertDescription>
+              </Alert>
+            ) : attempts.length === 0 ? (
+              <EmptyState
+                icon={<History className="h-6 w-6" />}
+                title="Chưa có phiên làm bài nào"
+                description="Hãy chọn chế độ luyện tập ở tab Tạo đề thi để bắt đầu phiên làm bài đầu tiên."
+                actionLabel="Tạo đề thi ngay"
+                onAction={() => setActiveTab("builder")}
+              />
+            ) : (
+              <div className="space-y-2.5">
+                {attempts.map((att) => (
+                  <div
+                    key={att.id}
+                    className="flex flex-col gap-3 rounded-[20px] border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/45 p-4 transition-[border-color,background-color] duration-150 hover:border-[var(--border-focus)]/45 sm:flex-row sm:items-center sm:justify-between"
+                  >
+                    <div className="min-w-0 space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          className="h-2.5 w-2.5 shrink-0 rounded-full"
+                          style={{ backgroundColor: att.subject_color }}
+                        />
+                        <span className="truncate text-sm font-semibold text-[var(--text-primary)]">
+                          {att.subject_name}
+                        </span>
+                        <Badge variant="outline">
+                          {MODE_LABELS[att.mode] ?? att.mode}
+                        </Badge>
+                        {att.completed_at ? (
+                          <Badge
+                            variant={
+                              att.score !== null && att.score >= 7
+                                ? "success"
+                                : "warning"
+                            }
+                            className="font-mono tabular-nums"
+                          >
+                            {att.score !== null
+                              ? `${att.score.toFixed(2)} / 10`
+                              : "Đã nộp"}{" "}
+                            ({att.correct_count}/{att.total_count})
+                          </Badge>
+                        ) : (
+                          <Badge variant="warning">Đang làm dở</Badge>
+                        )}
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--text-secondary)]">
+                        <span className="inline-flex items-center gap-1 font-mono tabular-nums">
+                          <Clock className="h-3.5 w-3.5 text-[var(--text-muted)]" />
+                          {formatDurationClock(att.time_spent_sec)}
+                        </span>
+                        <span className="inline-flex items-center gap-1 font-mono tabular-nums">
+                          <Calendar className="h-3.5 w-3.5 text-[var(--text-muted)]" />
+                          {formatAttemptDate(att.completed_at ?? att.started_at)}
+                        </span>
+                      </div>
+                    </div>
+
+                    <Link
+                      href={`/cbt/session/${att.id}`}
+                      className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 text-xs font-medium text-[var(--text-primary)] transition-[background-color,border-color] duration-150 hover:bg-[var(--bg-surface-muted)]"
+                    >
+                      <Play className="h-3.5 w-3.5 text-[var(--brand-primary)]" />
+                      <span>
+                        {att.completed_at ? "Xem lại bài làm" : "Tiếp tục làm"}
+                      </span>
+                    </Link>
+                  </div>
+                ))}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      </TabsContent>
+    </Tabs>
   );
 }
 
@@ -664,8 +927,11 @@ export function QuizBankBrowser({ subjects, items }: QuizBankBrowserProps) {
           <div>
             <CardTitle className="flex items-center gap-2 text-lg">
               <Layers className="h-5 w-5 text-[var(--brand-secondary)]" />
-              Ngân hàng câu hỏi Trắc nghiệm ({filteredItems.length}/
-              {items.length})
+              Ngân hàng câu hỏi Trắc nghiệm (
+              <span className="font-mono tabular-nums">
+                {filteredItems.length}/{items.length}
+              </span>
+              )
             </CardTitle>
             <CardDescription className="mt-1">
               Lọc theo môn học, chủ đề, trạng thái hậu kiểm và trạng thái trí
@@ -674,7 +940,7 @@ export function QuizBankBrowser({ subjects, items }: QuizBankBrowserProps) {
           </div>
           <Link
             href="/verify"
-            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)]"
+            className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-3.5 text-xs font-medium text-[var(--text-primary)] transition-[background-color] duration-150 hover:bg-[var(--bg-surface-muted)]"
           >
             <CheckCircle2 className="h-3.5 w-3.5 text-[var(--status-success)]" />
             Duyệt câu chờ hậu kiểm
@@ -684,17 +950,17 @@ export function QuizBankBrowser({ subjects, items }: QuizBankBrowserProps) {
 
       <CardContent className="space-y-4">
         {/* Filter Bar */}
-        <div className="grid grid-cols-1 gap-3 rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/60 p-3 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-1 gap-3 rounded-[20px] border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/60 p-3.5 sm:grid-cols-2 lg:grid-cols-5">
           <div className="relative">
             <Search
               aria-hidden="true"
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
             />
             <Input
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Tìm nội dung câu hỏi..."
-              className="pl-9"
+              className="pl-10"
               aria-label="Tìm nội dung câu hỏi"
             />
           </div>
@@ -767,13 +1033,11 @@ export function QuizBankBrowser({ subjects, items }: QuizBankBrowserProps) {
               return (
                 <div
                   key={item.id}
-                  className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] p-4"
+                  className="rounded-[20px] border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/30 p-4 transition-[border-color] duration-150 hover:border-[var(--border-focus)]/40"
                 >
                   <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span
-                        className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-default)] px-2 py-0.5 text-xs font-medium text-[var(--text-primary)]"
-                      >
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 py-0.5 text-xs font-medium text-[var(--text-primary)]">
                         <span
                           className="h-2 w-2 rounded-full"
                           style={{ backgroundColor: item.subjectColor }}
@@ -829,10 +1093,10 @@ export function QuizBankBrowser({ subjects, items }: QuizBankBrowserProps) {
                             <div
                               key={`${item.id}_opt_${idx}`}
                               className={cn(
-                                "flex items-start gap-2 rounded-md border p-2.5 text-xs",
+                                "flex items-start gap-2 rounded-[16px] border p-3 text-xs",
                                 isCorrect
                                   ? "border-[var(--status-success)] bg-[var(--status-success-bg)]/50"
-                                  : "border-[var(--border-default)] bg-[var(--bg-surface-muted)]/40"
+                                  : "border-[var(--border-default)] bg-[var(--bg-surface)]"
                               )}
                             >
                               <span className="font-mono font-semibold text-[var(--text-primary)]">
@@ -846,7 +1110,7 @@ export function QuizBankBrowser({ subjects, items }: QuizBankBrowserProps) {
                         })}
                       </div>
                       {item.explanation && (
-                        <div className="min-w-0 overflow-x-auto rounded-md bg-[var(--bg-surface-muted)] p-3 text-xs text-[var(--text-secondary)]">
+                        <div className="min-w-0 overflow-x-auto rounded-[16px] bg-[var(--bg-surface)] p-3 text-xs text-[var(--text-secondary)]">
                           <span className="font-semibold text-[var(--text-primary)]">
                             Giải thích:{" "}
                           </span>
