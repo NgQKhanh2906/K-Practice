@@ -9,11 +9,11 @@ Tài liệu này dùng để theo dõi trạng thái triển khai từng Task tr
 | Giai đoạn | Phạm vi Task | Tổng số Task | Đã hoàn thành | Tiến độ |
 | :--- | :--- | :---: | :---: | :---: |
 | Giai đoạn 1: Khung lõi, MySQL 8.0, Auth, Planner & FSRS | `TASK-01` – `TASK-06` | 6 | 6 | 100% |
-| Giai đoạn 2: Số hóa, Hậu kiểm, KaTeX & CBT | `TASK-07` – `TASK-11` | 5 | 0 | 0% |
+| Giai đoạn 2: Số hóa, Hậu kiểm, KaTeX & CBT | `TASK-07` – `TASK-11` | 5 | 5 | 100% |
 | Giai đoạn 3: Phòng Lab SQL chuẩn DBLab PTIT | `TASK-12` – `TASK-16` | 5 | 0 | 0% |
 | Giai đoạn 4: Tự luận RAG, Feynman & MCP Server | `TASK-17` – `TASK-20` | 4 | 0 | 0% |
 | Giai đoạn 5: Anki `.apkg`, CI/CD & Deploy 0 đồng | `TASK-21` – `TASK-25` | 5 | 0 | 0% |
-| **Tổng cộng toàn dự án** | **`TASK-01` – `TASK-25`** | **25** | **6** | **24%** |
+| **Tổng cộng toàn dự án** | **`TASK-01` – `TASK-25`** | **25** | **11** | **44%** |
 
 ---
 
@@ -29,11 +29,11 @@ Quy ước trạng thái: `TODO` | `IN_PROGRESS` | `DONE`
 | `TASK-04` | Phase 1 | Xây dựng AppShell Layout & CRUD Quản lý Môn học (`/subjects`) | `DONE` | 2026-12-01 | `AppShell`/`SidebarNav` 9 mục + Dark/Light toggle + `/api/subjects` & `src/lib/subjects/helpers.ts` + `/subjects` |
 | `TASK-05` | Phase 1 | Thuật toán Chia lịch Động Đa môn, Backlog Recovery & Dashboard Pomodoro | `DONE` | 2026-12-01 | `scheduler.ts` Largest Remainder + 3 Recovery modes + Web Audio Pomodoro; `scheduler.test.ts` 6/6 pass; `/dashboard` |
 | `TASK-06` | Phase 1 | Tích hợp `ts-fsrs` Engine, Hàng đợi Học/Ôn & Nhật ký Bất biến `review_logs` | `DONE` | 2026-12-01 | `fsrs-engine.ts` (retention 0.90->0.95 trong 14 ngày cuối, đẩy giờ ngủ 22:00-07:59 -> 08:00 UTC+7); `fsrs-engine.test.ts` 5/5 pass |
-| `TASK-07` | Phase 2 | Gemini Free Key Rotator, Cooldown Queue & Zod Schemas | `TODO` | — | Xử lý tự động backoff & xoay khóa khi HTTP 429 |
-| `TASK-08` | Phase 2 | Bộ Tiền xử lý Zero-Token (`.docx` OMML, `pdfjs-dist`), Storage Free & Google Picker | `TODO` | — | Dùng UploadThing/Supabase Free không thẻ |
-| `TASK-09` | Phase 2 | Pipeline Ingestion theo Lô (`/api/documents/[id]/process`) & Theo dõi Tiến trình | `TODO` | — | Chia lô 12 trang, hỗ trợ resume khi `paused_rate_limit` |
-| `TASK-10` | Phase 2 | Màn hình Hậu kiểm Split-View (`/verify`) & Trình dựng `KatexRenderer` | `TODO` | — | Gắn cờ câu `confidence_score < 0.85` |
-| `TASK-11` | Phase 2 | Ngân hàng Trắc nghiệm, Bộ tạo đề & Phòng thi Interleaved CBT Mode | `TODO` | — | Giao diện toàn màn hình, lưu nháp `localStorage` |
+| `TASK-07` | Phase 2 | Gemini Free Key Rotator, Cooldown Queue & Zod Schemas | `DONE` | 2026-12-01 | `key-manager.ts` (BYOK + rotation + 429 backoff), `schemas.ts`, `prompts.ts`; `key-manager.test.ts` 5/5 pass |
+| `TASK-08` | Phase 2 | Bộ Tiền xử lý Zero-Token (`.docx` OMML, `pdfjs-dist`), Storage Free & Google Picker | `DONE` | 2026-12-01 | `docx-parser.ts`, `pdf-parser.ts` (80 chars/page), `storage.ts`, `/api/documents` (409 dedup + Google Drive); `parsers.test.ts` 11/11 pass |
+| `TASK-09` | Phase 2 | Pipeline Ingestion theo Lô (`/api/documents/[id]/process`) & Theo dõi Tiến trình | `DONE` | 2026-12-01 | Xử lý lô 12 trang có cooldown, `paused_rate_limit` resume, `GET /api/documents/[id]/chunks`, `/ingest` |
+| `TASK-10` | Phase 2 | Màn hình Hậu kiểm Split-View (`/verify`) & Trình dựng `KatexRenderer` | `DONE` | 2026-12-01 | `KatexRenderer` + ErrorBoundary + `validateLatexSyntax`, Split-View `/verify`, `/api/study-items` & `[id]` |
+| `TASK-11` | Phase 2 | Ngân hàng Trắc nghiệm, Bộ tạo đề & Phòng thi Interleaved CBT Mode | `DONE` | 2026-12-01 | `/api/quiz/generate` & `/submit` (4 modes + leech `feynman_locked`), `/quiz`, `/cbt`, `/cbt/session/[id]` full-screen + `localStorage` |
 | `TASK-12` | Phase 3 | SQL Pre-Execution Guard & Sandbox Runner (`sbx_<uuid>`) trên MySQL 8.0 | `TODO` | — | Luôn `DROP DATABASE` trong khối `finally` |
 | `TASK-13` | Phase 3 | SQL Comparator Engine Đủ 3 Chế độ (DQL / DML / DDL) & Route `/run`, `/judge` | `TODO` | — | Kiểm chứng đủ 3 bài Seed `db-pshit` |
 | `TASK-14` | Phase 3 | Import Đề `.html` DBLab PTIT & AI Sinh Kịch bản Sandbox Tự Kiểm Chứng | `TODO` | — | Gán 10 nhóm Taxonomy chuẩn `db-pshit` |
