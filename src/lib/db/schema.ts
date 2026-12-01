@@ -1,0 +1,537 @@
+import { sql } from "drizzle-orm";
+import {
+  boolean,
+  char,
+  date,
+  datetime,
+  decimal,
+  double,
+  index,
+  int,
+  json,
+  longtext,
+  mysqlEnum,
+  mysqlTable,
+  text,
+  tinyint,
+  uniqueIndex,
+  varchar,
+} from "drizzle-orm/mysql-core";
+
+// ==========================================
+// 1. Exported JSON Payload & Domain Types
+// ==========================================
+
+export type SqlTaxonomyTag =
+  | "01_modification"
+  | "02_aggregation"
+  | "03_grouping_having"
+  | "04_pivoting"
+  | "05_set_operations"
+  | "06_relational_division"
+  | "07_complex_join"
+  | "08_filtering"
+  | "09_retrieval"
+  | "10_complex";
+
+export interface McqContent {
+  question_markdown: string;
+  options: string[];
+  correct_answer: number;
+  explanation: string;
+  source_page?: number | null;
+}
+
+export interface RubricChecklistItem {
+  id: string;
+  key_concept: string;
+  point_weight: number;
+  source_chunk_id: string;
+  source_page: number;
+}
+
+export interface EssayContent {
+  prompt_markdown: string;
+  model_answer_markdown: string;
+  rubric_checklist: RubricChecklistItem[];
+}
+
+export interface DdlAssertions {
+  expected_tables: string[];
+  valid_inserts: string[];
+  invalid_inserts_must_fail: string[];
+}
+
+export interface ParsonsBlock {
+  id: string;
+  code: string;
+  order_index: number | null;
+  is_distractor: boolean;
+}
+
+export interface SqlContent {
+  title: string;
+  prompt_markdown: string;
+  grading_mode: "dql" | "dml" | "ddl";
+  check_order: boolean;
+  strict_column_names: boolean;
+  target_tables: string[];
+  setup_ddl_sql: string;
+  seed_dml_sql: string;
+  ddl_assertions: DdlAssertions | null;
+  reference_sql: string;
+  faded_template: string;
+  parsons_blocks: ParsonsBlock[];
+  explanation: string;
+  sandbox_verified?: boolean;
+}
+
+export type StudyItemContent = McqContent | EssayContent | SqlContent;
+
+export interface PomodoroBlock {
+  label: string;
+  minutes: number;
+  focus_task: string;
+  done: boolean;
+}
+
+export interface AllocationItem {
+  subject_id: string;
+  subject_name: string;
+  days_left: number;
+  effective_days: number;
+  target_retention: number;
+  allocated_mins: number;
+  completed_mins: number;
+  pomodoro_blocks: PomodoroBlock[];
+}
+
+export interface EssayChecklistFeedbackItem {
+  checklist_id: string;
+  status: "full" | "partial" | "missing";
+  student_quote: string;
+  comment: string;
+}
+
+export interface AiFeedbackJson {
+  feedback_type: "essay_checklist" | "sql_diff" | "feynman";
+  total_score_pct?: number;
+  items?: EssayChecklistFeedbackItem[];
+  verdict?: string;
+  summary?: string;
+}
+
+// ==========================================
+// 2. Auth Tables (Better Auth + K-Practice)
+// ==========================================
+
+export const users = mysqlTable("users", {
+  id: varchar("id", { length: 36 }).primaryKey(),
+  name: varchar("name", { length: 120 }).notNull(),
+  email: varchar("email", { length: 255 }).notNull().unique(),
+  emailVerified: boolean("email_verified").notNull().default(false),
+  image: varchar("image", { length: 500 }),
+  dailyBudgetMins: int("daily_budget_mins", { unsigned: true })
+    .notNull()
+    .default(240),
+  encryptedGeminiKeys: text("encrypted_gemini_keys"),
+  mcpTokenHash: varchar("mcp_token_hash", { length: 128 }),
+  createdAt: datetime("created_at", { fsp: 3 })
+    .notNull()
+    .default(sql`CURRENT_TIMESTAMP(3)`),
+  updatedAt: datetime("updated_at", { fsp: 3 })
+    .notNull()
+    .default(sql`CURRENT_TIMESTAMP(3)`),
+});
+
+export const sessions = mysqlTable("sessions", {
+  id: varchar("id", { length: 36 }).primaryKey(),
+  userId: varchar("user_id", { length: 36 })
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  token: varchar("token", { length: 255 }).notNull().unique(),
+  expiresAt: datetime("expires_at", { fsp: 3 }).notNull(),
+  ipAddress: varchar("ip_address", { length: 64 }),
+  userAgent: varchar("user_agent", { length: 500 }),
+  createdAt: datetime("created_at", { fsp: 3 })
+    .notNull()
+    .default(sql`CURRENT_TIMESTAMP(3)`),
+  updatedAt: datetime("updated_at", { fsp: 3 })
+    .notNull()
+    .default(sql`CURRENT_TIMESTAMP(3)`),
+});
+
+export const accounts = mysqlTable("accounts", {
+  id: varchar("id", { length: 36 }).primaryKey(),
+  userId: varchar("user_id", { length: 36 })
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  accountId: varchar("account_id", { length: 255 }).notNull(),
+  providerId: varchar("provider_id", { length: 50 }).notNull(),
+  accessToken: text("access_token"),
+  refreshToken: text("refresh_token"),
+  idToken: text("id_token"),
+  accessTokenExpiresAt: datetime("access_token_expires_at", { fsp: 3 }),
+  refreshTokenExpiresAt: datetime("refresh_token_expires_at", { fsp: 3 }),
+  scope: varchar("scope", { length: 500 }),
+  password: varchar("password", { length: 255 }),
+  createdAt: datetime("created_at", { fsp: 3 })
+    .notNull()
+    .default(sql`CURRENT_TIMESTAMP(3)`),
+  updatedAt: datetime("updated_at", { fsp: 3 })
+    .notNull()
+    .default(sql`CURRENT_TIMESTAMP(3)`),
+});
+
+export const verifications = mysqlTable("verifications", {
+  id: varchar("id", { length: 36 }).primaryKey(),
+  identifier: varchar("identifier", { length: 255 }).notNull(),
+  value: text("value").notNull(),
+  expiresAt: datetime("expires_at", { fsp: 3 }).notNull(),
+  createdAt: datetime("created_at", { fsp: 3 })
+    .notNull()
+    .default(sql`CURRENT_TIMESTAMP(3)`),
+  updatedAt: datetime("updated_at", { fsp: 3 })
+    .notNull()
+    .default(sql`CURRENT_TIMESTAMP(3)`),
+});
+
+// ==========================================
+// 3. Core Business Tables (8 Tables)
+// ==========================================
+
+export const subjects = mysqlTable("subjects", {
+  id: varchar("id", { length: 36 }).primaryKey(),
+  userId: varchar("user_id", { length: 36 })
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  name: varchar("name", { length: 160 }).notNull(),
+  code: varchar("code", { length: 32 }),
+  examDate: date("exam_date", { mode: "string" }).notNull(),
+  bufferDays: tinyint("buffer_days", { unsigned: true }).notNull().default(2),
+  severityWeight: decimal("severity_weight", { precision: 3, scale: 2 })
+    .notNull()
+    .default("1.00"),
+  dailyUnitMinutes: tinyint("daily_unit_minutes", { unsigned: true })
+    .notNull()
+    .default(3),
+  targetRetention: decimal("target_retention", { precision: 3, scale: 2 })
+    .notNull()
+    .default("0.90"),
+  masteryScore: decimal("mastery_score", { precision: 4, scale: 3 })
+    .notNull()
+    .default("0.000"),
+  color: varchar("color", { length: 7 }).notNull().default("#2563EB"),
+  createdAt: datetime("created_at", { fsp: 3 })
+    .notNull()
+    .default(sql`CURRENT_TIMESTAMP(3)`),
+  updatedAt: datetime("updated_at", { fsp: 3 })
+    .notNull()
+    .default(sql`CURRENT_TIMESTAMP(3)`),
+});
+
+export const documents = mysqlTable(
+  "documents",
+  {
+    id: varchar("id", { length: 36 }).primaryKey(),
+    userId: varchar("user_id", { length: 36 })
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    subjectId: varchar("subject_id", { length: 36 })
+      .notNull()
+      .references(() => subjects.id, { onDelete: "cascade" }),
+    title: varchar("title", { length: 255 }).notNull(),
+    sourceType: mysqlEnum("source_type", [
+      "pdf",
+      "image",
+      "docx",
+      "gdrive",
+      "html_dblab",
+    ]).notNull(),
+    storageKey: varchar("storage_key", { length: 500 }),
+    externalId: varchar("external_id", { length: 255 }),
+    contentHash: char("content_hash", { length: 64 }).notNull(),
+    parseStatus: mysqlEnum("parse_status", [
+      "pending",
+      "processing",
+      "paused_rate_limit",
+      "completed",
+      "failed",
+    ])
+      .notNull()
+      .default("pending"),
+    totalPages: int("total_pages", { unsigned: true }).notNull().default(1),
+    processedPages: int("processed_pages", { unsigned: true })
+      .notNull()
+      .default(0),
+    rawMarkdown: longtext("raw_markdown"),
+    errorMessage: text("error_message"),
+    createdAt: datetime("created_at", { fsp: 3 })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP(3)`),
+    updatedAt: datetime("updated_at", { fsp: 3 })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP(3)`),
+  },
+  (table) => [
+    uniqueIndex("uq_docs_user_subject_hash").on(
+      table.userId,
+      table.subjectId,
+      table.contentHash
+    ),
+  ]
+);
+
+export const documentChunks = mysqlTable(
+  "document_chunks",
+  {
+    id: varchar("id", { length: 36 }).primaryKey(),
+    documentId: varchar("document_id", { length: 36 })
+      .notNull()
+      .references(() => documents.id, { onDelete: "cascade" }),
+    subjectId: varchar("subject_id", { length: 36 })
+      .notNull()
+      .references(() => subjects.id, { onDelete: "cascade" }),
+    userId: varchar("user_id", { length: 36 })
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    chunkIndex: int("chunk_index", { unsigned: true }).notNull(),
+    pageNumber: int("page_number", { unsigned: true }).notNull().default(1),
+    headingPath: varchar("heading_path", { length: 500 }),
+    content: text("content").notNull(),
+    embedding: json("embedding").$type<number[] | null>(),
+    tokenCount: int("token_count", { unsigned: true }).notNull().default(0),
+    createdAt: datetime("created_at", { fsp: 3 })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP(3)`),
+  },
+  (table) => [
+    // Luu y: drizzle-orm/mysql-core 0.45.4 chua ho tro cu phap FULLTEXT INDEX trong builder.
+    // Chi muc FULLTEXT INDEX idx_chunks_content_ft (content) duoc tao bo sung trong seed.ts / SQL migration.
+    index("idx_chunks_user_subject").on(
+      table.userId,
+      table.subjectId,
+      table.documentId
+    ),
+  ]
+);
+
+export const studyItems = mysqlTable(
+  "study_items",
+  {
+    id: varchar("id", { length: 36 }).primaryKey(),
+    userId: varchar("user_id", { length: 36 })
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    subjectId: varchar("subject_id", { length: 36 })
+      .notNull()
+      .references(() => subjects.id, { onDelete: "cascade" }),
+    documentId: varchar("document_id", { length: 36 }).references(
+      () => documents.id,
+      { onDelete: "set null" }
+    ),
+    itemType: mysqlEnum("item_type", ["mcq", "essay", "sql"]).notNull(),
+    topicTag: varchar("topic_tag", { length: 120 }).notNull().default("Chung"),
+    taxonomyTag: mysqlEnum("taxonomy_tag", [
+      "01_modification",
+      "02_aggregation",
+      "03_grouping_having",
+      "04_pivoting",
+      "05_set_operations",
+      "06_relational_division",
+      "07_complex_join",
+      "08_filtering",
+      "09_retrieval",
+      "10_complex",
+    ]),
+    difficultyLevel: tinyint("difficulty_level", { unsigned: true })
+      .notNull()
+      .default(2),
+    confidenceScore: decimal("confidence_score", { precision: 3, scale: 2 })
+      .notNull()
+      .default("1.00"),
+    contentJson: json("content_json").$type<StudyItemContent>().notNull(),
+    sourceChunkIds: json("source_chunk_ids").$type<Array<{
+      chunk_id: string;
+      page_number: number;
+    }> | null>(),
+    isVerified: boolean("is_verified").notNull().default(false),
+    createdAt: datetime("created_at", { fsp: 3 })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP(3)`),
+    updatedAt: datetime("updated_at", { fsp: 3 })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP(3)`),
+  },
+  (table) => [
+    index("idx_items_user_subject_type").on(
+      table.userId,
+      table.subjectId,
+      table.itemType,
+      table.isVerified
+    ),
+    index("idx_items_sql_taxonomy").on(
+      table.userId,
+      table.itemType,
+      table.taxonomyTag
+    ),
+  ]
+);
+
+export const fsrsCards = mysqlTable(
+  "fsrs_cards",
+  {
+    id: varchar("id", { length: 36 }).primaryKey(),
+    userId: varchar("user_id", { length: 36 })
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    studyItemId: varchar("study_item_id", { length: 36 })
+      .notNull()
+      .references(() => studyItems.id, { onDelete: "cascade" }),
+    state: mysqlEnum("state", ["new", "learning", "review", "relearning"])
+      .notNull()
+      .default("new"),
+    due: datetime("due", { fsp: 3 })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP(3)`),
+    stability: double("stability").notNull().default(0),
+    difficulty: double("difficulty").notNull().default(0),
+    elapsedDays: int("elapsed_days", { unsigned: true }).notNull().default(0),
+    scheduledDays: int("scheduled_days", { unsigned: true })
+      .notNull()
+      .default(0),
+    reps: int("reps", { unsigned: true }).notNull().default(0),
+    lapses: int("lapses", { unsigned: true }).notNull().default(0),
+    consecutiveAgain: tinyint("consecutive_again", { unsigned: true })
+      .notNull()
+      .default(0),
+    lastReview: datetime("last_review", { fsp: 3 }),
+    createdAt: datetime("created_at", { fsp: 3 })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP(3)`),
+    updatedAt: datetime("updated_at", { fsp: 3 })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP(3)`),
+  },
+  (table) => [
+    uniqueIndex("uq_fsrs_user_item").on(table.userId, table.studyItemId),
+    index("idx_fsrs_user_due").on(table.userId, table.state, table.due),
+  ]
+);
+
+export const reviewLogs = mysqlTable(
+  "review_logs",
+  {
+    id: varchar("id", { length: 36 }).primaryKey(),
+    cardId: varchar("card_id", { length: 36 })
+      .notNull()
+      .references(() => fsrsCards.id, { onDelete: "cascade" }),
+    userId: varchar("user_id", { length: 36 })
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    rating: tinyint("rating", { unsigned: true }).notNull(),
+    stateBefore: mysqlEnum("state_before", [
+      "new",
+      "learning",
+      "review",
+      "relearning",
+    ]).notNull(),
+    elapsedDays: int("elapsed_days", { unsigned: true }).notNull().default(0),
+    scheduledDays: int("scheduled_days", { unsigned: true })
+      .notNull()
+      .default(0),
+    durationMs: int("duration_ms", { unsigned: true }).notNull().default(0),
+    feynmanExplanation: text("feynman_explanation"),
+    aiFeedbackJson: json("ai_feedback_json").$type<AiFeedbackJson | null>(),
+    reviewedAt: datetime("reviewed_at", { fsp: 3 })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP(3)`),
+  },
+  (table) => [
+    index("idx_logs_user_card_time").on(
+      table.userId,
+      table.cardId,
+      table.reviewedAt
+    ),
+  ]
+);
+
+export const examAttempts = mysqlTable(
+  "exam_attempts",
+  {
+    id: varchar("id", { length: 36 }).primaryKey(),
+    userId: varchar("user_id", { length: 36 })
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    subjectId: varchar("subject_id", { length: 36 })
+      .notNull()
+      .references(() => subjects.id, { onDelete: "cascade" }),
+    mode: mysqlEnum("mode", [
+      "chapter",
+      "mock",
+      "weakness",
+      "interleaved",
+    ]).notNull(),
+    configJson: json("config_json").$type<Record<string, unknown>>().notNull(),
+    itemIds: json("item_ids").$type<string[]>().notNull(),
+    answersJson: json("answers_json").$type<Record<string, unknown> | null>(),
+    score: decimal("score", { precision: 5, scale: 2 }),
+    correctCount: int("correct_count", { unsigned: true }).notNull().default(0),
+    totalCount: int("total_count", { unsigned: true }).notNull().default(0),
+    timeSpentSec: int("time_spent_sec", { unsigned: true })
+      .notNull()
+      .default(0),
+    startedAt: datetime("started_at", { fsp: 3 })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP(3)`),
+    completedAt: datetime("completed_at", { fsp: 3 }),
+  },
+  (table) => [
+    index("idx_attempts_user_subject_mode").on(
+      table.userId,
+      table.subjectId,
+      table.mode,
+      table.completedAt
+    ),
+  ]
+);
+
+export const studyPlansDaily = mysqlTable(
+  "study_plans_daily",
+  {
+    id: varchar("id", { length: 36 }).primaryKey(),
+    userId: varchar("user_id", { length: 36 })
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    planDate: date("plan_date", { mode: "string" }).notNull(),
+    dailyBudgetMins: int("daily_budget_mins", { unsigned: true })
+      .notNull()
+      .default(240),
+    overloadRatio: decimal("overload_ratio", { precision: 5, scale: 3 })
+      .notNull()
+      .default("0.000"),
+    recoveryMode: mysqlEnum("recovery_mode", [
+      "none",
+      "increase_budget",
+      "compress_buffer",
+      "core_80_20",
+    ])
+      .notNull()
+      .default("none"),
+    allocationsJson: json("allocations_json")
+      .$type<AllocationItem[]>()
+      .notNull(),
+    completedMins: int("completed_mins", { unsigned: true })
+      .notNull()
+      .default(0),
+    createdAt: datetime("created_at", { fsp: 3 })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP(3)`),
+    updatedAt: datetime("updated_at", { fsp: 3 })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP(3)`),
+  },
+  (table) => [
+    uniqueIndex("uq_plan_user_date").on(table.userId, table.planDate),
+  ]
+);
