@@ -38,9 +38,31 @@ async function ensureFulltextIndex(appPool: mysql.Pool) {
   );
   const count = Number(rows[0]?.cnt ?? 0);
   if (count === 0) {
-    await appPool.query(
-      "ALTER TABLE document_chunks ADD FULLTEXT INDEX idx_chunks_content_ft (content)"
-    );
+    try {
+      await appPool.query(
+        "ALTER TABLE document_chunks ADD FULLTEXT INDEX idx_chunks_content_ft (content)"
+      );
+    } catch (error) {
+      const dbError = error as { errno?: number; message?: string };
+      const isTiDbColumnarError =
+        dbError?.errno === 8200 ||
+        Boolean(dbError?.message?.includes("ADD_COLUMNAR_REPLICA_ON_DEMAND"));
+
+      if (!isTiDbColumnarError) {
+        throw error;
+      }
+
+      try {
+        await appPool.query(
+          "ALTER TABLE document_chunks ADD FULLTEXT INDEX idx_chunks_content_ft (content) ADD_COLUMNAR_REPLICA_ON_DEMAND"
+        );
+      } catch (tidbError) {
+        console.warn(
+          "[SEED_WARN] Bo qua FULLTEXT INDEX tren TiDB Cloud (hybrid-search da co fallback):",
+          tidbError instanceof Error ? tidbError.message : String(tidbError)
+        );
+      }
+    }
   }
 }
 
