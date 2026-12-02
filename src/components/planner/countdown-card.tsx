@@ -51,10 +51,10 @@ export function CountdownCard({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-[22px] border bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-[var(--shadow-bento-card)] transition-[border-color,box-shadow,background-color] duration-200",
+        "relative overflow-hidden rounded-[24px] border bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-[var(--shadow-bento-card)] transition-[border-color,box-shadow,background-color] duration-200",
         isActive
-          ? "border-[var(--border-focus)]/35 shadow-[var(--shadow-bento-float)]"
-          : "border-[var(--border-default)] hover:border-[var(--border-focus)]/25",
+          ? "border-[var(--border-focus)]/40 shadow-[var(--shadow-bento-float)]"
+          : "border-[var(--border-default)] hover:border-[var(--border-focus)]/30",
         className
       )}
     >

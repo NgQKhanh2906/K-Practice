@@ -139,7 +139,7 @@ export default async function QuizPage() {
 
         <Link
           href="/cbt"
-          className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--brand-primary)] px-5 text-sm font-medium text-white shadow-[0_6px_16px_-6px_rgba(15,92,98,0.45)] transition-[background-color] duration-150 hover:bg-[var(--brand-primary-hover)]"
+          className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--brand-primary)] px-5 text-sm font-semibold text-white shadow-[var(--shadow-brand-pill)] transition-[background-color] duration-150 hover:bg-[var(--brand-primary-hover)]"
         >
           <Shuffle className="h-4 w-4" />
           Phòng thi Interleaved CBT

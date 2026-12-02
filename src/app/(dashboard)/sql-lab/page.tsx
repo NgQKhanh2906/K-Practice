@@ -525,6 +525,8 @@ export default function SqlLabListPage() {
           {items.length === 0 ? (
             <EmptyState
               icon={<Database className="h-6 w-6" />}
+              illustrationSrc="/images/nature/empty-sql-pond.png"
+              illustrationAlt="Hồ nước pha lê với các hàng đá cuội gọn gàng"
               title="Chưa có bài tập SQL nào"
               description="Hãy nhập tệp đề bài .html từ DBLab PTIT (hoặc chạy seed dữ liệu mẫu) để bắt đầu thực hành trên Sandbox MySQL 8.0."
               actionLabel="Import đề .html DBLab"

@@ -301,7 +301,7 @@ export function AnkiExportPanel() {
           </p>
           <Link
             href="/subjects"
-            className="mt-5 inline-flex h-10 items-center justify-center rounded-full bg-[var(--brand-primary)] px-5 text-sm font-medium text-white shadow-[0_6px_16px_-6px_rgba(15,92,98,0.45)] transition-[background-color,transform] duration-150 hover:bg-[var(--brand-primary-hover)] active:scale-[0.98]"
+            className="mt-5 inline-flex h-10 items-center justify-center rounded-full bg-[var(--brand-primary)] px-5 text-sm font-semibold text-white shadow-[var(--shadow-brand-pill)] transition-[background-color,transform] duration-150 hover:bg-[var(--brand-primary-hover)] active:scale-[0.98]"
           >
             Tạo môn học ngay
           </Link>
@@ -381,7 +381,7 @@ export function AnkiExportPanel() {
                   className={cn(
                     "inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-[background-color,color,transform] duration-150 active:scale-[0.98]",
                     active
-                      ? "bg-[var(--brand-primary)] text-white shadow-[0_6px_14px_-6px_rgba(15,92,98,0.45)]"
+                      ? "bg-[var(--brand-primary)] text-white shadow-[var(--shadow-brand-pill)]"
                       : "bg-[var(--bg-surface-muted)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   )}
                 >

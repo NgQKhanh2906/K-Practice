@@ -8,7 +8,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-[22px] border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-[var(--shadow-bento-card)] transition-[box-shadow,border-color] duration-200",
+        "rounded-[26px] border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-[var(--shadow-bento-card)] transition-[box-shadow,border-color] duration-200",
         className
       )}
       {...props}
