@@ -1,0 +1,385 @@
+import { and, eq } from "drizzle-orm";
+import { z } from "zod";
+import { appDb } from "@/lib/db";
+import {
+  documents,
+  studyItems,
+  subjects,
+  type EssayContent,
+  type McqContent,
+  type SqlContent,
+  type SqlTaxonomyTag,
+} from "@/lib/db/schema";
+import { SQL_TAXONOMY_MAP } from "@/lib/sql-judge/taxonomy";
+
+export const SEARCH_TYPES = [
+  "all",
+  "subject",
+  "mcq",
+  "essay",
+  "sql",
+  "document",
+] as const;
+
+export type WorkspaceSearchType = (typeof SEARCH_TYPES)[number];
+export type WorkspaceSearchKind = Exclude<WorkspaceSearchType, "all">;
+
+export const searchQuerySchema = z.object({
+  q: z.string().trim().max(200).optional().default(""),
+  type: z.enum(SEARCH_TYPES).optional().default("all"),
+  limit: z.coerce.number().int().min(1).max(50).optional().default(20),
+});
+
+export interface WorkspaceSearchCandidate {
+  id: string;
+  kind: WorkspaceSearchKind;
+  title: string;
+  subtitle: string;
+  href: string;
+  badge: string;
+  subject_name: string | null;
+  searchable_extra?: string;
+}
+
+export interface WorkspaceSearchResult {
+  id: string;
+  kind: WorkspaceSearchKind;
+  title: string;
+  subtitle: string;
+  href: string;
+  badge: string;
+  subject_name: string | null;
+}
+
+export interface WorkspaceSearchResponse {
+  query: string;
+  total: number;
+  results: WorkspaceSearchResult[];
+}
+
+/**
+ * Chuẩn hóa chuỗi tiếng Việt: chuyển chữ thường, loại bỏ dấu thanh/dấu mũ và đưa đ -> d.
+ */
+export function normalizeSearchText(text: string): string {
+  return text
+    .normalize("NFC")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function normalizeCaseOnly(text: string): string {
+  return text.normalize("NFC").toLowerCase().replace(/\s+/g, " ").trim();
+}
+
+function truncateText(text: string, maxLen = 140): string {
+  const compact = text.replace(/\s+/g, " ").trim();
+  if (compact.length <= maxLen) return compact;
+  return `${compact.slice(0, maxLen - 3).trimEnd()}...`;
+}
+
+function scoreCandidate(
+  candidate: WorkspaceSearchCandidate,
+  rawQuery: string,
+  foldedQuery: string,
+  foldedTokens: string[]
+): number {
+  const rawTitle = normalizeCaseOnly(candidate.title);
+  const foldedTitle = normalizeSearchText(candidate.title);
+
+  const secondaryJoined = [
+    candidate.subtitle,
+    candidate.subject_name ?? "",
+    candidate.badge,
+    candidate.searchable_extra ?? "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const rawSecondary = normalizeCaseOnly(secondaryJoined);
+  const foldedSecondary = normalizeSearchText(secondaryJoined);
+
+  // 1. Khớp chính xác tiêu đề (exact)
+  if (rawTitle === rawQuery) {
+    return 1000;
+  }
+  if (foldedTitle === foldedQuery) {
+    return 950;
+  }
+
+  // 2. Khớp tiền tố tiêu đề (prefix)
+  if (rawTitle.startsWith(rawQuery)) {
+    return 800 - Math.min(50, rawTitle.length - rawQuery.length);
+  }
+  if (foldedTitle.startsWith(foldedQuery)) {
+    return 750 - Math.min(50, foldedTitle.length - foldedQuery.length);
+  }
+
+  // 3. Khớp chuỗi con trong tiêu đề (substring)
+  const rawTitleIdx = rawTitle.indexOf(rawQuery);
+  if (rawTitleIdx !== -1) {
+    return 620 - Math.min(80, rawTitleIdx);
+  }
+  const foldedTitleIdx = foldedTitle.indexOf(foldedQuery);
+  if (foldedTitleIdx !== -1) {
+    return 570 - Math.min(80, foldedTitleIdx);
+  }
+
+  // 4. Khớp chuỗi con ở thông tin phụ (subtitle, subject_name, badge, extra)
+  if (rawSecondary.includes(rawQuery)) {
+    return 380;
+  }
+  if (foldedSecondary.includes(foldedQuery)) {
+    return 340;
+  }
+
+  // 5. Khớp toàn bộ từ khóa rời rạc trên tiêu đề + thông tin phụ
+  if (foldedTokens.length > 1) {
+    const combinedFolded = `${foldedTitle} ${foldedSecondary}`;
+    const allPresent = foldedTokens.every((token) =>
+      combinedFolded.includes(token)
+    );
+    if (allPresent) {
+      const titleTokenHits = foldedTokens.filter((token) =>
+        foldedTitle.includes(token)
+      ).length;
+      return 200 + titleTokenHits * 25;
+    }
+  }
+
+  return 0;
+}
+
+/**
+ * Xếp hạng kết quả tìm kiếm không phân biệt dấu tiếng Việt và hoa/thường:
+ * Ưu tiên Khớp chính xác -> Khớp tiền tố -> Khớp chuỗi con -> Khớp phụ/từ khóa.
+ */
+export function rankSearchResults(
+  query: string,
+  candidates: ReadonlyArray<WorkspaceSearchCandidate>,
+  limit = 20
+): WorkspaceSearchResult[] {
+  const rawQuery = normalizeCaseOnly(query);
+  const foldedQuery = normalizeSearchText(query);
+  if (!foldedQuery || candidates.length === 0 || limit <= 0) {
+    return [];
+  }
+
+  const foldedTokens = foldedQuery.split(" ").filter((t) => t.length > 0);
+  const scored: Array<{
+    score: number;
+    result: WorkspaceSearchResult;
+  }> = [];
+
+  for (const candidate of candidates) {
+    const score = scoreCandidate(candidate, rawQuery, foldedQuery, foldedTokens);
+    if (score > 0) {
+      scored.push({
+        score,
+        result: {
+          id: candidate.id,
+          kind: candidate.kind,
+          title: candidate.title,
+          subtitle: candidate.subtitle,
+          href: candidate.href,
+          badge: candidate.badge,
+          subject_name: candidate.subject_name,
+        },
+      });
+    }
+  }
+
+  scored.sort((a, b) => {
+    if (b.score !== a.score) {
+      return b.score - a.score;
+    }
+    return a.result.title.localeCompare(b.result.title, "vi");
+  });
+
+  return scored.slice(0, limit).map((entry) => entry.result);
+}
+
+function buildStudyItemCandidate(row: {
+  id: string;
+  itemType: "mcq" | "essay" | "sql";
+  topicTag: string;
+  taxonomyTag: SqlTaxonomyTag | null;
+  isVerified: boolean;
+  contentJson: McqContent | EssayContent | SqlContent;
+  subjectName: string | null;
+}): WorkspaceSearchCandidate {
+  const subjectName = row.subjectName ?? null;
+  const verifySuffix = row.isVerified ? "" : " (Chờ hậu kiểm)";
+
+  if (row.itemType === "sql") {
+    const sqlContent = row.contentJson as SqlContent;
+    const taxName = row.taxonomyTag
+      ? (SQL_TAXONOMY_MAP[row.taxonomyTag]?.name ?? row.taxonomyTag)
+      : null;
+    return {
+      id: row.id,
+      kind: "sql",
+      title: truncateText(sqlContent.title || row.topicTag),
+      subtitle: taxName
+        ? `${row.topicTag} · ${taxName}${verifySuffix}`
+        : `${row.topicTag}${verifySuffix}`,
+      href: `/sql-lab/${row.id}`,
+      badge: row.taxonomyTag ?? "SQL Lab",
+      subject_name: subjectName,
+      searchable_extra: `${sqlContent.prompt_markdown ?? ""} ${taxName ?? ""}`,
+    };
+  }
+
+  if (row.itemType === "essay") {
+    const essayContent = row.contentJson as EssayContent;
+    return {
+      id: row.id,
+      kind: "essay",
+      title: truncateText(essayContent.prompt_markdown || row.topicTag),
+      subtitle: `${row.topicTag}${verifySuffix}`,
+      href: row.isVerified ? "/essay" : "/verify",
+      badge: "Tự luận",
+      subject_name: subjectName,
+      searchable_extra: row.topicTag,
+    };
+  }
+
+  const mcqContent = row.contentJson as McqContent;
+  return {
+    id: row.id,
+    kind: "mcq",
+    title: truncateText(mcqContent.question_markdown || row.topicTag),
+    subtitle: `${row.topicTag}${verifySuffix}`,
+    href: row.isVerified ? "/quiz" : "/verify",
+    badge: "Trắc nghiệm",
+    subject_name: subjectName,
+    searchable_extra: row.topicTag,
+  };
+}
+
+/**
+ * Tìm kiếm toàn bộ tài nguyên thuộc người dùng hiện tại (`subjects`, `study_items`, `documents`).
+ */
+export async function searchWorkspace(params: {
+  userId: string;
+  query: string;
+  type?: WorkspaceSearchType;
+  limit?: number;
+}): Promise<WorkspaceSearchResponse> {
+  const trimmedQuery = params.query.trim();
+  const searchType: WorkspaceSearchType = params.type ?? "all";
+  const limit = Math.max(1, Math.min(50, params.limit ?? 20));
+
+  if (!trimmedQuery) {
+    return {
+      query: "",
+      total: 0,
+      results: [],
+    };
+  }
+
+  const includeSubjects = searchType === "all" || searchType === "subject";
+  const includeDocuments = searchType === "all" || searchType === "document";
+  const includeItems =
+    searchType === "all" ||
+    searchType === "mcq" ||
+    searchType === "essay" ||
+    searchType === "sql";
+
+  const itemConditions = [eq(studyItems.userId, params.userId)];
+  if (searchType === "mcq" || searchType === "essay" || searchType === "sql") {
+    itemConditions.push(eq(studyItems.itemType, searchType));
+  }
+
+  const [subjectRows, documentRows, itemRows] = await Promise.all([
+    includeSubjects
+      ? appDb
+          .select({
+            id: subjects.id,
+            name: subjects.name,
+            code: subjects.code,
+            examDate: subjects.examDate,
+          })
+          .from(subjects)
+          .where(eq(subjects.userId, params.userId))
+      : Promise.resolve([]),
+    includeDocuments
+      ? appDb
+          .select({
+            id: documents.id,
+            title: documents.title,
+            sourceType: documents.sourceType,
+            parseStatus: documents.parseStatus,
+            processedPages: documents.processedPages,
+            totalPages: documents.totalPages,
+            subjectName: subjects.name,
+          })
+          .from(documents)
+          .leftJoin(subjects, eq(documents.subjectId, subjects.id))
+          .where(eq(documents.userId, params.userId))
+      : Promise.resolve([]),
+    includeItems
+      ? appDb
+          .select({
+            id: studyItems.id,
+            itemType: studyItems.itemType,
+            topicTag: studyItems.topicTag,
+            taxonomyTag: studyItems.taxonomyTag,
+            isVerified: studyItems.isVerified,
+            contentJson: studyItems.contentJson,
+            subjectName: subjects.name,
+          })
+          .from(studyItems)
+          .leftJoin(subjects, eq(studyItems.subjectId, subjects.id))
+          .where(and(...itemConditions))
+      : Promise.resolve([]),
+  ]);
+
+  const candidates: WorkspaceSearchCandidate[] = [];
+
+  for (const subj of subjectRows) {
+    candidates.push({
+      id: subj.id,
+      kind: "subject",
+      title: subj.name,
+      subtitle: subj.code
+        ? `Mã HP: ${subj.code} · Ngày thi ${subj.examDate}`
+        : `Ngày thi ${subj.examDate}`,
+      href: "/subjects",
+      badge: "Môn học",
+      subject_name: subj.name,
+      searchable_extra: subj.code ?? undefined,
+    });
+  }
+
+  for (const doc of documentRows) {
+    candidates.push({
+      id: doc.id,
+      kind: "document",
+      title: doc.title,
+      subtitle: `${doc.sourceType.toUpperCase()} · ${doc.processedPages}/${doc.totalPages} trang (${doc.parseStatus})`,
+      href: "/ingest",
+      badge: "Tài liệu",
+      subject_name: doc.subjectName ?? null,
+    });
+  }
+
+  for (const item of itemRows) {
+    candidates.push(buildStudyItemCandidate(item));
+  }
+
+  const allMatches = rankSearchResults(
+    trimmedQuery,
+    candidates,
+    candidates.length
+  );
+
+  return {
+    query: trimmedQuery,
+    total: allMatches.length,
+    results: allMatches.slice(0, limit),
+  };
+}

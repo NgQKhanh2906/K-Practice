@@ -1,0 +1,727 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import {
+  AlertTriangle,
+  ArrowUpRight,
+  BarChart3,
+  BookOpen,
+  CalendarClock,
+  CheckCircle2,
+  Database,
+  FileText,
+  Flame,
+  Layers,
+  ShieldAlert,
+  Shuffle,
+  Sparkles,
+} from "lucide-react";
+import {
+  BacklogRecoveryBanner,
+  type RecoveryModeValue,
+  type RecoveryOptionItem,
+} from "@/components/planner/backlog-recovery-banner";
+import { CountdownCard } from "@/components/planner/countdown-card";
+import {
+  PomodoroActionList,
+  type PomodoroBlockItem,
+} from "@/components/planner/pomodoro-action-list";
+import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
+
+export interface DashboardAllocationProp {
+  subject_id: string;
+  subject_name: string;
+  color: string;
+  code: string | null;
+  exam_date: string | null;
+  days_left: number;
+  effective_days: number;
+  target_retention: number;
+  allocated_mins: number;
+  completed_mins: number;
+  mastery_score: number;
+  due_cards_count: number;
+  pending_units: number;
+  is_core_80_20?: boolean;
+  pomodoro_blocks: PomodoroBlockItem[];
+}
+
+export interface DashboardScheduleProp {
+  planDate: string;
+  dailyBudgetMins: number;
+  overloadRatio: number;
+  recoveryMode: RecoveryModeValue;
+  recoveryOptions: RecoveryOptionItem[];
+  allocations: DashboardAllocationProp[];
+}
+
+export interface DashboardDailyActivityPoint {
+  date: string;
+  label: string;
+  count: number;
+}
+
+export interface DashboardWeakTopicProp {
+  subject_id: string;
+  subject_name: string;
+  subject_color: string;
+  topic_tag: string;
+  total_cards: number;
+  weak_cards_count: number;
+  leech_count: number;
+  due_count: number;
+  total_lapses: number;
+}
+
+export interface DashboardAnalyticsProp {
+  study_streak_days: number;
+  reviews_today: number;
+  reviews_last_7_days: DashboardDailyActivityPoint[];
+  fsrs_distribution: {
+    new: number;
+    learning: number;
+    review: number;
+    relearning: number;
+  };
+  due_now_count: number;
+  leech_count: number;
+  pending_verify_count: number;
+  weak_topics: DashboardWeakTopicProp[];
+  totals: {
+    subjects: number;
+    study_items: number;
+    verified_items: number;
+    mcq_items: number;
+    essay_items: number;
+    sql_items: number;
+    fsrs_cards: number;
+    total_reviews: number;
+    completed_exams: number;
+  };
+}
+
+export interface DashboardTaxonomyStatProp {
+  id: string;
+  code: string;
+  name: string;
+  slug: string;
+  count: number;
+}
+
+export interface BentoDashboardClientProps {
+  userName: string;
+  schedule: DashboardScheduleProp;
+  totalCompletedMins: number;
+  analytics: DashboardAnalyticsProp;
+  sqlTaxonomies: DashboardTaxonomyStatProp[];
+}
+
+const WEEKDAY_NAMES_VI = [
+  "Chủ Nhật",
+  "Thứ Hai",
+  "Thứ Ba",
+  "Thứ Tư",
+  "Thứ Năm",
+  "Thứ Sáu",
+  "Thứ Bảy",
+] as const;
+
+function formatVietnamPlanDateLabel(planDate: string): string {
+  const parts = planDate.split("-").map(Number);
+  if (parts.length !== 3 || parts.some((n) => Number.isNaN(n))) {
+    return planDate;
+  }
+  const [year, month, day] = parts;
+  const utcDate = new Date(Date.UTC(year, month - 1, day));
+  const weekday = WEEKDAY_NAMES_VI[utcDate.getUTCDay()] ?? "";
+  return `${weekday}, ${String(day).padStart(2, "0")}/${String(month).padStart(2, "0")}/${year}`;
+}
+
+export function BentoDashboardClient({
+  userName,
+  schedule,
+  totalCompletedMins,
+  analytics,
+  sqlTaxonomies,
+}: BentoDashboardClientProps) {
+  const [liveCompletedState, setLiveCompletedState] = React.useState<{
+    serverTotal: number;
+    value: number;
+  }>({
+    serverTotal: totalCompletedMins,
+    value: totalCompletedMins,
+  });
+
+  const liveCompletedMins =
+    liveCompletedState.serverTotal === totalCompletedMins
+      ? liveCompletedState.value
+      : totalCompletedMins;
+
+  const handleCompletedMinsChange = React.useCallback(
+    (nextMins: number) => {
+      setLiveCompletedState((prev) => {
+        if (prev.serverTotal === totalCompletedMins && prev.value === nextMins) {
+          return prev;
+        }
+        return { serverTotal: totalCompletedMins, value: nextMins };
+      });
+    },
+    [totalCompletedMins]
+  );
+
+  const sortedAllocations = React.useMemo(() => {
+    return [...schedule.allocations].sort((a, b) => {
+      if (a.days_left !== b.days_left) {
+        return a.days_left - b.days_left;
+      }
+      return b.allocated_mins - a.allocated_mins;
+    });
+  }, [schedule.allocations]);
+
+  const [focusedSubjectId, setFocusedSubjectId] = React.useState<string>(() => {
+    return sortedAllocations[0]?.subject_id ?? "";
+  });
+
+  const activeSubjectId = sortedAllocations.some(
+    (item) => item.subject_id === focusedSubjectId
+  )
+    ? focusedSubjectId
+    : (sortedAllocations[0]?.subject_id ?? "");
+
+  const budgetSafe = Math.max(1, schedule.dailyBudgetMins);
+  const progressPct = Math.min(
+    100,
+    Math.round((liveCompletedMins / budgetSafe) * 100)
+  );
+  const isOverloaded = schedule.overloadRatio > 1.0;
+
+  const maxDailyReviews = Math.max(
+    1,
+    ...analytics.reviews_last_7_days.map((day) => day.count)
+  );
+
+  const fsrsStates = [
+    {
+      key: "new",
+      label: "Mới",
+      value: analytics.fsrs_distribution.new,
+      tone: "bg-[var(--status-info-bg)] text-[var(--status-info)]",
+    },
+    {
+      key: "learning",
+      label: "Đang học",
+      value: analytics.fsrs_distribution.learning,
+      tone: "bg-[var(--status-warning-bg)] text-[var(--status-warning)]",
+    },
+    {
+      key: "review",
+      label: "Ôn tập",
+      value: analytics.fsrs_distribution.review,
+      tone: "bg-[var(--status-success-bg)] text-[var(--status-success)]",
+    },
+    {
+      key: "relearning",
+      label: "Học lại",
+      value: analytics.fsrs_distribution.relearning,
+      tone: "bg-[var(--status-danger-bg)] text-[var(--status-danger)]",
+    },
+  ] as const;
+
+  const quickLaunchLinks = [
+    {
+      href: "/quiz",
+      label: "Ôn FSRS",
+      icon: Layers,
+    },
+    {
+      href: "/cbt",
+      label: "Interleaved CBT",
+      icon: Shuffle,
+    },
+    {
+      href: "/sql-lab",
+      label: "SQL Lab",
+      icon: Database,
+    },
+    {
+      href: "/essay",
+      label: "Tự luận RAG",
+      icon: FileText,
+    },
+  ] as const;
+
+  const scrollToRecoveryBanner = () => {
+    const el = document.getElementById("backlog-recovery-banner");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  };
+
+  return (
+    <div className="grid grid-cols-1 gap-4 md:gap-5 xl:grid-cols-12">
+      {/* Left 8 Columns */}
+      <div className="flex min-w-0 flex-col gap-4 md:gap-5 xl:col-span-8">
+        {/* a) Deep Editorial Teal Focus Hero Bento Card */}
+        <section
+          aria-label="Tổng quan phiên học hôm nay"
+          className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[var(--bg-editorial)] to-[var(--bg-editorial-deep)] p-5 text-[#F4FAFB] shadow-[var(--shadow-bento-card)] md:p-6"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1 font-mono text-xs font-medium text-[#E2F5F7] tabular-nums">
+                <CalendarClock className="h-3.5 w-3.5 text-[#5EEAD4]" />
+                {formatVietnamPlanDateLabel(schedule.planDate)}
+              </span>
+
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EA580C]/25 px-3 py-1 font-mono text-xs font-semibold text-[#FED7AA] tabular-nums">
+                <Flame className="h-3.5 w-3.5 text-[#FB923C]" />
+                {analytics.study_streak_days} ngày liên tiếp
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1 font-mono text-xs font-medium text-white tabular-nums">
+                {liveCompletedMins}/{schedule.dailyBudgetMins} phút ({progressPct}
+                %)
+              </span>
+
+              <span
+                className={cn(
+                  "inline-flex items-center gap-1 rounded-full px-3 py-1 font-mono text-xs font-semibold tabular-nums",
+                  isOverloaded
+                    ? "bg-[#FEE2E2] text-[#991B1B]"
+                    : "bg-[#CCFBF1] text-[#0F766E]"
+                )}
+              >
+                Áp lực {schedule.overloadRatio.toFixed(2)}x
+              </span>
+            </div>
+          </div>
+
+          <div className="mt-5 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div className="min-w-0 space-y-1.5">
+              <p className="text-xs font-medium tracking-wide text-[#99E2E8] uppercase">
+                Academic Focus Studio
+              </p>
+              <h1 className="text-2xl font-bold tracking-tight text-white md:text-[26px]">
+                Xin chào {userName}, giữ nhịp ôn tập hôm nay
+              </h1>
+              <p className="max-w-2xl text-sm leading-relaxed text-[#CDEAEF]">
+                Hiện có{" "}
+                <span className="font-mono font-semibold text-white tabular-nums">
+                  {analytics.due_now_count}
+                </span>{" "}
+                thẻ FSRS đến hạn và{" "}
+                <span className="font-mono font-semibold text-white tabular-nums">
+                  {analytics.reviews_today}
+                </span>{" "}
+                lượt ôn đã hoàn thành trong ngày.
+              </p>
+            </div>
+
+            {isOverloaded && (
+              <button
+                type="button"
+                onClick={scrollToRecoveryBanner}
+                className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-[#FEF3C7] px-4 py-2 text-xs font-semibold text-[#92400E] shadow-sm transition-[background-color,transform] duration-150 hover:bg-[#FDE68A] active:scale-[0.98] md:self-auto"
+              >
+                <AlertTriangle className="h-3.5 w-3.5" />
+                <span>Xử lý quá tải ({schedule.overloadRatio.toFixed(2)}x)</span>
+              </button>
+            )}
+          </div>
+
+          {/* Progress Bar inside Hero */}
+          <div className="mt-4 space-y-1.5">
+            <div className="h-2 w-full overflow-hidden rounded-full bg-white/15">
+              <div
+                className="h-full rounded-full bg-[#5EEAD4] transition-[width] duration-300"
+                style={{ width: `${progressPct}%` }}
+              />
+            </div>
+          </div>
+
+          {/* 4 Quick-Launch Pill Links */}
+          <div className="mt-5 flex flex-wrap items-center gap-2">
+            {quickLaunchLinks.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-semibold text-white backdrop-blur-sm transition-[background-color,border-color,transform] duration-150 hover:border-white/30 hover:bg-white/20 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4]"
+                >
+                  <Icon className="h-3.5 w-3.5 text-[#5EEAD4]" />
+                  <span>{item.label}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 opacity-80" />
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Backlog Recovery Banner if overloadRatio > 1 or recovery active */}
+        <BacklogRecoveryBanner
+          overloadRatio={schedule.overloadRatio}
+          recoveryMode={schedule.recoveryMode}
+          recoveryOptions={schedule.recoveryOptions}
+          dailyBudgetMins={schedule.dailyBudgetMins}
+        />
+
+        {/* b) Interactive Pomodoro Focus Studio Card */}
+        <PomodoroActionList
+          allocations={schedule.allocations}
+          dailyBudgetMins={schedule.dailyBudgetMins}
+          totalCompletedMins={totalCompletedMins}
+          onCompletedMinsChange={handleCompletedMinsChange}
+        />
+
+        {/* c) 7-Day Activity & FSRS Readiness Card */}
+        <section
+          aria-label="Hoạt động 7 ngày và trạng thái FSRS"
+          className="rounded-[24px] border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-bento-card)] md:p-6"
+        >
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--bg-surface-muted)] text-[var(--brand-primary)]">
+                  <BarChart3 className="h-4 w-4" />
+                </span>
+                <h2 className="text-lg font-semibold tracking-tight text-[var(--text-primary)]">
+                  Nhịp ôn tập 7 ngày &amp; Độ sẵn sàng FSRS
+                </h2>
+              </div>
+              <p className="text-xs text-[var(--text-secondary)]">
+                Tổng hợp số lượt ôn thẻ trong 7 ngày gần nhất theo múi giờ Việt
+                Nam và phân bố trạng thái trí nhớ.
+              </p>
+            </div>
+
+            <Link
+              href="/quiz"
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--brand-primary)] px-4 py-2 text-xs font-semibold text-white shadow-[0_6px_16px_-6px_rgba(15,92,98,0.45)] transition-[background-color,transform] duration-150 hover:bg-[var(--brand-primary-hover)] active:scale-[0.98]"
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+              <span className="font-mono tabular-nums">
+                {analytics.due_now_count} thẻ đến hạn ngay
+              </span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          {/* 7-Day Pure CSS/SVG Bar Chart */}
+          <div className="mt-5 rounded-[20px] bg-[var(--bg-surface-muted)] p-4">
+            <div className="grid grid-cols-7 items-end gap-2 sm:gap-3">
+              {analytics.reviews_last_7_days.map((day, idx) => {
+                const isToday =
+                  idx === analytics.reviews_last_7_days.length - 1;
+                const heightPct =
+                  day.count > 0
+                    ? Math.max(14, Math.round((day.count / maxDailyReviews) * 100))
+                    : 6;
+                return (
+                  <div
+                    key={day.date}
+                    className="flex min-w-0 flex-col items-center gap-1.5"
+                  >
+                    <span className="font-mono text-[11px] font-semibold text-[var(--text-secondary)] tabular-nums">
+                      {day.count}
+                    </span>
+                    <div className="flex h-24 w-full max-w-[36px] items-end justify-center rounded-full bg-[var(--bg-surface)]/80 p-1">
+                      <div
+                        className={cn(
+                          "w-full rounded-full transition-[height,background-color] duration-300",
+                          day.count === 0
+                            ? "bg-[var(--border-default)]"
+                            : isToday
+                              ? "bg-[var(--brand-primary)]"
+                              : "bg-[var(--brand-primary)]/45"
+                        )}
+                        style={{ height: `${heightPct}%` }}
+                        title={`${day.label}: ${day.count} lượt ôn`}
+                      />
+                    </div>
+                    <span
+                      className={cn(
+                        "font-mono text-[11px] tabular-nums",
+                        isToday
+                          ? "font-semibold text-[var(--brand-primary)]"
+                          : "text-[var(--text-muted)]"
+                      )}
+                    >
+                      {day.label}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* 4 FSRS State Pills */}
+          <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            {fsrsStates.map((st) => (
+              <div
+                key={st.key}
+                className={cn(
+                  "flex items-center justify-between gap-2 rounded-full px-3.5 py-2",
+                  st.tone
+                )}
+              >
+                <span className="text-xs font-medium">{st.label}</span>
+                <span className="font-mono text-sm font-bold tabular-nums">
+                  {st.value}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2 className="h-3.5 w-3.5 text-[var(--status-success)]" />
+              Tổng ngân hàng đã duyệt:{" "}
+              <strong className="font-mono text-[var(--text-primary)] tabular-nums">
+                {analytics.totals.verified_items}
+              </strong>{" "}
+              mục học
+            </span>
+            <span className="font-mono tabular-nums">
+              {analytics.totals.total_reviews} lượt ôn tích lũy •{" "}
+              {analytics.totals.completed_exams} đề thi đã nộp
+            </span>
+          </div>
+        </section>
+      </div>
+
+      {/* Right 4 Columns */}
+      <aside className="flex min-w-0 flex-col gap-4 md:gap-5 xl:col-span-4">
+        {/* a) Stacked Overlapping Exam Deck (01, 02, 03, ...) */}
+        <section
+          aria-label="Bộ thẻ đếm ngược kỳ thi"
+          className="rounded-[24px] border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-bento-card)]"
+        >
+          <div className="mb-4 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--bg-surface-muted)] text-[var(--brand-primary)]">
+                <BookOpen className="h-4 w-4" />
+              </span>
+              <div>
+                <h2 className="text-base font-semibold tracking-tight text-[var(--text-primary)]">
+                  Bộ đếm ngược kỳ thi
+                </h2>
+                <p className="text-[11px] text-[var(--text-secondary)]">
+                  Chạm từng thẻ để xem nhanh chi tiết và mục tiêu FSRS
+                </p>
+              </div>
+            </div>
+
+            <Link
+              href="/subjects"
+              className="rounded-full bg-[var(--bg-surface-muted)] px-3 py-1 text-xs font-medium text-[var(--text-primary)] transition-[background-color] duration-150 hover:bg-[var(--border-default)]"
+            >
+              {sortedAllocations.length} môn
+            </Link>
+          </div>
+
+          <div className="flex flex-col">
+            {sortedAllocations.map((alloc, idx) => {
+              const isSelected = alloc.subject_id === activeSubjectId;
+              const indexLabel = String(idx + 1).padStart(2, "0");
+
+              return (
+                <div
+                  key={alloc.subject_id}
+                  className={cn(
+                    "relative transition-[margin,transform] duration-200",
+                    idx > 0 ? (isSelected ? "mt-2" : "-mt-2.5 pt-1") : ""
+                  )}
+                  style={{ zIndex: isSelected ? 20 : idx + 1 }}
+                >
+                  <CountdownCard
+                    subject={alloc}
+                    indexLabel={indexLabel}
+                    isActive={isSelected}
+                    onSelect={() => setFocusedSubjectId(alloc.subject_id)}
+                  />
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* b) Weak Topics & SQL Taxonomy Pill Matrix */}
+        <section
+          aria-label="Chủ đề yếu và ma trận SQL Taxonomy"
+          className="rounded-[24px] border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-bento-card)]"
+        >
+          <div className="space-y-1">
+            <h2 className="text-base font-semibold tracking-tight text-[var(--text-primary)]">
+              Điểm yếu &amp; Nhóm SQL trọng tâm
+            </h2>
+            <p className="text-xs text-[var(--text-secondary)]">
+              Chạm 1 lần để nhảy thẳng vào chủ đề cần củng cố hoặc bài tập SQL.
+            </p>
+          </div>
+
+          <div className="mt-4 space-y-4">
+            {/* Weak topics */}
+            <div className="space-y-2">
+              <p className="text-[11px] font-semibold tracking-wide text-[var(--text-muted)] uppercase">
+                Chủ đề hay quên
+              </p>
+              {analytics.weak_topics.length === 0 ? (
+                <p className="rounded-[16px] bg-[var(--bg-surface-muted)] px-3.5 py-2.5 text-xs text-[var(--text-secondary)]">
+                  Chưa phát sinh thẻ quên nhiều. Hãy duy trì lịch ôn đều đặn.
+                </p>
+              ) : (
+                <div className="flex flex-wrap gap-1.5">
+                  {analytics.weak_topics.slice(0, 6).map((topic) => (
+                    <Link
+                      key={`${topic.subject_id}-${topic.topic_tag}`}
+                      href={`/quiz?subject_id=${encodeURIComponent(topic.subject_id)}`}
+                      className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-[var(--bg-surface-muted)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition-[background-color,transform] duration-150 hover:bg-[var(--border-default)] active:scale-[0.98]"
+                    >
+                      <span
+                        className="h-2 w-2 shrink-0 rounded-full"
+                        style={{ backgroundColor: topic.subject_color }}
+                      />
+                      <span className="truncate max-w-[140px]">
+                        {topic.topic_tag}
+                      </span>
+                      <span className="rounded-full bg-[var(--status-danger-bg)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--status-danger)] tabular-nums">
+                        {topic.total_lapses > 0
+                          ? `${topic.total_lapses}x`
+                          : `${topic.weak_cards_count}`}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Top SQL Taxonomies */}
+            <div className="space-y-2 border-t border-[var(--border-default)] pt-3.5">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-[11px] font-semibold tracking-wide text-[var(--text-muted)] uppercase">
+                  10 Nhóm SQL Lab
+                </p>
+                <Link
+                  href="/sql-lab"
+                  className="text-xs font-medium text-[var(--brand-primary)] hover:underline"
+                >
+                  Mở phòng lab
+                </Link>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {sqlTaxonomies.slice(0, 6).map((tax) => (
+                  <Link
+                    key={tax.id}
+                    href={`/sql-lab?taxonomy=${encodeURIComponent(tax.id)}`}
+                    className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-[opacity,transform] duration-150 hover:opacity-85 active:scale-[0.98]"
+                    style={{
+                      color: `var(--tax-${tax.slug}-text)`,
+                      backgroundColor: `var(--tax-${tax.slug}-bg)`,
+                    }}
+                  >
+                    <span className="font-mono font-semibold">{tax.code}</span>
+                    <span className="truncate max-w-[140px]">{tax.name}</span>
+                    {tax.count > 0 && (
+                      <span className="font-mono text-[10px] opacity-80 tabular-nums">
+                        ({tax.count})
+                      </span>
+                    )}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* c) Fanned Quick-Cards Widget */}
+        <section
+          aria-label="Lối tắt nhanh hậu kiểm, leech và sao lưu"
+          className="rounded-[24px] border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-bento-card)]"
+        >
+          <div className="mb-3.5 flex items-center justify-between">
+            <h2 className="text-base font-semibold tracking-tight text-[var(--text-primary)]">
+              Lối tắt tác vụ
+            </h2>
+            <Badge variant="secondary">3 bước quan trọng</Badge>
+          </div>
+
+          <div className="space-y-2.5 sm:px-1">
+            {/* Fanned Card 1: Verify */}
+            <Link
+              href="/verify"
+              className="group flex items-center justify-between gap-3 rounded-[20px] bg-[var(--bg-surface-muted)] p-3.5 shadow-sm transition-[background-color,transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-[var(--shadow-bento-card)] sm:-rotate-[1deg]"
+            >
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--bg-surface)] text-[var(--brand-primary)]">
+                  <ShieldAlert className="h-4 w-4" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-[var(--text-secondary)]">
+                    Hậu kiểm câu hỏi AI
+                  </p>
+                  <p className="font-mono text-base font-bold text-[var(--text-primary)] tabular-nums">
+                    {analytics.pending_verify_count} câu chờ duyệt
+                  </p>
+                </div>
+              </div>
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--bg-surface)] text-[var(--text-primary)] transition-[background-color,color] duration-150 group-hover:bg-[var(--brand-primary)] group-hover:text-white">
+                <ArrowUpRight className="h-4 w-4" />
+              </span>
+            </Link>
+
+            {/* Fanned Card 2: Essay / Leech */}
+            <Link
+              href="/essay"
+              className="group flex items-center justify-between gap-3 rounded-[20px] bg-[var(--status-warning-bg)]/75 p-3.5 shadow-sm transition-[background-color,transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-[var(--shadow-bento-card)] sm:rotate-[1deg]"
+            >
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--bg-surface)] text-[var(--status-warning)]">
+                  <Flame className="h-4 w-4" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-[var(--text-secondary)]">
+                    Thẻ Leech &amp; Tự luận RAG
+                  </p>
+                  <p className="font-mono text-base font-bold text-[var(--text-primary)] tabular-nums">
+                    {analytics.leech_count} thẻ cần Feynman
+                  </p>
+                </div>
+              </div>
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--bg-surface)] text-[var(--text-primary)] transition-[background-color,color] duration-150 group-hover:bg-[var(--brand-primary)] group-hover:text-white">
+                <ArrowUpRight className="h-4 w-4" />
+              </span>
+            </Link>
+
+            {/* Fanned Card 3: Anki */}
+            <Link
+              href="/anki"
+              className="group flex items-center justify-between gap-3 rounded-[20px] bg-[var(--status-info-bg)]/75 p-3.5 shadow-sm transition-[background-color,transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-[var(--shadow-bento-card)] sm:-rotate-[0.6deg]"
+            >
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--bg-surface)] text-[var(--status-info)]">
+                  <Layers className="h-4 w-4" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-[var(--text-secondary)]">
+                    Xuất Anki &amp; Sao lưu JSON
+                  </p>
+                  <p className="font-mono text-base font-bold text-[var(--text-primary)] tabular-nums">
+                    {analytics.totals.verified_items} thẻ sẵn sàng
+                  </p>
+                </div>
+              </div>
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--bg-surface)] text-[var(--text-primary)] transition-[background-color,color] duration-150 group-hover:bg-[var(--brand-primary)] group-hover:text-white">
+                <ArrowUpRight className="h-4 w-4" />
+              </span>
+            </Link>
+          </div>
+        </section>
+      </aside>
+    </div>
+  );
+}

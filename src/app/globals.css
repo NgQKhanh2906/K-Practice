@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #EBF1F4;
+  --bg-surface: #FFFFFF;
+  --bg-surface-muted: #F2F6F8;
+  --bg-glass: rgba(255, 255, 255, 0.78);
+  --bg-editorial: #0D4F54;
+  --bg-editorial-deep: #073438;
+  --bg-editor: #F2F6F8;
+  --border-default: rgba(13, 79, 84, 0.12);
+  --border-focus: #0F5C62;
+  --text-primary: #0B1920;
+  --text-secondary: #425B66;
+  --text-muted: #647C87;
+  --brand-primary: #0F5C62;
+  --brand-primary-hover: #0A4348;
+  --brand-secondary: #2563EB;
+  --brand-accent: #EA580C;
+  --status-success: #15803D;
+  --status-success-bg: #DCFCE7;
+  --status-warning: #B45309;
+  --status-warning-bg: #FEF3C7;
+  --status-danger: #B91C1C;
+  --status-danger-bg: #FEE2E2;
+  --status-info: #0369A1;
+  --status-info-bg: #E0F2FE;
+
+  --shadow-bento-card: 0 1px 2px rgba(11, 25, 32, 0.04), 0 10px 30px -12px rgba(13, 79, 84, 0.1);
+  --shadow-bento-float: 0 14px 36px -14px rgba(11, 25, 32, 0.14), 0 2px 6px rgba(11, 25, 32, 0.04);
+
+  /* 10 SQL Taxonomy Tokens (Light) */
+  --tax-01-modification-text: #9A3412;
+  --tax-01-modification-bg: #FFEDD5;
+  --tax-02-aggregation-text: #1E40AF;
+  --tax-02-aggregation-bg: #DBEAFE;
+  --tax-03-grouping-having-text: #3730A3;
+  --tax-03-grouping-having-bg: #E0E7FF;
+  --tax-04-pivoting-text: #6B21A8;
+  --tax-04-pivoting-bg: #F3E8FF;
+  --tax-05-set-operations-text: #0F766E;
+  --tax-05-set-operations-bg: #CCFBF1;
+  --tax-06-relational-division-text: #9F1239;
+  --tax-06-relational-division-bg: #FFE4E6;
+  --tax-07-complex-join-text: #92400E;
+  --tax-07-complex-join-bg: #FEF3C7;
+  --tax-08-filtering-text: #075985;
+  --tax-08-filtering-bg: #E0F2FE;
+  --tax-09-retrieval-text: #166534;
+  --tax-09-retrieval-bg: #DCFCE7;
+  --tax-10-complex-text: #334155;
+  --tax-10-complex-bg: #E2E8F0;
+}
+
+.dark {
+  --bg-canvas: #090C11;
+  --bg-surface: #131922;
+  --bg-surface-muted: #1B2432;
+  --bg-glass: rgba(19, 25, 34, 0.78);
+  --bg-editorial: #0C3B40;
+  --bg-editorial-deep: #07272B;
+  --bg-editor: #0D1117;
+  --border-default: rgba(255, 255, 255, 0.09);
+  --border-focus: #2DD4BF;
+  --text-primary: #F1F5F9;
+  --text-secondary: #98A9B8;
+  --text-muted: #6B7F90;
+  --brand-primary: #0D9488;
+  --brand-primary-hover: #0F766E;
+  --brand-secondary: #3B82F6;
+  --brand-accent: #FB923C;
+  --status-success: #22C55E;
+  --status-success-bg: #052E16;
+  --status-warning: #F59E0B;
+  --status-warning-bg: #451A03;
+  --status-danger: #EF4444;
+  --status-danger-bg: #450A0A;
+  --status-info: #38BDF8;
+  --status-info-bg: #082F49;
+
+  --shadow-bento-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 14px 32px -14px rgba(0, 0, 0, 0.55);
+  --shadow-bento-float: 0 18px 40px -14px rgba(0, 0, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.35);
+
+  /* 10 SQL Taxonomy Tokens (Dark) */
+  --tax-01-modification-text: #FDBA74;
+  --tax-01-modification-bg: #431407;
+  --tax-02-aggregation-text: #93C5FD;
+  --tax-02-aggregation-bg: #172554;
+  --tax-03-grouping-having-text: #A5B4FC;
+  --tax-03-grouping-having-bg: #1E1B4B;
+  --tax-04-pivoting-text: #D8B4FE;
+  --tax-04-pivoting-bg: #3B0764;
+  --tax-05-set-operations-text: #5EEAD4;
+  --tax-05-set-operations-bg: #042F2E;
+  --tax-06-relational-division-text: #FDA4AF;
+  --tax-06-relational-division-bg: #4C0519;
+  --tax-07-complex-join-text: #FCD34D;
+  --tax-07-complex-join-bg: #451A03;
+  --tax-08-filtering-text: #7DD3FC;
+  --tax-08-filtering-bg: #082F49;
+  --tax-09-retrieval-text: #86EFAC;
+  --tax-09-retrieval-bg: #052E16;
+  --tax-10-complex-text: #CBD5E1;
+  --tax-10-complex-bg: #1E293B;
+}
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-muted: var(--bg-surface-muted);
+  --color-glass: var(--bg-glass);
+  --color-editorial: var(--bg-editorial);
+  --color-editorial-deep: var(--bg-editorial-deep);
+  --color-editor: var(--bg-editor);
+  --color-border-default: var(--border-default);
+  --color-border-focus: var(--border-focus);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-primary-hover: var(--brand-primary-hover);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-accent: var(--brand-accent);
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

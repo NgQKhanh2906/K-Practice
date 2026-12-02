@@ -1,0 +1,372 @@
+import crypto from "node:crypto";
+import { generateObject } from "ai";
+import { and, eq, inArray } from "drizzle-orm";
+import type { NextRequest } from "next/server";
+import { z } from "zod";
+import { AppError, handleApiError, ok } from "@/lib/api-response";
+import {
+  getGeminiModels,
+  resolveGeminiKeyChain,
+  runWithGeminiRotation,
+} from "@/lib/ai/key-manager";
+import { buildEssayGradingSystemPrompt } from "@/lib/ai/prompts";
+import {
+  essayGradingResponseSchema,
+  type EssayChecklistGradeItem,
+} from "@/lib/ai/schemas";
+import { requireSession } from "@/lib/auth/session";
+import { appDb } from "@/lib/db";
+import {
+  documentChunks,
+  documents,
+  fsrsCards,
+  reviewLogs,
+  studyItems,
+  users,
+  type AiFeedbackJson,
+  type EssayContent,
+  type RubricChecklistItem,
+} from "@/lib/db/schema";
+import { isLeechCard } from "@/lib/fsrs/fsrs-engine";
+import {
+  computeKeywordOverlapScore,
+  filterUsableGeminiKeys,
+  verifyChecklistEvidence,
+} from "@/lib/rag/hybrid-search";
+
+const gradeEssaySchema = z.object({
+  study_item_id: z.string().trim().min(1, "Thiếu mã câu tự luận."),
+  student_answer: z
+    .string()
+    .trim()
+    .min(1, "Vui lòng nhập câu trả lời trước khi chấm bài.")
+    .max(20_000, "Câu trả lời tối đa 20.000 ký tự."),
+  duration_ms: z.number().int().min(0).max(3_600_000).optional().default(0),
+});
+
+function buildDeterministicOfflineGrading(
+  studentAnswer: string,
+  checklist: RubricChecklistItem[]
+): {
+  checklist_results: EssayChecklistGradeItem[];
+  overall_comment: string;
+} {
+  const sentences = studentAnswer
+    .split(/(?<=[.!?\n])\s+/)
+    .map((s) => s.trim())
+    .filter((s) => s.length > 0);
+
+  const candidateSegments =
+    sentences.length > 0 ? sentences : [studentAnswer.trim()];
+
+  const results: EssayChecklistGradeItem[] = checklist.map((item) => {
+    const overallOverlap = computeKeywordOverlapScore(
+      item.key_concept,
+      studentAnswer
+    );
+
+    let bestSentence = "";
+    let bestSentenceOverlap = 0;
+    for (const seg of candidateSegments) {
+      const segScore = computeKeywordOverlapScore(item.key_concept, seg);
+      if (segScore > bestSentenceOverlap) {
+        bestSentenceOverlap = segScore;
+        bestSentence = seg;
+      }
+    }
+
+    if (overallOverlap >= 0.42 && bestSentenceOverlap >= 0.25 && bestSentence) {
+      return {
+        checklist_id: item.id,
+        status: "full",
+        student_quote: bestSentence,
+        comment: "Bài làm đã nêu đầy đủ ý chính và khái niệm trọng tâm.",
+      };
+    }
+
+    if (overallOverlap >= 0.18 && bestSentence) {
+      return {
+        checklist_id: item.id,
+        status: "partial",
+        student_quote: bestSentence,
+        comment:
+          "Bài làm có đề cập một phần ý nhưng cần bổ sung thuật ngữ hoặc cơ chế cụ thể hơn.",
+      };
+    }
+
+    return {
+      checklist_id: item.id,
+      status: "missing",
+      student_quote: "",
+      comment: "Bài làm chưa thể hiện rõ ý chính này.",
+    };
+  });
+
+  const fullCount = results.filter((r) => r.status === "full").length;
+  const partialCount = results.filter((r) => r.status === "partial").length;
+
+  return {
+    checklist_results: results,
+    overall_comment: `Đánh giá theo từ khóa giáo trình: đạt đầy đủ ${fullCount}/${checklist.length} ý, đạt một phần ${partialCount} ý.`,
+  };
+}
+
+export async function POST(request: NextRequest) {
+  try {
+    const session = await requireSession();
+    const userId = session.user.id;
+    const rawBody: unknown = await request.json();
+    const parsed = gradeEssaySchema.parse(rawBody);
+
+    const [itemRows, userRows] = await Promise.all([
+      appDb
+        .select()
+        .from(studyItems)
+        .where(
+          and(
+            eq(studyItems.id, parsed.study_item_id),
+            eq(studyItems.userId, userId)
+          )
+        )
+        .limit(1),
+      appDb
+        .select({
+          encryptedGeminiKeys: users.encryptedGeminiKeys,
+        })
+        .from(users)
+        .where(eq(users.id, userId))
+        .limit(1),
+    ]);
+
+    const item = itemRows[0];
+    if (!item || item.itemType !== "essay") {
+      throw new AppError("NOT_FOUND", "Không tìm thấy câu hỏi tự luận.", 404);
+    }
+
+    const content = item.contentJson as EssayContent;
+    const checklist = Array.isArray(content.rubric_checklist)
+      ? content.rubric_checklist
+      : [];
+
+    if (checklist.length === 0) {
+      throw new AppError(
+        "VALIDATION_ERROR",
+        "Câu hỏi tự luận này chưa có thang điểm rubric_checklist.",
+        400
+      );
+    }
+
+    const existingCardRows = await appDb
+      .select()
+      .from(fsrsCards)
+      .where(
+        and(eq(fsrsCards.studyItemId, item.id), eq(fsrsCards.userId, userId))
+      )
+      .limit(1);
+
+    const now = new Date();
+    let card = existingCardRows[0];
+    if (!card) {
+      const newCardId = crypto.randomUUID();
+      await appDb.insert(fsrsCards).values({
+        id: newCardId,
+        userId,
+        studyItemId: item.id,
+        state: "new",
+        due: now,
+        stability: 0,
+        difficulty: 0,
+        elapsedDays: 0,
+        scheduledDays: 0,
+        reps: 0,
+        lapses: 0,
+        consecutiveAgain: 0,
+        lastReview: null,
+        createdAt: now,
+        updatedAt: now,
+      });
+
+      const createdRows = await appDb
+        .select()
+        .from(fsrsCards)
+        .where(eq(fsrsCards.id, newCardId))
+        .limit(1);
+      card = createdRows[0];
+    }
+
+    const userEncryptedKeysJson = userRows[0]?.encryptedGeminiKeys ?? null;
+    const keyChain = filterUsableGeminiKeys(
+      resolveGeminiKeyChain({
+        userEncryptedKeysJson,
+        purpose: "ocr_rag",
+      })
+    );
+
+    let rawChecklistResults: EssayChecklistGradeItem[];
+    let overallComment = "";
+
+    if (keyChain.length > 0) {
+      const systemPrompt = buildEssayGradingSystemPrompt({
+        promptMarkdown: content.prompt_markdown,
+        modelAnswerMarkdown: content.model_answer_markdown,
+        checklist: checklist.map((c) => ({
+          id: c.id,
+          key_concept: c.key_concept,
+          point_weight: c.point_weight,
+        })),
+      });
+
+      const aiResponse = await runWithGeminiRotation(
+        keyChain,
+        async (apiKey) => {
+          const models = getGeminiModels(apiKey);
+          return generateObject({
+            model: models.standard,
+            schema: essayGradingResponseSchema,
+            system: systemPrompt,
+            prompt: `BÀI LÀM CỦA SINH VIÊN:\n${parsed.student_answer}`,
+          });
+        }
+      );
+
+      rawChecklistResults = aiResponse.object.checklist_results;
+      overallComment = aiResponse.object.overall_comment?.trim() ?? "";
+    } else {
+      const offline = buildDeterministicOfflineGrading(
+        parsed.student_answer,
+        checklist
+      );
+      rawChecklistResults = offline.checklist_results;
+      overallComment = offline.overall_comment;
+    }
+
+    const verifiedResults = verifyChecklistEvidence(
+      parsed.student_answer,
+      checklist,
+      rawChecklistResults
+    );
+
+    const totalWeight = verifiedResults.reduce(
+      (sum, row) => sum + (row.point_weight > 0 ? row.point_weight : 0),
+      0
+    );
+    const earnedWeight = verifiedResults.reduce((sum, row) => {
+      if (row.status === "full") return sum + row.point_weight;
+      if (row.status === "partial") return sum + row.point_weight * 0.5;
+      return sum;
+    }, 0);
+
+    const totalScorePct =
+      totalWeight > 0
+        ? Number(((earnedWeight / totalWeight) * 100).toFixed(1))
+        : 0;
+
+    const requireSelfVerification =
+      totalScorePct < 70 ||
+      verifiedResults.some((row) => row.status === "partial");
+
+    const isLeech = isLeechCard(card.lapses, card.consecutiveAgain);
+    const feynmanLocked = totalScorePct < 70 && isLeech;
+
+    const chunkIds = Array.from(
+      new Set(
+        verifiedResults
+          .map((r) => r.source_chunk_id)
+          .filter((id) => id.trim().length > 0)
+      )
+    );
+
+    const chunkMetaRows =
+      chunkIds.length > 0
+        ? await appDb
+            .select({
+              id: documentChunks.id,
+              documentId: documentChunks.documentId,
+              documentTitle: documents.title,
+              headingPath: documentChunks.headingPath,
+              pageNumber: documentChunks.pageNumber,
+            })
+            .from(documentChunks)
+            .innerJoin(documents, eq(documentChunks.documentId, documents.id))
+            .where(
+              and(
+                eq(documentChunks.userId, userId),
+                inArray(documentChunks.id, chunkIds)
+              )
+            )
+        : [];
+
+    const chunkMetaMap = new Map(chunkMetaRows.map((row) => [row.id, row]));
+
+    const enrichedResults = verifiedResults.map((row) => {
+      const meta = chunkMetaMap.get(row.source_chunk_id);
+      return {
+        checklist_id: row.checklist_id,
+        key_concept: row.key_concept,
+        point_weight: row.point_weight,
+        status: row.status,
+        student_quote: row.student_quote,
+        comment: row.comment,
+        source_chunk_id: row.source_chunk_id,
+        source_page: meta?.pageNumber ?? row.source_page,
+        source_document_id: meta?.documentId ?? item.documentId ?? null,
+        source_document_title: meta?.documentTitle ?? null,
+        heading_path: meta?.headingPath ?? null,
+        evidence_verified: row.evidence_verified,
+      };
+    });
+
+    const preliminaryRating: 1 | 2 | 3 | 4 =
+      totalScorePct >= 85
+        ? 4
+        : totalScorePct >= 70
+          ? 3
+          : totalScorePct >= 40
+            ? 2
+            : 1;
+
+    const aiFeedbackJson: AiFeedbackJson = {
+      feedback_type: "essay_checklist",
+      total_score_pct: totalScorePct,
+      items: verifiedResults.map((row) => ({
+        checklist_id: row.checklist_id,
+        status: row.status,
+        student_quote: row.student_quote,
+        comment: row.comment,
+      })),
+      summary:
+        overallComment ||
+        `Tổng điểm checklist: ${totalScorePct}%.`,
+    };
+
+    // Append-only log entry for grading feedback
+    await appDb.insert(reviewLogs).values({
+      id: crypto.randomUUID(),
+      cardId: card.id,
+      userId,
+      rating: preliminaryRating,
+      stateBefore: card.state,
+      elapsedDays: card.elapsedDays,
+      scheduledDays: card.scheduledDays,
+      durationMs: parsed.duration_ms,
+      feynmanExplanation: null,
+      aiFeedbackJson,
+      reviewedAt: now,
+    });
+
+    return ok({
+      study_item_id: item.id,
+      card_id: card.id,
+      total_score_pct: totalScorePct,
+      require_self_verification: requireSelfVerification,
+      feynman_locked: feynmanLocked,
+      checklist_results: enrichedResults,
+      model_answer_markdown: feynmanLocked
+        ? null
+        : content.model_answer_markdown,
+      overall_comment: overallComment || aiFeedbackJson.summary,
+    });
+  } catch (error) {
+    return handleApiError(error);
+  }
+}
