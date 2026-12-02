@@ -2,7 +2,8 @@ import "dotenv/config";
 import dotenv from "dotenv";
 import crypto from "node:crypto";
 import type { RowDataPacket } from "mysql2";
-import { appDb, appPool } from "./index";
+import type { AppDatabase } from "./index";
+import type mysql from "mysql2/promise";
 import {
   documentChunks,
   documents,
@@ -27,7 +28,7 @@ function sha256(input: string): string {
   return crypto.createHash("sha256").update(input).digest("hex");
 }
 
-async function ensureFulltextIndex() {
+async function ensureFulltextIndex(appPool: mysql.Pool) {
   const [rows] = await appPool.query<RowDataPacket[]>(
     `SELECT COUNT(*) AS cnt
      FROM INFORMATION_SCHEMA.STATISTICS
@@ -43,8 +44,8 @@ async function ensureFulltextIndex() {
   }
 }
 
-async function seed() {
-  await ensureFulltextIndex();
+async function seed(appDb: AppDatabase, appPool: mysql.Pool) {
+  await ensureFulltextIndex(appPool);
   const userId = "user_demo_kpractice";
   const now = new Date();
 
@@ -725,11 +726,16 @@ CREATE TABLE purchase_orders (
   );
 }
 
-seed()
-  .catch((error) => {
-    console.error("[SEED_ERROR]", error);
-    process.exitCode = 1;
-  })
-  .finally(async () => {
+async function main() {
+  const { appDb, appPool } = await import("./index");
+  try {
+    await seed(appDb, appPool);
+  } finally {
     await appPool.end();
-  });
+  }
+}
+
+main().catch((error) => {
+  console.error("[SEED_ERROR]", error);
+  process.exitCode = 1;
+});
