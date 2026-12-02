@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -22,7 +23,6 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ThemeToggle } from "@/components/layout/theme-toggle";
 
 const ACCOUNT_BENEFITS = [
   {
@@ -115,46 +115,64 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)] px-4 py-6 sm:px-6 sm:py-8">
+    <div className="nature-canvas-bg flex min-h-screen flex-col px-4 py-6 sm:px-6 sm:py-8">
       <div className="mx-auto flex w-full max-w-5xl items-center justify-between pb-6">
         <Link
           href="/"
-          className="flex items-center gap-2.5 font-semibold text-[var(--text-primary)]"
+          className="flex items-center gap-2.5 font-bold text-[var(--text-primary)]"
         >
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--brand-primary)] font-mono text-sm font-bold text-white shadow-[0_6px_14px_-6px_rgba(15,92,98,0.45)]">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--brand-primary)] font-mono text-sm font-bold text-white shadow-[var(--shadow-brand-pill)]">
             K
           </span>
           <span className="text-base tracking-tight">K-Practice</span>
         </Link>
-        <ThemeToggle />
+        <Link
+          href="/login"
+          className="rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] shadow-sm transition-[background-color] duration-150 hover:bg-[var(--bg-surface-muted)]"
+        >
+          Đăng nhập
+        </Link>
       </div>
 
       <div className="mx-auto flex w-full max-w-5xl flex-1 items-center justify-center">
-        <div className="grid w-full grid-cols-1 overflow-hidden rounded-[28px] border border-[var(--border-default)] bg-[var(--bg-surface)] p-2.5 shadow-[var(--shadow-bento-float)] lg:grid-cols-12 lg:gap-3 lg:p-3">
-          <aside className="hidden flex-col justify-between rounded-[24px] bg-gradient-to-br from-[var(--bg-editorial)] to-[var(--bg-editorial-deep)] p-8 text-white lg:col-span-5 lg:flex">
-            <div className="space-y-4">
+        <div className="grid w-full grid-cols-1 overflow-hidden rounded-[34px] border border-[var(--border-default)] bg-[var(--bg-surface)] p-2.5 shadow-[var(--shadow-bento-float)] lg:grid-cols-12 lg:gap-3 lg:p-3">
+          <aside className="relative hidden overflow-hidden rounded-[26px] bg-[var(--bg-editorial-deep)] p-8 text-white lg:col-span-5 lg:flex lg:flex-col lg:justify-between">
+            <Image
+              src="/images/nature/auth-valley-vista.png"
+              alt="Thung lũng núi hồ thiên nhiên K-Practice"
+              fill
+              priority
+              sizes="(max-width: 1024px) 0px, 420px"
+              className="object-cover"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#13424E]/88 via-[#1D5F6E]/68 to-[#13424E]/92"
+            />
+
+            <div className="relative z-10 space-y-3">
               <h2 className="text-2xl font-bold leading-snug tracking-tight">
                 Khởi tạo không gian ôn thi CNTT cá nhân
               </h2>
-              <p className="text-sm leading-6 text-white/80">
+              <p className="text-sm leading-6 text-white/85">
                 Thiết lập môn học kèm ngày thi, nhập đề từ PDF hoặc Google Drive
                 và bắt đầu luyện tập ngay.
               </p>
             </div>
 
-            <ul className="mt-8 space-y-4">
+            <ul className="relative z-10 mt-8 space-y-4">
               {ACCOUNT_BENEFITS.map((item) => {
                 const Icon = item.icon;
                 return (
                   <li key={item.title} className="flex items-start gap-3">
-                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/12 text-white">
+                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm">
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
                       <p className="text-sm font-semibold text-white">
                         {item.title}
                       </p>
-                      <p className="text-xs leading-5 text-white/75">
+                      <p className="text-xs leading-5 text-white/80">
                         {item.detail}
                       </p>
                     </div>
@@ -164,7 +182,7 @@ export default function RegisterPage() {
             </ul>
           </aside>
 
-          <div className="flex flex-col justify-center rounded-[22px] p-5 sm:p-8 lg:col-span-7">
+          <div className="flex flex-col justify-center rounded-[26px] p-5 sm:p-8 lg:col-span-7">
             <div className="mx-auto w-full max-w-md space-y-5">
               <div className="space-y-1.5">
                 <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
@@ -322,7 +340,7 @@ export default function RegisterPage() {
                 Đã có tài khoản?{" "}
                 <Link
                   href="/login"
-                  className="font-medium text-[var(--brand-primary)] hover:underline"
+                  className="font-semibold text-[var(--brand-primary)] hover:underline"
                 >
                   Đăng nhập
                 </Link>

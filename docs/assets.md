@@ -12,28 +12,32 @@ Toàn bộ giao diện **K-Practice** sử dụng thống nhất bộ icon vecto
 | **Trắc nghiệm & CBT** | `Flag`, `Clock`, `Shuffle`, `Maximize2`, `CheckCircle2`, `XCircle` | Gắn cờ câu phân vân, bấm giờ, trộn đa chương, toàn màn hình CBT |
 | **Tự luận & Feynman** | `Quote`, `BookMarked`, `Lock`, `Unlock`, `Brain`, `MessageSquareQuote` | Trích dẫn bài làm, liên kết trang giáo trình, khóa/mở Cổng Feynman |
 | **SQL Lab** | `Play`, `Send`, `Table2`, `KeyRound`, `Link2`, `GripVertical`, `Lightbulb`, `Terminal` | Chạy thử (`Run`), Nộp chấm (`Submit`), Schema bảng, PK/FK, khối Parsons, gợi ý Socratic |
-| **Anki & Hệ thống** | `Download`, `FileArchive`, `HardDriveDownload`, `Sun`, `Moon`, `Key` | Xuất `.apkg`, sao lưu `.json`, đổi giao diện Sáng/Tối, quản lý BYOK Key |
+| **Anki & Hệ thống** | `Download`, `FileArchive`, `HardDriveDownload`, `Key` | Xuất `.apkg`, sao lưu `.json`, quản lý BYOK Key |
 
 ---
 
 ## 2. Cấu hình Fonts & CSS Toán học
 
 - **Google Fonts (`next/font/google` trong `src/app/layout.tsx`):**
-  - `Inter` (subsets: `["latin", "vietnamese"]`, weights: `["400", "500", "600", "700"]`, variable: `--font-sans`).
+  - `Plus_Jakarta_Sans` (subsets: `["latin", "vietnamese"]`, weights: `["400", "500", "600", "700", "800"]`, variable: `--font-sans`).
   - `JetBrains_Mono` (subsets: `["latin", "vietnamese"]`, weights: `["400", "500", "600"]`, variable: `--font-mono`).
 - **KaTeX Stylesheet:** Import `katex/dist/katex.min.css` ở root layout; các tệp font `.woff2` của KaTeX được Next.js đóng gói cục bộ từ `node_modules/katex/dist/fonts/` (hoạt động không phụ thuộc CDN ngoài).
 
 ---
 
-## 3. Tài nguyên SVG tĩnh & Âm thanh tùy chọn
+## 3. Tài nguyên Đồ họa Thiên nhiên & Âm thanh tùy chọn
 
-- **Thư mục `public/images/`:**
-  - `logo-kpractice.svg`: Biểu tượng chữ `K` kết hợp dấu ngoặc nhọn truy vấn/toán học tối giản (`32x32` px), hỗ trợ `currentColor` để tự đổi màu theo Light/Dark Mode.
-  - `empty-sql-lab.svg`: Hình minh họa đường nét vector đơn sắc (`160x120` px) thể hiện bảng dữ liệu và kính lúp cho trạng thái rỗng SQL Lab.
-  - `empty-verify-queue.svg`: Hình minh họa danh sách đã hoàn thành (`160x120` px) cho màn hình Hậu kiểm khi hết câu chờ duyệt.
-  - `empty-subjects.svg`: Hình minh họa quyển sách và lịch (`160x120` px) khi người dùng mới đăng nhập lần đầu.
+- **Thư mục `public/images/` & `public/images/nature/`:**
+  - `logo-kpractice.svg`: Biểu tượng chữ `K` kết hợp dấu ngoặc nhọn truy vấn và chồi lá xanh mềm (`32x32` px) đồng bộ bảng màu Pure Light Mode.
+  - `nature/hero-meadow-panorama.png` (`16:9`): Toàn cảnh thung lũng nắng sớm với khoảng trời thoáng phía trên cho Hero Landing.
+  - `nature/auth-valley-vista.png` (`3:4`): Tranh dọc thung lũng núi hồ dùng cho khung giới thiệu Đăng nhập / Đăng ký.
+  - `nature/dashboard-hill-banner.png` (`16:9`): Cảnh đồi núi lam-ngọc dịu làm nền hòa trộn cho Focus Hero trên Dashboard.
+  - `nature/empty-subjects-meadow.png` (`4:3`): Minh họa linh vật thiên nhiên mang sổ nhỏ trên đồi cỏ cho trạng thái rỗng Môn học / Dashboard.
+  - `nature/empty-verify-sprout.png` (`4:3`): Minh họa linh vật chồi non cầm kính lúp soi giọt sương cho trạng thái rỗng Hậu kiểm.
+  - `nature/empty-sql-pond.png` (`4:3`): Minh họa hồ nước pha lê và hàng đá cuội gọn gàng cho trạng thái rỗng SQL Lab.
+  - Các tệp SVG dự phòng ban đầu: `empty-sql-lab.svg`, `empty-verify-queue.svg`, `empty-subjects.svg`.
 - **Tệp biểu tượng trình duyệt (`public/`):** `favicon.ico`, `icon.svg`, `og-cover.png` (`1200x630` px).
-- **Âm thanh thông báo (0 KB tệp ngoài):** Dùng Web Audio API (`AudioContext` + `OscillatorNode` tạo 2 nốt nhẹ tần số `523.25 Hz` và `659.25 Hz` trong `300 ms`) để báo hết 1 phiên Pomodoro 25 phút hoặc khi hoàn tất lô OCR dài. Mặc định cung cấp nút bật/tắt âm thanh trong Header.
+- **Âm thanh thông báo (0 KB tệp ngoài):** Dùng Web Audio API (`AudioContext` + `OscillatorNode` tạo 2 nốt nhẹ tần số `523.25 Hz` và `659.25 Hz` trong `300 ms`) để báo hết 1 phiên Pomodoro 25 phút hoặc khi hoàn tất lô OCR dài. Mặc định cung cấp nút bật/tắt âm thanh trong bảng Pomodoro.
 
 ---
 

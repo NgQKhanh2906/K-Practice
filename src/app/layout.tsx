@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 import { ColdStartBanner } from "@/components/layout/cold-start-banner";
 
-const inter = Inter({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-sans",
   display: "swap",
 });
@@ -19,7 +19,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "K-Practice — All-in-One Exam Prep & SQL Lab Studio",
+  title: "K-Practice — Susun-Susun Nature Study & SQL Lab Studio",
   description:
     "Nền tảng ôn thi đại học khối CNTT: Số hóa đề thi LaTeX, Tự luận RAG Tiếng Việt, SQL Lab DBLab PTIT và Lịch ôn FSRS.",
   icons: {
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: "K-Practice — All-in-One Exam Prep & SQL Lab Studio",
+    title: "K-Practice — Susun-Susun Nature Study & SQL Lab Studio",
     description:
       "Nền tảng ôn thi đại học khối CNTT: Số hóa đề thi LaTeX, Tự luận RAG Tiếng Việt, SQL Lab DBLab PTIT và Lịch ôn FSRS.",
     images: [
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
         url: "/og-cover.png",
         width: 1200,
         height: 630,
-        alt: "K-Practice Academic Focus Studio",
+        alt: "K-Practice Susun-Susun Nature Studio",
       },
     ],
     locale: "vi_VN",
@@ -53,7 +53,7 @@ export default function RootLayout({
   return (
     <html
       lang="vi"
-      className={`${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased">

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -263,26 +264,39 @@ export function BentoDashboardClient({
     <div className="grid grid-cols-1 gap-4 md:gap-5 xl:grid-cols-12">
       {/* Left 8 Columns */}
       <div className="flex min-w-0 flex-col gap-4 md:gap-5 xl:col-span-8">
-        {/* a) Deep Editorial Teal Focus Hero Bento Card */}
+        {/* a) Susun-Susun Valley Focus Hero Bento Card */}
         <section
           aria-label="Tổng quan phiên học hôm nay"
-          className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[var(--bg-editorial)] to-[var(--bg-editorial-deep)] p-5 text-[#F4FAFB] shadow-[var(--shadow-bento-card)] md:p-6"
+          className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[var(--bg-editorial)] to-[var(--bg-editorial-deep)] p-5 text-[#F4FAFB] shadow-[var(--shadow-bento-float)] md:p-6"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <Image
+            src="/images/nature/dashboard-hill-banner.png"
+            alt=""
+            aria-hidden="true"
+            fill
+            sizes="(max-width: 1280px) 100vw, 860px"
+            className="pointer-events-none object-cover object-right opacity-85"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#13424E]/95 via-[#185260]/80 to-[#13424E]/35"
+          />
+
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-2.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1 font-mono text-xs font-medium text-[#E2F5F7] tabular-nums">
-                <CalendarClock className="h-3.5 w-3.5 text-[#5EEAD4]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/14 px-3 py-1 font-mono text-xs font-medium text-[#E4F7FA] backdrop-blur-sm tabular-nums">
+                <CalendarClock className="h-3.5 w-3.5 text-[#88D46B]" />
                 {formatVietnamPlanDateLabel(schedule.planDate)}
               </span>
 
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EA580C]/25 px-3 py-1 font-mono text-xs font-semibold text-[#FED7AA] tabular-nums">
-                <Flame className="h-3.5 w-3.5 text-[#FB923C]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FEF6D8]/22 px-3 py-1 font-mono text-xs font-semibold text-[#FDE68A] backdrop-blur-sm tabular-nums">
+                <Flame className="h-3.5 w-3.5 text-[#F4CF47]" />
                 {analytics.study_streak_days} ngày liên tiếp
               </span>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1 font-mono text-xs font-medium text-white tabular-nums">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/14 px-3 py-1 font-mono text-xs font-medium text-white backdrop-blur-sm tabular-nums">
                 {liveCompletedMins}/{schedule.dailyBudgetMins} phút ({progressPct}
                 %)
               </span>
@@ -292,7 +306,7 @@ export function BentoDashboardClient({
                   "inline-flex items-center gap-1 rounded-full px-3 py-1 font-mono text-xs font-semibold tabular-nums",
                   isOverloaded
                     ? "bg-[#FEE2E2] text-[#991B1B]"
-                    : "bg-[#CCFBF1] text-[#0F766E]"
+                    : "bg-[#E7F5DF] text-[#166534]"
                 )}
               >
                 Áp lực {schedule.overloadRatio.toFixed(2)}x
@@ -300,15 +314,12 @@ export function BentoDashboardClient({
             </div>
           </div>
 
-          <div className="mt-5 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div className="relative z-10 mt-5 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div className="min-w-0 space-y-1.5">
-              <p className="text-xs font-medium tracking-wide text-[#99E2E8] uppercase">
-                Academic Focus Studio
-              </p>
               <h1 className="text-2xl font-bold tracking-tight text-white md:text-[26px]">
                 Xin chào {userName}, giữ nhịp ôn tập hôm nay
               </h1>
-              <p className="max-w-2xl text-sm leading-relaxed text-[#CDEAEF]">
+              <p className="max-w-2xl text-sm leading-relaxed text-[#D8EFF3]">
                 Hiện có{" "}
                 <span className="font-mono font-semibold text-white tabular-nums">
                   {analytics.due_now_count}
@@ -334,26 +345,26 @@ export function BentoDashboardClient({
           </div>
 
           {/* Progress Bar inside Hero */}
-          <div className="mt-4 space-y-1.5">
-            <div className="h-2 w-full overflow-hidden rounded-full bg-white/15">
+          <div className="relative z-10 mt-4 space-y-1.5">
+            <div className="h-2.5 w-full overflow-hidden rounded-full bg-white/18 backdrop-blur-sm">
               <div
-                className="h-full rounded-full bg-[#5EEAD4] transition-[width] duration-300"
+                className="h-full rounded-full bg-gradient-to-r from-[#88D46B] to-[#63D2C6] transition-[width] duration-300"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
           </div>
 
           {/* 4 Quick-Launch Pill Links */}
-          <div className="mt-5 flex flex-wrap items-center gap-2">
+          <div className="relative z-10 mt-5 flex flex-wrap items-center gap-2">
             {quickLaunchLinks.map((item) => {
               const Icon = item.icon;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-semibold text-white backdrop-blur-sm transition-[background-color,border-color,transform] duration-150 hover:border-white/30 hover:bg-white/20 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4]"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/14 px-4 py-2 text-xs font-semibold text-white backdrop-blur-sm transition-[background-color,border-color,transform] duration-150 hover:border-white/35 hover:bg-white/24 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#88D46B]"
                 >
-                  <Icon className="h-3.5 w-3.5 text-[#5EEAD4]" />
+                  <Icon className="h-3.5 w-3.5 text-[#A8DF76]" />
                   <span>{item.label}</span>
                   <ArrowUpRight className="h-3.5 w-3.5 opacity-80" />
                 </Link>
@@ -401,7 +412,7 @@ export function BentoDashboardClient({
 
             <Link
               href="/quiz"
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--brand-primary)] px-4 py-2 text-xs font-semibold text-white shadow-[0_6px_16px_-6px_rgba(15,92,98,0.45)] transition-[background-color,transform] duration-150 hover:bg-[var(--brand-primary-hover)] active:scale-[0.98]"
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--brand-primary)] px-4 py-2 text-xs font-semibold text-white shadow-[var(--shadow-brand-pill)] transition-[background-color,transform] duration-150 hover:bg-[var(--brand-primary-hover)] active:scale-[0.98]"
             >
               <Sparkles className="h-3.5 w-3.5" />
               <span className="font-mono tabular-nums">

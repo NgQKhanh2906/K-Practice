@@ -337,6 +337,8 @@ async function DashboardContent({
         title="Chưa có môn học nào"
         description="Hãy thêm môn học đầu tiên kèm ngày thi để hệ thống tính toán đếm ngược, phân bổ phiên Pomodoro và tự động nâng ngưỡng ghi nhớ FSRS."
         icon={<BookOpen className="h-6 w-6" />}
+        illustrationSrc="/images/nature/empty-subjects-meadow.png"
+        illustrationAlt="Linh vật thiên nhiên đồng hành trên đồi cỏ xanh"
         actionLabel="Thêm môn học đầu tiên"
         actionHref="/subjects"
       />
