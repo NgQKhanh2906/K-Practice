@@ -5,7 +5,7 @@ services:
     plan: free
     region: singapore
     branch: main
-    buildCommand: npm ci --include=dev && npx drizzle-kit push --force && npm run build
+    buildCommand: NODE_OPTIONS="--max-old-space-size=1536" npm ci --include=dev && NODE_OPTIONS="--max-old-space-size=1536" npx drizzle-kit push --force && NODE_OPTIONS="--max-old-space-size=1536" npm run build
     startCommand: npm run start
     healthCheckPath: /api/health
     envVars:
