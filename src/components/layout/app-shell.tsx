@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -34,8 +35,14 @@ interface AppShellProps {
 
 function BrandMark() {
   return (
-    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--brand-primary)] font-mono text-sm font-bold text-white shadow-[var(--shadow-brand-pill)]">
-      K
+    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--bg-surface)] p-1 shadow-sm ring-1 ring-[var(--border-default)]">
+      <Image
+        src="/images/logo-kpractice.png"
+        alt="Logo K-Practice"
+        width={28}
+        height={28}
+        className="h-7 w-7 object-contain"
+      />
     </span>
   );
 }
@@ -317,9 +324,10 @@ export function AppShell({ user, children }: AppShellProps) {
         <header className="sticky top-2 z-30 mx-3 mt-3 flex h-14 items-center justify-between gap-2 rounded-full border border-[var(--border-default)] bg-[var(--bg-glass)] px-3 shadow-[var(--shadow-bento-card)] backdrop-blur-md md:top-4 md:mx-0 md:mt-0 md:px-5">
           <div className="flex min-w-0 items-center gap-2.5">
             <Link
-              href="/dashboard"
-              className="flex shrink-0 items-center md:hidden"
-              aria-label="Về Dashboard"
+              href="/?view=landing"
+              className="flex shrink-0 items-center gap-2 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]"
+              aria-label="Về trang Landing K-Practice"
+              title="Về trang chủ K-Practice"
             >
               <BrandMark />
             </Link>

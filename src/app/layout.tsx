@@ -24,9 +24,11 @@ export const metadata: Metadata = {
     "Nền tảng ôn thi đại học khối CNTT: Số hóa đề thi LaTeX, Tự luận RAG Tiếng Việt, SQL Lab DBLab PTIT và Lịch ôn FSRS.",
   icons: {
     icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/favicon.ico", sizes: "32x32 48x48" },
+      { url: "/icon.png", type: "image/png", sizes: "192x192" },
     ],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/icon.png", sizes: "192x192", type: "image/png" }],
   },
   openGraph: {
     title: "K-Practice — Susun-Susun Nature Study & SQL Lab Studio",

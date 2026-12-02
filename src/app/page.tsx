@@ -61,7 +61,14 @@ const EDITORIAL_FEATURES = [
   },
 ] as const;
 
-export default async function HomePage() {
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ view?: string }>;
+}) {
+  const resolvedSearchParams = searchParams ? await searchParams : undefined;
+  const forceLandingView = resolvedSearchParams?.view === "landing";
+
   let session = null;
   try {
     session = await getServerSession();
@@ -69,7 +76,7 @@ export default async function HomePage() {
     session = null;
   }
 
-  if (session) {
+  if (session && !forceLandingView) {
     redirect("/dashboard");
   }
 
@@ -78,16 +85,16 @@ export default async function HomePage() {
       <div className="mx-auto w-full max-w-7xl px-3 pt-3 sm:px-6 sm:pt-5">
         <header className="flex h-14 items-center justify-between gap-2 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 shadow-[var(--shadow-bento-card)] sm:px-5">
           <Link
-            href="/"
+            href={session ? "/?view=landing" : "/"}
             className="flex min-w-0 shrink-0 items-center gap-2.5 font-bold tracking-tight text-[var(--text-primary)]"
           >
             <Image
-              src="/images/logo-kpractice.svg"
+              src="/images/logo-kpractice.png"
               alt="Logo K-Practice"
-              width={28}
-              height={28}
-              unoptimized
-              className="h-7 w-7 shrink-0"
+              width={36}
+              height={36}
+              priority
+              className="h-8 w-8 shrink-0 object-contain sm:h-9 sm:w-9"
             />
             <span className="text-[15px] font-bold sm:text-base">
               K-Practice
@@ -99,26 +106,38 @@ export default async function HomePage() {
             aria-label="Điều hướng tài khoản"
             className="flex shrink-0 items-center gap-1.5 sm:gap-2"
           >
-            <Link
-              href="/login"
-              className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 text-[13px] font-semibold text-[var(--text-primary)] transition-[background-color,border-color] duration-150 hover:bg-[var(--bg-surface-muted)] sm:h-9 sm:px-4"
-            >
-              <LogIn
-                className="hidden h-3.5 w-3.5 shrink-0 sm:inline-block"
-                aria-hidden="true"
-              />
-              <span>Đăng nhập</span>
-            </Link>
-            <Link
-              href="/register"
-              className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--brand-primary)] px-3 text-[13px] font-semibold text-white shadow-[var(--shadow-brand-pill)] transition-[background-color] duration-150 hover:bg-[var(--brand-primary-hover)] sm:h-9 sm:px-4"
-            >
-              <UserPlus
-                className="hidden h-3.5 w-3.5 shrink-0 sm:inline-block"
-                aria-hidden="true"
-              />
-              <span>Đăng ký</span>
-            </Link>
+            {session ? (
+              <Link
+                href="/dashboard"
+                className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--brand-primary)] px-3.5 text-[13px] font-semibold text-white shadow-[var(--shadow-brand-pill)] transition-[background-color] duration-150 hover:bg-[var(--brand-primary-hover)] sm:h-9 sm:px-4"
+              >
+                <span>Vào Dashboard</span>
+                <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              </Link>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 text-[13px] font-semibold text-[var(--text-primary)] transition-[background-color,border-color] duration-150 hover:bg-[var(--bg-surface-muted)] sm:h-9 sm:px-4"
+                >
+                  <LogIn
+                    className="hidden h-3.5 w-3.5 shrink-0 sm:inline-block"
+                    aria-hidden="true"
+                  />
+                  <span>Đăng nhập</span>
+                </Link>
+                <Link
+                  href="/register"
+                  className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--brand-primary)] px-3 text-[13px] font-semibold text-white shadow-[var(--shadow-brand-pill)] transition-[background-color] duration-150 hover:bg-[var(--brand-primary-hover)] sm:h-9 sm:px-4"
+                >
+                  <UserPlus
+                    className="hidden h-3.5 w-3.5 shrink-0 sm:inline-block"
+                    aria-hidden="true"
+                  />
+                  <span>Đăng ký</span>
+                </Link>
+              </>
+            )}
           </div>
         </header>
       </div>
