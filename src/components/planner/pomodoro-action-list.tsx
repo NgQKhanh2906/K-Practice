@@ -145,7 +145,7 @@ function findFirstPendingTarget(
       return {
         subjectId: alloc.subject_id,
         subjectName: alloc.subject_name,
-        color: alloc.color || "#0F5C62",
+        color: alloc.color || "#1B6B74",
         blockIndex: idx,
         label: blk.label,
         focusTask: blk.focus_task,
@@ -161,7 +161,7 @@ function findFirstPendingTarget(
   return {
     subjectId: firstAlloc.subject_id,
     subjectName: firstAlloc.subject_name,
-    color: firstAlloc.color || "#0F5C62",
+    color: firstAlloc.color || "#1B6B74",
     blockIndex: 0,
     label: blk.label,
     focusTask: blk.focus_task,
@@ -308,7 +308,7 @@ export function PomodoroActionList({
     setActiveTarget({
       subjectId: alloc.subject_id,
       subjectName: alloc.subject_name,
-      color: alloc.color || "#0F5C62",
+      color: alloc.color || "#1B6B74",
       blockIndex,
       label: block.label,
       focusTask: block.focus_task,
@@ -486,7 +486,7 @@ export function PomodoroActionList({
               type="button"
               onClick={() => setIsRunning((prev) => !prev)}
               aria-label={isRunning ? "Tạm dừng đồng hồ" : "Bắt đầu đồng hồ"}
-              className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[var(--brand-primary)] text-white shadow-[0_10px_22px_-8px_rgba(15,92,98,0.55)] transition-[background-color,transform] duration-150 hover:bg-[var(--brand-primary-hover)] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] focus-visible:ring-offset-2"
+              className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[var(--brand-primary)] text-white shadow-[var(--shadow-brand-pill)] transition-[background-color,transform] duration-150 hover:bg-[var(--brand-primary-hover)] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] focus-visible:ring-offset-2"
             >
               {isRunning ? (
                 <Pause className="h-5 w-5" />

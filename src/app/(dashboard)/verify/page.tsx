@@ -241,6 +241,8 @@ export default function VerifyPage() {
           title="Hàng đợi hậu kiểm đang trống"
           description="Tất cả câu hỏi đã được duyệt vào kho FSRS. Bạn có thể nạp thêm tài liệu mới hoặc bắt đầu làm đề thi ngay."
           icon={<CheckCircle2 className="h-6 w-6 text-[var(--status-success)]" />}
+          illustrationSrc="/images/nature/empty-verify-sprout.png"
+          illustrationAlt="Linh vật chồi non soi giọt sương bên bờ suối xanh"
           actionLabel="Nạp thêm tài liệu"
           actionHref="/ingest"
         />

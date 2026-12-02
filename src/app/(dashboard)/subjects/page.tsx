@@ -445,6 +445,8 @@ export default function SubjectsPage() {
           title="Chưa có môn học nào"
           description="Thêm môn học đầu tiên với ngày thi và trọng số ưu tiên để bắt đầu nhập đề cương và lập lịch ôn tập FSRS."
           icon={<BookOpen className="h-6 w-6" />}
+          illustrationSrc="/images/nature/empty-subjects-meadow.png"
+          illustrationAlt="Linh vật thiên nhiên đồng hành trên đồi cỏ xanh"
           actionLabel="Tạo môn học đầu tiên"
           onAction={openCreateModal}
         />

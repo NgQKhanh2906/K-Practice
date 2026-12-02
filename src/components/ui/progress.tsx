@@ -28,7 +28,7 @@ export function Progress({
       {...props}
     >
       <div
-        className="h-full rounded-full bg-[var(--brand-primary)] transition-[width] duration-300 ease-out"
+        className="h-full rounded-full bg-gradient-to-r from-[var(--brand-meadow)] to-[var(--brand-primary)] transition-[width] duration-300 ease-out"
         style={{ width: `${pct}%` }}
       />
     </div>

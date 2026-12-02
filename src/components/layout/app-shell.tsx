@@ -20,7 +20,6 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { CommandPalette } from "./command-palette";
 import { SIDEBAR_NAV_ITEMS, SidebarNav } from "./sidebar-nav";
-import { ThemeToggle } from "./theme-toggle";
 
 export interface AppShellUser {
   id: string;
@@ -35,7 +34,7 @@ interface AppShellProps {
 
 function BrandMark() {
   return (
-    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--brand-primary)] font-mono text-sm font-bold text-white shadow-[0_6px_14px_-6px_rgba(15,92,98,0.55)]">
+    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--brand-primary)] font-mono text-sm font-bold text-white shadow-[var(--shadow-brand-pill)]">
       K
     </span>
   );
@@ -143,12 +142,12 @@ export function AppShell({ user, children }: AppShellProps) {
   ];
 
   return (
-    <div className="flex min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] md:gap-4 md:p-4">
+    <div className="nature-canvas-bg flex min-h-screen text-[var(--text-primary)] md:gap-4 md:p-4">
       {/* Desktop Floating Pill Rail */}
       <aside
         aria-label="Thanh điều hướng studio"
         className={cn(
-          "relative hidden shrink-0 flex-col rounded-[28px] border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-[var(--shadow-bento-float)] transition-[width] duration-200 ease-out md:sticky md:top-4 md:flex md:h-[calc(100vh-2rem)]",
+          "relative hidden shrink-0 flex-col rounded-[30px] border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-[var(--shadow-bento-float)] transition-[width] duration-200 ease-out md:sticky md:top-4 md:flex md:h-[calc(100vh-2rem)]",
           collapsed ? "w-[78px]" : "w-[238px]"
         )}
       >
@@ -178,10 +177,10 @@ export function AppShell({ user, children }: AppShellProps) {
         >
           <Link
             href="/dashboard"
-            className="flex items-center gap-2.5 font-semibold tracking-tight text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] rounded-full"
+            className="flex items-center gap-2.5 rounded-full font-semibold tracking-tight text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]"
           >
             <BrandMark />
-            {!collapsed && <span className="text-base">K-Practice</span>}
+            {!collapsed && <span className="text-base font-bold">K-Practice</span>}
           </Link>
         </div>
 
@@ -192,10 +191,9 @@ export function AppShell({ user, children }: AppShellProps) {
         <div className="shrink-0 p-3">
           {collapsed ? (
             <div className="flex flex-col items-center gap-2 rounded-[22px] bg-[var(--bg-surface-muted)] py-2.5">
-              <ThemeToggle className="h-9 w-9 border-transparent bg-[var(--bg-surface)]" />
               <div
                 title={`${user.name} (${user.email})`}
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--brand-primary)]/12 text-xs font-semibold text-[var(--brand-primary)]"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--bg-surface)] text-xs font-bold text-[var(--brand-primary)] shadow-sm"
               >
                 {initials}
               </div>
@@ -213,40 +211,32 @@ export function AppShell({ user, children }: AppShellProps) {
               </Button>
             </div>
           ) : (
-            <div className="space-y-2 rounded-[20px] bg-[var(--bg-surface-muted)] p-2.5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="pl-1.5 text-xs font-medium text-[var(--text-secondary)]">
-                  Giao diện
+            <div className="flex items-center justify-between gap-2 rounded-[22px] bg-[var(--bg-surface-muted)] px-2.5 py-2.5">
+              <div className="flex min-w-0 items-center gap-2">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--bg-surface)] text-xs font-bold text-[var(--brand-primary)] shadow-sm">
+                  {initials}
                 </span>
-                <ThemeToggle className="h-8 w-8 border-transparent bg-[var(--bg-surface)]" />
-              </div>
-              <div className="flex items-center justify-between gap-2 rounded-[16px] bg-[var(--bg-surface)] px-2.5 py-2">
-                <div className="flex min-w-0 items-center gap-2">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--brand-primary)]/12 text-xs font-semibold text-[var(--brand-primary)]">
-                    {initials}
-                  </span>
-                  <div className="min-w-0">
-                    <p className="truncate text-xs font-semibold text-[var(--text-primary)]">
-                      {user.name}
-                    </p>
-                    <p className="truncate text-[11px] text-[var(--text-secondary)]">
-                      {user.email}
-                    </p>
-                  </div>
+                <div className="min-w-0">
+                  <p className="truncate text-xs font-semibold text-[var(--text-primary)]">
+                    {user.name}
+                  </p>
+                  <p className="truncate text-[11px] text-[var(--text-secondary)]">
+                    {user.email}
+                  </p>
                 </div>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  onClick={handleSignOut}
-                  disabled={signingOut}
-                  aria-label="Đăng xuất"
-                  title="Đăng xuất"
-                  className="h-8 w-8 shrink-0 rounded-full"
-                >
-                  <LogOut className="h-4 w-4" />
-                </Button>
               </div>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                onClick={handleSignOut}
+                disabled={signingOut}
+                aria-label="Đăng xuất"
+                title="Đăng xuất"
+                className="h-8 w-8 shrink-0 rounded-full bg-[var(--bg-surface)]"
+              >
+                <LogOut className="h-4 w-4" />
+              </Button>
             </div>
           )}
         </div>
@@ -261,10 +251,10 @@ export function AppShell({ user, children }: AppShellProps) {
           aria-label="Menu điều hướng"
         >
           <div
-            className="fixed inset-0 bg-black/45 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#0F2938]/35 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-10 m-3 flex w-72 max-w-[82vw] flex-col rounded-[28px] border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-[var(--shadow-bento-float)]">
+          <aside className="relative z-10 m-3 flex w-72 max-w-[82vw] flex-col rounded-[30px] border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-[var(--shadow-bento-float)]">
             <div className="flex h-16 items-center justify-between px-4">
               <Link
                 href="/dashboard"
@@ -272,7 +262,7 @@ export function AppShell({ user, children }: AppShellProps) {
                 className="flex items-center gap-2.5 font-semibold text-[var(--text-primary)]"
               >
                 <BrandMark />
-                <span>K-Practice</span>
+                <span className="font-bold">K-Practice</span>
               </Link>
               <Button
                 type="button"
@@ -291,9 +281,9 @@ export function AppShell({ user, children }: AppShellProps) {
             </div>
 
             <div className="p-3">
-              <div className="flex items-center justify-between gap-2 rounded-[20px] bg-[var(--bg-surface-muted)] px-3 py-2.5">
+              <div className="flex items-center justify-between gap-2 rounded-[22px] bg-[var(--bg-surface-muted)] px-3 py-2.5">
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--brand-primary)]/12 text-xs font-semibold text-[var(--brand-primary)]">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--bg-surface)] text-xs font-bold text-[var(--brand-primary)] shadow-sm">
                     {initials}
                   </span>
                   <div className="min-w-0">
@@ -312,7 +302,7 @@ export function AppShell({ user, children }: AppShellProps) {
                   onClick={handleSignOut}
                   disabled={signingOut}
                   aria-label="Đăng xuất"
-                  className="h-8 w-8 shrink-0 rounded-full"
+                  className="h-8 w-8 shrink-0 rounded-full bg-[var(--bg-surface)]"
                 >
                   <LogOut className="h-4 w-4" />
                 </Button>
@@ -333,7 +323,7 @@ export function AppShell({ user, children }: AppShellProps) {
             >
               <BrandMark />
             </Link>
-            <span className="truncate text-sm font-semibold tracking-tight text-[var(--text-primary)]">
+            <span className="truncate text-sm font-bold tracking-tight text-[var(--text-primary)]">
               {pageTitle}
             </span>
           </div>
@@ -351,8 +341,6 @@ export function AppShell({ user, children }: AppShellProps) {
                 Ctrl K
               </kbd>
             </button>
-
-            <ThemeToggle className="h-9 w-9" />
 
             <Button
               type="button"
@@ -398,7 +386,7 @@ export function AppShell({ user, children }: AppShellProps) {
               className={cn(
                 "flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-full py-1.5 text-[11px] font-medium transition-[background-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
                 item.active
-                  ? "bg-[var(--brand-primary)] text-white"
+                  ? "bg-[var(--brand-primary)] text-white shadow-sm"
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               )}
             >

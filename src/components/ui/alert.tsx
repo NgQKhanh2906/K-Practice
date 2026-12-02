@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const alertVariants = cva(
-  "relative w-full rounded-[18px] border p-4 text-sm shadow-[var(--shadow-bento-card)]",
+  "relative w-full rounded-[20px] border p-4 text-sm shadow-[var(--shadow-bento-card)]",
   {
     variants: {
       variant: {

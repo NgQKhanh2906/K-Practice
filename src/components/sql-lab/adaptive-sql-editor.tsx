@@ -11,7 +11,7 @@ import type { ParsedTableSchema } from "./schema-explorer-sidebar";
 
 function EditorLoadingSkeleton() {
   return (
-    <div className="space-y-2 rounded-md border border-[var(--border-default)] bg-[var(--bg-editor)] p-4">
+    <div className="space-y-2 rounded-[16px] border border-[var(--border-default)] bg-[var(--bg-editor)] p-4">
       <Skeleton className="h-4 w-48" />
       <Skeleton className="h-4 w-full" />
       <Skeleton className="h-4 w-5/6" />
@@ -30,7 +30,6 @@ interface CodeMirrorSqlProps {
   value: string;
   onChange: (value: string) => void;
   schema: Record<string, string[]>;
-  themeMode: "light" | "dark";
   readOnly?: boolean;
 }
 
@@ -47,7 +46,6 @@ const DynamicCodeMirrorSql = dynamic<CodeMirrorSqlProps>(
       value,
       onChange,
       schema,
-      themeMode,
       readOnly = false,
     }: CodeMirrorSqlProps) {
       const extensions = React.useMemo(
@@ -65,7 +63,7 @@ const DynamicCodeMirrorSql = dynamic<CodeMirrorSqlProps>(
         <ReactCodeMirror
           value={value}
           height="260px"
-          theme={themeMode}
+          theme="light"
           extensions={extensions}
           editable={!readOnly}
           onChange={(nextVal) => onChange(nextVal)}
@@ -142,31 +140,6 @@ const MYSQL_KEYWORDS = [
   "CONSTRAINT",
 ];
 
-function detectDarkMode(): boolean {
-  if (typeof document === "undefined") return false;
-  return document.documentElement.classList.contains("dark");
-}
-
-function subscribeDarkTheme(callback: () => void): () => void {
-  if (typeof window === "undefined" || typeof document === "undefined") {
-    return () => {};
-  }
-  window.addEventListener("kpractice-theme-change", callback);
-  const observer = new MutationObserver(callback);
-  observer.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["class"],
-  });
-  return () => {
-    window.removeEventListener("kpractice-theme-change", callback);
-    observer.disconnect();
-  };
-}
-
-function getServerDarkSnapshot(): boolean {
-  return false;
-}
-
 export interface AdaptiveSqlEditorProps {
   studyItemId: string;
   value: string;
@@ -189,11 +162,6 @@ export function AdaptiveSqlEditor({
   const draftKey = `kpractice_sql_draft_${studyItemId}`;
 
   const [isDesktop, setIsDesktop] = React.useState<boolean | null>(null);
-  const isDark = React.useSyncExternalStore(
-    subscribeDarkTheme,
-    detectDarkMode,
-    getServerDarkSnapshot
-  );
   const [hydratedDraftKey, setHydratedDraftKey] = React.useState<string | null>(
     null
   );
@@ -390,7 +358,7 @@ export function AdaptiveSqlEditor({
   };
 
   return (
-    <div className="overflow-hidden rounded-lg border border-[var(--border-default)] bg-[var(--bg-editor)]">
+    <div className="overflow-hidden rounded-[20px] border border-[var(--border-default)] bg-[var(--bg-editor)]">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-default)] bg-[var(--bg-surface-muted)]/70 px-3 py-2">
         <div className="flex items-center gap-2">
           {isDesktop ? (
@@ -440,7 +408,7 @@ export function AdaptiveSqlEditor({
             height="300px"
             defaultLanguage="sql"
             language="sql"
-            theme={isDark ? "vs-dark" : "light"}
+            theme="light"
             value={value}
             onChange={(nextVal) => onChange(nextVal ?? "")}
             onMount={handleMonacoMount}
@@ -464,7 +432,6 @@ export function AdaptiveSqlEditor({
             value={value}
             onChange={onChange}
             schema={codeMirrorSchema}
-            themeMode={isDark ? "dark" : "light"}
             readOnly={readOnly}
           />
         )}

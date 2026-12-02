@@ -113,7 +113,7 @@ export function SidebarNav({
                 ? "h-11 w-11 justify-center"
                 : "w-full gap-3 px-3.5 py-2.5",
               isActive
-                ? "bg-[var(--brand-primary)] text-white shadow-[0_8px_18px_-8px_rgba(15,92,98,0.55)]"
+                ? "bg-[var(--brand-primary)] text-white shadow-[var(--shadow-brand-pill)]"
                 : "text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)] hover:text-[var(--text-primary)]"
             )}
           >
