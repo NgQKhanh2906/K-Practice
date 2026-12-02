@@ -78,7 +78,7 @@ services:
     plan: free
     region: singapore
     branch: main
-    buildCommand: npm ci && npx drizzle-kit push --force && npm run build
+    buildCommand: npm ci --include=dev && npx drizzle-kit push --force && npm run build
     startCommand: npm run start
     healthCheckPath: /api/health
     envVars:
