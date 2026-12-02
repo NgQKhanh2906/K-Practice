@@ -28,7 +28,7 @@ Toàn bộ giao diện **K-Practice** sử dụng thống nhất bộ icon vecto
 ## 3. Tài nguyên Đồ họa Thiên nhiên & Âm thanh tùy chọn
 
 - **Thư mục `public/images/` & `public/images/nature/`:**
-  - `logo-kpractice.svg`: Biểu tượng chữ `K` kết hợp dấu ngoặc nhọn truy vấn và chồi lá xanh mềm (`32x32` px) đồng bộ bảng màu Pure Light Mode.
+  - `logo-kpractice.png`: Biểu tượng quyển sách mở kết hợp chữ `K` và nhánh lá xanh (`512x512` PNG nền trong suốt) hiển thị trên thanh điều hướng đầu trang (nhấn để chuyển về trang Landing).
   - `nature/hero-meadow-panorama.png` (`16:9`): Toàn cảnh thung lũng nắng sớm với khoảng trời thoáng phía trên cho Hero Landing.
   - `nature/auth-valley-vista.png` (`3:4`): Tranh dọc thung lũng núi hồ dùng cho khung giới thiệu Đăng nhập / Đăng ký.
   - `nature/dashboard-hill-banner.png` (`16:9`): Cảnh đồi núi lam-ngọc dịu làm nền hòa trộn cho Focus Hero trên Dashboard.
@@ -36,7 +36,7 @@ Toàn bộ giao diện **K-Practice** sử dụng thống nhất bộ icon vecto
   - `nature/empty-verify-sprout.png` (`4:3`): Minh họa linh vật chồi non cầm kính lúp soi giọt sương cho trạng thái rỗng Hậu kiểm.
   - `nature/empty-sql-pond.png` (`4:3`): Minh họa hồ nước pha lê và hàng đá cuội gọn gàng cho trạng thái rỗng SQL Lab.
   - Các tệp SVG dự phòng ban đầu: `empty-sql-lab.svg`, `empty-verify-queue.svg`, `empty-subjects.svg`.
-- **Tệp biểu tượng trình duyệt (`public/`):** `favicon.ico`, `icon.svg`, `og-cover.png` (`1200x630` px).
+- **Tệp biểu tượng trình duyệt (`public/`):** `favicon.ico` (`32x32` & `48x48`), `icon.png` (`192x192`), `og-cover.png` (`1200x630` px).
 - **Âm thanh thông báo (0 KB tệp ngoài):** Dùng Web Audio API (`AudioContext` + `OscillatorNode` tạo 2 nốt nhẹ tần số `523.25 Hz` và `659.25 Hz` trong `300 ms`) để báo hết 1 phiên Pomodoro 25 phút hoặc khi hoàn tất lô OCR dài. Mặc định cung cấp nút bật/tắt âm thanh trong bảng Pomodoro.
 
 ---
