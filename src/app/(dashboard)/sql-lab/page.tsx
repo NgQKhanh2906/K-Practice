@@ -169,10 +169,7 @@ export default function SqlLabListPage() {
           const list = payload.subjects;
           setImportSubjectId((prev) => {
             if (prev) return prev;
-            const csdl = list.find(
-              (s) => s.id === "subj_csdl" || /cơ sở dữ liệu/i.test(s.name)
-            );
-            return csdl?.id ?? list[0].id;
+            return list[0].id;
           });
         }
       }
@@ -528,7 +525,7 @@ export default function SqlLabListPage() {
               illustrationSrc="/images/nature/empty-sql-pond.png"
               illustrationAlt="Hồ nước pha lê với các hàng đá cuội gọn gàng"
               title="Chưa có bài tập SQL nào"
-              description="Hãy nhập tệp đề bài .html từ DBLab PTIT (hoặc chạy seed dữ liệu mẫu) để bắt đầu thực hành trên Sandbox MySQL 8.0."
+              description="Hãy nhập tệp đề bài .html từ DBLab PTIT để bắt đầu thực hành trên Sandbox MySQL 8.0."
               actionLabel="Import đề .html DBLab"
               onAction={handleOpenImportModal}
             />

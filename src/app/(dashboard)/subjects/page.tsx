@@ -630,7 +630,7 @@ export default function SubjectsPage() {
                   id="subj-name"
                   required
                   maxLength={160}
-                  placeholder="VD: Cơ sở dữ liệu (PTIT)"
+                  placeholder="Nhập tên môn học của bạn"
                   value={formState.name}
                   onChange={(e) =>
                     setFormState((s) => ({ ...s, name: e.target.value }))
