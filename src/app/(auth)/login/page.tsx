@@ -108,9 +108,14 @@ export default function LoginPage() {
           href="/"
           className="flex items-center gap-2.5 font-bold text-[var(--text-primary)]"
         >
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--brand-primary)] font-mono text-sm font-bold text-white shadow-[var(--shadow-brand-pill)]">
-            K
-          </span>
+          <Image
+            src="/images/logo-kpractice.png"
+            alt="Logo K-Practice"
+            width={36}
+            height={36}
+            priority
+            className="h-9 w-9 shrink-0 object-contain"
+          />
           <span className="text-base tracking-tight">K-Practice</span>
         </Link>
         <Link
