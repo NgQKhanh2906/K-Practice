@@ -254,7 +254,7 @@ export function IngestionDropzone({
     }
   };
 
-  const handleGoogleDrivePicker = () => {
+  const handleGoogleDrivePicker = async () => {
     setErrorMsg(null);
     setPickerNotice(null);
 
@@ -270,6 +270,40 @@ export function IngestionDropzone({
       return;
     }
 
+    let oauthToken = "";
+    try {
+      const tokenRes = await fetch("/api/auth/google-token", {
+        method: "GET",
+        cache: "no-store",
+      });
+      const tokenPayload = (await tokenRes.json()) as {
+        data?: { access_token?: string; has_drive_scope?: boolean };
+        error?: { message?: string };
+      };
+
+      if (!tokenRes.ok || !tokenPayload.data?.access_token) {
+        setPickerNotice(
+          tokenPayload.error?.message ||
+            "Không thể lấy Google Drive Access Token. Vui lòng đăng nhập lại bằng Google (phạm vi drive.file) hoặc kéo-thả tệp trực tiếp."
+        );
+        return;
+      }
+
+      if (tokenPayload.data.has_drive_scope === false) {
+        setPickerNotice(
+          "Phiên Google hiện tại chưa cấp quyền drive.file. Vui lòng đăng xuất và đăng nhập lại bằng Google để cấp quyền chọn tệp Drive."
+        );
+        return;
+      }
+
+      oauthToken = tokenPayload.data.access_token;
+    } catch {
+      setPickerNotice(
+        "Không thể kiểm tra phiên Google Drive. Vui lòng thử lại hoặc kéo-thả tệp trực tiếp từ máy."
+      );
+      return;
+    }
+
     const win = window as unknown as {
       gapi?: {
         load: (api: string, cb: () => void) => void;
@@ -279,6 +313,7 @@ export function IngestionDropzone({
           PickerBuilder: new () => {
             addView: (view: unknown) => unknown;
             setDeveloperKey: (key: string) => unknown;
+            setOAuthToken: (token: string) => unknown;
             setAppId: (appId: string) => unknown;
             setCallback: (
               cb: (data: {
@@ -314,6 +349,7 @@ export function IngestionDropzone({
         const builder = new pickerNs.PickerBuilder();
         builder.addView(pickerNs.ViewId.DOCS);
         builder.setDeveloperKey(googleApiKey);
+        builder.setOAuthToken(oauthToken);
         if (googleAppId) {
           builder.setAppId(googleAppId);
         }
@@ -507,7 +543,7 @@ export function IngestionDropzone({
             <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
               <Button
                 type="button"
-                onClick={handleGoogleDrivePicker}
+                onClick={() => void handleGoogleDrivePicker()}
                 disabled={uploading || subjects.length === 0}
               >
                 <FolderOpen className="h-4 w-4" />

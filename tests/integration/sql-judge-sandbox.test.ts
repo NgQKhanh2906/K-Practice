@@ -1,3 +1,4 @@
+import "./load-env";
 import type { RowDataPacket } from "mysql2/promise";
 import { afterAll, describe, expect, it } from "vitest";
 import { AppError } from "@/lib/api-response";

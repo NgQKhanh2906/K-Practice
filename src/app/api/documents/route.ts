@@ -2,9 +2,10 @@ import crypto from "node:crypto";
 import { and, desc, eq } from "drizzle-orm";
 import { z } from "zod";
 import { AppError, handleApiError, ok } from "@/lib/api-response";
+import { getValidGoogleAccessToken } from "@/lib/auth/google-token";
 import { requireSession } from "@/lib/auth/session";
 import { appDb } from "@/lib/db";
-import { accounts, documents, subjects } from "@/lib/db/schema";
+import { documents, subjects } from "@/lib/db/schema";
 import { parseDocxBuffer } from "@/lib/parsers/docx-parser";
 import { parsePdfBuffer } from "@/lib/parsers/pdf-parser";
 import {
@@ -109,28 +110,10 @@ async function downloadGoogleDriveFile(
   mimeType: string;
   effectiveType: "pdf" | "image" | "docx";
 }> {
-  const accountRows = await appDb
-    .select({
-      accessToken: accounts.accessToken,
-      scope: accounts.scope,
-    })
-    .from(accounts)
-    .where(
-      and(eq(accounts.userId, userId), eq(accounts.providerId, "google"))
-    )
-    .limit(1);
-
-  const account = accountRows[0];
-  if (!account?.accessToken) {
-    throw new AppError(
-      "UNAUTHORIZED",
-      "Chưa có Google OAuth Access Token cho Google Drive. Vui lòng đăng nhập lại bằng Google.",
-      401
-    );
-  }
+  const { accessToken } = await getValidGoogleAccessToken(userId);
 
   const headers = {
-    Authorization: `Bearer ${account.accessToken}`,
+    Authorization: `Bearer ${accessToken}`,
   };
 
   const metaRes = await fetch(
