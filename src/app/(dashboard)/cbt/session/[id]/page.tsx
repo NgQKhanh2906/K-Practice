@@ -11,6 +11,11 @@ import {
 } from "@/components/quiz/cbt-exam-workspace";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { getServerSession } from "@/lib/auth/session";
+import {
+  ensureSharedCatalogReady,
+  visibleStudyItemsWhere,
+  visibleSubjectsWhere,
+} from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
 import {
   examAttempts,
@@ -61,6 +66,8 @@ function requiresFeynmanOnWrong(card?: {
 }
 
 async function loadSessionData(attemptId: string, userId: string) {
+  await ensureSharedCatalogReady();
+
   const attemptRows = await appDb
     .select({
       attempt: examAttempts,
@@ -70,7 +77,11 @@ async function loadSessionData(attemptId: string, userId: string) {
     .from(examAttempts)
     .innerJoin(subjects, eq(examAttempts.subjectId, subjects.id))
     .where(
-      and(eq(examAttempts.id, attemptId), eq(examAttempts.userId, userId))
+      and(
+        eq(examAttempts.id, attemptId),
+        eq(examAttempts.userId, userId),
+        visibleSubjectsWhere(userId)
+      )
     )
     .limit(1);
 
@@ -105,7 +116,10 @@ async function loadSessionData(attemptId: string, userId: string) {
             )
           )
           .where(
-            and(eq(studyItems.userId, userId), inArray(studyItems.id, itemIds))
+            and(
+              visibleStudyItemsWhere(userId),
+              inArray(studyItems.id, itemIds)
+            )
           )
       : [];
 
