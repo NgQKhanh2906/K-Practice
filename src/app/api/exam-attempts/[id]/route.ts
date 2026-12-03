@@ -1,6 +1,10 @@
 import { and, eq } from "drizzle-orm";
 import { AppError, handleApiError, ok } from "@/lib/api-response";
 import { requireSession } from "@/lib/auth/session";
+import {
+  ensureSharedCatalogReady,
+  visibleSubjectsWhere,
+} from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
 import { examAttempts, subjects } from "@/lib/db/schema";
 
@@ -11,6 +15,7 @@ interface RouteContext {
 export async function GET(_request: Request, context: RouteContext) {
   try {
     const session = await requireSession();
+    await ensureSharedCatalogReady();
     const { id } = await context.params;
 
     const rows = await appDb
@@ -36,7 +41,7 @@ export async function GET(_request: Request, context: RouteContext) {
         and(
           eq(examAttempts.id, id),
           eq(examAttempts.userId, session.user.id),
-          eq(subjects.userId, session.user.id)
+          visibleSubjectsWhere(session.user.id)
         )
       )
       .limit(1);
