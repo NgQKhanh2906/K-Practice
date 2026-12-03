@@ -29,6 +29,17 @@ describe("shared-catalog helpers", () => {
     expect(merged).toEqual(baseSubject);
   });
 
+  it("normalizes Date examDate returned by mysql2 driver to YYYY-MM-DD string", () => {
+    const merged = mergeSubjectWithSettings(
+      {
+        ...baseSubject,
+        examDate: new Date("2027-01-02T00:00:00.000Z") as unknown as string,
+      },
+      null
+    );
+    expect(merged.examDate).toBe("2027-01-02");
+  });
+
   it("merges per-user exam schedule and mastery overrides while preserving system identity", () => {
     const userSettings: UserSubjectSettingsRecord = {
       id: "uss-1",
