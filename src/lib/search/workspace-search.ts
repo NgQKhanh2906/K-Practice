@@ -2,6 +2,7 @@ import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 import { appDb } from "@/lib/db";
 import {
+  ensureSharedCatalogReady,
   getEffectiveSubjectsForUser,
   visibleDocumentsWhere,
   visibleStudyItemsWhere,
@@ -285,6 +286,8 @@ export async function searchWorkspace(params: {
       results: [],
     };
   }
+
+  await ensureSharedCatalogReady();
 
   const includeSubjects = searchType === "all" || searchType === "subject";
   const includeDocuments = searchType === "all" || searchType === "document";

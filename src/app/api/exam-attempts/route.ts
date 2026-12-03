@@ -3,7 +3,10 @@ import type { NextRequest } from "next/server";
 import { z } from "zod";
 import { handleApiError, ok } from "@/lib/api-response";
 import { requireSession } from "@/lib/auth/session";
-import { visibleSubjectsWhere } from "@/lib/catalog/shared-catalog";
+import {
+  ensureSharedCatalogReady,
+  visibleSubjectsWhere,
+} from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
 import { examAttempts, subjects } from "@/lib/db/schema";
 
@@ -18,6 +21,7 @@ export async function GET(request: NextRequest) {
   try {
     const session = await requireSession();
     const userId = session.user.id;
+    await ensureSharedCatalogReady();
     const { searchParams } = request.nextUrl;
 
     const query = listAttemptsQuerySchema.parse({

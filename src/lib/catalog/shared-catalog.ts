@@ -15,8 +15,34 @@ import {
 import { getEffectiveRetention } from "@/lib/fsrs/fsrs-engine";
 import { calculateDaysLeft } from "@/lib/fsrs/scheduler";
 import { computeDaysLeft, getTodayHcmDateString } from "@/lib/subjects/helpers";
+import {
+  ensureSharedCatalogReady,
+  ensureSystemCatalogOwnerUser,
+  SYSTEM_CATALOG_USER_ID,
+} from "./bootstrap";
 
-export const SYSTEM_CATALOG_USER_ID = "user_system_catalog";
+export { ensureSharedCatalogReady, SYSTEM_CATALOG_USER_ID };
+
+const inFlightFsrsProvisions = new Map<string, Promise<void>>();
+
+function normalizeDateString(value: Date | string): string {
+  if (value instanceof Date) {
+    return value.toISOString().slice(0, 10);
+  }
+  return String(value).slice(0, 10);
+}
+
+function isRetryableTxnConflict(error: unknown): boolean {
+  if (!error || typeof error !== "object") return false;
+  const errno = (error as { errno?: number }).errno;
+  const message = error instanceof Error ? error.message : String(error);
+  return (
+    errno === 1213 ||
+    errno === 1205 ||
+    errno === 9007 ||
+    /write conflict|deadlock|lock wait timeout/i.test(message)
+  );
+}
 
 export type SubjectRecord = typeof subjects.$inferSelect;
 export type UserSubjectSettingsRecord = typeof userSubjectSettings.$inferSelect;
@@ -42,6 +68,10 @@ export function visibleStudyItemsWhere(userId: string): SQL {
  * Đảm bảo tài khoản chủ sở hữu kho học liệu hệ thống tồn tại trong bảng `users`.
  */
 export async function ensureSystemCatalogUser(db: DbOrTx = appDb): Promise<void> {
+  if (db === appDb) {
+    await ensureSystemCatalogOwnerUser();
+    return;
+  }
   await db
     .insert(users)
     .values({
@@ -58,19 +88,11 @@ export async function ensureSystemCatalogUser(db: DbOrTx = appDb): Promise<void>
     });
 }
 
-/**
- * Tự động cấp phát thẻ FSRS ở trạng thái `new` cho các câu hỏi/bài tập dùng chung
- * đã được kiểm chứng mà người dùng hiện tại chưa sở hữu thẻ.
- */
-export async function ensureUserFsrsCards(
+async function runEnsureUserFsrsCardsSql(
   userId: string,
-  db: DbOrTx = appDb
+  db: DbOrTx
 ): Promise<void> {
-  if (!userId || userId === SYSTEM_CATALOG_USER_ID) {
-    return;
-  }
-
-  await db.execute(sql`
+  const sqlQuery = sql`
     INSERT IGNORE INTO fsrs_cards (
       id,
       user_id,
@@ -113,7 +135,45 @@ export async function ensureUserFsrsCards(
         WHERE fc.user_id = ${userId}
           AND fc.study_item_id = si.id
       )
-  `);
+  `;
+
+  try {
+    await db.execute(sqlQuery);
+  } catch (error) {
+    if (!isRetryableTxnConflict(error)) {
+      throw error;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 150));
+    await db.execute(sqlQuery);
+  }
+}
+
+/**
+ * Tự động cấp phát thẻ FSRS ở trạng thái `new` cho các câu hỏi/bài tập dùng chung
+ * đã được kiểm chứng mà người dùng hiện tại chưa sở hữu thẻ.
+ */
+export async function ensureUserFsrsCards(
+  userId: string,
+  db: DbOrTx = appDb
+): Promise<void> {
+  if (!userId || userId === SYSTEM_CATALOG_USER_ID) {
+    return;
+  }
+
+  if (db === appDb) {
+    await ensureSharedCatalogReady();
+    const existingPromise = inFlightFsrsProvisions.get(userId);
+    if (existingPromise) {
+      return existingPromise;
+    }
+    const task = runEnsureUserFsrsCardsSql(userId, db).finally(() => {
+      inFlightFsrsProvisions.delete(userId);
+    });
+    inFlightFsrsProvisions.set(userId, task);
+    return task;
+  }
+
+  await runEnsureUserFsrsCardsSql(userId, db);
 }
 
 /**
@@ -124,12 +184,15 @@ export function mergeSubjectWithSettings(
   settings?: UserSubjectSettingsRecord | null
 ): SubjectRecord {
   if (!settings) {
-    return subject;
+    return {
+      ...subject,
+      examDate: normalizeDateString(subject.examDate),
+    };
   }
 
   return {
     ...subject,
-    examDate: settings.examDate,
+    examDate: normalizeDateString(settings.examDate),
     bufferDays: settings.bufferDays,
     severityWeight: settings.severityWeight,
     dailyUnitMinutes: settings.dailyUnitMinutes,
@@ -147,6 +210,9 @@ export async function getEffectiveSubjectsForUser(
   userId: string,
   db: DbOrTx = appDb
 ): Promise<SubjectRecord[]> {
+  if (db === appDb) {
+    await ensureSharedCatalogReady();
+  }
   const [subjectRows, settingRows] = await Promise.all([
     db
       .select()
@@ -173,6 +239,9 @@ export async function getEffectiveSubjectForUser(
   subjectId: string,
   db: DbOrTx = appDb
 ): Promise<SubjectRecord | null> {
+  if (db === appDb) {
+    await ensureSharedCatalogReady();
+  }
   const [subjectRows, settingRows] = await Promise.all([
     db
       .select()
