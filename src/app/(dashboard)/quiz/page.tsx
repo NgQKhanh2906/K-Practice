@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { and, asc, desc, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { FileQuestion, Shuffle } from "lucide-react";
 import {
   QuizBankBrowser,
@@ -10,11 +10,15 @@ import {
 } from "@/components/quiz/exam-builder-form";
 import { EmptyState } from "@/components/shared/empty-state";
 import { getServerSession } from "@/lib/auth/session";
+import {
+  ensureUserFsrsCards,
+  getEffectiveSubjectsForUser,
+  visibleStudyItemsWhere,
+} from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
 import {
   fsrsCards,
   studyItems,
-  subjects,
   type McqContent,
 } from "@/lib/db/schema";
 
@@ -26,13 +30,10 @@ export default async function QuizPage() {
     redirect("/login");
   }
   const userId = session.user.id;
+  await ensureUserFsrsCards(userId);
 
   const [subjectRows, mcqRows] = await Promise.all([
-    appDb
-      .select()
-      .from(subjects)
-      .where(eq(subjects.userId, userId))
-      .orderBy(asc(subjects.examDate), asc(subjects.name)),
+    getEffectiveSubjectsForUser(userId),
     appDb
       .select({
         id: studyItems.id,
@@ -53,7 +54,7 @@ export default async function QuizPage() {
           eq(fsrsCards.userId, userId)
         )
       )
-      .where(and(eq(studyItems.userId, userId), eq(studyItems.itemType, "mcq")))
+      .where(and(visibleStudyItemsWhere(userId), eq(studyItems.itemType, "mcq")))
       .orderBy(desc(studyItems.createdAt)),
   ]);
 

@@ -9,6 +9,7 @@ import {
   Database,
   FileQuestion,
   FileText,
+  FolderOpen,
   Layers,
   LayoutDashboard,
   Settings,
@@ -34,6 +35,11 @@ export const SIDEBAR_NAV_ITEMS: NavItem[] = [
     label: "Môn học",
     href: "/subjects",
     icon: BookOpen,
+  },
+  {
+    label: "Tài liệu chung",
+    href: "/materials",
+    icon: FolderOpen,
   },
   {
     label: "Nhập tài liệu",

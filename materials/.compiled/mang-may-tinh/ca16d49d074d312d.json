@@ -1,0 +1,421 @@
+{
+  "relative_path": "mmt-essay-b4.items.json",
+  "title": "mmt-essay-b4.items",
+  "source_type": "docx",
+  "content_hash": "ca16d49d074d312d26bb59e429fb18d655193c9285cac6d5b4798a49e2766048",
+  "total_pages": 1,
+  "raw_markdown": "<!-- PAGE:1 -->\n# Bộ câu hỏi biên soạn: mmt-essay-b4.items\n- [Tự luận] Vẽ sơ đồ và trình bày cơ chế phát hiện lỗi tại tầng liên kết khi truyền dữ liệu trên mạng.\n- [Tự luận] Phân loại các phương pháp truy nhập khi chia sẻ đường truyền chung.\n- [Tự luận] Trình bày phương pháp truy nhập đường truyền vật lý dùng kỹ thuật phân chia kênh theo tần số (FDMA) và phân chia kênh theo thời gian (TDMA).\n- [Tự luận] Trình bày phương pháp truy nhập đường truyền vật lý dùng kỹ thuật chia slot ALOHA.\n- [Tự luận] Trình bày phương pháp truy nhập đường truyền vật lý dùng kỹ thuật CSMA/CD.\n- [Tự luận] Trình bày phương pháp truy nhập đường truyền vật lý dùng kỹ thuật chuyển thẻ bài (token).\n- [Tự luận] Trình bày chức năng và phương thức hoạt động của giao thức phân giải địa chỉ ARP.\n- [Tự luận] Mô tả kịch bản host tự động xin cấp phát địa chỉ IP thông qua DHCP khi kết nối vào mạng. Cho ví dụ cụ thể.\n- [Tự luận] Trình bày tóm tắt các mức bảo vệ an toàn thông tin trên mạng.\n- [Tự luận] Trình bày tóm tắt nguyên lý chung của bảo mật mạng.\n- [Tự luận] Trình bày nguyên lý mã hóa khóa đối xứng và mã hóa khóa công khai.\n- [Tự luận] Trình bày khái niệm tường lửa (firewall), mục đích sử dụng tường lửa và cách phân loại.\n- [Tự luận] Trình bày ba loại tấn công phổ biến trên mạng Internet và cách phòng chống.",
+  "chunks": [
+    {
+      "chunk_index": 0,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: mmt-essay-b4.items",
+      "content": "- [Tự luận] Vẽ sơ đồ và trình bày cơ chế phát hiện lỗi tại tầng liên kết khi truyền dữ liệu trên mạng.\n- [Tự luận] Phân loại các phương pháp truy nhập khi chia sẻ đường truyền chung.\n- [Tự luận] Trình bày phương pháp truy nhập đường truyền vật lý dùng kỹ thuật phân chia kênh theo tần số (FDMA) và phân chia kênh theo thời gian (TDMA).\n- [Tự luận] Trình bày phương pháp truy nhập đường truyền vật lý dùng kỹ thuật chia slot ALOHA.\n- [Tự luận] Trình bày phương pháp truy nhập đường truyền vật lý dùng kỹ thuật CSMA/CD.\n- [Tự luận] Trình bày phương pháp truy nhập đường truyền vật lý dùng kỹ thuật chuyển thẻ bài (token).\n- [Tự luận] Trình bày chức năng và phương thức hoạt động của giao thức phân giải địa chỉ ARP.",
+      "token_count": 179,
+      "embedding": null
+    },
+    {
+      "chunk_index": 1,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: mmt-essay-b4.items",
+      "content": "[Tự luận] Trình bày chức năng và phương thức hoạt động của giao thức phân giải địa chỉ ARP.\n- [Tự luận] Mô tả kịch bản host tự động xin cấp phát địa chỉ IP thông qua DHCP khi kết nối vào mạng. Cho ví dụ cụ thể.\n- [Tự luận] Trình bày tóm tắt các mức bảo vệ an toàn thông tin trên mạng.\n- [Tự luận] Trình bày tóm tắt nguyên lý chung của bảo mật mạng.\n- [Tự luận] Trình bày nguyên lý mã hóa khóa đối xứng và mã hóa khóa công khai.\n- [Tự luận] Trình bày khái niệm tường lửa (firewall), mục đích sử dụng tường lửa và cách phân loại.\n- [Tự luận] Trình bày ba loại tấn công phổ biến trên mạng Internet và cách phòng chống.",
+      "token_count": 154,
+      "embedding": null
+    }
+  ],
+  "items": [
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b4.items.json:ca16d49d074d:essay:0",
+      "item_type": "essay",
+      "topic_tag": "Phát hiện lỗi tầng Liên kết",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Vẽ sơ đồ và trình bày cơ chế phát hiện lỗi tại tầng liên kết khi truyền dữ liệu trên mạng.",
+        "model_answer_markdown": "### 1. Sơ đồ nguyên lý phát hiện lỗi\n```text\n  Bên gửi:  [ Dữ liệu D ] ---> Tính mã EDC ---> Gửi Frame [ D | EDC ]\n                                                           |\n                                                     (Nhiễu đường truyền)\n                                                           v\n  Bên nhận: Nhận [ D' | EDC' ] ---> Kiểm tra (D', EDC') ---> Đúng: nhận D' / Sai: báo lỗi hoặc hủy\n```\n\n### 2. Các kỹ thuật phát hiện lỗi phổ biến\n- **Kiểm tra chẵn lẻ (Parity Bit - 1 chiều hoặc 2 chiều):** Thêm 1 bit để tổng số bit `1` luôn chẵn (hoặc lẻ). Parity 2 chiều giúp vừa phát hiện vừa sửa được lỗi 1 bit.\n- **Internet Checksum:** Cộng các từ 16-bit rồi lấy bù 1 (đơn giản, nhẹ).\n- **Kiểm tra dư vòng (CRC - Cyclic Redundancy Check):** Phổ biến nhất ở tầng Liên kết (Ethernet, Wi-Fi). Bên gửi và bên nhận thống nhất đa thức sinh $G$ độ dài $r+1$ bit; bên gửi tính $r$ bit dư $R$ sao cho khối `D || R` chia hết cho $G$ theo phép toán modulo-2 (XOR). Nếu bên nhận chia lấy dư khác 0 chứng tỏ frame đã bị lỗi.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Vẽ đúng sơ đồ thêm mã kiểm tra lỗi EDC ở bên gửi và kiểm chứng ở bên nhận",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c2",
+            "key_concept": "Trình bày đúng 3 phương pháp: Parity Bit, Checksum và đặc biệt cơ chế chia đa thức sinh của CRC",
+            "point_weight": 0.7,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b4.items.json:ca16d49d074d:essay:1",
+      "item_type": "essay",
+      "topic_tag": "Phân loại giao thức đa truy nhập MAC",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Phân loại các phương pháp truy nhập khi chia sẻ đường truyền chung.",
+        "model_answer_markdown": "Các giao thức đa truy nhập (Multiple Access Protocols) được phân thành 3 nhóm lớn:\n1. **Phân chia kênh truyền (Channel Partitioning):** Chia đường truyền thành các phần cố định không chồng lấn cho từng nút — gồm **TDMA** (chia theo khe thời gian), **FDMA** (chia theo băng tần) và **CDMA** (chia theo mã trực giao).\n2. **Truy nhập ngẫu nhiên (Random Access):** Cho phép nút truyền hết băng thông khi cần, nếu đụng độ (collision) thì chờ ngẫu nhiên rồi phát lại — gồm **ALOHA**, **Slotted ALOHA**, **CSMA**, **CSMA/CD** (Ethernet có dây) và **CSMA/CA** (Wi-Fi).\n3. **Lần lượt truyền (Taking Turns):** Nút có quyền mới được truyền trong thời gian giới hạn — gồm **Polling** (nút chủ điều phối) và **Token Passing** (chuyển thẻ bài).",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu đúng 3 nhóm giao thức MAC: Phân chia kênh, Truy nhập ngẫu nhiên và Lần lượt",
+            "point_weight": 0.45,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c2",
+            "key_concept": "Liệt kê đúng các giao thức tiêu biểu trong từng nhóm (TDMA/FDMA/CDMA, ALOHA/CSMA, Polling/Token)",
+            "point_weight": 0.55,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b4.items.json:ca16d49d074d:essay:2",
+      "item_type": "essay",
+      "topic_tag": "Kỹ thuật đa truy nhập FDMA và TDMA",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày phương pháp truy nhập đường truyền vật lý dùng kỹ thuật phân chia kênh theo tần số (FDMA) và phân chia kênh theo thời gian (TDMA).",
+        "model_answer_markdown": "### 1. FDMA (Frequency Division Multiple Access)\n- Chia toàn bộ phổ tần số của kênh chung (tổng băng thông $R$) thành $N$ kênh tần số con riêng biệt (mỗi kênh có dải tần $R/N$ kèm dải bảo vệ tránh nhiễu).\n- Mỗi trạm được cấp cố định 1 dải tần riêng để truyền đồng thời liên tục, nhưng nếu trạm không gửi thì dải tần đó bị bỏ trống lãng phí.\n\n### 2. TDMA (Time Division Multiple Access)\n- Chia thời gian truy nhập thành các chu kỳ khung (frame) lặp lại, mỗi khung gồm $N$ khe thời gian (time slots) cố định.\n- Mỗi trạm chỉ được phát trên toàn bộ băng thông $R$ trong đúng khe thời gian của mình ở mỗi khung. Tránh được đụng độ hoàn toàn nhưng tốc độ trung bình giới hạn ở $R/N$ và trạm phải chờ đến lượt khe của mình.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày đúng nguyên lý FDMA (chia phổ tần cho các trạm phát song song) và ưu/nhược điểm",
+            "point_weight": 0.5,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c2",
+            "key_concept": "Trình bày đúng nguyên lý TDMA (chia chu kỳ thành các khe thời gian cố định) và ưu/nhược điểm",
+            "point_weight": 0.5,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b4.items.json:ca16d49d074d:essay:3",
+      "item_type": "essay",
+      "topic_tag": "Kỹ thuật Slotted ALOHA",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày phương pháp truy nhập đường truyền vật lý dùng kỹ thuật chia slot ALOHA.",
+        "model_answer_markdown": "### 1. Giả thiết và cơ chế Slotted ALOHA\n- Thời gian được chia thành các khe (slot) bằng nhau, mỗi khe vừa khít thời gian truyền 1 frame; mọi trạm phải đồng bộ thời gian và chỉ bắt đầu truyền frame tại **đầu mỗi slot**.\n- Nếu trong 1 slot chỉ có đúng 1 trạm truyền -> thành công.\n- Nếu có từ 2 trạm trở lên truyền trong cùng 1 slot -> xảy ra **đụng độ (collision)** và các trạm phát hiện trước khi hết slot; mỗi trạm sẽ truyền lại ở các slot kế tiếp với xác suất $p$ cho tới khi thành công.\n\n### 2. Hiệu suất\nHiệu suất tối đa của Slotted ALOHA đạt $1/e \\approx 37\\%$ (cao gấp đôi Pure ALOHA là $1/(2e) \\approx 18\\%$), triển khai đơn giản, phi tập trung.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu đúng cơ chế đồng bộ theo slot bằng nhau và chỉ bắt đầu phát ở đầu slot",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 42
+          },
+          {
+            "id": "c2",
+            "key_concept": "Trình bày cách xử lý khi đụng độ (truyền lại ở slot sau theo xác suất p) và hiệu suất cực đại ~37%",
+            "point_weight": 0.6,
+            "source_chunk_id": "curated",
+            "source_page": 42
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b4.items.json:ca16d49d074d:essay:4",
+      "item_type": "essay",
+      "topic_tag": "Kỹ thuật CSMA/CD",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày phương pháp truy nhập đường truyền vật lý dùng kỹ thuật CSMA/CD.",
+        "model_answer_markdown": "CSMA/CD (Carrier Sense Multiple Access with Collision Detection - dùng trong Ethernet có dây truyền thống) hoạt động theo quy tắc \"Nghe trước khi nói, vừa nói vừa nghe\":\n1. **Lắng nghe sóng mang (Carrier Sense):** Trước khi truyền, NIC kiểm tra đường truyền. Nếu rỗi mới truyền; nếu bận thì chờ.\n2. **Phát hiện xung đột (Collision Detection):** Trong khi đang phát frame, NIC vẫn lắng nghe tín hiệu trên cáp. Nếu phát hiện năng lượng tín hiệu bất thường (có trạm khác cùng phát -> đụng độ), NIC **dừng phát ngay lập tức**, gửi tín hiệu nhiễu (Jam signal) dài 48 bit để báo cho các trạm khác biết.\n3. **Chờ lùi hàm mũ nhị phân (Binary Exponential Backoff):** Sau lần đụng độ thứ $m$, trạm chọn ngẫu nhiên $K \\in \\{0, 1, \\dots, 2^m - 1\\}$ (giới hạn tối đa $m=10$) và chờ $K \\times 512$ bit-time rồi thử nghe lại đường truyền.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Giải thích đúng bước Carrier Sense (nghe kênh rỗi mới truyền)",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 42
+          },
+          {
+            "id": "c2",
+            "key_concept": "Giải thích đúng Collision Detection (dừng ngay khi đụng độ và phát Jam signal)",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 42
+          },
+          {
+            "id": "c3",
+            "key_concept": "Trình bày đúng thuật toán chờ ngẫu nhiên Binary Exponential Backoff",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 42
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b4.items.json:ca16d49d074d:essay:5",
+      "item_type": "essay",
+      "topic_tag": "Kỹ thuật chuyển thẻ bài (Token Passing)",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày phương pháp truy nhập đường truyền vật lý dùng kỹ thuật chuyển thẻ bài (token).",
+        "model_answer_markdown": "### 1. Cơ chế hoạt động\n- Các trạm kết nối theo mô hình vòng logic (như Token Ring - IEEE 802.5). Một khung điều khiển đặc biệt gọi là **thẻ bài (Token)** được luân chuyển tuần tự từ trạm này sang trạm kế tiếp.\n- Khi mạng rỗi, Token tự do chạy vòng quanh. Trạm nào muốn truyền dữ liệu phải chờ bắt được Token tự do, đổi trạng thái sang bận rồi gắn dữ liệu thành frame phát đi.\n- Frame đi qua vòng tới máy nhận để sao chép dữ liệu, quay lại máy gửi để gỡ khỏi vòng, sau đó máy gửi giải phóng lại Token tự do cho trạm tiếp theo.\n\n### 2. Ưu và nhược điểm\n- **Ưu điểm:** Không bao giờ xảy ra đụng độ (collision-free), độ trễ tối đa có tính xác định.\n- **Nhược điểm:** Độ trễ khi mạng nhẹ (phải chờ Token quay tới), nếu mất Token hoặc một nút lỗi sẽ làm gián đoạn vòng nếu không có nút giám sát khôi phục.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày đúng cơ chế luân chuyển Token và nguyên tắc chỉ giữ Token mới được truyền dữ liệu",
+            "point_weight": 0.6,
+            "source_chunk_id": "curated",
+            "source_page": 42
+          },
+          {
+            "id": "c2",
+            "key_concept": "Nêu đúng ưu điểm (không xung đột, công bằng) và nhược điểm (rủi ro mất token/lỗi nút đơn)",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 42
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b4.items.json:ca16d49d074d:essay:6",
+      "item_type": "essay",
+      "topic_tag": "Giao thức phân giải địa chỉ ARP",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày chức năng và phương thức hoạt động của giao thức phân giải địa chỉ ARP.",
+        "model_answer_markdown": "### 1. Chức năng của ARP (Address Resolution Protocol)\nPhân giải **địa chỉ IP (32-bit, tầng Mạng)** sang **địa chỉ MAC (48-bit, tầng Liên kết dữ liệu)** của một giao diện mạng nằm trong **cùng một mạng LAN (subnet)** để đóng gói frame gửi đi.\n\n### 2. Cơ chế hoạt động\n1. Máy A cần gửi gói tới IP `X` trong cùng LAN. Trước tiên A kiểm tra **bảng ARP Cache** cục bộ; nếu đã có ánh xạ `X -> MAC_X` (chưa hết TTL), dùng ngay.\n2. Nếu chưa có, A phát quảng bá (**Broadcast**, MAC đích `FF:FF:FF:FF:FF:FF`) gói **ARP Request**: \"Ai có IP `X`, hãy trả lời về `MAC_A`\".\n3. Mọi máy trong LAN đều nhận ARP Request, nhưng chỉ máy có IP `X` mới gửi lại **ARP Reply** (**Unicast** trực tiếp về `MAC_A`) kèm `MAC_X` của mình.\n4. Máy A lưu cặp `(X, MAC_X)` vào ARP Cache (thời gian sống thường ~20 phút) và bắt đầu truyền frame.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu đúng chức năng ánh xạ địa chỉ IP sang địa chỉ MAC trong cùng một mạng LAN",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 42
+          },
+          {
+            "id": "c2",
+            "key_concept": "Trình bày đúng 4 bước: tra ARP Cache, gửi ARP Request (Broadcast), nhận ARP Reply (Unicast) và cập nhật cache",
+            "point_weight": 0.7,
+            "source_chunk_id": "curated",
+            "source_page": 42
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b4.items.json:ca16d49d074d:essay:7",
+      "item_type": "essay",
+      "topic_tag": "Cấp phát IP động với DHCP",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Mô tả kịch bản host tự động xin cấp phát địa chỉ IP thông qua DHCP khi kết nối vào mạng. Cho ví dụ cụ thể.",
+        "model_answer_markdown": "Giao thức **DHCP** (chạy trên UDP cổng 67 Server / 68 Client) thực hiện quy trình 4 bước **DORA** (Client phát broadcast qua `0.0.0.0 -> 255.255.255.255` khi chưa có IP):\n1. **DHCP Discover (Client -> Broadcast):** Máy khách mới nối mạng tìm DHCP Server.\n2. **DHCP Offer (Server -> Broadcast/Unicast):** Server đề xuất một địa chỉ IP rỗi, Subnet Mask, Default Gateway, DNS Server và thời gian thuê (`Lease Time`).\n3. **DHCP Request (Client -> Broadcast):** Client xác nhận chọn đề xuất từ Server vừa nhận (cũng báo các Server khác thu hồi đề xuất dư).\n4. **DHCP ACK (Server -> Broadcast/Unicast):** Server xác nhận cấp phát chính thức.\n\n**Ví dụ:** Laptop cắm vào Wi-Fi trường học gửi Discover -> DHCP Server trả Offer IP `192.168.10.45/24`, Gateway `192.168.10.1`, DNS `8.8.8.8`, hạn thuê `3600s` -> Laptop gửi Request chọn IP đó -> Server gửi ACK hoàn tất cấu hình.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày đúng 4 bước DORA (Discover, Offer, Request, ACK) và các thông số cấp phát kèm theo IP",
+            "point_weight": 0.65,
+            "source_chunk_id": "curated",
+            "source_page": 42
+          },
+          {
+            "id": "c2",
+            "key_concept": "Nêu ví dụ cụ thể với các thông số IP, Subnet Mask, Gateway, DNS và Lease time hợp lệ",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 42
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b4.items.json:ca16d49d074d:essay:8",
+      "item_type": "essay",
+      "topic_tag": "An toàn và bảo mật mạng",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày tóm tắt các mức bảo vệ an toàn thông tin trên mạng.",
+        "model_answer_markdown": "Bảo vệ an toàn thông tin mạng thường được triển khai theo mô hình phòng thủ nhiều lớp (Defense in Depth) từ hạ tầng đến ứng dụng:\n1. **Mức vật lý:** Kiểm soát ra vào phòng máy chủ, bảo vệ đường truyền vật lý, nguồn điện dự phòng.\n2. **Mức mạng và biên mạng:** Phân tách VLAN, Firewall lọc gói/trạng thái, hệ thống phát hiện/ngăn chặn xâm nhập (IDS/IPS), VPN/IPsec.\n3. **Mức hệ điều hành và máy chủ:** Quản lý vá lỗi (patching), phân quyền người dùng tối thiểu, phần mềm chống mã độc.\n4. **Mức truyền thông / ứng dụng:** Mã hóa kênh truyền (TLS/HTTPS, SSH), xác thực đa yếu tố (MFA), kiểm soát đầu vào chống SQLi/XSS.\n5. **Mức dữ liệu và quy trình quản trị:** Mã hóa dữ liệu lưu trữ, sao lưu định kỳ và đào tạo nhận thức bảo mật.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày tư duy bảo vệ đa lớp từ vật lý, mạng biên, hệ thống, ứng dụng đến dữ liệu",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 42
+          },
+          {
+            "id": "c2",
+            "key_concept": "Nêu được biện pháp tiêu biểu tại mỗi mức (Firewall/IDS, TLS/HTTPS, phân quyền, sao lưu)",
+            "point_weight": 0.6,
+            "source_chunk_id": "curated",
+            "source_page": 42
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b4.items.json:ca16d49d074d:essay:9",
+      "item_type": "essay",
+      "topic_tag": "Nguyên lý chung của bảo mật mạng",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày tóm tắt nguyên lý chung của bảo mật mạng.",
+        "model_answer_markdown": "Giao tiếp mạng an toàn dựa trên việc đảm bảo các thuộc tính cốt lõi (bộ ba **CIA** cùng tính xác thực và chống chối bỏ):\n1. **Tính bí mật (Confidentiality):** Chỉ người gửi và người nhận hợp lệ mới đọc được nội dung thông điệp (thực hiện bằng mã hóa).\n2. **Tính toàn vẹn (Integrity):** Đảm bảo dữ liệu không bị sửa đổi trái phép trên đường truyền (dùng hàm băm mật mã SHA-256, MAC/HMAC).\n3. **Tính sẵn sàng (Availability):** Hệ thống và dịch vụ luôn hoạt động đáp ứng người dùng hợp pháp (chống tấn công DoS/DDoS).\n4. **Xác thực (Authentication):** Kiểm chứng đúng danh tính các bên giao tiếp (chứng chỉ số CA, mật khẩu, chữ ký số).\n5. **Chống chối bỏ (Non-repudiation):** Bên gửi không thể phủ nhận thông điệp mình đã ký gửi (chữ ký số).",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày đúng bộ ba CIA (Bí mật, Toàn vẹn, Sẵn sàng) kèm biện pháp kỹ thuật",
+            "point_weight": 0.6,
+            "source_chunk_id": "curated",
+            "source_page": 42
+          },
+          {
+            "id": "c2",
+            "key_concept": "Trình bày thêm nguyên lý Xác thực (Authentication) và Chống chối bỏ (Non-repudiation)",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 42
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b4.items.json:ca16d49d074d:essay:10",
+      "item_type": "essay",
+      "topic_tag": "Mã hóa khóa đối xứng và công khai",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày nguyên lý mã hóa khóa đối xứng và mã hóa khóa công khai.",
+        "model_answer_markdown": "### 1. Mã hóa khóa đối xứng (Symmetric Key Cryptography)\n- **Nguyên lý:** Cả bên gửi và bên nhận dùng **chung một khóa bí mật ($K$)** cho cả quá trình mã hóa ($C = E_K(P)$) và giải mã ($P = D_K(C)$).\n- **Ưu/nhược điểm:** Tốc độ mã hóa cực nhanh (AES, DES), phù hợp mã hóa dữ liệu lớn; nhưng khó khăn trong bài toán trao đổi khóa bí mật ban đầu an toàn.\n\n### 2. Mã hóa khóa công khai / bất đối xứng (Public-Key Cryptography)\n- **Nguyên lý:** Mỗi thực thể sở hữu một cặp khóa toán học liên kết nhau gồm **Khóa công khai ($K^+$)** (chia sẻ rộng rãi) và **Khóa bí mật ($K^-$)** (giữ kín tuyệt đối). Để gửi tin mật cho Bob, Alice mã hóa bằng $K^+_{Bob}$ và chỉ Bob dùng $K^-_{Bob}$ mới giải mã được (còn để tạo chữ ký số thì ký bằng $K^-$ và kiểm chứng bằng $K^+$).\n- **Ưu/nhược điểm:** Giải quyết bài toán phân phối khóa và xác thực chữ ký số (RSA, ECC), nhưng tốc độ chậm hơn rất nhiều so với mã hóa đối xứng -> thực tế thường kết hợp: dùng bất đối xứng trao đổi khóa phiên rồi dùng đối xứng truyền dữ liệu (như TLS).",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Giải thích đúng nguyên lý dùng chung 1 khóa bí mật của mã hóa đối xứng và ưu/nhược điểm",
+            "point_weight": 0.45,
+            "source_chunk_id": "curated",
+            "source_page": 42
+          },
+          {
+            "id": "c2",
+            "key_concept": "Giải thích đúng nguyên lý cặp khóa Public/Private của mã hóa bất đối xứng và cách kết hợp thực tế (TLS)",
+            "point_weight": 0.55,
+            "source_chunk_id": "curated",
+            "source_page": 42
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b4.items.json:ca16d49d074d:essay:11",
+      "item_type": "essay",
+      "topic_tag": "Tường lửa (Firewall)",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày khái niệm tường lửa (firewall), mục đích sử dụng tường lửa và cách phân loại.",
+        "model_answer_markdown": "### 1. Khái niệm và mục đích\n**Tường lửa (Firewall)** là hệ thống phần cứng hoặc phần mềm đặt tại ranh giới giữa mạng nội bộ tin cậy và mạng bên ngoài không tin cậy (Internet), nhằm **kiểm soát và lọc toàn bộ lưu lượng vào/ra** dựa trên tập luật bảo mật định sẵn (chặn truy cập trái phép, bảo vệ máy chủ bên trong và ghi nhật ký giám sát).\n\n### 2. Phân loại tường lửa tiêu biểu\n1. **Lọc gói không trạng thái (Stateless Packet Filter):** Kiểm tra độc lập từng gói tin theo 5 thông số (IP nguồn/đích, Port nguồn/đích, Protocol) qua ACL trên router.\n2. **Lọc gói có trạng thái (Stateful Packet Filter):** Theo dõi bảng trạng thái kết nối TCP/UDP để chỉ cho phép gói phản hồi thuộc các kết nối hợp lệ đã mở.\n3. **Cổng ứng dụng (Application Gateway / Proxy Firewall):** Kiểm tra sâu dữ liệu ở tầng Ứng dụng (HTTP, FTP) và thay mặt người dùng giao tiếp với bên ngoài.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu đúng khái niệm tường lửa và mục đích kiểm soát lưu lượng tại biên mạng",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 42
+          },
+          {
+            "id": "c2",
+            "key_concept": "Phân biệt đúng 3 loại tường lửa: Stateless Packet Filter, Stateful Packet Filter và Application Gateway",
+            "point_weight": 0.6,
+            "source_chunk_id": "curated",
+            "source_page": 42
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b4.items.json:ca16d49d074d:essay:12",
+      "item_type": "essay",
+      "topic_tag": "Tấn công mạng phổ biến và phòng chống",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày ba loại tấn công phổ biến trên mạng Internet và cách phòng chống.",
+        "model_answer_markdown": "1. **Tấn công từ chối dịch vụ (DoS / DDoS):**\n   - *Cơ chế:* Làm ngập mục tiêu bằng lượng lớn lưu lượng giả (SYN Flood, UDP Flood, HTTP Flood) khiến cạn kiệt băng thông hoặc tài nguyên máy chủ.\n   - *Phòng chống:* Dùng SYN Cookies, giới hạn tốc độ (Rate Limiting), lọc lưu lượng qua Firewall/CDN chuyên dụng.\n2. **Nghe lén gói tin (Packet Sniffing):**\n   - *Cơ chế:* Đặt card mạng ở chế độ promiscuous trên mạng chia sẻ/Wi-Fi công cộng để đọc trộm dữ liệu không mã hóa (mật khẩu, token).\n   - *Phòng chống:* Mã hóa đầu-cuối mọi kênh truyền bằng TLS/HTTPS, SSH, VPN; dùng Switch thay Hub và phát hiện thiết bị giả mạo.\n3. **Giả mạo địa chỉ IP / ARP Spoofing & Man-in-the-Middle (MITM):**\n   - *Cơ chế:* Kẻ tấn công giả địa chỉ nguồn IP hoặc gửi ARP Reply giả để chèn giữa luồng giao tiếp.\n   - *Phòng chống:* Lọc gói Ingress/Egress Filtering chống giả IP, dùng Dynamic ARP Inspection (DAI) trên Switch, và xác thực danh tính bằng chứng chỉ số (HTTPS/TLS).",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày đúng cơ chế và phòng chống tấn công DoS/DDoS",
+            "point_weight": 0.34,
+            "source_chunk_id": "curated",
+            "source_page": 42
+          },
+          {
+            "id": "c2",
+            "key_concept": "Trình bày đúng cơ chế và phòng chống tấn công Packet Sniffing",
+            "point_weight": 0.33,
+            "source_chunk_id": "curated",
+            "source_page": 42
+          },
+          {
+            "id": "c3",
+            "key_concept": "Trình bày đúng cơ chế và phòng chống giả mạo IP / ARP Spoofing / MITM",
+            "point_weight": 0.33,
+            "source_chunk_id": "curated",
+            "source_page": 42
+          }
+        ]
+      }
+    }
+  ],
+  "compiled_at": "2026-12-03T09:49:17.872Z",
+  "used_ai": false
+}

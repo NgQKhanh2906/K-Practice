@@ -10,6 +10,7 @@ import {
 import { buildSocraticHintSystemPrompt } from "@/lib/ai/prompts";
 import { socraticHintSchema } from "@/lib/ai/schemas";
 import { requireSession } from "@/lib/auth/session";
+import { visibleStudyItemsWhere } from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
 import {
   fsrsCards,
@@ -312,7 +313,7 @@ export async function POST(request: Request) {
         .where(
           and(
             eq(studyItems.id, parsed.study_item_id),
-            eq(studyItems.userId, session.user.id),
+            visibleStudyItemsWhere(session.user.id),
             eq(studyItems.itemType, "sql")
           )
         )

@@ -200,35 +200,77 @@ export const verifications = mysqlTable("verifications", {
 // 3. Core Business Tables (8 Tables)
 // ==========================================
 
-export const subjects = mysqlTable("subjects", {
-  id: varchar("id", { length: 36 }).primaryKey(),
-  userId: varchar("user_id", { length: 36 })
-    .notNull()
-    .references(() => users.id, { onDelete: "cascade" }),
-  name: varchar("name", { length: 160 }).notNull(),
-  code: varchar("code", { length: 32 }),
-  examDate: date("exam_date", { mode: "string" }).notNull(),
-  bufferDays: tinyint("buffer_days", { unsigned: true }).notNull().default(2),
-  severityWeight: decimal("severity_weight", { precision: 3, scale: 2 })
-    .notNull()
-    .default("1.00"),
-  dailyUnitMinutes: tinyint("daily_unit_minutes", { unsigned: true })
-    .notNull()
-    .default(3),
-  targetRetention: decimal("target_retention", { precision: 3, scale: 2 })
-    .notNull()
-    .default("0.90"),
-  masteryScore: decimal("mastery_score", { precision: 4, scale: 3 })
-    .notNull()
-    .default("0.000"),
-  color: varchar("color", { length: 7 }).notNull().default("#2563EB"),
-  createdAt: datetime("created_at", { fsp: 3 })
-    .notNull()
-    .default(sql`CURRENT_TIMESTAMP(3)`),
-  updatedAt: datetime("updated_at", { fsp: 3 })
-    .notNull()
-    .default(sql`CURRENT_TIMESTAMP(3)`),
-});
+export const subjects = mysqlTable(
+  "subjects",
+  {
+    id: varchar("id", { length: 36 }).primaryKey(),
+    userId: varchar("user_id", { length: 36 })
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    isSystem: boolean("is_system").notNull().default(false),
+    name: varchar("name", { length: 160 }).notNull(),
+    code: varchar("code", { length: 32 }),
+    examDate: date("exam_date", { mode: "string" }).notNull(),
+    bufferDays: tinyint("buffer_days", { unsigned: true }).notNull().default(2),
+    severityWeight: decimal("severity_weight", { precision: 3, scale: 2 })
+      .notNull()
+      .default("1.00"),
+    dailyUnitMinutes: tinyint("daily_unit_minutes", { unsigned: true })
+      .notNull()
+      .default(3),
+    targetRetention: decimal("target_retention", { precision: 3, scale: 2 })
+      .notNull()
+      .default("0.90"),
+    masteryScore: decimal("mastery_score", { precision: 4, scale: 3 })
+      .notNull()
+      .default("0.000"),
+    color: varchar("color", { length: 7 }).notNull().default("#2563EB"),
+    createdAt: datetime("created_at", { fsp: 3 })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP(3)`),
+    updatedAt: datetime("updated_at", { fsp: 3 })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP(3)`),
+  },
+  (table) => [index("idx_subjects_user_system").on(table.userId, table.isSystem)]
+);
+
+export const userSubjectSettings = mysqlTable(
+  "user_subject_settings",
+  {
+    id: varchar("id", { length: 36 }).primaryKey(),
+    userId: varchar("user_id", { length: 36 })
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    subjectId: varchar("subject_id", { length: 36 })
+      .notNull()
+      .references(() => subjects.id, { onDelete: "cascade" }),
+    examDate: date("exam_date", { mode: "string" }).notNull(),
+    bufferDays: tinyint("buffer_days", { unsigned: true }).notNull().default(2),
+    severityWeight: decimal("severity_weight", { precision: 3, scale: 2 })
+      .notNull()
+      .default("1.00"),
+    dailyUnitMinutes: tinyint("daily_unit_minutes", { unsigned: true })
+      .notNull()
+      .default(3),
+    targetRetention: decimal("target_retention", { precision: 3, scale: 2 })
+      .notNull()
+      .default("0.90"),
+    masteryScore: decimal("mastery_score", { precision: 4, scale: 3 })
+      .notNull()
+      .default("0.000"),
+    color: varchar("color", { length: 7 }).notNull().default("#2563EB"),
+    createdAt: datetime("created_at", { fsp: 3 })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP(3)`),
+    updatedAt: datetime("updated_at", { fsp: 3 })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP(3)`),
+  },
+  (table) => [
+    uniqueIndex("uq_user_subj_settings").on(table.userId, table.subjectId),
+  ]
+);
 
 export const documents = mysqlTable(
   "documents",
@@ -240,6 +282,7 @@ export const documents = mysqlTable(
     subjectId: varchar("subject_id", { length: 36 })
       .notNull()
       .references(() => subjects.id, { onDelete: "cascade" }),
+    isSystem: boolean("is_system").notNull().default(false),
     title: varchar("title", { length: 255 }).notNull(),
     sourceType: mysqlEnum("source_type", [
       "pdf",
@@ -279,6 +322,7 @@ export const documents = mysqlTable(
       table.subjectId,
       table.contentHash
     ),
+    index("idx_docs_system_subject").on(table.isSystem, table.subjectId),
   ]
 );
 
@@ -295,6 +339,7 @@ export const documentChunks = mysqlTable(
     userId: varchar("user_id", { length: 36 })
       .notNull()
       .references(() => users.id, { onDelete: "cascade" }),
+    isSystem: boolean("is_system").notNull().default(false),
     chunkIndex: int("chunk_index", { unsigned: true }).notNull(),
     pageNumber: int("page_number", { unsigned: true }).notNull().default(1),
     headingPath: varchar("heading_path", { length: 500 }),
@@ -313,6 +358,7 @@ export const documentChunks = mysqlTable(
       table.subjectId,
       table.documentId
     ),
+    index("idx_chunks_system_subject").on(table.isSystem, table.subjectId),
   ]
 );
 
@@ -330,6 +376,7 @@ export const studyItems = mysqlTable(
       () => documents.id,
       { onDelete: "set null" }
     ),
+    isSystem: boolean("is_system").notNull().default(false),
     itemType: mysqlEnum("item_type", ["mcq", "essay", "sql"]).notNull(),
     topicTag: varchar("topic_tag", { length: 120 }).notNull().default("Chung"),
     taxonomyTag: mysqlEnum("taxonomy_tag", [
@@ -374,6 +421,12 @@ export const studyItems = mysqlTable(
       table.userId,
       table.itemType,
       table.taxonomyTag
+    ),
+    index("idx_items_system_subject_type").on(
+      table.isSystem,
+      table.subjectId,
+      table.itemType,
+      table.isVerified
     ),
   ]
 );

@@ -134,6 +134,7 @@ export function serializeSubject(
   const targetRetention = daysLeft <= 14 ? 0.95 : Number(row.targetRetention);
   return {
     id: row.id,
+    is_system: row.isSystem,
     name: row.name,
     code: row.code,
     exam_date: row.examDate,

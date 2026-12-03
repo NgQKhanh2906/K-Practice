@@ -3,7 +3,7 @@
     "k-practice-mcp": {
       "serverUrl": "http://localhost:3000/api/mcp",
       "headers": {
-        "Authorization": "Bearer <MCP_SERVER_TOKEN>"
+        "Authorization": "Bearer 64b1db7b2ec824202edfd47ff4543da8e838574c950e374d7220e30624ded4f0"
       },
       "timeoutSeconds": 120,
       "tools": {

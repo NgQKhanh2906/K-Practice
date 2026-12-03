@@ -12,6 +12,7 @@ import {
 import { buildFeynmanFeedbackSystemPrompt } from "@/lib/ai/prompts";
 import { feynmanFeedbackSchema } from "@/lib/ai/schemas";
 import { requireSession } from "@/lib/auth/session";
+import { visibleStudyItemsWhere } from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
 import {
   fsrsCards,
@@ -147,7 +148,7 @@ export async function POST(request: NextRequest) {
         .where(
           and(
             eq(studyItems.id, parsed.study_item_id),
-            eq(studyItems.userId, userId)
+            visibleStudyItemsWhere(userId)
           )
         )
         .limit(1),

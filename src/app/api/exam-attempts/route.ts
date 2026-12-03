@@ -3,6 +3,7 @@ import type { NextRequest } from "next/server";
 import { z } from "zod";
 import { handleApiError, ok } from "@/lib/api-response";
 import { requireSession } from "@/lib/auth/session";
+import { visibleSubjectsWhere } from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
 import { examAttempts, subjects } from "@/lib/db/schema";
 
@@ -28,7 +29,7 @@ export async function GET(request: NextRequest) {
 
     const conditions = [
       eq(examAttempts.userId, userId),
-      eq(subjects.userId, userId),
+      visibleSubjectsWhere(userId),
     ];
 
     if (query.subject_id) {

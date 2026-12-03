@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { and, asc, desc, eq, inArray } from "drizzle-orm";
+import { and, desc, eq, inArray } from "drizzle-orm";
 import {
   EssayPracticePane,
   type EssayChunkSourceMeta,
@@ -7,13 +7,18 @@ import {
   type EssaySubjectOption,
 } from "@/components/essay/essay-practice-pane";
 import { getServerSession } from "@/lib/auth/session";
+import {
+  ensureUserFsrsCards,
+  getEffectiveSubjectsForUser,
+  visibleChunksWhere,
+  visibleStudyItemsWhere,
+} from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
 import {
   documentChunks,
   documents,
   fsrsCards,
   studyItems,
-  subjects,
   type EssayContent,
 } from "@/lib/db/schema";
 
@@ -25,18 +30,10 @@ export default async function EssayPage() {
     redirect("/login");
   }
   const userId = session.user.id;
+  await ensureUserFsrsCards(userId);
 
   const [subjectRows, essayRows] = await Promise.all([
-    appDb
-      .select({
-        id: subjects.id,
-        name: subjects.name,
-        code: subjects.code,
-        color: subjects.color,
-      })
-      .from(subjects)
-      .where(eq(subjects.userId, userId))
-      .orderBy(asc(subjects.examDate), asc(subjects.name)),
+    getEffectiveSubjectsForUser(userId),
     appDb
       .select({
         id: studyItems.id,
@@ -60,7 +57,7 @@ export default async function EssayPage() {
         )
       )
       .where(
-        and(eq(studyItems.userId, userId), eq(studyItems.itemType, "essay"))
+        and(visibleStudyItemsWhere(userId), eq(studyItems.itemType, "essay"))
       )
       .orderBy(desc(studyItems.createdAt)),
   ]);
@@ -93,7 +90,7 @@ export default async function EssayPage() {
           .innerJoin(documents, eq(documentChunks.documentId, documents.id))
           .where(
             and(
-              eq(documentChunks.userId, userId),
+              visibleChunksWhere(userId),
               inArray(documentChunks.id, Array.from(chunkIds))
             )
           )

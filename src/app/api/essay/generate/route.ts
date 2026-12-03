@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { generateObject } from "ai";
-import { and, eq } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import type { NextRequest } from "next/server";
 import { z } from "zod";
 import { AppError, handleApiError, ok } from "@/lib/api-response";
@@ -15,11 +15,11 @@ import {
   type GeneratedEssayQuestion,
 } from "@/lib/ai/schemas";
 import { requireSession } from "@/lib/auth/session";
+import { getEffectiveSubjectForUser } from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
 import {
   fsrsCards,
   studyItems,
-  subjects,
   users,
   type EssayContent,
   type RubricChecklistItem,
@@ -196,17 +196,8 @@ export async function POST(request: NextRequest) {
     const rawBody: unknown = await request.json();
     const parsed = generateEssaySchema.parse(rawBody);
 
-    const [subjectRows, userRows] = await Promise.all([
-      appDb
-        .select({
-          id: subjects.id,
-          name: subjects.name,
-        })
-        .from(subjects)
-        .where(
-          and(eq(subjects.id, parsed.subject_id), eq(subjects.userId, userId))
-        )
-        .limit(1),
+    const [subject, userRows] = await Promise.all([
+      getEffectiveSubjectForUser(userId, parsed.subject_id),
       appDb
         .select({
           encryptedGeminiKeys: users.encryptedGeminiKeys,
@@ -216,7 +207,6 @@ export async function POST(request: NextRequest) {
         .limit(1),
     ]);
 
-    const subject = subjectRows[0];
     if (!subject) {
       throw new AppError("NOT_FOUND", "Không tìm thấy môn học.", 404);
     }

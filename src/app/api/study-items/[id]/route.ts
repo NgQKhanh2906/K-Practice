@@ -4,6 +4,9 @@ import { z } from "zod";
 import { AppError, handleApiError, ok } from "@/lib/api-response";
 import { SQL_TAXONOMY_TAGS } from "@/lib/ai/schemas";
 import { requireSession } from "@/lib/auth/session";
+import {
+  visibleStudyItemsWhere,
+} from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
 import {
   fsrsCards,
@@ -34,13 +37,20 @@ export async function PATCH(request: Request, context: RouteContext) {
       .select()
       .from(studyItems)
       .where(
-        and(eq(studyItems.id, id), eq(studyItems.userId, session.user.id))
+        and(eq(studyItems.id, id), visibleStudyItemsWhere(session.user.id))
       )
       .limit(1);
 
     const existing = existingRows[0];
     if (!existing) {
       throw new AppError("NOT_FOUND", "Không tìm thấy mục học tập.", 404);
+    }
+    if (existing.isSystem) {
+      throw new AppError(
+        "FORBIDDEN",
+        "Không thể chỉnh sửa nội dung câu hỏi dùng chung của hệ thống.",
+        403
+      );
     }
 
     const nextIsVerified = parsed.is_verified ?? existing.isVerified;
@@ -140,15 +150,22 @@ export async function DELETE(_request: Request, context: RouteContext) {
     const { id } = await context.params;
 
     const existingRows = await appDb
-      .select({ id: studyItems.id })
+      .select({ id: studyItems.id, isSystem: studyItems.isSystem })
       .from(studyItems)
       .where(
-        and(eq(studyItems.id, id), eq(studyItems.userId, session.user.id))
+        and(eq(studyItems.id, id), visibleStudyItemsWhere(session.user.id))
       )
       .limit(1);
 
     if (!existingRows[0]) {
       throw new AppError("NOT_FOUND", "Không tìm thấy mục học tập.", 404);
+    }
+    if (existingRows[0].isSystem) {
+      throw new AppError(
+        "FORBIDDEN",
+        "Không thể xóa câu hỏi dùng chung của hệ thống.",
+        403
+      );
     }
 
     await appDb

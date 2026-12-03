@@ -1,7 +1,12 @@
 import crypto from "node:crypto";
-import { and, asc, eq, lte, sql } from "drizzle-orm";
+import { and, eq, lte, sql } from "drizzle-orm";
 import { handleApiError, ok } from "@/lib/api-response";
 import { requireSession } from "@/lib/auth/session";
+import {
+  ensureUserFsrsCards,
+  getEffectiveSubjectsForUser,
+  visibleStudyItemsWhere,
+} from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
 import { fsrsCards, studyItems, subjects } from "@/lib/db/schema";
 import {
@@ -18,12 +23,10 @@ export async function GET() {
     const todayStr = getTodayHcmDateString();
     const now = new Date();
 
+    await ensureUserFsrsCards(userId);
+
     const [subjectRows, dueRows, pendingRows] = await Promise.all([
-      appDb
-        .select()
-        .from(subjects)
-        .where(eq(subjects.userId, userId))
-        .orderBy(asc(subjects.examDate), asc(subjects.name)),
+      getEffectiveSubjectsForUser(userId),
       appDb
         .select({
           subjectId: studyItems.subjectId,
@@ -34,6 +37,7 @@ export async function GET() {
         .where(
           and(
             eq(fsrsCards.userId, userId),
+            visibleStudyItemsWhere(userId),
             eq(studyItems.isVerified, true),
             lte(fsrsCards.due, now)
           )
@@ -46,7 +50,10 @@ export async function GET() {
         })
         .from(studyItems)
         .where(
-          and(eq(studyItems.userId, userId), eq(studyItems.isVerified, false))
+          and(
+            visibleStudyItemsWhere(userId),
+            eq(studyItems.isVerified, false)
+          )
         )
         .groupBy(studyItems.subjectId),
     ]);

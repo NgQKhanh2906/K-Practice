@@ -2,13 +2,17 @@ import { desc, eq } from "drizzle-orm";
 import { handleApiError, ok } from "@/lib/api-response";
 import { computeAnalyticsSummary } from "@/lib/analytics/overview";
 import { requireSession } from "@/lib/auth/session";
+import {
+  ensureUserFsrsCards,
+  getEffectiveSubjectsForUser,
+  visibleStudyItemsWhere,
+} from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
 import {
   examAttempts,
   fsrsCards,
   reviewLogs,
   studyItems,
-  subjects,
 } from "@/lib/db/schema";
 
 export async function GET() {
@@ -17,19 +21,11 @@ export async function GET() {
     const userId = session.user.id;
     const now = new Date();
 
+    await ensureUserFsrsCards(userId);
+
     const [subjectRows, itemRows, cardRows, logRows, attemptRows] =
       await Promise.all([
-        appDb
-          .select({
-            id: subjects.id,
-            name: subjects.name,
-            color: subjects.color,
-            code: subjects.code,
-            examDate: subjects.examDate,
-            masteryScore: subjects.masteryScore,
-          })
-          .from(subjects)
-          .where(eq(subjects.userId, userId)),
+        getEffectiveSubjectsForUser(userId),
         appDb
           .select({
             id: studyItems.id,
@@ -40,7 +36,7 @@ export async function GET() {
             isVerified: studyItems.isVerified,
           })
           .from(studyItems)
-          .where(eq(studyItems.userId, userId)),
+          .where(visibleStudyItemsWhere(userId)),
         appDb
           .select({
             id: fsrsCards.id,

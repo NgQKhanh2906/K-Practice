@@ -7,6 +7,7 @@ import {
   runWithGeminiRotation,
 } from "@/lib/ai/key-manager";
 import { appDb } from "@/lib/db";
+import { visibleChunksWhere } from "@/lib/catalog/shared-catalog";
 import {
   documentChunks,
   documents,
@@ -340,7 +341,7 @@ export async function hybridSearchChunks(params: {
       .innerJoin(documents, eq(documentChunks.documentId, documents.id))
       .where(
         and(
-          eq(documentChunks.userId, params.userId),
+          visibleChunksWhere(params.userId),
           eq(documentChunks.subjectId, params.subjectId)
         )
       );
@@ -360,7 +361,7 @@ export async function hybridSearchChunks(params: {
       .innerJoin(documents, eq(documentChunks.documentId, documents.id))
       .where(
         and(
-          eq(documentChunks.userId, params.userId),
+          visibleChunksWhere(params.userId),
           eq(documentChunks.subjectId, params.subjectId)
         )
       );

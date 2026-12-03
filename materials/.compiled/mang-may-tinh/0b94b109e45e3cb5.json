@@ -1,0 +1,869 @@
+{
+  "relative_path": "Ngân hàng 1.pdf",
+  "title": "Ngân hàng 1",
+  "source_type": "pdf",
+  "content_hash": "0b94b109e45e3cb5413b3c5d93535a90aedfc43e770384713abf50b1f3466f38",
+  "total_pages": 42,
+  "raw_markdown": "<!-- PAGE:1 -->\n1\nHỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG\nKHOA : CÔNG NGHỆ THÔNG TIN 1\nBỘ MÔN: HỆ THỐNG THÔNG TIN\nNGÂN HÀNG CÂU HỎI THI TRẮC NGHIỆM VÀ TỰ LUẬN\nTên học phần: MẠNG MÁY TÍNH Mã học phần: INT1336\nNgành đào tạo : CÔNG NGHỆ THÔNG TIN Trình độ đào tạo: ĐẠI HỌC\n1. Ngân hàng câu hỏi thi dạng trắc nghiệm. Mỗi câu hỏi đều có mức độ đánh giá điểm như\nnhau là 1 điểm.\nPHẦN 1. CÁC KHÁI NIỆM CƠ BẢN\nCâu hỏi 1.1: Các mạng máy tính được thiết kế và cài đặt theo quan điểm:\nA. Có cấu trúc đa tầng\nB. Nhiều tầng\nC. Theo lớp\nD. Tập hợp\nCâu hỏi 1.2: Khi sử dụng mạng máy tính ta sẽ thu được các lợi ích:\nA. Chia sẻ tài nguyên (ổ cứng, cơ sở dữ liệu, máy in, các phần mềm tiện ích...)\nB. Quản lý tập trung\nC. Tận dụng năng lực xử lý của các máy tính rỗi kết hợp lại để thực hiện các công việc lớn\nD. Tất cả đều đúng\nCâu hỏi 1.3: Đơn vị cơ bản đo tốc độ truyền dữ liệu là:\nA. Bit\nB. Byte\nC. Bps (bit per second)\nD. Hz\nCâu hỏi 1.4: Quá trình dữ liệu di chuyển từ hệ thống máy tính này sang hệ thống máy tính khác\nphải trải qua giai đoạn nào:\nA. Phân tích dữ liệu\nB. Nén dữ liệu\nC. Đóng gói\nD. Lọc dữ liệu\nCâu hỏi 1.5: Kết nối mạng sử dụng các giao thức khác nhau bằng các:\nA. Bộ chuyển tiếp\nB. Cổng giao tiếp\nC. SONET\nD. Bộ định tuyến\nMẫu 2\n\n<!-- PAGE:2 -->\n2\nCâu hỏi 1.6: Nhược điểm của mạng dạng hình sao (Star) là:\nA. Khó cài đặt và bảo trì\nB. Khó khắc phục khi lỗi cáp xảy ra, và ảnh hưởng tới các nút mạng khác\nC. Cần quá nhiều cáp để kết nối tới nút mạng trung tâm\nD. Không có khả năng thay đổi khi đã lắp đặt\nCâu hỏi 1.7: Đặc điểm của mạng dạng Bus:\nA. Tất cả các nút mạng kết nối vào nút mạng trung tâm (ví dụ như Hub)\nB. Tất cả các nút kết nối trên cùng một đường truyền vật lý\nC. Tất cả các nút mạng đều kết nối trực tiếp với nhau\nD. Mỗi nút mạng kết nối với 2 nút mạng còn lại\nCâu hỏi 1.8: Trong kỹ thuật chuyển mạch kênh, trước khi trao đổi thông tin, hệ thống sẽ thiết lập\nkết nối giữa 2 thực thể bằng một:\nA. Đường truyền vật lý\nB. Kết nối ảo\nC. Đường ảo\nD. Đường truyền logic\nCâu hỏi 1.9: Kết nối liên mạng các mạng LAN, WAN, MAN độc lập với nhau bằng các thiết bị có\nchức năng:\nA. Kiểm soát lỗi, kiểm soát luồng\nB. Định tuyến\nC. Điều khiển liên kết\nD. Điều khiển lưu lượng và đồng bộ hoá\nCâu hỏi 1.10: Cáp UTP Cat5e sử dụng đầu nối:\nA. RJ - 58\nB. BNC\nC. RJ - 45\nD. ST\nCâu hỏi 1.11: Cáp UTP Cat 5 có bao nhiêu đôi cáp:\nA. 2\nB. 4\nC. 6\nD. 8\nCâu hỏi 1.12: Đặc điểm quan trọng của kiến trúc mạng client/server (khách/chủ):\nA. Client/server là kiến trúc phân cấp, client đóng vai trò yêu cầu và server đáp ứng lại các\nyêu cầu đó.\nB. Server là host luôn hoạt động, thường có IP cố định, có nhóm các server để chia sẻ công\nviệc. Client có kết nối không liên tục, địa chỉ IP có thể thay đổi, truyền thông với server\nvà thường không truyền thông trực tiếp với client khác.\nC. Câu A và B đều đúng\nD. Câu A và B đều sai\nCâu hỏi 1.13: Khẳng định nào sau đây là đúng khi nói về mạng có cấu trúc điểm- điểm:\nA. Mạng quảng bá\n\n<!-- PAGE:3 -->\n3\nB. Nối từng cặp node lại với nhau theo một hình học xác định\nC. Mạng lưu và chuyển tiếp (Store - and - Forward)\nD. Các node trung gian: tiếp nhận, lưu trữ tạm thời và gửi tiếp thông tin\nCâu hỏi 1.14: Khẳng định nào sau đây là đúng khi nói về nhược điểm của mạng có cấu trúc điểm-\nđiểm:\nA. Khả năng đụng độ thông tin (collision) thấp\nB. Hiệu suất sử dụng đường truyền thấp, chiếm dụng nhiều tài nguyên\nC. Độ trễ lớn, tốn nhiều thời gian để thiết lập đường truyền và xử lý tại các node\nD. Tốc độ trao đổi thông tin thấp\nCâu hỏi 1.15: Khẳng định nào sau đây là đúng khi nói về đặc trưng của mạng quảng bá:\nA. Tất cả các node cùng truy nhập chung trên một đường truyền vật lý\nB. Nối từng cặp node lại với nhau theo một hình học xác định\nC. Các node trung gian: tiếp nhận, lưu trữ tạm thời và gửi tiếp thông tin\nD. Khả năng đụng độ thông tin (collision) thấp\nCâu hỏi 1.16: Khẳng định nào sau đây là đúng khi nói về mạng chuyển mạch kênh:\nA. Thiết lập liên kết vật lý, truyền dữ liệu và giải phóng liên kết giữa 2 thực thể\nB. Thiết lập liên kết logic, truyền dữ liệu và giải phóng liên kết giữa 2 thực thể\nC. Truyền dữ liệu giữa 2 thực thể\nD. Thiết lập liên kết và giải phóng liên kết giữa 2 thực thể\nCâu hỏi 1.17: Khẳng định nào sau đây là đúng khi nói về mạng chuyển mạch gói:\nA. Gói tin lưu chuyển trên các kết nối logic\nB. Gói tin lưu chuyển trên các kết nối vật lý\nC. Gói tin lưu chuyển độc lập hướng đích\nD. Gói tin lưu chuyển trên các kết nối logic hướng đích và trên một đường có thể có nhiều\ngói tin cùng lưu chuyển\nCâu hỏi 1.18: Khẳng định nào sau đây là đúng khi nói về quá trình phân mảnh gói tin:\nA. Làm giảm thời gian xử lý\nB. Làm tăng tính linh hoạt của mạng\nC. Ảnh hưởng đến tốc độ trao đổi dữ liệu trong mạng\nD. Tăng tốc độ trao đổi thông tin trong mạng\nCâu hỏi 1.19: Khẳng định nào sau đây là đúng khi nói về truyền dữ liệu theo phương thức hướng\nliên kết:\nA. Có độ tin cậy cao, đảm bảo chất lượng dịch vụ và có xác nhận\nB. Không cần độ tin cậy cao, chất lượng dịch vụ thấp\nC. Có xác nhận, không kiểm soát lỗi, kiểm soát luồng\nD. Độ tin cậy cao, không xác nhận\nCâu hỏi 1.20: Khẳng định nào sau đây là đúng nói về cấu trúc vật lý của mạng:\nA. Giao thức mạng (Protocol)\nB. Hình trạng mạng (Topology )\nC. Phương tiện truyền\nD. Các dịch vụ mạng\nCâu hỏi 1.21: Mạng Internet là:\n\n<!-- PAGE:4 -->\n4\nA. Mạng của các máy tính toàn cầu kết nối lại với nhau theo giao thức TCP/IP\nB. Mạng diện rộng\nC. Mạng máy tính toàn cầu\nD. Mạng của các mạng con kết nối lại với nhau\nCâu hỏi 1.22: Trong mạng hình BUS, tất cả các trạm truy nhập ngẫu nhiên vào:\nA. Đường truyền chung\nB. Máy chủ mạng\nC. Bộ nhớ đệm\nD. Các thiết bị kết nối mạng\nCâu hỏi 1.23: Mạng LAN hình sao (STAR) khi có sự cố:\nA. Sẽ ngừng hoạt động toàn bộ hệ thống\nB. Không ảnh hưởng tới hoạt động toàn bộ hệ thống\nC. Chỉ ảnh hướng đến trạm có sự cố\nD. Chỉ ảnh hướng đến một phần của hệ thống\nCâu hỏi 1.24: Với kiểu kết nối mạng theo dạng hình sao (Star), khi một trạm trong mạng ngưng\nhoạt động thì các trạm còn lại:\nA. Hoạt động bình thường\nB. Đều ngưng hoạt động\nC. Hoạt động không ổn định\nD. Các câu trên đều sai\nCâu hỏi 1.25: Hình trạng mạng nào cho phép tất cả các cặp thiết bị đều có 1 đường nối vật lý trực\ntiếp:\nA. Star (dạng sao)\nB. Bus (dạng đường trục)\nC. Mesh (dạng lưới)\nD. Hierarchical (dạng phân cấp)\nCâu hỏi 1.26: Về nguyên tắc cơ bản, dùng cáp UTP Cat5e nào sau đây để kết nối trực tiếp giữa 2\nPC với nhau:\nA. Cáp thẳng\nB. Cáp chéo\nC. Cáp cuộn\nD. Cả 3 loại trên\nCâu hỏi 1.27: Kết quả nào sau đây không đúng:\nA. 163 chuyển sang nhị phân sẽ có giá trị là: 10100011\nB. 111 chuyển sang nhị phân sẽ có giá trị là : 01110011\nC. 125 chuyển sang nhị phân sẽ có giá trị là : 01111101\nD. 178 chuyển sang nhị phân sẽ có giá trị là : 10110010\nCâu hỏi 1.28: Kiểu mạng nào được hạn chế ở cấp tòa cao ốc hay một công sở:\nA. GAN\nB. WAN\nC. MAN\nD. LAN\n\n<!-- PAGE:5 -->\n5\nCâu hỏi 1.29: Chiều dài tối đa của một đoạn trong kiến trúc 100Base-TX:\nA. 3 km\nB. 100 mét\nC. 550 mét\nD. 25 mét\nCâu hỏi 1.30: Xét về tỷ lệ lỗi trên đường truyền dữ liệu thì loại mạng nào cao nhất:\nA. MAN\nB. WAN\nC. Internet\nD. LAN\nCâu hỏi 1.31: Độ dài tối đa cho phép khi sử dụng dây cáp mạng UTP là bao nhiêu mét:\nA. 100\nB. 200\nC. 350\nD. 400\nCâu hỏi 1.32: Quá trình dữ liệu di chuyển từ hệ thống máy tính này sang hệ thống máy tính khác\nphải trải qua giai đoạn nào:\nA. Phân tích dữ liệu\nB. Lọc dữ liệu\nC. Đóng gói dữ liệu\nD. Kiểm thử dữ liệu\nCâu hỏi 1.33: Khi nối mạng giữa 2 máy tính, thường sử dụng loại cáp nào để nối trực tiếp giữa\nchúng:\nA. Cáp quang\nB. Cáp UTP thẳng\nC. Cáp STP\nD. Cáp UTP chéo\nCâu hỏi 1.34: Các quy tắc điều quản việc truyền thông máy tính được gọi là:\nA. Các giao thức\nB. Các dịch vụ\nC. Các hệ điều hành mạng\nD. Các thiết bị mang tải\nCâu hỏi 1.35: Hai kiểu máy tính khác nhau có thể truyền thông nếu:\nA. Chúng cài đặt cùng hệ điều hành mạng\nB. Chúng tuân thủ theo mô hình OSI\nC. Chúng cùng dùng giao thức TCP/IP\nD. Chúng có phần cứng giống nhau\nCâu hỏi 1.36: Để kết nối hai máy tính với nhau ta có thể sử dụng:\nA. Hub\nB. Switch\nC. Nối cáp trực tiếp\nD. Tất cả đều đúng\n\n<!-- PAGE:6 -->\n6\nCâu hỏi 1.37: Biễu diễn số 125 từ cơ số decimal sang cơ số binary:\nA. 01111101\nB. 01101111\nC. 01011111\nD. 1111101\nCâu hỏi 1.38: Số nhị phân nào dưới đây có giá trị là 164:\nA. 10100100\nB. 10010010\nC. 11000100\nD. 10101010\nCâu hỏi 1.39: Thiết bị nào hoạt động ở tầng Vật lý:\nA. Switch\nB. Card mạng\nC. Hub và repeater\nD. Router\nCâu hỏi 1.40: Môi trường truyền tin thông thuờng trong mạng máy tính là:\nA. Các loại cáp như: UTP, STP, cáp điện thoại, cáp quang,...\nB. Sóng hồng ngoại\nC. Tất cả môi trườngng nêu trên\nD. Không cái gì đúng\nCâu hỏi 1.41: Các thành phần tạo nên mạng là:\nA. Máy tính, hub, switch\nB. Network adapter, cable\nC. Protocol\nD. Tất cả đều đúng\nCâu hỏi 1.42: Khẳng định nào sau đây là đúng khi nói về đặc tính để phân biệt một tế bào (cell) và\nmột gói tin:\nA. Các tế bào nhỏ hơn một gói tin\nB. Các tế bào không có địa chỉ vật lý\nC. Các tế bào có độ dài cố định\nD. Các gói tin có độ dài cố định\nCâu hỏi 1.43: Protocol là:\nA. Các qui tắc để cho phép các máy tính có thể giao tiếp được với nhau\nB. Một trong những thành phần không thể thiếu trong hệ thống mạng\nC. A và B sai\nD. A và B đúng\nCâu hỏi 1.44: Thiết bị nào sau đây được sử dụng tại trung tâm của mạng hình sao:\nA. Switch, Brigde\nB. Netcard\nC. Port\nD. Repeater\nCâu hỏi 1.45: Kiến trúc một mạng LAN có thể là:\n\n<!-- PAGE:7 -->\n7\nA. RING\nB. BUS\nC. STAR\nD. Có thể sử dụng riêng hoặc phối hợp cả A, B và C\nCâu hỏi 1.46: Giá trị của 11101101 (giá trị các bit nhị phân) trong cơ số 16 là:\nA. CB\nB. ED\nC. CF\nD. EC\nCâu hỏi 1.47: Mô tả nào sau đây dành cho mạng hình sao (star):\nA. Truyền dữ liệu qua cáp đồng trục\nB. Mỗi nút mạng đều kết nối trực tiếp với tất cả các nút khác\nC. Có một nút trung tâm và các nút mạng khác kết nối đến\nD. Các nút mạng sử dụng chung một đường cáp\nCâu hỏi 1.48: Loại cáp nào được sử dụng phổ biến nhất hiện nay:\nA. Cáp đồng trục\nB. Cáp STP\nC. Cáp UTP (CAT 5)\nD. Cáp quang\nCâu hỏi 1.49: Giao thức mạng nào dưới đây được sử dụng trong mạng cục bộ LAN:\nA. TCP/IP\nB. NetBIOS\nC. IPX\nD. Tất cả các câu trên\nCâu hỏi 1.50: Khẳng định nào sau đây là đúng khi nói về giao thức sử dụng trên cáp sợi quang:\nA. Frame Relay\nB. FDDI\nC. SONET\nD. Cả B và C đều đúng\nCâu hỏi 1.51: Các chuẩn Internet là:\nA. TCP và UDP\nB. ACK và NAK\nC. RFC và IETF\nD. FDM và TDM\nCâu hỏi 1.52: Giải thông (bandwidth) là:\nA. Tốc độ truyền dữ liệu trên đường truyền\nB. Độ đo phạm vi tần số mà đường truyền có thể đáp ứn g được\nC. Độ đo sự yếu đi của tín hiệu trên đường truyền\nD. Độ đo sự ảnh hưởng của tiếng ồn điện từ bên ngoài đến tín hiệu đường truyền\nCâu hỏi 1.53: Thông lượng (throughput) là:\nA. Tốc độ truyền dữ liệu trên đường truyền\nB. Độ đo phạm vi tần số mà đường truyền có thể đáp ứng được\n\n<!-- PAGE:8 -->\n8\nC. Độ đo sự yếu đi của tín hiệu trên đường truyền\nD. Độ đo sự ảnh hưởng của tiếng ồn điện từ bên ngoài đến tín hiệu đường truyền\nCâu hỏi 1.54: Độ suy hao là:\nA. Tốc độ truyền dữ liệu trên đường truyền\nB. Độ đo phạm vi tần số mà đường truyền có thể đáp ứng được\nC. Độ đo sự yếu đi của tín hiệu trên đường truyền\nD. Độ đo sự ảnh hưởng của tiếng ồn điện từ bên ngoài đến tín hiệu đường truyền\nCâu hỏi 1.55: Độ nhiễu điện từ là:\nA. Tốc độ truyền dữ liệu trên đường truyền\nB. Độ đo phạm vi tần số mà đường truyền có thể đáp ứng được\nC. Độ đo sự yếu đi của tín hiệu trên đường truyền\nD. Độ đo sự ảnh hưởng của tiếng ồn điện từ bên ngoài đến tín hiệu đường truyền\nCâu hỏi 1.56: Truyền dẫn theo dải cơ sở (baseband):\nA. Toàn bộ khả năng đường truyền được dành cho một kênh thông duy nhất\nB. Hai kênh truyền thông cùng phân chia giải thông của đường truyền\nC. Ba kênh truyền thông cùng phân chia giải thông của đường truyền\nD. Nhiều kênh truyền thông cùng phân chia giải thông của đường truyền\nCâu hỏi 1.57: Truyền dẫn theo dải rộng (broadband):\nA. Toàn bộ khả năng đường truyền được dành cho một kênh thông duy nhất\nB. Hai kênh truyền thông cùng phân chia giải thông của đường truyền\nC. Ba kênh truyền thông cùng phân chia giải thông của đường truyền\nD. Nhiều kênh truyền thông cùng phân chia giải thông của đường truyền\nPHẦN 2. MÔ HÌNH OSI VÀ MÔ HÌNH TCP/IP\nCâu hỏi 1.58: Thứ tự của các tầng trong mô hình tham chiếu OSI:\nA. Physical, Data Link, Network, Transport, System, Presentation, Application\nB. Physical, Data Link, Network, Transport, Session, Presentation, Application\nC. Physical, Data Link, Network, Transform, Session, Presentation, Application\nD. Presentation, Data Link, Network, Transport, Session, Physical, Application\nCâu hỏi 1.59: Thứ tự các tầng từ cao đến thấp trong mô hình TCP/IP:\nA. Application, Internet, Transport, Network Access\nB. Application, Network Access, Transport, Internet\nC. Application, Transport, Internet, Network Access\nD. Transport, Internet, Application, Network Access\nCâu hỏi 1.60: Thứ tự đúng của các đơn vị dữ liệu trong mô hình TCP/IP:\nA. Data, Frame, Segment, Packet, Bit\nB. Data, Segment, Frame, Packet, Bit\nC. Data, Packet, Frame, Segment, Bit\nD. Data, Segment, Packet, Frame, Bit\nCâu hỏi 1.61: Thứ tự các tầng của mô hình OSI theo thứ tự từ trên xuống là:\nA. Ứng dụng, Trình diễn, Phiên, Giao vận, Liên kết, Mạng, Vật lý\nB. Ứng dụng, Trình diễn, Phiên, Mạng, Giao vận, Liên kết, Vật lý\n\n<!-- PAGE:9 -->\n9\nC. Ứng dụng, Trình diễn, Phiên, Giao vận, Mạng, Liên kết, Vật lý\nD. Ứng dụng, Trình diễn, Giao vận, Phiên, Liên kết, Mạng, Vật lý\nCâu hỏi 1.62: Chức năng của tầng trình diễn là chuyển đổi:\nA. Ngôn ngữ người sử dụng về ngôn ngữ chung của mạng\nB. Cấu trúc thông tin về cấu trúc khung\nC. Khuôn dạng của gói tin\nD. Các phiên truyền thông giữa các thực thể\nCâu hỏi 1.63: Chức năng của tầng giao vận là:\nA. Vận chuyển thông tin giữa các máy chủ (End to End)\nB. Kiểm soát lỗi và luồng dữ liệu\nC. Đóng gói và vận chuyển thông tin\nD. Phân mảnh và đóng gói dữ liệu\nCâu hỏi 1.64: Chức năng của tầng mạng là:\nA. Thực hiện chọn đường\nB. Thực hiện chuyển mạch\nC. Kiểm soát lỗi và luồng dữ liệu\nD. Đóng gói dữ liệu\nCâu hỏi 1.65: Chức năng của tầng liên kết dữ liệu là:\nA. Tạo khung thông tin (Frame)\nB. Đóng gói dữ liệu\nC. Chọn đường\nD. Vận chuyển thông tin giữa các máy chủ (End to End)\nCâu hỏi 1.66: Chức năng của tầng vật lý là:\nA. Đảm bảo các yêu cầu truyền/nhận các chuỗi bit qua các phương tiện vật lý\nB. Kiểm soát lỗi và luồng dữ liệu\nC. Tạo khung thông tin\nD. Phân mảnh và đóng gói dữ liệu\nCâu hỏi 1.67: Khi kết nối máy tính từ nhà vào ISP thông qua đường dây điện thoại, tín hiệu trên\nđường điện thoại sẽ thuộc về tầng:\nA. Giao vận\nB. Mạng\nC. Liên kết dữ liệu\nD. Vật lý\nCâu hỏi 1.68: Theo mô hình OSI, định dạng ảnh JPG nằm ở tầng:\nA. Ứng dụng\nB. Phiên\nC. Trình diễn\nD. Mạng\nCâu hỏi 1.69: Mô hình OSI chia hoạt động truyền thông thành mấy tầng:\nA. 7 tầng\nB. 5 tầng.\nC. 4 tầng\n\n<!-- PAGE:10 -->\n10\nD. 3 tầng.\nCâu hỏi 1.70: Các tầng của mô hình OSI theo thứ tự từ dưới lên là:\nA. Vật lý, TCP, IP, Mạng, Giao vận, Phiên, Trình diễn và Ứng dụng\nB. Vật lý, Liên kết dữ liệu, Giao vận, Mạng, Phiên, Trình diễn và Ứng dụng.\nC. Vật lý, Liên kết dữ liệu, Mạng, Giao vận, Phiên, Trình diễn và Ứng dụng.\nD. Vật lý, Liên kết dữ liệu, Mạng, TCP, IP, Phiên và Ứng dụng.\nCâu hỏi 1.71: Tầng nào xác định giao diện giữa người sử dụng và môi trường OSI:\nA. Tầng ứng dụng\nB. Tầng trình diễn\nC. Tầng phiên\nD. Tầng vận chuyển\nCâu hỏi 1.72: Tầng nào dưới đây thiết lập, duy trì, huỷ bỏ \"các giao dịch\" giữa các thực thể đầu\ncuối:\nA. Tầng mạng\nB. Tầng liên kết dữ liệu\nC. Tầng phiên\nD. Tầng vật lý\nCâu hỏi 1.73: Tầng nào thực hiện việc chuyển giao các thông điệp giữa các tiến trình trên các thiết\nbị:\nA. Tầng mạng\nB. Tầng giao vận\nC. Tầng liên kết dữ liệu\nD. Tầng phiên\nCâu hỏi 1.74: Điều khiển các cuộc liên lạc là chức năng của tầng nào:\nA. Vật lý\nB. Tầng mạng\nC. Tầng phiên\nD. Tầng trình diễn\nCâu hỏi 1.75: Trong mô hình OSI, tầng nào thực hiện việc chọn đường và chuyển tiếp thông tin:\nA. Network\nB. Transport\nC. Session\nD. Data link\nCâu hỏi 1.76: Trong mô hình OSI, việc mở và đóng các cuộc hội thoại giữa các máy tính là trách\nnhiệm của:\nA. Tầng phiên\nB. Tầng giao vận\nC. Tầng liên kết dữ liệu\nD. Tầng vật lý\nCâu hỏi 1.77: Trong mô hình OSI, đâu là mối quan hệ của một tầng (N) đối với tầng bên trên nó\n(N+1):\nA. Tầng N cung cấp các dịch vụ cho tầng N+1\n\n<!-- PAGE:11 -->\n11\nB. Tầng N+1 bổ sung một phần đầu vào thông tin nhận được từ tầng N\nC. Tầng N vận dụng các dịch vụ do tầng N+1 cung cấp\nD. Tầng N không có tác động gì lên tầng N+1\nCâu hỏi 1.78: Trong mô hình mạng Internet, chuẩn UNICODE (cho việc mã hoá các ký tự) sẽ nằm\nở tầng:\nA. Ứng dụng\nB. Giao vận\nC. Mạng\nD. Liên kết dữ liệu\nCâu hỏi 1.79: Theo mô hình OSI, định dạng ảnh JPG nằm ở tầng:\nA. Ứng dụng\nB. Phiên\nC. Trình diễn\nD. Mạng\nCâu hỏi 1.80: Đơn vị dữ liệu ở tầng presentation là:\nA. Byte\nB. Data\nC. Frame\nD. Packet\nCâu hỏi 1.81: Chọn chức năng của tầng Presentation:\nA. Mã hoá dữ liệu và nén dữ liệu\nB. Cung cấp các dịch vụ mạng người dùng\nC. Đánh địa chỉ\nD. Tất cả đều sai\nCâu hỏi 1.82: Tầng nào trong mô hình OSI chịu trách nhiệm mã hoá dữ liệu:\nA. Application\nB. Presentation\nC. Session\nD. Transport\nCâu hỏi 1.83: Tầng nào trong mô hình OSI làm việc với các tín hiệu điện:\nA. Data Link\nB. Network\nC. Physical\nD. Transport\nCâu hỏi 1.84: Mô hình TCP/IP chia hoạt động truyền thông thành mấy tầng:\nA. 7 tầng\nB. 6 tầng.\nC. 4 tầng\nD. 3 tầng.\nCâu hỏi 1.85: Thứ tự các tầng từ thấp đến cao trong mô hình TCP/IP:\nA. Ứng dụng, Mạng, Giao vận, Truy nhập mạng\nB. Mạng, Giao vận, Truy nhập mạng, Ứng dụng\n\n<!-- PAGE:12 -->\n12\nC. Truy nhập mạng, Mạng, Giao vận, Ứng dụng\nD. Truy nhập mạng, Giao vận, Mạng, Ứng dụng\nCâu hỏi 1.86: Đơn vị dữ liệu ở tầng Data link là:\nA. Byte\nB. Data\nC. Frame\nD. Packet\nCâu hỏi 1.87: Đơn vị dữ liệu ở tầng Internet là:\nA. Byte\nB. Data\nC. Frame\nD. Datagram\nCâu hỏi 1.88: Chức năng của tầng ứng dụng là:\nA. Tạo khung thông tin (Frame)\nB. Đóng gói dữ liệu\nC. Cung cấp các phương tiện để người dùng có thể truy nhập được vào môi trường mạng\nD. Vận chuyển thông tin giữa các máy chủ (End to End)\nPHẦN 3. TẦNG ỨNG DỤNG\nCâu hỏi 1.89: FTP là từ viết tắt của:\nA. File Transfer Protocol\nB. Folder Transfer Protocol\nC. Protocol Transfer Program\nD. Protocol Transfer Folder\nCâu hỏi 1.90: HTTP là từ viết tắt của:\nA. HyperText Transmision Protocol\nB. HyperText Transit Protocol\nC. HyperText Transfer Protocol\nD. HyperText Treat Protocol\nCâu hỏi 1.91: Giao thức POP3 sử dụng cổng dịch vụ số:\nA. 53\nB. 23\nC. 25\nD. 110\nCâu hỏi 1.92: Dịch vụ DNS có chức năng chính là gì:\nA. Phân giải tên netbios\nB. Phân giải tên miền (IP sang tên và ngược lại)\nC. Phân giải địa chỉ MAC\nD. Tất cả đều sai\nCâu hỏi 1.93: Nhược điểm nếu xây dựng hệ thống dịch vụ tên miền (DNS) theo mô hình tập trung\nlà:\nA. Nếu điểm tập trung bị hỏng, toàn bộ hệ thống sẽ bị tê liệt\n\n<!-- PAGE:13 -->\n13\nB. Số lượng yêu cầu phục vụ tại điểm tập trung duy nhất sẽ rất lớn\nC. Chi phí bảo trì hệ thống rất lớn\nD. Tất cả câu trả lời trên\nCâu hỏi 1.94: Số hiệu cổng (port) của giao thức truyền mail SMTP là:\nA. 23\nB. 25\nC. 21\nD. 110\nCâu hỏi 1.95: Giao thức truyền thông trong DNS sử dụng cổng dịch vụ số:\nA. 21\nB. 25\nC. 53\nD. 110\nCâu hỏi 1.96: Trong số các cặp giao thức và cổng dịch vụ sau, cặp nào là sai:\nA. SMTP:TCP Port 25\nB. FTP:UDP Port 22\nC. HTTP:TCP Port 80\nD. DNS:UDP Port 53\nCâu hỏi 1.97: Giao thức nào sau đây hoạt động trên nền giao thức UDP:\nA. ARP\nB. DNS\nC. Telnet\nD. Tất cả các câu trên đều đúng\nCâu hỏi 1.98: Khẳng định nào sau đây là đúng khi nói về ngôn ngữ đánh dấu siêu văn bản HTML:\nA. Là một thủ tục World Wide Web\nB. Phương thức liên kết các file văn bản\nC. Là công cụ soạn thảo trang thông tin Web\nD. Giao diện Web\nCâu hỏi 1.99: Khẳng định nào sau đây là đúng khi nói về tên gọi loại máy chủ cung cấp dịch vụ\nthư điện tử:\nA. Web Server\nB. Mail Server\nC. FTP Server\nD. Proxy\nCâu hỏi 1.100: Khẳng định nào sau đây là đúng khi nói về đơn vị dữ liệu của tầng Ứng dụng\n(Application):\nA. Message (Thông điệp)\nB. Segment/ Datagram (Đoạn/Bó dữ liệu)\nC. Packet (Gói dữ liệu)\nD. Frame (Khung dữ liệu)\nCâu hỏi 1.101: HTTP (Hypertex Transfer Protocol) là:\n\n<!-- PAGE:14 -->\n14\nA. Giao thức ứng dụng cho phép các máy tính giao tiếp với nhau qua Web và có khả năng\nliên kết các trang Web với nhau.\nB. Giao thức tầng vận chuyển cho phép truyền tải các trang Web.\nC. Một thành phần tên miền.\nD. Giao diện Web.\nCâu hỏi 1.102: Các giao thức ứng dụng hoạt động trên:\nA. Tầng trình diễn\nB. Tầng phiên\nC. Tầng ứng dụng\nD. Tầng liên kết dữ liệu\nCâu hỏi 1.103: HTTP làm nhiệm vụ gì:\nA. Cung cấp một cơ chế để lấy dữ liệu từ server chuyển đến client\nB. Hiển thị các trang Web từ xa trên màn hình và giúp người dùng tương tác với chúng\nC. Cung cấp giao diện người dùng như các nút bấm, thanh trượt,…\nD. Cung cấp dữ liệu từ server sử dụng giao thức chuyển file (File Transport Protocol)\nCâu hỏi 1.104: Trên Internet, email được gửi từ máy nguồn bằng cách thiết lập một kết nối TCP\nđến một cổng cụ thể trên máy đích. Cổng đó là:\nA. 80\nB. 110\nC. 25\nD. 404\nCâu hỏi 1.105: Giả sử có một bản ghi của dịch vụ DNS là (cnn.com, r1.infor.cnn.com, CNAME)\nA. cnn.com là tên viết tắt (rút gọn) của r1.infor.cnn.com\nB. r1.infor.cnn.com là tên viết tắt (rút gọn) của cnn.com\nC. Cả A và B đều đúng\nD. Cả A và B đều sai\nCâu hỏi 1.106: Giao thức được sử dụng để 2 bên truyền file là:\nA. HTTP\nB. FTP\nC. SMTP\nD. SNMP\nCâu hỏi 1.107: Giả sử có một bản ghi của dịch vụ DNS là (alpha.com, 123.4.5.7, NS). Chọn câu\ntrả lời đúng:\nA. 123.4.5.7 là địa chỉ IP của máy alpha.com\nB. alpha.com là một tên miền, không phải là một máy\nC. 123.4.5.7 là địa chỉ IP của máy phục vụ thư (mail server) có tên miền là google.com\nD. Tất cả đều sai\nCâu hỏi 1.108: Giả sử tất cả các máy tính thuê bao Internet của FPT khi truy cập vào website\ngoogle.com đều bị chuyển hướng sang một trang web khác. Các máy tính thuê bao các ISP khác\nkhông gặp tình huống này. Nguyên nhân gây ra lỗi lớn nhất sẽ là:\nA. Các máy tính bị nhiễm virus\nB. Website google bị lỗi\nC. DNS server của FPT bị lỗi\n\n<!-- PAGE:15 -->\n15\nD. Router ra ngoài của ISP FPT bị lỗi\nCâu hỏi 1.109: Các Web client thường được gọi là gì:\nA. Netscape Navigator\nB. Browers\nC. Mosaic\nD. HTML interpreter (trình thông dịch HTML)\nCâu hỏi 1.110: Web server thường sử dụng phần mềm chạy trên:\nA. Cổng 25\nB. Cổng 404\nC. Cổng 125\nD. Cổng 80\nCâu hỏi 1.111: Để thiết kế một trang Web như chúng ta vẫn thấy trên màn hình (các định dạng font\nchữ, màu sắc, các hiệu ứng đồ họa, các đường liên kết), người ta đã phát triển một kiểu định dạng\nđặc biệt. Định dạng trang chuẩn được dùng trong Web là:\nA. HTTP\nB. Mosaic\nC. HTML\nD. Netscape\nCâu hỏi 1.112: Phát biểu nào sau đây đúng về giao thức HTTP:\nA. Phiên bản giao thức luôn được đặt trong tất cả thông điệp\nB. Tất cả các tiêu đề đều dưới dạng text\nC. Tất cả dữ liệu đều truyền dưới dạng văn bản (text)\nD. A và B\nCâu hỏi 1.113: Trong những thông điệp HTTP trả lời dưới đây, thông điệp nào đúng:\nA. 200 \"OK\"\nB. 201 \"Moved Permanently\"\nC. 404 \"Not Modified\"\nD. 20 \"Not Implemented\"\nCâu hỏi 1.114: Những thông điệp nào dưới đây được giao thức POP3 hỗ trợ:\nA. Kiểm chứng (Authorization)\nB. Đọc một thư (Retrieving a message)\nC. Xoá một thư\nD. Tất cả đều đúng\nCâu hỏi 1.115: Giao thức nào thuộc tầng Application:\nA. IP\nB. HTTP\nC. NFS\nD. TCP\nCâu hỏi 1.116: Cho biết ứng dụng nào thuộc loại Client/Server:\nA. WinWord\nB. WWW (World Wide Web)\nC. Excel\n\n<!-- PAGE:16 -->\n16\nD. Photoshop\nCâu hỏi 1.117: Mã 404 trong thông điệp trả lời từ Web server cho Web client có ý nghĩa:\nA. Server không hiểu yêu cầu của client\nB. Đối tượng client yêu cầu không có\nC. Không có câu trả lời nào đúng\nD. Yêu cầu của Client không hợp lệ\nCâu hỏi 1.118: Giao thức được sử dụng để truyền thư giữa các máy chủ phục vụ thư (Mail server)\nlà:\nA. HTTP\nB. FTP\nC. SMTP\nD. POP\nCâu hỏi 1.119: Ứng dụng nào sử dụng mô hình client/server:\nA. Bit Torrent\nB. Email, Web\nC. Skype\nD. KaZaA\nCâu hỏi 1.120: Ứng dụng nào sử dụng mô hình P2P:\nA. Telnet\nB. Email\nC. Web\nD. Skype\nCâu hỏi 1.121: Các ứng dụng dùng giao thức TCP:\nA. Web, truyền file, Email\nB. Web, DNS, điện thoại Internet\nC. Hội thảo từ xa, điện thoại Internet, streaming media\nD. Telnet, DNS, Email\nCâu hỏi 1.122: Các ứng dụng dùng giao thức UDP:\nA. Web, truyền file, Email\nB. Web, DNS, điện thoại Internet\nC. Hội thảo từ xa, điện thoại Internet, streaming media\nD. Telnet, DNS, Email\nCâu hỏi 1.123: Định danh (identifier) của tiến trình bao gồm:\nA. Địa chỉ IP của host\nB. Địa chỉ IP và số hiệu cổng liên kết với tiến trình trên host\nC. Địa chỉ IP nguồn và địa chỉ IP đích\nD. Địa chỉ IP nguồn, số hiệu cổng nguồn, địa chỉ IP đích, số hiệu cổng đích\nCâu hỏi 1.124: Đâu là một URL:\nA. www.someschool.edu\nB. 192.168.1.1\nC. …/someDept/pic.gif\nD. www.someschool.edu/someDept/pic.gif\n\n<!-- PAGE:17 -->\n17\nCâu hỏi 1.125: RTT (Round Trip Time) là:\nA. Thời gian khởi tạo kết nối TCP\nB. Thời gian để gửi một gói nhỏ đi từ client đến server\nC. Thời gian để gửi một gói nhỏ đi từ client đến server và quay lại\nD. Thời gian truyền file\nCâu hỏi 1.126: Trong cơ sở dữ liệu của DNS lưu trữ các resource record (RR) có dạng:\nA. (name, value, type, ttl)\nB. (value, name, ttl, type)\nC. (value, ttl, name, type)\nD. (name, type, ttl, value)\nPHẦN 4. TẦNG GIAO VẬN\nCâu hỏi 1.127: Những giao thức nào sau đây thuộc tầng vận chuyển (Transport Layer) trong mô\nhình TCP/IP:\nA. UDP\nB. IP\nC. TCP\nD. Cả A và C đều đúng\nCâu hỏi 1.128: Giao thức nào cung cấp tính năng vận chuyển gói tin có độ tin cậy cao:\nA. UDP\nB. TCP\nC. ARP\nD. IP\nCâu hỏi 1.129: Trường Window trong header của gói TCP liên quan đến:\nA. Kích thước bộ nhớ khả dụng\nB. Hệ điều hành\nC. Kích thước màn hình\nD. Tất cả đều sai\nCâu hỏi 1.130: Gói tin TCP yêu cầu kết nối sẽ có giá trị của các cờ:\nA. RST=1, SYN=1\nB. ACK=1, SYN=1\nC. ACK=0, SYN=1\nD. FIN=1, SYN=0\nCâu hỏi 1.131: TCP và UDP hoạt động ở tầng nào trong mô hình OSI:\nA. Session (Tầng 5)\nB. Transport (Tầng 4)\nC. Network (Tầng 3)\nD. Data Link (Tầng 2)\nCâu hỏi 1.132: Khẳng định nào sau đây là đúng khi nói về kỹ thuật sử dụng băng thông hiệu quả:\nA. Điều khiển luồng cửa sổ tĩnh\nB. Điều khiển luồng tốc độ đảm bảo\nC. Điều khiển luồng cửa sổ động\n\n<!-- PAGE:18 -->\n18\nD. Điều khiển luồng tốc độ động\nCâu hỏi 1.133: Giao thức TCP hoạt động cùng tầng với những giao thức nào:\nA. ARP, RARP\nB. UDP\nC. TELNET, FTP\nD. IP, ARP\nCâu hỏi 1.134: Các giao thức TCP và UDP hoạt động ở tầng nào:\nA. Application\nB. Network\nC. Transport\nD. Presentation\nCâu hỏi 1.135: Giao thức UDP được sử dụng cho những ứng dụng:\nA. Có yêu cầu liên kết\nB. Đòi hỏi độ tin cậy cao\nC. Yêu cầu độ trễ nhỏ\nD. Không đòi hỏi độ tin cậy cao\nCâu hỏi 1.136: Tầng giao vận Host to Host hoạt động bởi giao thức:\nA. TCP\nB. IP\nC. ICMP\nD. ARP\nCâu hỏi 1.137: Trong gói dữ liệu UDP (UDP segment), vùng dữ liệu thực sự bắt đầu từ byte thứ:\nA. 4\nB. 5\nC. 8\nD. 9\nCâu hỏi 1.138: Đẳng thức nào sau đây mô tả chính xác nhất giao thức UDP:\nA. UDP = IP\nB. UDP = TCP - (tính tin cậy)\nC. UDP = ICMP + (phân kênh theo địa chỉ cổng)\nD. UDP = TCP – IP\nCâu hỏi 1.139: Để phát hiện lỗi trong gói tin, người ta sử dụng kỹ thuật:\nA. Số thứ tự (sequence number)\nB. Số thứ tự ghi nhận (acknowledgement number)\nC. Bộ định thời (timer)\nD. Checksum\nCâu hỏi 1.140: Khi thực thể TCP gửi một gói SYNACK segment với trường Acknowledgement\nNumber = 100, điều này có nghĩa là:\nA. Gói dữ liệu nó gửi đi bắt đầu bằng byte thứ 100 trong dòng dữ liệu\nB. Byte dữ liệu đầu tiên trong dòng dữ liệu sẽ gửi đi có số thứ tự là 100\nC. Nó sẽ gửi từ byte thứ 100\nD. Nó hy vọng nhận được dữ liệu bắt đầu bằng byte có số thứ tự 100\n\n<!-- PAGE:19 -->\n19\nCâu hỏi 1.141: Giao thức giao vận chạy phía trên IP mà không cần thiết lập kết nối trước khi\ntruyền là:\nA. UDP\nB. TCP\nC. HTTP\nD. FTP\nCâu hỏi 1.142: Giao thức TCP có thể xử lý:\nA. Gói tin bị mất\nB. Các gói tin bị trùng lặp\nC. Các gói tin không theo thứ tự\nD. Tất cả các phương án trên\nCâu hỏi 1.143: Checksum trong gói dữ liệu UDP có độ dài:\nA. 4 bit\nB. 8 bit\nC. 16 bit\nD. 32 bit\nCâu hỏi 1.144: Vị trí dữ liệu thực sự trong gói dữ liệu TCP bắt đầu từ byte:\nA. 40\nB. 32\nC. 5\nD. Không xác định\nCâu hỏi 1.145: Giả sử thực thể TCP A cần gửi 1500 byte cho thực thể giao vận B. Gói thứ nhất chứa\n1000 byte dữ liệu, trường Sequence Number của gói này là 100. Trường Sequence Number của gói\nthứ hai sẽ là:\nA. 1101\nB. 1100\nC. 500\nD. 501\nCâu hỏi 1.146: Với giao thức TCP, bên nhận sẽ thông báo lại cho bên gửi về số lượng tối đa dữ liệu\nmà nó có thể nhận được. Giá trị này được xác định tại trường:\nA. Sequence Number\nB. Acknowledgement Number\nC. Rcvr Number\nD. Header length\nCâu hỏi 1.147: Sau khi thực thể TCP gửi đi gói SYN segment với trường Sequence Number = 100,\nnó nhận được gói ACKSYN với truờng Sequence Number = 200. Trường Acknowledgment Number\ncủa gói ACKSYN này sẽ là:\nA. 100\nB. 101\nC. 200\nD. 201\n\n<!-- PAGE:20 -->\n20\nCâu hỏi 1.148: Giả sử ứng dụng tạo ra một thông điệp 60 byte. Thông điệp này được đặt trong TCP\nsegment rồi sau đó là IP datagram. Giả sử cả gói TCP lẫn gói IP không có trường dữ liệu đặc biệt\n(Optional = 0). Trong mỗi IP datagram sẽ chứa bao nhiêu phần trăm dữ liệu thật sự:\nA. 20%\nB. 40%\nC. 60%\nD. 80%\nCâu hỏi 1.149: TCP port mặc định được sử dụng cho FTP server có giá trị là bao nhiêu:\nA. 20 và 21\nB. 80 và 8080\nC. 110 và 80\nD. 8080 và 1080\nCâu hỏi 1.150: Trong gói dữ liệu UDP (UDP segment), địa chỉ dùng để xác định tiến trình nhận\nnằm ở:\nA. Byte 1 và 2\nB. Byte 3 và 4\nC. Byte 5 và 6\nD. Không xác định\nCâu hỏi 1.151: Các protocol TCP và UDP hoạt động ở tầng nào trong các tầng sau đây:\nA. Transport\nB. Network\nC. Application\nD. Presentation\nCâu hỏi 1.152: Giao thức TCP làm việc ở tầng nào của mô hình OSI:\nA. Tầng ứng dụng\nB. Tầng giao vận\nC. Tầng mạng\nD. Tầng liên kết dữ liệu\nCâu hỏi 1.153: Giao thức nào dưới đây không đảm bảo dữ liệu gửi đi có tới máy nhận hoàn chỉnh\nhay không:\nA. TCP\nB. ASP\nC. UDP\nD. ARP\nCâu hỏi 1.154: Các giao thức của tầng giao vận (Transport):\nA. Kiểm soát việc truyền tin giữa hai tiến trình trên mạng máy tính\nB. Kiểm soát nội dung thông điệp trao đổi giữa hai tiến trình và hành vi của mỗi bên khi\nnhận được thông điệp\nC. Kiểm soát việc truyền tin giữa hai máy tính trên mạng máy tính\nD. Kiểm soát việc truyền dữ liệu giữa hai máy tính trên cùng một môi trường truyền\nCâu hỏi 1.155: Giả sử trường Length của một gói dữ liệu UDP có giá trị 150. Dữ liệu thực sự sẽ\ncó:\nA. 67 byte\n\n<!-- PAGE:21 -->\n21\nB. 142 byte\nC. 150 byte\nD. 158 byte\nCâu hỏi 1.156: Quan sát một người đang truy cập một trang web, thấy anh ta gõ đường dẫn như sau:\nhttp://www.tomang.net:3000. Hãy cho biết Server web mà trang web trên sử dụng TCP port như thế\nnào:\nA. Sử dụng port mặc định\nB. Không sử dụng port mặc định\nC. Sử dụng port chuẩn\nD. Sử dụng port dành riêng cho Web server\nCâu hỏi 1.157: UDP socket được xác định bởi:\nA. Địa chỉ IP nguồn, địa chỉ IP đích\nB. Địa chỉ IP nguồn, số port nguồn\nC. Địa chỉ IP đích, số port đích\nD. Địa chỉ IP nguồn, địa chỉ IP đích, số port nguồn, số port đích\nCâu hỏi 1.158: TCP socket được xác định bởi:\nA. Địa chỉ IP nguồn, địa chỉ IP đích\nB. Địa chỉ IP nguồn, số port nguồn, địa chỉ IP đích\nC. Địa chỉ IP nguồn, địa chỉ IP đích, số port đích\nD. Địa chỉ IP nguồn, số port nguồn, địa chỉ IP đích, số port đích\nCâu hỏi 1.159: Giao thức truyền tin cậy (rdt-reliable data transfer protocol) cần được sử dụng trên:\nA. Các kênh truyền có độ tin cậy cao\nB. Các kênh truyền không tin cậy\nC. Cả hai trường hợp trên đều đúng\nD. Cả hai trường hợp trên đều sai\nCâu hỏi 1.160: Độ phức tạp của giao thức truyền tin cậy (rdt-reliable data transfer protocol) phụ\nthuộc vào:\nA. Kiến trúc mạng\nB. Các thiết bị mạng (router, switch, hub, …)\nC. Các đặc tính của kênh truyền\nD. Khoảng cách giữa các hosts\nPHẦN 5. TẦNG MẠNG\nCâu hỏi 1.161: Byte đầu tiên của một địa chỉ IP có dạng: 11100001. Vậy nó thuộc lớp nào:\nA. Lớp B\nB. Lớp C\nC. Lớp D\nD. Lớp E\nCâu hỏi 1.162: Trong mạng máy tính dùng giao thức TCP/IP và đều dùng Subnet Mask là\n255.255.255.0 thì cặp máy tính nào sau đây liên thông:\nA. 192.168.1.3 và 192.168.100.1\nB. 192.168.15.1 và 192.168.15.254\nC. 192.168.100.15 và 192.186.100.16\n\n<!-- PAGE:22 -->\n22\nD. 172.25.11.1 và 172.26.11.2\nCâu hỏi 1.163: Cho địa chỉ 192.64.10.0/28. Hãy cho biết số lượng mạng con và số lượng máy trên\nmỗi mạng con:\nA. 6 mạng con, mỗi mạng con có 30 máy\nB. 14 mạng con, mỗi mạng con có 14 máy\nC. 16 mạng con, mỗi mạng con có 16 máy\nD. 8 mạng con, mỗi mạng con có 32 máy\nCâu hỏi 1.164: Một mạng lớp B cần chia thành 3 mạng con sử dụng Subnet mask nào sau đây:\nA. 255.255.224.0\nB. 255.0.0.255\nC. 255.255.192.0\nD. 255.255.255.224\nCâu hỏi 1.165: Cho kết xuất lệnh route print trên máy X như sau:\nMáy X có địa chỉ IP:\nA. 0.0.0.0\nB. 172.16.9.12\nC. 127.0.0.1\nD. 172.16.9.0\nCâu hỏi 1.166: Các địa chỉ IP cùng mạng con với địa chỉ 131.107.2.56/28:\nA. Từ 131.107.2.48 đến 131.107.2.63\nB. Từ 131.107.2.49 đến 131.107.2.63\nC. Từ 131.107.2.48 đến 131.107.2.62\nD. Từ 131.107.2.55 đến 131.107.2.126\nCâu hỏi 1.167: Địa chỉ IP nào sau đây cùng địa chỉ mạng (Subnet) với địa chỉ IP 192.168.1.10/24:\nA. 192.168.10.1/24\nB. 192.168.1.256/24\nC. 192.168.11.12/24\nD. 192.168.1.33/24\nCâu hỏi 1.168: Để biết một địa chỉ IP thuộc lớp địa chỉ nào, căn cứ vào:\nA. Giá trị của octet (byte) đầu\nB. Giao thức ARP\nC. Số dấu chấm trong địa chỉ\nD. Địa chỉ của DHCP\nCâu hỏi 1.169: Một địa chỉ mạng lớp C được chia thành 5 mạng con (subnet). Mặt nạ mạng\n(subnet mask) cần dùng:\nA. 255.255.255.224\nB. 255.255.255.252\nC. 255.255.255.240\nD. 255.255.255.248\n\n<!-- PAGE:23 -->\n23\nCâu hỏi 1.170: Trong địa chỉ IPv4, có 5 lớp tất cả: A, B, C, D, E. Lớp C là lớp có dãy địa chỉ:\nA. 224.0.0.0 tới 239.255.255.255\nB. 192.0.0.0 tới 223.255.255.255\nC. 128.0.0.0 tới 191.255.255.255\nD. 240.0.0.0 tới 255.255.255.255\nCâu hỏi 1.171: Địa chỉ IP nào sau đây là hợp lệ:\nA. 230.20.30.40\nB. 192.168.1.2\nC. 255.255.255.255\nD. Tất cả các câu trên\nCâu hỏi 1.172: Cho địa chỉ IP: 192.168.5.39/28. Cho biết địa chỉ mạng của địa chỉ IP này:\nA. 192.168.5.39\nB. 192.168.5.32\nC. 192.168.5.0\nD. Tất cả đều sai\nCâu hỏi 1.173: IPv4 có bao nhiêu địa chỉ IP:\nA. 2 12\nB. 2 22\nC. 2 32\nD. 2 42\nCâu hỏi 1.174: IPv4, lớp B có số NetIDs/HostIDs sử dụng tương ứng là:\nA. 2 11 / 2 21 - 2\nB. 2 14 / 2 16 - 2\nC. 2 13 / 2 19 - 2\nD. 2 10 / 2 22 – 2\nCâu hỏi 1.175: Giao thức OSPF sử dụng thuật toán tìm đường đi nào:\nA. Flooding\nB. Distance vector routing\nC. Link state\nD. Bellman-Ford\nCâu hỏi 1.176: Giao thức RIP sử dụng thuật toán tìm đường đi nào:\nA. Flooding\nB. Distance vector routing\nC. Link state\nD. Bellman-Ford\nCâu hỏi 1.177: Thông điệp ICMP được đặt trong gói dữ liệu:\nA. UDP\nB. TCP\nC. IP\nD. Không xác định\nCâu hỏi 1.178: Địa chỉ IP nào sau đây là hợp lệ:\n\n<!-- PAGE:24 -->\n24\nA. 192.168.1.2\nB. 255.255.255.254\nC. 10.20.30.40\nD. A và C đều đúng\nCâu hỏi 1.179: Địa chỉ lớp nào cho phép mượn 15 bits để chia subnets:\nA. Lớp A\nB. Lớp B\nC. Lớp C\nD. Không câu nào đúng\nCâu hỏi 1.180: Giao thức nào sau đây thuộc tầng mạng (Internet Layer) trong mô hình TCP/IP:\nA. FTP\nB. IP\nC. ARP\nD. Cả B và C đều đúng\nCâu hỏi 1.181: Việt Nam được trung tâm thông tin Châu Á Thái bình dương APNIC phân địa chỉ\nIP thuộc lớp nào:\nA. Lớp A\nB. Lớp B\nC. Lớp C\nD. Lớp D\nCâu hỏi 1.182: Địa chỉ IP 203.162.0.11 thuộc địa chỉ lớp nào:\nA. Lớp A\nB. Lớp B\nC. Lớp C\nD. Lớp D\nCâu hỏi 1.183: Những thuật ngữ nào dùng để mô tả các đơn vị dữ liệu tại tầng mạng:\nA. Datagram\nB. Khung (Frame)\nC. Gói tin (Packed).\nD. Cả A và C đều đúng\nCâu hỏi 1.184: Giao thức IP là giao thức:\nA. Hướng liên kết\nB. Không liên kết\nC. Đòi hỏi độ tin cậy cao trong quá trình trao đổi thông tin\nD. Yêu cầu kiểm soát luồng và kiểm soát lỗi\nCâu hỏi 1.185: Cấu trúc khuôn dạng của địa chỉ IP lớp A là:\nA. Bit 1: 0, bit 2- 8: NetID, 9-32: HostID\nB. Bit 1: 0, bit 2- 16: NetID, 17-32: HostID\nC. Bit 1-2: 10, bit 3- 8: NetID, 9 - 32: HostID\nD. Bit 1-2: 10, bit 3- 16: NetID, 17 - 32: HostID\nCâu hỏi 1.186: Cấu trúc khuôn dạng của địa chỉ IP lớp B là:\nA. Bit 1: 0, bit 2- 8: NetID, 9-32: HostID\n\n<!-- PAGE:25 -->\n25\nB. Bit 1: 0, bit 2- 16: NetID, 17-32: HostID\nC. Bit 1-2: 10, bit 3- 8: NetID, 9 - 32: HostID\nD. Bit 1-2: 10, bit 3- 16: NetID, 17 - 32: HostID\nCâu hỏi 1.187: Địa chỉ mạng NetID: 192.168.0.32/27 có dãy địa chỉ máy HostIDs sử dụng tương\nứng là:\nA. 192.168.0.33 => 192.168.0.63\nB. 192.168.0.32 => 192.168.0.64\nC. 192.168.0.32 => 192.168.0.62\nD. 192.168.0.33 => 192.168.0.62\nCâu hỏi 1.188: Trong Header của IP Packet có chứa:\nA. Địa chỉ nguồn\nB. Địa chỉ đích\nC. Không chứa địa chỉ nào cả\nD. Cả địa chỉ nguồn và địa chỉ đích\nCâu hỏi 1.189: Giao thức nào được router hay máy tính sử dụng để thông báo cho các máy tính\nkhác về tình trạng lỗi:\nA. TCP\nB. UDP\nC. IP\nD. ICMP\nCâu hỏi 1.190: Dịch vụ mạng nào sau đây phải dựa trên ICMP:\nA. DNS\nB. Ping\nC. SMTP\nD. X Windows\nCâu hỏi 1.191: Giải pháp nào sau đây có thể giải quyết tình trạng khan hiếm địa chỉ IP:\nA. IPv6\nB. Network Address Translation\nC. Subnet mask\nD. Tất cả các phương án trên\nCâu hỏi 1.192: Giao thức RIP được triển khai tại:\nA. Máy tính đầu cuối\nB. Router\nC. Hub\nD. Switch\nCâu hỏi 1.193: Giao thức nào trong số các giao thức sau thuộc tầng mạng:\nA. TCP\nB. Telnet\nC. FTP\nD. IP\n\n<!-- PAGE:26 -->\n26\nCâu hỏi 1.194: Trong mạng máy tính dùng giao thức TCP/IP và Subnet Mask là 255.255.255.224\nhãy xác định địa chỉ broadcast của mạng nếu biết rằng một máy tính trong mạng có địa chỉ là\n192.168.1.1:\nA. 192.168.1.31\nB. 192.168.1.255\nC. 192.168.1.15\nD. 192.168.1.96\nCâu hỏi 1.195: Router hoạt động tại tầng nào trong mô hình OSI:\nA. Network Layer\nB. Data Link Layer\nC. Transport Layer\nD. Application Layer\nCâu hỏi 1.196: Nếu 4 PCs kết nối với nhau thông qua HUB thì cần bao nhiêu địa chỉ IP cho 5 trang\nthiếi bị mạng này:\nA. 1\nB. 3\nC. 4\nD. 2\nCâu hỏi 1.197: Các thiết bị mạng nào sau đây có khả năng duy trì và trao đổi thông tin với nhau về\nhiện trạng kết nối của toàn bộ mạng trong một xí nghiệp hoặc một khuôn viên:\nA. Bridge\nB. Router\nC. Repeater\nD. Connector\nCâu hỏi 1.198: Router là một thiết bị dùng để:\nA. Định tuyến giữa các mạng\nB. Lọc các gói tin dư thừa\nC. Mở rộng một hệ thống mạng\nD. Cả 3 đều đúng\nCâu hỏi 1.199: Thiết bị Router cho phép:\nA. Kéo dài 1 nhánh LAN thông qua việc khuyếch đại tín hiệu truyền đến nó\nB. Kết nối nhiều máy tính lại với nhau\nC. Liên kết nhiều mạng LAN lại với nhau, đồng thời ngăn không cho các packet thuộc loại\nbroadcast đi qua nó và giúp việc định tuyến cho các packet\nD. Định tuyến cho các packet, chia nhỏ các Collision Domain nhưng không chia nhỏ các\nBroadcast Domain\nCâu hỏi 1.200: Tầng Network chịu trách nhiệm:\nA. Dựa trên địa chỉ IP đích có trong packet mà quyết định chọn đường thích hợp cho packet\nB. Quyết định đích đến của packet\nC. Phát hiện packet bị mất và cho gửi lại packet mất\nD. Chia nhỏ packet thành các frame\nCâu hỏi 1.201: Các thiết bị mạng nào sau đây có khả năng định tuyến cho một gói tin (chuyển gói\ntin sang một mạng kế khác nằm trên đường đến mạng đích) bằng cách dựa vào địa chỉ IP của máy\n\n<!-- PAGE:27 -->\n27\nđích có trong gói tin và thông tin hiện thời về tình trạng mạng được thể hiện trong bảng định tuyến\ncó trong thiết bị:\nA. Bridge\nB. Router\nC. Switch\nD. Cả A, B và C\nCâu hỏi 1.202: Địa chỉ nào thuộc về lớp A:\nA. 10001100 11001100 11111111 01011010\nB. 11001111 11110000 10101010 01010101\nC. 01111010 10100101 11000011 11100011\nD. 11011010 10101010 01010101 11110011\nCâu hỏi 1.203: Nếu lấy một địa chỉ lớp B để chia subnet với netmask là 255.255.240.0 thì có bao\nnhiêu subnets có thể sử dụng được:\nA. 2\nB. 6\nC. 30\nD. 16\nCâu hỏi 1.204: Địa chỉ nào sau đây thuộc lớp A:\nA. 172.29.14.10\nB. 10.1.1.1\nC. 140.8.8.8\nD. 203.5.6.7\nCâu hỏi 1.205: Máy tính đóng vai trò Router có bao nhiêu địa chỉ IP:\nA. 1\nB. 2\nC. 3\nD. 4\nCâu hỏi 1.206: Chức năng chính của router là:\nA. Kết nối network với network\nB. Chia nhỏ broadcast domain\nC. A và B đều đúng\nD. A và B đều sai\nCâu hỏi 1.207: Trong các địa chỉ sau, chọn địa chỉ không nằm cùng mạng với các địa chỉ còn lại:\nA. 203.29.100.100/255.255.255.240\nB. 203.29.100.110/255.255.255.240\nC. 203.29.103.113/255.255.255.240\nD. 203.29.100.98/255.255.255.240\nCâu hỏi 1.208: Địa chỉ nào sau đây là địa chỉ broadcast của mạng lớp B:\nA. 149.255.255.255\nB. 149.6.255.255\nC. 149.6.7.255\nD. Tất cả đều đúng\n\n<!-- PAGE:28 -->\n28\nCâu hỏi 1.209: Địa chỉ IP 172.200.25.55/255.255.0.0\nA. Thuộc lớp A\nB. Thuộc lớp C\nC. Là địa chỉ riêng\nD. Là địa chỉ broadcast\nCâu hỏi 1.210: Thuật toán chạy trên gateway router là:\nA. Inter-routing\nB. Intra-routing\nC. Cả hai đều sai\nD. Cả hai đều đúng\nCâu hỏi 1.211: Chức năng chính của Router:\nA. Đẩy các gói tin từ kết nối vào đến kết nối ra\nB. Thực hiện các giao thức/giải thuật định tuyến\nC. Cả hai chức năng A và B\nD. Không thực hiện chức năng nào ở trên\nCâu hỏi 1.212: Kết nối mạng có giá trị MTU là 1500 bytes. Kích thước gói dữ liệu lớn nhất có thể\ntruyền qua kết nối này là:\nA. 1400 bytes\nB. 1480 bytes\nC. 1500 bytes\nD. 1600 bytes\nCâu hỏi 1.213: Có địa chỉ 200.23.16.0/23, giá trị 23 là:\nA. Số bit trong phần subnet của địa chỉ\nB. Số bit trong phần hostID của địa chỉ\nC. Số bit xác định lớp A, B, C, D, E\nD. Không là giá trị nào trong các trường hợp trên\nCâu hỏi 1.214: IPv6 có không gian địa chỉ là:\nA. 32 bit\nB. 64 bit\nC. 128 bit\nD. 256 bit\nCâu hỏi 1.215: Gói tin IPv6 có bao nhiêu byte trong phần tiêu đề:\nA. 20 byte\nB. 30 byte\nC. 40 byte\nD. 50 byte\nCâu hỏi 1.216: Đâu là biểu diễn của một địa chỉ IPv6:\nA. 1080:0000:0000:0000:0008:0800:200C:417A\nB. 1080:0000:0000:0008:0800:200C:417A\nC. 1080:0000:0000:0000:0000:0008:0800:200C:417A\nD. 1080::0008:0800:200C::417A\n\n<!-- PAGE:29 -->\n29\nCâu hỏi 1.217: Đâu là biểu diễn dạng rút gọn của địa chỉ IPv6:\n2001:0F68:0000:0000:0000:0000:1986:69AF\nA. 2001:F68:0:0:0:0:1986:69AF\nB. 2001:F68::1986:69AF\nC. Cả hai biểu diễn trên đều đúng\nD. Cả hai biểu diễn trên đều sai\nPHẦN 6. TẦNG LIÊN KẾT DỮ LIỆU VÀ TẦNG VẬT LÝ\nCâu hỏi 1.218: Frame là dữ liệu ở tầng:\nA. Physical\nB. Network\nC. Data Link\nD. Transport\nCâu hỏi 1.219: Kiểm soát lỗi và kiểm soát luồng dữ liệu được thực hiện bởi:\nA. Tầng mạng\nB. Tầng liên kết dữ liệu\nC. Tầng vật lý\nD. Tầng phiên\nCâu hỏi 1.220: Giao thức nào dùng để chuyển đổi từ địa chỉ IP sang địa chỉ vật lý MAC:\nA. ARP\nB. RARP\nC. ICMP\nD. TCP\nCâu hỏi 1.221: Tiến trình cho phép host tự động lấy địa chỉ IP cho nó từ server khi kết nối vào\nmạng:\nA. Host broadcasts thông điệp \"DHCP discover\" --> DHCP server đáp ứng với \"DHCP offer\"\n--> host gửi thông điệp \"DHCP request\" --> DHCP server gửi \"DHCP ack\"\nB. Host gửi thông điệp \"DHCP request\" --> DHCP server gửi \"DHCP ack\" --> host\nbroadcasts thông điệp \"DHCP discover\" --> DHCP server đáp ứng với \"DHCP offer\"\nC. Host broadcasts thông điệp \"DHCP discover\"--> DHCP server gửi \"DHCP ack\" --> host\ngửi thông điệp \"DHCP request\" --> DHCP server đáp ứng với \"DHCP offer\"\nD. Host gửi thông điệp \"DHCP request\" --> DHCP server đáp ứng với \"DHCP offer\" -->\nhost broadcasts thông điệp \"DHCP discover\" --> DHCP server gửi \"DHCP ack\"\nCâu hỏi 1.222: CSMA/CD là phương pháp truy nhập ngẫu nhiên sử dụng cho mạng có cấu trúc\nhình:\nA. Sao (STAR)\nB. BUS\nC. Vòng (RING)\nD. Lai ghép BUS-STAR\nCâu hỏi 1.223: CSMA/CD là viết tắt của:\nA. Collision Sense Multiple Access/ Collision Detection\nB. Carrier Sense Multiple Access/ Collision Deterence\nC. Carrier Sense Multiple Access/ Collision Detection\nD. Collision Sense Multiple Access/ Carrier Detection\n\n<!-- PAGE:30 -->\n30\nCâu hỏi 1.224: Ba byte đầu tiên của địa chỉ MAC cho biết thông tin gì:\nA. Tên nhà sản xuất card mạng (NIC)\nB. Vùng địa lý của card mạng\nC. Số hiệu phiên bản của card mạng\nD. Tất cả các câu trên đều sai\nCâu hỏi 1.225: Trang thiết bị mạng nào dùng để nối các mạng và kiểm soát được broadcast:\nA. Ethernet switch\nB. Bridge\nC. Router\nD. Hub\nCâu hỏi 1.226: Địa chỉ nào dưới đây là địa chỉ tầng 2 (địa chỉ MAC):\nA. 192.201.63.251\nB. 0000.1234.FEG\nC. 19-22-01-63-25\nD. 00-00-12-34-FE-AA\nCâu hỏi 1.227: CSMA/CD là kiểu truy cập nào trong các kiểu sau đây:\nA. Phân chia kênh truyền (channel partitioning)\nB. Truy cập ngẫu nhiên (random access)\nC. Lần lượt (taking turn)\nD. Tất cả đều sai\nCâu hỏi 1.228: Phương pháp truy nhập nào dưới đây lắng nghe lưu thông mạng trên đường truyền\ntrước khi truyền dữ liệu:\nA. CSMA/CD\nB. CSMA/CA\nC. Token RING\nD. Token BUS\nCâu hỏi 1.229: Chuẩn nào dưới đây đặc tả về chuẩn kiến trúc mạng cục bộ cho Ethernet, bao gồm\ncác chuẩn tầng vật lý và tầng con MAC:\nA. IEEE802.2\nB. IEEE802.3\nC. Token Bus\nD. Token Ring\nCâu hỏi 1.230: Địa chỉ vật lý (MAC Address) nào sau đây là không đúng:\nA. 00-2A-43-16-23-A8\nB. 00-2A-43-3E-33-A0\nC. 00-4G-43-26-36-0D\nD. 00-C0-9F-C3-27-F6\nCâu hỏi 1.231: Thiết bị Hub cho phép:\nA. Kéo dài 1 nhánh LAN thông qua việc khuyếch đại tín hiệu truyền đến nó\nB. Ngăn không cho các packet thuộc loại Broadcast đi qua nó\nC. Giúp định tuyến cho các packet\nD. Kết nối nhiều máy tính lại với nhau để tạo thành một nhánh LAN (segment)\n\n<!-- PAGE:31 -->\n31\nCâu hỏi 1.232: Máy tính A và Z có địa chỉ trên 2 SUBNET khác nhau. Điều gì xảy ra khi máy tính\nA gửi broadcasts (ARP request) đi tìm địa chỉ MAC của máy tính Z:\nA. Không có trả lời (no response)\nB. Router sẽ trả lời với địa chỉ MAC của Z\nC. Router sẽ trả lời với địa chỉ MAC của mình\nD. Router sẽ gửi tiếp yêu cầu (ARP request) tới subnet của Z và lúc đó Z có thể trả lời A\nCâu hỏi 1.233: Điều gì xảy ra khi máy tính A gửi broadcasts (ARP request) đi tìm địa chỉ MAC\ncủa máy tính B trên cùng một mạng:\nA. Máy chủ DNS sẽ trả lời A với địa chỉ MAC của B\nB. Tất cả các máy tính trong mạng đều nhận được yêu cầu (ARP request) và tất cả sẽ trả lời\nA với địa chỉ MAC của B\nC. Tất cả các máy tính trong mạng đều nhận được yêu cầu (ARP request) nhưng chỉ có B\nmới trả lời A với địa chỉ MAC của mình\nD. Các Router gần nhất nhận được yêu cầu (ARP request) sẽ trả lời A với địa chỉ MAC của\nB hoặc sẽ gửi tiếp yêu cầu này tới các router khác (forwards the request to another\nrouter)\nCâu hỏi 1.234: Trong mô hình OSI, việc xác định địa chỉ vật lý từ địa chỉ logic là trách nhiệm của:\nA. Tầng ứng dụng\nB. Tầng liên kết dữ liệu\nC. Tầng mạng\nD. Tầng giao vận\nCâu hỏi 1.235: Dịch vụ nào sau đây mà tầng liên kết dữ liệu phải cung cấp:\nA. Đặt gói tin tầng mạng vào các Frame\nB. Mã hoá các bit thành các tín hiệu vật lý\nC. Tạo đường truyền tin cậy\nD. Câu A và B đều đúng\nCâu hỏi 1.236: Giả sử người ta sẽ bổ sung 1 bit kiểm tra vào cuối của dòng dữ liệu gửi đi sao cho\ntổng số bit 1 trong chuỗi mới là một số lẻ. Bên nhận nhận được chuỗi 1000101010001 thì:\nA. Chuỗi nhận được bị lỗi\nB. Chuỗi nhận được đúng hoàn toàn\nC. Có thể phát hiện và sửa được lỗi trong chuỗi bit này\nD. Không xác định lỗi trong chuỗi nhận được\nCâu hỏi 1.237: Switch là thiết bị hoạt động ở tầng:\nA. Vật lý\nB. Liên kết dữ liệu\nC. Mạng\nD. Vận chuyển\nCâu hỏi 1.238: Công nghệ Ethernet sử dụng phương pháp truy nhập đường truyền nào sau đây:\nA. CSMA\nB. ALOHA\nC. CSMA/CD\nD. TDMA\n\n<!-- PAGE:32 -->\n32\nCâu hỏi 1.239: Phát biểu nào sau đây là đúng nhất cho Switch:\nA. Sử dụng địa chỉ vật lý và hoạt động tại tầng Physical của mô hình OSI\nB. Sử dụng địa chỉ vật lý và hoạt động tại tầng Network của mô hình OSI\nC. Sử dụng địa chỉ vật lý và hoạt động tại tầng DataLink của mô hình OSI\nD. Sử dụng địa chỉ IP và hoạt động tại tầng Network của mô hình OSI\nCâu hỏi 1.240: Điều gì sẽ xảy ra với dữ liệu khi có xung đột (collision) trong quá trình truyền dữ\nliệu:\nA. Hub/Switch sẽ gửi lại dữ liệu\nB. Dữ liệu sẽ bị phá hỏng\nC. Dữ liệu sẽ được khôi phục lại tại máy nhận\nD. Cả A và C đúng\nCâu hỏi 1.241: Công nghệ LAN nào sử dụng kỹ thuật CSMA/CD:\nA. Token Ring\nB. Ethernet\nC. FDDI\nD. Tất cả các câu trên\nCâu hỏi 1.242: Trang thiết bị mạng nào sau đây làm giảm bớt sự xung đột (collisions):\nA. Hub\nB. NIC\nC. Switch\nD. Transceiver\nCâu hỏi 1.243: Để hạn chế sự đụng độ (collision) của các gói tin trên mạng, người ta chia mạng\nthành các mạng nhỏ hơn và nối kết chúng lại bằng các thiết bị:\nA. Repeater\nB. Hub\nC. Switch\nD. Card mạng (NIC)\nCâu hỏi 1.244: Chuỗi số \"00-08-ac-41-5d-9f\" có thể là:\nA. Địa chỉ IP\nB. Địa chỉ port\nC. Địa chỉ MAC\nD. Tất cả đều sai\nCâu hỏi 1.245: Địa chỉ nào được Switch sử dụng khi quyết định gửi data sang cổng (port) nào:\nA. Source MAC address\nB. Destination MAC address\nC. Network address\nD. Subnetwork address\nCâu hỏi 1.246: Dịch vụ nào sau đây mà tầng liên kết dữ liệu phải cung cấp:\nA. Đặt gói tin tầng mạng vào các Frame\nB. Định tuyến\nC. Mã hoá các bit thành các tín hiệu vật lý\nD. Tạo đường truyền tin cậy\n\n<!-- PAGE:33 -->\n33\nCâu hỏi 1.247: Giả sử có một Hệ thống 2 LAN segment được nối với nhau qua một router là máy\ntính. Máy tính đóng vai trò Router có bao nhiêu card mạng:\nA. 1\nB. 2\nC. 3\nD. 4\nCâu hỏi 1.248: Chọn định nghĩa đúng về địa chỉ MAC:\nA. Được ghi sẵn trên card mạng (NIC)\nB. Do người quản trị mạng khai báo\nC. Câu A và B đúng\nD. Tất cả đều đúng\nCâu hỏi 1.249: Công nghệ nào sau đây có độ đài của khung dữ liệu cố định:\nA. X25\nB. Frame Relay\nC. ISDN\nD. ATM\nCâu hỏi 1.250: Độ dài của khung dữ liệu của ATM là:\nA. 53 byte\nB. 128 byte\nC. 512 byte\nD. 1500 byte\nCâu hỏi 1.251: ATM có tốc độ trao đổi thông tin từ:\nA. 2 Mbps đến 8 Mbps\nB. 155 Mbps đến 1 Gbps\nC. 100 Mbps đến 155 Mbps\nD. 155 Mbps đến 622 Mbps\nCâu hỏi 1.252: Chuẩn IEEE 802 chia tầng Liên kết dữ liệu của mô hình OSI thành 2 tầng con:\nA. LLC và MAC\nB. TCP và UDP\nC. TCP và IP\nD. ARP và RARP\nCâu hỏi 1.253: Fast Ethernet còn được gọi là:\nA. 10BaseT\nB. 100BaseFX\nC. 10BaseFX\nD. 100BaseT\nCâu hỏi 1.254: Tốc độ truyền dữ liệu của topology 1000Base-FX là:\nA. 10 Mbps\nB. 100 Mbps\nC. 1000 Mbps\nD. 10 Gbps\nCâu hỏi 1.255: Kỹ thuật mạng LAN Fast Ethernet có tốc độ truyền dữ liệu cơ bản là:\n\n<!-- PAGE:34 -->\n34\nA. 10 Mbps\nB. 100 Mbps\nC. 1.000 Mbps\nD. 10.000 Mbps\nCâu hỏi 1.256: Chuẩn WLAN 802.11b/g có tốc độ truyền dữ liệu tương ứng là:\nA. 11/100 Mbps\nB. 11/54 Mbps\nC. 11/108 Mbps\nD. 2/54 Mbps\nCâu hỏi 1.257: Tần số hoạt động của chuẩn WLAN 802.11g là:\nA. 5 Ghz\nB. 2,3 Ghz\nC. 2,4 Ghz\nD. 2,5 Ghz\nCâu hỏi 1.258: Đường truyền tín hiệu tương tự, đường truyền âm thoại chuẩn được sử dụng trong\ncác cuộc giao tiếp qua điện thoại gọi là đường truyền:\nA. Quay số\nB. Tín hiệu số trực tiếp\nC. Any-to-any\nD. Chuyên dụng (thuê bao)\nCâu hỏi 1.259: Chức năng của Proxy là gì:\nA. Là máy đại diện cho một nhóm máy đi thực hiện một dịch vụ máy khách (client service)\nnào đó\nB. Là một thiết bị thống kê lưu lượng mạng\nC. Tất cả đều đúng\nD. Tất cả đều sai\nCâu hỏi 1.260: Trình điều khiển (driver) là:\nA. Phần cứng\nB. Phần mềm\nC. Thiết bị ngoại vi\nD. Card\nCâu hỏi 1.261: Giao thức nào trong các giao thức sau dùng trong mô hình mạng WAN:\nA. TCP/IP\nB. NetBEUI\nC. DLC\nD. Tất cả phương án trên\nCâu hỏi 1.262: Giao thức nào trong các giao thức sau dùng trong mô hình mạng LAN:\nA. TCP/IP\nB. IPX/SPX\nC. NetBEUI\nD. Tất cả\nPHẦN 7. AN TOÀN VÀ BẢO MẬT MẠNG\n\n<!-- PAGE:35 -->\n35\nCâu hỏi 1.263: Bảo vệ các tài nguyên thông tin trên mạng là cần thiết và cấp bách, vì:\nA. Các máy tính được nối thành mạng\nB. Nhiều người sử dụng và phân tán về mặt vật lý\nC. Bảo vệ các máy chủ\nD. Chống nghe trộm thông tin.\nCâu hỏi 1.264: An toàn mạng theo nghĩa là bảo vệ và đảm bảo an toàn:\nA. Phần mềm trên mạng\nB. Tài nguyên của mạng\nC. Phần cứng của mạng\nD. Kho dữ liệu\nCâu hỏi 1.265: Vi phạm an toàn thông tin hiểu theo nghĩa:\nA. Can thiệp vào các hoạt động của mạng\nB. Can thiệp vào các hoạt động của người sử dụng\nC. Nội dung thông tin và luồng thông tin thay đổi\nD. Từ chối dịch vụ\nCâu hỏi 1.266: Mật mã là quá trình chuyển đối thông tin từ bản rõ sang:\nA. Dạng mã hóa\nB. Dạng từ chối dịch vụ\nC. Phủ nhận\nD. Không được quyền truy xuất\nCâu hỏi 1.267: Firewall là một hệ thống kiểm soát, ngăn chặn:\nA. Đột nhập bất hợp pháp từ bên ngoài vào hệ thống\nB. Sử dụng tài nguyên của mạng\nC. Quyền truy xuất thông tin\nD. Gián điệp\nCâu hỏi 1.268: Một bộ lọc packet (cài đặt trên firewall) có thể:\nA. Chỉ các máy tính phía trong mới có khả năng khởi tạo các kết nối TCP ra các máy tính ở\nbên ngoài mạng\nB. Cho phép FTP client ở bên trong có thể truy cập tới FTP server bên ngoài mà máy tính\nbên trong không bị hack\nC. Cho phép FTP client ở bên ngoài có thể truy cập tới FTP server bên trong mà máy tính\nbên trong không bị hack\nD. Tất cả đều đúng\nCâu hỏi 1.269: Chứng thực là:\nA. Người gửi mã hóa thông điệp, người nhận giải mã thông điệp\nB. Người gửi và người nhận xác định là nhận ra nhau\nC. Người gửi và người nhận muốn đảm bảo thông điệp không bị thay đổi\nD. Các dịch vụ phải có khả năng truy nhập và sẵn sàng với người dùng\nCâu hỏi 1.270: Sự toàn vẹn thông điệp là:\nA. Người gửi mã hóa thông điệp, người nhận giải mã thông điệp\nB. Người gửi và người nhận xác định là nhận ra nhau\nC. Người gửi và người nhận muốn đảm bảo thông điệp không bị thay đổi\n\n<!-- PAGE:36 -->\n36\nD. Các dịch vụ phải có khả năng truy nhập và sẵn sàng với người dùng\nCâu hỏi 1.271: DES (Data Encryption Standard) được sử dụng trong:\nA. Mã hóa khóa đối xứng\nB. Mã hóa khóa công khai\nC. Cả mã hóa khóa đối xứng và mã hóa khóa công khai\nD. Tất cả các phương án trên đều sai\nCâu hỏi 1.272: Giải thuật RSA được sử dụng trong:\nA. Mã hóa khóa đối xứng\nB. Mã hóa khóa công khai\nC. Cả mã hóa khóa đối xứng và mã hóa khóa công khai\nD. Tất cả các phương án trên đều sai\nPHẦN 8. CÁC CÔNG CỤ MẠNG (LIÊN QUAN ĐẾN PHẦN THỰC HÀNH MÔN HỌC)\nCâu hỏi 1.273: Sử dụng lệnh IPconfig khi muốn:\nA. Xác định đường đi của các gói tin từ nguồn đến đích\nB. Biết trạng thái cấu hình TCP/IP của máy tính (cấu hình về các card mạng)\nC. Phân tích gói tin nhằm giải quyết một vấn đề cụ thể của mạng\nD. Kiểm tra lỗi mạng\nCâu hỏi 1.274: Lệnh Tracert dùng để:\nA. Xác định đường đi của các gói tin từ nguồn đến đích (qua các nút mạng nào)\nB. Biết trạng thái cấu hình TCP/IP của máy tính (cấu hình về các card mạng)\nC. Phân tích gói tin nhằm giải quyết một vấn đề cụ thể của mạng\nD. Kiểm tra lỗi mạng\nCâu hỏi 1.275: Lệnh Netstat dùng để:\nA. Biết trạng thái cấu hình TCP/IP của máy tính (cấu hình về các card mạng)\nB. Phân tích gói tin nhằm giải quyết một vấn đề cụ thể của mạng\nC. Xác định đường đi của các gói tin từ nguồn đến đích\nD. Liệt kê tất cả các kết nối vào ra máy tính\nCâu hỏi 1.276: Trong cú pháp lệnh telnet ip/host port bao gồm các tham số:\nA. ip là địa chỉ IP của thiết bị nguồn, host là tên thiết bị đầu cuối, port là cổng giao tiếp với\nthiết bị đầu cuối\nB. ip là địa chỉ IP của thiết bị đầu cuối, host là tên thiết bị đầu cuối, port là cổng để giao\ntiếp với thiết bị đầu cuối\nC. ip là địa chỉ IP của thiết bị nguồn, host là tên thiết bị nguồn, port là cổng nguồn\nD. ip là địa chỉ IP của thiết bị nguồn, host là tên thiết bị đầu cuối, port là cổng nguồn\nCâu hỏi 1.277: Wireshark là một công cụ để:\nA. Cho biết trạng thái cấu hình của mạng\nB. Xác định đường đi của các gói tin từ nguồn đến đích\nC. Phân tích gói tin nhằm giải quyết một vấn đề cụ thể của mạng\nD. Truy nhập từ xa\nCâu hỏi 1.278: Lệnh nào sẽ hiển thị kết quả dưới đây:\nReply from 74.125.128.102: byte=32 time=50ms TTL=45\n\n<!-- PAGE:37 -->\n37\nReply from 74.125.128.102: byte=32 time=51ms TTL=45\nReply from 74.125.128.102: byte=32 time=56ms TTL=45\nReply from 74.125.128.102: byte=32 time=52ms TTL=45\nPackets: Sent = 4, Received = 4, Lost = 0 <0% lost>\nApproximate round trip times in milli-seconds:\nMinimum = 50ms, Maximum = 56ms, Average = 52ms\nA. Ping\nB. Tracert\nC. Telnet\nD. Ipconfig\nCâu hỏi 1.279: Lệnh nào sẽ hiển thị kết quả dưới đây:\nProto Local Address Foreign Address State\nTCP 0.0.0.0:7 nam-PC:0 LISTENING\nTCP 0.0.0.0:9 nam-PC:0 LISTENING\nTCP 0.0.0.0:13 nam-PC:0 LISTENING\nTCP 0.0.0.0:17 nam-PC:0 LISTENING\nA. Ping\nB. Tracert\nC. Netstat\nD. Ipconfig\nCâu hỏi 1.280: Công cụ nào sẽ hiển thị các thông tin như dưới đây:\nA. Ping\nB. Tracert\nC. Netstat\nD. Wireshark\nCâu hỏi 1.281: Lệnh nào sẽ hiển thị kết quả dưới đây:\nA. Ping\nB. Ping –a\nC. Tracert\nD. Netstat\nCâu hỏi 1.282: Lệnh nào sau đây cho biết địa chỉ IP của máy tính:\nA. IP\n\n<!-- PAGE:38 -->\n38\nB. IPCONFIG\nC. TCP_IP\nD. FTP\nCâu hỏi 1.283: Lệnh PING dùng để:\nA. Kiểm tra các máy tính có đĩa cứng hay không\nB. Kiểm tra các máy tính trong mạng có liên thông không\nC. Kiểm tra các máy tính có hoạt động tốt hay không\nD. Kiểm tra các máy tính có truy cập vào Internet không\nCâu hỏi 1.284: Lệnh nào dưới đây được dùng để xác định đường truyền (trong hệ điều hành\nWindows):\nA. Nslookup\nB. ipconfig\nC. Route\nD. Tracert\nCâu hỏi 1.285: Tiện ích TCP/IP nào dùng để kiểm tra sự kết nối mạng:\nA. Route\nB. ARP\nC. Ping\nD. Netstat\nCâu hỏi 1.286: Những khẳng định nào sau đây là đúng khi nói về các mô hình kết nối ADSL:\nA. Mô hình PPPoA (Point to Point over ATM)\nB. Mô hình PPPoE (Point to Point over Ethernet) RFC 2516\nC. Mô hình IP over ATM (RFC 1483R)\nD. Tất cả đều đúng\nCâu hỏi 1.287: Công nghệ ADSL là công nghệ đường dây thuê bao số truy nhập:\nA. Không đối xứng\nB. Ngẫu nhiên\nC. Tuần tự\nD. Đối xứng\nCâu hỏi 1.288: Khi quên mật khẩu của ADSL Router, làm cách nào để khôi phục mật khẩu mặc\nđịnh:\nA. Tra cứu trong cuốn hướng dẫn sử dụng của nhà cung cấp\nB. Cấp điện cho ADSL Router và ấn giữ nút Reset trong một khoảng thời gian nhất định\nC. Dùng software để dò Username và Password\nD. Không thể khôi phục mật khẩu mặc định\nCâu hỏi 1.289: Thực hiện cấu hình ADSL Router để kết nối Internet, những thông số cơ bản cần\nthiết lập là:\nA. VCI/VPI, LAN IP Address, Tài khoản kết nối đến nhà cung cấp dịch vụ (user,\npassword)\nB. DHCP Service\nC. Câu a và b đúng\nD. Tất cả các câu trên đều sai\n\n<!-- PAGE:39 -->\n39\nCâu hỏi 1.290: Trang thiết bị mạng trung tâm dùng để kết nối các máy tính trong mạng hình sao\n(STAR):\nA. Switch/Hub\nB. Router\nC. Repeater\nD. NIC\nCâu hỏi 1.291: Chương trình Traceroute sử dụng các giao thức nào:\nA. UDP\nB. UDP và ICMP\nC. TCP và ICMP\nD. IGMP\nCâu hỏi 1.292: Thiết bị Bridge cho phép:\nA. Giúp định tuyến cho các packet\nB. Kết nối 2 mạng LAN lại với nhau đồng thời đóng vai trò như một bộ lọc (filter): chỉ cho\nphép các packet, mà địa chỉ đích nằm ngoài nhánh LAN mà packet xuất phát, đi qua.\nC. Tăng cường tín hiệu điện để mở rộng đoạn mạng\nD. Cả A, B, C đều đúng\nCâu hỏi 1.293: Modem dùng để:\nA. Giao tiếp với mạng\nB. Truyền dữ liệu đi xa\nC. Truyền dữ liệu trong mạng LAN\nD. A và B đều đúng\nCâu hỏi 1.294: Bạn đang sử dụng FTP trong Command Promt, bạn muốn tạo một thư mục mang\ntên \"Test\" trên máy cục bộ của bạn (bạn vẫn không thoát khỏi FTP). Bạn sẽ sử dụng lệnh gì:\nA. #md test\nB. !md test\nC. Md Test\nD. Mkdir test\nCâu hỏi 1.295: Trong các cơ chế sau đây, cơ chế nào được sử dụng để cài đặt Web cache:\nA. Kiểm chứng và Mã kiểm chứng 401 Authorization require\nB. Trường tiêu đề \"Last-Modified\" và \"If-Modified-Since\"\nC. Phương thức yêu cầu POST\nD. A và B\nCâu hỏi 1.296: Sợi cáp xoắn nối giữa card mạng với hub thì:\nA. Bấm thứ tự 2 đầu cáp giống nhau\nB. Đổi vị trí các sợi 1, 2 với sợi 3, 6\nC. Một đầu bấm theo chuẩn TIA/EIA T-568A, đầu kia theo chuẩn TIA/EIA T568-B\nD. Tất cả đều sai\n2. Ngân hàng câu hỏi thi dạng tự luận. Mỗi câu hỏi đều có mức độ đánh giá điểm như nhau\nlà 2 điểm.\nPHẦN 1. CÁC KHÁI NIỆM CƠ BẢN\nCâu hỏi 2.1: Trình bày khái niệm mạng máy tính và một cách phân loại mạng máy tính.\n\n<!-- PAGE:40 -->\n40\nCâu hỏi 2.2: Trình bày khái niệm mạng máy tính và kiến trúc mạng máy tính.\nCâu hỏi 2.3: Trình bày khái niệm mạng internet và các thành phần của mạng internet. Kể tên các\nchuẩn của mạng Internet.\nCâu hỏi 2.4: Trình bày khái niệm mạng internet và các dịch vụ truyền tin trên mạng internet.\nCâu hỏi 2.5: So sánh giữa hai kỹ thuật chuyển mạch kênh và chuyển mạch gói.\nCâu hỏi 2.6: Trình bày kiến trúc mạng internet và các nhà cung cấp dịch vụ internet (ISP – Internet\nService Provider).\nCâu hỏi 2.7: Nêu khái niệm trễ và mất mát trong các mạng chuyển mạch gói. Trình bày các nguyên\nnhân dẫn đến việc trễ trong quá trình truyền tin trên mạng.\nCâu hỏi 2.8: Vẽ sơ đồ minh họa kiến trúc phân tầng tổng quát và trình bày nguyên lý phân tầng khi\nthiết kế mạng máy tính.\nCâu hỏi 2.9: Trình bày tóm tắt chức năng của các tầng trong mô hình tham chiếu OSI.\nCâu hỏi 2.10: Vẽ sơ đồ minh họa và giải thích mối quan hệ giữa các đơn vị dữ liệu ở các tầng kề\nnhau trong mô hình OSI.\nCâu hỏi 2.11: Vẽ sơ đồ và mô tả quá trình đóng gói để vận chuyển dữ liệu từ hệ thống A sang hệ\nthống B trong mô hình mạng Internet. Nêu tên các loại gói tin tương ứng với từng tầng.\nCâu hỏi 2.12: Trình bày tóm tắt chức năng của các tầng trong mô hình TCP/IP và kể tên một số giao\nthức tương ứng với từng tầng trong mô hình này.\nPHẦN 2. TẦNG ỨNG DỤNG\nCâu hỏi 2.13: Trình bày các kiến trúc của ứng dụng: client/server và peer-to-peer. Lấy ví dụ ứng\ndụng mạng tương ứng với mỗi loại kiến trúc này.\nCâu hỏi 2.14: Trình bày các dịch vụ vận chuyển mà một ứng dụng cần và yêu cầu về các dịch vụ\nnày đối với một số ứng dụng phổ biến như truyền file, thư điện tử, web, audio/video thời gian\nthực, tin nhắn nhanh, trò chơi tương tác.\nCâu hỏi 2.15: Trình bày 2 ứng dụng trên mạng máy tính đã học trong chương trình: nêu tên gọi, mục\nđích, giao thức sử dụng, cơ chế hoạt động.\nCâu hỏi 2.16: Trình bày 2 ứng dụng mạng: Web và DNS. Nêu mục đích của ứng dụng, giao thức sử\ndụng (cả tầng ứng dụng và tầng giao vận) và cơ chế hoạt động của ứng dụng.\nCâu hỏi 2.17: Trình bày 2 ứng dụng mạng: Thư điện tử (email) và chia sẻ file P2P. Nêu mục đích\ncủa ứng dụng, giao thức sử dụng (cả tầng ứng dụng và tầng giao vận) và cơ chế hoạt động của\nứng dụng.\nCâu hỏi 2.18: Lấy một ví dụ và viết chương trình ứng dụng lập trình socket với TCP.\nCâu hỏi 2.19: Lấy một ví dụ và viết chương trình ứng dụng lập trình socket với UDP.\nPHẦN 3. TẦNG GIAO VẬN\nCâu hỏi 2.20: Trình bày tóm tắt các dịch vụ mà tầng giao vận cung cấp.\nCâu hỏi 2.21: Vẽ sơ đồ và trình bày việc ghép kênh và phân kênh trong quá trình vận chuyển các\nđoạn dữ liệu.\nCâu hỏi 2.22: So sánh về chức năng, phương thức hoạt động và ưu nhược điểm của hai giao thức\nTCP và UDP. Cho một số ví dụ ứng dụng trên mạng Internet sử dụng các giao thức này ở tầng\nGiao vận.\n\n<!-- PAGE:41 -->\n41\nCâu hỏi 2.23: Trình bày khuôn dạng của TCP segment, nêu ý nghĩa của các tham số.\nCâu hỏi 2.24: Trình bày khuôn dạng của UDP segment, nêu ý nghĩa của các tham số.\nCâu hỏi 2.25: Vẽ sơ đồ mô tả và trình bày nguyên lý của việc truyền dữ liệu tin cậy.\nCâu hỏi 2.26: Trình bày cơ chế hoạt động của giao thức truyền tin cậy (rdt – realiable data transfer\nprotocol), từ phiên bản rdt1.0, rdt2.0, rdt2.2 đến rdt3.0.\nCâu hỏi 2.27: Vẽ sơ đồ và giải thích các tình huống phải truyền lại khi thực hiện truyền dữ liệu tin\ncậy sử dụng giao thức TCP trong hai trường hợp: mất gói tin báo nhận ACK và bị timeout sớm.\nCâu hỏi 2.28: Trình bày phương pháp điều khiển luồng dữ liệu của giao thức TCP.\nCâu hỏi 2.29: Trình bày phương pháp quản lý kết nối của giao thức TCP.\nCâu hỏi 2.30: Trình bày phương pháp điều khiển tắc nghẽn của giao thức TCP.\nPHẦN 4. TẦNG MẠNG\nCâu hỏi 2.31: Trình bày tóm tắt các chức năng chính của tầng mạng.\nCâu hỏi 2.32: Trình bày khái niệm kênh ảo và cách xây dựng một kết nối ảo. Vẽ sơ đồ thể hiện việc\ncác giao thức trao đổi tín hiệu để thiết lập một mạch ảo truyền dữ liệu trên mạng và giải thích.\nCâu hỏi 2.33: Trình bày khái niệm mạng chuyển mạch gói. Vẽ sơ đồ và giải thích cơ chế hoạt động\ncủa các mạng chuyển mạch gói.\nCâu hỏi 2.34: Trình bày các chức năng chính của một router và cách phân loại router.\nCâu hỏi 2.35: Vẽ sơ đồ và trình bày kiến trúc tổng quan của một router. Dữ liệu đầu vào và đầu ra\nrouter được xử lý như thế nào?\nCâu hỏi 2.36: Trình bày khuôn dạng của IP datagram, nêu ý nghĩa của các tham số.\nCâu hỏi 2.37: Vẽ sơ đồ và mô tả việc phân mảnh và tổng hợp các gói tin IP trong quá trình truyền\ndữ liệu trên mạng internet. Cho một ví dụ cụ thể.\nCâu hỏi 2.38: Cho một ví dụ về địa chỉ IPv4 và giải thích. Trình bày phân lớp địa chỉ trong IPv4.\nCâu hỏi 2.39: Trình bày chức năng và cơ chế hoạt động của NAT (Network Address Translation).\nCâu hỏi 2.40: Trình bày chức năng và cơ chế hoạt động của ICMP (Internet Control Message\nProtocol).\nCâu hỏi 2.41: IPv6 có những khác biệt gì so với IPv4? Cho một ví dụ địa chỉ IPv6 và giải thích.\nCâu hỏi 2.42: Trình bày giải thuật định tuyến trạng thái kết nối (Link State). Đặt điểm cơ bản của\ngiao thức định tuyến OSPF.\nCâu hỏi 2.43: Trình bày giải thuật định tuyến Vector khoảng cách (Distance Vector). Đặt điểm cơ\nbản của giao thức định tuyến RIP\nCâu hỏi 2.44: Trình bày giải thuật định tuyến phân cấp (Hierachical Routing).\nPHẦN 5. TẦNG LIÊN KẾT DỮ LIỆU VÀ TẦNG VẬT LÝ\nCâu hỏi 2.45: Trình bày tóm tắt các dịch vụ mà tầng liên kết cung cấp.\nCâu hỏi 2.46: Vẽ sơ đồ và trình bày cơ chế phát hiện lỗi tại tầng liên kết khi truyền dữ liệu trên\nmạng.\nCâu hỏi 2.47: Phân loại các phương pháp truy nhập khi chia sẻ đường truyền chung.\nCâu hỏi 2.48: Trình bày phương pháp truy nhập đường truyền vật lý dùng kỹ thuật phân chia kênh\ntheo tần số (FDMA) và phân chia kênh theo thời gian (TDMA).\n\n<!-- PAGE:42 -->\n42\nCâu hỏi 2.49: Trình bày phương pháp truy nhập đường truyền vật lý dùng kỹ thuật chia slot ALOHA.\nCâu hỏi 2.50: Trình bày phương pháp truy nhập đường truyền vật lý dùng kỹ thuật CSMA/CD.\nCâu hỏi 2.51: Trình bày phương pháp truy nhập đường truyền vật lý dùng kỹ thuật chuyển thẻ bài\n(token).\nCâu hỏi 2.52: Trình bày chức năng và phương thức hoạt động của giao thức phân giải địa chỉ ARP.\nCâu hỏi 2.53: Mô tả kịch bản host tự động xin cấp phát địa chỉ IP thông qua DHCP khi kết nối vào\nmạng. Cho ví dụ cụ thể.\nPHẦN 6. AN TOÀN VÀ BẢO MẬT MẠNG\nCâu hỏi 2.54: Trình bày tóm tắt các mức bảo vệ an toàn thông tin trên mạng.\nCâu hỏi 2.55: Trình bày tóm tắt nguyên l ý chung của bảo mật mạng.\nCâu hỏi 2.56: Trình bày nguyên lý mã hóa khóa đối xứng và mã hóa khóa công khai.\nCâu hỏi 2.57: Trình bày khái niệm tường lửa (firewall), mục đích sử dụng tường lửa và cách\nphân loại.\nCâu hỏi 2.58: Trình bày ba loại tấn công phổ biến trên mạng internet và cách phòng chống.",
+  "chunks": [
+    {
+      "chunk_index": 0,
+      "page_number": 1,
+      "heading_path": null,
+      "content": "1\nHỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG\nKHOA : CÔNG NGHỆ THÔNG TIN 1\nBỘ MÔN: HỆ THỐNG THÔNG TIN\nNGÂN HÀNG CÂU HỎI THI TRẮC NGHIỆM VÀ TỰ LUẬN\nTên học phần: MẠNG MÁY TÍNH Mã học phần: INT1336\nNgành đào tạo : CÔNG NGHỆ THÔNG TIN Trình độ đào tạo: ĐẠI HỌC\n1. Ngân hàng câu hỏi thi dạng trắc nghiệm. Mỗi câu hỏi đều có mức độ đánh giá điểm như\nnhau là 1 điểm.\nPHẦN 1. CÁC KHÁI NIỆM CƠ BẢN\nCâu hỏi 1.1: Các mạng máy tính được thiết kế và cài đặt theo quan điểm:\nA. Có cấu trúc đa tầng\nB. Nhiều tầng\nC. Theo lớp\nD. Tập hợp\nCâu hỏi 1.2: Khi sử dụng mạng máy tính ta sẽ thu được các lợi ích:\nA. Chia sẻ tài nguyên (ổ cứng, cơ sở dữ liệu, máy in, các phần mềm tiện ích...)\nB. Quản lý tập trung\nC. Tận dụng năng lực xử lý của các máy tính rỗi kết hợp lại để thực hiện các công việc lớn",
+      "token_count": 198,
+      "embedding": null
+    },
+    {
+      "chunk_index": 1,
+      "page_number": 1,
+      "heading_path": null,
+      "content": "trung\nC. Tận dụng năng lực xử lý của các máy tính rỗi kết hợp lại để thực hiện các công việc lớn\nD. Tất cả đều đúng\nCâu hỏi 1.3: Đơn vị cơ bản đo tốc độ truyền dữ liệu là:\nA. Bit\nB. Byte\nC. Bps (bit per second)\nD. Hz\nCâu hỏi 1.4: Quá trình dữ liệu di chuyển từ hệ thống máy tính này sang hệ thống máy tính khác\nphải trải qua giai đoạn nào:\nA. Phân tích dữ liệu\nB. Nén dữ liệu\nC. Đóng gói\nD. Lọc dữ liệu\nCâu hỏi 1.5: Kết nối mạng sử dụng các giao thức khác nhau bằng các:\nA. Bộ chuyển tiếp\nB. Cổng giao tiếp\nC. SONET\nD. Bộ định tuyến\nMẫu 2",
+      "token_count": 135,
+      "embedding": null
+    },
+    {
+      "chunk_index": 2,
+      "page_number": 2,
+      "heading_path": null,
+      "content": "2\nCâu hỏi 1.6: Nhược điểm của mạng dạng hình sao (Star) là:\nA. Khó cài đặt và bảo trì\nB. Khó khắc phục khi lỗi cáp xảy ra, và ảnh hưởng tới các nút mạng khác\nC. Cần quá nhiều cáp để kết nối tới nút mạng trung tâm\nD. Không có khả năng thay đổi khi đã lắp đặt\nCâu hỏi 1.7: Đặc điểm của mạng dạng Bus:\nA. Tất cả các nút mạng kết nối vào nút mạng trung tâm (ví dụ như Hub)\nB. Tất cả các nút kết nối trên cùng một đường truyền vật lý\nC. Tất cả các nút mạng đều kết nối trực tiếp với nhau\nD. Mỗi nút mạng kết nối với 2 nút mạng còn lại\nCâu hỏi 1.8: Trong kỹ thuật chuyển mạch kênh, trước khi trao đổi thông tin, hệ thống sẽ thiết lập\nkết nối giữa 2 thực thể bằng một:\nA. Đường truyền vật lý\nB. Kết nối ảo\nC. Đường ảo\nD. Đường truyền logic",
+      "token_count": 183,
+      "embedding": null
+    },
+    {
+      "chunk_index": 3,
+      "page_number": 2,
+      "heading_path": null,
+      "content": "giữa 2 thực thể bằng một:\nA. Đường truyền vật lý\nB. Kết nối ảo\nC. Đường ảo\nD. Đường truyền logic\nCâu hỏi 1.9: Kết nối liên mạng các mạng LAN, WAN, MAN độc lập với nhau bằng các thiết bị có\nchức năng:\nA. Kiểm soát lỗi, kiểm soát luồng\nB. Định tuyến\nC. Điều khiển liên kết\nD. Điều khiển lưu lượng và đồng bộ hoá\nCâu hỏi 1.10: Cáp UTP Cat5e sử dụng đầu nối:\nA. RJ - 58\nB. BNC\nC. RJ - 45\nD. ST\nCâu hỏi 1.11: Cáp UTP Cat 5 có bao nhiêu đôi cáp:\nA. 2\nB. 4\nC. 6\nD. 8\nCâu hỏi 1.12: Đặc điểm quan trọng của kiến trúc mạng client/server (khách/chủ):\nA. Client/server là kiến trúc phân cấp, client đóng vai trò yêu cầu và server đáp ứng lại các\nyêu cầu đó.\nB. Server là host luôn hoạt động, thường có IP cố định, có nhóm các server để chia sẻ công",
+      "token_count": 184,
+      "embedding": null
+    },
+    {
+      "chunk_index": 4,
+      "page_number": 2,
+      "heading_path": null,
+      "content": "cầu đó.\nB. Server là host luôn hoạt động, thường có IP cố định, có nhóm các server để chia sẻ công\nviệc. Client có kết nối không liên tục, địa chỉ IP có thể thay đổi, truyền thông với server\nvà thường không truyền thông trực tiếp với client khác.\nC. Câu A và B đều đúng\nD. Câu A và B đều sai\nCâu hỏi 1.13: Khẳng định nào sau đây là đúng khi nói về mạng có cấu trúc điểm- điểm:\nA. Mạng quảng bá",
+      "token_count": 99,
+      "embedding": null
+    },
+    {
+      "chunk_index": 5,
+      "page_number": 3,
+      "heading_path": null,
+      "content": "3\nB. Nối từng cặp node lại với nhau theo một hình học xác định\nC. Mạng lưu và chuyển tiếp (Store - and - Forward)\nD. Các node trung gian: tiếp nhận, lưu trữ tạm thời và gửi tiếp thông tin\nCâu hỏi 1.14: Khẳng định nào sau đây là đúng khi nói về nhược điểm của mạng có cấu trúc điểm-\nđiểm:\nA. Khả năng đụng độ thông tin (collision) thấp\nB. Hiệu suất sử dụng đường truyền thấp, chiếm dụng nhiều tài nguyên\nC. Độ trễ lớn, tốn nhiều thời gian để thiết lập đường truyền và xử lý tại các node\nD. Tốc độ trao đổi thông tin thấp\nCâu hỏi 1.15: Khẳng định nào sau đây là đúng khi nói về đặc trưng của mạng quảng bá:\nA. Tất cả các node cùng truy nhập chung trên một đường truyền vật lý\nB. Nối từng cặp node lại với nhau theo một hình học xác định",
+      "token_count": 184,
+      "embedding": null
+    },
+    {
+      "chunk_index": 6,
+      "page_number": 3,
+      "heading_path": null,
+      "content": "chung trên một đường truyền vật lý\nB. Nối từng cặp node lại với nhau theo một hình học xác định\nC. Các node trung gian: tiếp nhận, lưu trữ tạm thời và gửi tiếp thông tin\nD. Khả năng đụng độ thông tin (collision) thấp\nCâu hỏi 1.16: Khẳng định nào sau đây là đúng khi nói về mạng chuyển mạch kênh:\nA. Thiết lập liên kết vật lý, truyền dữ liệu và giải phóng liên kết giữa 2 thực thể\nB. Thiết lập liên kết logic, truyền dữ liệu và giải phóng liên kết giữa 2 thực thể\nC. Truyền dữ liệu giữa 2 thực thể\nD. Thiết lập liên kết và giải phóng liên kết giữa 2 thực thể\nCâu hỏi 1.17: Khẳng định nào sau đây là đúng khi nói về mạng chuyển mạch gói:\nA. Gói tin lưu chuyển trên các kết nối logic\nB. Gói tin lưu chuyển trên các kết nối vật lý\nC. Gói tin lưu chuyển độc lập hướng đích",
+      "token_count": 192,
+      "embedding": null
+    },
+    {
+      "chunk_index": 7,
+      "page_number": 3,
+      "heading_path": null,
+      "content": "nối logic\nB. Gói tin lưu chuyển trên các kết nối vật lý\nC. Gói tin lưu chuyển độc lập hướng đích\nD. Gói tin lưu chuyển trên các kết nối logic hướng đích và trên một đường có thể có nhiều\ngói tin cùng lưu chuyển\nCâu hỏi 1.18: Khẳng định nào sau đây là đúng khi nói về quá trình phân mảnh gói tin:\nA. Làm giảm thời gian xử lý\nB. Làm tăng tính linh hoạt của mạng\nC. Ảnh hưởng đến tốc độ trao đổi dữ liệu trong mạng\nD. Tăng tốc độ trao đổi thông tin trong mạng\nCâu hỏi 1.19: Khẳng định nào sau đây là đúng khi nói về truyền dữ liệu theo phương thức hướng\nliên kết:\nA. Có độ tin cậy cao, đảm bảo chất lượng dịch vụ và có xác nhận\nB. Không cần độ tin cậy cao, chất lượng dịch vụ thấp\nC. Có xác nhận, không kiểm soát lỗi, kiểm soát luồng\nD. Độ tin cậy cao, không xác nhận",
+      "token_count": 191,
+      "embedding": null
+    },
+    {
+      "chunk_index": 8,
+      "page_number": 3,
+      "heading_path": null,
+      "content": "dịch vụ thấp\nC. Có xác nhận, không kiểm soát lỗi, kiểm soát luồng\nD. Độ tin cậy cao, không xác nhận\nCâu hỏi 1.20: Khẳng định nào sau đây là đúng nói về cấu trúc vật lý của mạng:\nA. Giao thức mạng (Protocol)\nB. Hình trạng mạng (Topology )\nC. Phương tiện truyền\nD. Các dịch vụ mạng\nCâu hỏi 1.21: Mạng Internet là:",
+      "token_count": 78,
+      "embedding": null
+    },
+    {
+      "chunk_index": 9,
+      "page_number": 4,
+      "heading_path": null,
+      "content": "4\nA. Mạng của các máy tính toàn cầu kết nối lại với nhau theo giao thức TCP/IP\nB. Mạng diện rộng\nC. Mạng máy tính toàn cầu\nD. Mạng của các mạng con kết nối lại với nhau\nCâu hỏi 1.22: Trong mạng hình BUS, tất cả các trạm truy nhập ngẫu nhiên vào:\nA. Đường truyền chung\nB. Máy chủ mạng\nC. Bộ nhớ đệm\nD. Các thiết bị kết nối mạng\nCâu hỏi 1.23: Mạng LAN hình sao (STAR) khi có sự cố:\nA. Sẽ ngừng hoạt động toàn bộ hệ thống\nB. Không ảnh hưởng tới hoạt động toàn bộ hệ thống\nC. Chỉ ảnh hướng đến trạm có sự cố\nD. Chỉ ảnh hướng đến một phần của hệ thống\nCâu hỏi 1.24: Với kiểu kết nối mạng theo dạng hình sao (Star), khi một trạm trong mạng ngưng\nhoạt động thì các trạm còn lại:\nA. Hoạt động bình thường\nB. Đều ngưng hoạt động\nC. Hoạt động không ổn định\nD. Các câu trên đều sai",
+      "token_count": 193,
+      "embedding": null
+    },
+    {
+      "chunk_index": 10,
+      "page_number": 4,
+      "heading_path": null,
+      "content": "Hoạt động bình thường\nB. Đều ngưng hoạt động\nC. Hoạt động không ổn định\nD. Các câu trên đều sai\nCâu hỏi 1.25: Hình trạng mạng nào cho phép tất cả các cặp thiết bị đều có 1 đường nối vật lý trực\ntiếp:\nA. Star (dạng sao)\nB. Bus (dạng đường trục)\nC. Mesh (dạng lưới)\nD. Hierarchical (dạng phân cấp)\nCâu hỏi 1.26: Về nguyên tắc cơ bản, dùng cáp UTP Cat5e nào sau đây để kết nối trực tiếp giữa 2\nPC với nhau:\nA. Cáp thẳng\nB. Cáp chéo\nC. Cáp cuộn\nD. Cả 3 loại trên\nCâu hỏi 1.27: Kết quả nào sau đây không đúng:\nA. 163 chuyển sang nhị phân sẽ có giá trị là: 10100011\nB. 111 chuyển sang nhị phân sẽ có giá trị là : 01110011\nC. 125 chuyển sang nhị phân sẽ có giá trị là : 01111101\nD. 178 chuyển sang nhị phân sẽ có giá trị là : 10110010",
+      "token_count": 182,
+      "embedding": null
+    },
+    {
+      "chunk_index": 11,
+      "page_number": 4,
+      "heading_path": null,
+      "content": "sang nhị phân sẽ có giá trị là : 01111101\nD. 178 chuyển sang nhị phân sẽ có giá trị là : 10110010\nCâu hỏi 1.28: Kiểu mạng nào được hạn chế ở cấp tòa cao ốc hay một công sở:\nA. GAN\nB. WAN\nC. MAN\nD. LAN",
+      "token_count": 50,
+      "embedding": null
+    },
+    {
+      "chunk_index": 12,
+      "page_number": 5,
+      "heading_path": null,
+      "content": "5\nCâu hỏi 1.29: Chiều dài tối đa của một đoạn trong kiến trúc 100Base-TX:\nA. 3 km\nB. 100 mét\nC. 550 mét\nD. 25 mét\nCâu hỏi 1.30: Xét về tỷ lệ lỗi trên đường truyền dữ liệu thì loại mạng nào cao nhất:\nA. MAN\nB. WAN\nC. Internet\nD. LAN\nCâu hỏi 1.31: Độ dài tối đa cho phép khi sử dụng dây cáp mạng UTP là bao nhiêu mét:\nA. 100\nB. 200\nC. 350\nD. 400\nCâu hỏi 1.32: Quá trình dữ liệu di chuyển từ hệ thống máy tính này sang hệ thống máy tính khác\nphải trải qua giai đoạn nào:\nA. Phân tích dữ liệu\nB. Lọc dữ liệu\nC. Đóng gói dữ liệu\nD. Kiểm thử dữ liệu\nCâu hỏi 1.33: Khi nối mạng giữa 2 máy tính, thường sử dụng loại cáp nào để nối trực tiếp giữa\nchúng:\nA. Cáp quang\nB. Cáp UTP thẳng\nC. Cáp STP\nD. Cáp UTP chéo\nCâu hỏi 1.34: Các quy tắc điều quản việc truyền thông máy tính được gọi là:\nA. Các giao thức",
+      "token_count": 199,
+      "embedding": null
+    },
+    {
+      "chunk_index": 13,
+      "page_number": 5,
+      "heading_path": null,
+      "content": "chéo\nCâu hỏi 1.34: Các quy tắc điều quản việc truyền thông máy tính được gọi là:\nA. Các giao thức\nB. Các dịch vụ\nC. Các hệ điều hành mạng\nD. Các thiết bị mang tải\nCâu hỏi 1.35: Hai kiểu máy tính khác nhau có thể truyền thông nếu:\nA. Chúng cài đặt cùng hệ điều hành mạng\nB. Chúng tuân thủ theo mô hình OSI\nC. Chúng cùng dùng giao thức TCP/IP\nD. Chúng có phần cứng giống nhau\nCâu hỏi 1.36: Để kết nối hai máy tính với nhau ta có thể sử dụng:\nA. Hub\nB. Switch\nC. Nối cáp trực tiếp\nD. Tất cả đều đúng",
+      "token_count": 124,
+      "embedding": null
+    },
+    {
+      "chunk_index": 14,
+      "page_number": 6,
+      "heading_path": null,
+      "content": "6\nCâu hỏi 1.37: Biễu diễn số 125 từ cơ số decimal sang cơ số binary:\nA. 01111101\nB. 01101111\nC. 01011111\nD. 1111101\nCâu hỏi 1.38: Số nhị phân nào dưới đây có giá trị là 164:\nA. 10100100\nB. 10010010\nC. 11000100\nD. 10101010\nCâu hỏi 1.39: Thiết bị nào hoạt động ở tầng Vật lý:\nA. Switch\nB. Card mạng\nC. Hub và repeater\nD. Router\nCâu hỏi 1.40: Môi trường truyền tin thông thuờng trong mạng máy tính là:\nA. Các loại cáp như: UTP, STP, cáp điện thoại, cáp quang,...\nB. Sóng hồng ngoại\nC. Tất cả môi trườngng nêu trên\nD. Không cái gì đúng\nCâu hỏi 1.41: Các thành phần tạo nên mạng là:\nA. Máy tính, hub, switch\nB. Network adapter, cable\nC. Protocol\nD. Tất cả đều đúng\nCâu hỏi 1.42: Khẳng định nào sau đây là đúng khi nói về đặc tính để phân biệt một tế bào (cell) và\nmột gói tin:",
+      "token_count": 193,
+      "embedding": null
+    },
+    {
+      "chunk_index": 15,
+      "page_number": 6,
+      "heading_path": null,
+      "content": "Khẳng định nào sau đây là đúng khi nói về đặc tính để phân biệt một tế bào (cell) và\nmột gói tin:\nA. Các tế bào nhỏ hơn một gói tin\nB. Các tế bào không có địa chỉ vật lý\nC. Các tế bào có độ dài cố định\nD. Các gói tin có độ dài cố định\nCâu hỏi 1.43: Protocol là:\nA. Các qui tắc để cho phép các máy tính có thể giao tiếp được với nhau\nB. Một trong những thành phần không thể thiếu trong hệ thống mạng\nC. A và B sai\nD. A và B đúng\nCâu hỏi 1.44: Thiết bị nào sau đây được sử dụng tại trung tâm của mạng hình sao:\nA. Switch, Brigde\nB. Netcard\nC. Port\nD. Repeater\nCâu hỏi 1.45: Kiến trúc một mạng LAN có thể là:",
+      "token_count": 152,
+      "embedding": null
+    },
+    {
+      "chunk_index": 16,
+      "page_number": 7,
+      "heading_path": null,
+      "content": "7\nA. RING\nB. BUS\nC. STAR\nD. Có thể sử dụng riêng hoặc phối hợp cả A, B và C\nCâu hỏi 1.46: Giá trị của 11101101 (giá trị các bit nhị phân) trong cơ số 16 là:\nA. CB\nB. ED\nC. CF\nD. EC\nCâu hỏi 1.47: Mô tả nào sau đây dành cho mạng hình sao (star):\nA. Truyền dữ liệu qua cáp đồng trục\nB. Mỗi nút mạng đều kết nối trực tiếp với tất cả các nút khác\nC. Có một nút trung tâm và các nút mạng khác kết nối đến\nD. Các nút mạng sử dụng chung một đường cáp\nCâu hỏi 1.48: Loại cáp nào được sử dụng phổ biến nhất hiện nay:\nA. Cáp đồng trục\nB. Cáp STP\nC. Cáp UTP (CAT 5)\nD. Cáp quang\nCâu hỏi 1.49: Giao thức mạng nào dưới đây được sử dụng trong mạng cục bộ LAN:\nA. TCP/IP\nB. NetBIOS\nC. IPX\nD. Tất cả các câu trên\nCâu hỏi 1.50: Khẳng định nào sau đây là đúng khi nói về giao thức sử dụng trên cáp sợi quang:",
+      "token_count": 198,
+      "embedding": null
+    },
+    {
+      "chunk_index": 17,
+      "page_number": 7,
+      "heading_path": null,
+      "content": "trên\nCâu hỏi 1.50: Khẳng định nào sau đây là đúng khi nói về giao thức sử dụng trên cáp sợi quang:\nA. Frame Relay\nB. FDDI\nC. SONET\nD. Cả B và C đều đúng\nCâu hỏi 1.51: Các chuẩn Internet là:\nA. TCP và UDP\nB. ACK và NAK\nC. RFC và IETF\nD. FDM và TDM\nCâu hỏi 1.52: Giải thông (bandwidth) là:\nA. Tốc độ truyền dữ liệu trên đường truyền\nB. Độ đo phạm vi tần số mà đường truyền có thể đáp ứn g được\nC. Độ đo sự yếu đi của tín hiệu trên đường truyền\nD. Độ đo sự ảnh hưởng của tiếng ồn điện từ bên ngoài đến tín hiệu đường truyền\nCâu hỏi 1.53: Thông lượng (throughput) là:\nA. Tốc độ truyền dữ liệu trên đường truyền\nB. Độ đo phạm vi tần số mà đường truyền có thể đáp ứng được",
+      "token_count": 167,
+      "embedding": null
+    },
+    {
+      "chunk_index": 18,
+      "page_number": 8,
+      "heading_path": null,
+      "content": "8\nC. Độ đo sự yếu đi của tín hiệu trên đường truyền\nD. Độ đo sự ảnh hưởng của tiếng ồn điện từ bên ngoài đến tín hiệu đường truyền\nCâu hỏi 1.54: Độ suy hao là:\nA. Tốc độ truyền dữ liệu trên đường truyền\nB. Độ đo phạm vi tần số mà đường truyền có thể đáp ứng được\nC. Độ đo sự yếu đi của tín hiệu trên đường truyền\nD. Độ đo sự ảnh hưởng của tiếng ồn điện từ bên ngoài đến tín hiệu đường truyền\nCâu hỏi 1.55: Độ nhiễu điện từ là:\nA. Tốc độ truyền dữ liệu trên đường truyền\nB. Độ đo phạm vi tần số mà đường truyền có thể đáp ứng được\nC. Độ đo sự yếu đi của tín hiệu trên đường truyền\nD. Độ đo sự ảnh hưởng của tiếng ồn điện từ bên ngoài đến tín hiệu đường truyền\nCâu hỏi 1.56: Truyền dẫn theo dải cơ sở (baseband):\nA. Toàn bộ khả năng đường truyền được dành cho một kênh thông duy nhất",
+      "token_count": 196,
+      "embedding": null
+    },
+    {
+      "chunk_index": 19,
+      "page_number": 8,
+      "heading_path": null,
+      "content": "theo dải cơ sở (baseband):\nA. Toàn bộ khả năng đường truyền được dành cho một kênh thông duy nhất\nB. Hai kênh truyền thông cùng phân chia giải thông của đường truyền\nC. Ba kênh truyền thông cùng phân chia giải thông của đường truyền\nD. Nhiều kênh truyền thông cùng phân chia giải thông của đường truyền\nCâu hỏi 1.57: Truyền dẫn theo dải rộng (broadband):\nA. Toàn bộ khả năng đường truyền được dành cho một kênh thông duy nhất\nB. Hai kênh truyền thông cùng phân chia giải thông của đường truyền\nC. Ba kênh truyền thông cùng phân chia giải thông của đường truyền\nD. Nhiều kênh truyền thông cùng phân chia giải thông của đường truyền\nPHẦN 2. MÔ HÌNH OSI VÀ MÔ HÌNH TCP/IP\nCâu hỏi 1.58: Thứ tự của các tầng trong mô hình tham chiếu OSI:",
+      "token_count": 183,
+      "embedding": null
+    },
+    {
+      "chunk_index": 20,
+      "page_number": 8,
+      "heading_path": null,
+      "content": "2. MÔ HÌNH OSI VÀ MÔ HÌNH TCP/IP\nCâu hỏi 1.58: Thứ tự của các tầng trong mô hình tham chiếu OSI:\nA. Physical, Data Link, Network, Transport, System, Presentation, Application\nB. Physical, Data Link, Network, Transport, Session, Presentation, Application\nC. Physical, Data Link, Network, Transform, Session, Presentation, Application\nD. Presentation, Data Link, Network, Transport, Session, Physical, Application\nCâu hỏi 1.59: Thứ tự các tầng từ cao đến thấp trong mô hình TCP/IP:\nA. Application, Internet, Transport, Network Access\nB. Application, Network Access, Transport, Internet\nC. Application, Transport, Internet, Network Access\nD. Transport, Internet, Application, Network Access\nCâu hỏi 1.60: Thứ tự đúng của các đơn vị dữ liệu trong mô hình TCP/IP:\nA. Data, Frame, Segment, Packet, Bit",
+      "token_count": 199,
+      "embedding": null
+    },
+    {
+      "chunk_index": 21,
+      "page_number": 8,
+      "heading_path": null,
+      "content": "1.60: Thứ tự đúng của các đơn vị dữ liệu trong mô hình TCP/IP:\nA. Data, Frame, Segment, Packet, Bit\nB. Data, Segment, Frame, Packet, Bit\nC. Data, Packet, Frame, Segment, Bit\nD. Data, Segment, Packet, Frame, Bit\nCâu hỏi 1.61: Thứ tự các tầng của mô hình OSI theo thứ tự từ trên xuống là:\nA. Ứng dụng, Trình diễn, Phiên, Giao vận, Liên kết, Mạng, Vật lý\nB. Ứng dụng, Trình diễn, Phiên, Mạng, Giao vận, Liên kết, Vật lý",
+      "token_count": 104,
+      "embedding": null
+    },
+    {
+      "chunk_index": 22,
+      "page_number": 9,
+      "heading_path": null,
+      "content": "9\nC. Ứng dụng, Trình diễn, Phiên, Giao vận, Mạng, Liên kết, Vật lý\nD. Ứng dụng, Trình diễn, Giao vận, Phiên, Liên kết, Mạng, Vật lý\nCâu hỏi 1.62: Chức năng của tầng trình diễn là chuyển đổi:\nA. Ngôn ngữ người sử dụng về ngôn ngữ chung của mạng\nB. Cấu trúc thông tin về cấu trúc khung\nC. Khuôn dạng của gói tin\nD. Các phiên truyền thông giữa các thực thể\nCâu hỏi 1.63: Chức năng của tầng giao vận là:\nA. Vận chuyển thông tin giữa các máy chủ (End to End)\nB. Kiểm soát lỗi và luồng dữ liệu\nC. Đóng gói và vận chuyển thông tin\nD. Phân mảnh và đóng gói dữ liệu\nCâu hỏi 1.64: Chức năng của tầng mạng là:\nA. Thực hiện chọn đường\nB. Thực hiện chuyển mạch\nC. Kiểm soát lỗi và luồng dữ liệu\nD. Đóng gói dữ liệu\nCâu hỏi 1.65: Chức năng của tầng liên kết dữ liệu là:\nA. Tạo khung thông tin (Frame)",
+      "token_count": 197,
+      "embedding": null
+    },
+    {
+      "chunk_index": 23,
+      "page_number": 9,
+      "heading_path": null,
+      "content": "gói dữ liệu\nCâu hỏi 1.65: Chức năng của tầng liên kết dữ liệu là:\nA. Tạo khung thông tin (Frame)\nB. Đóng gói dữ liệu\nC. Chọn đường\nD. Vận chuyển thông tin giữa các máy chủ (End to End)\nCâu hỏi 1.66: Chức năng của tầng vật lý là:\nA. Đảm bảo các yêu cầu truyền/nhận các chuỗi bit qua các phương tiện vật lý\nB. Kiểm soát lỗi và luồng dữ liệu\nC. Tạo khung thông tin\nD. Phân mảnh và đóng gói dữ liệu\nCâu hỏi 1.67: Khi kết nối máy tính từ nhà vào ISP thông qua đường dây điện thoại, tín hiệu trên\nđường điện thoại sẽ thuộc về tầng:\nA. Giao vận\nB. Mạng\nC. Liên kết dữ liệu\nD. Vật lý\nCâu hỏi 1.68: Theo mô hình OSI, định dạng ảnh JPG nằm ở tầng:\nA. Ứng dụng\nB. Phiên\nC. Trình diễn\nD. Mạng\nCâu hỏi 1.69: Mô hình OSI chia hoạt động truyền thông thành mấy tầng:\nA. 7 tầng\nB. 5 tầng.\nC. 4 tầng",
+      "token_count": 196,
+      "embedding": null
+    },
+    {
+      "chunk_index": 24,
+      "page_number": 10,
+      "heading_path": null,
+      "content": "10\nD. 3 tầng.\nCâu hỏi 1.70: Các tầng của mô hình OSI theo thứ tự từ dưới lên là:\nA. Vật lý, TCP, IP, Mạng, Giao vận, Phiên, Trình diễn và Ứng dụng\nB. Vật lý, Liên kết dữ liệu, Giao vận, Mạng, Phiên, Trình diễn và Ứng dụng.\nC. Vật lý, Liên kết dữ liệu, Mạng, Giao vận, Phiên, Trình diễn và Ứng dụng.\nD. Vật lý, Liên kết dữ liệu, Mạng, TCP, IP, Phiên và Ứng dụng.\nCâu hỏi 1.71: Tầng nào xác định giao diện giữa người sử dụng và môi trường OSI:\nA. Tầng ứng dụng\nB. Tầng trình diễn\nC. Tầng phiên\nD. Tầng vận chuyển\nCâu hỏi 1.72: Tầng nào dưới đây thiết lập, duy trì, huỷ bỏ \"các giao dịch\" giữa các thực thể đầu\ncuối:\nA. Tầng mạng\nB. Tầng liên kết dữ liệu\nC. Tầng phiên\nD. Tầng vật lý\nCâu hỏi 1.73: Tầng nào thực hiện việc chuyển giao các thông điệp giữa các tiến trình trên các thiết\nbị:\nA. Tầng mạng",
+      "token_count": 200,
+      "embedding": null
+    },
+    {
+      "chunk_index": 25,
+      "page_number": 10,
+      "heading_path": null,
+      "content": "nào thực hiện việc chuyển giao các thông điệp giữa các tiến trình trên các thiết\nbị:\nA. Tầng mạng\nB. Tầng giao vận\nC. Tầng liên kết dữ liệu\nD. Tầng phiên\nCâu hỏi 1.74: Điều khiển các cuộc liên lạc là chức năng của tầng nào:\nA. Vật lý\nB. Tầng mạng\nC. Tầng phiên\nD. Tầng trình diễn\nCâu hỏi 1.75: Trong mô hình OSI, tầng nào thực hiện việc chọn đường và chuyển tiếp thông tin:\nA. Network\nB. Transport\nC. Session\nD. Data link\nCâu hỏi 1.76: Trong mô hình OSI, việc mở và đóng các cuộc hội thoại giữa các máy tính là trách\nnhiệm của:\nA. Tầng phiên\nB. Tầng giao vận\nC. Tầng liên kết dữ liệu\nD. Tầng vật lý\nCâu hỏi 1.77: Trong mô hình OSI, đâu là mối quan hệ của một tầng (N) đối với tầng bên trên nó\n(N+1):\nA. Tầng N cung cấp các dịch vụ cho tầng N+1",
+      "token_count": 186,
+      "embedding": null
+    },
+    {
+      "chunk_index": 26,
+      "page_number": 11,
+      "heading_path": null,
+      "content": "11\nB. Tầng N+1 bổ sung một phần đầu vào thông tin nhận được từ tầng N\nC. Tầng N vận dụng các dịch vụ do tầng N+1 cung cấp\nD. Tầng N không có tác động gì lên tầng N+1\nCâu hỏi 1.78: Trong mô hình mạng Internet, chuẩn UNICODE (cho việc mã hoá các ký tự) sẽ nằm\nở tầng:\nA. Ứng dụng\nB. Giao vận\nC. Mạng\nD. Liên kết dữ liệu\nCâu hỏi 1.79: Theo mô hình OSI, định dạng ảnh JPG nằm ở tầng:\nA. Ứng dụng\nB. Phiên\nC. Trình diễn\nD. Mạng\nCâu hỏi 1.80: Đơn vị dữ liệu ở tầng presentation là:\nA. Byte\nB. Data\nC. Frame\nD. Packet\nCâu hỏi 1.81: Chọn chức năng của tầng Presentation:\nA. Mã hoá dữ liệu và nén dữ liệu\nB. Cung cấp các dịch vụ mạng người dùng\nC. Đánh địa chỉ\nD. Tất cả đều sai\nCâu hỏi 1.82: Tầng nào trong mô hình OSI chịu trách nhiệm mã hoá dữ liệu:\nA. Application\nB. Presentation\nC. Session\nD. Transport",
+      "token_count": 200,
+      "embedding": null
+    },
+    {
+      "chunk_index": 27,
+      "page_number": 11,
+      "heading_path": null,
+      "content": "mô hình OSI chịu trách nhiệm mã hoá dữ liệu:\nA. Application\nB. Presentation\nC. Session\nD. Transport\nCâu hỏi 1.83: Tầng nào trong mô hình OSI làm việc với các tín hiệu điện:\nA. Data Link\nB. Network\nC. Physical\nD. Transport\nCâu hỏi 1.84: Mô hình TCP/IP chia hoạt động truyền thông thành mấy tầng:\nA. 7 tầng\nB. 6 tầng.\nC. 4 tầng\nD. 3 tầng.\nCâu hỏi 1.85: Thứ tự các tầng từ thấp đến cao trong mô hình TCP/IP:\nA. Ứng dụng, Mạng, Giao vận, Truy nhập mạng\nB. Mạng, Giao vận, Truy nhập mạng, Ứng dụng",
+      "token_count": 123,
+      "embedding": null
+    },
+    {
+      "chunk_index": 28,
+      "page_number": 12,
+      "heading_path": null,
+      "content": "12\nC. Truy nhập mạng, Mạng, Giao vận, Ứng dụng\nD. Truy nhập mạng, Giao vận, Mạng, Ứng dụng\nCâu hỏi 1.86: Đơn vị dữ liệu ở tầng Data link là:\nA. Byte\nB. Data\nC. Frame\nD. Packet\nCâu hỏi 1.87: Đơn vị dữ liệu ở tầng Internet là:\nA. Byte\nB. Data\nC. Frame\nD. Datagram\nCâu hỏi 1.88: Chức năng của tầng ứng dụng là:\nA. Tạo khung thông tin (Frame)\nB. Đóng gói dữ liệu\nC. Cung cấp các phương tiện để người dùng có thể truy nhập được vào môi trường mạng\nD. Vận chuyển thông tin giữa các máy chủ (End to End)\nPHẦN 3. TẦNG ỨNG DỤNG\nCâu hỏi 1.89: FTP là từ viết tắt của:\nA. File Transfer Protocol\nB. Folder Transfer Protocol\nC. Protocol Transfer Program\nD. Protocol Transfer Folder\nCâu hỏi 1.90: HTTP là từ viết tắt của:\nA. HyperText Transmision Protocol\nB. HyperText Transit Protocol",
+      "token_count": 193,
+      "embedding": null
+    },
+    {
+      "chunk_index": 29,
+      "page_number": 12,
+      "heading_path": null,
+      "content": "hỏi 1.90: HTTP là từ viết tắt của:\nA. HyperText Transmision Protocol\nB. HyperText Transit Protocol\nC. HyperText Transfer Protocol\nD. HyperText Treat Protocol\nCâu hỏi 1.91: Giao thức POP3 sử dụng cổng dịch vụ số:\nA. 53\nB. 23\nC. 25\nD. 110\nCâu hỏi 1.92: Dịch vụ DNS có chức năng chính là gì:\nA. Phân giải tên netbios\nB. Phân giải tên miền (IP sang tên và ngược lại)\nC. Phân giải địa chỉ MAC\nD. Tất cả đều sai\nCâu hỏi 1.93: Nhược điểm nếu xây dựng hệ thống dịch vụ tên miền (DNS) theo mô hình tập trung\nlà:\nA. Nếu điểm tập trung bị hỏng, toàn bộ hệ thống sẽ bị tê liệt",
+      "token_count": 141,
+      "embedding": null
+    },
+    {
+      "chunk_index": 30,
+      "page_number": 13,
+      "heading_path": null,
+      "content": "13\nB. Số lượng yêu cầu phục vụ tại điểm tập trung duy nhất sẽ rất lớn\nC. Chi phí bảo trì hệ thống rất lớn\nD. Tất cả câu trả lời trên\nCâu hỏi 1.94: Số hiệu cổng (port) của giao thức truyền mail SMTP là:\nA. 23\nB. 25\nC. 21\nD. 110\nCâu hỏi 1.95: Giao thức truyền thông trong DNS sử dụng cổng dịch vụ số:\nA. 21\nB. 25\nC. 53\nD. 110\nCâu hỏi 1.96: Trong số các cặp giao thức và cổng dịch vụ sau, cặp nào là sai:\nA. SMTP:TCP Port 25\nB. FTP:UDP Port 22\nC. HTTP:TCP Port 80\nD. DNS:UDP Port 53\nCâu hỏi 1.97: Giao thức nào sau đây hoạt động trên nền giao thức UDP:\nA. ARP\nB. DNS\nC. Telnet\nD. Tất cả các câu trên đều đúng\nCâu hỏi 1.98: Khẳng định nào sau đây là đúng khi nói về ngôn ngữ đánh dấu siêu văn bản HTML:\nA. Là một thủ tục World Wide Web\nB. Phương thức liên kết các file văn bản",
+      "token_count": 193,
+      "embedding": null
+    },
+    {
+      "chunk_index": 31,
+      "page_number": 13,
+      "heading_path": null,
+      "content": "dấu siêu văn bản HTML:\nA. Là một thủ tục World Wide Web\nB. Phương thức liên kết các file văn bản\nC. Là công cụ soạn thảo trang thông tin Web\nD. Giao diện Web\nCâu hỏi 1.99: Khẳng định nào sau đây là đúng khi nói về tên gọi loại máy chủ cung cấp dịch vụ\nthư điện tử:\nA. Web Server\nB. Mail Server\nC. FTP Server\nD. Proxy\nCâu hỏi 1.100: Khẳng định nào sau đây là đúng khi nói về đơn vị dữ liệu của tầng Ứng dụng\n(Application):\nA. Message (Thông điệp)\nB. Segment/ Datagram (Đoạn/Bó dữ liệu)\nC. Packet (Gói dữ liệu)\nD. Frame (Khung dữ liệu)\nCâu hỏi 1.101: HTTP (Hypertex Transfer Protocol) là:",
+      "token_count": 147,
+      "embedding": null
+    },
+    {
+      "chunk_index": 32,
+      "page_number": 14,
+      "heading_path": null,
+      "content": "14\nA. Giao thức ứng dụng cho phép các máy tính giao tiếp với nhau qua Web và có khả năng\nliên kết các trang Web với nhau.\nB. Giao thức tầng vận chuyển cho phép truyền tải các trang Web.\nC. Một thành phần tên miền.\nD. Giao diện Web.\nCâu hỏi 1.102: Các giao thức ứng dụng hoạt động trên:\nA. Tầng trình diễn\nB. Tầng phiên\nC. Tầng ứng dụng\nD. Tầng liên kết dữ liệu\nCâu hỏi 1.103: HTTP làm nhiệm vụ gì:\nA. Cung cấp một cơ chế để lấy dữ liệu từ server chuyển đến client\nB. Hiển thị các trang Web từ xa trên màn hình và giúp người dùng tương tác với chúng\nC. Cung cấp giao diện người dùng như các nút bấm, thanh trượt,…\nD. Cung cấp dữ liệu từ server sử dụng giao thức chuyển file (File Transport Protocol)\nCâu hỏi 1.104: Trên Internet, email được gửi từ máy nguồn bằng cách thiết lập một kết nối TCP",
+      "token_count": 198,
+      "embedding": null
+    },
+    {
+      "chunk_index": 33,
+      "page_number": 14,
+      "heading_path": null,
+      "content": "hỏi 1.104: Trên Internet, email được gửi từ máy nguồn bằng cách thiết lập một kết nối TCP\nđến một cổng cụ thể trên máy đích. Cổng đó là:\nA. 80\nB. 110\nC. 25\nD. 404\nCâu hỏi 1.105: Giả sử có một bản ghi của dịch vụ DNS là (cnn.com, r1.infor.cnn.com, CNAME)\nA. cnn.com là tên viết tắt (rút gọn) của r1.infor.cnn.com\nB. r1.infor.cnn.com là tên viết tắt (rút gọn) của cnn.com\nC. Cả A và B đều đúng\nD. Cả A và B đều sai\nCâu hỏi 1.106: Giao thức được sử dụng để 2 bên truyền file là:\nA. HTTP\nB. FTP\nC. SMTP\nD. SNMP\nCâu hỏi 1.107: Giả sử có một bản ghi của dịch vụ DNS là (alpha.com, 123.4.5.7, NS). Chọn câu\ntrả lời đúng:\nA. 123.4.5.7 là địa chỉ IP của máy alpha.com\nB. alpha.com là một tên miền, không phải là một máy\nC. 123.4.5.7 là địa chỉ IP của máy phục vụ thư (mail server) có tên miền là google.com",
+      "token_count": 200,
+      "embedding": null
+    },
+    {
+      "chunk_index": 34,
+      "page_number": 14,
+      "heading_path": null,
+      "content": "là một máy\nC. 123.4.5.7 là địa chỉ IP của máy phục vụ thư (mail server) có tên miền là google.com\nD. Tất cả đều sai\nCâu hỏi 1.108: Giả sử tất cả các máy tính thuê bao Internet của FPT khi truy cập vào website\ngoogle.com đều bị chuyển hướng sang một trang web khác. Các máy tính thuê bao các ISP khác\nkhông gặp tình huống này. Nguyên nhân gây ra lỗi lớn nhất sẽ là:\nA. Các máy tính bị nhiễm virus\nB. Website google bị lỗi\nC. DNS server của FPT bị lỗi",
+      "token_count": 113,
+      "embedding": null
+    },
+    {
+      "chunk_index": 35,
+      "page_number": 15,
+      "heading_path": null,
+      "content": "15\nD. Router ra ngoài của ISP FPT bị lỗi\nCâu hỏi 1.109: Các Web client thường được gọi là gì:\nA. Netscape Navigator\nB. Browers\nC. Mosaic\nD. HTML interpreter (trình thông dịch HTML)\nCâu hỏi 1.110: Web server thường sử dụng phần mềm chạy trên:\nA. Cổng 25\nB. Cổng 404\nC. Cổng 125\nD. Cổng 80\nCâu hỏi 1.111: Để thiết kế một trang Web như chúng ta vẫn thấy trên màn hình (các định dạng font\nchữ, màu sắc, các hiệu ứng đồ họa, các đường liên kết), người ta đã phát triển một kiểu định dạng\nđặc biệt. Định dạng trang chuẩn được dùng trong Web là:\nA. HTTP\nB. Mosaic\nC. HTML\nD. Netscape\nCâu hỏi 1.112: Phát biểu nào sau đây đúng về giao thức HTTP:\nA. Phiên bản giao thức luôn được đặt trong tất cả thông điệp\nB. Tất cả các tiêu đề đều dưới dạng text\nC. Tất cả dữ liệu đều truyền dưới dạng văn bản (text)",
+      "token_count": 199,
+      "embedding": null
+    },
+    {
+      "chunk_index": 36,
+      "page_number": 15,
+      "heading_path": null,
+      "content": "điệp\nB. Tất cả các tiêu đề đều dưới dạng text\nC. Tất cả dữ liệu đều truyền dưới dạng văn bản (text)\nD. A và B\nCâu hỏi 1.113: Trong những thông điệp HTTP trả lời dưới đây, thông điệp nào đúng:\nA. 200 \"OK\"\nB. 201 \"Moved Permanently\"\nC. 404 \"Not Modified\"\nD. 20 \"Not Implemented\"\nCâu hỏi 1.114: Những thông điệp nào dưới đây được giao thức POP3 hỗ trợ:\nA. Kiểm chứng (Authorization)\nB. Đọc một thư (Retrieving a message)\nC. Xoá một thư\nD. Tất cả đều đúng\nCâu hỏi 1.115: Giao thức nào thuộc tầng Application:\nA. IP\nB. HTTP\nC. NFS\nD. TCP\nCâu hỏi 1.116: Cho biết ứng dụng nào thuộc loại Client/Server:\nA. WinWord\nB. WWW (World Wide Web)\nC. Excel",
+      "token_count": 160,
+      "embedding": null
+    },
+    {
+      "chunk_index": 37,
+      "page_number": 16,
+      "heading_path": null,
+      "content": "16\nD. Photoshop\nCâu hỏi 1.117: Mã 404 trong thông điệp trả lời từ Web server cho Web client có ý nghĩa:\nA. Server không hiểu yêu cầu của client\nB. Đối tượng client yêu cầu không có\nC. Không có câu trả lời nào đúng\nD. Yêu cầu của Client không hợp lệ\nCâu hỏi 1.118: Giao thức được sử dụng để truyền thư giữa các máy chủ phục vụ thư (Mail server)\nlà:\nA. HTTP\nB. FTP\nC. SMTP\nD. POP\nCâu hỏi 1.119: Ứng dụng nào sử dụng mô hình client/server:\nA. Bit Torrent\nB. Email, Web\nC. Skype\nD. KaZaA\nCâu hỏi 1.120: Ứng dụng nào sử dụng mô hình P2P:\nA. Telnet\nB. Email\nC. Web\nD. Skype\nCâu hỏi 1.121: Các ứng dụng dùng giao thức TCP:\nA. Web, truyền file, Email\nB. Web, DNS, điện thoại Internet\nC. Hội thảo từ xa, điện thoại Internet, streaming media\nD. Telnet, DNS, Email",
+      "token_count": 189,
+      "embedding": null
+    },
+    {
+      "chunk_index": 38,
+      "page_number": 16,
+      "heading_path": null,
+      "content": "điện thoại Internet\nC. Hội thảo từ xa, điện thoại Internet, streaming media\nD. Telnet, DNS, Email\nCâu hỏi 1.122: Các ứng dụng dùng giao thức UDP:\nA. Web, truyền file, Email\nB. Web, DNS, điện thoại Internet\nC. Hội thảo từ xa, điện thoại Internet, streaming media\nD. Telnet, DNS, Email\nCâu hỏi 1.123: Định danh (identifier) của tiến trình bao gồm:\nA. Địa chỉ IP của host\nB. Địa chỉ IP và số hiệu cổng liên kết với tiến trình trên host\nC. Địa chỉ IP nguồn và địa chỉ IP đích\nD. Địa chỉ IP nguồn, số hiệu cổng nguồn, địa chỉ IP đích, số hiệu cổng đích\nCâu hỏi 1.124: Đâu là một URL:\nA. www.someschool.edu\nB. 192.168.1.1\nC. …/someDept/pic.gif\nD. www.someschool.edu/someDept/pic.gif",
+      "token_count": 169,
+      "embedding": null
+    },
+    {
+      "chunk_index": 39,
+      "page_number": 17,
+      "heading_path": null,
+      "content": "17\nCâu hỏi 1.125: RTT (Round Trip Time) là:\nA. Thời gian khởi tạo kết nối TCP\nB. Thời gian để gửi một gói nhỏ đi từ client đến server\nC. Thời gian để gửi một gói nhỏ đi từ client đến server và quay lại\nD. Thời gian truyền file\nCâu hỏi 1.126: Trong cơ sở dữ liệu của DNS lưu trữ các resource record (RR) có dạng:\nA. (name, value, type, ttl)\nB. (value, name, ttl, type)\nC. (value, ttl, name, type)\nD. (name, type, ttl, value)\nPHẦN 4. TẦNG GIAO VẬN\nCâu hỏi 1.127: Những giao thức nào sau đây thuộc tầng vận chuyển (Transport Layer) trong mô\nhình TCP/IP:\nA. UDP\nB. IP\nC. TCP\nD. Cả A và C đều đúng\nCâu hỏi 1.128: Giao thức nào cung cấp tính năng vận chuyển gói tin có độ tin cậy cao:\nA. UDP\nB. TCP\nC. ARP\nD. IP\nCâu hỏi 1.129: Trường Window trong header của gói TCP liên quan đến:",
+      "token_count": 194,
+      "embedding": null
+    },
+    {
+      "chunk_index": 40,
+      "page_number": 17,
+      "heading_path": null,
+      "content": "UDP\nB. TCP\nC. ARP\nD. IP\nCâu hỏi 1.129: Trường Window trong header của gói TCP liên quan đến:\nA. Kích thước bộ nhớ khả dụng\nB. Hệ điều hành\nC. Kích thước màn hình\nD. Tất cả đều sai\nCâu hỏi 1.130: Gói tin TCP yêu cầu kết nối sẽ có giá trị của các cờ:\nA. RST=1, SYN=1\nB. ACK=1, SYN=1\nC. ACK=0, SYN=1\nD. FIN=1, SYN=0\nCâu hỏi 1.131: TCP và UDP hoạt động ở tầng nào trong mô hình OSI:\nA. Session (Tầng 5)\nB. Transport (Tầng 4)\nC. Network (Tầng 3)\nD. Data Link (Tầng 2)\nCâu hỏi 1.132: Khẳng định nào sau đây là đúng khi nói về kỹ thuật sử dụng băng thông hiệu quả:\nA. Điều khiển luồng cửa sổ tĩnh\nB. Điều khiển luồng tốc độ đảm bảo\nC. Điều khiển luồng cửa sổ động",
+      "token_count": 164,
+      "embedding": null
+    },
+    {
+      "chunk_index": 41,
+      "page_number": 18,
+      "heading_path": null,
+      "content": "18\nD. Điều khiển luồng tốc độ động\nCâu hỏi 1.133: Giao thức TCP hoạt động cùng tầng với những giao thức nào:\nA. ARP, RARP\nB. UDP\nC. TELNET, FTP\nD. IP, ARP\nCâu hỏi 1.134: Các giao thức TCP và UDP hoạt động ở tầng nào:\nA. Application\nB. Network\nC. Transport\nD. Presentation\nCâu hỏi 1.135: Giao thức UDP được sử dụng cho những ứng dụng:\nA. Có yêu cầu liên kết\nB. Đòi hỏi độ tin cậy cao\nC. Yêu cầu độ trễ nhỏ\nD. Không đòi hỏi độ tin cậy cao\nCâu hỏi 1.136: Tầng giao vận Host to Host hoạt động bởi giao thức:\nA. TCP\nB. IP\nC. ICMP\nD. ARP\nCâu hỏi 1.137: Trong gói dữ liệu UDP (UDP segment), vùng dữ liệu thực sự bắt đầu từ byte thứ:\nA. 4\nB. 5\nC. 8\nD. 9\nCâu hỏi 1.138: Đẳng thức nào sau đây mô tả chính xác nhất giao thức UDP:\nA. UDP = IP\nB. UDP = TCP - (tính tin cậy)",
+      "token_count": 190,
+      "embedding": null
+    },
+    {
+      "chunk_index": 42,
+      "page_number": 18,
+      "heading_path": null,
+      "content": "Đẳng thức nào sau đây mô tả chính xác nhất giao thức UDP:\nA. UDP = IP\nB. UDP = TCP - (tính tin cậy)\nC. UDP = ICMP + (phân kênh theo địa chỉ cổng)\nD. UDP = TCP – IP\nCâu hỏi 1.139: Để phát hiện lỗi trong gói tin, người ta sử dụng kỹ thuật:\nA. Số thứ tự (sequence number)\nB. Số thứ tự ghi nhận (acknowledgement number)\nC. Bộ định thời (timer)\nD. Checksum\nCâu hỏi 1.140: Khi thực thể TCP gửi một gói SYNACK segment với trường Acknowledgement\nNumber = 100, điều này có nghĩa là:\nA. Gói dữ liệu nó gửi đi bắt đầu bằng byte thứ 100 trong dòng dữ liệu\nB. Byte dữ liệu đầu tiên trong dòng dữ liệu sẽ gửi đi có số thứ tự là 100\nC. Nó sẽ gửi từ byte thứ 100\nD. Nó hy vọng nhận được dữ liệu bắt đầu bằng byte có số thứ tự 100",
+      "token_count": 179,
+      "embedding": null
+    },
+    {
+      "chunk_index": 43,
+      "page_number": 19,
+      "heading_path": null,
+      "content": "19\nCâu hỏi 1.141: Giao thức giao vận chạy phía trên IP mà không cần thiết lập kết nối trước khi\ntruyền là:\nA. UDP\nB. TCP\nC. HTTP\nD. FTP\nCâu hỏi 1.142: Giao thức TCP có thể xử lý:\nA. Gói tin bị mất\nB. Các gói tin bị trùng lặp\nC. Các gói tin không theo thứ tự\nD. Tất cả các phương án trên\nCâu hỏi 1.143: Checksum trong gói dữ liệu UDP có độ dài:\nA. 4 bit\nB. 8 bit\nC. 16 bit\nD. 32 bit\nCâu hỏi 1.144: Vị trí dữ liệu thực sự trong gói dữ liệu TCP bắt đầu từ byte:\nA. 40\nB. 32\nC. 5\nD. Không xác định\nCâu hỏi 1.145: Giả sử thực thể TCP A cần gửi 1500 byte cho thực thể giao vận B. Gói thứ nhất chứa\n1000 byte dữ liệu, trường Sequence Number của gói này là 100. Trường Sequence Number của gói\nthứ hai sẽ là:\nA. 1101\nB. 1100\nC. 500\nD. 501",
+      "token_count": 183,
+      "embedding": null
+    },
+    {
+      "chunk_index": 44,
+      "page_number": 19,
+      "heading_path": null,
+      "content": "của gói này là 100. Trường Sequence Number của gói\nthứ hai sẽ là:\nA. 1101\nB. 1100\nC. 500\nD. 501\nCâu hỏi 1.146: Với giao thức TCP, bên nhận sẽ thông báo lại cho bên gửi về số lượng tối đa dữ liệu\nmà nó có thể nhận được. Giá trị này được xác định tại trường:\nA. Sequence Number\nB. Acknowledgement Number\nC. Rcvr Number\nD. Header length\nCâu hỏi 1.147: Sau khi thực thể TCP gửi đi gói SYN segment với trường Sequence Number = 100,\nnó nhận được gói ACKSYN với truờng Sequence Number = 200. Trường Acknowledgment Number\ncủa gói ACKSYN này sẽ là:\nA. 100\nB. 101\nC. 200\nD. 201",
+      "token_count": 142,
+      "embedding": null
+    },
+    {
+      "chunk_index": 45,
+      "page_number": 20,
+      "heading_path": null,
+      "content": "20\nCâu hỏi 1.148: Giả sử ứng dụng tạo ra một thông điệp 60 byte. Thông điệp này được đặt trong TCP\nsegment rồi sau đó là IP datagram. Giả sử cả gói TCP lẫn gói IP không có trường dữ liệu đặc biệt\n(Optional = 0). Trong mỗi IP datagram sẽ chứa bao nhiêu phần trăm dữ liệu thật sự:\nA. 20%\nB. 40%\nC. 60%\nD. 80%\nCâu hỏi 1.149: TCP port mặc định được sử dụng cho FTP server có giá trị là bao nhiêu:\nA. 20 và 21\nB. 80 và 8080\nC. 110 và 80\nD. 8080 và 1080\nCâu hỏi 1.150: Trong gói dữ liệu UDP (UDP segment), địa chỉ dùng để xác định tiến trình nhận\nnằm ở:\nA. Byte 1 và 2\nB. Byte 3 và 4\nC. Byte 5 và 6\nD. Không xác định\nCâu hỏi 1.151: Các protocol TCP và UDP hoạt động ở tầng nào trong các tầng sau đây:\nA. Transport\nB. Network\nC. Application\nD. Presentation",
+      "token_count": 188,
+      "embedding": null
+    },
+    {
+      "chunk_index": 46,
+      "page_number": 20,
+      "heading_path": null,
+      "content": "hoạt động ở tầng nào trong các tầng sau đây:\nA. Transport\nB. Network\nC. Application\nD. Presentation\nCâu hỏi 1.152: Giao thức TCP làm việc ở tầng nào của mô hình OSI:\nA. Tầng ứng dụng\nB. Tầng giao vận\nC. Tầng mạng\nD. Tầng liên kết dữ liệu\nCâu hỏi 1.153: Giao thức nào dưới đây không đảm bảo dữ liệu gửi đi có tới máy nhận hoàn chỉnh\nhay không:\nA. TCP\nB. ASP\nC. UDP\nD. ARP\nCâu hỏi 1.154: Các giao thức của tầng giao vận (Transport):\nA. Kiểm soát việc truyền tin giữa hai tiến trình trên mạng máy tính\nB. Kiểm soát nội dung thông điệp trao đổi giữa hai tiến trình và hành vi của mỗi bên khi\nnhận được thông điệp\nC. Kiểm soát việc truyền tin giữa hai máy tính trên mạng máy tính\nD. Kiểm soát việc truyền dữ liệu giữa hai máy tính trên cùng một môi trường truyền",
+      "token_count": 190,
+      "embedding": null
+    },
+    {
+      "chunk_index": 47,
+      "page_number": 20,
+      "heading_path": null,
+      "content": "mạng máy tính\nD. Kiểm soát việc truyền dữ liệu giữa hai máy tính trên cùng một môi trường truyền\nCâu hỏi 1.155: Giả sử trường Length của một gói dữ liệu UDP có giá trị 150. Dữ liệu thực sự sẽ\ncó:\nA. 67 byte",
+      "token_count": 52,
+      "embedding": null
+    },
+    {
+      "chunk_index": 48,
+      "page_number": 21,
+      "heading_path": null,
+      "content": "21\nB. 142 byte\nC. 150 byte\nD. 158 byte\nCâu hỏi 1.156: Quan sát một người đang truy cập một trang web, thấy anh ta gõ đường dẫn như sau:\nhttp://www.tomang.net:3000. Hãy cho biết Server web mà trang web trên sử dụng TCP port như thế\nnào:\nA. Sử dụng port mặc định\nB. Không sử dụng port mặc định\nC. Sử dụng port chuẩn\nD. Sử dụng port dành riêng cho Web server\nCâu hỏi 1.157: UDP socket được xác định bởi:\nA. Địa chỉ IP nguồn, địa chỉ IP đích\nB. Địa chỉ IP nguồn, số port nguồn\nC. Địa chỉ IP đích, số port đích\nD. Địa chỉ IP nguồn, địa chỉ IP đích, số port nguồn, số port đích\nCâu hỏi 1.158: TCP socket được xác định bởi:\nA. Địa chỉ IP nguồn, địa chỉ IP đích\nB. Địa chỉ IP nguồn, số port nguồn, địa chỉ IP đích\nC. Địa chỉ IP nguồn, địa chỉ IP đích, số port đích",
+      "token_count": 189,
+      "embedding": null
+    },
+    {
+      "chunk_index": 49,
+      "page_number": 21,
+      "heading_path": null,
+      "content": "Địa chỉ IP nguồn, số port nguồn, địa chỉ IP đích\nC. Địa chỉ IP nguồn, địa chỉ IP đích, số port đích\nD. Địa chỉ IP nguồn, số port nguồn, địa chỉ IP đích, số port đích\nCâu hỏi 1.159: Giao thức truyền tin cậy (rdt-reliable data transfer protocol) cần được sử dụng trên:\nA. Các kênh truyền có độ tin cậy cao\nB. Các kênh truyền không tin cậy\nC. Cả hai trường hợp trên đều đúng\nD. Cả hai trường hợp trên đều sai\nCâu hỏi 1.160: Độ phức tạp của giao thức truyền tin cậy (rdt-reliable data transfer protocol) phụ\nthuộc vào:\nA. Kiến trúc mạng\nB. Các thiết bị mạng (router, switch, hub, …)\nC. Các đặc tính của kênh truyền\nD. Khoảng cách giữa các hosts\nPHẦN 5. TẦNG MẠNG\nCâu hỏi 1.161: Byte đầu tiên của một địa chỉ IP có dạng: 11100001. Vậy nó thuộc lớp nào:\nA. Lớp B\nB. Lớp C\nC. Lớp D\nD. Lớp E",
+      "token_count": 196,
+      "embedding": null
+    },
+    {
+      "chunk_index": 50,
+      "page_number": 21,
+      "heading_path": null,
+      "content": "của một địa chỉ IP có dạng: 11100001. Vậy nó thuộc lớp nào:\nA. Lớp B\nB. Lớp C\nC. Lớp D\nD. Lớp E\nCâu hỏi 1.162: Trong mạng máy tính dùng giao thức TCP/IP và đều dùng Subnet Mask là\n255.255.255.0 thì cặp máy tính nào sau đây liên thông:\nA. 192.168.1.3 và 192.168.100.1\nB. 192.168.15.1 và 192.168.15.254\nC. 192.168.100.15 và 192.186.100.16",
+      "token_count": 84,
+      "embedding": null
+    },
+    {
+      "chunk_index": 51,
+      "page_number": 22,
+      "heading_path": null,
+      "content": "22\nD. 172.25.11.1 và 172.26.11.2\nCâu hỏi 1.163: Cho địa chỉ 192.64.10.0/28. Hãy cho biết số lượng mạng con và số lượng máy trên\nmỗi mạng con:\nA. 6 mạng con, mỗi mạng con có 30 máy\nB. 14 mạng con, mỗi mạng con có 14 máy\nC. 16 mạng con, mỗi mạng con có 16 máy\nD. 8 mạng con, mỗi mạng con có 32 máy\nCâu hỏi 1.164: Một mạng lớp B cần chia thành 3 mạng con sử dụng Subnet mask nào sau đây:\nA. 255.255.224.0\nB. 255.0.0.255\nC. 255.255.192.0\nD. 255.255.255.224\nCâu hỏi 1.165: Cho kết xuất lệnh route print trên máy X như sau:\nMáy X có địa chỉ IP:\nA. 0.0.0.0\nB. 172.16.9.12\nC. 127.0.0.1\nD. 172.16.9.0\nCâu hỏi 1.166: Các địa chỉ IP cùng mạng con với địa chỉ 131.107.2.56/28:\nA. Từ 131.107.2.48 đến 131.107.2.63\nB. Từ 131.107.2.49 đến 131.107.2.63\nC. Từ 131.107.2.48 đến 131.107.2.62",
+      "token_count": 193,
+      "embedding": null
+    },
+    {
+      "chunk_index": 52,
+      "page_number": 22,
+      "heading_path": null,
+      "content": "đến 131.107.2.63\nB. Từ 131.107.2.49 đến 131.107.2.63\nC. Từ 131.107.2.48 đến 131.107.2.62\nD. Từ 131.107.2.55 đến 131.107.2.126\nCâu hỏi 1.167: Địa chỉ IP nào sau đây cùng địa chỉ mạng (Subnet) với địa chỉ IP 192.168.1.10/24:\nA. 192.168.10.1/24\nB. 192.168.1.256/24\nC. 192.168.11.12/24\nD. 192.168.1.33/24\nCâu hỏi 1.168: Để biết một địa chỉ IP thuộc lớp địa chỉ nào, căn cứ vào:\nA. Giá trị của octet (byte) đầu\nB. Giao thức ARP\nC. Số dấu chấm trong địa chỉ\nD. Địa chỉ của DHCP\nCâu hỏi 1.169: Một địa chỉ mạng lớp C được chia thành 5 mạng con (subnet). Mặt nạ mạng\n(subnet mask) cần dùng:\nA. 255.255.255.224\nB. 255.255.255.252\nC. 255.255.255.240\nD. 255.255.255.248",
+      "token_count": 165,
+      "embedding": null
+    },
+    {
+      "chunk_index": 53,
+      "page_number": 23,
+      "heading_path": null,
+      "content": "23\nCâu hỏi 1.170: Trong địa chỉ IPv4, có 5 lớp tất cả: A, B, C, D, E. Lớp C là lớp có dãy địa chỉ:\nA. 224.0.0.0 tới 239.255.255.255\nB. 192.0.0.0 tới 223.255.255.255\nC. 128.0.0.0 tới 191.255.255.255\nD. 240.0.0.0 tới 255.255.255.255\nCâu hỏi 1.171: Địa chỉ IP nào sau đây là hợp lệ:\nA. 230.20.30.40\nB. 192.168.1.2\nC. 255.255.255.255\nD. Tất cả các câu trên\nCâu hỏi 1.172: Cho địa chỉ IP: 192.168.5.39/28. Cho biết địa chỉ mạng của địa chỉ IP này:\nA. 192.168.5.39\nB. 192.168.5.32\nC. 192.168.5.0\nD. Tất cả đều sai\nCâu hỏi 1.173: IPv4 có bao nhiêu địa chỉ IP:\nA. 2 12\nB. 2 22\nC. 2 32\nD. 2 42\nCâu hỏi 1.174: IPv4, lớp B có số NetIDs/HostIDs sử dụng tương ứng là:\nA. 2 11 / 2 21 - 2\nB. 2 14 / 2 16 - 2\nC. 2 13 / 2 19 - 2\nD. 2 10 / 2 22 – 2\nCâu hỏi 1.175: Giao thức OSPF sử dụng thuật toán tìm đường đi nào:",
+      "token_count": 200,
+      "embedding": null
+    },
+    {
+      "chunk_index": 54,
+      "page_number": 23,
+      "heading_path": null,
+      "content": "13 / 2 19 - 2\nD. 2 10 / 2 22 – 2\nCâu hỏi 1.175: Giao thức OSPF sử dụng thuật toán tìm đường đi nào:\nA. Flooding\nB. Distance vector routing\nC. Link state\nD. Bellman-Ford\nCâu hỏi 1.176: Giao thức RIP sử dụng thuật toán tìm đường đi nào:\nA. Flooding\nB. Distance vector routing\nC. Link state\nD. Bellman-Ford\nCâu hỏi 1.177: Thông điệp ICMP được đặt trong gói dữ liệu:\nA. UDP\nB. TCP\nC. IP\nD. Không xác định\nCâu hỏi 1.178: Địa chỉ IP nào sau đây là hợp lệ:",
+      "token_count": 113,
+      "embedding": null
+    },
+    {
+      "chunk_index": 55,
+      "page_number": 24,
+      "heading_path": null,
+      "content": "24\nA. 192.168.1.2\nB. 255.255.255.254\nC. 10.20.30.40\nD. A và C đều đúng\nCâu hỏi 1.179: Địa chỉ lớp nào cho phép mượn 15 bits để chia subnets:\nA. Lớp A\nB. Lớp B\nC. Lớp C\nD. Không câu nào đúng\nCâu hỏi 1.180: Giao thức nào sau đây thuộc tầng mạng (Internet Layer) trong mô hình TCP/IP:\nA. FTP\nB. IP\nC. ARP\nD. Cả B và C đều đúng\nCâu hỏi 1.181: Việt Nam được trung tâm thông tin Châu Á Thái bình dương APNIC phân địa chỉ\nIP thuộc lớp nào:\nA. Lớp A\nB. Lớp B\nC. Lớp C\nD. Lớp D\nCâu hỏi 1.182: Địa chỉ IP 203.162.0.11 thuộc địa chỉ lớp nào:\nA. Lớp A\nB. Lớp B\nC. Lớp C\nD. Lớp D\nCâu hỏi 1.183: Những thuật ngữ nào dùng để mô tả các đơn vị dữ liệu tại tầng mạng:\nA. Datagram\nB. Khung (Frame)\nC. Gói tin (Packed).\nD. Cả A và C đều đúng\nCâu hỏi 1.184: Giao thức IP là giao thức:\nA. Hướng liên kết\nB. Không liên kết",
+      "token_count": 200,
+      "embedding": null
+    },
+    {
+      "chunk_index": 56,
+      "page_number": 24,
+      "heading_path": null,
+      "content": "Cả A và C đều đúng\nCâu hỏi 1.184: Giao thức IP là giao thức:\nA. Hướng liên kết\nB. Không liên kết\nC. Đòi hỏi độ tin cậy cao trong quá trình trao đổi thông tin\nD. Yêu cầu kiểm soát luồng và kiểm soát lỗi\nCâu hỏi 1.185: Cấu trúc khuôn dạng của địa chỉ IP lớp A là:\nA. Bit 1: 0, bit 2- 8: NetID, 9-32: HostID\nB. Bit 1: 0, bit 2- 16: NetID, 17-32: HostID\nC. Bit 1-2: 10, bit 3- 8: NetID, 9 - 32: HostID\nD. Bit 1-2: 10, bit 3- 16: NetID, 17 - 32: HostID\nCâu hỏi 1.186: Cấu trúc khuôn dạng của địa chỉ IP lớp B là:\nA. Bit 1: 0, bit 2- 8: NetID, 9-32: HostID",
+      "token_count": 138,
+      "embedding": null
+    },
+    {
+      "chunk_index": 57,
+      "page_number": 25,
+      "heading_path": null,
+      "content": "25\nB. Bit 1: 0, bit 2- 16: NetID, 17-32: HostID\nC. Bit 1-2: 10, bit 3- 8: NetID, 9 - 32: HostID\nD. Bit 1-2: 10, bit 3- 16: NetID, 17 - 32: HostID\nCâu hỏi 1.187: Địa chỉ mạng NetID: 192.168.0.32/27 có dãy địa chỉ máy HostIDs sử dụng tương\nứng là:\nA. 192.168.0.33 => 192.168.0.63\nB. 192.168.0.32 => 192.168.0.64\nC. 192.168.0.32 => 192.168.0.62\nD. 192.168.0.33 => 192.168.0.62\nCâu hỏi 1.188: Trong Header của IP Packet có chứa:\nA. Địa chỉ nguồn\nB. Địa chỉ đích\nC. Không chứa địa chỉ nào cả\nD. Cả địa chỉ nguồn và địa chỉ đích\nCâu hỏi 1.189: Giao thức nào được router hay máy tính sử dụng để thông báo cho các máy tính\nkhác về tình trạng lỗi:\nA. TCP\nB. UDP\nC. IP\nD. ICMP\nCâu hỏi 1.190: Dịch vụ mạng nào sau đây phải dựa trên ICMP:\nA. DNS\nB. Ping\nC. SMTP\nD. X Windows",
+      "token_count": 191,
+      "embedding": null
+    },
+    {
+      "chunk_index": 58,
+      "page_number": 25,
+      "heading_path": null,
+      "content": "hỏi 1.190: Dịch vụ mạng nào sau đây phải dựa trên ICMP:\nA. DNS\nB. Ping\nC. SMTP\nD. X Windows\nCâu hỏi 1.191: Giải pháp nào sau đây có thể giải quyết tình trạng khan hiếm địa chỉ IP:\nA. IPv6\nB. Network Address Translation\nC. Subnet mask\nD. Tất cả các phương án trên\nCâu hỏi 1.192: Giao thức RIP được triển khai tại:\nA. Máy tính đầu cuối\nB. Router\nC. Hub\nD. Switch\nCâu hỏi 1.193: Giao thức nào trong số các giao thức sau thuộc tầng mạng:\nA. TCP\nB. Telnet\nC. FTP\nD. IP",
+      "token_count": 116,
+      "embedding": null
+    },
+    {
+      "chunk_index": 59,
+      "page_number": 26,
+      "heading_path": null,
+      "content": "26\nCâu hỏi 1.194: Trong mạng máy tính dùng giao thức TCP/IP và Subnet Mask là 255.255.255.224\nhãy xác định địa chỉ broadcast của mạng nếu biết rằng một máy tính trong mạng có địa chỉ là\n192.168.1.1:\nA. 192.168.1.31\nB. 192.168.1.255\nC. 192.168.1.15\nD. 192.168.1.96\nCâu hỏi 1.195: Router hoạt động tại tầng nào trong mô hình OSI:\nA. Network Layer\nB. Data Link Layer\nC. Transport Layer\nD. Application Layer\nCâu hỏi 1.196: Nếu 4 PCs kết nối với nhau thông qua HUB thì cần bao nhiêu địa chỉ IP cho 5 trang\nthiếi bị mạng này:\nA. 1\nB. 3\nC. 4\nD. 2\nCâu hỏi 1.197: Các thiết bị mạng nào sau đây có khả năng duy trì và trao đổi thông tin với nhau về\nhiện trạng kết nối của toàn bộ mạng trong một xí nghiệp hoặc một khuôn viên:\nA. Bridge\nB. Router\nC. Repeater\nD. Connector",
+      "token_count": 190,
+      "embedding": null
+    },
+    {
+      "chunk_index": 60,
+      "page_number": 26,
+      "heading_path": null,
+      "content": "toàn bộ mạng trong một xí nghiệp hoặc một khuôn viên:\nA. Bridge\nB. Router\nC. Repeater\nD. Connector\nCâu hỏi 1.198: Router là một thiết bị dùng để:\nA. Định tuyến giữa các mạng\nB. Lọc các gói tin dư thừa\nC. Mở rộng một hệ thống mạng\nD. Cả 3 đều đúng\nCâu hỏi 1.199: Thiết bị Router cho phép:\nA. Kéo dài 1 nhánh LAN thông qua việc khuyếch đại tín hiệu truyền đến nó\nB. Kết nối nhiều máy tính lại với nhau\nC. Liên kết nhiều mạng LAN lại với nhau, đồng thời ngăn không cho các packet thuộc loại\nbroadcast đi qua nó và giúp việc định tuyến cho các packet\nD. Định tuyến cho các packet, chia nhỏ các Collision Domain nhưng không chia nhỏ các\nBroadcast Domain\nCâu hỏi 1.200: Tầng Network chịu trách nhiệm:\nA. Dựa trên địa chỉ IP đích có trong packet mà quyết định chọn đường thích hợp cho packet",
+      "token_count": 196,
+      "embedding": null
+    },
+    {
+      "chunk_index": 61,
+      "page_number": 26,
+      "heading_path": null,
+      "content": "nhiệm:\nA. Dựa trên địa chỉ IP đích có trong packet mà quyết định chọn đường thích hợp cho packet\nB. Quyết định đích đến của packet\nC. Phát hiện packet bị mất và cho gửi lại packet mất\nD. Chia nhỏ packet thành các frame\nCâu hỏi 1.201: Các thiết bị mạng nào sau đây có khả năng định tuyến cho một gói tin (chuyển gói\ntin sang một mạng kế khác nằm trên đường đến mạng đích) bằng cách dựa vào địa chỉ IP của máy",
+      "token_count": 102,
+      "embedding": null
+    },
+    {
+      "chunk_index": 62,
+      "page_number": 27,
+      "heading_path": null,
+      "content": "27\nđích có trong gói tin và thông tin hiện thời về tình trạng mạng được thể hiện trong bảng định tuyến\ncó trong thiết bị:\nA. Bridge\nB. Router\nC. Switch\nD. Cả A, B và C\nCâu hỏi 1.202: Địa chỉ nào thuộc về lớp A:\nA. 10001100 11001100 11111111 01011010\nB. 11001111 11110000 10101010 01010101\nC. 01111010 10100101 11000011 11100011\nD. 11011010 10101010 01010101 11110011\nCâu hỏi 1.203: Nếu lấy một địa chỉ lớp B để chia subnet với netmask là 255.255.240.0 thì có bao\nnhiêu subnets có thể sử dụng được:\nA. 2\nB. 6\nC. 30\nD. 16\nCâu hỏi 1.204: Địa chỉ nào sau đây thuộc lớp A:\nA. 172.29.14.10\nB. 10.1.1.1\nC. 140.8.8.8\nD. 203.5.6.7\nCâu hỏi 1.205: Máy tính đóng vai trò Router có bao nhiêu địa chỉ IP:\nA. 1\nB. 2\nC. 3\nD. 4\nCâu hỏi 1.206: Chức năng chính của router là:\nA. Kết nối network với network",
+      "token_count": 197,
+      "embedding": null
+    },
+    {
+      "chunk_index": 63,
+      "page_number": 27,
+      "heading_path": null,
+      "content": "1\nB. 2\nC. 3\nD. 4\nCâu hỏi 1.206: Chức năng chính của router là:\nA. Kết nối network với network\nB. Chia nhỏ broadcast domain\nC. A và B đều đúng\nD. A và B đều sai\nCâu hỏi 1.207: Trong các địa chỉ sau, chọn địa chỉ không nằm cùng mạng với các địa chỉ còn lại:\nA. 203.29.100.100/255.255.255.240\nB. 203.29.100.110/255.255.255.240\nC. 203.29.103.113/255.255.255.240\nD. 203.29.100.98/255.255.255.240\nCâu hỏi 1.208: Địa chỉ nào sau đây là địa chỉ broadcast của mạng lớp B:\nA. 149.255.255.255\nB. 149.6.255.255\nC. 149.6.7.255\nD. Tất cả đều đúng",
+      "token_count": 133,
+      "embedding": null
+    },
+    {
+      "chunk_index": 64,
+      "page_number": 28,
+      "heading_path": null,
+      "content": "28\nCâu hỏi 1.209: Địa chỉ IP 172.200.25.55/255.255.0.0\nA. Thuộc lớp A\nB. Thuộc lớp C\nC. Là địa chỉ riêng\nD. Là địa chỉ broadcast\nCâu hỏi 1.210: Thuật toán chạy trên gateway router là:\nA. Inter-routing\nB. Intra-routing\nC. Cả hai đều sai\nD. Cả hai đều đúng\nCâu hỏi 1.211: Chức năng chính của Router:\nA. Đẩy các gói tin từ kết nối vào đến kết nối ra\nB. Thực hiện các giao thức/giải thuật định tuyến\nC. Cả hai chức năng A và B\nD. Không thực hiện chức năng nào ở trên\nCâu hỏi 1.212: Kết nối mạng có giá trị MTU là 1500 bytes. Kích thước gói dữ liệu lớn nhất có thể\ntruyền qua kết nối này là:\nA. 1400 bytes\nB. 1480 bytes\nC. 1500 bytes\nD. 1600 bytes\nCâu hỏi 1.213: Có địa chỉ 200.23.16.0/23, giá trị 23 là:\nA. Số bit trong phần subnet của địa chỉ\nB. Số bit trong phần hostID của địa chỉ",
+      "token_count": 195,
+      "embedding": null
+    },
+    {
+      "chunk_index": 65,
+      "page_number": 28,
+      "heading_path": null,
+      "content": "giá trị 23 là:\nA. Số bit trong phần subnet của địa chỉ\nB. Số bit trong phần hostID của địa chỉ\nC. Số bit xác định lớp A, B, C, D, E\nD. Không là giá trị nào trong các trường hợp trên\nCâu hỏi 1.214: IPv6 có không gian địa chỉ là:\nA. 32 bit\nB. 64 bit\nC. 128 bit\nD. 256 bit\nCâu hỏi 1.215: Gói tin IPv6 có bao nhiêu byte trong phần tiêu đề:\nA. 20 byte\nB. 30 byte\nC. 40 byte\nD. 50 byte\nCâu hỏi 1.216: Đâu là biểu diễn của một địa chỉ IPv6:\nA. 1080:0000:0000:0000:0008:0800:200C:417A\nB. 1080:0000:0000:0008:0800:200C:417A\nC. 1080:0000:0000:0000:0000:0008:0800:200C:417A\nD. 1080::0008:0800:200C::417A",
+      "token_count": 148,
+      "embedding": null
+    },
+    {
+      "chunk_index": 66,
+      "page_number": 29,
+      "heading_path": null,
+      "content": "29\nCâu hỏi 1.217: Đâu là biểu diễn dạng rút gọn của địa chỉ IPv6:\n2001:0F68:0000:0000:0000:0000:1986:69AF\nA. 2001:F68:0:0:0:0:1986:69AF\nB. 2001:F68::1986:69AF\nC. Cả hai biểu diễn trên đều đúng\nD. Cả hai biểu diễn trên đều sai\nPHẦN 6. TẦNG LIÊN KẾT DỮ LIỆU VÀ TẦNG VẬT LÝ\nCâu hỏi 1.218: Frame là dữ liệu ở tầng:\nA. Physical\nB. Network\nC. Data Link\nD. Transport\nCâu hỏi 1.219: Kiểm soát lỗi và kiểm soát luồng dữ liệu được thực hiện bởi:\nA. Tầng mạng\nB. Tầng liên kết dữ liệu\nC. Tầng vật lý\nD. Tầng phiên\nCâu hỏi 1.220: Giao thức nào dùng để chuyển đổi từ địa chỉ IP sang địa chỉ vật lý MAC:\nA. ARP\nB. RARP\nC. ICMP\nD. TCP\nCâu hỏi 1.221: Tiến trình cho phép host tự động lấy địa chỉ IP cho nó từ server khi kết nối vào\nmạng:",
+      "token_count": 181,
+      "embedding": null
+    },
+    {
+      "chunk_index": 67,
+      "page_number": 29,
+      "heading_path": null,
+      "content": "hỏi 1.221: Tiến trình cho phép host tự động lấy địa chỉ IP cho nó từ server khi kết nối vào\nmạng:\nA. Host broadcasts thông điệp \"DHCP discover\" --> DHCP server đáp ứng với \"DHCP offer\"\n--> host gửi thông điệp \"DHCP request\" --> DHCP server gửi \"DHCP ack\"\nB. Host gửi thông điệp \"DHCP request\" --> DHCP server gửi \"DHCP ack\" --> host\nbroadcasts thông điệp \"DHCP discover\" --> DHCP server đáp ứng với \"DHCP offer\"\nC. Host broadcasts thông điệp \"DHCP discover\"--> DHCP server gửi \"DHCP ack\" --> host\ngửi thông điệp \"DHCP request\" --> DHCP server đáp ứng với \"DHCP offer\"\nD. Host gửi thông điệp \"DHCP request\" --> DHCP server đáp ứng với \"DHCP offer\" -->\nhost broadcasts thông điệp \"DHCP discover\" --> DHCP server gửi \"DHCP ack\"",
+      "token_count": 181,
+      "embedding": null
+    },
+    {
+      "chunk_index": 68,
+      "page_number": 29,
+      "heading_path": null,
+      "content": "ứng với \"DHCP offer\" -->\nhost broadcasts thông điệp \"DHCP discover\" --> DHCP server gửi \"DHCP ack\"\nCâu hỏi 1.222: CSMA/CD là phương pháp truy nhập ngẫu nhiên sử dụng cho mạng có cấu trúc\nhình:\nA. Sao (STAR)\nB. BUS\nC. Vòng (RING)\nD. Lai ghép BUS-STAR\nCâu hỏi 1.223: CSMA/CD là viết tắt của:\nA. Collision Sense Multiple Access/ Collision Detection\nB. Carrier Sense Multiple Access/ Collision Deterence\nC. Carrier Sense Multiple Access/ Collision Detection\nD. Collision Sense Multiple Access/ Carrier Detection",
+      "token_count": 127,
+      "embedding": null
+    },
+    {
+      "chunk_index": 69,
+      "page_number": 30,
+      "heading_path": null,
+      "content": "30\nCâu hỏi 1.224: Ba byte đầu tiên của địa chỉ MAC cho biết thông tin gì:\nA. Tên nhà sản xuất card mạng (NIC)\nB. Vùng địa lý của card mạng\nC. Số hiệu phiên bản của card mạng\nD. Tất cả các câu trên đều sai\nCâu hỏi 1.225: Trang thiết bị mạng nào dùng để nối các mạng và kiểm soát được broadcast:\nA. Ethernet switch\nB. Bridge\nC. Router\nD. Hub\nCâu hỏi 1.226: Địa chỉ nào dưới đây là địa chỉ tầng 2 (địa chỉ MAC):\nA. 192.201.63.251\nB. 0000.1234.FEG\nC. 19-22-01-63-25\nD. 00-00-12-34-FE-AA\nCâu hỏi 1.227: CSMA/CD là kiểu truy cập nào trong các kiểu sau đây:\nA. Phân chia kênh truyền (channel partitioning)\nB. Truy cập ngẫu nhiên (random access)\nC. Lần lượt (taking turn)\nD. Tất cả đều sai\nCâu hỏi 1.228: Phương pháp truy nhập nào dưới đây lắng nghe lưu thông mạng trên đường truyền\ntrước khi truyền dữ liệu:",
+      "token_count": 200,
+      "embedding": null
+    },
+    {
+      "chunk_index": 70,
+      "page_number": 30,
+      "heading_path": null,
+      "content": "pháp truy nhập nào dưới đây lắng nghe lưu thông mạng trên đường truyền\ntrước khi truyền dữ liệu:\nA. CSMA/CD\nB. CSMA/CA\nC. Token RING\nD. Token BUS\nCâu hỏi 1.229: Chuẩn nào dưới đây đặc tả về chuẩn kiến trúc mạng cục bộ cho Ethernet, bao gồm\ncác chuẩn tầng vật lý và tầng con MAC:\nA. IEEE802.2\nB. IEEE802.3\nC. Token Bus\nD. Token Ring\nCâu hỏi 1.230: Địa chỉ vật lý (MAC Address) nào sau đây là không đúng:\nA. 00-2A-43-16-23-A8\nB. 00-2A-43-3E-33-A0\nC. 00-4G-43-26-36-0D\nD. 00-C0-9F-C3-27-F6\nCâu hỏi 1.231: Thiết bị Hub cho phép:\nA. Kéo dài 1 nhánh LAN thông qua việc khuyếch đại tín hiệu truyền đến nó\nB. Ngăn không cho các packet thuộc loại Broadcast đi qua nó\nC. Giúp định tuyến cho các packet\nD. Kết nối nhiều máy tính lại với nhau để tạo thành một nhánh LAN (segment)",
+      "token_count": 192,
+      "embedding": null
+    },
+    {
+      "chunk_index": 71,
+      "page_number": 31,
+      "heading_path": null,
+      "content": "31\nCâu hỏi 1.232: Máy tính A và Z có địa chỉ trên 2 SUBNET khác nhau. Điều gì xảy ra khi máy tính\nA gửi broadcasts (ARP request) đi tìm địa chỉ MAC của máy tính Z:\nA. Không có trả lời (no response)\nB. Router sẽ trả lời với địa chỉ MAC của Z\nC. Router sẽ trả lời với địa chỉ MAC của mình\nD. Router sẽ gửi tiếp yêu cầu (ARP request) tới subnet của Z và lúc đó Z có thể trả lời A\nCâu hỏi 1.233: Điều gì xảy ra khi máy tính A gửi broadcasts (ARP request) đi tìm địa chỉ MAC\ncủa máy tính B trên cùng một mạng:\nA. Máy chủ DNS sẽ trả lời A với địa chỉ MAC của B\nB. Tất cả các máy tính trong mạng đều nhận được yêu cầu (ARP request) và tất cả sẽ trả lời\nA với địa chỉ MAC của B\nC. Tất cả các máy tính trong mạng đều nhận được yêu cầu (ARP request) nhưng chỉ có B\nmới trả lời A với địa chỉ MAC của mình",
+      "token_count": 199,
+      "embedding": null
+    },
+    {
+      "chunk_index": 72,
+      "page_number": 31,
+      "heading_path": null,
+      "content": "mạng đều nhận được yêu cầu (ARP request) nhưng chỉ có B\nmới trả lời A với địa chỉ MAC của mình\nD. Các Router gần nhất nhận được yêu cầu (ARP request) sẽ trả lời A với địa chỉ MAC của\nB hoặc sẽ gửi tiếp yêu cầu này tới các router khác (forwards the request to another\nrouter)\nCâu hỏi 1.234: Trong mô hình OSI, việc xác định địa chỉ vật lý từ địa chỉ logic là trách nhiệm của:\nA. Tầng ứng dụng\nB. Tầng liên kết dữ liệu\nC. Tầng mạng\nD. Tầng giao vận\nCâu hỏi 1.235: Dịch vụ nào sau đây mà tầng liên kết dữ liệu phải cung cấp:\nA. Đặt gói tin tầng mạng vào các Frame\nB. Mã hoá các bit thành các tín hiệu vật lý\nC. Tạo đường truyền tin cậy\nD. Câu A và B đều đúng\nCâu hỏi 1.236: Giả sử người ta sẽ bổ sung 1 bit kiểm tra vào cuối của dòng dữ liệu gửi đi sao cho",
+      "token_count": 189,
+      "embedding": null
+    },
+    {
+      "chunk_index": 73,
+      "page_number": 31,
+      "heading_path": null,
+      "content": "hỏi 1.236: Giả sử người ta sẽ bổ sung 1 bit kiểm tra vào cuối của dòng dữ liệu gửi đi sao cho\ntổng số bit 1 trong chuỗi mới là một số lẻ. Bên nhận nhận được chuỗi 1000101010001 thì:\nA. Chuỗi nhận được bị lỗi\nB. Chuỗi nhận được đúng hoàn toàn\nC. Có thể phát hiện và sửa được lỗi trong chuỗi bit này\nD. Không xác định lỗi trong chuỗi nhận được\nCâu hỏi 1.237: Switch là thiết bị hoạt động ở tầng:\nA. Vật lý\nB. Liên kết dữ liệu\nC. Mạng\nD. Vận chuyển\nCâu hỏi 1.238: Công nghệ Ethernet sử dụng phương pháp truy nhập đường truyền nào sau đây:\nA. CSMA\nB. ALOHA\nC. CSMA/CD\nD. TDMA",
+      "token_count": 143,
+      "embedding": null
+    },
+    {
+      "chunk_index": 74,
+      "page_number": 32,
+      "heading_path": null,
+      "content": "32\nCâu hỏi 1.239: Phát biểu nào sau đây là đúng nhất cho Switch:\nA. Sử dụng địa chỉ vật lý và hoạt động tại tầng Physical của mô hình OSI\nB. Sử dụng địa chỉ vật lý và hoạt động tại tầng Network của mô hình OSI\nC. Sử dụng địa chỉ vật lý và hoạt động tại tầng DataLink của mô hình OSI\nD. Sử dụng địa chỉ IP và hoạt động tại tầng Network của mô hình OSI\nCâu hỏi 1.240: Điều gì sẽ xảy ra với dữ liệu khi có xung đột (collision) trong quá trình truyền dữ\nliệu:\nA. Hub/Switch sẽ gửi lại dữ liệu\nB. Dữ liệu sẽ bị phá hỏng\nC. Dữ liệu sẽ được khôi phục lại tại máy nhận\nD. Cả A và C đúng\nCâu hỏi 1.241: Công nghệ LAN nào sử dụng kỹ thuật CSMA/CD:\nA. Token Ring\nB. Ethernet\nC. FDDI\nD. Tất cả các câu trên\nCâu hỏi 1.242: Trang thiết bị mạng nào sau đây làm giảm bớt sự xung đột (collisions):\nA. Hub\nB. NIC",
+      "token_count": 199,
+      "embedding": null
+    },
+    {
+      "chunk_index": 75,
+      "page_number": 32,
+      "heading_path": null,
+      "content": "hỏi 1.242: Trang thiết bị mạng nào sau đây làm giảm bớt sự xung đột (collisions):\nA. Hub\nB. NIC\nC. Switch\nD. Transceiver\nCâu hỏi 1.243: Để hạn chế sự đụng độ (collision) của các gói tin trên mạng, người ta chia mạng\nthành các mạng nhỏ hơn và nối kết chúng lại bằng các thiết bị:\nA. Repeater\nB. Hub\nC. Switch\nD. Card mạng (NIC)\nCâu hỏi 1.244: Chuỗi số \"00-08-ac-41-5d-9f\" có thể là:\nA. Địa chỉ IP\nB. Địa chỉ port\nC. Địa chỉ MAC\nD. Tất cả đều sai\nCâu hỏi 1.245: Địa chỉ nào được Switch sử dụng khi quyết định gửi data sang cổng (port) nào:\nA. Source MAC address\nB. Destination MAC address\nC. Network address\nD. Subnetwork address\nCâu hỏi 1.246: Dịch vụ nào sau đây mà tầng liên kết dữ liệu phải cung cấp:\nA. Đặt gói tin tầng mạng vào các Frame\nB. Định tuyến\nC. Mã hoá các bit thành các tín hiệu vật lý",
+      "token_count": 200,
+      "embedding": null
+    },
+    {
+      "chunk_index": 76,
+      "page_number": 32,
+      "heading_path": null,
+      "content": "Đặt gói tin tầng mạng vào các Frame\nB. Định tuyến\nC. Mã hoá các bit thành các tín hiệu vật lý\nD. Tạo đường truyền tin cậy",
+      "token_count": 31,
+      "embedding": null
+    },
+    {
+      "chunk_index": 77,
+      "page_number": 33,
+      "heading_path": null,
+      "content": "33\nCâu hỏi 1.247: Giả sử có một Hệ thống 2 LAN segment được nối với nhau qua một router là máy\ntính. Máy tính đóng vai trò Router có bao nhiêu card mạng:\nA. 1\nB. 2\nC. 3\nD. 4\nCâu hỏi 1.248: Chọn định nghĩa đúng về địa chỉ MAC:\nA. Được ghi sẵn trên card mạng (NIC)\nB. Do người quản trị mạng khai báo\nC. Câu A và B đúng\nD. Tất cả đều đúng\nCâu hỏi 1.249: Công nghệ nào sau đây có độ đài của khung dữ liệu cố định:\nA. X25\nB. Frame Relay\nC. ISDN\nD. ATM\nCâu hỏi 1.250: Độ dài của khung dữ liệu của ATM là:\nA. 53 byte\nB. 128 byte\nC. 512 byte\nD. 1500 byte\nCâu hỏi 1.251: ATM có tốc độ trao đổi thông tin từ:\nA. 2 Mbps đến 8 Mbps\nB. 155 Mbps đến 1 Gbps\nC. 100 Mbps đến 155 Mbps\nD. 155 Mbps đến 622 Mbps\nCâu hỏi 1.252: Chuẩn IEEE 802 chia tầng Liên kết dữ liệu của mô hình OSI thành 2 tầng con:\nA. LLC và MAC",
+      "token_count": 200,
+      "embedding": null
+    },
+    {
+      "chunk_index": 78,
+      "page_number": 33,
+      "heading_path": null,
+      "content": "1.252: Chuẩn IEEE 802 chia tầng Liên kết dữ liệu của mô hình OSI thành 2 tầng con:\nA. LLC và MAC\nB. TCP và UDP\nC. TCP và IP\nD. ARP và RARP\nCâu hỏi 1.253: Fast Ethernet còn được gọi là:\nA. 10BaseT\nB. 100BaseFX\nC. 10BaseFX\nD. 100BaseT\nCâu hỏi 1.254: Tốc độ truyền dữ liệu của topology 1000Base-FX là:\nA. 10 Mbps\nB. 100 Mbps\nC. 1000 Mbps\nD. 10 Gbps\nCâu hỏi 1.255: Kỹ thuật mạng LAN Fast Ethernet có tốc độ truyền dữ liệu cơ bản là:",
+      "token_count": 107,
+      "embedding": null
+    },
+    {
+      "chunk_index": 79,
+      "page_number": 34,
+      "heading_path": null,
+      "content": "34\nA. 10 Mbps\nB. 100 Mbps\nC. 1.000 Mbps\nD. 10.000 Mbps\nCâu hỏi 1.256: Chuẩn WLAN 802.11b/g có tốc độ truyền dữ liệu tương ứng là:\nA. 11/100 Mbps\nB. 11/54 Mbps\nC. 11/108 Mbps\nD. 2/54 Mbps\nCâu hỏi 1.257: Tần số hoạt động của chuẩn WLAN 802.11g là:\nA. 5 Ghz\nB. 2,3 Ghz\nC. 2,4 Ghz\nD. 2,5 Ghz\nCâu hỏi 1.258: Đường truyền tín hiệu tương tự, đường truyền âm thoại chuẩn được sử dụng trong\ncác cuộc giao tiếp qua điện thoại gọi là đường truyền:\nA. Quay số\nB. Tín hiệu số trực tiếp\nC. Any-to-any\nD. Chuyên dụng (thuê bao)\nCâu hỏi 1.259: Chức năng của Proxy là gì:\nA. Là máy đại diện cho một nhóm máy đi thực hiện một dịch vụ máy khách (client service)\nnào đó\nB. Là một thiết bị thống kê lưu lượng mạng\nC. Tất cả đều đúng\nD. Tất cả đều sai\nCâu hỏi 1.260: Trình điều khiển (driver) là:\nA. Phần cứng\nB. Phần mềm",
+      "token_count": 200,
+      "embedding": null
+    },
+    {
+      "chunk_index": 80,
+      "page_number": 34,
+      "heading_path": null,
+      "content": "cả đều đúng\nD. Tất cả đều sai\nCâu hỏi 1.260: Trình điều khiển (driver) là:\nA. Phần cứng\nB. Phần mềm\nC. Thiết bị ngoại vi\nD. Card\nCâu hỏi 1.261: Giao thức nào trong các giao thức sau dùng trong mô hình mạng WAN:\nA. TCP/IP\nB. NetBEUI\nC. DLC\nD. Tất cả phương án trên\nCâu hỏi 1.262: Giao thức nào trong các giao thức sau dùng trong mô hình mạng LAN:\nA. TCP/IP\nB. IPX/SPX\nC. NetBEUI\nD. Tất cả\nPHẦN 7. AN TOÀN VÀ BẢO MẬT MẠNG",
+      "token_count": 105,
+      "embedding": null
+    },
+    {
+      "chunk_index": 81,
+      "page_number": 35,
+      "heading_path": null,
+      "content": "35\nCâu hỏi 1.263: Bảo vệ các tài nguyên thông tin trên mạng là cần thiết và cấp bách, vì:\nA. Các máy tính được nối thành mạng\nB. Nhiều người sử dụng và phân tán về mặt vật lý\nC. Bảo vệ các máy chủ\nD. Chống nghe trộm thông tin.\nCâu hỏi 1.264: An toàn mạng theo nghĩa là bảo vệ và đảm bảo an toàn:\nA. Phần mềm trên mạng\nB. Tài nguyên của mạng\nC. Phần cứng của mạng\nD. Kho dữ liệu\nCâu hỏi 1.265: Vi phạm an toàn thông tin hiểu theo nghĩa:\nA. Can thiệp vào các hoạt động của mạng\nB. Can thiệp vào các hoạt động của người sử dụng\nC. Nội dung thông tin và luồng thông tin thay đổi\nD. Từ chối dịch vụ\nCâu hỏi 1.266: Mật mã là quá trình chuyển đối thông tin từ bản rõ sang:\nA. Dạng mã hóa\nB. Dạng từ chối dịch vụ\nC. Phủ nhận\nD. Không được quyền truy xuất",
+      "token_count": 187,
+      "embedding": null
+    },
+    {
+      "chunk_index": 82,
+      "page_number": 35,
+      "heading_path": null,
+      "content": "từ bản rõ sang:\nA. Dạng mã hóa\nB. Dạng từ chối dịch vụ\nC. Phủ nhận\nD. Không được quyền truy xuất\nCâu hỏi 1.267: Firewall là một hệ thống kiểm soát, ngăn chặn:\nA. Đột nhập bất hợp pháp từ bên ngoài vào hệ thống\nB. Sử dụng tài nguyên của mạng\nC. Quyền truy xuất thông tin\nD. Gián điệp\nCâu hỏi 1.268: Một bộ lọc packet (cài đặt trên firewall) có thể:\nA. Chỉ các máy tính phía trong mới có khả năng khởi tạo các kết nối TCP ra các máy tính ở\nbên ngoài mạng\nB. Cho phép FTP client ở bên trong có thể truy cập tới FTP server bên ngoài mà máy tính\nbên trong không bị hack\nC. Cho phép FTP client ở bên ngoài có thể truy cập tới FTP server bên trong mà máy tính\nbên trong không bị hack\nD. Tất cả đều đúng\nCâu hỏi 1.269: Chứng thực là:\nA. Người gửi mã hóa thông điệp, người nhận giải mã thông điệp",
+      "token_count": 197,
+      "embedding": null
+    },
+    {
+      "chunk_index": 83,
+      "page_number": 35,
+      "heading_path": null,
+      "content": "đúng\nCâu hỏi 1.269: Chứng thực là:\nA. Người gửi mã hóa thông điệp, người nhận giải mã thông điệp\nB. Người gửi và người nhận xác định là nhận ra nhau\nC. Người gửi và người nhận muốn đảm bảo thông điệp không bị thay đổi\nD. Các dịch vụ phải có khả năng truy nhập và sẵn sàng với người dùng\nCâu hỏi 1.270: Sự toàn vẹn thông điệp là:\nA. Người gửi mã hóa thông điệp, người nhận giải mã thông điệp\nB. Người gửi và người nhận xác định là nhận ra nhau\nC. Người gửi và người nhận muốn đảm bảo thông điệp không bị thay đổi",
+      "token_count": 128,
+      "embedding": null
+    },
+    {
+      "chunk_index": 84,
+      "page_number": 36,
+      "heading_path": null,
+      "content": "36\nD. Các dịch vụ phải có khả năng truy nhập và sẵn sàng với người dùng\nCâu hỏi 1.271: DES (Data Encryption Standard) được sử dụng trong:\nA. Mã hóa khóa đối xứng\nB. Mã hóa khóa công khai\nC. Cả mã hóa khóa đối xứng và mã hóa khóa công khai\nD. Tất cả các phương án trên đều sai\nCâu hỏi 1.272: Giải thuật RSA được sử dụng trong:\nA. Mã hóa khóa đối xứng\nB. Mã hóa khóa công khai\nC. Cả mã hóa khóa đối xứng và mã hóa khóa công khai\nD. Tất cả các phương án trên đều sai\nPHẦN 8. CÁC CÔNG CỤ MẠNG (LIÊN QUAN ĐẾN PHẦN THỰC HÀNH MÔN HỌC)\nCâu hỏi 1.273: Sử dụng lệnh IPconfig khi muốn:\nA. Xác định đường đi của các gói tin từ nguồn đến đích\nB. Biết trạng thái cấu hình TCP/IP của máy tính (cấu hình về các card mạng)\nC. Phân tích gói tin nhằm giải quyết một vấn đề cụ thể của mạng\nD. Kiểm tra lỗi mạng",
+      "token_count": 198,
+      "embedding": null
+    },
+    {
+      "chunk_index": 85,
+      "page_number": 36,
+      "heading_path": null,
+      "content": "các card mạng)\nC. Phân tích gói tin nhằm giải quyết một vấn đề cụ thể của mạng\nD. Kiểm tra lỗi mạng\nCâu hỏi 1.274: Lệnh Tracert dùng để:\nA. Xác định đường đi của các gói tin từ nguồn đến đích (qua các nút mạng nào)\nB. Biết trạng thái cấu hình TCP/IP của máy tính (cấu hình về các card mạng)\nC. Phân tích gói tin nhằm giải quyết một vấn đề cụ thể của mạng\nD. Kiểm tra lỗi mạng\nCâu hỏi 1.275: Lệnh Netstat dùng để:\nA. Biết trạng thái cấu hình TCP/IP của máy tính (cấu hình về các card mạng)\nB. Phân tích gói tin nhằm giải quyết một vấn đề cụ thể của mạng\nC. Xác định đường đi của các gói tin từ nguồn đến đích\nD. Liệt kê tất cả các kết nối vào ra máy tính\nCâu hỏi 1.276: Trong cú pháp lệnh telnet ip/host port bao gồm các tham số:",
+      "token_count": 182,
+      "embedding": null
+    },
+    {
+      "chunk_index": 86,
+      "page_number": 36,
+      "heading_path": null,
+      "content": "kết nối vào ra máy tính\nCâu hỏi 1.276: Trong cú pháp lệnh telnet ip/host port bao gồm các tham số:\nA. ip là địa chỉ IP của thiết bị nguồn, host là tên thiết bị đầu cuối, port là cổng giao tiếp với\nthiết bị đầu cuối\nB. ip là địa chỉ IP của thiết bị đầu cuối, host là tên thiết bị đầu cuối, port là cổng để giao\ntiếp với thiết bị đầu cuối\nC. ip là địa chỉ IP của thiết bị nguồn, host là tên thiết bị nguồn, port là cổng nguồn\nD. ip là địa chỉ IP của thiết bị nguồn, host là tên thiết bị đầu cuối, port là cổng nguồn\nCâu hỏi 1.277: Wireshark là một công cụ để:\nA. Cho biết trạng thái cấu hình của mạng\nB. Xác định đường đi của các gói tin từ nguồn đến đích\nC. Phân tích gói tin nhằm giải quyết một vấn đề cụ thể của mạng\nD. Truy nhập từ xa\nCâu hỏi 1.278: Lệnh nào sẽ hiển thị kết quả dưới đây:",
+      "token_count": 198,
+      "embedding": null
+    },
+    {
+      "chunk_index": 87,
+      "page_number": 36,
+      "heading_path": null,
+      "content": "một vấn đề cụ thể của mạng\nD. Truy nhập từ xa\nCâu hỏi 1.278: Lệnh nào sẽ hiển thị kết quả dưới đây:\nReply from 74.125.128.102: byte=32 time=50ms TTL=45",
+      "token_count": 38,
+      "embedding": null
+    },
+    {
+      "chunk_index": 88,
+      "page_number": 37,
+      "heading_path": null,
+      "content": "37\nReply from 74.125.128.102: byte=32 time=51ms TTL=45\nReply from 74.125.128.102: byte=32 time=56ms TTL=45\nReply from 74.125.128.102: byte=32 time=52ms TTL=45\nPackets: Sent = 4, Received = 4, Lost = 0 <0% lost>\nApproximate round trip times in milli-seconds:\nMinimum = 50ms, Maximum = 56ms, Average = 52ms\nA. Ping\nB. Tracert\nC. Telnet\nD. Ipconfig\nCâu hỏi 1.279: Lệnh nào sẽ hiển thị kết quả dưới đây:\nProto Local Address Foreign Address State\nTCP 0.0.0.0:7 nam-PC:0 LISTENING\nTCP 0.0.0.0:9 nam-PC:0 LISTENING\nTCP 0.0.0.0:13 nam-PC:0 LISTENING\nTCP 0.0.0.0:17 nam-PC:0 LISTENING\nA. Ping\nB. Tracert\nC. Netstat\nD. Ipconfig\nCâu hỏi 1.280: Công cụ nào sẽ hiển thị các thông tin như dưới đây:\nA. Ping\nB. Tracert\nC. Netstat\nD. Wireshark\nCâu hỏi 1.281: Lệnh nào sẽ hiển thị kết quả dưới đây:\nA. Ping\nB. Ping –a",
+      "token_count": 200,
+      "embedding": null
+    },
+    {
+      "chunk_index": 89,
+      "page_number": 37,
+      "heading_path": null,
+      "content": "Netstat\nD. Wireshark\nCâu hỏi 1.281: Lệnh nào sẽ hiển thị kết quả dưới đây:\nA. Ping\nB. Ping –a\nC. Tracert\nD. Netstat\nCâu hỏi 1.282: Lệnh nào sau đây cho biết địa chỉ IP của máy tính:\nA. IP",
+      "token_count": 47,
+      "embedding": null
+    },
+    {
+      "chunk_index": 90,
+      "page_number": 38,
+      "heading_path": null,
+      "content": "38\nB. IPCONFIG\nC. TCP_IP\nD. FTP\nCâu hỏi 1.283: Lệnh PING dùng để:\nA. Kiểm tra các máy tính có đĩa cứng hay không\nB. Kiểm tra các máy tính trong mạng có liên thông không\nC. Kiểm tra các máy tính có hoạt động tốt hay không\nD. Kiểm tra các máy tính có truy cập vào Internet không\nCâu hỏi 1.284: Lệnh nào dưới đây được dùng để xác định đường truyền (trong hệ điều hành\nWindows):\nA. Nslookup\nB. ipconfig\nC. Route\nD. Tracert\nCâu hỏi 1.285: Tiện ích TCP/IP nào dùng để kiểm tra sự kết nối mạng:\nA. Route\nB. ARP\nC. Ping\nD. Netstat\nCâu hỏi 1.286: Những khẳng định nào sau đây là đúng khi nói về các mô hình kết nối ADSL:\nA. Mô hình PPPoA (Point to Point over ATM)\nB. Mô hình PPPoE (Point to Point over Ethernet) RFC 2516\nC. Mô hình IP over ATM (RFC 1483R)\nD. Tất cả đều đúng",
+      "token_count": 192,
+      "embedding": null
+    },
+    {
+      "chunk_index": 91,
+      "page_number": 38,
+      "heading_path": null,
+      "content": "PPPoE (Point to Point over Ethernet) RFC 2516\nC. Mô hình IP over ATM (RFC 1483R)\nD. Tất cả đều đúng\nCâu hỏi 1.287: Công nghệ ADSL là công nghệ đường dây thuê bao số truy nhập:\nA. Không đối xứng\nB. Ngẫu nhiên\nC. Tuần tự\nD. Đối xứng\nCâu hỏi 1.288: Khi quên mật khẩu của ADSL Router, làm cách nào để khôi phục mật khẩu mặc\nđịnh:\nA. Tra cứu trong cuốn hướng dẫn sử dụng của nhà cung cấp\nB. Cấp điện cho ADSL Router và ấn giữ nút Reset trong một khoảng thời gian nhất định\nC. Dùng software để dò Username và Password\nD. Không thể khôi phục mật khẩu mặc định\nCâu hỏi 1.289: Thực hiện cấu hình ADSL Router để kết nối Internet, những thông số cơ bản cần\nthiết lập là:\nA. VCI/VPI, LAN IP Address, Tài khoản kết nối đến nhà cung cấp dịch vụ (user,\npassword)\nB. DHCP Service\nC. Câu a và b đúng",
+      "token_count": 196,
+      "embedding": null
+    },
+    {
+      "chunk_index": 92,
+      "page_number": 38,
+      "heading_path": null,
+      "content": "Tài khoản kết nối đến nhà cung cấp dịch vụ (user,\npassword)\nB. DHCP Service\nC. Câu a và b đúng\nD. Tất cả các câu trên đều sai",
+      "token_count": 32,
+      "embedding": null
+    },
+    {
+      "chunk_index": 93,
+      "page_number": 39,
+      "heading_path": null,
+      "content": "39\nCâu hỏi 1.290: Trang thiết bị mạng trung tâm dùng để kết nối các máy tính trong mạng hình sao\n(STAR):\nA. Switch/Hub\nB. Router\nC. Repeater\nD. NIC\nCâu hỏi 1.291: Chương trình Traceroute sử dụng các giao thức nào:\nA. UDP\nB. UDP và ICMP\nC. TCP và ICMP\nD. IGMP\nCâu hỏi 1.292: Thiết bị Bridge cho phép:\nA. Giúp định tuyến cho các packet\nB. Kết nối 2 mạng LAN lại với nhau đồng thời đóng vai trò như một bộ lọc (filter): chỉ cho\nphép các packet, mà địa chỉ đích nằm ngoài nhánh LAN mà packet xuất phát, đi qua.\nC. Tăng cường tín hiệu điện để mở rộng đoạn mạng\nD. Cả A, B, C đều đúng\nCâu hỏi 1.293: Modem dùng để:\nA. Giao tiếp với mạng\nB. Truyền dữ liệu đi xa\nC. Truyền dữ liệu trong mạng LAN\nD. A và B đều đúng\nCâu hỏi 1.294: Bạn đang sử dụng FTP trong Command Promt, bạn muốn tạo một thư mục mang",
+      "token_count": 199,
+      "embedding": null
+    },
+    {
+      "chunk_index": 94,
+      "page_number": 39,
+      "heading_path": null,
+      "content": "B đều đúng\nCâu hỏi 1.294: Bạn đang sử dụng FTP trong Command Promt, bạn muốn tạo một thư mục mang\ntên \"Test\" trên máy cục bộ của bạn (bạn vẫn không thoát khỏi FTP). Bạn sẽ sử dụng lệnh gì:\nA. #md test\nB. !md test\nC. Md Test\nD. Mkdir test\nCâu hỏi 1.295: Trong các cơ chế sau đây, cơ chế nào được sử dụng để cài đặt Web cache:\nA. Kiểm chứng và Mã kiểm chứng 401 Authorization require\nB. Trường tiêu đề \"Last-Modified\" và \"If-Modified-Since\"\nC. Phương thức yêu cầu POST\nD. A và B\nCâu hỏi 1.296: Sợi cáp xoắn nối giữa card mạng với hub thì:\nA. Bấm thứ tự 2 đầu cáp giống nhau\nB. Đổi vị trí các sợi 1, 2 với sợi 3, 6\nC. Một đầu bấm theo chuẩn TIA/EIA T-568A, đầu kia theo chuẩn TIA/EIA T568-B\nD. Tất cả đều sai\n2. Ngân hàng câu hỏi thi dạng tự luận. Mỗi câu hỏi đều có mức độ đánh giá điểm như nhau",
+      "token_count": 199,
+      "embedding": null
+    },
+    {
+      "chunk_index": 95,
+      "page_number": 39,
+      "heading_path": null,
+      "content": "đều sai\n2. Ngân hàng câu hỏi thi dạng tự luận. Mỗi câu hỏi đều có mức độ đánh giá điểm như nhau\nlà 2 điểm.\nPHẦN 1. CÁC KHÁI NIỆM CƠ BẢN\nCâu hỏi 2.1: Trình bày khái niệm mạng máy tính và một cách phân loại mạng máy tính.",
+      "token_count": 56,
+      "embedding": null
+    },
+    {
+      "chunk_index": 96,
+      "page_number": 40,
+      "heading_path": null,
+      "content": "40\nCâu hỏi 2.2: Trình bày khái niệm mạng máy tính và kiến trúc mạng máy tính.\nCâu hỏi 2.3: Trình bày khái niệm mạng internet và các thành phần của mạng internet. Kể tên các\nchuẩn của mạng Internet.\nCâu hỏi 2.4: Trình bày khái niệm mạng internet và các dịch vụ truyền tin trên mạng internet.\nCâu hỏi 2.5: So sánh giữa hai kỹ thuật chuyển mạch kênh và chuyển mạch gói.\nCâu hỏi 2.6: Trình bày kiến trúc mạng internet và các nhà cung cấp dịch vụ internet (ISP – Internet\nService Provider).\nCâu hỏi 2.7: Nêu khái niệm trễ và mất mát trong các mạng chuyển mạch gói. Trình bày các nguyên\nnhân dẫn đến việc trễ trong quá trình truyền tin trên mạng.\nCâu hỏi 2.8: Vẽ sơ đồ minh họa kiến trúc phân tầng tổng quát và trình bày nguyên lý phân tầng khi\nthiết kế mạng máy tính.",
+      "token_count": 191,
+      "embedding": null
+    },
+    {
+      "chunk_index": 97,
+      "page_number": 40,
+      "heading_path": null,
+      "content": "minh họa kiến trúc phân tầng tổng quát và trình bày nguyên lý phân tầng khi\nthiết kế mạng máy tính.\nCâu hỏi 2.9: Trình bày tóm tắt chức năng của các tầng trong mô hình tham chiếu OSI.\nCâu hỏi 2.10: Vẽ sơ đồ minh họa và giải thích mối quan hệ giữa các đơn vị dữ liệu ở các tầng kề\nnhau trong mô hình OSI.\nCâu hỏi 2.11: Vẽ sơ đồ và mô tả quá trình đóng gói để vận chuyển dữ liệu từ hệ thống A sang hệ\nthống B trong mô hình mạng Internet. Nêu tên các loại gói tin tương ứng với từng tầng.\nCâu hỏi 2.12: Trình bày tóm tắt chức năng của các tầng trong mô hình TCP/IP và kể tên một số giao\nthức tương ứng với từng tầng trong mô hình này.\nPHẦN 2. TẦNG ỨNG DỤNG\nCâu hỏi 2.13: Trình bày các kiến trúc của ứng dụng: client/server và peer-to-peer. Lấy ví dụ ứng\ndụng mạng tương ứng với mỗi loại kiến trúc này.",
+      "token_count": 200,
+      "embedding": null
+    },
+    {
+      "chunk_index": 98,
+      "page_number": 40,
+      "heading_path": null,
+      "content": "dụng: client/server và peer-to-peer. Lấy ví dụ ứng\ndụng mạng tương ứng với mỗi loại kiến trúc này.\nCâu hỏi 2.14: Trình bày các dịch vụ vận chuyển mà một ứng dụng cần và yêu cầu về các dịch vụ\nnày đối với một số ứng dụng phổ biến như truyền file, thư điện tử, web, audio/video thời gian\nthực, tin nhắn nhanh, trò chơi tương tác.\nCâu hỏi 2.15: Trình bày 2 ứng dụng trên mạng máy tính đã học trong chương trình: nêu tên gọi, mục\nđích, giao thức sử dụng, cơ chế hoạt động.\nCâu hỏi 2.16: Trình bày 2 ứng dụng mạng: Web và DNS. Nêu mục đích của ứng dụng, giao thức sử\ndụng (cả tầng ứng dụng và tầng giao vận) và cơ chế hoạt động của ứng dụng.\nCâu hỏi 2.17: Trình bày 2 ứng dụng mạng: Thư điện tử (email) và chia sẻ file P2P. Nêu mục đích",
+      "token_count": 183,
+      "embedding": null
+    },
+    {
+      "chunk_index": 99,
+      "page_number": 40,
+      "heading_path": null,
+      "content": "hỏi 2.17: Trình bày 2 ứng dụng mạng: Thư điện tử (email) và chia sẻ file P2P. Nêu mục đích\ncủa ứng dụng, giao thức sử dụng (cả tầng ứng dụng và tầng giao vận) và cơ chế hoạt động của\nứng dụng.\nCâu hỏi 2.18: Lấy một ví dụ và viết chương trình ứng dụng lập trình socket với TCP.\nCâu hỏi 2.19: Lấy một ví dụ và viết chương trình ứng dụng lập trình socket với UDP.\nPHẦN 3. TẦNG GIAO VẬN\nCâu hỏi 2.20: Trình bày tóm tắt các dịch vụ mà tầng giao vận cung cấp.\nCâu hỏi 2.21: Vẽ sơ đồ và trình bày việc ghép kênh và phân kênh trong quá trình vận chuyển các\nđoạn dữ liệu.\nCâu hỏi 2.22: So sánh về chức năng, phương thức hoạt động và ưu nhược điểm của hai giao thức\nTCP và UDP. Cho một số ví dụ ứng dụng trên mạng Internet sử dụng các giao thức này ở tầng\nGiao vận.",
+      "token_count": 189,
+      "embedding": null
+    },
+    {
+      "chunk_index": 100,
+      "page_number": 41,
+      "heading_path": null,
+      "content": "41\nCâu hỏi 2.23: Trình bày khuôn dạng của TCP segment, nêu ý nghĩa của các tham số.\nCâu hỏi 2.24: Trình bày khuôn dạng của UDP segment, nêu ý nghĩa của các tham số.\nCâu hỏi 2.25: Vẽ sơ đồ mô tả và trình bày nguyên lý của việc truyền dữ liệu tin cậy.\nCâu hỏi 2.26: Trình bày cơ chế hoạt động của giao thức truyền tin cậy (rdt – realiable data transfer\nprotocol), từ phiên bản rdt1.0, rdt2.0, rdt2.2 đến rdt3.0.\nCâu hỏi 2.27: Vẽ sơ đồ và giải thích các tình huống phải truyền lại khi thực hiện truyền dữ liệu tin\ncậy sử dụng giao thức TCP trong hai trường hợp: mất gói tin báo nhận ACK và bị timeout sớm.\nCâu hỏi 2.28: Trình bày phương pháp điều khiển luồng dữ liệu của giao thức TCP.\nCâu hỏi 2.29: Trình bày phương pháp quản lý kết nối của giao thức TCP.",
+      "token_count": 189,
+      "embedding": null
+    },
+    {
+      "chunk_index": 101,
+      "page_number": 41,
+      "heading_path": null,
+      "content": "dữ liệu của giao thức TCP.\nCâu hỏi 2.29: Trình bày phương pháp quản lý kết nối của giao thức TCP.\nCâu hỏi 2.30: Trình bày phương pháp điều khiển tắc nghẽn của giao thức TCP.\nPHẦN 4. TẦNG MẠNG\nCâu hỏi 2.31: Trình bày tóm tắt các chức năng chính của tầng mạng.\nCâu hỏi 2.32: Trình bày khái niệm kênh ảo và cách xây dựng một kết nối ảo. Vẽ sơ đồ thể hiện việc\ncác giao thức trao đổi tín hiệu để thiết lập một mạch ảo truyền dữ liệu trên mạng và giải thích.\nCâu hỏi 2.33: Trình bày khái niệm mạng chuyển mạch gói. Vẽ sơ đồ và giải thích cơ chế hoạt động\ncủa các mạng chuyển mạch gói.\nCâu hỏi 2.34: Trình bày các chức năng chính của một router và cách phân loại router.\nCâu hỏi 2.35: Vẽ sơ đồ và trình bày kiến trúc tổng quan của một router. Dữ liệu đầu vào và đầu ra\nrouter được xử lý như thế nào?",
+      "token_count": 199,
+      "embedding": null
+    },
+    {
+      "chunk_index": 102,
+      "page_number": 41,
+      "heading_path": null,
+      "content": "bày kiến trúc tổng quan của một router. Dữ liệu đầu vào và đầu ra\nrouter được xử lý như thế nào?\nCâu hỏi 2.36: Trình bày khuôn dạng của IP datagram, nêu ý nghĩa của các tham số.\nCâu hỏi 2.37: Vẽ sơ đồ và mô tả việc phân mảnh và tổng hợp các gói tin IP trong quá trình truyền\ndữ liệu trên mạng internet. Cho một ví dụ cụ thể.\nCâu hỏi 2.38: Cho một ví dụ về địa chỉ IPv4 và giải thích. Trình bày phân lớp địa chỉ trong IPv4.\nCâu hỏi 2.39: Trình bày chức năng và cơ chế hoạt động của NAT (Network Address Translation).\nCâu hỏi 2.40: Trình bày chức năng và cơ chế hoạt động của ICMP (Internet Control Message\nProtocol).\nCâu hỏi 2.41: IPv6 có những khác biệt gì so với IPv4? Cho một ví dụ địa chỉ IPv6 và giải thích.",
+      "token_count": 178,
+      "embedding": null
+    },
+    {
+      "chunk_index": 103,
+      "page_number": 41,
+      "heading_path": null,
+      "content": "hỏi 2.41: IPv6 có những khác biệt gì so với IPv4? Cho một ví dụ địa chỉ IPv6 và giải thích.\nCâu hỏi 2.42: Trình bày giải thuật định tuyến trạng thái kết nối (Link State). Đặt điểm cơ bản của\ngiao thức định tuyến OSPF.\nCâu hỏi 2.43: Trình bày giải thuật định tuyến Vector khoảng cách (Distance Vector). Đặt điểm cơ\nbản của giao thức định tuyến RIP\nCâu hỏi 2.44: Trình bày giải thuật định tuyến phân cấp (Hierachical Routing).\nPHẦN 5. TẦNG LIÊN KẾT DỮ LIỆU VÀ TẦNG VẬT LÝ\nCâu hỏi 2.45: Trình bày tóm tắt các dịch vụ mà tầng liên kết cung cấp.\nCâu hỏi 2.46: Vẽ sơ đồ và trình bày cơ chế phát hiện lỗi tại tầng liên kết khi truyền dữ liệu trên\nmạng.\nCâu hỏi 2.47: Phân loại các phương pháp truy nhập khi chia sẻ đường truyền chung.",
+      "token_count": 182,
+      "embedding": null
+    },
+    {
+      "chunk_index": 104,
+      "page_number": 41,
+      "heading_path": null,
+      "content": "liệu trên\nmạng.\nCâu hỏi 2.47: Phân loại các phương pháp truy nhập khi chia sẻ đường truyền chung.\nCâu hỏi 2.48: Trình bày phương pháp truy nhập đường truyền vật lý dùng kỹ thuật phân chia kênh\ntheo tần số (FDMA) và phân chia kênh theo thời gian (TDMA).",
+      "token_count": 63,
+      "embedding": null
+    },
+    {
+      "chunk_index": 105,
+      "page_number": 42,
+      "heading_path": null,
+      "content": "42\nCâu hỏi 2.49: Trình bày phương pháp truy nhập đường truyền vật lý dùng kỹ thuật chia slot ALOHA.\nCâu hỏi 2.50: Trình bày phương pháp truy nhập đường truyền vật lý dùng kỹ thuật CSMA/CD.\nCâu hỏi 2.51: Trình bày phương pháp truy nhập đường truyền vật lý dùng kỹ thuật chuyển thẻ bài\n(token).\nCâu hỏi 2.52: Trình bày chức năng và phương thức hoạt động của giao thức phân giải địa chỉ ARP.\nCâu hỏi 2.53: Mô tả kịch bản host tự động xin cấp phát địa chỉ IP thông qua DHCP khi kết nối vào\nmạng. Cho ví dụ cụ thể.\nPHẦN 6. AN TOÀN VÀ BẢO MẬT MẠNG\nCâu hỏi 2.54: Trình bày tóm tắt các mức bảo vệ an toàn thông tin trên mạng.\nCâu hỏi 2.55: Trình bày tóm tắt nguyên l ý chung của bảo mật mạng.\nCâu hỏi 2.56: Trình bày nguyên lý mã hóa khóa đối xứng và mã hóa khóa công khai.",
+      "token_count": 192,
+      "embedding": null
+    },
+    {
+      "chunk_index": 106,
+      "page_number": 42,
+      "heading_path": null,
+      "content": "của bảo mật mạng.\nCâu hỏi 2.56: Trình bày nguyên lý mã hóa khóa đối xứng và mã hóa khóa công khai.\nCâu hỏi 2.57: Trình bày khái niệm tường lửa (firewall), mục đích sử dụng tường lửa và cách\nphân loại.\nCâu hỏi 2.58: Trình bày ba loại tấn công phổ biến trên mạng internet và cách phòng chống.",
+      "token_count": 73,
+      "embedding": null
+    }
+  ],
+  "items": [],
+  "compiled_at": "2026-12-03T09:49:18.089Z",
+  "used_ai": false
+}

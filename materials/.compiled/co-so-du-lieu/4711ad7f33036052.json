@@ -1,0 +1,1191 @@
+{
+  "relative_path": "csdl-lythuyet-2-p2.items.json",
+  "title": "csdl-lythuyet-2-p2.items",
+  "source_type": "docx",
+  "content_hash": "4711ad7f33036052de2c54a119281615af38d8cebb9cb92c414a2550a3aa3176",
+  "total_pages": 1,
+  "raw_markdown": "<!-- PAGE:1 -->\n# Bộ câu hỏi biên soạn: csdl-lythuyet-2-p2.items\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->C, C->E, BE->D}`. Bao đóng `A+` là:\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->C, C->A, BD->E}`. Khóa ứng viên (khoá dự bị) của `R` là:\n- [MCQ] Cho `R(A,B,C,D)` với `F = {A->B, B->C, A->D}`. Giả sử `R` đang ở 1NF. Dạng chuẩn cao nhất của `R` là gì?\n- [MCQ] Cho `R(A,B,C,D)` với `F = {A->B, B->A, C->D}`. Tập thuộc tính nào sau đây là một khóa ứng viên của `R`?\n- [MCQ] Cho `R(A,B,C,D)`. `F1 = {A->B, B->C, C->D}` và `F2 = {A->BC, B->C, C->D}`. Khẳng định đúng là:\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->B, B->C, A->C, C->D, D->E}`. Phụ thuộc hàm nào dư thừa?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {B->C, C->D, DE->A}`. Khóa ứng viên (khoá dự bị) của `R` là:\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {ABC->D, AB->D, D->E}`. Thuộc tính nào thừa ở vế trái (có thể bỏ mà vẫn tương đương)?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {AB->C, C->D, D->E}`. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho `R(A,B,C,D,E)` và `F = {A->BC, B->C, CD->E, E->A}`. Phủ tối thiểu (canonical cover) tương đương với `F` là tập nào sau đây?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->BC, C->D, D->E}`. Phân rã nào sau đây là đúng về BCNF (lossless) và bảo toàn phụ thuộc hàm?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->BC, B->D, CE->A}`. Giả sử `R` ở 1NF. Dạng chuẩn cao nhất là:\n- [MCQ] Cho `R(A,B,C,D)`, `F = {A->B, B->C, C->A}`. Phân rã BCNF (lossless) với ít quan hệ nhất là:\n- [MCQ] Cho quan hệ `R(A,B,C,D)`, `F = {A->B, B->C, C->D}`. Dạng chuẩn cao nhất mà quan hệ đáp ứng là?\n- [MCQ] Cho quan hệ `R(A,B,C,D)`, `F = {AB->C, C->D}`. Siêu khóa nào đúng?\n- [MCQ] Cho `R(A,B,C,D,E,F)`, `F = {AB->D, D->E, E->F, AB->E}`. Phụ thuộc hàm nào dư thừa?\n- [MCQ] `R(A,B,C,D)`, `F = {A<->B (A->B, B->A), C->D}`. Khóa ứng viên là?\n- [MCQ] `R(A,B,C,D,E,F)`, `F = {AC->D, D->E, E->B, B->F}`. Bao đóng `(AC)+` là:\n- [MCQ] Cho `R(A,B,C,D,E,F)`, `F = {B->D, D->E, AE->F, C->A}`. Bao đóng `(BC)+` là:\n- [MCQ] Cho `R(A,B,C)`, `F = {A->B}`. Khóa ứng viên của `R` là:\n- [MCQ] Cho `R(A,B,C,D,E,F)`, `F = {A->B, B->C, CD->E, E->F}`. Khóa ứng viên (khoá dự bị) của `R` là:\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {AB->C, C->D, AD->E}`. Khóa ứng viên (khoá dự bị) của `R` là:\n- [MCQ] Cho `R(A,B,C,D)`, `F = {A->B, B->A, C->D, D->C}`. Giả sử `R` ở 1NF. Dạng chuẩn cao nhất là:\n- [MCQ] Cho `R(A,B,C,D)`, và hai tập phụ thuộc hàm: `F1 = {A->B, B->C, C->D}` và `F2 = {A->B, A->C, A->D}`. Khẳng định nào sau đây là đúng?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {AB->C, C->D, D->E}`. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho `R(A,B,C,D,E,F)`, `F = {A->BC, C->D, E->F}`. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {AB->C, C->D, D->A}`. Khóa ứng viên (khoá dự bị) của `R` là:\n- [MCQ] Cho quan hệ `R(A,B,C,D)`, `F = {A->B, B->C}`. Khóa là?\n- [MCQ] Cho quan hệ `R(A,B,C,D)`, `F = {A<->B, C->D}`. Dạng chuẩn cao nhất mà quan hệ đáp ứng?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {AB->CD, C->E}`. Giả sử `R` ở 1NF. Dạng chuẩn cao nhất là:\n- [MCQ] Cho `R(A,B,C,D,E,F)`, `F = {AB->D, D->E, E->B, C->F}`. Bao đóng `(AC)+` là:\n- [MCQ] Cho `R(A,B,C)`, `F = {A->B, B->C}`. Khóa ứng viên của `R` là:\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {AB->D, D->E, C->A}`. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->BC, C->D, D->E}`. Tập FD nào tương đương với `F`?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->B, B->A, AC->D, D->E}`. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho `R(A,B,C,D,E,F)`, `F = {A->BC, C->D, BD->E, E->F}`. Bao đóng `A+` là:\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->B, B->C, A->C, AC->D}`. Phụ thuộc hàm nào dư thừa?\n- [MCQ] `R(A,B,C,D,E)`, `F = {AB->D, D->E, C->A}`. FD nào suy ra được?\n- [MCQ] Cho quan hệ `R(A,B,C)`, `F = {A<->B, B->C}`. Dạng chuẩn cao nhất mà quan hệ đáp ứng là?\n- [MCQ] Cho `R(A,B,C,D,E,F)`, `F = {A->D, D->E, B->C, CE->F}`. Bao đóng `A+` là:\n- [MCQ] Cho quan hệ `R(A,B,C)` có khóa `AB`; `F` có `A->C`. Quan hệ vi phạm chuẩn nào dưới đây?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->C, C->E, BE->D}`. Bao đóng `A+` là:\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {AB->C, A->C, C->D, D->E}`. Phụ thuộc hàm nào dư thừa?\n- [MCQ] `F = {A->B, A->C}`. Tập tương đương (hợp nhất vế phải) là?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->B, BC->D, D->E}`. Khóa ứng viên (khoá dự bị) của `R` là:\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->BC, C->A, B->D}`. Bao đóng `C+` là:\n- [MCQ] Cho `R(A,B,C,D,E,F)`, `F = {AC->D, D->E, E->B, B->F}`. Bao đóng `(AC)+` là:\n- [MCQ] Cho quan hệ `R(A,B,C,D,E)` với tập phụ thuộc hàm `F = {A->BC, B->C, CD->E, E->A}`. Phụ thuộc hàm không tầm thường nào sau đây được suy ra từ `F`?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->B, B->C, AC->D, D->E}`. Bao đóng `A+` là:\n- [MCQ] Cho `R(A,B,C,D)`, `F = {A->B, C->D}`. Giả sử `R` ở 1NF. Dạng chuẩn cao nhất là:\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->BC, A->B, B->D, D->E}`. Phụ thuộc hàm nào dư thừa?\n- [MCQ] Cho `R(A,B,C,D,E,F)`, `F = {A->B, B->C, CD->E, E->F}`. Bao đóng `(AD)+` là:\n- [MCQ] `R(A,B,C,D,E,F)`, `F = {A->BC, C->D, E->F}`. FD nào suy ra được?",
+  "chunks": [
+    {
+      "chunk_index": 0,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-lythuyet-2-p2.items",
+      "content": "- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->C, C->E, BE->D}`. Bao đóng `A+` là:\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->C, C->A, BD->E}`. Khóa ứng viên (khoá dự bị) của `R` là:\n- [MCQ] Cho `R(A,B,C,D)` với `F = {A->B, B->C, A->D}`. Giả sử `R` đang ở 1NF. Dạng chuẩn cao nhất của `R` là gì?\n- [MCQ] Cho `R(A,B,C,D)` với `F = {A->B, B->A, C->D}`. Tập thuộc tính nào sau đây là một khóa ứng viên của `R`?\n- [MCQ] Cho `R(A,B,C,D)`. `F1 = {A->B, B->C, C->D}` và `F2 = {A->BC, B->C, C->D}`. Khẳng định đúng là:\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->B, B->C, A->C, C->D, D->E}`. Phụ thuộc hàm nào dư thừa?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {B->C, C->D, DE->A}`. Khóa ứng viên (khoá dự bị) của `R` là:\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {ABC->D, AB->D, D->E}`. Thuộc tính nào thừa ở vế trái (có thể bỏ mà vẫn tương đương)?",
+      "token_count": 200,
+      "embedding": null
+    },
+    {
+      "chunk_index": 1,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-lythuyet-2-p2.items",
+      "content": "`F = {ABC->D, AB->D, D->E}`. Thuộc tính nào thừa ở vế trái (có thể bỏ mà vẫn tương đương)?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {AB->C, C->D, D->E}`. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho `R(A,B,C,D,E)` và `F = {A->BC, B->C, CD->E, E->A}`. Phủ tối thiểu (canonical cover) tương đương với `F` là tập nào sau đây?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->BC, C->D, D->E}`. Phân rã nào sau đây là đúng về BCNF (lossless) và bảo toàn phụ thuộc hàm?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->BC, B->D, CE->A}`. Giả sử `R` ở 1NF. Dạng chuẩn cao nhất là:\n- [MCQ] Cho `R(A,B,C,D)`, `F = {A->B, B->C, C->A}`. Phân rã BCNF (lossless) với ít quan hệ nhất là:\n- [MCQ] Cho quan hệ `R(A,B,C,D)`, `F = {A->B, B->C, C->D}`. Dạng chuẩn cao nhất mà quan hệ đáp ứng là?",
+      "token_count": 186,
+      "embedding": null
+    },
+    {
+      "chunk_index": 2,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-lythuyet-2-p2.items",
+      "content": "Cho quan hệ `R(A,B,C,D)`, `F = {A->B, B->C, C->D}`. Dạng chuẩn cao nhất mà quan hệ đáp ứng là?\n- [MCQ] Cho quan hệ `R(A,B,C,D)`, `F = {AB->C, C->D}`. Siêu khóa nào đúng?\n- [MCQ] Cho `R(A,B,C,D,E,F)`, `F = {AB->D, D->E, E->F, AB->E}`. Phụ thuộc hàm nào dư thừa?\n- [MCQ] `R(A,B,C,D)`, `F = {A<->B (A->B, B->A), C->D}`. Khóa ứng viên là?\n- [MCQ] `R(A,B,C,D,E,F)`, `F = {AC->D, D->E, E->B, B->F}`. Bao đóng `(AC)+` là:\n- [MCQ] Cho `R(A,B,C,D,E,F)`, `F = {B->D, D->E, AE->F, C->A}`. Bao đóng `(BC)+` là:\n- [MCQ] Cho `R(A,B,C)`, `F = {A->B}`. Khóa ứng viên của `R` là:\n- [MCQ] Cho `R(A,B,C,D,E,F)`, `F = {A->B, B->C, CD->E, E->F}`. Khóa ứng viên (khoá dự bị) của `R` là:\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {AB->C, C->D, AD->E}`. Khóa ứng viên (khoá dự bị) của `R` là:",
+      "token_count": 190,
+      "embedding": null
+    },
+    {
+      "chunk_index": 3,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-lythuyet-2-p2.items",
+      "content": "là:\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {AB->C, C->D, AD->E}`. Khóa ứng viên (khoá dự bị) của `R` là:\n- [MCQ] Cho `R(A,B,C,D)`, `F = {A->B, B->A, C->D, D->C}`. Giả sử `R` ở 1NF. Dạng chuẩn cao nhất là:\n- [MCQ] Cho `R(A,B,C,D)`, và hai tập phụ thuộc hàm: `F1 = {A->B, B->C, C->D}` và `F2 = {A->B, A->C, A->D}`. Khẳng định nào sau đây là đúng?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {AB->C, C->D, D->E}`. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho `R(A,B,C,D,E,F)`, `F = {A->BC, C->D, E->F}`. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {AB->C, C->D, D->A}`. Khóa ứng viên (khoá dự bị) của `R` là:\n- [MCQ] Cho quan hệ `R(A,B,C,D)`, `F = {A->B, B->C}`. Khóa là?\n- [MCQ] Cho quan hệ `R(A,B,C,D)`, `F = {A<->B, C->D}`. Dạng chuẩn cao nhất mà quan hệ đáp ứng?",
+      "token_count": 191,
+      "embedding": null
+    },
+    {
+      "chunk_index": 4,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-lythuyet-2-p2.items",
+      "content": "là?\n- [MCQ] Cho quan hệ `R(A,B,C,D)`, `F = {A<->B, C->D}`. Dạng chuẩn cao nhất mà quan hệ đáp ứng?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {AB->CD, C->E}`. Giả sử `R` ở 1NF. Dạng chuẩn cao nhất là:\n- [MCQ] Cho `R(A,B,C,D,E,F)`, `F = {AB->D, D->E, E->B, C->F}`. Bao đóng `(AC)+` là:\n- [MCQ] Cho `R(A,B,C)`, `F = {A->B, B->C}`. Khóa ứng viên của `R` là:\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {AB->D, D->E, C->A}`. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->BC, C->D, D->E}`. Tập FD nào tương đương với `F`?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->B, B->A, AC->D, D->E}`. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho `R(A,B,C,D,E,F)`, `F = {A->BC, C->D, BD->E, E->F}`. Bao đóng `A+` là:\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->B, B->C, A->C, AC->D}`. Phụ thuộc hàm nào dư thừa?",
+      "token_count": 195,
+      "embedding": null
+    },
+    {
+      "chunk_index": 5,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-lythuyet-2-p2.items",
+      "content": "`A+` là:\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->B, B->C, A->C, AC->D}`. Phụ thuộc hàm nào dư thừa?\n- [MCQ] `R(A,B,C,D,E)`, `F = {AB->D, D->E, C->A}`. FD nào suy ra được?\n- [MCQ] Cho quan hệ `R(A,B,C)`, `F = {A<->B, B->C}`. Dạng chuẩn cao nhất mà quan hệ đáp ứng là?\n- [MCQ] Cho `R(A,B,C,D,E,F)`, `F = {A->D, D->E, B->C, CE->F}`. Bao đóng `A+` là:\n- [MCQ] Cho quan hệ `R(A,B,C)` có khóa `AB`; `F` có `A->C`. Quan hệ vi phạm chuẩn nào dưới đây?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->C, C->E, BE->D}`. Bao đóng `A+` là:\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {AB->C, A->C, C->D, D->E}`. Phụ thuộc hàm nào dư thừa?\n- [MCQ] `F = {A->B, A->C}`. Tập tương đương (hợp nhất vế phải) là?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->B, BC->D, D->E}`. Khóa ứng viên (khoá dự bị) của `R` là:",
+      "token_count": 191,
+      "embedding": null
+    },
+    {
+      "chunk_index": 6,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-lythuyet-2-p2.items",
+      "content": "là?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->B, BC->D, D->E}`. Khóa ứng viên (khoá dự bị) của `R` là:\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->BC, C->A, B->D}`. Bao đóng `C+` là:\n- [MCQ] Cho `R(A,B,C,D,E,F)`, `F = {AC->D, D->E, E->B, B->F}`. Bao đóng `(AC)+` là:\n- [MCQ] Cho quan hệ `R(A,B,C,D,E)` với tập phụ thuộc hàm `F = {A->BC, B->C, CD->E, E->A}`. Phụ thuộc hàm không tầm thường nào sau đây được suy ra từ `F`?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->B, B->C, AC->D, D->E}`. Bao đóng `A+` là:\n- [MCQ] Cho `R(A,B,C,D)`, `F = {A->B, C->D}`. Giả sử `R` ở 1NF. Dạng chuẩn cao nhất là:\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->BC, A->B, B->D, D->E}`. Phụ thuộc hàm nào dư thừa?\n- [MCQ] Cho `R(A,B,C,D,E,F)`, `F = {A->B, B->C, CD->E, E->F}`. Bao đóng `(AD)+` là:",
+      "token_count": 187,
+      "embedding": null
+    },
+    {
+      "chunk_index": 7,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-lythuyet-2-p2.items",
+      "content": "nào dư thừa?\n- [MCQ] Cho `R(A,B,C,D,E,F)`, `F = {A->B, B->C, CD->E, E->F}`. Bao đóng `(AD)+` là:\n- [MCQ] `R(A,B,C,D,E,F)`, `F = {A->BC, C->D, E->F}`. FD nào suy ra được?",
+      "token_count": 43,
+      "embedding": null
+    }
+  ],
+  "items": [
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:0",
+      "item_type": "mcq",
+      "topic_tag": "Bao đóng tập thuộc tính",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 55,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D,E)`, `F = {A->C, C->E, BE->D}`. Bao đóng `A+` là:",
+        "options": [
+          "{A, E}",
+          "{A, B, C, D, E}",
+          "{A, C, E}",
+          "{A, C}"
+        ],
+        "correct_answer": 2,
+        "explanation": "Từ `{A}`: `A->C` cho `C`, `C->E` cho `E`. Thiếu `B` nên không suy ra được `D`, kết quả là `{A, C, E}`.",
+        "source_page": 55
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:1",
+      "item_type": "mcq",
+      "topic_tag": "Khóa ứng viên",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 56,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D,E)`, `F = {A->C, C->A, BD->E}`. Khóa ứng viên (khoá dự bị) của `R` là:",
+        "options": [
+          "ABD",
+          "ABE",
+          "BD",
+          "ACD"
+        ],
+        "correct_answer": 0,
+        "explanation": "`B` và `D` không nằm ở vế phải nên mọi khóa đều phải chứa `BD` (`(BD)+ = {B,D,E}`). Bổ sung `A` (hoặc `C`) sẽ suy ra thêm `A, C`, nên `ABD` là khóa ứng viên.",
+        "source_page": 56
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:2",
+      "item_type": "mcq",
+      "topic_tag": "Dạng chuẩn và BCNF",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 57,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D)` với `F = {A->B, B->C, A->D}`. Giả sử `R` đang ở 1NF. Dạng chuẩn cao nhất của `R` là gì?",
+        "options": [
+          "1NF only",
+          "2NF (but not 3NF)",
+          "3NF (but not BCNF)",
+          "BCNF"
+        ],
+        "correct_answer": 1,
+        "explanation": "Khóa duy nhất là `{A}` (1 thuộc tính nên đạt 2NF). Tồn tại phụ thuộc bắc cầu `A->B->C` với `C` không khóa nên không đạt 3NF.",
+        "source_page": 57
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:3",
+      "item_type": "mcq",
+      "topic_tag": "Khóa ứng viên",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 58,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D)` với `F = {A->B, B->A, C->D}`. Tập thuộc tính nào sau đây là một khóa ứng viên của `R`?",
+        "options": [
+          "BCD",
+          "C",
+          "AC",
+          "AB"
+        ],
+        "correct_answer": 2,
+        "explanation": "`C` không xuất hiện ở vế phải nên bắt buộc thuộc khóa (`C+ = {C,D}`). Kết hợp với `A` (hoặc `B`) sẽ phủ đủ `{A,B,C,D}`, do đó `AC` là một khóa ứng viên.",
+        "source_page": 58
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:4",
+      "item_type": "mcq",
+      "topic_tag": "Phủ tối thiểu và Tương đương FD",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 59,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D)`. `F1 = {A->B, B->C, C->D}` và `F2 = {A->BC, B->C, C->D}`. Khẳng định đúng là:",
+        "options": [
+          "Neither implies the other",
+          "F1 => F2 but F2 không suy ra F1",
+          "F2 => F1 but F1 không suy ra F2",
+          "F1 ≡ F2"
+        ],
+        "correct_answer": 3,
+        "explanation": "Trong `F1`, `A->B` và `B->C` suy ra `A->BC`, nên `F1 => F2`. Trong `F2`, tách `A->BC` được `A->B`, suy ra `F2 => F1`. Hai tập phụ thuộc hàm tương đương (`F1 ≡ F2`).",
+        "source_page": 59
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:5",
+      "item_type": "mcq",
+      "topic_tag": "Phủ tối thiểu và Tương đương FD",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 60,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D,E)`, `F = {A->B, B->C, A->C, C->D, D->E}`. Phụ thuộc hàm nào dư thừa?",
+        "options": [
+          "B->C",
+          "A->B",
+          "A->C",
+          "C->D"
+        ],
+        "correct_answer": 2,
+        "explanation": "`A->B` và `B->C` suy ra `A->C` theo tính bắc cầu, nên `A->C` dư thừa.",
+        "source_page": 60
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:6",
+      "item_type": "mcq",
+      "topic_tag": "Khóa ứng viên",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 61,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D,E)`, `F = {B->C, C->D, DE->A}`. Khóa ứng viên (khoá dự bị) của `R` là:",
+        "options": [
+          "BE",
+          "DE",
+          "BD",
+          "CE"
+        ],
+        "correct_answer": 0,
+        "explanation": "`B` và `E` không xuất hiện ở vế phải nên bắt buộc có trong mọi khóa. `(BE)+ = {B,E,C,D,A}`, do đó `BE` là khóa ứng viên.",
+        "source_page": 61
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:7",
+      "item_type": "mcq",
+      "topic_tag": "Phủ tối thiểu và Tương đương FD",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 62,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D,E)`, `F = {ABC->D, AB->D, D->E}`. Thuộc tính nào thừa ở vế trái (có thể bỏ mà vẫn tương đương)?",
+        "options": [
+          "No extraneous attribute",
+          "A in ABC->D",
+          "B in ABC->D",
+          "C in ABC->D"
+        ],
+        "correct_answer": 3,
+        "explanation": "Vì `AB->D` đã có sẵn trong `F`, thuộc tính `C` ở vế trái của `ABC->D` là dư thừa.",
+        "source_page": 62
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:8",
+      "item_type": "mcq",
+      "topic_tag": "Hệ tiên đề Armstrong và Suy diễn FD",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 63,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D,E)`, `F = {AB->C, C->D, D->E}`. Phụ thuộc hàm nào suy ra được?",
+        "options": [
+          "A->E",
+          "E->A",
+          "B->E",
+          "AB->E"
+        ],
+        "correct_answer": 3,
+        "explanation": "Từ chuỗi `AB->C->D->E` suy ra ngay `AB->E`.",
+        "source_page": 63
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:9",
+      "item_type": "mcq",
+      "topic_tag": "Phủ tối thiểu và Tương đương FD",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 64,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D,E)` và `F = {A->BC, B->C, CD->E, E->A}`. Phủ tối thiểu (canonical cover) tương đương với `F` là tập nào sau đây?",
+        "options": [
+          "{A->B, A->C, CD->E, E->A}",
+          "{A->B, B->C, CD->E, E->A}",
+          "{A->BC, B->C, CD->E, E->A}",
+          "{A->C, B->C, CD->E, E->A}"
+        ],
+        "correct_answer": 1,
+        "explanation": "Tách vế phải `A->BC` thành `A->B` và `A->C`. Vì `A->B` và `B->C` suy ra `A->C` nên loại bỏ `A->C`. Các phụ thuộc còn lại không dư thuộc tính hay phụ thuộc nào, thu được `{A->B, B->C, CD->E, E->A}`.",
+        "source_page": 64
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:10",
+      "item_type": "mcq",
+      "topic_tag": "Phân rã BCNF và Lossless Join",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 65,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D,E)`, `F = {A->BC, C->D, D->E}`. Phân rã nào sau đây là đúng về BCNF (lossless) và bảo toàn phụ thuộc hàm?",
+        "options": [
+          "{R1(A,B,C,D), R2(D,E)}",
+          "{R1(A,B,C), R2(C,D), R3(C,E)}",
+          "{R1(A,B,C), R2(C,D,E)}",
+          "{R1(D,E), R2(C,D), R3(A,B,C)}"
+        ],
+        "correct_answer": 3,
+        "explanation": "Phân rã `{R1(D,E), R2(C,D), R3(A,B,C)}` đảm bảo mỗi bảng con đều đạt BCNF, bảo toàn nguyên vẹn 3 phụ thuộc hàm `D->E`, `C->D`, `A->BC` và kết nối không mất thông tin qua `C` và `D`.",
+        "source_page": 65
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:11",
+      "item_type": "mcq",
+      "topic_tag": "Dạng chuẩn và BCNF",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 66,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D,E)`, `F = {A->BC, B->D, CE->A}`. Giả sử `R` ở 1NF. Dạng chuẩn cao nhất là:",
+        "options": [
+          "BCNF",
+          "3NF",
+          "chỉ 1NF",
+          "2NF (nhưng không phải 3NF)"
+        ],
+        "correct_answer": 2,
+        "explanation": "Thuộc tính `E` không nằm ở vế phải nên mọi khóa đều phải chứa `E`; các khóa ứng viên là `AE` và `CE`. Thuộc tính không khóa `B` phụ thuộc bộ phận vào `A` (tập con thực sự của khóa `AE`) qua `A->BC`, nên `R` vi phạm 2NF và chỉ đạt 1NF.",
+        "source_page": 66
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:12",
+      "item_type": "mcq",
+      "topic_tag": "Phân rã BCNF và Lossless Join",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 67,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D)`, `F = {A->B, B->C, C->A}`. Phân rã BCNF (lossless) với ít quan hệ nhất là:",
+        "options": [
+          "{R1(A,B), R2(B,C), R3(C,A), R4(C,D)}",
+          "{R1(A,C), R2(B,C), R3(B,D)}",
+          "{R1(A,B,C), R2(A,D)}",
+          "{R1(A,D), R2(B,D), R3(C,D)}"
+        ],
+        "correct_answer": 2,
+        "explanation": "Trong `R1(A,B,C)`, cả `A`, `B`, `C` đều là khóa nên thỏa BCNF. Thêm `R2(A,D)` để chứa `D`; giao `R1 ∩ R2 = {A}` là khóa của `R1` nên bảo toàn kết nối chỉ với 2 quan hệ.",
+        "source_page": 67
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:13",
+      "item_type": "mcq",
+      "topic_tag": "Dạng chuẩn và BCNF",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 68,
+      "content_json": {
+        "question_markdown": "Cho quan hệ `R(A,B,C,D)`, `F = {A->B, B->C, C->D}`. Dạng chuẩn cao nhất mà quan hệ đáp ứng là?",
+        "options": [
+          "1NF",
+          "2NF (không 3NF)",
+          "BCNF",
+          "3NF (không BCNF)"
+        ],
+        "correct_answer": 1,
+        "explanation": "Khóa duy nhất là `{A}` (nên đạt 2NF). Do tồn tại các phụ thuộc bắc cầu `B->C` và `C->D` nên vi phạm 3NF.",
+        "source_page": 68
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:14",
+      "item_type": "mcq",
+      "topic_tag": "Khóa ứng viên",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 69,
+      "content_json": {
+        "question_markdown": "Cho quan hệ `R(A,B,C,D)`, `F = {AB->C, C->D}`. Siêu khóa nào đúng?",
+        "options": [
+          "AB",
+          "AC",
+          "C",
+          "A"
+        ],
+        "correct_answer": 0,
+        "explanation": "`(AB)+ = {A,B,C,D}`, nên `AB` là siêu khóa (đồng thời là khóa ứng viên duy nhất).",
+        "source_page": 69
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:15",
+      "item_type": "mcq",
+      "topic_tag": "Phủ tối thiểu và Tương đương FD",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 70,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D,E,F)`, `F = {AB->D, D->E, E->F, AB->E}`. Phụ thuộc hàm nào dư thừa?",
+        "options": [
+          "AB->D",
+          "AB->E",
+          "D->E",
+          "E->F"
+        ],
+        "correct_answer": 1,
+        "explanation": "Từ `AB->D` và `D->E` suy ra `AB->E` theo tính bắc cầu, nên `AB->E` dư thừa.",
+        "source_page": 70
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:16",
+      "item_type": "mcq",
+      "topic_tag": "Khóa ứng viên",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 71,
+      "content_json": {
+        "question_markdown": "`R(A,B,C,D)`, `F = {A<->B (A->B, B->A), C->D}`. Khóa ứng viên là?",
+        "options": [
+          "{A}",
+          "{AB}",
+          "{AC, BC}",
+          "{C}"
+        ],
+        "correct_answer": 2,
+        "explanation": "`C` không nằm ở vế phải (`C+ = {C,D}`). Để suy ra thêm `A, B` cần kết hợp `A` hoặc `B`, tạo thành hai khóa ứng viên `AC` và `BC`.",
+        "source_page": 71
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:17",
+      "item_type": "mcq",
+      "topic_tag": "Bao đóng tập thuộc tính",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 72,
+      "content_json": {
+        "question_markdown": "`R(A,B,C,D,E,F)`, `F = {AC->D, D->E, E->B, B->F}`. Bao đóng `(AC)+` là:",
+        "options": [
+          "{A, B, C, D, E, F}",
+          "{A, C}",
+          "{A, C, D, E}",
+          "{A, C, D, F}"
+        ],
+        "correct_answer": 0,
+        "explanation": "Từ `{A,C}`: `AC->D->E->B->F` suy ra toàn bộ `{A, B, C, D, E, F}`.",
+        "source_page": 72
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:18",
+      "item_type": "mcq",
+      "topic_tag": "Bao đóng tập thuộc tính",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 73,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D,E,F)`, `F = {B->D, D->E, AE->F, C->A}`. Bao đóng `(BC)+` là:",
+        "options": [
+          "{A, B, C, D, E}",
+          "{A, B, C, D}",
+          "{B, C, D, E, F}",
+          "{A, B, C, D, E, F}"
+        ],
+        "correct_answer": 3,
+        "explanation": "`B->D->E` và `C->A` tạo ra `A, D, E`, sau đó `AE->F` cho đủ `{A, B, C, D, E, F}`.",
+        "source_page": 73
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:19",
+      "item_type": "mcq",
+      "topic_tag": "Khóa ứng viên",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 74,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C)`, `F = {A->B}`. Khóa ứng viên của `R` là:",
+        "options": [
+          "BC",
+          "A",
+          "AB",
+          "AC"
+        ],
+        "correct_answer": 3,
+        "explanation": "`A` và `C` không nằm ở vế phải nên `AC` là khóa ứng viên duy nhất.",
+        "source_page": 74
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:20",
+      "item_type": "mcq",
+      "topic_tag": "Khóa ứng viên",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 75,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D,E,F)`, `F = {A->B, B->C, CD->E, E->F}`. Khóa ứng viên (khoá dự bị) của `R` là:",
+        "options": [
+          "BD",
+          "AD",
+          "AC",
+          "ABD"
+        ],
+        "correct_answer": 1,
+        "explanation": "`A` và `D` không nằm ở vế phải nên phải thuộc khóa, và `(AD)+ = {A,B,C,D,E,F}`.",
+        "source_page": 75
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:21",
+      "item_type": "mcq",
+      "topic_tag": "Khóa ứng viên",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 76,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D,E)`, `F = {AB->C, C->D, AD->E}`. Khóa ứng viên (khoá dự bị) của `R` là:",
+        "options": [
+          "BC",
+          "AC",
+          "AB",
+          "AD"
+        ],
+        "correct_answer": 2,
+        "explanation": "`A` và `B` không nằm ở vế phải; `(AB)+ = {A,B,C,D,E}` nhờ `AB->C`, `C->D` và `AD->E`.",
+        "source_page": 76
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:22",
+      "item_type": "mcq",
+      "topic_tag": "Dạng chuẩn và BCNF",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 77,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D)`, `F = {A->B, B->A, C->D, D->C}`. Giả sử `R` ở 1NF. Dạng chuẩn cao nhất là:",
+        "options": [
+          "BCNF",
+          "chỉ 1NF",
+          "3NF (nhưng không phải BCNF)",
+          "2NF (nhưng không phải 3NF)"
+        ],
+        "correct_answer": 2,
+        "explanation": "Các khóa ứng viên là `AC, AD, BC, BD` nên mọi thuộc tính đều là thuộc tính khóa (tự động đạt 3NF). Tuy nhiên các vế trái `A, B, C, D` đều không phải siêu khóa nên không đạt BCNF.",
+        "source_page": 77
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:23",
+      "item_type": "mcq",
+      "topic_tag": "Phủ tối thiểu và Tương đương FD",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 78,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D)`, và hai tập phụ thuộc hàm: `F1 = {A->B, B->C, C->D}` và `F2 = {A->B, A->C, A->D}`. Khẳng định nào sau đây là đúng?",
+        "options": [
+          "F2 suy ra F1 nhưng F1 không suy ra F2",
+          "F1 suy ra F2 nhưng F2 không suy ra F1",
+          "F1 và F2 không cái nào suy ra cái nào",
+          "F1 và F2 tương đương (F1 ≡ F2)"
+        ],
+        "correct_answer": 1,
+        "explanation": "Từ `F1`, `A+ = {A,B,C,D}` nên `F1` suy ra toàn bộ `F2`. Ngược lại trong `F2`, `B+ = {B}` và `C+ = {C}` nên `F2` không suy ra `B->C` và `C->D`.",
+        "source_page": 78
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:24",
+      "item_type": "mcq",
+      "topic_tag": "Hệ tiên đề Armstrong và Suy diễn FD",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 79,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D,E)`, `F = {AB->C, C->D, D->E}`. Phụ thuộc hàm nào suy ra được?",
+        "options": [
+          "B->E",
+          "E->A",
+          "A->E",
+          "AB->E"
+        ],
+        "correct_answer": 3,
+        "explanation": "Bắc cầu từ `AB->C->D->E` cho `AB->E`.",
+        "source_page": 79
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:25",
+      "item_type": "mcq",
+      "topic_tag": "Hệ tiên đề Armstrong và Suy diễn FD",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 80,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D,E,F)`, `F = {A->BC, C->D, E->F}`. Phụ thuộc hàm nào suy ra được?",
+        "options": [
+          "C->B",
+          "A->D",
+          "A->F",
+          "D->A"
+        ],
+        "correct_answer": 1,
+        "explanation": "Từ `A->BC` tách được `A->C`, kết hợp `C->D` suy ra `A->D`.",
+        "source_page": 80
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:26",
+      "item_type": "mcq",
+      "topic_tag": "Khóa ứng viên",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 81,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D,E)`, `F = {AB->C, C->D, D->A}`. Khóa ứng viên (khoá dự bị) của `R` là:",
+        "options": [
+          "ADE",
+          "ABE",
+          "AB",
+          "AE"
+        ],
+        "correct_answer": 1,
+        "explanation": "`B` và `E` không xuất hiện ở vế phải nên bắt buộc có mặt trong khóa (`(BE)+ = {B,E}`). Kết hợp với `A` tạo thành `ABE` có bao đóng `{A,B,C,D,E}`.",
+        "source_page": 81
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:27",
+      "item_type": "mcq",
+      "topic_tag": "Khóa ứng viên",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 82,
+      "content_json": {
+        "question_markdown": "Cho quan hệ `R(A,B,C,D)`, `F = {A->B, B->C}`. Khóa là?",
+        "options": [
+          "AC",
+          "AD",
+          "AB",
+          "A"
+        ],
+        "correct_answer": 1,
+        "explanation": "`A` và `D` không nằm ở vế phải và `(AD)+ = {A,B,C,D}` nên `AD` là khóa duy nhất.",
+        "source_page": 82
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:28",
+      "item_type": "mcq",
+      "topic_tag": "Dạng chuẩn và BCNF",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 83,
+      "content_json": {
+        "question_markdown": "Cho quan hệ `R(A,B,C,D)`, `F = {A<->B, C->D}`. Dạng chuẩn cao nhất mà quan hệ đáp ứng?",
+        "options": [
+          "BCNF",
+          "3NF",
+          "2NF",
+          "1NF"
+        ],
+        "correct_answer": 3,
+        "explanation": "Các khóa ứng viên là `AC` và `BC`. Vì thuộc tính không khóa `D` phụ thuộc bộ phận vào một phần của khóa (`C->D`), quan hệ vi phạm 2NF và chỉ đạt 1NF.",
+        "source_page": 83
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:29",
+      "item_type": "mcq",
+      "topic_tag": "Dạng chuẩn và BCNF",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 84,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D,E)`, `F = {AB->CD, C->E}`. Giả sử `R` ở 1NF. Dạng chuẩn cao nhất là:",
+        "options": [
+          "2NF (nhưng không phải 3NF)",
+          "BCNF",
+          "3NF",
+          "chỉ 1NF"
+        ],
+        "correct_answer": 0,
+        "explanation": "Khóa duy nhất là `AB`. Không có phụ thuộc bộ phận nào vào `A` hoặc `B` riêng lẻ nên đạt 2NF, nhưng tồn tại phụ thuộc bắc cầu `AB->C->E` nên không đạt 3NF.",
+        "source_page": 84
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:30",
+      "item_type": "mcq",
+      "topic_tag": "Bao đóng tập thuộc tính",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 85,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D,E,F)`, `F = {AB->D, D->E, E->B, C->F}`. Bao đóng `(AC)+` là:",
+        "options": [
+          "{A, B, C, D, F}",
+          "{A, C}",
+          "{A, C, F}",
+          "{A, C, D, E, F}"
+        ],
+        "correct_answer": 2,
+        "explanation": "Từ `{A,C}`, chỉ dùng được `C->F` để thu được `{A, C, F}`.",
+        "source_page": 85
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:31",
+      "item_type": "mcq",
+      "topic_tag": "Khóa ứng viên",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 86,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C)`, `F = {A->B, B->C}`. Khóa ứng viên của `R` là:",
+        "options": [
+          "AB",
+          "A",
+          "B",
+          "AC"
+        ],
+        "correct_answer": 1,
+        "explanation": "`A` không nằm ở vế phải và `A+ = {A,B,C}`.",
+        "source_page": 86
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:32",
+      "item_type": "mcq",
+      "topic_tag": "Hệ tiên đề Armstrong và Suy diễn FD",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 87,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D,E)`, `F = {AB->D, D->E, C->A}`. Phụ thuộc hàm nào suy ra được?",
+        "options": [
+          "B->E",
+          "C->E",
+          "BC->E",
+          "AC->D"
+        ],
+        "correct_answer": 2,
+        "explanation": "Từ `{B,C}`, áp dụng `C->A` được `{A,B,C}`, sau đó `AB->D->E` cho `E`. Vậy `BC->E` suy ra được.",
+        "source_page": 87
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:33",
+      "item_type": "mcq",
+      "topic_tag": "Phủ tối thiểu và Tương đương FD",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 88,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D,E)`, `F = {A->BC, C->D, D->E}`. Tập FD nào tương đương với `F`?",
+        "options": [
+          "{A->B, B->C, C->D, D->E}",
+          "{A->BC, C->DE}",
+          "{A->B, A->C, C->D, D->E}",
+          "{A->BC, C->D, E->A}"
+        ],
+        "correct_answer": 2,
+        "explanation": "Áp dụng luật tách vế phải cho `A->BC` thành `A->B` và `A->C` cho tập phụ thuộc tương đương chính xác.",
+        "source_page": 88
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:34",
+      "item_type": "mcq",
+      "topic_tag": "Hệ tiên đề Armstrong và Suy diễn FD",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 89,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D,E)`, `F = {A->B, B->A, AC->D, D->E}`. Phụ thuộc hàm nào suy ra được?",
+        "options": [
+          "B->D",
+          "BC->E",
+          "C->E",
+          "A->E"
+        ],
+        "correct_answer": 1,
+        "explanation": "Từ `BC`, `B->A` cho `A`, có `{A,C}` kéo theo `D` rồi `E`, suy ra `BC->E`.",
+        "source_page": 89
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:35",
+      "item_type": "mcq",
+      "topic_tag": "Bao đóng tập thuộc tính",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 90,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D,E,F)`, `F = {A->BC, C->D, BD->E, E->F}`. Bao đóng `A+` là:",
+        "options": [
+          "{A, B, C, D}",
+          "{A, B, C, D, E, F}",
+          "{A, B, C, D, E}",
+          "{A, B, C, D, F}"
+        ],
+        "correct_answer": 1,
+        "explanation": "`A->BC`, `C->D`, kết hợp `B, D` cho `E` (`BD->E`), rồi `E->F`, được toàn bộ `{A, B, C, D, E, F}`.",
+        "source_page": 90
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:36",
+      "item_type": "mcq",
+      "topic_tag": "Phủ tối thiểu và Tương đương FD",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 91,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D,E)`, `F = {A->B, B->C, A->C, AC->D}`. Phụ thuộc hàm nào dư thừa?",
+        "options": [
+          "A->C",
+          "B->C",
+          "AC->D",
+          "A->B"
+        ],
+        "correct_answer": 0,
+        "explanation": "`A->B` và `B->C` suy ra `A->C` nên `A->C` dư thừa.",
+        "source_page": 91
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:37",
+      "item_type": "mcq",
+      "topic_tag": "Hệ tiên đề Armstrong và Suy diễn FD",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 92,
+      "content_json": {
+        "question_markdown": "`R(A,B,C,D,E)`, `F = {AB->D, D->E, C->A}`. FD nào suy ra được?",
+        "options": [
+          "AC->D",
+          "C->E",
+          "BC->E",
+          "B->E"
+        ],
+        "correct_answer": 2,
+        "explanation": "Vì `C->A`, từ `BC` thu được `{A,B,C}`, suy tiếp `AB->D->E`, cho `BC->E`.",
+        "source_page": 92
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:38",
+      "item_type": "mcq",
+      "topic_tag": "Dạng chuẩn và BCNF",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 93,
+      "content_json": {
+        "question_markdown": "Cho quan hệ `R(A,B,C)`, `F = {A<->B, B->C}`. Dạng chuẩn cao nhất mà quan hệ đáp ứng là?",
+        "options": [
+          "3NF",
+          "1NF",
+          "2NF",
+          "BCNF"
+        ],
+        "correct_answer": 3,
+        "explanation": "Khóa ứng viên là `A` và `B` (vì `A->B->C` và `B->A`). Mọi vế trái (`A`, `B`) đều là siêu khóa nên `R` đạt BCNF.",
+        "source_page": 93
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:39",
+      "item_type": "mcq",
+      "topic_tag": "Bao đóng tập thuộc tính",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 94,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D,E,F)`, `F = {A->D, D->E, B->C, CE->F}`. Bao đóng `A+` là:",
+        "options": [
+          "{A, D, E, F}",
+          "{A, D}",
+          "{A, B, C, D, E, F}",
+          "{A, D, E}"
+        ],
+        "correct_answer": 3,
+        "explanation": "`A->D->E` thu được `{A, D, E}`. Thiếu `B` và `C` nên dừng lại.",
+        "source_page": 94
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:40",
+      "item_type": "mcq",
+      "topic_tag": "Dạng chuẩn và BCNF",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 95,
+      "content_json": {
+        "question_markdown": "Cho quan hệ `R(A,B,C)` có khóa `AB`; `F` có `A->C`. Quan hệ vi phạm chuẩn nào dưới đây?",
+        "options": [
+          "3NF (bắc cầu)",
+          "Không vi phạm",
+          "BCNF",
+          "2NF (phụ thuộc bộ phận)"
+        ],
+        "correct_answer": 3,
+        "explanation": "Thuộc tính không khóa `C` phụ thuộc vào `A` (là tập con thực sự của khóa `AB`), đây chính là vi phạm 2NF (phụ thuộc bộ phận).",
+        "source_page": 95
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:41",
+      "item_type": "mcq",
+      "topic_tag": "Bao đóng tập thuộc tính",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 96,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D,E)`, `F = {A->C, C->E, BE->D}`. Bao đóng `A+` là:",
+        "options": [
+          "{A, B, C, D, E}",
+          "{A, C, E}",
+          "{A, C}",
+          "{A, E}"
+        ],
+        "correct_answer": 1,
+        "explanation": "`A->C->E` cho `{A, C, E}`.",
+        "source_page": 96
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:42",
+      "item_type": "mcq",
+      "topic_tag": "Phủ tối thiểu và Tương đương FD",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 97,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D,E)`, `F = {AB->C, A->C, C->D, D->E}`. Phụ thuộc hàm nào dư thừa?",
+        "options": [
+          "A->C",
+          "C->D",
+          "D->E",
+          "AB->C"
+        ],
+        "correct_answer": 3,
+        "explanation": "Do `A->C` suy ra ngay `AB->C` bằng luật gia tăng, nên `AB->C` dư thừa.",
+        "source_page": 97
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:43",
+      "item_type": "mcq",
+      "topic_tag": "Phủ tối thiểu và Tương đương FD",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 98,
+      "content_json": {
+        "question_markdown": "`F = {A->B, A->C}`. Tập tương đương (hợp nhất vế phải) là?",
+        "options": [
+          "{AB->C}",
+          "{B->C}",
+          "{A->B}",
+          "{A->BC}"
+        ],
+        "correct_answer": 3,
+        "explanation": "Theo luật hợp của hệ tiên đề Armstrong, `A->B` và `A->C` tương đương với `{A->BC}`.",
+        "source_page": 98
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:44",
+      "item_type": "mcq",
+      "topic_tag": "Khóa ứng viên",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 99,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D,E)`, `F = {A->B, BC->D, D->E}`. Khóa ứng viên (khoá dự bị) của `R` là:",
+        "options": [
+          "AB",
+          "AD",
+          "AC",
+          "BC"
+        ],
+        "correct_answer": 2,
+        "explanation": "`A` và `C` không xuất hiện ở vế phải nên bắt buộc có trong mọi khóa. `(AC)+ = {A,C,B,D,E}`.",
+        "source_page": 99
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:45",
+      "item_type": "mcq",
+      "topic_tag": "Bao đóng tập thuộc tính",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 100,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D,E)`, `F = {A->BC, C->A, B->D}`. Bao đóng `C+` là:",
+        "options": [
+          "{A, B, C, D}",
+          "{A, B, C, D, E}",
+          "{A, C}",
+          "{A, B, C}"
+        ],
+        "correct_answer": 0,
+        "explanation": "Từ `C` suy ra `A` (`C->A`), rồi `B, C` (`A->BC`), rồi `D` (`B->D`). Không có phụ thuộc nào sinh ra `E`, nên `C+ = {A, B, C, D}`.",
+        "source_page": 100
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:46",
+      "item_type": "mcq",
+      "topic_tag": "Bao đóng tập thuộc tính",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 101,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D,E,F)`, `F = {AC->D, D->E, E->B, B->F}`. Bao đóng `(AC)+` là:",
+        "options": [
+          "{A, C}",
+          "{A, C, D, F}",
+          "{A, C, D, E}",
+          "{A, B, C, D, E, F}"
+        ],
+        "correct_answer": 3,
+        "explanation": "`AC->D->E->B->F` phủ kín `{A, B, C, D, E, F}`.",
+        "source_page": 101
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:47",
+      "item_type": "mcq",
+      "topic_tag": "Hệ tiên đề Armstrong và Suy diễn FD",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 102,
+      "content_json": {
+        "question_markdown": "Cho quan hệ `R(A,B,C,D,E)` với tập phụ thuộc hàm `F = {A->BC, B->C, CD->E, E->A}`. Phụ thuộc hàm không tầm thường nào sau đây được suy ra từ `F`?",
+        "options": [
+          "A->E",
+          "B->A",
+          "D->E",
+          "BD->C"
+        ],
+        "correct_answer": 3,
+        "explanation": "Vì `B->C` có trong `F`, theo luật gia tăng ta suy ra ngay `BD->C` (ngoài ra `(BD)+ = {B,D,C,E,A}` cũng chứa `C`). Các phương án còn lại đều thiếu thuộc tính cần thiết (`A+={A,B,C}`, `B+={B,C}`, `D+={D}`).",
+        "source_page": 102
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:48",
+      "item_type": "mcq",
+      "topic_tag": "Bao đóng tập thuộc tính",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 103,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D,E)`, `F = {A->B, B->C, AC->D, D->E}`. Bao đóng `A+` là:",
+        "options": [
+          "{A, B, C, D, E}",
+          "{A, B, C}",
+          "{A, B, C, D}",
+          "{A, B, C, E}"
+        ],
+        "correct_answer": 0,
+        "explanation": "`A->B->C` kết hợp `A, C` cho `D` và `E`, thu được `{A, B, C, D, E}`.",
+        "source_page": 103
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:49",
+      "item_type": "mcq",
+      "topic_tag": "Dạng chuẩn và BCNF",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 104,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D)`, `F = {A->B, C->D}`. Giả sử `R` ở 1NF. Dạng chuẩn cao nhất là:",
+        "options": [
+          "BCNF",
+          "chỉ 1NF",
+          "2NF",
+          "3NF"
+        ],
+        "correct_answer": 1,
+        "explanation": "Khóa duy nhất là `AC`. Cả `A->B` và `C->D` đều là phụ thuộc bộ phận vào một phần của khóa `AC`, nên `R` chỉ đạt 1NF.",
+        "source_page": 104
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:50",
+      "item_type": "mcq",
+      "topic_tag": "Phủ tối thiểu và Tương đương FD",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 105,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D,E)`, `F = {A->BC, A->B, B->D, D->E}`. Phụ thuộc hàm nào dư thừa?",
+        "options": [
+          "A->BC",
+          "A->B",
+          "B->D",
+          "D->E"
+        ],
+        "correct_answer": 1,
+        "explanation": "Từ `A->BC` tách được `A->B`, nên `A->B` dư thừa.",
+        "source_page": 105
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:51",
+      "item_type": "mcq",
+      "topic_tag": "Bao đóng tập thuộc tính",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 106,
+      "content_json": {
+        "question_markdown": "Cho `R(A,B,C,D,E,F)`, `F = {A->B, B->C, CD->E, E->F}`. Bao đóng `(AD)+` là:",
+        "options": [
+          "{A, B, C, D, E, F}",
+          "{A, B, C, D}",
+          "{A, B, C, D, E}",
+          "{A, C, D, E, F}"
+        ],
+        "correct_answer": 0,
+        "explanation": "`A->B->C`, cùng `D` kích hoạt `CD->E->F`, được toàn bộ `{A, B, C, D, E, F}`.",
+        "source_page": 106
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:52",
+      "item_type": "mcq",
+      "topic_tag": "Hệ tiên đề Armstrong và Suy diễn FD",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 107,
+      "content_json": {
+        "question_markdown": "`R(A,B,C,D,E,F)`, `F = {A->BC, C->D, E->F}`. FD nào suy ra được?",
+        "options": [
+          "D->A",
+          "C->B",
+          "A->F",
+          "A->D"
+        ],
+        "correct_answer": 3,
+        "explanation": "Từ `A->BC` suy ra `A->C`, nối với `C->D` cho `A->D`.",
+        "source_page": 107
+      }
+    }
+  ],
+  "compiled_at": "2026-12-03T09:49:16.512Z",
+  "used_ai": false
+}

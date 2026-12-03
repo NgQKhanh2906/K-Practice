@@ -11,6 +11,7 @@ const EXPECTED_TABLES = [
   "accounts",
   "verifications",
   "subjects",
+  "user_subject_settings",
   "documents",
   "document_chunks",
   "study_items",
@@ -94,13 +95,13 @@ async function verifyDatabase(): Promise<void> {
 
     if (missingTables.length > 0) {
       console.error(
-        `[DB_VERIFY] [FAIL] Thieu ${missingTables.length}/12 bang trong kpractice_app: ${missingTables.join(", ")}`
+        `[DB_VERIFY] [FAIL] Thieu ${missingTables.length}/${EXPECTED_TABLES.length} bang trong kpractice_app: ${missingTables.join(", ")}`
       );
       console.error("  -> Hay chay: npm run db:push");
       hasFailure = true;
     } else {
       console.log(
-        `[DB_VERIFY] [OK] Da xac nhan du ${EXPECTED_TABLES.length}/12 bang nghiep vu & xac thuc.`
+        `[DB_VERIFY] [OK] Da xac nhan du ${EXPECTED_TABLES.length}/${EXPECTED_TABLES.length} bang nghiep vu & xac thuc.`
       );
     }
 

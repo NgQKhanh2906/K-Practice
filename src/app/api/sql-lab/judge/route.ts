@@ -4,17 +4,20 @@ import type { NextRequest } from "next/server";
 import { z } from "zod";
 import { AppError, handleApiError, ok } from "@/lib/api-response";
 import { requireSession } from "@/lib/auth/session";
+import {
+  getEffectiveSubjectForUser,
+  recomputeAndSaveSubjectMastery,
+  visibleStudyItemsWhere,
+} from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
 import {
   fsrsCards,
   reviewLogs,
   studyItems,
-  subjects,
   type AiFeedbackJson,
   type SqlContent,
 } from "@/lib/db/schema";
 import {
-  getEffectiveRetention,
   scheduleCardReview,
   type FsrsCardRecord,
 } from "@/lib/fsrs/fsrs-engine";
@@ -40,26 +43,30 @@ export async function POST(request: NextRequest) {
     const parsed = judgeSqlSchema.parse(rawBody);
 
     const itemRows = await appDb
-      .select({
-        item: studyItems,
-        examDate: subjects.examDate,
-      })
+      .select()
       .from(studyItems)
-      .innerJoin(subjects, eq(studyItems.subjectId, subjects.id))
       .where(
         and(
           eq(studyItems.id, parsed.study_item_id),
-          eq(studyItems.userId, userId)
+          visibleStudyItemsWhere(userId)
         )
       )
       .limit(1);
 
-    const found = itemRows[0];
-    if (!found || found.item.itemType !== "sql") {
+    const sqlItem = itemRows[0];
+    if (!sqlItem || sqlItem.itemType !== "sql") {
       throw new AppError("NOT_FOUND", "Không tìm thấy bài tập SQL.", 404);
     }
 
-    const content = found.item.contentJson as SqlContent;
+    const effectiveSubject = await getEffectiveSubjectForUser(
+      userId,
+      sqlItem.subjectId
+    );
+    if (!effectiveSubject) {
+      throw new AppError("NOT_FOUND", "Không tìm thấy môn học.", 404);
+    }
+
+    const content = sqlItem.contentJson as SqlContent;
     validateUserSql(parsed.user_sql, content.grading_mode);
 
     const judgeResult = await judgeSqlSubmission({
@@ -69,14 +76,14 @@ export async function POST(request: NextRequest) {
     });
 
     const now = new Date();
-    const daysLeft = calculateDaysLeft(found.examDate, now);
+    const daysLeft = calculateDaysLeft(effectiveSubject.examDate, now);
 
     const existingCardRows = await appDb
       .select()
       .from(fsrsCards)
       .where(
         and(
-          eq(fsrsCards.studyItemId, found.item.id),
+          eq(fsrsCards.studyItemId, sqlItem.id),
           eq(fsrsCards.userId, userId)
         )
       )
@@ -104,7 +111,7 @@ export async function POST(request: NextRequest) {
       : {
           id: cardId,
           userId,
-          studyItemId: found.item.id,
+          studyItemId: sqlItem.id,
           state: "new",
           due: now,
           stability: 0,
@@ -143,7 +150,7 @@ export async function POST(request: NextRequest) {
         await tx.insert(fsrsCards).values({
           id: cardId,
           userId,
-          studyItemId: found.item.id,
+          studyItemId: sqlItem.id,
           state: scheduleResult.updatedCard.state,
           due: scheduleResult.updatedCard.due,
           stability: scheduleResult.updatedCard.stability,
@@ -193,57 +200,13 @@ export async function POST(request: NextRequest) {
         reviewedAt: scheduleResult.reviewLog.reviewedAt,
       });
 
-      const subjectItems = await tx
-        .select({
-          itemId: studyItems.id,
-          state: fsrsCards.state,
-          lapses: fsrsCards.lapses,
-          stability: fsrsCards.stability,
-        })
-        .from(studyItems)
-        .leftJoin(
-          fsrsCards,
-          and(
-            eq(fsrsCards.studyItemId, studyItems.id),
-            eq(fsrsCards.userId, userId)
-          )
-        )
-        .where(
-          and(
-            eq(studyItems.userId, userId),
-            eq(studyItems.subjectId, found.item.subjectId),
-            eq(studyItems.isVerified, true)
-          )
-        );
-
-      let scoreSum = 0;
-      for (const sItem of subjectItems) {
-        if (sItem.state === "review") {
-          scoreSum +=
-            (sItem.lapses ?? 0) === 0 || (sItem.stability ?? 0) >= 5 ? 1.0 : 0.85;
-        } else if (sItem.state === "learning" || sItem.state === "relearning") {
-          scoreSum += 0.35;
-        }
-      }
-
-      const mastery =
-        subjectItems.length > 0
-          ? Math.min(1, Math.max(0, scoreSum / subjectItems.length))
-          : 0;
-
-      await tx
-        .update(subjects)
-        .set({
-          masteryScore: mastery.toFixed(3),
-          targetRetention: getEffectiveRetention(daysLeft).toFixed(2),
-          updatedAt: now,
-        })
-        .where(
-          and(
-            eq(subjects.id, found.item.subjectId),
-            eq(subjects.userId, userId)
-          )
-        );
+      await recomputeAndSaveSubjectMastery(
+        tx,
+        userId,
+        sqlItem.subjectId,
+        effectiveSubject.examDate,
+        now
+      );
     });
 
     return ok({

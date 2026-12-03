@@ -3,6 +3,7 @@ import type { NextRequest } from "next/server";
 import { z } from "zod";
 import { AppError, handleApiError, ok } from "@/lib/api-response";
 import { requireSession } from "@/lib/auth/session";
+import { visibleStudyItemsWhere } from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
 import { studyItems, type SqlContent } from "@/lib/db/schema";
 import { validateUserSql } from "@/lib/sql-judge/guard";
@@ -31,7 +32,7 @@ export async function POST(request: NextRequest) {
       .where(
         and(
           eq(studyItems.id, parsed.study_item_id),
-          eq(studyItems.userId, session.user.id)
+          visibleStudyItemsWhere(session.user.id)
         )
       )
       .limit(1);

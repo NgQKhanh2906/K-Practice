@@ -15,6 +15,10 @@ import {
   type EssayChecklistGradeItem,
 } from "@/lib/ai/schemas";
 import { requireSession } from "@/lib/auth/session";
+import {
+  visibleChunksWhere,
+  visibleStudyItemsWhere,
+} from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
 import {
   documentChunks,
@@ -125,7 +129,7 @@ export async function POST(request: NextRequest) {
         .where(
           and(
             eq(studyItems.id, parsed.study_item_id),
-            eq(studyItems.userId, userId)
+            visibleStudyItemsWhere(userId)
           )
         )
         .limit(1),
@@ -290,7 +294,7 @@ export async function POST(request: NextRequest) {
             .innerJoin(documents, eq(documentChunks.documentId, documents.id))
             .where(
               and(
-                eq(documentChunks.userId, userId),
+                visibleChunksWhere(userId),
                 inArray(documentChunks.id, chunkIds)
               )
             )

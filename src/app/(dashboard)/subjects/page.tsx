@@ -51,6 +51,7 @@ type SubjectFilterTab = "all" | "urgent" | "due" | "pending_verify";
 
 interface SubjectItem {
   id: string;
+  is_system?: boolean;
   name: string;
   code: string | null;
   exam_date: string;
@@ -237,18 +238,28 @@ export default function SubjectsPage() {
         : "/api/subjects";
       const method = editingSubject ? "PATCH" : "POST";
 
+      const bodyPayload = editingSubject?.is_system
+        ? {
+            exam_date: formState.exam_date,
+            buffer_days: bufferDays,
+            severity_weight: severityWeight,
+            daily_unit_minutes: unitMins,
+            color: formState.color,
+          }
+        : {
+            name: formState.name.trim(),
+            code: formState.code.trim() ? formState.code.trim() : null,
+            exam_date: formState.exam_date,
+            buffer_days: bufferDays,
+            severity_weight: severityWeight,
+            daily_unit_minutes: unitMins,
+            color: formState.color,
+          };
+
       const res = await fetch(endpoint, {
         method,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: formState.name.trim(),
-          code: formState.code.trim() ? formState.code.trim() : null,
-          exam_date: formState.exam_date,
-          buffer_days: bufferDays,
-          severity_weight: severityWeight,
-          daily_unit_minutes: unitMins,
-          color: formState.color,
-        }),
+        body: JSON.stringify(bodyPayload),
       });
 
       const payload = (await res.json()) as {
@@ -474,9 +485,16 @@ export default function SubjectsPage() {
                         style={{ backgroundColor: subj.color }}
                       />
                       <div className="min-w-0">
-                        <CardTitle className="truncate text-base">
-                          {subj.name}
-                        </CardTitle>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <CardTitle className="truncate text-base">
+                            {subj.name}
+                          </CardTitle>
+                          {subj.is_system && (
+                            <Badge variant="secondary" className="text-[10px]">
+                              Kho chung
+                            </Badge>
+                          )}
+                        </div>
                         <CardDescription className="mt-1 flex flex-wrap items-center gap-1.5">
                           {subj.code && (
                             <span className="rounded-full bg-[var(--bg-surface-muted)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--text-primary)]">
@@ -579,21 +597,27 @@ export default function SubjectsPage() {
                         className="h-8 w-8 rounded-full"
                         onClick={() => openEditModal(subj)}
                         aria-label={`Sửa môn ${subj.name}`}
-                        title="Chỉnh sửa"
+                        title={
+                          subj.is_system
+                            ? "Tùy chỉnh ngày thi & lịch ôn cá nhân"
+                            : "Chỉnh sửa"
+                        }
                       >
                         <Pencil className="h-3.5 w-3.5" />
                       </Button>
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon"
-                        className="h-8 w-8 rounded-full"
-                        onClick={() => setDeletingSubject(subj)}
-                        aria-label={`Xóa môn ${subj.name}`}
-                        title="Xóa môn học"
-                      >
-                        <Trash2 className="h-3.5 w-3.5 text-[var(--status-danger)]" />
-                      </Button>
+                      {!subj.is_system && (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          className="h-8 w-8 rounded-full"
+                          onClick={() => setDeletingSubject(subj)}
+                          aria-label={`Xóa môn ${subj.name}`}
+                          title="Xóa môn học"
+                        >
+                          <Trash2 className="h-3.5 w-3.5 text-[var(--status-danger)]" />
+                        </Button>
+                      )}
                     </div>
                   </div>
                 </CardContent>
@@ -608,11 +632,16 @@ export default function SubjectsPage() {
         <DialogContent className="max-w-lg">
           <DialogHeader>
             <DialogTitle>
-              {editingSubject ? "Cập nhật môn học" : "Thêm môn học mới"}
+              {editingSubject
+                ? editingSubject.is_system
+                  ? "Tùy chỉnh lịch thi cá nhân"
+                  : "Cập nhật môn học"
+                : "Thêm môn học mới"}
             </DialogTitle>
             <DialogDescription>
-              Các tham số này quyết định trực tiếp thứ tự ưu tiên trên Dashboard
-              và ngưỡng ghi nhớ FSRS.
+              {editingSubject?.is_system
+                ? "Tên và mã học phần của môn dùng chung được cố định. Bạn có thể tự chỉnh ngày thi, số ngày đệm, trọng số, thời lượng và màu sắc cho kế hoạch học của riêng mình."
+                : "Các tham số này quyết định trực tiếp thứ tự ưu tiên trên Dashboard và ngưỡng ghi nhớ FSRS."}
             </DialogDescription>
           </DialogHeader>
 
@@ -629,6 +658,7 @@ export default function SubjectsPage() {
                 <Input
                   id="subj-name"
                   required
+                  disabled={Boolean(editingSubject?.is_system)}
                   maxLength={160}
                   placeholder="Nhập tên môn học của bạn"
                   value={formState.name}
@@ -642,6 +672,7 @@ export default function SubjectsPage() {
                 <Label htmlFor="subj-code">Mã học phần</Label>
                 <Input
                   id="subj-code"
+                  disabled={Boolean(editingSubject?.is_system)}
                   maxLength={32}
                   placeholder="INT1313"
                   value={formState.code}

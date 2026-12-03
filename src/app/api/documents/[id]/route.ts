@@ -1,6 +1,11 @@
 import { and, eq, sql } from "drizzle-orm";
 import { AppError, handleApiError, ok } from "@/lib/api-response";
 import { requireSession } from "@/lib/auth/session";
+import {
+  visibleChunksWhere,
+  visibleDocumentsWhere,
+  visibleStudyItemsWhere,
+} from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
 import {
   documentChunks,
@@ -23,6 +28,7 @@ export async function GET(_request: Request, context: RouteContext) {
       .select({
         id: documents.id,
         subjectId: documents.subjectId,
+        isSystem: documents.isSystem,
         subjectName: subjects.name,
         subjectColor: subjects.color,
         title: documents.title,
@@ -38,7 +44,7 @@ export async function GET(_request: Request, context: RouteContext) {
       })
       .from(documents)
       .leftJoin(subjects, eq(documents.subjectId, subjects.id))
-      .where(and(eq(documents.id, id), eq(documents.userId, userId)))
+      .where(and(eq(documents.id, id), visibleDocumentsWhere(userId)))
       .limit(1);
 
     const doc = docRows[0];
@@ -53,14 +59,8 @@ export async function GET(_request: Request, context: RouteContext) {
         .where(
           and(
             eq(documentChunks.documentId, doc.id),
-            eq(documentChunks.userId, userId)
+            visibleChunksWhere(userId)
           )
-        ),
-      appDb
-        .select({ cnt: sql<number>`COUNT(*)` })
-        .from(studyItems)
-        .where(
-          and(eq(studyItems.documentId, doc.id), eq(studyItems.userId, userId))
         ),
       appDb
         .select({ cnt: sql<number>`COUNT(*)` })
@@ -68,7 +68,16 @@ export async function GET(_request: Request, context: RouteContext) {
         .where(
           and(
             eq(studyItems.documentId, doc.id),
-            eq(studyItems.userId, userId),
+            visibleStudyItemsWhere(userId)
+          )
+        ),
+      appDb
+        .select({ cnt: sql<number>`COUNT(*)` })
+        .from(studyItems)
+        .where(
+          and(
+            eq(studyItems.documentId, doc.id),
+            visibleStudyItemsWhere(userId),
             eq(studyItems.isVerified, true)
           )
         ),
@@ -81,6 +90,7 @@ export async function GET(_request: Request, context: RouteContext) {
     return ok({
       id: doc.id,
       subject_id: doc.subjectId,
+      is_system: doc.isSystem,
       subject_name: doc.subjectName ?? "Môn học",
       subject_color: doc.subjectColor ?? "#2563EB",
       title: doc.title,
@@ -110,13 +120,22 @@ export async function DELETE(_request: Request, context: RouteContext) {
     const { id } = await context.params;
 
     const existingRows = await appDb
-      .select({ id: documents.id })
+      .select({ id: documents.id, isSystem: documents.isSystem })
       .from(documents)
-      .where(and(eq(documents.id, id), eq(documents.userId, userId)))
+      .where(and(eq(documents.id, id), visibleDocumentsWhere(userId)))
       .limit(1);
 
-    if (!existingRows[0]) {
+    const existing = existingRows[0];
+    if (!existing) {
       throw new AppError("NOT_FOUND", "Không tìm thấy tài liệu.", 404);
+    }
+
+    if (existing.isSystem) {
+      throw new AppError(
+        "FORBIDDEN",
+        "Không thể xóa tài liệu dùng chung của hệ thống.",
+        403
+      );
     }
 
     await appDb

@@ -1,0 +1,933 @@
+{
+  "relative_path": "cau-hoi-trac-nghiem-mon-csdl_compress.pdf",
+  "title": "cau-hoi-trac-nghiem-mon-csdl_compress",
+  "source_type": "pdf",
+  "content_hash": "f15bea44fb10d8a3639e4d4a521f59e3f0c19978673e96099dd1edcad9ed2d8a",
+  "total_pages": 53,
+  "raw_markdown": "<!-- PAGE:1 -->\nCâu hỏi trắc nghiệm môn CSDL\n1 Cho lược đồ Cơ Sở Dữ liệu sau:\nNhanVien ( MaNV, HoNV, TenNV, DiaChi, ThanhPho )\nKhachHang( MaKH, TenKH, DiaChi, ThanhPho, SoDu, GioiHanTinDung)\nHoaDon( MaHD, NgayLapHoaDon, MaKH, MaNV)\nChiTietHoaDon (MaHD, MaSP, SoLuong,GiaBan )\nSanPham(MaSP,MoTa, NhomHang, KhoHang,GiaGoc)\nDựa vào lược đồ Cơ Sở Dữ liệu trên, Tạo câu truy vấn để liệt kê danh sách các sản\nphẩm có giá từ 50000 đến 100000?\n1. Select * From SanPham Where GiaGoc>=50000\n2. Select * From SanPham Where GiaGoc<=100000\n3. Select * From SanPham Where GiaGoc between 50000 and 100000\n4. Select * From SanPham Where GiaGoc in(50000,100000)\n2 Cho lược đồ Cơ sở dữ liệu sau:\nSINHVIEN(MaSV, HoSV, TenSV, Phai, NgaySinh, DiaChi, DienThoai, MaLop)\nLOP(MaLop, TenLop, MaKhoa, GVCN)\nKETQUA(MaSV, MaMH, LanThi, Diem)\nMONHOC(MaMH, TenMH, SoTinChi)\nLiệt kê danh sách các sinh viên gồm (MaSV, HoSV, TenSV) có điểm thi môn CSDL cao\nnhất?\n1. Select K.MaSV, HoSV, TenSV\nFrom SinhVien S, KetQua K\nWhere S.MASV=K.MASV And MaMH='CSDL' And Diem>=ALL\n(Select Diem From KetQua where MaMH\n='CSDL')\n2. Select K.MaSV, HoSV, TenSV\nFrom SinhVien S, ketqua K\nWhere S.MASV=K.MASV And MaMH='CSDL' And Diem=\n(Select max(Diem)From ketqua where MaMH\n='CSDL')\n3. Select top 1 with ties K.MaSV, HoSV, TenSV\nFrom SinhVien S, KetQua K\nWhere S.MASV=K.MASV And MaMH='CSDL'\norder by diem desc\n4. Tất cả các phương án trên.\n3 Cho lược đồ CSDL sau:\nNhanVien ( MaNV, HoNV, TenNV, DiaChi, ThanhPho )\nKhachHang( MaKH, TenKH, DiaChi, ThanhPho, SoDu, GioiHanTinDung)\nHoaDon( MaHD, NgayLapHoaDon, MaKH, MaNV)\nChiTietHoaDon (MaHD, MaSP, SoLuong,GiaBan )\nSanPham(MaSP,MoTa, NhomHang, KhoHang,GiaGoc)\nDựa vào lược đồ Cơ Sở Dữ liệu trên, Liệt kê ra sản phẩm có giá lớn hơn giá trung bình\ncuả các sản phẩm?\n\n<!-- PAGE:2 -->\n1. Select * From SanPham\nWhere GiaGoc>(Select Avg(GiaGoc) From SanPham)\n2. Select * From SanPham\nWhere GiaGoc>(Select Avg(GiaGoc) From SanPham\nGroup by MaSP)\n3. Select * From SanPham\nWhere GiaGoc> Avg(GiaGoc)\n4. Select * From SanPham\nGroup by MaSP\nHaving GiaGoc> Avg(GiaGoc)\n4 Cho mô hình thực thể kết hợp (Mô hình ER) như hình bên.\nHãy chuyển từ mô hình ER sang lược đồ Cơ sở dữ liệu?\n1. Học Viên (Mã học viên, tên học viên, điạ chỉ, ngày sinh, số điện thoại, ngày nhập\nhọc, mã môn học)\nMôn học(Mã môn học, tên môn học, thời lượng) Khoá chính là Mã môn học\nVới: khoá chính cuả bảng học viên là Mã học viên và khoá chính cuả bảng\nmôn học là Mã môn học.\n2. Học Viên (Mã học viên, tên học viên, điạ chỉ, ngày sinh, số điện thoại, ngày nhập\nhọc,Mã môn học)\nMôn học(Mã môn học, tên môn học, thời lượng, Mã học viên)\nVới: khoá chính cuả bảng học viên là Mã học viên, Mã môn học\nvà khoá chính cuả bảng môn học là Mã môn học, Mã học viên.\n3. Học Viên (Mã học viên, tên học viên, điạ chỉ, ngày sinh, số điện thoại)\nMôn học(Mã môn học, tên môn học, thời lượng)\nHọc Viên Mon Hoc(Mã học viên, Mã môn học)\nVới: khoá chính cuả bảng \"Học Viên\" là Mã học viên\nKhoá chính cuả bảng \"Môn học\" là Mã môn học.\nKhoá chính cuả bảng \"Học Viên Mon Hoc\" là Mã học viên, Mã môn học.\n4. Học Viên (Mã học viên, tên học viên, điạ chỉ, ngày sinh, số điện thoại)\nMôn học(Mã môn học, tên môn học, thời lượng, Mã học viên)\nVới: khoá chính cuả bảng học viên là Mã học viên và khoá chính cuả bảng\nmôn học là Mã môn học.\n5 _____ của một thực thể trở thành các cột trong một bảng cơ sở dữ liệu.\n1. Các thuộc tính\n2. Các bộ (tuple)\n3. Các file dữ liệu\n4. Các biểu đồ E-R\n\n<!-- PAGE:3 -->\n6 _____ là sự ngăn chặn người dùng không có quyền được truy cập cơ sở dữ liệu.\n1. Tính độc lập của dữ liệu\n2. Ràng buộc về tính nguyên vẹn\n3. Tình trạng dư thừa\n4. Bảo mật\n7 _____ phổ biến bao gồm Access, Oracle, DB2, và SQL Server.\n1. Các biểu đồ E-R\n2. Các DBA\n3. Các file dữ liệu\n4. Các DBMS\n8 Ba loại quan hệ 2 ngôi là:\n1. 1:1, 1:N, N:M\n2. Entity, class, instance.\n3. Unique, non-unique, associated.\n4. Tất cả đều sai.\n9 Bạn đang thiết kế một mô hình cơ sở dữ liệu để quản lý sinh viên. Mỗi sinh viên có\nthể học nhiều hơn một lớp, mỗi lớp có nhiều sinh viên nhưng chỉ được 1 giáo viên dạy.\nBạn có 3 thực thể Lớp, Sinh viên, giáo viên trong cơ sở dữ liệu. Dạng quan hệ nào sau\nđây phải có trong quan hệ giữa Sinh viên và lớp học?\n1. Một - Nhiều\n2. Nhiều - Nhiều\n3. Một - Một\n4. Không - Nhiều\n10 Các bảng tính, tài liệu, và trang Web được lưu trong _____.\n1. Cơ sở dữ liệu\n2. Các file\n3. Các thực thể\n4. Các thuộc tính\n11 Các bộ dữ liệu trong một quan hệ phải có tính chất:\n1. Tất cả các bộ dữ liệu phải khác nhau\n2. Với hai bộ dữ liệu bất kỳ, chúng phải khác nhau trên một hoặc nhiều cột\n3. Mỗi quan hệ phải có khóa\n4. Tất cả các phương án trên.\n12 Các mối kết hợp có trong mô hình là (Hình bên)?\n\n<!-- PAGE:4 -->\n1. NHÂN VIÊN, QUẢN LÝ TRỰC TIẾP, QUẢN LÝ, THAM GIA, THUỘC\n2. NHÂN VIÊN, LĨNH VỰC,QUẢN LÝ, THAM GIA, THUỘC\n3. QUẢN LÝ, QUẢN LÝ TRỰC TIẾP, THAM GIA, THUỘC\n4. Tất cả đều sai\n13 Các yếu tố cơ bản nào được sử dụng trong mô hình E-R?\n1. Thực thể\n2. Các thuộc tính tương ứng của thực thể\n3. Các mối kết hợp giữa các thực thể\n4. Tất cả các phương án trên.\n14 Các yếu tố liên quan đến thuộc tính của đối tượng là?\n1. Tên gọi của thuộc tính\n2. Miền giá trị của thuộc tính\n3. Kiểu dữ liệu của thuộc tính\n4. Tất cả các phương án trên.\n15 Cách nhanh nhất để xác định số dòng trong một bảng là:\n1. Tạo một kịch bản đưa ra danh sách và hiển thị mỗi dòng.\n2. Dựa vào số lớn nhất của ID có trong bảng.\n3. Sử dụng hàm count để đếm trong câu truy vấn.\n4. Dựa vào thuộc tính trong bảng.\n16 Câu lệnh nào sau đây sẽ tước quyền của người dùng đối với cơ sở dữ liệu?\n1. SELECT\n2. INDEX\n3. GRANT\n4. REVOKE\n\n<!-- PAGE:5 -->\n17 Câu lệnh SQL sau đây làm gì?\nSelect * From Customer Where Cust_Type = \"Best\"\n1. Danh sách gồm tất cả các cột trong bảng Customer mà mỗi dòng đều có\nnhãn khách hàng(Cust_Type) là \"best\".\n2. Danh sách gồm cột có cột tên là \"*\" trong bảng Customer mà mỗi dòng đều có\nnhãn khách hàng là \"best\".\n3. Danh sách gồm tất cả các cột có một dấu \"*\" trong bảng Customer.\n4. Danh sách gồm tất cả các cột trong bảng Customer mà mỗi dòng đều có nhãn\nkhách hàng là \"*\".\n18 Câu lệnh truy vấn nào sau đây cho kết quả là cột ProductID trong Table Oder_detail,\nmỗi ProductID chỉ hiễn thị một lần?\n1. SELECT DISTINCT ProductID FROM order_details\n2. SELECT UNIQUE ProductID FROM order_details\n3. SELECT ProductID FROM order_details\n4. SELECT ProductID FROM order_details ONLY ONCE\n19 Câu lệnh truy vấn nào sau đây dùng để xác định các Productname có ProductID là\n10, 11 hoặc 42?\n1. SELECT ProductName FROM products WHERE ProductID IN (10,11,42)\n2. SELECT ProductName FROM products WHERE ProductID = (10,11,42)\n3. SELECT ProductName FROM products WHERE ProductID IS (10,11,42)\n4. SELECT ProductName FROM products WHERE ProductID IN 10 OR 11 OR 42\n20 Câu lệnh truy vấn nào sau đây dùng để xác định standard prices nhỏ nhất trong\ntable product_v\n1. select standard_price from min(product_v)\n2. select standard_price from product_v where standard_price = min\n3. select min(standard_price) from product_v\n4. select min(standard_price) from product_v where standard_price =\nmin(standard_price)\n21 Câu lệnh truy vấn nào sau đây là sai cú pháp?\n1. SELECT ProductName FROM products WHERE (UnitPrice < 10) ,\n(UnitsInStock > 5)\n2. SELECT ProductName FROM products WHERE (UnitPrice < 10) OR NOT\n(UnitsInStock > 5)\n3. SELECT ProductName FROM products WHERE UnitPrice < 10 OR UnitsInStock\n> 5\n4. SELECT ProductName FROM products WHERE UnitPrice < 10 AND\nUnitsInStock > 5\n22 Câu lệnh truy vấn nào sau đây là sai?\n1. SELECT * FROM emp WHERE empid = 493945\n2. SELECT empid FROM emp\n3. SELECT empid FROM emp WHERE empid= 493945\n\n<!-- PAGE:6 -->\n4. SELECT empid WHERE empid = 56949 AND lastname = 'SMITH'\n23 Câu nào dưới đây đúng?\n1. Trong một môi trường hướng file, phi cơ sở dữ liệu, dữ liệu thường bị tách\nthành một vài hệ thống rời rạc, mỗi hệ thống có một tập hợp các file riêng.\n2. Dữ liệu người dùng không thể được kết hợp và chia sẻ giữa những người dùng\ncó quyền.\n3. Những người dùng cơ sở dữ liệu không nên truy cập cùng thông tin.\n4. Thường có thể loại bỏ tình trạng dư thừa.\n24 Câu nào sau đây dùng để xoá bảng KhachHang ra khỏi một lược đồ cơ sở dữ liệu?\n1. Delete table Khachhang\n2. Drop table Khachhang\n3. Cả 2 phương án: 1 và 2\n4. Remove table KhachHang\n25 Cấu trúc của một mô hình quan hệ được định nghĩa bởi:\n1. Quan hệ, bộ và thuộc tính\n2. Bảng, dòng và cột\n3. Tập tin, mẫu tin và trường.\n4. Tất cả đều đúng.\n26 Câu truy vấn nào sau đây chứa một lỗi?\n1. SELECT * FROM emp WHERE empid = 493945;\n2. SELECT empid FROM emp WHERE empid= 493945;\n3. SELECT empid WHERE empid = 56949 AND lastname = 'SMITH';\n4. SELECT empid FROM emp;\n27 Cho lược đồ quan hệ D(H, K, I, Y, Z) và tập phụ thuộc hàm C={H K->I Z, K->Y , Y->H\n}. Phụ thuộc hàm nào sau đây không được suy diễn từ C:\n1. H Y->I Z\n2. K Z->H I\n3. H K->Y H\n4. K->H\n28 Cho 1 bảng với cấu trúc sau: NhanVien(MaNV, TenNV, Luong,\nNgayBatDauVaoLam), Tạo câu truy vấn SQL để tìm nhân viên có lương cao nhất.\n1. SELECT *\nFROM NhanVien\nORDER BY Luong DESC;\n2. SELECT top 1 *\nFROM NhanVien\nORDER BY Luong;\n3. SELECT top 1 *\nFROM NhanVien\nORDER BY Luong DESC;\n\n<!-- PAGE:7 -->\n4. SELECT top 1 *\nFROM NhanVien;\n29 Cho 1 bảng với cấu trúc sau: NhanVien(MaNV, TenNV, Luong,\nNgayBatDauVaoLam), Tạo câu truy vấn SQL để tìm tất cả các nhân viên bắt đầu vào\nlàm việc trong năm 2005?\n1. SELECT *\nFROM NhanVien\nWHERE NgayBatDauVaoLam=2005;\n2. SELECT *\nFROM NhanVien\nWHERE NgayBatDauVaoLam>='01/01/2005';\n3. SELECT *\nFROM NhanVien\nWHERE year(NgayBatDauVaoLam)=2005;\n4. SELECT *\nFROM NhanVien\nWHERE NgayBatDauVaoLam< '01/01/2006';\n30 Cho 1 bảng với cấu trúc sau: NhanVien(MaNV, TenNV, Luong,\nNgayBatDauVaoLam). Tạo câu truy vấn SQL để tìm tất cả các nhân viên mà có ký tự\nđầu cuả tên là 'S'?\n1. SELECT *\nFROM NhanVien\nWHERE TenNV IN ['S'];\n2. SELECT *\nFROM NhanVien\nWHERE TenNV LIKE 'S%';\n3. SELECT *\nFROM TenNV\nWHERE NhanVien LIKE 'S*';\n4. SELECT EmpNo\nFROM NhanVien\nWHERE TenNV LIKE 'S';\n31 Cho 2 bảng sau:\nPhongBan(MaPB,TenPB,TruongPhong,DonVi, ViTri)\nNhanVien(MaNV, HoTen, MaPB,CongViec, NamSinh,Luong)\nTạo truy vấn để liệt kê danh sách các phòng ban và họ tên trưởng phòng cuả phòng\nban đó. Danh sách gồm MaPB, MaNV, HoTen.\n1. Select n.MaPB, MaNV, Tennv\nFrom nhanvien n,phongban p\nWhere n.manv=p.truongphong\n2. Select n.MaPB, MaNV, Tennv\nFrom nhanvien n,phongban p\n\n<!-- PAGE:8 -->\nWhere n.mapb=p.mapb\n3. Select n.MaPB, MaNV, Tennv\nFrom nhanvien n,phongban p\nWhere n.mapb=p.mapb\nGroup by n.MaPB, MaNV, Tennv\n4. Select n.MaPB, MaNV, Tennv\nFrom nhanvien n,phongban p\nWhere n.mapb=p.mapb\nOrder by n.MaPB\n32 Cho bảng SanPham(MaSP, TenSP, DonGia) có khóa chính là [MaSP]. Tạo câu truy\nvấn để xem giá thấp nhất trong bảng SanPham là bao nhiêu?\n1. Select DonGia from SanPham where DonGia = min;\n2. Select min(DonGia) from SanPham;\n3. Select min(DonGia) from SanPham where DonGia = min(DonGia);\n4. Select DonGia from SanPham where DonGia = min(DonGia);\n33 Cho bảng sau:\nDonHang(MaDH,MaSP,SoLuong,GiaBan)\nĐể tạo khoá chính cho bảng Donhang (khoá chính gồm 2 Field là MaDH và MaSP).\nCâu nào sau đây là đúng?\n1. Alter table DonHang Add Primary Key (MaDH,MaSP)\n2. Alter table DonHang Add Primary Key (DonHang,MaDH,MaSP)\n3. Alter table DonHang Add Primary (MaDH,MaSP)\n4. Alter table DonHang Add Key (MaDH,MaSP)\n34 Cho bảng sau:\nSanPham(MaSP,MoTa, NhomHang, KhoHang,GiaGoc, SoLuongTon)\nCho biết có bao nhiêu sản phẩm thuộc nhóm hàng 'HW'?\n1. Select sum(MaSP) From SanPham\nWhere NhomHang='HW'\n2. Select Count(*) From SanPham\nWhere NhomHang='HW'\n3. Select Count From SanPham\nWhere NhomHang='HW'\n4. Select Count * From SanPham\nWhere NhomHang='HW'\n35 Cho bảng sau:\nSanPham(MaSP,MoTa, NhomHang, KhoHang,GiaGoc, SoLuongTon)\nLiệt kê danh sách các sản phẩm chưá trong kho số 3 và có Số Lượng Tồn lớn hơn 30?\n1. Select * From SanPham\n2. Select * From SanPham\nWhere KhoHang=3 and SoLuongTon>30\n3. Select * From SanPham\nWhere KhoHang=3 or SoLuongTon>30\n\n<!-- PAGE:9 -->\n4. Select sum(MaSP) as SLTon From SanPham\nWhere KhoHang=3\nGroup by MaSP\nHaving SLTon>30\n36 Cho bảng sau:\nSanPham(MaSP,MoTa, NhomHang, KhoHang,GiaGoc, SoLuongTon)\nLiệt kê danh sách các sản phẩm không chưá trong kho số 3?\n1. Select * From SanPham\nWhere KhoHang<>3\n2. Select * From SanPham\nWhere KhoHang!=3\n3. Cả 2 phương án: 1 và 2\n4. Select * From SanPham\nhere KhoHang not in 3\n37 Cho bảng sau:\nSinhVien(MaSV,MaKhoaHoc,SoDu)\nLiệt kê danh sách các sinh viên có số dư trong tài khoản lớn hơn bằng 100000 và nhỏ\nhơn bằng 500000?\n1. Select * From SinhVien\nWhere SoDu like 100000 and 500000\n2. Select * From SinhVien\nWhere SoDu Between 100000 and 500000\n3. Select * From SinhVien\nWhere SoDu in 100000 and 500000\n4. Select * From SinhVien\nWhere SoDu Having 100000 and 500000\n38 Cho bảng SinhVien(MaSV,TenSV,ChuyenNganh) với khóa chính là [Masv,\nChuyenNganh]. Các sinh viên có thể học nhiều chuyên ngành khác nhau. Tạo câu truy\nvấn liệt kê danh sách các sinh viên không thuộc chuyên ngành CNTT.\n1. SELECT * FROM SinhVien HAVING ChuyenNganh <> 'CNTT\"\n2. SELECT * FROM SinhVien GROUP BY ChuyenNganh HAVING ChuyenNganh\n<> 'CNTT\"\n3. SELECT * FROM SinhVien WHERE MaSV NOT IN (SELECT MaSV FROM\nSinhVien WHERE ChuyenNganh = 'CNTT')\n4. SELECT * FROM SinhVien WHERE MaSV NOT IN (SELECT MaSV FROM\nSinhVien Having ChuyenNganh = 'CNTT')\n39 Cho bảng SinhVien(MaSV,TenSV,ThanhPho,ChuyenNganh) với khóa chính là\n[Masv, ChuyenNganh]. Các sinh viên có thể học nhiều chuyên ngành khác nhau.\nCho câu lệnh SELECT của SQL sau:\nSelect MaSV, ChuyenNganh From SinhVien\nGROUP BY MaSV, ChuyenNganh\nHAVING ThanhPho='VungTau'\n\n<!-- PAGE:10 -->\nChọn câu trả lời đúng?\n1. Câu lệnh trên bị lỗi.\n2. Trả về danh sách gồm MaSV, ChuyenNganh của các sinh viên có thành phố là\nVungTau.\n3. Trả về một bảng gồm các chuyên ngành của từng sinh viên.\n4. Trả về 1 dòng gồm MaSV, ChuyenNganh của sinh viên có thành phố là VungTau.\n40 Cho bảng T(P,O,C) và các phụ thuộc hàm sau: P->O, P->C, C->O.\nLoại phụ thuộc hàm tồn tại trong lược đồ CSDL trên:\n1. Phụ thuộc bắc cầu.\n2. Phụ thuộc riêng phần.\n3. Phụ thuộc đầy đủ.\n4. Phụ thuộc hàm hiển nhiên.\n41 Cho bảng TT {Q , I , C , E , B } và tập phụ thuộc hàm sau:Q -> E,B; E -> I,C; Q,C ->\nI;\nBao đóng của {I E B} là:\n1. {I C E B}\n2. {B E C Q}\n3. {Q E I C}\n4. {Q I C E}\n42 Cho bảng TT {Q , K , J , U , H } và tập phụ thuộc hàm sau: Q -> U,H; U -> K,J; Q,J ->\nK;\nBao đóng của {Q U} là:\n1. {Q K J U H}\n2. {K J U H}\n3. {Q K U H}\n4. {Q K J U}\n43 Cho bảng TT {V , S , J , A , E , D , N } và tập phụ thuộc hàm sau: V, S -> D, N; E -> V\n, S, J; J, D -> A, N; A, N,J -> D; V, N, S -> E;\nBao đóng của {V S} là:\n1. {V S J A N E D}\n2. {V S J N E D}\n3. {V S J A N E}\n4. {V J A N E D}\n44 Cho bảng Z(U, B, Q, T, A) và tập phụ thuộc hàm sau: H={ U->B Q; Q T->A; U Q-A;\nB->T; A->U B }\nCó 4 khóa dự tuyển trong Z là:\n1. U; BQ; Q T; A\n2. T; Q U; T U; Q\n3. Q; U B; Q T ; A\n4. T; B Q U; Q T ; U A\n45 Cho bảng:\n\n<!-- PAGE:11 -->\nNhanVien\nMaNV TenNV\n1 An\n2 Hoa\nCho câu truy vấn sau SELECT * FROM NhanVien, thứ tự các dòng trả về sẽ dựa trên?\n1. Không có thứ tự.\n2. Thứ tự dựa trên khóa chính.\n3. Theo giá trị của cột MaNV, rồi đến cột TenNV\n4. Dựa vào thứ tự của các dòng khi chèn vào bảng, dòng nào chèn trước sẽ xếp\ntrước.\n46 Cho biết kết quả của câu truy vấn bằng SQL sau ?\nSelect customer_name, telephone\nfrom customers\nwhere city in (‘Boston’,’New York’,’Denver’);\n1. Danh sách các customer_name và telephone của tất cả các khách hàng có trong\nbảng customers.\n2. Danh sách các customer_name và telephone của tất cả các khách hàng\nđang sống ở Boston, New York hoặc Denver.\n3. Danh sách các customer_name của tất cả các khách hàng đang sống ở Boston,\nNew York hoặc Denver.\n4. Danh sách các customer_name và telephone của tất cả các khách hàng đang\nsống ở Boston và New York và Denver.\n47 Cho biết kết quả của câu truy vấn bằng SQL sau ?\nSelect item_no, description\nfrom item\nwhere weight > 100 and weight < 200;\n1. Danh sách các item_no và description của tất cả các món mà có trọng lượng\n(weight) nhỏ hơn 100.\n2. Danh sách các item_no của tất cả các món mà có trọng lượng từ 101 đến 199..\n3. Danh sách của tất cả các món mà có trọng lượng lớn hơn 200.\n4. Danh sách các item_no và description của tất cả các món mà có trọng\nlượng từ 101 đến 199..\n48 Cho biết kết quả của câu truy vấn bằng SQL sau ?\nSelect min(MoTaSanPham)\nfrom SanPham;\n1. Trả về giá trị nhỏ nhất của cột MoTaSanPham.\n2. Câu lệnh trên bị lỗi.\n3. Không có câu nào đúng.\n4. Trả về dòng có ký tự chữ cái đầu tiên theo thứ tự abc của cột\nMoTaSanPham trong bảng SanPham.\n49 Cho biết kết quả của câu truy vấn bằng SQL sau ?\nSelect sum(DonGia) as TongDonGia\n\n<!-- PAGE:12 -->\nfrom SanPham\nwhere LoaiSanPham = ‘Cotton’;\n1. Trả về tổng đơn giá của tất cả các sản phẩm mà có lọai sản phẩm là\nCotton.\n2. Trả về tổng đơn giá của tất cả các sản phẩm.\n3. Trả về đơn giá của bất kỳ sản phẩm nào có trong bảng SanPham.\n4. Trả về đơn giá của sản phẩm đầu tiên mà có lọai sản phẩm là \"Cotton\" trong\nbảng SanPham.\n50 Cho các bảng sau:\nSinhVien(MaSV,TenSV,DiaChi,MaKhoaHoc)\nKetQua(MaSV,MaMH,Diem)\nMonHoc(MaMH,TenMH)\nCho câu truy vấn SQL sau:\nSELECT TenSV, AVG(Diem)\nFROM SinhVien s,KetQua k\nWHERE s.MaSV=k.MaSV\nGROUP BY TenSV\nHAVING avg(Diem) >70\nKết quả nào sau đây là đúng cho câu truy vấn trên?\n1. Câu truy vấn trên không đúng cú pháp.\n2. Câu truy vấn trên trả về tên sinh viên và điểm trung bình cuả sinh viên đó.\n3. Câu truy vấn trên trả về Tên của những sinh viên có điểm trung bình lớn\nhơn 70.\n4. Tất cả đều sai.\n51 Cho các bảng sau:\nKhachHang (MaKH, TenKH, ThanhPho)\nSanPham(MaSP, TenSP, SoLuong, DonGia)\nDaiLy (MaDL, TenDL, ThanhPho, HueHong)\nDatHang (MaDH, NgayDH, MaKH, MaDL, MaSP, SoLuong, ThanhTien).\nChọn câu lệnh SQL để giải quyết câu truy vấn sau:\nTăng giá cuả mỗi sản phẩm trong bảng SanPham lên 10% cho tất cả các sản phẩm mà\nkhách hàng 'C01' đặt mua.\n1. Update SanPham set DonGia= DonGia * 1.1 where DatHang.MaKH = 'C01';\n2. Update SanPham, DatHang set SanPham.DonGia = SanPham.DonGia * 10%\nwhere DatHang.MaKH = 'C01';\n3. Update SanPham set DonGia = 1.1 * DonGia where MaSP in (select MaSP\nfrom DatHang where MaKH = 'C01');\n4. Update SanPham set DonGia = 0.1 * DonGia where MaSP in (select MaSP from\nDatHang where MaKH = 'C01');\n52 Cho các bảng sau:\nKhachHang (MaKH, TenKH, ThanhPho)\nSanPham(MaSP, TenSP, SoLuong, DonGia)\nDaiLy (MaDL, TenDL, ThanhPho, HueHong)\n\n<!-- PAGE:13 -->\nDatHang (MaDH, NgayDH, MaKH, MaDL, MaSP, SoLuong, ThanhTien)\nChọn câu lệnh SQL để giải quyết câu query sau.\nLiệt kê danh sách tên các khách hàng đặt mua sản phẩm 'P02' hoặc đặt mua thông qua\nđaị lý 'A04'.\n1. Select TenKH from KhachHang where MaKH in (select MaKH from DatHang\nwhere MaSP = 'P02' OR MaDL = 'A04')\n2. Select TenKH from KhachHang where MaKH in (select o1.MaKH from DatHang\no1, DatHang o2 Where o1.MaSP = 'P02' and o2.MaDL = 'A04' and o1.MaSP =\no2.MaSP);\n3. Select TenKH from KhachHang c, DatHang o1, DatHang o2 where c.MaKH =\no1.MaKH and c.MaKH = o2.MaKH and MaSP = 'P02' and MaDL = 'A04';\n4. Select TenKH from KhachHang c, DatHang o1, DatHang o2 where MaSP = 'P02'\nand MaDL = 'A04';\n53 Cho các lựơc đồ quan hệ sau:\nNhaCungCap(MaNCC,TenNCC,ThanhPho)\nSanPham(MaSP,TenSP,Mau)\nCungCap(MaNCC,MaSP,SoLuong)\nHãy cho biết ý nghĩa của lệnh truy vấn sau:\nSelect TenNCC\nFrom NhaCungCap X\nWhere Not Exists\n(Select *\nFrom CungCap Y\nWhere X.MaNCC = Y.MaNCC)\n1. Trả về tên cuả nhà cung cấp mà không tồn tại trong cơ sở dữ liệu.\n2. Trả về tên cuả nhà cung cấp mà không cung cấp bất kỳ sản phẩm nào.\n3. Trả về tên cuả nhà cung cấp mà không cung cấp tất cả các sản phẩm.\n4. Không có phương án nào.\n54 Cho các phụ thuộc hàm (H I -> D, D -> P) của lược đồ quan hệ N(H I D P), phụ\nthuộc hàm H -> P có thể được suy ra nhờ vào:\n1. Luật phản xạ\n2. Luật thêm vào\n3. Luật bắc cầu\n4. Tất cả điều sai.\n55 Cho các phụ thuộc hàm sau F= (Z Q -> A N C, Z -> C), của lược đồ quan hệ B =\n(Z,Q,A,N,C) ta có thể suy ra:\n1. Z là khóa của lược đồ quan hệ B\n2. Không có câu nào đúng.\n3. Q C là khóa của lược đồ quan hệ B\n4. Z Q là khóa của lược đồ quan hệ B\n56 Cho các phụ thuộc hàm{B Q -> L, L -> H} của lược đồ quan hệ S(B Q L H), phụ\nthuộc hàm B -> H có thể được suy ra nhờ vào:\n\n<!-- PAGE:14 -->\n1. Luật phản xạ\n2. Luật thêm vào\n3. Luật bắc cầu\n4. Tất cả điều sai.\n57 Cho CSDL gồm các bảng sau:\nSinhVien(MaSV,TenSV,DiaChi,MaKhoaHoc)\nKetQua(MaSV,MaMH,Diem)\nMonHoc(MaMH,TenMH)\nCho câu truy vấn SQL sau:\nSELECT TenMH\nFROM MonHoc s,KetQua k\nWHERE s.MaMH=k.MaMH\nGROUP BY TenMH\nHAVING Diem >70\nChọn câu trả lời đúng?\n1. Câu truy vấn trên bị lỗi.\n2. Câu truy vấn trên trả về danh sách tất cả các tên môn học.\n3. Câu truy vấn trên trả về danh sách tất cả các tên môn học mà sinh viên học có\nđiểm lớn hơn 70.\n4. Câu truy vấn trên trả về danh sách tất cả các tên môn học mà sinh viên học có\nđiểm trung bình lớn hơn 70.\n58 Cho CSDL gồm các bảng sau:\nKhachHang(MaKH, TenKH, ThanhPho)\nSanPham(MaSP, TenSP, SoLuong, DonGia)\nDaiLy (MaDL, TenDL, ThanhPho, HueHong)\nDatHang (MaDH, NgayDH, MaKH, MaDL, MaSP, SoLuong, ThanhTien)\nChọn câu lệnh SQL để giải quyết câu truy vấn sau:\nLiệt kê danh sách tên các khách hàng mua sản phẩm 'P02'\n1. Select TenKH from KhachHang c, DatHang o where o.MaSP = 'P02';\n2. Select TenKH from KhachHang c where DatHang.MaSP = 'P02';\n3. Select TenKH from KhachHang c, DatHang o where c.MaKH = o.MaKH and\no.MaSP = 'P02';\n4. Select TenKH from SanPham where MaSP = 'P02';\n59 Cho CSDL gồm các bảng sau:\nSinhVien(MaSV,TenSV,DiaChi,MaKhoaHoc)\nKetQua(MaSV,MaMH,Diem)\nMonHoc(MaMH,TenMH)\nCho 2 câu truy vấn SQL sau:\nSELECT MaSV\nFROM SinhVien\nWHERE MaSV not in (Select MaSV from KetQua where MaMH='CSDL')\nSELECT MaSV\n\n<!-- PAGE:15 -->\nFROM SinhVien s\nWHERE not exists (Select MaSV from KetQua d where MaMH='CSDL' and\ns.masv=d.masv)\nChọn câu trả lời đúng?\n1. Câu truy vấn thứ nhất sẽ trả về số bộ nhiều hơn câu truy vấn thứ hai.\n2. Câu truy vấn thứ nhất sẽ trả về số bộ ít hơn câu truy vấn thứ hai.\n3. Cả hai câu truy vấn trên cho cùng một kết quả.\n4. Câu truy vấn thứ hai bị lỗi.\n60 Cho CSDL gồm các bảng sau:\nSinhVien(MaSV,TenSV,DiaChi,MaKhoaHoc)\nKetQua(MaSV,MaMH,Diem)\nMonHoc(MaMH,TenMH)\nCho câu truy vấn SQL sau:\nSELECT TenSV\nFROM SinhVien s,KetQua k\nWHERE s.MaSV =k.MaSV\nand Diem is null\nChọn câu trả lời đúng?\n1. Câu truy vấn trên không hợp lệ.\n2. Nếu sinh viên nào bị trùng tên thì không in ra được kết quả.\n3. Câu truy vấn trên trả về danh sách các tên sinh viên mà chưa có cho điểm\ncủa một hoặc vài môn học nào đó.\n4. Câu truy vấn trên trả về danh sách các tên sinh viên mà chưa có cho điểm tất cả\ncác môn học nào đó.\n61 Cho CSDL gồm các bảng sau:\nSinhVien(MaSV,TenSV,DiaChi,MaKhoaHoc)\nKetQua(MaSV,MaMH,Diem)\nMonHoc(MaMH,TenMH)\nCho câu truy vấn SQL sau:\nSELECT TenSV,Avg(Diem)\nFROM SinhVien s,KetQua k\nWHERE s.MaSV =k.MaSV\nChọn câu trả lời đúng?\n1. Câu truy vấn trên bị lỗi, không thể thực hiện được.\n2. Câu truy vấn trên trả về danh sách các tên sinh viên và điểm trung bình của từng\nsinh viên đó.\n3. Câu truy vấn trên trả về danh sách các tên sinh viên và điểm của từng môn học.\n4. Tất cả đều sai.\n62 Cho CSDL gồm các bảng:\nSinhVien(MaSV,TenSV,DiaChi,MaKhoaHoc)\nKetQua(MaSV,MaMH,Diem)\n\n<!-- PAGE:16 -->\nMonHoc(MaMH,TenMH)\nCho 2 câu truy vấn SQL sau:\nSELECT MaSV\nFROM SinhVien\nWHERE MaSV not in (Select MaSV from KetQua where MaMH='CSDL')\nSELECT MaSV\nFROM SinhVien\nWHERE not exists (Select MaSV from KetQua where MaMH='CSDL' )\nChọn câu trả lời đúng?\n1. Câu truy vấn thứ nhất sẽ trả về số bộ nhiều hơn câu truy vấn thứ hai.\n2. Câu truy vấn thứ nhất sẽ trả về số bộ ít hơn câu truy vấn thứ hai.\n3. Cả hai câu truy vấn trên cho cùng một kết quả.\n4. Câu truy vấn thứ hai bị lỗi, không thể thực thi được.\n63 Cho CSDL gồm các bảng:\nSinhVien(MaSV,TenSV,DiaChi,MaKhoaHoc)\nKetQua(MaSV,MaMH,Diem)\nMonHoc(MaMH,TenMH)\nCho câu truy vấn SQL sau:\nSELECT TenMH, count(*)\nFROM MonHoc s,KetQua k\nWHERE s.MaMH=k.MaMH\nAnd Diem>40\nAnd k.MaMH in(Select MaMH From KetQua Group by MaMH Having count(*)>5)\nGROUP BY TenMH\nChọn câu trả lời đúng?\n1. Danh sách các tên môn học có trên 5 sinh viên học.\n2. Trả về tên môn học và số sinh viên tham gia học. Mỗi môn học có nhiều\nhơn 5 sinh viên học và có điểm lớn hơn 40.\n3. Câu truy vấn trên bị lỗi.\n4. Danh sách các tên môn học có trên 5 sinh viên học mà có điểm lớn hơn 40.\n64 cho hai quan hệ C (N, W) và A (W, D) và các câu query sau:\nP:\nSELECT N\nFROM C, A\nWHERE C.W=A.W;\nvà\nT:\nSELECT N\nFROM C\nWHERE W in\n(SELECT W From A);\n\n<!-- PAGE:17 -->\nCâu nào sau đây là đúng?\n1. P và T trả về kết quả như nhau.\n2. P và T trả về kết quả khác nhau\n3. Kết quả cuả P luôn luôn chứa kết quả cuả T.\n4. Kết quả cuả T luôn luôn chứa kết quả cuả P.\n65 Cho lược đồ B(P, Z, X, E) đạt BCNF, có khóa chính là P.\nPhụ thuộc hàm nào sau đây không là của B?\n1. {P} -->{Z, X, E}\n2. {Z} -->{Z}\n3. {E}-->{Z}\n4. {P} --> {P}\n66 Cho lược đồ Cơ Sở Dữ liệu sau:\nNhanVien ( MaNV, HoNV, TenNV, DiaChi, ThanhPho )\nKhachHang( MaKH, TenKH, DiaChi, ThanhPho, SoDu, GioiHanTinDung)\nHoaDon( MaHD, NgayLapHoaDon, MaKH, MaNV)\nChiTietHoaDon (MaHD, MaSP, SoLuong,GiaBan )\nSanPham(MaSP,MoTa, NhomHang, KhoHang,GiaGoc)\nDựa vào lược đồ Cơ Sở Dữ liệu trên,Hãy liệt kê tất cả các thông tin Khách hàng có giới\nhạn tín dụng là 7500.\n1. SELECT MaNV WHERE GioiHanTinDung=7500\n2. SELECT KhachHang WHERE GioiHanTinDung=’7500’\n3. SELECT * From KhachHang WHERE GioiHanTinDung=7500\n4. SELECT MaKH WHERE GioiHanTinDung=7500\n67 Cho lược đồ Cơ sở dữ liệu sau:\nSinhVien(MaSV, HoSV, TenSV, Phai, NgaySinh, DiaChi, DienThoai, MaLop)\nLop(MaLop, TenLop, MaKhoa, GVCN)\nKetQua(MaSV, MaMH, LanThi, Diem)\nMonHoc(MaMH, TenMH, SoTinChi)\nLiệt kê danh sách các sinh viên có điểm điểm trung bình cao nhất. Danh sách gồm\n(MaSV, HoSV, TenSV,DiemTrungBinh)?\n1. Select Top 1 K.MaSV, HoSV, TenSV,DiemTrungBinh=Avg(Diem)\nFrom SinhVien S, KetQua K\nWhere S.MASV=K.MASV\nGroup by K.MaSV, HoSV, TenSV\n2. Select K.MaSV, HoSV, TenSV,DiemTrungBinh=Avg(Diem)\nFrom SinhVien S, KetQua K\nWhere S.MASV=K.MASV\nAnd DiemTrungBinh>=ALL(Select Avg(Diem) From KetQua Group by MaSV )\n3. Select K.MaSV, HoSV, TenSV,DiemTrungBinh=Avg(Diem)\nFrom SinhVien S, KetQua K\nWhere S.MASV=K.MASV\nAnd DiemTrungBinh>=ALL(Select Avg(Diem) From KetQua Group by MaSV )\n\n<!-- PAGE:18 -->\nGroup by K.MaSV, HoSV, TenSV\n4. Select K.MaSV, HoSV, TenSV,DiemTrungBinh=Avg(Diem)\nFrom SinhVien S, KetQua K\nWhere S.MASV=K.MASV\nGroup by K.MaSV, HoSV, TenSV\nHaving avg(diem)>=ALL(Select Avg(Diem) From KetQua Group by MaSV )\n68 Cho lược đồ Cơ sở dữ liệu sau:\nSinhVien(MaSV, HoSV, TenSV, Phai, NgaySinh, DiaChi, DienThoai, MaLop)\nLop(MaLop, TenLop, MaKhoa, GVCN)\nKetQua(MaSV, MaMH, LanThi, Diem)\nMonHoc(MaMH, TenMH, SoTinChi)\nTạo query để tính sỉ số thực trên từng lớp. Danh sách bao gồm: MaLop, TenLop và\nSiSo ?\n1. Select S.Malop,TenLop,SiSo=Sum(MaSV)\nFrom Lop L, SinhVien S\nGroup by S.Malop,TenLop\n2. Select S.Malop,TenLop,SiSo=Sum(MaSV)\nFrom Lop L, SinhVien S\nWhere L.Malop=S.MaLop\nGroup by S.Malop,TenLop\n3. Select S.Malop,TenLop,SiSo=Count(MaSV)\nFrom Lop L, SinhVien S\nWhere L.Malop=S.MaLop\nGroup by S.Malop,TenLop\n4. Select S.Malop,TenLop,SiSo=Count(SinhVien)\nFrom Lop L, SinhVien S\nWhere L.Malop=S.MaLop\nGroup by S.Malop,TenLop\n69 Cho lược đồ Cơ sở dữ liệu sau:\nSinhVien(MaSV, HoSV, TenSV, Phai, NgaySinh, DiaChi, DienThoai, MaLop)\nLop(MaLop, TenLop, MaKhoa, GVCN)\nKetQua(MaSV, MaMH, LanThi, Diem)\nMonHoc(MaMH, TenMH, SoTinChi)\nLiệt kê danh sách các sinh viên gồm (MaSV, HoSV, TenSV) đăng ký ít nhất là 3 môn\nhọc.\n1. Select K.MaSV, HoSV, TenSV\nFrom SinhVien S, KetQua K\nWhere S.MASV=K.MASV And count(MaMH)>=3\n2. Select K.MaSV, HoSV, TenSV From SinhVien S, KetQua K\nWhere S.MaSV=K.MaSV\nHaving count(MaMH)>=3\n3. Select K.MaSV, HoSV, TenSV From SinhVien S, KetQua K\nWhere S.MaSV=K.MaSV\n\n<!-- PAGE:19 -->\nGroup by K.MaSV, HoSV, TenSV\nHaving count(MaMH)>=3\n4. Select K.MaSV, HoSV, TenSV From SinhVien S, KetQua K\nWhere S.MASV=K.MASV And count(MaMH)>=3\nGroup by K.MaSV, HoSV, TenSV\n70 Cho lược đồ CSDL gồm các bảng sau:\nKhachHang(MaKH, TenKH, ThanhPho)\nSanPham(MaSP, TenSP, SoLuong, DonGia)\nDaiLy (MaDL, TenDL, ThanhPho, HueHong)\nDatHang(MaDH, NgayDH, MaKH, MaDL, MaSP, SoLuong, ThanhTien)\nChọn câu lệnh SQL để giải quyết câu truy vấn sau.\nLiệt kê tên các sản phẩm mà có từ hai khách hàng trở lên đặt hàng.\n1. Select TenSP from SanPham where MaSP in (select MaSP from DatHang where\nMaKH = 'c01' and MaKH = 'c02');\n2. Select TenSP from SanPham where MaSP in (select o1.MaSP from DatHang o1,\nDatHang o2 where o1.MaKH = 'c01' and o2.MaKH = 'c02' and o1.MaSP =\no2.MaSP);\n3. Select TenSP from SanPham p, DatHang o1, DatHang o2 where p.MaSP =\no1.MaSP and p.MaSP = o2.MaSP;\n4. Select distinct TenSP from SanPham p, DatHang o1, DatHang o2 where\np.MaSP = o1.MaSP and p.MaSP = o2.MaSP and o1.MaKH <> o2.MaKH;\n71 Cho lược đồ CSDL sau:\nNhanVien ( MaNV, HoNV, TenNV, DiaChi, ThanhPho )\nKhachHang( MaKH, TenKH, DiaChi, ThanhPho, SoDu, GioiHanTinDung)\nHoaDon( MaHD, NgayLapHoaDon, MaKH, MaNV)\nChiTietHoaDon (MaHD, MaSP, SoLuong,GiaBan )\nSanPham(MaSP,MoTa, NhomHang, KhoHang,GiaGoc)\nDựa vào lược đồ Cơ Sở Dữ liệu trên, Liệt kê ra sản phẩm có giá lớn nhất?\n1. Select * From SanPham\nWhere GiaGoc=Max(GiaGoc)\n2. Select * From SanPham\nWhere GiaGoc=(Select Max(GiaGoc) From SanPham)\n3. Select Top 1 * From SanPham\nOrder by GiaGoc\n4. Tất cả các phương án trên là đúng.\n72 Cho lược đồ quan hệ R(patient, consultant, hospital, address, date, time) với Khoa\nchính: (patient, consultant). Xác định dạng chuẩn cao nhất của R?\n1. Dạng chuẩn 3 (3NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 1(1NF)\n4. Dạng chuẩn Boyee-Codd (BCNF)\n\n<!-- PAGE:20 -->\n73 Cho lược đồ quan hệ gồm:\nNhaCungCap(MaNCC,TenNCC,ThanhPho)\nHangHoa(MaHang,TenHang,MauSac)\nCungUng(MaNCC,MaHang,SoLuong)\nDùng SQL để tạo câu truy vấn sau: Liệt kê danh sách gồm MaHang,TenHang và số nhà\ncung cấp đến từ Atlanta mà cung cấp các sản phẩm có số lượng >100?\n1. Select Y.MaHang, Y.TenHang, Count(*)\nFrom NhaCungCap X, HangHoa Y, CungUng Z\nWhere X.MaNCC = Z.MaNCC and Z.MaHang = Y.MaHang\nand X.ThanhPho= 'Atlanta' and Z.SoLuong > 100;\n2. Select Y.MaHang, Y.TenHang, Count(*)\nFrom NhaCungCap X, HangHoa Y, CungUng Z\nWhere X.MaNCC = Z.MaNCC and Z.MaHang = Y.MaHang and X.ThanhPho=\n'Atlanta'\nGroup by Y.MaHang, Y.TenHang\nHaving Count(*) > 100\nOrder by Y.MaHang ;\n3. Select Y.MaHang, Y.TenHang, Count(*)\nFrom NhaCungCap X, HangHoa Y, CungUng Z\nWhere X.MaNCC = Z.MaNCC and Z.MaHang = Y.MaHang\nand X.ThanhPho= 'Atlanta' and Z.SoLuong > 100\nGroup by Y.MaHang, Y.TenHang\nOrder by Y.MaHang ;\n4. Select Y.MaHang, Y.TenHang, Count(*)\nFrom NhaCungCap X, HangHoa Y, CungUng Z\nWhere X.MaNCC = Z.MaNCC and Z.MaHang = Y.MaHang\nand X.ThanhPho= 'Atlanta' and Z.SoLuong > 100\nOrder by Y.MaHang ;\n74 Cho lược đồ quan hệ gồm:\nNhaCungCap(MaNCC,TenNCC,ThanhPho)\nHangHoa(MaHang,TenHang,MauSac)\nCungUng(MaNCC,MaHang,SoLuong)\nTạo câu truy vấn SQL để tìm các sản phẩm được cung ứng bởi tất cả các nhà cung\ncấp.\n1. Select MaHang From CungUng\nGroup By MaHang Having Count(*) = (Select Max(Count(*)) From CungUng Group\nBy MaHang)\n2. Select Max(X.MaHang) From CungUng X, NhaCungCap Y\nWhere X.MaNCC = Y.MaNCC\n3. Select P.MaHang From HangHoa P, CungUng S\nWhere P.MaHang = S.MaHang\n4. Select MaHang From CungUng\nGroup By MaHang Having Count(*) = (Select Count(*) From NhaCungCap)\n\n<!-- PAGE:21 -->\n75 Cho lược đồ quan hệ gồm:\nNhaCungCap(MaNCC,TenNCC,ThanhPho)\nHangHoa(MaHang,TenHang,MauSac)\nCungUng(MaNCC,MaHang,SoLuong)\nTạo câu truy vấn SQL để tính tổng số lượng của từng sản phẩm đã cung ứng?\n1. Select MaHang,sum(SoLuong) From CungUng Group By MaHang;\n2. Select MaNCC, MaHang, sum(SoLuong) From HangHoa H, CungUng C\nWhere H.MaHang = C.MaHang\nGroup by MaNCC, MaHang;\n3. Select MaHang,SoLuong From CungUng;\n4. Select sum(SoLuong) From CungUng;\n76 Cho lược đồ quan hệ gồm:\nPhongBan(MaPB,TenPB,NganSach)\nNhanVien(MaNV,TenNV,ThanhPho,Luong,MaPB)\nSùng SQL để tạo câu truy vấn sau: Liệt kê tên các phòng ban có ngân sách ít hơn tổng\ntiền lương cuả các nhân viên làm việc trong phòng ban đó?\n1. Select TenPB From PhongBan P, NhanVien N\nWhere N.MaPB=P.MaPB AND NganSach <Luong\n2. Select TenPB From PhongBan P\nWhere NganSach< (Select sum(Luong) From NhanVien N Where N.MaPB =\nP.MaPB)\n3. Select TenPB From PhongBan\nWhere NganSach< (Select sum(Luong) From NhanVien)\n4. Select TenPB From PhongBan P, NhanVien N\nWhere N.MaPB=P.MaPB AND NganSach <(Select sum(Luong) From NhanVien\nGroup By MaPB)\n77 Cho lược đồ quan hệ Q(A,B,C,D) và tập phụ thuộc hàm F={AB->C, B->D,BC->A}.\nHỏi Q đạt dạng chuẩn nào?\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyee-Codd (BCNF)\n78 Cho lược đồ quan hệ Q(A,B,C,D) và tập phụ thuộc hàm F={AB->C, D->B,C->ABD}.\nHỏi Q đạt dạng chuẩn nào?\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyee-Codd (BCNF)\n79 Cho lược đồ quan hệ Q(A,B,C,D) và tập phụ thuộc hàm F={AB->CD, B->C,C->D}.\nPhụ thuộc hàm nào là dư thưà?\n1. AB->CD\n2. B->C\n3. C->D\n\n<!-- PAGE:22 -->\n4. Không có phụ thuộc hàm dư thưà.\n80 Cho lược đồ quan hệ Q(A,B,C,D,E,G) và tập phụ thuộc hàm F={A->BC, C->DE,E-\n>G}. Hỏi Q đạt dạng chuẩn nào?\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyee-Codd (BCNF)\n81 Cho lược đồ quan hệ Q(A,B,C,D,E,G,H) và tập phụ thuộc hàm F={A->BC,D->E,H-\n>G}. Hỏi Q đạt dạng chuẩn nào?\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyee-Codd (BCNF)\n82 Cho lược đồ quan hệ Q(A,B,C,D,E,G,H) và tập phụ thuộc hàm F={C->AB,D->E,B-\n>G}. Hỏi Q đạt dạng chuẩn nào?\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyee-Codd (BCNF)\n83 Cho lược đồ quan hệ Q(A,B,C,D,E,I) và tập phụ thuộc hàm F={ACD->EBI, CE->AD}.\nHỏi Q đạt dạng chuẩn nào?\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyee-Codd (BCNF)\n84 Cho lược đồ quan hệ Q(C,S,Z) và tập phụ thuộc hàm F={CS->Z,Z->C}. Hỏi Q đạt\ndạng chuẩn nào?\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyee-Codd (BCNF)\n85 Cho lược đồ quan hệ R và tập các phụ thuộc hàm F={AB->E, AG->I, BE->I, E->G,\nGI->H}. Phụ thuộc hàm nào sau đây được suy ra từ F?\n1. AB->GH\n2. A->G\n3. B->I\n4. A->I\n86 Cho lược đồ quan hệ R(A,B,C,D) và tập phụ thuộc hàm F={A->BC, B->D,AB->D}.\nPhụ thuộc hàm nào là dư thưà?\n\n<!-- PAGE:23 -->\n1. A->BC\n2. B->D\n3. AB->D\n4. Không có phụ thuộc hàm dư thưà.\n87 Cho lược đồ quan hệ R(B,K,Q,A,O) với tập phụ thuộc hàm F={BK->QO, K->A, A-\n>B}.\nPhụ thuộc hàm nào sau đây không được dẫn xuất ra từ F?\n1. K->AQO\n2. B->KQO\n3. A->QO\n4. K->B\n88 Cho lược đồ quan hệ R(Emp#,Dept#,City) và khóa K(Emp#,Dept#), tập phụ thuộc\nhàm F:\nF = {Emp# -> City, Emp# -> Dept#, Dept# -> City, Emp#,Dept# -> City},\nTập phụ thuộc hàm nào sau đây là phủ tối thiểu của F?\n1. {Emp#, Dept# -> City, Emp# -> Dept}\n2. {Emp# -> Dept#, Dept# -> City}\n3. {Emp# -> City, Dept# -> City}\n4. {Emp# -> City, Emp# -> Dept#}\n89 Cho lược đồ quan hệ R(I,V,H,P,O,F,M) với tập phụ thuộc hàm F={IV->FM, O->IVH,\nHF->PM, HPM->F, IVM->O}.\nBao đóng của {I V} là:\n1. {I H P M O F}\n2. {I V H P M O F}\n3. {I V H M O F}\n4. {I V H P M O}\n90 Cho lược đồ quan hệ R(J, F, Z, G) với tập phụ thuộc hàm F={J F->Z G, F Z->J G}.\nBao đóng của {J F} là:\n1. {J F Z}\n2. {G J Z}\n3. {J F G}\n4. {F Z J G}\n91 Cho lược đồ quan hệ R(N,W,R,B,C) với tập phụ thuộc hàm F={N->W, W->R, N->B,\nC->N, B->C}. Tập thuộc tính nào sau đây không phải là khóa?\n1. B\n2. W, R\n3. N\n4. C\n92 Cho lược đồ quan hệ R(P, G, I, F, O) với tập phụ thuộc hàm F={P->G, G->I, GI->P,\nP->F, O->P, F->O}. Tập thuộc tính nào sau đây không phải là khóa?\n\n<!-- PAGE:24 -->\n1. G, I\n2. F\n3. P\n4. O\n93 Cho lược đồ quan hệ R(V,Z,W,Y,F) với tập phụ thuộc hàm F={UX->VB, X->N, N->U}.\nPhụ thuộc hàm nào sau đây không được suy diễn từ F:\n1. VZ->V\n2. VY->WZ\n3. ZW->YF\n4. Z->F\n94 Cho lược đồ quan hệ R(W,B,F,K,A) với tập phụ thuộc hàm F={WB->F, FK->A, F->W,\nA->K}. Bao đóng của tập thuộc tính {W, B, A} đối với F là:\n1. {W B A}\n2. {W B A K}\n3. {W B F K A}\n4. {W B A F}\n95 Cho lược đồ quan hệ sau: Sach(TenSach,TacGia,NamXB,NhaXB)\nChúng ta có thể suy ra phụ thuộc hàm:\n1. TacGia,NhaXB -> NhaXB\n2. TacGia -> NhaXB\n3. TenSach-> TacGia\n4. NamXB -> NhaXB\n96 Cho mô hình thực thể kết hợp (Mô hình ER) như hình bên.\nHãy chuyển từ mô hình ER sang lược đồ Cơ sở dữ liệu?\n1. Học Viên (Mã học viên, tên học viên, điạ chỉ, ngày sinh, số điện thoại, ngày\nnhập học, mã môn học)\nMôn học(Mã môn học, tên môn học, thời lượng) Khoá chính là Mã môn học\nVới: khoá chính cuả bảng học viên là Mã học viên và khoá chính cuả bảng\nmôn học là Mã môn học.\n2. Học Viên (Mã học viên, tên học viên, điạ chỉ, ngày sinh, số điện thoại, ngày nhập\nhọc,Mã môn học)\nMôn học(Mã môn học, tên môn học, thời lượng, Mã học viên)\nVới: khoá chính cuả bảng học viên là Mã học viên, Mã môn học\nvà khoá chính cuả bảng môn học là Mã môn học, Mã học viên.\n3. Học Viên (Mã học viên, tên học viên, điạ chỉ, ngày sinh, số điện thoại, ngày nhập\nhọc)\n\n<!-- PAGE:25 -->\nMôn học(Mã môn học, tên môn học, thời lượng)\nGhiDanh(Mã học viên, Mã môn học)\nVới: khoá chính cuả bảng học viên là Mã học viên và khoá chính cuả bảng môn học\nlà Mã môn học.\n4. Học Viên (Mã học viên, tên học viên, điạ chỉ, ngày sinh, số điện thoại, ngày nhập\nhọc)\nMôn học(Mã học viên, tên môn học, thời lượng, Mã học viên)\nVới: khoá chính cuả bảng học viên là Mã học viên và khoá chính cuả bảng môn học\nlà Mã môn học.\n97 Cho quan hệ student(sno, sname, cname, cno) với tập các khóa của student\nK={ (sno, cno),(sname, cname)}. Xác định dạng chuẩn cao nhất của student:\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. BCNF\n4. 3NF\n98 Cho quan hệ (A,B,C), nếu A -> B, A -> C, và B -> C , câu nào sau đây đúng?\n1. Quan hệ không ở dạng chuẩn 2NF\n2. B là 1 khóa chính\n3. C là 1 định danh\n4. Quan hệ giữa A và B là 1 khóa chính\n99 Cho quan hệ CungUng(MaNCC,MaHang,SoLuong)\ncâu truy vấn SQL nào sao đây tương đương với phép chiếu (project) trong đại số quan\nhệ dựa trên cột MaNCC?\n1. Select MaNCC From CungUng;\n2. Select MaNCC From CungUng Order by MaNCC;\n3. Select * From CungUng;\n4. Select Distinct MaNCC From CungUng;\n100 Cho quan hệ CungUng(MaNCC,MaHang,SoLuong)\nCâu truy vấn SQL nào sao đây tương ứng với phép chiếu (project) và phép chọn\n(selection) trong đại số quan hệ ?\n1. Select MaNCC From CungUng;\n2. Select * From CungUng;\n3. Select Distinct S1.MaNCC From CungUng S1, CungUng S2 Where S1.SoLuong\n> S2.SoLuong;\n4. Select Distinct MaNCC From CungUng Where SoLuong> 35;\n101 Cho quan hệ R([F,Z],C,K,S) ít nhất là đạt dạng chuẩn 3. Phụ thuộc hàm nào sau\nđây bị vi phạm?\n1. FC->S\n2. CK->S\n3. FZ->C\n4. FZ->K\n\n<!-- PAGE:26 -->\n102 Để giới hạn số dòng bị trùng trong câu truy vấn, Từ khóa nào nào sao đây được sử\ndụng trong câu lệnh Select?\n1. Check\n2. Alter\n3. Distinct\n4. Specific\n103 Để lấy tất cả các dòng trong hai Table A và B ta dùng toán tử?\n1. product\n2. intersection\n3. union\n4. difference\n104 Để sửa đổi cấu trúc của bảng ta sử dụng lệnh:\n1. ALTER DATABASE\n2. ALTER TABLE\n3. ALTER COLUMN\n4. Lựa chọn khác\n105 Để tạo bảng CSDL ta sử dụng lệnh:\n1. CREATE DATABASE\n2. CREATE TABLE\n3. ALTER TABLE\n4. Lựa chọn khác\n106 Để thay đổi dữ liệu hiện thời trong một bảng, bạn sẽ sử dụng lệnh _____.\n1. DELETE\n2. CHANGE\n3. SELECT\n4. UPDATE\n107 Đếm (Count), Tổng (Sum), Trung bình (Avg), Tối đa (Max), và Tối thiểu (Min) là một\nsố trong các hàm thống kê (statistics) sẵn có hoặc các hàm _____ có thể được sử dụng\ntrong một truy vấn.\n1. Accumulated (tổng)\n2. Allowed (được phép)\n3. Primary (chính)\n4. Aggregate (gộp nhóm)\n108 Điều kiện nào sau đây trong một quan hệ luôn luôn đạt dạng chuẩn 2 (2NF)\n1. Nếu có phụ thuộc bắc cầu.\n2. Nếu tất cả các khóa của quan hệ này chỉ gồm một thuộc tính.\n3. Nếu chỉ có một khóa.\n4. Nếu tất cả các phụ thuộc hàm là riêng phần.\n\n<!-- PAGE:27 -->\n109 Điều kiện để 2 bảng có thể kết (join) với nhau là:\n1. Hai bảng phải có cùng số cột.\n2. Hai bảng phải có chung giá trị trong các dòng.\n3. Hai bảng phải có chung ít nhất một cột.\n4. Hai bảng phải có khóa chính.\n110 Dữ liệu mô tả đầy đủ về một đối tượng gọi là?\n1. Quan hệ\n2. Bộ dữ liệu\n3. Lược đồ quan hệ\n4. Lựa chọn khác\n111 Gỉa sử bảng Employee có n dòng dữ liệu (n>1). Hãy cho biết kết quả lệnh truy vấn\nsau có bao nhiêu dòng?\nSELECT e1.name, e2.name\nFROM employee e1, employee e2\n1. 0\n2. >n\n3. n\n4. < n\n112 Gỉa sử lược đồ quan hệ R(A,B,C,D) đạt 3NF. Phụ thuộc hàm nào sau đây là không\nthuộc tâp phụ thuộc hàm F của R?\n1. BC->D\n2. C->D\n3. C->C\n4. Cả 3 lựa chọn trên\n113 Gỉa sử quan hệ R([K, W], U ,I, Z) đạt 3NF. Phụ thuộc hàm nào sau đây là sai?\n1. K, W->U\n2. U, I->Z\n3. Lựa chọn khác\n4. K, W->I\n114 Hai thực thể kết hợp với nhau theo mối kết hợp 1-n (không có phát sinh thuộc tính\ntrong mối kết hợp) thì khi chuyển sang quan hệ số quan hệ sẽ là?\n1. 2\n2. 3\n3. 1\n4. Tất cả đều sai\n115 Hai thực thể kết hợp với nhau theo mối kết hợp n-n thì khi chuyển sang quan hệ số\nquan hệ sẽ là?\n1. 2\n2. 3\n3. 1\n\n<!-- PAGE:28 -->\n4. Tất cả đều sai\n116 Hàm dùng để tính tổng các giá trị của cột kiểu number là:\n1. ADD\n2. TOTAL\n3. AVERAGE\n4. SUM\n117 Hàm nào sau đây dùng để tính tổng các giá trị của cột thuộc kiểu number?\n1. TOTAL\n2. SUM\n3. ADD\n4. AVERAGE\n118 Hãy chuyển từ mô hình ER sang lược đồ Cơ sở dữ liệu?\nVới mô hình thực thể kết hợp (Mô hình ER) như hình bên.\n1. Học Viên (Mã học viên, tên học viên, điạ chỉ, ngày sinh, số điện thoại, ngày nhập\nhọc, mã môn học)\nMôn học(Mã môn học, tên môn học, thời lượng)\nVới: khoá chính cuả bảng học viên là Mã học viên\nKhoá chính cuả bảng \"Môn học\" là Mã môn học\nKhoá chính cuả bảng \"Phiếu Ghi Danh\" là Mã học viên, Mã môn học\n2. Học Viên (Mã học viên, tên học viên, điạ chỉ, ngày sinh, số điện thoại)\nMôn học(Mã môn học, tên môn học, thời lượng)\nPhiếu Ghi Danh(Mã học viên,Mã môn học,Ngày nhập học )\nVới: khoá chính cuả bảng \"Học Viên\" là Mã học viên\nKhoá chính cuả bảng \"Môn học\" là Mã môn học\nKhoá chính cuả bảng \"Phiếu Ghi Danh\" là Mã học viên, Mã môn học\n3. Học Viên (Mã học viên, tên học viên, điạ chỉ, ngày sinh, số điện thoại, ngày nhập\nhọc, Mã môn học)\nMôn học(Mã môn học, tên môn học, thời lượng)\nGhiDanh(Mã học viên, Mã môn học)\nVới: khoá chính cuả bảng học viên là Mã học viên\nKhoá chính cuả bảng \"Môn học\" là Mã môn học\nKhoá chính cuả bảng \"Phiếu Ghi Danh\" là Mã học viên, Mã môn học\n4. Học Viên (Mã học viên, tên học viên, điạ chỉ, ngày sinh, số điện thoại, ngày nhập\nhọc)\nMôn học(Mã môn học, tên môn học, thời lượng, Mã học viên)\n\n<!-- PAGE:29 -->\nVới: khoá chính cuả bảng học viên là Mã học viên\nKhoá chính cuả bảng \"Môn học\" là Mã môn học\nKhoá chính cuả bảng \"Phiếu Ghi Danh\" là Mã học viên, Mã môn học\n119 Họ tên, ngày sinh, số CMND của một người là ví dụ cho:\n1. Thực thể\n2. Thuộc tính\n3. Quan hệ\n4. Lựa chọn khác\n120 Khi chuyển mô hình ERD ở trên sang mô hình quan hệ thì số quan hệ là? (hình\nbên)\n1. 5\n2. 6\n3. 7\n4. 4\n121 Khi chuyển sang mô hình quan hệ mối kết hợp giữa NHÂN VIÊN và DỰ ÁN thì sẽ\ncó số quan hệ là?(Hình bên)\n\n<!-- PAGE:30 -->\n1. 3\n2. 2\n3. 4\n4. 5\n122 Khi chuyển sang mô hình quan hệ toàn bộ mô hình ERD ở trên thì sẽ có số quan\nhệ là (Hình bên)?\n1. 3\n2. 6\n3. 4\n4. 5\n\n<!-- PAGE:31 -->\n123 Khi hai hoặc nhiều bảng kết với nhau thì có bao nhiêu lần từ khóa WHERE được\ndùng?\n1. Mỗi bảng 1 lần. n bảng sẽ có n từ khóa WHERE được sử dụng.\n2. Hai.\n3. Một.\n4. Tất cả đều sai.\n124 Khi mỗi một thuộc tính không khoá đều được xác định bởi cả khoá chính, thì quan\nhệ này ít nhất cũng thuộc dạng chuẩn sau:\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyee-Codd (BCNF)\n125 Khi ta nói đến một quan hệ gồm có n-bộ (tuple), n ở đây có nghĩa là:\n1. Số bộ trong quan hệ.\n2. Số byte trong một bộ.\n3. Số thuộc tính trong quan hệ.\n4. Số quan hệ trong Cơ sở dữ liệu.\n126 Khi tạo một khóa ngoại, chúng ta cũng tạo một?\n1. Ràng buộc tham chiếu khóa ngoại\n2. Ràng buộc kiểu con\n3. Ràng buộc khóa ngoại\n4. ràng buộc khóa chính\n127 Khi thực hiện câu lệnh SQL để xóa cấu trúc của một bảng, điều gì xảy ra đối với dữ\nliệu chứa trong bảng đó?\n1. Nếu bảng bị xóa là bảng cha, thì dữ liệu sẽ được đưa vào bảng con tương ứng.\n2. Nếu bảng bị xóa là bảng con, thì dữ liệu sẽ đưa vào bảng cha tương ứng.\n3. Không thể xóa được. Chỉ xóa được cấu trúc của bảng khi tất cả dữ liệu trong\nbảng đó đã bị xóa.\n4. Dữ liệu trong bảng đó cũng bị xóa theo.\n128 Khoá _____ của một bảng là cột hoặc một tập hợp các cột mà các cột này chỉ xác\nđịnh một dòng đã cho trong bảng đó.\n1. Primary (chính)\n2. Secondary (phụ)\n3. Foreign (ngoại)\n4. Minor (nhỏ)\n129 Khoá được định nghiã trên một thuộc tính hoặc một tập thuộc tính như sau:\n1. Là một tập hợp nhỏ nhất các thuộc tính\n2. Bao đóng chưá tất cả các thuộc tính cuả bảng đó\n3. Là tập hợp nhỏ nhất các thuộc tính mà nó xác định được tất cả các thuộc\ntính còn lại trong bảng đó.\n\n<!-- PAGE:32 -->\n4. Nó xác định giá trị cuả tất cả các thuộc tính còn lại trong bảng.\n130 Không có mệnh đề Where trong một câu lệnh Delete có ảnh hưởng gì?\n1. Câu lệnh Delete sẽ lỗi do không có dòng nào được xóa.\n2. Câu lệnh Delete sẽ thông báo cho người sử dụng nhập điều kiện để xóa.\n3. Câu lệnh Delete sẽ xóa tất cả các mẩu tin trong bảng.\n4. Câu lệnh Delete sẽ lỗi do sai cú pháp.\n131 Ký hiệu X->Y được đọc là?\n1. X xác định Y\n2. Y phụ thuộc X\n3. Cả 2 phương án: 1 và 2\n4. Lựa chọn khác\n132 Ký tự nào sau đây được dùng để thay thế cho tất cả các cột trong mệnh đề\nSELECT:\n1. &\n2. @\n3. #\n4. *\n133 Lệnh nào sau đây được dùng để thiết lập khóa ngoại:\n1. Add foreign key MaPB to table NhanVien\n2. Insert MaPB into table NhanVien\n3. Create foreign key (MaPB) references NhanVien\n4. Alter table NhanVien add foreign key (MaPB) references PhongBan(MaPB)\n134 Cho bảng NhanVien(MaNV, HoTenNV, MaPB, Luong). Liệt kê danh sách tất cả các\nnhân viên và được sắp xếp giảm dần theo lương?\n1. SELECT * FROM NhanVien SORT BY Luong DESCENDING;\n2. SELECT * FROM NhanVien IN ORDER OF Luong;\n3. SELECT * FROM NhanVien ORDER BY Luong DESC;\n4. SELECT * FROM NhanVien ORDER BY Luong;\n135 Lược đồ ER giúp chúng ta trong việc?\n1. Thiết kế hàm\n2. Thiết kế cơ sở dữ liệu\n3. Thiết kế modul\n4. Thiết kế thủ tục\n136 Lược đồ quan hệ (Relation Schema) là:\n1. Một tập hợp các bộ.\n2. Tập hợp tất cả các thuộc tính cần quản lý cuả một đối tượng cùng với mối\nquan hệ giữa chúng.\n3. Một tập hợp giá trị dữ liệu.\n4. Mô hình thực thể kết hợp.\n\n<!-- PAGE:33 -->\n137 Lược đồ quan hệ R đạt dạng chuẩn 3 nếu:\n1. R đạt dạng chuẩn 2 và mọi thuộc tính không khoá cuả R đều không phụ\nthuộc bắc cầu vào khoá chính.\n2. Mỗi thuộc tính không khoá cuả R đều phụ thuộc đầy đủ vào khoá\n3. Tất cuả các thuộc tính cuả R có miền giá trị.\n4. R chứa chỉ 3 khoá.\n138 Mệnh đề FROM trong ngôn ngữ truy vấn dữ liệu SQL có tác dụng:\n1. Giới hạn số dòng trong kết quả\n2. Thiết lập điều kiện\n3. Xác định nguồn dữ liệu trong truy vấn\n4. Lựa chọn khác\n139 Mệnh đề gì để giới hạn giá trị đã thống kê của một cột nào đó cho lớn hơn một giá\ntrị cho trước? Kết quả thống kê là các giá trị có thuộc tính là số.\n1. SELECT\n2. GROUP BY\n3. HAVING\n4. WHERE\n140 Mệnh đề nào sau đây được dùng để đặt điều kiện chọn nhóm trong câu lệnh truy\nvấn dữ liệu:\n1. Select\n2. Where\n3. Find\n4. Having\n141 Mệnh đề nào sau đây được dùng để nhập dữ liệu vào bảng publishers\n1. insert into publishers data ('0010', 'Pragmatics', '4 4th ln.', 'Chicago', 'IL')\n2. insert into publishers entities ('0010', 'Pragmatics', '4 4th ln.', 'Chicago', 'IL')\n3. insert into publishers values ('0010', 'Pragmatics', '4 4th ln.', 'Chicago', 'IL')\n4. insert into publishers tuples ('0010', 'Pragmatics', '4 4th ln.', 'Chicago', 'IL')\n142 Mệnh đề nào trong câu truy vấn giới hạn số cột sẽ trả về?\n1. SELECT\n2. ORDER BY\n3. FROM\n4. WHERE\n143 Mệnh đề Order By trong câu lệnh SQL dùng để sắp sếp dữ liệu kết quả truy vấn. Ta\ncó những phương pháp sắp xếp nào?\n1. ACS/DECS\n2. ASC/DESC\n3. ABS/DESC\n4. Lựa chọn khác\n\n<!-- PAGE:34 -->\n144 Mệnh đề SELECT trong ngôn ngữ truy vấn dữ liệu SQL có tác dụng:\n1. Giới hạn số dòng trong kết quả\n2. Giới hạn số cột trong kết quả\n3. Thiết lập điều kiện\n4. Lựa chọn khác\n145 Mệnh đề WHERE trong ngôn ngữ truy vấn dữ liệu SQL có tác dụng:\n1. Giới hạn số cột trong kết quả\n2. Thiết lập điều kiện\n3. Xác định nguồn dữ liệu trong truy vấn\n4. Lựa chọn khác\n146 Mô hình chuẩn để thiết kế hệ thống thông tin là mô hình nào sau đây?\n1. Mô hình E-R\n2. Mô hình dữ liệu quan hệ\n3. Lựa chọn khác\n4. Tất cả lựa chọn trên\n147 Mô hình dữ liệu sử dụng trong các hệ quản trị cơ sở dữ liệu là mô hình nào?\n1. Mô hình thực thể mối kết hợp\n2. Mô hình dữ liệu quan hệ\n3. Cả hai mô hình trên\n4. Lựa chọn khác\n148 Mối kết hợp “Quản lý trực tiếp” được gọi là (Hình bên)?\n1. Mối kết hợp được sinh ra từ một mối kết hợp khác\n2. Nhiều mối kết hợp khác nhau trên một cặp thực thể\n3. Mối kết hợp đệ qui\n\n<!-- PAGE:35 -->\n4. Tất cả đều sai\n149 Mối kết hợp “Quản lý trực tiếp” là mối kết hợp (Hình bên)\n1. 1-0\n2. 0-n\n3. 1-1\n4. 1-n\n150 Mối kết hợp “Quản lý” là mối kết hợp (Hình bên)?\n1. 0-1\n2. 0-n\n3. 1-1\n\n<!-- PAGE:36 -->\n4. 1-n\n151 Mối kết hợp “Tham gia” là mối kết hợp (Hình bên)?\n1. 1-n\n2. n-1\n3. 1-1\n4. n-n\n152 Mối kết hợp “Thuộc” là mối kết hợp (Hình bên)?\n1. 1-1\n2. 1-n\n3. n-n\n\n<!-- PAGE:37 -->\n4. n-1\n153 Mối kết hợp giữa hai thực thể NHÂN VIÊN và LĨNH VỰC là mối kết hợp(Hình bên)\n1. 1-1\n2. 1-n\n3. n-n\n4. Tất cả đều sai\n154 Mối kết hợp giữa hai thực thể SINH VIÊN và MÔN HỌC được diễn giải như sau:\nmỗi sinh viên phải đăng ký ít nhất một môn học và có thể đăng ký nhiều môn. Mỗi môn\nhọc có thể có nhiều sinh viên đăng ký, nhưng có thể không có sinh viên nào đăng ký.\nNhư vậy mối kết hợp giữa SINH VIÊN và MÔN HỌC là ?\n1. 1-1\n2. 1-n\n3. n-n\n4. 0-n\n155 Mối kết hợp giữa SÁCH và TÁC GIẢ là mối kết hợp? (hình bên)\n\n<!-- PAGE:38 -->\n1. 1-n\n2. 1-1\n3. n-1\n4. n-n\n156 Một lược đồ quan hệ đạt BCNF thì sẽ đạt chuẩn:\n1. Dạng chuẩn 3 (3NF)\n2. Dạng chuẩn Boyce-Codd (BCNF)\n3. Cả 2 phương án: 1 và 2\n4. Lựa chọn khác\n157 Một _____ có thể gán các mật khẩu cho những người dùng có quyền, và chỉ\nnhững người dùng đó mới có thể truy cập cơ sở dữ liệu khi nhập mật khẩu được chấp\nnhận.\n1. DBA\n2. người thiết kế cơ sở dữ liệu\n3. Switchboard (bảng mạch chuyển đổi)\n4. biểu đồ E-R\n158 Một bảng có một khoá duy nhất (unique key). Một câu truy vấn thực hiện một phép\nkết bằng trên bảng này với chính nó thông qua khoá này. Bảng này có n dòng. Một\ndòng có giá trị khoá là rỗng (null). Kết quả cuả câu truy vấn trả về bao nhiêu dòng?\n1. ít hơn n dòng.\n2. Nhiều hơn n dòng.\n\n<!-- PAGE:39 -->\n3. không có dòng nào cả.\n4. n dòng\n159 Một bảng có một khoá duy nhất. Một câu truy vấn thực hiện thao tác kết trên bảng\nsử dụng khoá này. Bảng có n hàng. Một hàng có 1 giá trị cuả khoá là rỗng ('null') .\nQuery trả về kết quả là bao nhiêu dòng?\n1. Ít hơn n dòng.\n2. Không có dòng nào.\n3. n dòng\n4. Nhiều hơn n dòng.\n160 Một bảng đạt dạng chuẩn 1 (1NF):\n1. Không có sự lặp lại các thuộc tính và các nhóm trị.\n2. Không rỗng.\n3. Không rỗng và toàn bộ các thuộc tính cuả mọi bộ đều mang giá trị đơn.\n4. Không rỗng và chỉ chứa các trị nguyên tố.\n161 Một bảng đạt dạng chuẩn 3 (3NF):\n1. Toàn bộ các thuộc tính cuả mọi bộ đều mang giá trị đơn.\n2. Không phụ thuộc bắc cầu.\n3. tất cả các lựa chọn trên.\n4. Tất cả các thuộc tính không khoá đều phụ thuộc đầy đủ vào khoá chính\n162 Một bảng đạt dạng chuẩn BC (BCNF) nếu:\n1. Không có phụ thuộc hàm bắc cầu\n2. Bảng này đạt dạng chuẩn 3.\n3. Bảng này đạt dạng chuẩn 2.\n4. Mỗi phụ thuộc hàm đều có phiá bên trái cuả phụ thuộc hàm là siêu khoá.\n163 Một bảng đạt dạng chuẩn thứ nhất (1NF) nếu _____.\n1. Nó không chứa các nhóm lặp\n2. Nó không chứa một khoá ngoại\n3. Nó không chứa một khoá chính\n4. Nó không chứa các khoá dự tuyển.\n164 Một bảng mà không có sự lặp lại ở một nhóm trị, với khoá chính chỉ có một thuộc\ntính, và có một phụ thuộc bắc cầu vi phạm. Vậy bảng này ở dạng chuẩn nào?\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyce-Codd (BCNF)\n165 Một cơ sở dữ liệu có _____ nếu dữ liệu trong nó thoả mãn tất cả các ràng buộc về\ntính nguyên vẹn nhất định.\n1. Tình trạng dư thừa\n2. Tính nguyên vẹn\n\n<!-- PAGE:40 -->\n3. Tính độc lập của dữ liệu\n4. Thiết kế cơ sở dữ liệu\n166 Một cột không là khóa chính trong lược đồ quan hệ này mà là khóa chính trong\nlược đồ quan hệ khác gọi là:\n1. quan hệ\n2. khóa\n3. khóa ngoại\n4. khóa dự tuyển\n167 Một cột không phải là cột khoá nếu nó _____.\n1. Không phải là một phần của khoá chính.\n2. Là một phần của khoá chính.\n3. Nằm trong dạng chuẩn 1 (1NF)\n4. Nằm trong dạng chuẩn 2 (2NF)\n168 Một field dùng để định danh 1 dòng dữ liệu trong bảng gọi là?\n1. Định danh query\n2. Khóa chính\n3. Dòng\n4. Tiêu đề\n169 Một giá trị 'null' được gán vào một thuộc tính nào đó hàm ý là:\n1. Thuộc tính đó là khoá chính hoặc khoá ngoại.\n2. Thuộc tính giới hạn ràng buộc cơ sở dữ liệu.\n3. Giá trị thực không quan trọng ở thời điểm hiện tại.\n4. Giá trị cuả thuộc tính này chỉ có người thiết kế CSDL mới biết.\n170 Một hệ quản trị cơ sở dữ liệu là phần mềm:\n1. Phải quy định những đặc điểm nổi bậc cuả một từ điển dữ liệu.\n2. Cung cấp các dịch vụ phục hồi và xử lý dữ liệu.\n3. Tất cả điều đúng\n4. Cung cấp miền giá trị để lưu trữ dữ liệu.\n171 Một kết hợp giữa các thực thể được gọi là một _____.\n1. mối quan hệ\n2. Ràng buộc về tính nguyên vẹn\n3. Cơ sở dữ liệu\n4. File dữ liệu\n172 Một khoá tối tiểu mà có thể thay thế cho khoá chính của một bảng được gọi là gì?\n1. Khoá chính\n2. Khoá dự tuyển\n3. Khoá ngoại\n4. Thuộc tính khoá.\n\n<!-- PAGE:41 -->\n173 Một loại query được đặc trong mệnh đề WHERE hoặc HAVING cuả một câu Query\nkhác được gọi là:\n1. master query.\n2. subquery.\n3. multi-query.\n4. superquery.\n174 Một lược đồ quan hệ có khóa là một thuộc tính thì ít nhất là đạt chuẩn:\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyce-Codd (BCNF)\n175 Một lược đồ quan hệ đạt 2NF thì sẽ đạt chuẩn:\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 3 (3NF)\n3. BCNF\n4. Các lựa chọn trên đều đúng\n176 Một lược đồ quan hệ đạt 3NF thì sẽ đạt chuẩn:\n1. BCNF\n2. Dạng chuẩn 2 (2NF)\n3. Cả 2 phương án: 1 và 2\n4. Lựa chọn khác\n177 Một lược đồ quan hệ gồm:\n1. Tập hợp các giá trị\n2. Tập hợp các bộ dữ liệu\n3. Tên lược đồ và các thuộc tính của nó\n4. Lựa chọn khác\n178 Một lược đồ quan hệ mà các thuôc tính đều mang giá trị đơn thì sẽ đạt chuẩn:\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyce-Codd (BCNF)\n179 Một lược đồ quan hệ mà các thuộc tính không khóa đều phụ thuộc đầy đủ vào\nkhóa thì sẽ đạt chuẩn:\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyce-Codd (BCNF)\n180 Một lược đồ quan hệ mà các thuộc tính không khóa không phụ thuộc bắc cầu vào\nkhóa thì sẽ đạt chuẩn:\n\n<!-- PAGE:42 -->\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyce-Codd (BCNF)\n181 Một nhân viên quản lý một nhân viên khác là ví dụ tốt nhất của?\n1. Thực thể phụ thuộc\n2. Quan hệ ba ngôi\n3. Quan hệ một ngôi\n4. Quan hệ hai ngôi\n182 Một nhược điểm của một hệ thống cơ sở dữ liệu là _____.\n1. một cỡ file lớn hơn\n2. Khiến cho dữ liệu bị phụ thuộc\n3. Tính nguyên vẹn bị giảm\n4. Năng suất giảm\n183 Một số mô hình dữ liệu sử dụng cho hệ thống cơ sở dữ liệu là?\n1. Mô hình E-R\n2. Mô hình dữ liệu quan hệ\n3. Mô hình dữ liệu mạng, phân cấp, hướng đối tượng\n4. Tất cả các phương án trên.\n184 một thuộc tính nguyên tố là một thuộc tính mà:\n1. Là thành phần cuả một khoá ngoại\n2. Là một giá trị đơn\n3. Là thành phần cuả ít nhất một khoá dự tuyển.\n4. Là thành phần cuả khoá chính.\n185 Một truy vấn làm thay đổi dữ liệu là một truy vấn _____.\n1. Addition (thêm)\n2. Update (cập nhật)\n3. Update (cập nhật)\n4. Select (lựa chọn)\n186 Nếu có các phụ thuộc hàm sau (A->B, B->C) trong lược đồ CSDL R(A,B) và S(B,C)\nthì phép kết giữa R và S sẽ:\n1. Không bảo toàn thông tin.\n2. Mất dữ liệu.\n3. Bảo toàn thông tin.\n4. Tất cả đều sai.\n187 Nếu không có thuộc tính không khóa nào là không phụ thuộc vào một phần của\nkhóa chính, thì quan hệ đó phải ở dạng chuẩn:\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n\n<!-- PAGE:43 -->\n3. Dạng chuẩn 3 (3NF)\n4. Tất cả các câu đều sai.\n188 Nếu lược đồ R(A,B,C), có phụ thuộc hàm A->B và B->C. Thuộc tính nào mang ý\nnghĩa quyết định?\n1. B, C\n2. A, B\n3. A\n4. A, B, C\n189 Nếu một lược đồ quan hệ có 5 thuộc tính, khóa của lược đồ gồm 3 thuộc tính. Khi\nđó ta sẽ có bao nhiêu siêu khóa:\n1. 2\n2. 5\n3. 4\n4. 3\n190 Nếu NK->ME là một phụ thuộc hàm của lược đồ quan hệ H(N,K,M,E), thì:\n1. NK là khóa của H\n2. NK là khóa chính của H.\n3. Không thể tồn tại 2 bộ trong H mà có cùng giá trị của N và K.\n4. Tất cả các câu đều đúng.\n191 Nếu quan hệ R được phân rã thành {R1, R2, R3, …,Rn} và sự phân rã này bảo\ntoàn thông tin thì:\n1. Phép kết tự nhiên giữa R1, R2, ..., Rn sẽ trả về số bộ bằng với số bộ của quan\nhệ R ban đầu.\n2. Mỗi quan hệ R1, R2, ...,Rn đều đạt dạng chuẩn 3NF.\n3. Phép kết tự nhiên giữa R1, R2, ..., Rn sẽ trả về số bộ nhiều hơn số bộ của\nquan hệ R ban đầu.\n4. Không có câu nào đúng.\n192 Người sử dụng có thể hiểu được một cơ sở dữ liệu thông qua một tập hợp các\nbảng, đó gọi là mô hình gì?\n1. Quan hệ\n2. Phân cấp\n3. Mạng\n4. Hướng đối tượng\n193 Nguyên tắc chỉ đạo trong thiết kế CSDL là:\n1. Giảm thiểu sự bất thường khi thêm hoặc xoá dữ liệu.\n2. Giảm thiểu sự bất thường khi cập nhật dữ liệu.\n3. Giảm thiểu dư thừa dữ liệu.\n4. Tất cả điều đúng.\n194 Nguyên tắc chỉ đạo trong việc chuẩn hoá CSDL:\n\n<!-- PAGE:44 -->\n1. Giảm thiểu sự bất thường khi thêm hoặc xoá dữ liệu.\n2. Giảm thiểu sự bất thường khi cập nhật dữ liệu.\n3. Giảm thiểu dư thừa dữ liệu.\n4. Tất cả điều đúng.\n195 Những đặc tính cơ bản để phân biệt DBMS với các hệ thống lập trình khác?\n1. Khả năng quản lý dữ liệu\n2. Khả năng truy xuất dữ liệu\n3. Quản lý giao tác\n4. Tất cả các phương án trên.\n196 Nơi có thể lưu trữ dữ liệu của các ứng dụng. Trong hệ thống CSDL gọi là:\n1. DBMS\n2. Database\n3. CPU\n4. Hard drive\n197 Phát biểu nào sau đây không phải là một lược đồ quan hệ?\n1. Y(D, E, F)\n2. Z(J, K(L, M))\n3. X(B, C)\n4. W(A)\n198 Phép toán nào sau đây trong đại số quan hệ yêu cầu tất cả các bảng phải có cùng\ntập thuộc tính?\n1. Phép kết (Join), Phép chiếu (Projection), Phép kết tự nhiên (natural join)\n2. Phép chia (Division), Phép giao (Intersection), Phép nhân(Multiplication)\n3. Phép chia (Division), Phép giao (Intersection), Phép trừ (Minus)\n4. Phép hợp (Union), Phép giao (Intersection), Phép trừ (Minus).\n199 Phép toán nào trong đại số học (algebra) bao gồm từ OVER, tiếp đó là một danh\nsách các cột?\n1. DELETE (Phép Xoá)\n2. PROJECT (Phép chiếu)\n3. INTERSECT (Phép giao)\n4. Union (Phép hợp)\n200 Phép toán nào trong đại số học quan hệ lấy một tập hợp con dọc của một bảng?\n1. SELECT\n2. DELETE\n3. PROGRAM\n4. PROJECT (Phép chiếu)\n201 Phép toán nào trong đại số quan hệ được sử dụng để lấy một tập kết hợp gồm mọi\ndòng trong bảng thứ nhất với mọi dòng trong bảng thứ hai.\n\n<!-- PAGE:45 -->\n1. Union (Phép hợp)\n2. Difference (Phép trừ)\n3. Product (Phép tích Descartes)\n4. Intersection (Phép giao)\n202 Quan hệ (Relation), bộ (Tuple), thuộc tính (Attribute) thì đồng nghĩa tương ứng\ntheo thứ tự sau:\n1. Bảng (Table), cột(column), dòng(row)\n2. Mẫu tin (Record), tập tin (File), trường(Field)\n3. Tập tin (File), mẫu tin (record), trường (field)\n4. Dòng(row), cột(column) và giá trị (Value).\n203 Quan hệ nhiều-nhiều (n-n) trong lược đồ ERD có thể được trình bày trong mô hình\nquan hệ bởi:\n1. Một khoá chính\n2. Một thuộc tính duy nhất\n3. Một miền giá trị.\n4. Một quan hệ với hai khoá ngoại.\n204 Ràng buộc CHECK có thể được cài đặt trong câu lệnh nào sau đây?\n1. Create table\n2. Alter table\n3. Cả 2 phương án: 1 và 2\n4. Drop table\n205 Ràng buộc tòan vẹn nào sao đây sẽ tự động tạo ra một chỉ mục (index) khi được\nđịnh nghĩa?\n1. Ràng buộc khóa ngoại (Foreign keys)\n2. Ràng buộc miền giá trị (Check Constraint)\n3. Ràng buộc khóa chính (Primary keys)\n4. Ràng buộc NOT NULL\n206 SinhVien (MaSV, HoSV, TenSV, DiaChi, ThanhPho,MaVung)\nDựa vào lược đồ quan hệ trên, Liệt kê danh sách các sinh viên có tên bắt đầu là N?\n1. Select * From SinhVien\nWhere TenSV like 'N%'\n2. Select * From SinhVien\nWhere left(TenSV,1)= 'N'\n3. Select * From SinhVien\nWhere TenSV in (select tensv from SinhVien Where tensv like 'N%' )\n4. Tất cả các phương án trên.\n207 SinhVien (MaSV, HoSV, TenSV, DiaChi, ThanhPho,MaVung)\n\n<!-- PAGE:46 -->\nDựa vào lược đồ quan hệ trên, Liệt kê tất cả các thông tin cuả sinh viên mà có mã sinh\nviên từ 1100 đến 1200?\n1. Select * From SinhVien\n2. Select * From SinhVien\nWhere MaSV between 1100 and 1200\n3. Select SinhVien\nWhere MaSV between 1100 and 1200\n4. Select Masv From SinhVien\nWhere MaSV >=1100\n208 SinhVien (MaSV, HoSV, TenSV, DiaChi, ThanhPho,MaVung)\nDựa vào lược đồ quan hệ trên, thay đổi mã vùng cuả của sinh viên ở Tp.HCM thành\n08?\n1. Update SinhVien\nSet MaVung='08'\nWhere ThanhPho='Tp.HCM'\n2. Update MaVung='08'\nWhere ThanhPho='Tp.HCM'\n3. Update SinhVien\nWhere ThanhPho='Tp.HCM' And MaVung='08'\n4. Tất cả các phương án trên.\n209 Sự phân biệt giữa dữ liệu và thông tin nào sau đây là chính xác nhất?\n1. Dữ liệu và thông tin về bản chất là hoàn toàn giống nhau\n2. Dữ liệu được lưu trữ ở mức thô, thông tin là đã được qua xử lý\n3. Không có sự phân biệt giữa dữ liệu và thông tin\n4. Lựa chọn khác\n210 Sự thể hiện (Bảng hai chiều) của lược đồ quan hệ Q tại thời điểm bất kỳ gọi là?\n1. Quan hệ\n2. Bộ dữ liệu\n3. Lược đồ quan hệ\n4. Lựa chọn khác\n211 Tạo lập một Cơ Sở dữ liệu là quá trình:\n1. Cấu trúc Cơ Sở dữ liệu\n2. Xử lý Cơ Sở dữ liệu\n3. Thiết kế Cơ Sở dữ liệu\n4. Truy vấn Cơ Sở dữ liệu\n212 Tập tất cả các thuộc tính của đối tượng cùng với các mối liên hệ giữa chúng gọi là?\n1. Quan hệ\n2. Bộ dữ liệu\n3. Lược đồ quan hệ\n\n<!-- PAGE:47 -->\n4. Lựa chọn khác\n213 Tất cả các hàm sau đây được xây dựng sẳn trong SQL, ngoại trừ:\n1. COUNT\n2. TOTAL\n3. AVG\n4. MIN\n214 Phép toán nào sau đây, chỉ có hiệu lực khi thực hiện trên các quan hệ trong cùng\nlược đồ CSDL\n1. Intersection (Phép giao)\n2. Không có phương án nào.\n3. Equi-Join (Phép kết bằng)\n4. Cartesian product (Tích Descartes)\n215 Thuộc tính mà xác định duy nhất một bộ trong một quan hệ được gọi là:\n1. Khoá ngoại.\n2. Khoá dự tuyển và khoá chính.\n3. Khoá chính\n4. Khoá dự tuyển.\n216 Phép toán nào sau đây dùng để lấy các dòng dữ liệu có trong cả hai Table A và B.\n1. union (Phép hợp)\n2. Intersection (Phép giao)\n3. product (Phép tích)\n4. difference (Phép trừ)\n217 Trong câu lệnh truy vấn dữ liệu, để đặt bí danh (alias) cho bảng, cột ta sử dụng từ\nkhóa gì?\n1. =\n2. as\n3. &\n4. ->\n218 Trong câu lệnh truy vấn dữ liệu, mệnh đề nào dùng để giới hạn số cột?\n1. Select\n2. From\n3. Where\n4. Having\n219 Trong lệnh cập nhật dữ liệu, nếu ta không dùng mệnh đề WHERE thì:\n1. Sẽ không thực hiện lệnh cập nhật\n2. Chỉ một số dòng được cập nhật\n3. Không có dòng nào được cập nhật\n4. Tất cả các dòng sẽ được cập nhật\n\n<!-- PAGE:48 -->\n220 Trong mô hình dữ liệu quan hệ, các đặc trưng riêng của đối tượng được gọi là?\n1. Thuộc tính\n2. đặc trưng riêng\n3. quan hệ\n4. Lựa chọn khác\n221 Trong SQL để định nghĩa một số DECIMAL có tối đa 7 số, có 4 chữ số thập phân.\nTa khai báo:\n1. DECIMAL (7,3)\n2. DECIMAL (4,3)\n3. DECIMAL (7,4)\n4. DECIMAL (8,3)\n222 Trong SQL, tên bảng (Table Name) phải duy nhất\n_______________________________.\n1. cho tất cả các người sử dụng.\n2. trong phạm vi của một database.\n3. cho tất cả các database.\n4. trong tất cả các bảng mà được tạo ra bởi một người sử dụng nào đó.\n223 Xét hai quan hệ R và S. Hãy cho biết kết quả của lệnh truy vấn sau:\nSelect A From R Where B = ANY (Select B From S)\nR\nA B C\n-----------\na1 b1 c1\na1 b2 c2\na2 b1 c1\na2 b3 c2\na2 b3 c3\na4 b3 c3\nS\nB C\n---------\nb1 c1\nb2 c2\nb4 c3\nb5 c2\n1. Một bảng gồm 1 cột A có 3 dòng (a1), (a1) và (a2)\n2. Một bảng gồm 1 cột B và 2 dòng (b1) và (b2)\n3. Một bảng gồm 1 cột A có 3 dòng (a1), (a1) và (a4)\n4. Một bảng gồm 1 cột A có 5 dòng (a1), (a1), (a2), (a2) và (a2)\n224 Xét lược đồ quan hệ R(T,V,X,P,K) với tập phụ hàm F={T V - >X, X P - >K, X - >T, K\n->P} .Bao đóng của tậpf {T, V, K} là:\n\n<!-- PAGE:49 -->\n1. {T V K P}\n2. {T V X P K}\n3. {T V K X}\n4. {T V K}\n225 Xét lược đồ quan hệ R = (I ,A,N,G,X) với tập phụ thuộc hàm F= {I A -> N G X , I ->\nX} .Khóa của R là:\n1. I\n2. A X\n3. I A\n4. lựa chọn khác\n226 Xét lược đồ quan hệ R(A,B,C,D) với tập phụ hàm F={A->BC, B->D}. Gỉa sử tập\nkhóa K={A}. R sẽ đạt thấp nhất là dạng chuẩn nào?\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyce-Codd (BCNF)\n227 Xét lược đồ quan hệ R(A,B,C,D) với tập phụ hàm F={A->BCD}. Gỉa sử tập khóa\nK={A}. R sẽ đạt thấp nhất là dạng chuẩn nào?\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyce-Codd (BCNF)\n228 Xét quan hệ R với tâp thuộc tính B C V K M. Với tập phụ thuộc hàm: B->C, C V->M\nvà M K->B. Hãy xác định tất cả các khóa của R.\n1. B V K, C V K và V K M\n2. B V M, C V K và V K M\n3. V K, B Kvà V K M\n4. B V, C K và V M\n229 Xét quan hệ R(A B C D E F H) với tập phụ thuộc hàm: A -> D, AE -> H, DF -> BC, E\n-> C,\nH -> E\nPhân rã R thành 3 quan hệ: (AD) (EC) (ABEFH). Phép phân rã đạt chuẩn:\n1. Dạng chuẩn Boyce-Codd (BCNF)\n2. Dạng chuẩn 3 (3NF)\n3. Lựa chọn khác\n4. Dạng chuẩn 1 (1NF)\n230 Xét quan hệ student(sno, sname, cname, cno). Gỉa sử các khóa của Student là\n(sno, cno) , (sname, cname) .\nXác định dạng chuẩn của student:\n\n<!-- PAGE:50 -->\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn Boyce-Codd (BCNF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn 2 (2NF)\n231 Xét R(A,B,C) với tập phụ thuộc hàm F={A->BC; A->C; B->C}. Phụ thuộc hàm nào\ntrrong F là dư thừa?\n1. A->BC\n2. A->C\n3. B->C\n4. Lựa chọn khác\n232 Xét R(A,B,C,D) có khóa chính là A, là 2NF nhưng không đạt 3NF. Phụ thuộc hàm\nnào sau đây là không đúng:\n1. B->C\n2. A->B\n3. C->A\n4. A->C\n233 Xét R(E,J,C,Q,G). Phụ thuộc hàm sau đây trong tập F= {E -> J; E Q -> C; Q J -> G;\nJ -> C} là dư thừa:\n1. J -> C\n2. Q J -> G\n3. E Q-> C\n4. E -> J\n234 Xét R(K,G,B,H,Z,C) Với tập phụ thuộc hàm F={K -> G, K -> B, B H -> Z, B H -> C,\nG -> Z}. Phụ thuộc hàm nào sau đây không được suy ra từ F?\n1. K -> Z\n2. B H -> Z C\n3. K H -> C\n4. G -> B H\n235 Xét R{K , O , U , F , T } với tập phụ thuộc hàm F={ K -> F,T ;F-> O,U; K,U -> O }.\nXác định dạng chuẩn của R?\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyce-Codd (BCNF)\n236 Cho lược đồ quan hệ NhanVien(MaNV, HoTenNV, Luong, MaPB, NguoiQL,\nNgaySinh) và tập phụ thuộc hàm {MaNV->HoTenNV, Luong, MaPB, MaTruongPhong,\nNgaySinh; MaPB->MaTruongPhong}.\nXác định dạng chuẩn cao nhất cuả bảng nhân viên.\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n\n<!-- PAGE:51 -->\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyce-Codd (BCNF)\n237 Cho lược đồ quan hệ R(A,B,C,D) và tập phụ thuộc hàm F={AB->C,D->B,C->ABD}.\nXác định dạng chuẩn cao nhất cuả lược đồ quan hệ R.\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyce-Codd (BCNF)\n238 Cho lược đồ quan hệ R(A,B,C,D,E,H) và tập phụ thuộc hàm F={A->E,C->D,E-\n>DH}. Xác định dạng chuẩn cao nhất cuả lược đồ quan hệ R.\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyce-Codd (BCNF)\n239 Cho lược đồ quan hệ R(A,B,C,D,E,I) và tập phụ thuộc hàm F={ACD->EBI,CE-\n>AD}. Xác định dạng chuẩn cao nhất cuả lược đồ quan hệ R.\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyce-Codd (BCNF)\n240 Cho lược đồ quan hệ R(B,F,D,H,I) và tập phụ thuộc hàm T={B->HI,H->FD,BD->F}.\nTìm bao đóng cuả tập thuộc tính {BH}.\n1. {FDHI}\n2. {BFDH}\n3. {BFDHI}\n4. {BFHI}\n241 Cho lược đồ quan hệ R(B,P,V,L,H) và tập phụ thuộc hàm F={B->P, P->V, PV->B,B-\n>L,H->B, L->H}.\nTập thuộc tính nào sau đây không phải là khoá?\n1. L\n2. B\n3. H\n4. Tất cả các phương án trên đều là khoá.\n242 Cho lược đồ quan hệ R(C,A,M,I,Z) và tập phụ thuộc hàm T={C->IZ,I->AM,CM->A}.\nTìm bao đóng cuả tập thuộc tính {AIZ}.\n1. {CAMI}\n2. {AMIZ}\n3. {CIAM}\n4. {ZIMC}\n\n<!-- PAGE:52 -->\n243 Cho lược đồ quan hệ R(C,F,O,A,K) và tập phụ thuộc hàm T={C->AK,A->FO,CO-\n>F}. Xác định dạng chuẩn cao nhất cuả lược đồ quan hệ R.\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyce-Codd (BCNF)\n244 Cho lược đồ quan hệ R(E,S,J,W,N) và tập phụ thuộc hàm F={ES->JN, S->W, W-\n>E}. Phụ thuộc hàm nào sau đây không được suy diễn ra từ tập F?\n1. SJ->WN\n2. S->N\n3. ES->E\n4. EW->JN\n245 Cho lược đồ quan hệ R(F,B,K,C,I) và tập phụ thuộc hàm T={FB->KI, B->C, C->F}.\nPhụ thuộc hàm nào sau đây không được suy diễn ra từ tập T?\n1. FC->KI\n2. B->I\n3. BK->CI\n4. FB->F\n246 Cho lược đồ quan hệ R(G,M,V,N,H,P) và tập phụ thuộc hàm F={G->M,G->N, G->H,\nG->P , M->V, NHP->M}. Xác định dạng chuẩn cao nhất cuả lược đồ quan hệ R.\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyce-Codd (BCNF)\n247 Cho lược đồ quan hệ R(I,Q,N,C,H) và tập phụ thuộc hàm F={IQ->NH, Q->C, C->I}.\nPhụ thuộc hàm nào sau đây không được suy diễn ra từ tập F?\n1. QN->CH\n2. IC->NH\n3. IQ->I\n4. Q->H\n248 Cho lược đồ quan hệ R(N,G,P,M) và tập phụ thuộc hàm F={NGP->M, M->P}. Xác\nđịnh dạng chuẩn cao nhất cuả lược đồ quan hệ R.\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyce-Codd (BCNF)\n249 Cho lược đồ quan hệ R(S,G,F,Y,N) và tập phụ thuộc hàm T={S->G, G->F, GF->S,S-\n>Y,S->N,N->S}.\nTập thuộc tính nào sau đây không phải là khoá?\n1. N\n2. GF\n\n<!-- PAGE:53 -->\n3. Y\n4. S\n250 SQL cung cấp một số các hàm thống kê theo nhóm. Hàm nào sau đây không có\ntrong SQL?\n1. MIN\n2. MAX\n3. COUNT\n4. Average",
+  "chunks": [
+    {
+      "chunk_index": 0,
+      "page_number": 1,
+      "heading_path": null,
+      "content": "Câu hỏi trắc nghiệm môn CSDL\n1 Cho lược đồ Cơ Sở Dữ liệu sau:\nNhanVien ( MaNV, HoNV, TenNV, DiaChi, ThanhPho )\nKhachHang( MaKH, TenKH, DiaChi, ThanhPho, SoDu, GioiHanTinDung)\nHoaDon( MaHD, NgayLapHoaDon, MaKH, MaNV)\nChiTietHoaDon (MaHD, MaSP, SoLuong,GiaBan )\nSanPham(MaSP,MoTa, NhomHang, KhoHang,GiaGoc)\nDựa vào lược đồ Cơ Sở Dữ liệu trên, Tạo câu truy vấn để liệt kê danh sách các sản\nphẩm có giá từ 50000 đến 100000?\n1. Select * From SanPham Where GiaGoc>=50000\n2. Select * From SanPham Where GiaGoc<=100000\n3. Select * From SanPham Where GiaGoc between 50000 and 100000\n4. Select * From SanPham Where GiaGoc in(50000,100000)\n2 Cho lược đồ Cơ sở dữ liệu sau:\nSINHVIEN(MaSV, HoSV, TenSV, Phai, NgaySinh, DiaChi, DienThoai, MaLop)\nLOP(MaLop, TenLop, MaKhoa, GVCN)\nKETQUA(MaSV, MaMH, LanThi, Diem)",
+      "token_count": 200,
+      "embedding": null
+    },
+    {
+      "chunk_index": 1,
+      "page_number": 1,
+      "heading_path": null,
+      "content": "DiaChi, DienThoai, MaLop)\nLOP(MaLop, TenLop, MaKhoa, GVCN)\nKETQUA(MaSV, MaMH, LanThi, Diem)\nMONHOC(MaMH, TenMH, SoTinChi)\nLiệt kê danh sách các sinh viên gồm (MaSV, HoSV, TenSV) có điểm thi môn CSDL cao\nnhất?\n1. Select K.MaSV, HoSV, TenSV\nFrom SinhVien S, KetQua K\nWhere S.MASV=K.MASV And MaMH='CSDL' And Diem>=ALL\n(Select Diem From KetQua where MaMH\n='CSDL')\n2. Select K.MaSV, HoSV, TenSV\nFrom SinhVien S, ketqua K\nWhere S.MASV=K.MASV And MaMH='CSDL' And Diem=\n(Select max(Diem)From ketqua where MaMH\n='CSDL')\n3. Select top 1 with ties K.MaSV, HoSV, TenSV\nFrom SinhVien S, KetQua K\nWhere S.MASV=K.MASV And MaMH='CSDL'\norder by diem desc\n4. Tất cả các phương án trên.\n3 Cho lược đồ CSDL sau:\nNhanVien ( MaNV, HoNV, TenNV, DiaChi, ThanhPho )",
+      "token_count": 185,
+      "embedding": null
+    },
+    {
+      "chunk_index": 2,
+      "page_number": 1,
+      "heading_path": null,
+      "content": "Tất cả các phương án trên.\n3 Cho lược đồ CSDL sau:\nNhanVien ( MaNV, HoNV, TenNV, DiaChi, ThanhPho )\nKhachHang( MaKH, TenKH, DiaChi, ThanhPho, SoDu, GioiHanTinDung)\nHoaDon( MaHD, NgayLapHoaDon, MaKH, MaNV)\nChiTietHoaDon (MaHD, MaSP, SoLuong,GiaBan )\nSanPham(MaSP,MoTa, NhomHang, KhoHang,GiaGoc)\nDựa vào lược đồ Cơ Sở Dữ liệu trên, Liệt kê ra sản phẩm có giá lớn hơn giá trung bình\ncuả các sản phẩm?",
+      "token_count": 100,
+      "embedding": null
+    },
+    {
+      "chunk_index": 3,
+      "page_number": 2,
+      "heading_path": null,
+      "content": "1. Select * From SanPham\nWhere GiaGoc>(Select Avg(GiaGoc) From SanPham)\n2. Select * From SanPham\nWhere GiaGoc>(Select Avg(GiaGoc) From SanPham\nGroup by MaSP)\n3. Select * From SanPham\nWhere GiaGoc> Avg(GiaGoc)\n4. Select * From SanPham\nGroup by MaSP\nHaving GiaGoc> Avg(GiaGoc)\n4 Cho mô hình thực thể kết hợp (Mô hình ER) như hình bên.\nHãy chuyển từ mô hình ER sang lược đồ Cơ sở dữ liệu?\n1. Học Viên (Mã học viên, tên học viên, điạ chỉ, ngày sinh, số điện thoại, ngày nhập\nhọc, mã môn học)\nMôn học(Mã môn học, tên môn học, thời lượng) Khoá chính là Mã môn học\nVới: khoá chính cuả bảng học viên là Mã học viên và khoá chính cuả bảng\nmôn học là Mã môn học.\n2. Học Viên (Mã học viên, tên học viên, điạ chỉ, ngày sinh, số điện thoại, ngày nhập\nhọc,Mã môn học)",
+      "token_count": 189,
+      "embedding": null
+    },
+    {
+      "chunk_index": 4,
+      "page_number": 2,
+      "heading_path": null,
+      "content": "Học Viên (Mã học viên, tên học viên, điạ chỉ, ngày sinh, số điện thoại, ngày nhập\nhọc,Mã môn học)\nMôn học(Mã môn học, tên môn học, thời lượng, Mã học viên)\nVới: khoá chính cuả bảng học viên là Mã học viên, Mã môn học\nvà khoá chính cuả bảng môn học là Mã môn học, Mã học viên.\n3. Học Viên (Mã học viên, tên học viên, điạ chỉ, ngày sinh, số điện thoại)\nMôn học(Mã môn học, tên môn học, thời lượng)\nHọc Viên Mon Hoc(Mã học viên, Mã môn học)\nVới: khoá chính cuả bảng \"Học Viên\" là Mã học viên\nKhoá chính cuả bảng \"Môn học\" là Mã môn học.\nKhoá chính cuả bảng \"Học Viên Mon Hoc\" là Mã học viên, Mã môn học.\n4. Học Viên (Mã học viên, tên học viên, điạ chỉ, ngày sinh, số điện thoại)\nMôn học(Mã môn học, tên môn học, thời lượng, Mã học viên)",
+      "token_count": 184,
+      "embedding": null
+    },
+    {
+      "chunk_index": 5,
+      "page_number": 2,
+      "heading_path": null,
+      "content": "viên, điạ chỉ, ngày sinh, số điện thoại)\nMôn học(Mã môn học, tên môn học, thời lượng, Mã học viên)\nVới: khoá chính cuả bảng học viên là Mã học viên và khoá chính cuả bảng\nmôn học là Mã môn học.\n5 _____ của một thực thể trở thành các cột trong một bảng cơ sở dữ liệu.\n1. Các thuộc tính\n2. Các bộ (tuple)\n3. Các file dữ liệu\n4. Các biểu đồ E-R",
+      "token_count": 86,
+      "embedding": null
+    },
+    {
+      "chunk_index": 6,
+      "page_number": 3,
+      "heading_path": null,
+      "content": "6 _____ là sự ngăn chặn người dùng không có quyền được truy cập cơ sở dữ liệu.\n1. Tính độc lập của dữ liệu\n2. Ràng buộc về tính nguyên vẹn\n3. Tình trạng dư thừa\n4. Bảo mật\n7 _____ phổ biến bao gồm Access, Oracle, DB2, và SQL Server.\n1. Các biểu đồ E-R\n2. Các DBA\n3. Các file dữ liệu\n4. Các DBMS\n8 Ba loại quan hệ 2 ngôi là:\n1. 1:1, 1:N, N:M\n2. Entity, class, instance.\n3. Unique, non-unique, associated.\n4. Tất cả đều sai.\n9 Bạn đang thiết kế một mô hình cơ sở dữ liệu để quản lý sinh viên. Mỗi sinh viên có\nthể học nhiều hơn một lớp, mỗi lớp có nhiều sinh viên nhưng chỉ được 1 giáo viên dạy.\nBạn có 3 thực thể Lớp, Sinh viên, giáo viên trong cơ sở dữ liệu. Dạng quan hệ nào sau\nđây phải có trong quan hệ giữa Sinh viên và lớp học?\n1. Một - Nhiều\n2. Nhiều - Nhiều\n3. Một - Một\n4. Không - Nhiều",
+      "token_count": 199,
+      "embedding": null
+    },
+    {
+      "chunk_index": 7,
+      "page_number": 3,
+      "heading_path": null,
+      "content": "quan hệ giữa Sinh viên và lớp học?\n1. Một - Nhiều\n2. Nhiều - Nhiều\n3. Một - Một\n4. Không - Nhiều\n10 Các bảng tính, tài liệu, và trang Web được lưu trong _____.\n1. Cơ sở dữ liệu\n2. Các file\n3. Các thực thể\n4. Các thuộc tính\n11 Các bộ dữ liệu trong một quan hệ phải có tính chất:\n1. Tất cả các bộ dữ liệu phải khác nhau\n2. Với hai bộ dữ liệu bất kỳ, chúng phải khác nhau trên một hoặc nhiều cột\n3. Mỗi quan hệ phải có khóa\n4. Tất cả các phương án trên.\n12 Các mối kết hợp có trong mô hình là (Hình bên)?",
+      "token_count": 126,
+      "embedding": null
+    },
+    {
+      "chunk_index": 8,
+      "page_number": 4,
+      "heading_path": null,
+      "content": "1. NHÂN VIÊN, QUẢN LÝ TRỰC TIẾP, QUẢN LÝ, THAM GIA, THUỘC\n2. NHÂN VIÊN, LĨNH VỰC,QUẢN LÝ, THAM GIA, THUỘC\n3. QUẢN LÝ, QUẢN LÝ TRỰC TIẾP, THAM GIA, THUỘC\n4. Tất cả đều sai\n13 Các yếu tố cơ bản nào được sử dụng trong mô hình E-R?\n1. Thực thể\n2. Các thuộc tính tương ứng của thực thể\n3. Các mối kết hợp giữa các thực thể\n4. Tất cả các phương án trên.\n14 Các yếu tố liên quan đến thuộc tính của đối tượng là?\n1. Tên gọi của thuộc tính\n2. Miền giá trị của thuộc tính\n3. Kiểu dữ liệu của thuộc tính\n4. Tất cả các phương án trên.\n15 Cách nhanh nhất để xác định số dòng trong một bảng là:\n1. Tạo một kịch bản đưa ra danh sách và hiển thị mỗi dòng.\n2. Dựa vào số lớn nhất của ID có trong bảng.\n3. Sử dụng hàm count để đếm trong câu truy vấn.\n4. Dựa vào thuộc tính trong bảng.",
+      "token_count": 192,
+      "embedding": null
+    },
+    {
+      "chunk_index": 9,
+      "page_number": 4,
+      "heading_path": null,
+      "content": "ID có trong bảng.\n3. Sử dụng hàm count để đếm trong câu truy vấn.\n4. Dựa vào thuộc tính trong bảng.\n16 Câu lệnh nào sau đây sẽ tước quyền của người dùng đối với cơ sở dữ liệu?\n1. SELECT\n2. INDEX\n3. GRANT\n4. REVOKE",
+      "token_count": 54,
+      "embedding": null
+    },
+    {
+      "chunk_index": 10,
+      "page_number": 5,
+      "heading_path": null,
+      "content": "17 Câu lệnh SQL sau đây làm gì?\nSelect * From Customer Where Cust_Type = \"Best\"\n1. Danh sách gồm tất cả các cột trong bảng Customer mà mỗi dòng đều có\nnhãn khách hàng(Cust_Type) là \"best\".\n2. Danh sách gồm cột có cột tên là \"*\" trong bảng Customer mà mỗi dòng đều có\nnhãn khách hàng là \"best\".\n3. Danh sách gồm tất cả các cột có một dấu \"*\" trong bảng Customer.\n4. Danh sách gồm tất cả các cột trong bảng Customer mà mỗi dòng đều có nhãn\nkhách hàng là \"*\".\n18 Câu lệnh truy vấn nào sau đây cho kết quả là cột ProductID trong Table Oder_detail,\nmỗi ProductID chỉ hiễn thị một lần?\n1. SELECT DISTINCT ProductID FROM order_details\n2. SELECT UNIQUE ProductID FROM order_details\n3. SELECT ProductID FROM order_details\n4. SELECT ProductID FROM order_details ONLY ONCE",
+      "token_count": 191,
+      "embedding": null
+    },
+    {
+      "chunk_index": 11,
+      "page_number": 5,
+      "heading_path": null,
+      "content": "SELECT ProductID FROM order_details\n4. SELECT ProductID FROM order_details ONLY ONCE\n19 Câu lệnh truy vấn nào sau đây dùng để xác định các Productname có ProductID là\n10, 11 hoặc 42?\n1. SELECT ProductName FROM products WHERE ProductID IN (10,11,42)\n2. SELECT ProductName FROM products WHERE ProductID = (10,11,42)\n3. SELECT ProductName FROM products WHERE ProductID IS (10,11,42)\n4. SELECT ProductName FROM products WHERE ProductID IN 10 OR 11 OR 42\n20 Câu lệnh truy vấn nào sau đây dùng để xác định standard prices nhỏ nhất trong\ntable product_v\n1. select standard_price from min(product_v)\n2. select standard_price from product_v where standard_price = min\n3. select min(standard_price) from product_v\n4. select min(standard_price) from product_v where standard_price =\nmin(standard_price)",
+      "token_count": 198,
+      "embedding": null
+    },
+    {
+      "chunk_index": 12,
+      "page_number": 5,
+      "heading_path": null,
+      "content": "product_v\n4. select min(standard_price) from product_v where standard_price =\nmin(standard_price)\n21 Câu lệnh truy vấn nào sau đây là sai cú pháp?\n1. SELECT ProductName FROM products WHERE (UnitPrice < 10) ,\n(UnitsInStock > 5)\n2. SELECT ProductName FROM products WHERE (UnitPrice < 10) OR NOT\n(UnitsInStock > 5)\n3. SELECT ProductName FROM products WHERE UnitPrice < 10 OR UnitsInStock\n> 5\n4. SELECT ProductName FROM products WHERE UnitPrice < 10 AND\nUnitsInStock > 5\n22 Câu lệnh truy vấn nào sau đây là sai?\n1. SELECT * FROM emp WHERE empid = 493945\n2. SELECT empid FROM emp\n3. SELECT empid FROM emp WHERE empid= 493945",
+      "token_count": 155,
+      "embedding": null
+    },
+    {
+      "chunk_index": 13,
+      "page_number": 6,
+      "heading_path": null,
+      "content": "4. SELECT empid WHERE empid = 56949 AND lastname = 'SMITH'\n23 Câu nào dưới đây đúng?\n1. Trong một môi trường hướng file, phi cơ sở dữ liệu, dữ liệu thường bị tách\nthành một vài hệ thống rời rạc, mỗi hệ thống có một tập hợp các file riêng.\n2. Dữ liệu người dùng không thể được kết hợp và chia sẻ giữa những người dùng\ncó quyền.\n3. Những người dùng cơ sở dữ liệu không nên truy cập cùng thông tin.\n4. Thường có thể loại bỏ tình trạng dư thừa.\n24 Câu nào sau đây dùng để xoá bảng KhachHang ra khỏi một lược đồ cơ sở dữ liệu?\n1. Delete table Khachhang\n2. Drop table Khachhang\n3. Cả 2 phương án: 1 và 2\n4. Remove table KhachHang\n25 Cấu trúc của một mô hình quan hệ được định nghĩa bởi:\n1. Quan hệ, bộ và thuộc tính\n2. Bảng, dòng và cột\n3. Tập tin, mẫu tin và trường.\n4. Tất cả đều đúng.",
+      "token_count": 196,
+      "embedding": null
+    },
+    {
+      "chunk_index": 14,
+      "page_number": 6,
+      "heading_path": null,
+      "content": "Quan hệ, bộ và thuộc tính\n2. Bảng, dòng và cột\n3. Tập tin, mẫu tin và trường.\n4. Tất cả đều đúng.\n26 Câu truy vấn nào sau đây chứa một lỗi?\n1. SELECT * FROM emp WHERE empid = 493945;\n2. SELECT empid FROM emp WHERE empid= 493945;\n3. SELECT empid WHERE empid = 56949 AND lastname = 'SMITH';\n4. SELECT empid FROM emp;\n27 Cho lược đồ quan hệ D(H, K, I, Y, Z) và tập phụ thuộc hàm C={H K->I Z, K->Y , Y->H\n}. Phụ thuộc hàm nào sau đây không được suy diễn từ C:\n1. H Y->I Z\n2. K Z->H I\n3. H K->Y H\n4. K->H\n28 Cho 1 bảng với cấu trúc sau: NhanVien(MaNV, TenNV, Luong,\nNgayBatDauVaoLam), Tạo câu truy vấn SQL để tìm nhân viên có lương cao nhất.\n1. SELECT *\nFROM NhanVien\nORDER BY Luong DESC;\n2. SELECT top 1 *\nFROM NhanVien\nORDER BY Luong;\n3. SELECT top 1 *\nFROM NhanVien\nORDER BY Luong DESC;",
+      "token_count": 196,
+      "embedding": null
+    },
+    {
+      "chunk_index": 15,
+      "page_number": 7,
+      "heading_path": null,
+      "content": "4. SELECT top 1 *\nFROM NhanVien;\n29 Cho 1 bảng với cấu trúc sau: NhanVien(MaNV, TenNV, Luong,\nNgayBatDauVaoLam), Tạo câu truy vấn SQL để tìm tất cả các nhân viên bắt đầu vào\nlàm việc trong năm 2005?\n1. SELECT *\nFROM NhanVien\nWHERE NgayBatDauVaoLam=2005;\n2. SELECT *\nFROM NhanVien\nWHERE NgayBatDauVaoLam>='01/01/2005';\n3. SELECT *\nFROM NhanVien\nWHERE year(NgayBatDauVaoLam)=2005;\n4. SELECT *\nFROM NhanVien\nWHERE NgayBatDauVaoLam< '01/01/2006';\n30 Cho 1 bảng với cấu trúc sau: NhanVien(MaNV, TenNV, Luong,\nNgayBatDauVaoLam). Tạo câu truy vấn SQL để tìm tất cả các nhân viên mà có ký tự\nđầu cuả tên là 'S'?\n1. SELECT *\nFROM NhanVien\nWHERE TenNV IN ['S'];\n2. SELECT *\nFROM NhanVien\nWHERE TenNV LIKE 'S%';\n3. SELECT *\nFROM TenNV\nWHERE NhanVien LIKE 'S*';\n4. SELECT EmpNo\nFROM NhanVien",
+      "token_count": 195,
+      "embedding": null
+    },
+    {
+      "chunk_index": 16,
+      "page_number": 7,
+      "heading_path": null,
+      "content": "TenNV LIKE 'S%';\n3. SELECT *\nFROM TenNV\nWHERE NhanVien LIKE 'S*';\n4. SELECT EmpNo\nFROM NhanVien\nWHERE TenNV LIKE 'S';\n31 Cho 2 bảng sau:\nPhongBan(MaPB,TenPB,TruongPhong,DonVi, ViTri)\nNhanVien(MaNV, HoTen, MaPB,CongViec, NamSinh,Luong)\nTạo truy vấn để liệt kê danh sách các phòng ban và họ tên trưởng phòng cuả phòng\nban đó. Danh sách gồm MaPB, MaNV, HoTen.\n1. Select n.MaPB, MaNV, Tennv\nFrom nhanvien n,phongban p\nWhere n.manv=p.truongphong\n2. Select n.MaPB, MaNV, Tennv\nFrom nhanvien n,phongban p",
+      "token_count": 125,
+      "embedding": null
+    },
+    {
+      "chunk_index": 17,
+      "page_number": 8,
+      "heading_path": null,
+      "content": "Where n.mapb=p.mapb\n3. Select n.MaPB, MaNV, Tennv\nFrom nhanvien n,phongban p\nWhere n.mapb=p.mapb\nGroup by n.MaPB, MaNV, Tennv\n4. Select n.MaPB, MaNV, Tennv\nFrom nhanvien n,phongban p\nWhere n.mapb=p.mapb\nOrder by n.MaPB\n32 Cho bảng SanPham(MaSP, TenSP, DonGia) có khóa chính là [MaSP]. Tạo câu truy\nvấn để xem giá thấp nhất trong bảng SanPham là bao nhiêu?\n1. Select DonGia from SanPham where DonGia = min;\n2. Select min(DonGia) from SanPham;\n3. Select min(DonGia) from SanPham where DonGia = min(DonGia);\n4. Select DonGia from SanPham where DonGia = min(DonGia);\n33 Cho bảng sau:\nDonHang(MaDH,MaSP,SoLuong,GiaBan)\nĐể tạo khoá chính cho bảng Donhang (khoá chính gồm 2 Field là MaDH và MaSP).\nCâu nào sau đây là đúng?\n1. Alter table DonHang Add Primary Key (MaDH,MaSP)",
+      "token_count": 192,
+      "embedding": null
+    },
+    {
+      "chunk_index": 18,
+      "page_number": 8,
+      "heading_path": null,
+      "content": "Field là MaDH và MaSP).\nCâu nào sau đây là đúng?\n1. Alter table DonHang Add Primary Key (MaDH,MaSP)\n2. Alter table DonHang Add Primary Key (DonHang,MaDH,MaSP)\n3. Alter table DonHang Add Primary (MaDH,MaSP)\n4. Alter table DonHang Add Key (MaDH,MaSP)\n34 Cho bảng sau:\nSanPham(MaSP,MoTa, NhomHang, KhoHang,GiaGoc, SoLuongTon)\nCho biết có bao nhiêu sản phẩm thuộc nhóm hàng 'HW'?\n1. Select sum(MaSP) From SanPham\nWhere NhomHang='HW'\n2. Select Count(*) From SanPham\nWhere NhomHang='HW'\n3. Select Count From SanPham\nWhere NhomHang='HW'\n4. Select Count * From SanPham\nWhere NhomHang='HW'\n35 Cho bảng sau:\nSanPham(MaSP,MoTa, NhomHang, KhoHang,GiaGoc, SoLuongTon)\nLiệt kê danh sách các sản phẩm chưá trong kho số 3 và có Số Lượng Tồn lớn hơn 30?\n1. Select * From SanPham\n2. Select * From SanPham",
+      "token_count": 197,
+      "embedding": null
+    },
+    {
+      "chunk_index": 19,
+      "page_number": 8,
+      "heading_path": null,
+      "content": "trong kho số 3 và có Số Lượng Tồn lớn hơn 30?\n1. Select * From SanPham\n2. Select * From SanPham\nWhere KhoHang=3 and SoLuongTon>30\n3. Select * From SanPham\nWhere KhoHang=3 or SoLuongTon>30",
+      "token_count": 47,
+      "embedding": null
+    },
+    {
+      "chunk_index": 20,
+      "page_number": 9,
+      "heading_path": null,
+      "content": "4. Select sum(MaSP) as SLTon From SanPham\nWhere KhoHang=3\nGroup by MaSP\nHaving SLTon>30\n36 Cho bảng sau:\nSanPham(MaSP,MoTa, NhomHang, KhoHang,GiaGoc, SoLuongTon)\nLiệt kê danh sách các sản phẩm không chưá trong kho số 3?\n1. Select * From SanPham\nWhere KhoHang<>3\n2. Select * From SanPham\nWhere KhoHang!=3\n3. Cả 2 phương án: 1 và 2\n4. Select * From SanPham\nhere KhoHang not in 3\n37 Cho bảng sau:\nSinhVien(MaSV,MaKhoaHoc,SoDu)\nLiệt kê danh sách các sinh viên có số dư trong tài khoản lớn hơn bằng 100000 và nhỏ\nhơn bằng 500000?\n1. Select * From SinhVien\nWhere SoDu like 100000 and 500000\n2. Select * From SinhVien\nWhere SoDu Between 100000 and 500000\n3. Select * From SinhVien\nWhere SoDu in 100000 and 500000\n4. Select * From SinhVien\nWhere SoDu Having 100000 and 500000",
+      "token_count": 192,
+      "embedding": null
+    },
+    {
+      "chunk_index": 21,
+      "page_number": 9,
+      "heading_path": null,
+      "content": "SoDu in 100000 and 500000\n4. Select * From SinhVien\nWhere SoDu Having 100000 and 500000\n38 Cho bảng SinhVien(MaSV,TenSV,ChuyenNganh) với khóa chính là [Masv,\nChuyenNganh]. Các sinh viên có thể học nhiều chuyên ngành khác nhau. Tạo câu truy\nvấn liệt kê danh sách các sinh viên không thuộc chuyên ngành CNTT.\n1. SELECT * FROM SinhVien HAVING ChuyenNganh <> 'CNTT\"\n2. SELECT * FROM SinhVien GROUP BY ChuyenNganh HAVING ChuyenNganh\n<> 'CNTT\"\n3. SELECT * FROM SinhVien WHERE MaSV NOT IN (SELECT MaSV FROM\nSinhVien WHERE ChuyenNganh = 'CNTT')\n4. SELECT * FROM SinhVien WHERE MaSV NOT IN (SELECT MaSV FROM\nSinhVien Having ChuyenNganh = 'CNTT')\n39 Cho bảng SinhVien(MaSV,TenSV,ThanhPho,ChuyenNganh) với khóa chính là\n[Masv, ChuyenNganh]. Các sinh viên có thể học nhiều chuyên ngành khác nhau.",
+      "token_count": 196,
+      "embedding": null
+    },
+    {
+      "chunk_index": 22,
+      "page_number": 9,
+      "heading_path": null,
+      "content": "với khóa chính là\n[Masv, ChuyenNganh]. Các sinh viên có thể học nhiều chuyên ngành khác nhau.\nCho câu lệnh SELECT của SQL sau:\nSelect MaSV, ChuyenNganh From SinhVien\nGROUP BY MaSV, ChuyenNganh\nHAVING ThanhPho='VungTau'",
+      "token_count": 55,
+      "embedding": null
+    },
+    {
+      "chunk_index": 23,
+      "page_number": 10,
+      "heading_path": null,
+      "content": "Chọn câu trả lời đúng?\n1. Câu lệnh trên bị lỗi.\n2. Trả về danh sách gồm MaSV, ChuyenNganh của các sinh viên có thành phố là\nVungTau.\n3. Trả về một bảng gồm các chuyên ngành của từng sinh viên.\n4. Trả về 1 dòng gồm MaSV, ChuyenNganh của sinh viên có thành phố là VungTau.\n40 Cho bảng T(P,O,C) và các phụ thuộc hàm sau: P->O, P->C, C->O.\nLoại phụ thuộc hàm tồn tại trong lược đồ CSDL trên:\n1. Phụ thuộc bắc cầu.\n2. Phụ thuộc riêng phần.\n3. Phụ thuộc đầy đủ.\n4. Phụ thuộc hàm hiển nhiên.\n41 Cho bảng TT {Q , I , C , E , B } và tập phụ thuộc hàm sau:Q -> E,B; E -> I,C; Q,C ->\nI;\nBao đóng của {I E B} là:\n1. {I C E B}\n2. {B E C Q}\n3. {Q E I C}\n4. {Q I C E}\n42 Cho bảng TT {Q , K , J , U , H } và tập phụ thuộc hàm sau: Q -> U,H; U -> K,J; Q,J ->\nK;\nBao đóng của {Q U} là:\n1. {Q K J U H}\n2. {K J U H}",
+      "token_count": 199,
+      "embedding": null
+    },
+    {
+      "chunk_index": 24,
+      "page_number": 10,
+      "heading_path": null,
+      "content": "phụ thuộc hàm sau: Q -> U,H; U -> K,J; Q,J ->\nK;\nBao đóng của {Q U} là:\n1. {Q K J U H}\n2. {K J U H}\n3. {Q K U H}\n4. {Q K J U}\n43 Cho bảng TT {V , S , J , A , E , D , N } và tập phụ thuộc hàm sau: V, S -> D, N; E -> V\n, S, J; J, D -> A, N; A, N,J -> D; V, N, S -> E;\nBao đóng của {V S} là:\n1. {V S J A N E D}\n2. {V S J N E D}\n3. {V S J A N E}\n4. {V J A N E D}\n44 Cho bảng Z(U, B, Q, T, A) và tập phụ thuộc hàm sau: H={ U->B Q; Q T->A; U Q-A;\nB->T; A->U B }\nCó 4 khóa dự tuyển trong Z là:\n1. U; BQ; Q T; A\n2. T; Q U; T U; Q\n3. Q; U B; Q T ; A\n4. T; B Q U; Q T ; U A\n45 Cho bảng:",
+      "token_count": 144,
+      "embedding": null
+    },
+    {
+      "chunk_index": 25,
+      "page_number": 11,
+      "heading_path": null,
+      "content": "NhanVien\nMaNV TenNV\n1 An\n2 Hoa\nCho câu truy vấn sau SELECT * FROM NhanVien, thứ tự các dòng trả về sẽ dựa trên?\n1. Không có thứ tự.\n2. Thứ tự dựa trên khóa chính.\n3. Theo giá trị của cột MaNV, rồi đến cột TenNV\n4. Dựa vào thứ tự của các dòng khi chèn vào bảng, dòng nào chèn trước sẽ xếp\ntrước.\n46 Cho biết kết quả của câu truy vấn bằng SQL sau ?\nSelect customer_name, telephone\nfrom customers\nwhere city in (‘Boston’,’New York’,’Denver’);\n1. Danh sách các customer_name và telephone của tất cả các khách hàng có trong\nbảng customers.\n2. Danh sách các customer_name và telephone của tất cả các khách hàng\nđang sống ở Boston, New York hoặc Denver.\n3. Danh sách các customer_name của tất cả các khách hàng đang sống ở Boston,\nNew York hoặc Denver.",
+      "token_count": 187,
+      "embedding": null
+    },
+    {
+      "chunk_index": 26,
+      "page_number": 11,
+      "heading_path": null,
+      "content": "Danh sách các customer_name của tất cả các khách hàng đang sống ở Boston,\nNew York hoặc Denver.\n4. Danh sách các customer_name và telephone của tất cả các khách hàng đang\nsống ở Boston và New York và Denver.\n47 Cho biết kết quả của câu truy vấn bằng SQL sau ?\nSelect item_no, description\nfrom item\nwhere weight > 100 and weight < 200;\n1. Danh sách các item_no và description của tất cả các món mà có trọng lượng\n(weight) nhỏ hơn 100.\n2. Danh sách các item_no của tất cả các món mà có trọng lượng từ 101 đến 199..\n3. Danh sách của tất cả các món mà có trọng lượng lớn hơn 200.\n4. Danh sách các item_no và description của tất cả các món mà có trọng\nlượng từ 101 đến 199..\n48 Cho biết kết quả của câu truy vấn bằng SQL sau ?\nSelect min(MoTaSanPham)\nfrom SanPham;",
+      "token_count": 190,
+      "embedding": null
+    },
+    {
+      "chunk_index": 27,
+      "page_number": 11,
+      "heading_path": null,
+      "content": "đến 199..\n48 Cho biết kết quả của câu truy vấn bằng SQL sau ?\nSelect min(MoTaSanPham)\nfrom SanPham;\n1. Trả về giá trị nhỏ nhất của cột MoTaSanPham.\n2. Câu lệnh trên bị lỗi.\n3. Không có câu nào đúng.\n4. Trả về dòng có ký tự chữ cái đầu tiên theo thứ tự abc của cột\nMoTaSanPham trong bảng SanPham.\n49 Cho biết kết quả của câu truy vấn bằng SQL sau ?\nSelect sum(DonGia) as TongDonGia",
+      "token_count": 95,
+      "embedding": null
+    },
+    {
+      "chunk_index": 28,
+      "page_number": 12,
+      "heading_path": null,
+      "content": "from SanPham\nwhere LoaiSanPham = ‘Cotton’;\n1. Trả về tổng đơn giá của tất cả các sản phẩm mà có lọai sản phẩm là\nCotton.\n2. Trả về tổng đơn giá của tất cả các sản phẩm.\n3. Trả về đơn giá của bất kỳ sản phẩm nào có trong bảng SanPham.\n4. Trả về đơn giá của sản phẩm đầu tiên mà có lọai sản phẩm là \"Cotton\" trong\nbảng SanPham.\n50 Cho các bảng sau:\nSinhVien(MaSV,TenSV,DiaChi,MaKhoaHoc)\nKetQua(MaSV,MaMH,Diem)\nMonHoc(MaMH,TenMH)\nCho câu truy vấn SQL sau:\nSELECT TenSV, AVG(Diem)\nFROM SinhVien s,KetQua k\nWHERE s.MaSV=k.MaSV\nGROUP BY TenSV\nHAVING avg(Diem) >70\nKết quả nào sau đây là đúng cho câu truy vấn trên?\n1. Câu truy vấn trên không đúng cú pháp.\n2. Câu truy vấn trên trả về tên sinh viên và điểm trung bình cuả sinh viên đó.",
+      "token_count": 182,
+      "embedding": null
+    },
+    {
+      "chunk_index": 29,
+      "page_number": 12,
+      "heading_path": null,
+      "content": "không đúng cú pháp.\n2. Câu truy vấn trên trả về tên sinh viên và điểm trung bình cuả sinh viên đó.\n3. Câu truy vấn trên trả về Tên của những sinh viên có điểm trung bình lớn\nhơn 70.\n4. Tất cả đều sai.\n51 Cho các bảng sau:\nKhachHang (MaKH, TenKH, ThanhPho)\nSanPham(MaSP, TenSP, SoLuong, DonGia)\nDaiLy (MaDL, TenDL, ThanhPho, HueHong)\nDatHang (MaDH, NgayDH, MaKH, MaDL, MaSP, SoLuong, ThanhTien).\nChọn câu lệnh SQL để giải quyết câu truy vấn sau:\nTăng giá cuả mỗi sản phẩm trong bảng SanPham lên 10% cho tất cả các sản phẩm mà\nkhách hàng 'C01' đặt mua.\n1. Update SanPham set DonGia= DonGia * 1.1 where DatHang.MaKH = 'C01';\n2. Update SanPham, DatHang set SanPham.DonGia = SanPham.DonGia * 10%\nwhere DatHang.MaKH = 'C01';\n3. Update SanPham set DonGia = 1.1 * DonGia where MaSP in (select MaSP",
+      "token_count": 198,
+      "embedding": null
+    },
+    {
+      "chunk_index": 30,
+      "page_number": 12,
+      "heading_path": null,
+      "content": "DatHang.MaKH = 'C01';\n3. Update SanPham set DonGia = 1.1 * DonGia where MaSP in (select MaSP\nfrom DatHang where MaKH = 'C01');\n4. Update SanPham set DonGia = 0.1 * DonGia where MaSP in (select MaSP from\nDatHang where MaKH = 'C01');\n52 Cho các bảng sau:\nKhachHang (MaKH, TenKH, ThanhPho)\nSanPham(MaSP, TenSP, SoLuong, DonGia)\nDaiLy (MaDL, TenDL, ThanhPho, HueHong)",
+      "token_count": 91,
+      "embedding": null
+    },
+    {
+      "chunk_index": 31,
+      "page_number": 13,
+      "heading_path": null,
+      "content": "DatHang (MaDH, NgayDH, MaKH, MaDL, MaSP, SoLuong, ThanhTien)\nChọn câu lệnh SQL để giải quyết câu query sau.\nLiệt kê danh sách tên các khách hàng đặt mua sản phẩm 'P02' hoặc đặt mua thông qua\nđaị lý 'A04'.\n1. Select TenKH from KhachHang where MaKH in (select MaKH from DatHang\nwhere MaSP = 'P02' OR MaDL = 'A04')\n2. Select TenKH from KhachHang where MaKH in (select o1.MaKH from DatHang\no1, DatHang o2 Where o1.MaSP = 'P02' and o2.MaDL = 'A04' and o1.MaSP =\no2.MaSP);\n3. Select TenKH from KhachHang c, DatHang o1, DatHang o2 where c.MaKH =\no1.MaKH and c.MaKH = o2.MaKH and MaSP = 'P02' and MaDL = 'A04';\n4. Select TenKH from KhachHang c, DatHang o1, DatHang o2 where MaSP = 'P02'\nand MaDL = 'A04';\n53 Cho các lựơc đồ quan hệ sau:\nNhaCungCap(MaNCC,TenNCC,ThanhPho)\nSanPham(MaSP,TenSP,Mau)",
+      "token_count": 197,
+      "embedding": null
+    },
+    {
+      "chunk_index": 32,
+      "page_number": 13,
+      "heading_path": null,
+      "content": "= 'A04';\n53 Cho các lựơc đồ quan hệ sau:\nNhaCungCap(MaNCC,TenNCC,ThanhPho)\nSanPham(MaSP,TenSP,Mau)\nCungCap(MaNCC,MaSP,SoLuong)\nHãy cho biết ý nghĩa của lệnh truy vấn sau:\nSelect TenNCC\nFrom NhaCungCap X\nWhere Not Exists\n(Select *\nFrom CungCap Y\nWhere X.MaNCC = Y.MaNCC)\n1. Trả về tên cuả nhà cung cấp mà không tồn tại trong cơ sở dữ liệu.\n2. Trả về tên cuả nhà cung cấp mà không cung cấp bất kỳ sản phẩm nào.\n3. Trả về tên cuả nhà cung cấp mà không cung cấp tất cả các sản phẩm.\n4. Không có phương án nào.\n54 Cho các phụ thuộc hàm (H I -> D, D -> P) của lược đồ quan hệ N(H I D P), phụ\nthuộc hàm H -> P có thể được suy ra nhờ vào:\n1. Luật phản xạ\n2. Luật thêm vào\n3. Luật bắc cầu\n4. Tất cả điều sai.\n55 Cho các phụ thuộc hàm sau F= (Z Q -> A N C, Z -> C), của lược đồ quan hệ B =",
+      "token_count": 195,
+      "embedding": null
+    },
+    {
+      "chunk_index": 33,
+      "page_number": 13,
+      "heading_path": null,
+      "content": "Tất cả điều sai.\n55 Cho các phụ thuộc hàm sau F= (Z Q -> A N C, Z -> C), của lược đồ quan hệ B =\n(Z,Q,A,N,C) ta có thể suy ra:\n1. Z là khóa của lược đồ quan hệ B\n2. Không có câu nào đúng.\n3. Q C là khóa của lược đồ quan hệ B\n4. Z Q là khóa của lược đồ quan hệ B\n56 Cho các phụ thuộc hàm{B Q -> L, L -> H} của lược đồ quan hệ S(B Q L H), phụ\nthuộc hàm B -> H có thể được suy ra nhờ vào:",
+      "token_count": 97,
+      "embedding": null
+    },
+    {
+      "chunk_index": 34,
+      "page_number": 14,
+      "heading_path": null,
+      "content": "1. Luật phản xạ\n2. Luật thêm vào\n3. Luật bắc cầu\n4. Tất cả điều sai.\n57 Cho CSDL gồm các bảng sau:\nSinhVien(MaSV,TenSV,DiaChi,MaKhoaHoc)\nKetQua(MaSV,MaMH,Diem)\nMonHoc(MaMH,TenMH)\nCho câu truy vấn SQL sau:\nSELECT TenMH\nFROM MonHoc s,KetQua k\nWHERE s.MaMH=k.MaMH\nGROUP BY TenMH\nHAVING Diem >70\nChọn câu trả lời đúng?\n1. Câu truy vấn trên bị lỗi.\n2. Câu truy vấn trên trả về danh sách tất cả các tên môn học.\n3. Câu truy vấn trên trả về danh sách tất cả các tên môn học mà sinh viên học có\nđiểm lớn hơn 70.\n4. Câu truy vấn trên trả về danh sách tất cả các tên môn học mà sinh viên học có\nđiểm trung bình lớn hơn 70.\n58 Cho CSDL gồm các bảng sau:\nKhachHang(MaKH, TenKH, ThanhPho)\nSanPham(MaSP, TenSP, SoLuong, DonGia)\nDaiLy (MaDL, TenDL, ThanhPho, HueHong)",
+      "token_count": 188,
+      "embedding": null
+    },
+    {
+      "chunk_index": 35,
+      "page_number": 14,
+      "heading_path": null,
+      "content": "TenKH, ThanhPho)\nSanPham(MaSP, TenSP, SoLuong, DonGia)\nDaiLy (MaDL, TenDL, ThanhPho, HueHong)\nDatHang (MaDH, NgayDH, MaKH, MaDL, MaSP, SoLuong, ThanhTien)\nChọn câu lệnh SQL để giải quyết câu truy vấn sau:\nLiệt kê danh sách tên các khách hàng mua sản phẩm 'P02'\n1. Select TenKH from KhachHang c, DatHang o where o.MaSP = 'P02';\n2. Select TenKH from KhachHang c where DatHang.MaSP = 'P02';\n3. Select TenKH from KhachHang c, DatHang o where c.MaKH = o.MaKH and\no.MaSP = 'P02';\n4. Select TenKH from SanPham where MaSP = 'P02';\n59 Cho CSDL gồm các bảng sau:\nSinhVien(MaSV,TenSV,DiaChi,MaKhoaHoc)\nKetQua(MaSV,MaMH,Diem)\nMonHoc(MaMH,TenMH)\nCho 2 câu truy vấn SQL sau:\nSELECT MaSV\nFROM SinhVien\nWHERE MaSV not in (Select MaSV from KetQua where MaMH='CSDL')\nSELECT MaSV",
+      "token_count": 190,
+      "embedding": null
+    },
+    {
+      "chunk_index": 36,
+      "page_number": 15,
+      "heading_path": null,
+      "content": "FROM SinhVien s\nWHERE not exists (Select MaSV from KetQua d where MaMH='CSDL' and\ns.masv=d.masv)\nChọn câu trả lời đúng?\n1. Câu truy vấn thứ nhất sẽ trả về số bộ nhiều hơn câu truy vấn thứ hai.\n2. Câu truy vấn thứ nhất sẽ trả về số bộ ít hơn câu truy vấn thứ hai.\n3. Cả hai câu truy vấn trên cho cùng một kết quả.\n4. Câu truy vấn thứ hai bị lỗi.\n60 Cho CSDL gồm các bảng sau:\nSinhVien(MaSV,TenSV,DiaChi,MaKhoaHoc)\nKetQua(MaSV,MaMH,Diem)\nMonHoc(MaMH,TenMH)\nCho câu truy vấn SQL sau:\nSELECT TenSV\nFROM SinhVien s,KetQua k\nWHERE s.MaSV =k.MaSV\nand Diem is null\nChọn câu trả lời đúng?\n1. Câu truy vấn trên không hợp lệ.\n2. Nếu sinh viên nào bị trùng tên thì không in ra được kết quả.\n3. Câu truy vấn trên trả về danh sách các tên sinh viên mà chưa có cho điểm\ncủa một hoặc vài môn học nào đó.",
+      "token_count": 197,
+      "embedding": null
+    },
+    {
+      "chunk_index": 37,
+      "page_number": 15,
+      "heading_path": null,
+      "content": "vấn trên trả về danh sách các tên sinh viên mà chưa có cho điểm\ncủa một hoặc vài môn học nào đó.\n4. Câu truy vấn trên trả về danh sách các tên sinh viên mà chưa có cho điểm tất cả\ncác môn học nào đó.\n61 Cho CSDL gồm các bảng sau:\nSinhVien(MaSV,TenSV,DiaChi,MaKhoaHoc)\nKetQua(MaSV,MaMH,Diem)\nMonHoc(MaMH,TenMH)\nCho câu truy vấn SQL sau:\nSELECT TenSV,Avg(Diem)\nFROM SinhVien s,KetQua k\nWHERE s.MaSV =k.MaSV\nChọn câu trả lời đúng?\n1. Câu truy vấn trên bị lỗi, không thể thực hiện được.\n2. Câu truy vấn trên trả về danh sách các tên sinh viên và điểm trung bình của từng\nsinh viên đó.\n3. Câu truy vấn trên trả về danh sách các tên sinh viên và điểm của từng môn học.\n4. Tất cả đều sai.\n62 Cho CSDL gồm các bảng:\nSinhVien(MaSV,TenSV,DiaChi,MaKhoaHoc)\nKetQua(MaSV,MaMH,Diem)",
+      "token_count": 192,
+      "embedding": null
+    },
+    {
+      "chunk_index": 38,
+      "page_number": 16,
+      "heading_path": null,
+      "content": "MonHoc(MaMH,TenMH)\nCho 2 câu truy vấn SQL sau:\nSELECT MaSV\nFROM SinhVien\nWHERE MaSV not in (Select MaSV from KetQua where MaMH='CSDL')\nSELECT MaSV\nFROM SinhVien\nWHERE not exists (Select MaSV from KetQua where MaMH='CSDL' )\nChọn câu trả lời đúng?\n1. Câu truy vấn thứ nhất sẽ trả về số bộ nhiều hơn câu truy vấn thứ hai.\n2. Câu truy vấn thứ nhất sẽ trả về số bộ ít hơn câu truy vấn thứ hai.\n3. Cả hai câu truy vấn trên cho cùng một kết quả.\n4. Câu truy vấn thứ hai bị lỗi, không thể thực thi được.\n63 Cho CSDL gồm các bảng:\nSinhVien(MaSV,TenSV,DiaChi,MaKhoaHoc)\nKetQua(MaSV,MaMH,Diem)\nMonHoc(MaMH,TenMH)\nCho câu truy vấn SQL sau:\nSELECT TenMH, count(*)\nFROM MonHoc s,KetQua k\nWHERE s.MaMH=k.MaMH\nAnd Diem>40\nAnd k.MaMH in(Select MaMH From KetQua Group by MaMH Having count(*)>5)\nGROUP BY TenMH",
+      "token_count": 198,
+      "embedding": null
+    },
+    {
+      "chunk_index": 39,
+      "page_number": 16,
+      "heading_path": null,
+      "content": "Diem>40\nAnd k.MaMH in(Select MaMH From KetQua Group by MaMH Having count(*)>5)\nGROUP BY TenMH\nChọn câu trả lời đúng?\n1. Danh sách các tên môn học có trên 5 sinh viên học.\n2. Trả về tên môn học và số sinh viên tham gia học. Mỗi môn học có nhiều\nhơn 5 sinh viên học và có điểm lớn hơn 40.\n3. Câu truy vấn trên bị lỗi.\n4. Danh sách các tên môn học có trên 5 sinh viên học mà có điểm lớn hơn 40.\n64 cho hai quan hệ C (N, W) và A (W, D) và các câu query sau:\nP:\nSELECT N\nFROM C, A\nWHERE C.W=A.W;\nvà\nT:\nSELECT N\nFROM C\nWHERE W in\n(SELECT W From A);",
+      "token_count": 136,
+      "embedding": null
+    },
+    {
+      "chunk_index": 40,
+      "page_number": 17,
+      "heading_path": null,
+      "content": "Câu nào sau đây là đúng?\n1. P và T trả về kết quả như nhau.\n2. P và T trả về kết quả khác nhau\n3. Kết quả cuả P luôn luôn chứa kết quả cuả T.\n4. Kết quả cuả T luôn luôn chứa kết quả cuả P.\n65 Cho lược đồ B(P, Z, X, E) đạt BCNF, có khóa chính là P.\nPhụ thuộc hàm nào sau đây không là của B?\n1. {P} -->{Z, X, E}\n2. {Z} -->{Z}\n3. {E}-->{Z}\n4. {P} --> {P}\n66 Cho lược đồ Cơ Sở Dữ liệu sau:\nNhanVien ( MaNV, HoNV, TenNV, DiaChi, ThanhPho )\nKhachHang( MaKH, TenKH, DiaChi, ThanhPho, SoDu, GioiHanTinDung)\nHoaDon( MaHD, NgayLapHoaDon, MaKH, MaNV)\nChiTietHoaDon (MaHD, MaSP, SoLuong,GiaBan )\nSanPham(MaSP,MoTa, NhomHang, KhoHang,GiaGoc)\nDựa vào lược đồ Cơ Sở Dữ liệu trên,Hãy liệt kê tất cả các thông tin Khách hàng có giới\nhạn tín dụng là 7500.\n1. SELECT MaNV WHERE GioiHanTinDung=7500",
+      "token_count": 195,
+      "embedding": null
+    },
+    {
+      "chunk_index": 41,
+      "page_number": 17,
+      "heading_path": null,
+      "content": "cả các thông tin Khách hàng có giới\nhạn tín dụng là 7500.\n1. SELECT MaNV WHERE GioiHanTinDung=7500\n2. SELECT KhachHang WHERE GioiHanTinDung=’7500’\n3. SELECT * From KhachHang WHERE GioiHanTinDung=7500\n4. SELECT MaKH WHERE GioiHanTinDung=7500\n67 Cho lược đồ Cơ sở dữ liệu sau:\nSinhVien(MaSV, HoSV, TenSV, Phai, NgaySinh, DiaChi, DienThoai, MaLop)\nLop(MaLop, TenLop, MaKhoa, GVCN)\nKetQua(MaSV, MaMH, LanThi, Diem)\nMonHoc(MaMH, TenMH, SoTinChi)\nLiệt kê danh sách các sinh viên có điểm điểm trung bình cao nhất. Danh sách gồm\n(MaSV, HoSV, TenSV,DiemTrungBinh)?\n1. Select Top 1 K.MaSV, HoSV, TenSV,DiemTrungBinh=Avg(Diem)\nFrom SinhVien S, KetQua K\nWhere S.MASV=K.MASV\nGroup by K.MaSV, HoSV, TenSV\n2. Select K.MaSV, HoSV, TenSV,DiemTrungBinh=Avg(Diem)\nFrom SinhVien S, KetQua K\nWhere S.MASV=K.MASV",
+      "token_count": 198,
+      "embedding": null
+    },
+    {
+      "chunk_index": 42,
+      "page_number": 17,
+      "heading_path": null,
+      "content": "Select K.MaSV, HoSV, TenSV,DiemTrungBinh=Avg(Diem)\nFrom SinhVien S, KetQua K\nWhere S.MASV=K.MASV\nAnd DiemTrungBinh>=ALL(Select Avg(Diem) From KetQua Group by MaSV )\n3. Select K.MaSV, HoSV, TenSV,DiemTrungBinh=Avg(Diem)\nFrom SinhVien S, KetQua K\nWhere S.MASV=K.MASV\nAnd DiemTrungBinh>=ALL(Select Avg(Diem) From KetQua Group by MaSV )",
+      "token_count": 83,
+      "embedding": null
+    },
+    {
+      "chunk_index": 43,
+      "page_number": 18,
+      "heading_path": null,
+      "content": "Group by K.MaSV, HoSV, TenSV\n4. Select K.MaSV, HoSV, TenSV,DiemTrungBinh=Avg(Diem)\nFrom SinhVien S, KetQua K\nWhere S.MASV=K.MASV\nGroup by K.MaSV, HoSV, TenSV\nHaving avg(diem)>=ALL(Select Avg(Diem) From KetQua Group by MaSV )\n68 Cho lược đồ Cơ sở dữ liệu sau:\nSinhVien(MaSV, HoSV, TenSV, Phai, NgaySinh, DiaChi, DienThoai, MaLop)\nLop(MaLop, TenLop, MaKhoa, GVCN)\nKetQua(MaSV, MaMH, LanThi, Diem)\nMonHoc(MaMH, TenMH, SoTinChi)\nTạo query để tính sỉ số thực trên từng lớp. Danh sách bao gồm: MaLop, TenLop và\nSiSo ?\n1. Select S.Malop,TenLop,SiSo=Sum(MaSV)\nFrom Lop L, SinhVien S\nGroup by S.Malop,TenLop\n2. Select S.Malop,TenLop,SiSo=Sum(MaSV)\nFrom Lop L, SinhVien S\nWhere L.Malop=S.MaLop\nGroup by S.Malop,TenLop\n3. Select S.Malop,TenLop,SiSo=Count(MaSV)\nFrom Lop L, SinhVien S\nWhere L.Malop=S.MaLop",
+      "token_count": 199,
+      "embedding": null
+    },
+    {
+      "chunk_index": 44,
+      "page_number": 18,
+      "heading_path": null,
+      "content": "Select S.Malop,TenLop,SiSo=Count(MaSV)\nFrom Lop L, SinhVien S\nWhere L.Malop=S.MaLop\nGroup by S.Malop,TenLop\n4. Select S.Malop,TenLop,SiSo=Count(SinhVien)\nFrom Lop L, SinhVien S\nWhere L.Malop=S.MaLop\nGroup by S.Malop,TenLop\n69 Cho lược đồ Cơ sở dữ liệu sau:\nSinhVien(MaSV, HoSV, TenSV, Phai, NgaySinh, DiaChi, DienThoai, MaLop)\nLop(MaLop, TenLop, MaKhoa, GVCN)\nKetQua(MaSV, MaMH, LanThi, Diem)\nMonHoc(MaMH, TenMH, SoTinChi)\nLiệt kê danh sách các sinh viên gồm (MaSV, HoSV, TenSV) đăng ký ít nhất là 3 môn\nhọc.\n1. Select K.MaSV, HoSV, TenSV\nFrom SinhVien S, KetQua K\nWhere S.MASV=K.MASV And count(MaMH)>=3\n2. Select K.MaSV, HoSV, TenSV From SinhVien S, KetQua K\nWhere S.MaSV=K.MaSV\nHaving count(MaMH)>=3\n3. Select K.MaSV, HoSV, TenSV From SinhVien S, KetQua K\nWhere S.MaSV=K.MaSV",
+      "token_count": 195,
+      "embedding": null
+    },
+    {
+      "chunk_index": 45,
+      "page_number": 19,
+      "heading_path": null,
+      "content": "Group by K.MaSV, HoSV, TenSV\nHaving count(MaMH)>=3\n4. Select K.MaSV, HoSV, TenSV From SinhVien S, KetQua K\nWhere S.MASV=K.MASV And count(MaMH)>=3\nGroup by K.MaSV, HoSV, TenSV\n70 Cho lược đồ CSDL gồm các bảng sau:\nKhachHang(MaKH, TenKH, ThanhPho)\nSanPham(MaSP, TenSP, SoLuong, DonGia)\nDaiLy (MaDL, TenDL, ThanhPho, HueHong)\nDatHang(MaDH, NgayDH, MaKH, MaDL, MaSP, SoLuong, ThanhTien)\nChọn câu lệnh SQL để giải quyết câu truy vấn sau.\nLiệt kê tên các sản phẩm mà có từ hai khách hàng trở lên đặt hàng.\n1. Select TenSP from SanPham where MaSP in (select MaSP from DatHang where\nMaKH = 'c01' and MaKH = 'c02');\n2. Select TenSP from SanPham where MaSP in (select o1.MaSP from DatHang o1,\nDatHang o2 where o1.MaKH = 'c01' and o2.MaKH = 'c02' and o1.MaSP =\no2.MaSP);",
+      "token_count": 190,
+      "embedding": null
+    },
+    {
+      "chunk_index": 46,
+      "page_number": 19,
+      "heading_path": null,
+      "content": "from DatHang o1,\nDatHang o2 where o1.MaKH = 'c01' and o2.MaKH = 'c02' and o1.MaSP =\no2.MaSP);\n3. Select TenSP from SanPham p, DatHang o1, DatHang o2 where p.MaSP =\no1.MaSP and p.MaSP = o2.MaSP;\n4. Select distinct TenSP from SanPham p, DatHang o1, DatHang o2 where\np.MaSP = o1.MaSP and p.MaSP = o2.MaSP and o1.MaKH <> o2.MaKH;\n71 Cho lược đồ CSDL sau:\nNhanVien ( MaNV, HoNV, TenNV, DiaChi, ThanhPho )\nKhachHang( MaKH, TenKH, DiaChi, ThanhPho, SoDu, GioiHanTinDung)\nHoaDon( MaHD, NgayLapHoaDon, MaKH, MaNV)\nChiTietHoaDon (MaHD, MaSP, SoLuong,GiaBan )\nSanPham(MaSP,MoTa, NhomHang, KhoHang,GiaGoc)\nDựa vào lược đồ Cơ Sở Dữ liệu trên, Liệt kê ra sản phẩm có giá lớn nhất?\n1. Select * From SanPham\nWhere GiaGoc=Max(GiaGoc)\n2. Select * From SanPham\nWhere GiaGoc=(Select Max(GiaGoc) From SanPham)",
+      "token_count": 197,
+      "embedding": null
+    },
+    {
+      "chunk_index": 47,
+      "page_number": 19,
+      "heading_path": null,
+      "content": "GiaGoc=Max(GiaGoc)\n2. Select * From SanPham\nWhere GiaGoc=(Select Max(GiaGoc) From SanPham)\n3. Select Top 1 * From SanPham\nOrder by GiaGoc\n4. Tất cả các phương án trên là đúng.\n72 Cho lược đồ quan hệ R(patient, consultant, hospital, address, date, time) với Khoa\nchính: (patient, consultant). Xác định dạng chuẩn cao nhất của R?\n1. Dạng chuẩn 3 (3NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 1(1NF)\n4. Dạng chuẩn Boyee-Codd (BCNF)",
+      "token_count": 106,
+      "embedding": null
+    },
+    {
+      "chunk_index": 48,
+      "page_number": 20,
+      "heading_path": null,
+      "content": "73 Cho lược đồ quan hệ gồm:\nNhaCungCap(MaNCC,TenNCC,ThanhPho)\nHangHoa(MaHang,TenHang,MauSac)\nCungUng(MaNCC,MaHang,SoLuong)\nDùng SQL để tạo câu truy vấn sau: Liệt kê danh sách gồm MaHang,TenHang và số nhà\ncung cấp đến từ Atlanta mà cung cấp các sản phẩm có số lượng >100?\n1. Select Y.MaHang, Y.TenHang, Count(*)\nFrom NhaCungCap X, HangHoa Y, CungUng Z\nWhere X.MaNCC = Z.MaNCC and Z.MaHang = Y.MaHang\nand X.ThanhPho= 'Atlanta' and Z.SoLuong > 100;\n2. Select Y.MaHang, Y.TenHang, Count(*)\nFrom NhaCungCap X, HangHoa Y, CungUng Z\nWhere X.MaNCC = Z.MaNCC and Z.MaHang = Y.MaHang and X.ThanhPho=\n'Atlanta'\nGroup by Y.MaHang, Y.TenHang\nHaving Count(*) > 100\nOrder by Y.MaHang ;\n3. Select Y.MaHang, Y.TenHang, Count(*)\nFrom NhaCungCap X, HangHoa Y, CungUng Z\nWhere X.MaNCC = Z.MaNCC and Z.MaHang = Y.MaHang",
+      "token_count": 200,
+      "embedding": null
+    },
+    {
+      "chunk_index": 49,
+      "page_number": 20,
+      "heading_path": null,
+      "content": "Count(*)\nFrom NhaCungCap X, HangHoa Y, CungUng Z\nWhere X.MaNCC = Z.MaNCC and Z.MaHang = Y.MaHang\nand X.ThanhPho= 'Atlanta' and Z.SoLuong > 100\nGroup by Y.MaHang, Y.TenHang\nOrder by Y.MaHang ;\n4. Select Y.MaHang, Y.TenHang, Count(*)\nFrom NhaCungCap X, HangHoa Y, CungUng Z\nWhere X.MaNCC = Z.MaNCC and Z.MaHang = Y.MaHang\nand X.ThanhPho= 'Atlanta' and Z.SoLuong > 100\nOrder by Y.MaHang ;\n74 Cho lược đồ quan hệ gồm:\nNhaCungCap(MaNCC,TenNCC,ThanhPho)\nHangHoa(MaHang,TenHang,MauSac)\nCungUng(MaNCC,MaHang,SoLuong)\nTạo câu truy vấn SQL để tìm các sản phẩm được cung ứng bởi tất cả các nhà cung\ncấp.\n1. Select MaHang From CungUng\nGroup By MaHang Having Count(*) = (Select Max(Count(*)) From CungUng Group\nBy MaHang)\n2. Select Max(X.MaHang) From CungUng X, NhaCungCap Y\nWhere X.MaNCC = Y.MaNCC",
+      "token_count": 197,
+      "embedding": null
+    },
+    {
+      "chunk_index": 50,
+      "page_number": 20,
+      "heading_path": null,
+      "content": "Group\nBy MaHang)\n2. Select Max(X.MaHang) From CungUng X, NhaCungCap Y\nWhere X.MaNCC = Y.MaNCC\n3. Select P.MaHang From HangHoa P, CungUng S\nWhere P.MaHang = S.MaHang\n4. Select MaHang From CungUng\nGroup By MaHang Having Count(*) = (Select Count(*) From NhaCungCap)",
+      "token_count": 66,
+      "embedding": null
+    },
+    {
+      "chunk_index": 51,
+      "page_number": 21,
+      "heading_path": null,
+      "content": "75 Cho lược đồ quan hệ gồm:\nNhaCungCap(MaNCC,TenNCC,ThanhPho)\nHangHoa(MaHang,TenHang,MauSac)\nCungUng(MaNCC,MaHang,SoLuong)\nTạo câu truy vấn SQL để tính tổng số lượng của từng sản phẩm đã cung ứng?\n1. Select MaHang,sum(SoLuong) From CungUng Group By MaHang;\n2. Select MaNCC, MaHang, sum(SoLuong) From HangHoa H, CungUng C\nWhere H.MaHang = C.MaHang\nGroup by MaNCC, MaHang;\n3. Select MaHang,SoLuong From CungUng;\n4. Select sum(SoLuong) From CungUng;\n76 Cho lược đồ quan hệ gồm:\nPhongBan(MaPB,TenPB,NganSach)\nNhanVien(MaNV,TenNV,ThanhPho,Luong,MaPB)\nSùng SQL để tạo câu truy vấn sau: Liệt kê tên các phòng ban có ngân sách ít hơn tổng\ntiền lương cuả các nhân viên làm việc trong phòng ban đó?\n1. Select TenPB From PhongBan P, NhanVien N\nWhere N.MaPB=P.MaPB AND NganSach <Luong",
+      "token_count": 193,
+      "embedding": null
+    },
+    {
+      "chunk_index": 52,
+      "page_number": 21,
+      "heading_path": null,
+      "content": "phòng ban đó?\n1. Select TenPB From PhongBan P, NhanVien N\nWhere N.MaPB=P.MaPB AND NganSach <Luong\n2. Select TenPB From PhongBan P\nWhere NganSach< (Select sum(Luong) From NhanVien N Where N.MaPB =\nP.MaPB)\n3. Select TenPB From PhongBan\nWhere NganSach< (Select sum(Luong) From NhanVien)\n4. Select TenPB From PhongBan P, NhanVien N\nWhere N.MaPB=P.MaPB AND NganSach <(Select sum(Luong) From NhanVien\nGroup By MaPB)\n77 Cho lược đồ quan hệ Q(A,B,C,D) và tập phụ thuộc hàm F={AB->C, B->D,BC->A}.\nHỏi Q đạt dạng chuẩn nào?\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyee-Codd (BCNF)\n78 Cho lược đồ quan hệ Q(A,B,C,D) và tập phụ thuộc hàm F={AB->C, D->B,C->ABD}.\nHỏi Q đạt dạng chuẩn nào?\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)",
+      "token_count": 196,
+      "embedding": null
+    },
+    {
+      "chunk_index": 53,
+      "page_number": 21,
+      "heading_path": null,
+      "content": "Q đạt dạng chuẩn nào?\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyee-Codd (BCNF)\n79 Cho lược đồ quan hệ Q(A,B,C,D) và tập phụ thuộc hàm F={AB->CD, B->C,C->D}.\nPhụ thuộc hàm nào là dư thưà?\n1. AB->CD\n2. B->C\n3. C->D",
+      "token_count": 64,
+      "embedding": null
+    },
+    {
+      "chunk_index": 54,
+      "page_number": 22,
+      "heading_path": null,
+      "content": "4. Không có phụ thuộc hàm dư thưà.\n80 Cho lược đồ quan hệ Q(A,B,C,D,E,G) và tập phụ thuộc hàm F={A->BC, C->DE,E-\n>G}. Hỏi Q đạt dạng chuẩn nào?\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyee-Codd (BCNF)\n81 Cho lược đồ quan hệ Q(A,B,C,D,E,G,H) và tập phụ thuộc hàm F={A->BC,D->E,H-\n>G}. Hỏi Q đạt dạng chuẩn nào?\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyee-Codd (BCNF)\n82 Cho lược đồ quan hệ Q(A,B,C,D,E,G,H) và tập phụ thuộc hàm F={C->AB,D->E,B-\n>G}. Hỏi Q đạt dạng chuẩn nào?\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyee-Codd (BCNF)\n83 Cho lược đồ quan hệ Q(A,B,C,D,E,I) và tập phụ thuộc hàm F={ACD->EBI, CE->AD}.\nHỏi Q đạt dạng chuẩn nào?\n1. Dạng chuẩn 1 (1NF)",
+      "token_count": 196,
+      "embedding": null
+    },
+    {
+      "chunk_index": 55,
+      "page_number": 22,
+      "heading_path": null,
+      "content": "và tập phụ thuộc hàm F={ACD->EBI, CE->AD}.\nHỏi Q đạt dạng chuẩn nào?\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyee-Codd (BCNF)\n84 Cho lược đồ quan hệ Q(C,S,Z) và tập phụ thuộc hàm F={CS->Z,Z->C}. Hỏi Q đạt\ndạng chuẩn nào?\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyee-Codd (BCNF)\n85 Cho lược đồ quan hệ R và tập các phụ thuộc hàm F={AB->E, AG->I, BE->I, E->G,\nGI->H}. Phụ thuộc hàm nào sau đây được suy ra từ F?\n1. AB->GH\n2. A->G\n3. B->I\n4. A->I\n86 Cho lược đồ quan hệ R(A,B,C,D) và tập phụ thuộc hàm F={A->BC, B->D,AB->D}.\nPhụ thuộc hàm nào là dư thưà?",
+      "token_count": 159,
+      "embedding": null
+    },
+    {
+      "chunk_index": 56,
+      "page_number": 23,
+      "heading_path": null,
+      "content": "1. A->BC\n2. B->D\n3. AB->D\n4. Không có phụ thuộc hàm dư thưà.\n87 Cho lược đồ quan hệ R(B,K,Q,A,O) với tập phụ thuộc hàm F={BK->QO, K->A, A-\n>B}.\nPhụ thuộc hàm nào sau đây không được dẫn xuất ra từ F?\n1. K->AQO\n2. B->KQO\n3. A->QO\n4. K->B\n88 Cho lược đồ quan hệ R(Emp#,Dept#,City) và khóa K(Emp#,Dept#), tập phụ thuộc\nhàm F:\nF = {Emp# -> City, Emp# -> Dept#, Dept# -> City, Emp#,Dept# -> City},\nTập phụ thuộc hàm nào sau đây là phủ tối thiểu của F?\n1. {Emp#, Dept# -> City, Emp# -> Dept}\n2. {Emp# -> Dept#, Dept# -> City}\n3. {Emp# -> City, Dept# -> City}\n4. {Emp# -> City, Emp# -> Dept#}\n89 Cho lược đồ quan hệ R(I,V,H,P,O,F,M) với tập phụ thuộc hàm F={IV->FM, O->IVH,\nHF->PM, HPM->F, IVM->O}.\nBao đóng của {I V} là:\n1. {I H P M O F}\n2. {I V H P M O F}\n3. {I V H M O F}\n4. {I V H P M O}",
+      "token_count": 196,
+      "embedding": null
+    },
+    {
+      "chunk_index": 57,
+      "page_number": 23,
+      "heading_path": null,
+      "content": "đóng của {I V} là:\n1. {I H P M O F}\n2. {I V H P M O F}\n3. {I V H M O F}\n4. {I V H P M O}\n90 Cho lược đồ quan hệ R(J, F, Z, G) với tập phụ thuộc hàm F={J F->Z G, F Z->J G}.\nBao đóng của {J F} là:\n1. {J F Z}\n2. {G J Z}\n3. {J F G}\n4. {F Z J G}\n91 Cho lược đồ quan hệ R(N,W,R,B,C) với tập phụ thuộc hàm F={N->W, W->R, N->B,\nC->N, B->C}. Tập thuộc tính nào sau đây không phải là khóa?\n1. B\n2. W, R\n3. N\n4. C\n92 Cho lược đồ quan hệ R(P, G, I, F, O) với tập phụ thuộc hàm F={P->G, G->I, GI->P,\nP->F, O->P, F->O}. Tập thuộc tính nào sau đây không phải là khóa?",
+      "token_count": 138,
+      "embedding": null
+    },
+    {
+      "chunk_index": 58,
+      "page_number": 24,
+      "heading_path": null,
+      "content": "1. G, I\n2. F\n3. P\n4. O\n93 Cho lược đồ quan hệ R(V,Z,W,Y,F) với tập phụ thuộc hàm F={UX->VB, X->N, N->U}.\nPhụ thuộc hàm nào sau đây không được suy diễn từ F:\n1. VZ->V\n2. VY->WZ\n3. ZW->YF\n4. Z->F\n94 Cho lược đồ quan hệ R(W,B,F,K,A) với tập phụ thuộc hàm F={WB->F, FK->A, F->W,\nA->K}. Bao đóng của tập thuộc tính {W, B, A} đối với F là:\n1. {W B A}\n2. {W B A K}\n3. {W B F K A}\n4. {W B A F}\n95 Cho lược đồ quan hệ sau: Sach(TenSach,TacGia,NamXB,NhaXB)\nChúng ta có thể suy ra phụ thuộc hàm:\n1. TacGia,NhaXB -> NhaXB\n2. TacGia -> NhaXB\n3. TenSach-> TacGia\n4. NamXB -> NhaXB\n96 Cho mô hình thực thể kết hợp (Mô hình ER) như hình bên.\nHãy chuyển từ mô hình ER sang lược đồ Cơ sở dữ liệu?\n1. Học Viên (Mã học viên, tên học viên, điạ chỉ, ngày sinh, số điện thoại, ngày\nnhập học, mã môn học)",
+      "token_count": 195,
+      "embedding": null
+    },
+    {
+      "chunk_index": 59,
+      "page_number": 24,
+      "heading_path": null,
+      "content": "Học Viên (Mã học viên, tên học viên, điạ chỉ, ngày sinh, số điện thoại, ngày\nnhập học, mã môn học)\nMôn học(Mã môn học, tên môn học, thời lượng) Khoá chính là Mã môn học\nVới: khoá chính cuả bảng học viên là Mã học viên và khoá chính cuả bảng\nmôn học là Mã môn học.\n2. Học Viên (Mã học viên, tên học viên, điạ chỉ, ngày sinh, số điện thoại, ngày nhập\nhọc,Mã môn học)\nMôn học(Mã môn học, tên môn học, thời lượng, Mã học viên)\nVới: khoá chính cuả bảng học viên là Mã học viên, Mã môn học\nvà khoá chính cuả bảng môn học là Mã môn học, Mã học viên.\n3. Học Viên (Mã học viên, tên học viên, điạ chỉ, ngày sinh, số điện thoại, ngày nhập\nhọc)",
+      "token_count": 158,
+      "embedding": null
+    },
+    {
+      "chunk_index": 60,
+      "page_number": 25,
+      "heading_path": null,
+      "content": "Môn học(Mã môn học, tên môn học, thời lượng)\nGhiDanh(Mã học viên, Mã môn học)\nVới: khoá chính cuả bảng học viên là Mã học viên và khoá chính cuả bảng môn học\nlà Mã môn học.\n4. Học Viên (Mã học viên, tên học viên, điạ chỉ, ngày sinh, số điện thoại, ngày nhập\nhọc)\nMôn học(Mã học viên, tên môn học, thời lượng, Mã học viên)\nVới: khoá chính cuả bảng học viên là Mã học viên và khoá chính cuả bảng môn học\nlà Mã môn học.\n97 Cho quan hệ student(sno, sname, cname, cno) với tập các khóa của student\nK={ (sno, cno),(sname, cname)}. Xác định dạng chuẩn cao nhất của student:\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. BCNF\n4. 3NF\n98 Cho quan hệ (A,B,C), nếu A -> B, A -> C, và B -> C , câu nào sau đây đúng?\n1. Quan hệ không ở dạng chuẩn 2NF\n2. B là 1 khóa chính\n3. C là 1 định danh",
+      "token_count": 195,
+      "embedding": null
+    },
+    {
+      "chunk_index": 61,
+      "page_number": 25,
+      "heading_path": null,
+      "content": ", câu nào sau đây đúng?\n1. Quan hệ không ở dạng chuẩn 2NF\n2. B là 1 khóa chính\n3. C là 1 định danh\n4. Quan hệ giữa A và B là 1 khóa chính\n99 Cho quan hệ CungUng(MaNCC,MaHang,SoLuong)\ncâu truy vấn SQL nào sao đây tương đương với phép chiếu (project) trong đại số quan\nhệ dựa trên cột MaNCC?\n1. Select MaNCC From CungUng;\n2. Select MaNCC From CungUng Order by MaNCC;\n3. Select * From CungUng;\n4. Select Distinct MaNCC From CungUng;\n100 Cho quan hệ CungUng(MaNCC,MaHang,SoLuong)\nCâu truy vấn SQL nào sao đây tương ứng với phép chiếu (project) và phép chọn\n(selection) trong đại số quan hệ ?\n1. Select MaNCC From CungUng;\n2. Select * From CungUng;\n3. Select Distinct S1.MaNCC From CungUng S1, CungUng S2 Where S1.SoLuong\n> S2.SoLuong;\n4. Select Distinct MaNCC From CungUng Where SoLuong> 35;",
+      "token_count": 197,
+      "embedding": null
+    },
+    {
+      "chunk_index": 62,
+      "page_number": 25,
+      "heading_path": null,
+      "content": "CungUng S2 Where S1.SoLuong\n> S2.SoLuong;\n4. Select Distinct MaNCC From CungUng Where SoLuong> 35;\n101 Cho quan hệ R([F,Z],C,K,S) ít nhất là đạt dạng chuẩn 3. Phụ thuộc hàm nào sau\nđây bị vi phạm?\n1. FC->S\n2. CK->S\n3. FZ->C\n4. FZ->K",
+      "token_count": 58,
+      "embedding": null
+    },
+    {
+      "chunk_index": 63,
+      "page_number": 26,
+      "heading_path": null,
+      "content": "102 Để giới hạn số dòng bị trùng trong câu truy vấn, Từ khóa nào nào sao đây được sử\ndụng trong câu lệnh Select?\n1. Check\n2. Alter\n3. Distinct\n4. Specific\n103 Để lấy tất cả các dòng trong hai Table A và B ta dùng toán tử?\n1. product\n2. intersection\n3. union\n4. difference\n104 Để sửa đổi cấu trúc của bảng ta sử dụng lệnh:\n1. ALTER DATABASE\n2. ALTER TABLE\n3. ALTER COLUMN\n4. Lựa chọn khác\n105 Để tạo bảng CSDL ta sử dụng lệnh:\n1. CREATE DATABASE\n2. CREATE TABLE\n3. ALTER TABLE\n4. Lựa chọn khác\n106 Để thay đổi dữ liệu hiện thời trong một bảng, bạn sẽ sử dụng lệnh _____.\n1. DELETE\n2. CHANGE\n3. SELECT\n4. UPDATE\n107 Đếm (Count), Tổng (Sum), Trung bình (Avg), Tối đa (Max), và Tối thiểu (Min) là một\nsố trong các hàm thống kê (statistics) sẵn có hoặc các hàm _____ có thể được sử dụng",
+      "token_count": 196,
+      "embedding": null
+    },
+    {
+      "chunk_index": 64,
+      "page_number": 26,
+      "heading_path": null,
+      "content": "(Min) là một\nsố trong các hàm thống kê (statistics) sẵn có hoặc các hàm _____ có thể được sử dụng\ntrong một truy vấn.\n1. Accumulated (tổng)\n2. Allowed (được phép)\n3. Primary (chính)\n4. Aggregate (gộp nhóm)\n108 Điều kiện nào sau đây trong một quan hệ luôn luôn đạt dạng chuẩn 2 (2NF)\n1. Nếu có phụ thuộc bắc cầu.\n2. Nếu tất cả các khóa của quan hệ này chỉ gồm một thuộc tính.\n3. Nếu chỉ có một khóa.\n4. Nếu tất cả các phụ thuộc hàm là riêng phần.",
+      "token_count": 112,
+      "embedding": null
+    },
+    {
+      "chunk_index": 65,
+      "page_number": 27,
+      "heading_path": null,
+      "content": "109 Điều kiện để 2 bảng có thể kết (join) với nhau là:\n1. Hai bảng phải có cùng số cột.\n2. Hai bảng phải có chung giá trị trong các dòng.\n3. Hai bảng phải có chung ít nhất một cột.\n4. Hai bảng phải có khóa chính.\n110 Dữ liệu mô tả đầy đủ về một đối tượng gọi là?\n1. Quan hệ\n2. Bộ dữ liệu\n3. Lược đồ quan hệ\n4. Lựa chọn khác\n111 Gỉa sử bảng Employee có n dòng dữ liệu (n>1). Hãy cho biết kết quả lệnh truy vấn\nsau có bao nhiêu dòng?\nSELECT e1.name, e2.name\nFROM employee e1, employee e2\n1. 0\n2. >n\n3. n\n4. < n\n112 Gỉa sử lược đồ quan hệ R(A,B,C,D) đạt 3NF. Phụ thuộc hàm nào sau đây là không\nthuộc tâp phụ thuộc hàm F của R?\n1. BC->D\n2. C->D\n3. C->C\n4. Cả 3 lựa chọn trên\n113 Gỉa sử quan hệ R([K, W], U ,I, Z) đạt 3NF. Phụ thuộc hàm nào sau đây là sai?\n1. K, W->U\n2. U, I->Z\n3. Lựa chọn khác",
+      "token_count": 198,
+      "embedding": null
+    },
+    {
+      "chunk_index": 66,
+      "page_number": 27,
+      "heading_path": null,
+      "content": "W], U ,I, Z) đạt 3NF. Phụ thuộc hàm nào sau đây là sai?\n1. K, W->U\n2. U, I->Z\n3. Lựa chọn khác\n4. K, W->I\n114 Hai thực thể kết hợp với nhau theo mối kết hợp 1-n (không có phát sinh thuộc tính\ntrong mối kết hợp) thì khi chuyển sang quan hệ số quan hệ sẽ là?\n1. 2\n2. 3\n3. 1\n4. Tất cả đều sai\n115 Hai thực thể kết hợp với nhau theo mối kết hợp n-n thì khi chuyển sang quan hệ số\nquan hệ sẽ là?\n1. 2\n2. 3\n3. 1",
+      "token_count": 102,
+      "embedding": null
+    },
+    {
+      "chunk_index": 67,
+      "page_number": 28,
+      "heading_path": null,
+      "content": "4. Tất cả đều sai\n116 Hàm dùng để tính tổng các giá trị của cột kiểu number là:\n1. ADD\n2. TOTAL\n3. AVERAGE\n4. SUM\n117 Hàm nào sau đây dùng để tính tổng các giá trị của cột thuộc kiểu number?\n1. TOTAL\n2. SUM\n3. ADD\n4. AVERAGE\n118 Hãy chuyển từ mô hình ER sang lược đồ Cơ sở dữ liệu?\nVới mô hình thực thể kết hợp (Mô hình ER) như hình bên.\n1. Học Viên (Mã học viên, tên học viên, điạ chỉ, ngày sinh, số điện thoại, ngày nhập\nhọc, mã môn học)\nMôn học(Mã môn học, tên môn học, thời lượng)\nVới: khoá chính cuả bảng học viên là Mã học viên\nKhoá chính cuả bảng \"Môn học\" là Mã môn học\nKhoá chính cuả bảng \"Phiếu Ghi Danh\" là Mã học viên, Mã môn học\n2. Học Viên (Mã học viên, tên học viên, điạ chỉ, ngày sinh, số điện thoại)\nMôn học(Mã môn học, tên môn học, thời lượng)",
+      "token_count": 191,
+      "embedding": null
+    },
+    {
+      "chunk_index": 68,
+      "page_number": 28,
+      "heading_path": null,
+      "content": "viên, tên học viên, điạ chỉ, ngày sinh, số điện thoại)\nMôn học(Mã môn học, tên môn học, thời lượng)\nPhiếu Ghi Danh(Mã học viên,Mã môn học,Ngày nhập học )\nVới: khoá chính cuả bảng \"Học Viên\" là Mã học viên\nKhoá chính cuả bảng \"Môn học\" là Mã môn học\nKhoá chính cuả bảng \"Phiếu Ghi Danh\" là Mã học viên, Mã môn học\n3. Học Viên (Mã học viên, tên học viên, điạ chỉ, ngày sinh, số điện thoại, ngày nhập\nhọc, Mã môn học)\nMôn học(Mã môn học, tên môn học, thời lượng)\nGhiDanh(Mã học viên, Mã môn học)\nVới: khoá chính cuả bảng học viên là Mã học viên\nKhoá chính cuả bảng \"Môn học\" là Mã môn học\nKhoá chính cuả bảng \"Phiếu Ghi Danh\" là Mã học viên, Mã môn học\n4. Học Viên (Mã học viên, tên học viên, điạ chỉ, ngày sinh, số điện thoại, ngày nhập\nhọc)\nMôn học(Mã môn học, tên môn học, thời lượng, Mã học viên)",
+      "token_count": 200,
+      "embedding": null
+    },
+    {
+      "chunk_index": 69,
+      "page_number": 29,
+      "heading_path": null,
+      "content": "Với: khoá chính cuả bảng học viên là Mã học viên\nKhoá chính cuả bảng \"Môn học\" là Mã môn học\nKhoá chính cuả bảng \"Phiếu Ghi Danh\" là Mã học viên, Mã môn học\n119 Họ tên, ngày sinh, số CMND của một người là ví dụ cho:\n1. Thực thể\n2. Thuộc tính\n3. Quan hệ\n4. Lựa chọn khác\n120 Khi chuyển mô hình ERD ở trên sang mô hình quan hệ thì số quan hệ là? (hình\nbên)\n1. 5\n2. 6\n3. 7\n4. 4\n121 Khi chuyển sang mô hình quan hệ mối kết hợp giữa NHÂN VIÊN và DỰ ÁN thì sẽ\ncó số quan hệ là?(Hình bên)",
+      "token_count": 121,
+      "embedding": null
+    },
+    {
+      "chunk_index": 70,
+      "page_number": 30,
+      "heading_path": null,
+      "content": "1. 3\n2. 2\n3. 4\n4. 5\n122 Khi chuyển sang mô hình quan hệ toàn bộ mô hình ERD ở trên thì sẽ có số quan\nhệ là (Hình bên)?\n1. 3\n2. 6\n3. 4\n4. 5",
+      "token_count": 35,
+      "embedding": null
+    },
+    {
+      "chunk_index": 71,
+      "page_number": 31,
+      "heading_path": null,
+      "content": "123 Khi hai hoặc nhiều bảng kết với nhau thì có bao nhiêu lần từ khóa WHERE được\ndùng?\n1. Mỗi bảng 1 lần. n bảng sẽ có n từ khóa WHERE được sử dụng.\n2. Hai.\n3. Một.\n4. Tất cả đều sai.\n124 Khi mỗi một thuộc tính không khoá đều được xác định bởi cả khoá chính, thì quan\nhệ này ít nhất cũng thuộc dạng chuẩn sau:\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyee-Codd (BCNF)\n125 Khi ta nói đến một quan hệ gồm có n-bộ (tuple), n ở đây có nghĩa là:\n1. Số bộ trong quan hệ.\n2. Số byte trong một bộ.\n3. Số thuộc tính trong quan hệ.\n4. Số quan hệ trong Cơ sở dữ liệu.\n126 Khi tạo một khóa ngoại, chúng ta cũng tạo một?\n1. Ràng buộc tham chiếu khóa ngoại\n2. Ràng buộc kiểu con\n3. Ràng buộc khóa ngoại\n4. ràng buộc khóa chính",
+      "token_count": 188,
+      "embedding": null
+    },
+    {
+      "chunk_index": 72,
+      "page_number": 31,
+      "heading_path": null,
+      "content": "buộc tham chiếu khóa ngoại\n2. Ràng buộc kiểu con\n3. Ràng buộc khóa ngoại\n4. ràng buộc khóa chính\n127 Khi thực hiện câu lệnh SQL để xóa cấu trúc của một bảng, điều gì xảy ra đối với dữ\nliệu chứa trong bảng đó?\n1. Nếu bảng bị xóa là bảng cha, thì dữ liệu sẽ được đưa vào bảng con tương ứng.\n2. Nếu bảng bị xóa là bảng con, thì dữ liệu sẽ đưa vào bảng cha tương ứng.\n3. Không thể xóa được. Chỉ xóa được cấu trúc của bảng khi tất cả dữ liệu trong\nbảng đó đã bị xóa.\n4. Dữ liệu trong bảng đó cũng bị xóa theo.\n128 Khoá _____ của một bảng là cột hoặc một tập hợp các cột mà các cột này chỉ xác\nđịnh một dòng đã cho trong bảng đó.\n1. Primary (chính)\n2. Secondary (phụ)\n3. Foreign (ngoại)\n4. Minor (nhỏ)\n129 Khoá được định nghiã trên một thuộc tính hoặc một tập thuộc tính như sau:",
+      "token_count": 194,
+      "embedding": null
+    },
+    {
+      "chunk_index": 73,
+      "page_number": 31,
+      "heading_path": null,
+      "content": "Minor (nhỏ)\n129 Khoá được định nghiã trên một thuộc tính hoặc một tập thuộc tính như sau:\n1. Là một tập hợp nhỏ nhất các thuộc tính\n2. Bao đóng chưá tất cả các thuộc tính cuả bảng đó\n3. Là tập hợp nhỏ nhất các thuộc tính mà nó xác định được tất cả các thuộc\ntính còn lại trong bảng đó.",
+      "token_count": 72,
+      "embedding": null
+    },
+    {
+      "chunk_index": 74,
+      "page_number": 32,
+      "heading_path": null,
+      "content": "4. Nó xác định giá trị cuả tất cả các thuộc tính còn lại trong bảng.\n130 Không có mệnh đề Where trong một câu lệnh Delete có ảnh hưởng gì?\n1. Câu lệnh Delete sẽ lỗi do không có dòng nào được xóa.\n2. Câu lệnh Delete sẽ thông báo cho người sử dụng nhập điều kiện để xóa.\n3. Câu lệnh Delete sẽ xóa tất cả các mẩu tin trong bảng.\n4. Câu lệnh Delete sẽ lỗi do sai cú pháp.\n131 Ký hiệu X->Y được đọc là?\n1. X xác định Y\n2. Y phụ thuộc X\n3. Cả 2 phương án: 1 và 2\n4. Lựa chọn khác\n132 Ký tự nào sau đây được dùng để thay thế cho tất cả các cột trong mệnh đề\nSELECT:\n1. &\n2. @\n3. #\n4. *\n133 Lệnh nào sau đây được dùng để thiết lập khóa ngoại:\n1. Add foreign key MaPB to table NhanVien\n2. Insert MaPB into table NhanVien\n3. Create foreign key (MaPB) references NhanVien",
+      "token_count": 190,
+      "embedding": null
+    },
+    {
+      "chunk_index": 75,
+      "page_number": 32,
+      "heading_path": null,
+      "content": "table NhanVien\n2. Insert MaPB into table NhanVien\n3. Create foreign key (MaPB) references NhanVien\n4. Alter table NhanVien add foreign key (MaPB) references PhongBan(MaPB)\n134 Cho bảng NhanVien(MaNV, HoTenNV, MaPB, Luong). Liệt kê danh sách tất cả các\nnhân viên và được sắp xếp giảm dần theo lương?\n1. SELECT * FROM NhanVien SORT BY Luong DESCENDING;\n2. SELECT * FROM NhanVien IN ORDER OF Luong;\n3. SELECT * FROM NhanVien ORDER BY Luong DESC;\n4. SELECT * FROM NhanVien ORDER BY Luong;\n135 Lược đồ ER giúp chúng ta trong việc?\n1. Thiết kế hàm\n2. Thiết kế cơ sở dữ liệu\n3. Thiết kế modul\n4. Thiết kế thủ tục\n136 Lược đồ quan hệ (Relation Schema) là:\n1. Một tập hợp các bộ.\n2. Tập hợp tất cả các thuộc tính cần quản lý cuả một đối tượng cùng với mối\nquan hệ giữa chúng.\n3. Một tập hợp giá trị dữ liệu.",
+      "token_count": 200,
+      "embedding": null
+    },
+    {
+      "chunk_index": 76,
+      "page_number": 32,
+      "heading_path": null,
+      "content": "tính cần quản lý cuả một đối tượng cùng với mối\nquan hệ giữa chúng.\n3. Một tập hợp giá trị dữ liệu.\n4. Mô hình thực thể kết hợp.",
+      "token_count": 32,
+      "embedding": null
+    },
+    {
+      "chunk_index": 77,
+      "page_number": 33,
+      "heading_path": null,
+      "content": "137 Lược đồ quan hệ R đạt dạng chuẩn 3 nếu:\n1. R đạt dạng chuẩn 2 và mọi thuộc tính không khoá cuả R đều không phụ\nthuộc bắc cầu vào khoá chính.\n2. Mỗi thuộc tính không khoá cuả R đều phụ thuộc đầy đủ vào khoá\n3. Tất cuả các thuộc tính cuả R có miền giá trị.\n4. R chứa chỉ 3 khoá.\n138 Mệnh đề FROM trong ngôn ngữ truy vấn dữ liệu SQL có tác dụng:\n1. Giới hạn số dòng trong kết quả\n2. Thiết lập điều kiện\n3. Xác định nguồn dữ liệu trong truy vấn\n4. Lựa chọn khác\n139 Mệnh đề gì để giới hạn giá trị đã thống kê của một cột nào đó cho lớn hơn một giá\ntrị cho trước? Kết quả thống kê là các giá trị có thuộc tính là số.\n1. SELECT\n2. GROUP BY\n3. HAVING\n4. WHERE\n140 Mệnh đề nào sau đây được dùng để đặt điều kiện chọn nhóm trong câu lệnh truy\nvấn dữ liệu:\n1. Select\n2. Where\n3. Find\n4. Having",
+      "token_count": 197,
+      "embedding": null
+    },
+    {
+      "chunk_index": 78,
+      "page_number": 33,
+      "heading_path": null,
+      "content": "để đặt điều kiện chọn nhóm trong câu lệnh truy\nvấn dữ liệu:\n1. Select\n2. Where\n3. Find\n4. Having\n141 Mệnh đề nào sau đây được dùng để nhập dữ liệu vào bảng publishers\n1. insert into publishers data ('0010', 'Pragmatics', '4 4th ln.', 'Chicago', 'IL')\n2. insert into publishers entities ('0010', 'Pragmatics', '4 4th ln.', 'Chicago', 'IL')\n3. insert into publishers values ('0010', 'Pragmatics', '4 4th ln.', 'Chicago', 'IL')\n4. insert into publishers tuples ('0010', 'Pragmatics', '4 4th ln.', 'Chicago', 'IL')\n142 Mệnh đề nào trong câu truy vấn giới hạn số cột sẽ trả về?\n1. SELECT\n2. ORDER BY\n3. FROM\n4. WHERE\n143 Mệnh đề Order By trong câu lệnh SQL dùng để sắp sếp dữ liệu kết quả truy vấn. Ta\ncó những phương pháp sắp xếp nào?\n1. ACS/DECS\n2. ASC/DESC\n3. ABS/DESC\n4. Lựa chọn khác",
+      "token_count": 196,
+      "embedding": null
+    },
+    {
+      "chunk_index": 79,
+      "page_number": 34,
+      "heading_path": null,
+      "content": "144 Mệnh đề SELECT trong ngôn ngữ truy vấn dữ liệu SQL có tác dụng:\n1. Giới hạn số dòng trong kết quả\n2. Giới hạn số cột trong kết quả\n3. Thiết lập điều kiện\n4. Lựa chọn khác\n145 Mệnh đề WHERE trong ngôn ngữ truy vấn dữ liệu SQL có tác dụng:\n1. Giới hạn số cột trong kết quả\n2. Thiết lập điều kiện\n3. Xác định nguồn dữ liệu trong truy vấn\n4. Lựa chọn khác\n146 Mô hình chuẩn để thiết kế hệ thống thông tin là mô hình nào sau đây?\n1. Mô hình E-R\n2. Mô hình dữ liệu quan hệ\n3. Lựa chọn khác\n4. Tất cả lựa chọn trên\n147 Mô hình dữ liệu sử dụng trong các hệ quản trị cơ sở dữ liệu là mô hình nào?\n1. Mô hình thực thể mối kết hợp\n2. Mô hình dữ liệu quan hệ\n3. Cả hai mô hình trên\n4. Lựa chọn khác\n148 Mối kết hợp “Quản lý trực tiếp” được gọi là (Hình bên)?",
+      "token_count": 188,
+      "embedding": null
+    },
+    {
+      "chunk_index": 80,
+      "page_number": 34,
+      "heading_path": null,
+      "content": "Cả hai mô hình trên\n4. Lựa chọn khác\n148 Mối kết hợp “Quản lý trực tiếp” được gọi là (Hình bên)?\n1. Mối kết hợp được sinh ra từ một mối kết hợp khác\n2. Nhiều mối kết hợp khác nhau trên một cặp thực thể\n3. Mối kết hợp đệ qui",
+      "token_count": 56,
+      "embedding": null
+    },
+    {
+      "chunk_index": 81,
+      "page_number": 35,
+      "heading_path": null,
+      "content": "4. Tất cả đều sai\n149 Mối kết hợp “Quản lý trực tiếp” là mối kết hợp (Hình bên)\n1. 1-0\n2. 0-n\n3. 1-1\n4. 1-n\n150 Mối kết hợp “Quản lý” là mối kết hợp (Hình bên)?\n1. 0-1\n2. 0-n\n3. 1-1",
+      "token_count": 46,
+      "embedding": null
+    },
+    {
+      "chunk_index": 82,
+      "page_number": 36,
+      "heading_path": null,
+      "content": "4. 1-n\n151 Mối kết hợp “Tham gia” là mối kết hợp (Hình bên)?\n1. 1-n\n2. n-1\n3. 1-1\n4. n-n\n152 Mối kết hợp “Thuộc” là mối kết hợp (Hình bên)?\n1. 1-1\n2. 1-n\n3. n-n",
+      "token_count": 40,
+      "embedding": null
+    },
+    {
+      "chunk_index": 83,
+      "page_number": 37,
+      "heading_path": null,
+      "content": "4. n-1\n153 Mối kết hợp giữa hai thực thể NHÂN VIÊN và LĨNH VỰC là mối kết hợp(Hình bên)\n1. 1-1\n2. 1-n\n3. n-n\n4. Tất cả đều sai\n154 Mối kết hợp giữa hai thực thể SINH VIÊN và MÔN HỌC được diễn giải như sau:\nmỗi sinh viên phải đăng ký ít nhất một môn học và có thể đăng ký nhiều môn. Mỗi môn\nhọc có thể có nhiều sinh viên đăng ký, nhưng có thể không có sinh viên nào đăng ký.\nNhư vậy mối kết hợp giữa SINH VIÊN và MÔN HỌC là ?\n1. 1-1\n2. 1-n\n3. n-n\n4. 0-n\n155 Mối kết hợp giữa SÁCH và TÁC GIẢ là mối kết hợp? (hình bên)",
+      "token_count": 129,
+      "embedding": null
+    },
+    {
+      "chunk_index": 84,
+      "page_number": 38,
+      "heading_path": null,
+      "content": "1. 1-n\n2. 1-1\n3. n-1\n4. n-n\n156 Một lược đồ quan hệ đạt BCNF thì sẽ đạt chuẩn:\n1. Dạng chuẩn 3 (3NF)\n2. Dạng chuẩn Boyce-Codd (BCNF)\n3. Cả 2 phương án: 1 và 2\n4. Lựa chọn khác\n157 Một _____ có thể gán các mật khẩu cho những người dùng có quyền, và chỉ\nnhững người dùng đó mới có thể truy cập cơ sở dữ liệu khi nhập mật khẩu được chấp\nnhận.\n1. DBA\n2. người thiết kế cơ sở dữ liệu\n3. Switchboard (bảng mạch chuyển đổi)\n4. biểu đồ E-R\n158 Một bảng có một khoá duy nhất (unique key). Một câu truy vấn thực hiện một phép\nkết bằng trên bảng này với chính nó thông qua khoá này. Bảng này có n dòng. Một\ndòng có giá trị khoá là rỗng (null). Kết quả cuả câu truy vấn trả về bao nhiêu dòng?\n1. ít hơn n dòng.\n2. Nhiều hơn n dòng.",
+      "token_count": 180,
+      "embedding": null
+    },
+    {
+      "chunk_index": 85,
+      "page_number": 39,
+      "heading_path": null,
+      "content": "3. không có dòng nào cả.\n4. n dòng\n159 Một bảng có một khoá duy nhất. Một câu truy vấn thực hiện thao tác kết trên bảng\nsử dụng khoá này. Bảng có n hàng. Một hàng có 1 giá trị cuả khoá là rỗng ('null') .\nQuery trả về kết quả là bao nhiêu dòng?\n1. Ít hơn n dòng.\n2. Không có dòng nào.\n3. n dòng\n4. Nhiều hơn n dòng.\n160 Một bảng đạt dạng chuẩn 1 (1NF):\n1. Không có sự lặp lại các thuộc tính và các nhóm trị.\n2. Không rỗng.\n3. Không rỗng và toàn bộ các thuộc tính cuả mọi bộ đều mang giá trị đơn.\n4. Không rỗng và chỉ chứa các trị nguyên tố.\n161 Một bảng đạt dạng chuẩn 3 (3NF):\n1. Toàn bộ các thuộc tính cuả mọi bộ đều mang giá trị đơn.\n2. Không phụ thuộc bắc cầu.\n3. tất cả các lựa chọn trên.\n4. Tất cả các thuộc tính không khoá đều phụ thuộc đầy đủ vào khoá chính",
+      "token_count": 191,
+      "embedding": null
+    },
+    {
+      "chunk_index": 86,
+      "page_number": 39,
+      "heading_path": null,
+      "content": "tất cả các lựa chọn trên.\n4. Tất cả các thuộc tính không khoá đều phụ thuộc đầy đủ vào khoá chính\n162 Một bảng đạt dạng chuẩn BC (BCNF) nếu:\n1. Không có phụ thuộc hàm bắc cầu\n2. Bảng này đạt dạng chuẩn 3.\n3. Bảng này đạt dạng chuẩn 2.\n4. Mỗi phụ thuộc hàm đều có phiá bên trái cuả phụ thuộc hàm là siêu khoá.\n163 Một bảng đạt dạng chuẩn thứ nhất (1NF) nếu _____.\n1. Nó không chứa các nhóm lặp\n2. Nó không chứa một khoá ngoại\n3. Nó không chứa một khoá chính\n4. Nó không chứa các khoá dự tuyển.\n164 Một bảng mà không có sự lặp lại ở một nhóm trị, với khoá chính chỉ có một thuộc\ntính, và có một phụ thuộc bắc cầu vi phạm. Vậy bảng này ở dạng chuẩn nào?\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyce-Codd (BCNF)",
+      "token_count": 187,
+      "embedding": null
+    },
+    {
+      "chunk_index": 87,
+      "page_number": 39,
+      "heading_path": null,
+      "content": "Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyce-Codd (BCNF)\n165 Một cơ sở dữ liệu có _____ nếu dữ liệu trong nó thoả mãn tất cả các ràng buộc về\ntính nguyên vẹn nhất định.\n1. Tình trạng dư thừa\n2. Tính nguyên vẹn",
+      "token_count": 62,
+      "embedding": null
+    },
+    {
+      "chunk_index": 88,
+      "page_number": 40,
+      "heading_path": null,
+      "content": "3. Tính độc lập của dữ liệu\n4. Thiết kế cơ sở dữ liệu\n166 Một cột không là khóa chính trong lược đồ quan hệ này mà là khóa chính trong\nlược đồ quan hệ khác gọi là:\n1. quan hệ\n2. khóa\n3. khóa ngoại\n4. khóa dự tuyển\n167 Một cột không phải là cột khoá nếu nó _____.\n1. Không phải là một phần của khoá chính.\n2. Là một phần của khoá chính.\n3. Nằm trong dạng chuẩn 1 (1NF)\n4. Nằm trong dạng chuẩn 2 (2NF)\n168 Một field dùng để định danh 1 dòng dữ liệu trong bảng gọi là?\n1. Định danh query\n2. Khóa chính\n3. Dòng\n4. Tiêu đề\n169 Một giá trị 'null' được gán vào một thuộc tính nào đó hàm ý là:\n1. Thuộc tính đó là khoá chính hoặc khoá ngoại.\n2. Thuộc tính giới hạn ràng buộc cơ sở dữ liệu.\n3. Giá trị thực không quan trọng ở thời điểm hiện tại.",
+      "token_count": 184,
+      "embedding": null
+    },
+    {
+      "chunk_index": 89,
+      "page_number": 40,
+      "heading_path": null,
+      "content": "Thuộc tính giới hạn ràng buộc cơ sở dữ liệu.\n3. Giá trị thực không quan trọng ở thời điểm hiện tại.\n4. Giá trị cuả thuộc tính này chỉ có người thiết kế CSDL mới biết.\n170 Một hệ quản trị cơ sở dữ liệu là phần mềm:\n1. Phải quy định những đặc điểm nổi bậc cuả một từ điển dữ liệu.\n2. Cung cấp các dịch vụ phục hồi và xử lý dữ liệu.\n3. Tất cả điều đúng\n4. Cung cấp miền giá trị để lưu trữ dữ liệu.\n171 Một kết hợp giữa các thực thể được gọi là một _____.\n1. mối quan hệ\n2. Ràng buộc về tính nguyên vẹn\n3. Cơ sở dữ liệu\n4. File dữ liệu\n172 Một khoá tối tiểu mà có thể thay thế cho khoá chính của một bảng được gọi là gì?\n1. Khoá chính\n2. Khoá dự tuyển\n3. Khoá ngoại\n4. Thuộc tính khoá.",
+      "token_count": 171,
+      "embedding": null
+    },
+    {
+      "chunk_index": 90,
+      "page_number": 41,
+      "heading_path": null,
+      "content": "173 Một loại query được đặc trong mệnh đề WHERE hoặc HAVING cuả một câu Query\nkhác được gọi là:\n1. master query.\n2. subquery.\n3. multi-query.\n4. superquery.\n174 Một lược đồ quan hệ có khóa là một thuộc tính thì ít nhất là đạt chuẩn:\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyce-Codd (BCNF)\n175 Một lược đồ quan hệ đạt 2NF thì sẽ đạt chuẩn:\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 3 (3NF)\n3. BCNF\n4. Các lựa chọn trên đều đúng\n176 Một lược đồ quan hệ đạt 3NF thì sẽ đạt chuẩn:\n1. BCNF\n2. Dạng chuẩn 2 (2NF)\n3. Cả 2 phương án: 1 và 2\n4. Lựa chọn khác\n177 Một lược đồ quan hệ gồm:\n1. Tập hợp các giá trị\n2. Tập hợp các bộ dữ liệu\n3. Tên lược đồ và các thuộc tính của nó\n4. Lựa chọn khác",
+      "token_count": 180,
+      "embedding": null
+    },
+    {
+      "chunk_index": 91,
+      "page_number": 41,
+      "heading_path": null,
+      "content": "hợp các giá trị\n2. Tập hợp các bộ dữ liệu\n3. Tên lược đồ và các thuộc tính của nó\n4. Lựa chọn khác\n178 Một lược đồ quan hệ mà các thuôc tính đều mang giá trị đơn thì sẽ đạt chuẩn:\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyce-Codd (BCNF)\n179 Một lược đồ quan hệ mà các thuộc tính không khóa đều phụ thuộc đầy đủ vào\nkhóa thì sẽ đạt chuẩn:\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyce-Codd (BCNF)\n180 Một lược đồ quan hệ mà các thuộc tính không khóa không phụ thuộc bắc cầu vào\nkhóa thì sẽ đạt chuẩn:",
+      "token_count": 145,
+      "embedding": null
+    },
+    {
+      "chunk_index": 92,
+      "page_number": 42,
+      "heading_path": null,
+      "content": "1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyce-Codd (BCNF)\n181 Một nhân viên quản lý một nhân viên khác là ví dụ tốt nhất của?\n1. Thực thể phụ thuộc\n2. Quan hệ ba ngôi\n3. Quan hệ một ngôi\n4. Quan hệ hai ngôi\n182 Một nhược điểm của một hệ thống cơ sở dữ liệu là _____.\n1. một cỡ file lớn hơn\n2. Khiến cho dữ liệu bị phụ thuộc\n3. Tính nguyên vẹn bị giảm\n4. Năng suất giảm\n183 Một số mô hình dữ liệu sử dụng cho hệ thống cơ sở dữ liệu là?\n1. Mô hình E-R\n2. Mô hình dữ liệu quan hệ\n3. Mô hình dữ liệu mạng, phân cấp, hướng đối tượng\n4. Tất cả các phương án trên.\n184 một thuộc tính nguyên tố là một thuộc tính mà:\n1. Là thành phần cuả một khoá ngoại\n2. Là một giá trị đơn\n3. Là thành phần cuả ít nhất một khoá dự tuyển.\n4. Là thành phần cuả khoá chính.",
+      "token_count": 197,
+      "embedding": null
+    },
+    {
+      "chunk_index": 93,
+      "page_number": 42,
+      "heading_path": null,
+      "content": "Là một giá trị đơn\n3. Là thành phần cuả ít nhất một khoá dự tuyển.\n4. Là thành phần cuả khoá chính.\n185 Một truy vấn làm thay đổi dữ liệu là một truy vấn _____.\n1. Addition (thêm)\n2. Update (cập nhật)\n3. Update (cập nhật)\n4. Select (lựa chọn)\n186 Nếu có các phụ thuộc hàm sau (A->B, B->C) trong lược đồ CSDL R(A,B) và S(B,C)\nthì phép kết giữa R và S sẽ:\n1. Không bảo toàn thông tin.\n2. Mất dữ liệu.\n3. Bảo toàn thông tin.\n4. Tất cả đều sai.\n187 Nếu không có thuộc tính không khóa nào là không phụ thuộc vào một phần của\nkhóa chính, thì quan hệ đó phải ở dạng chuẩn:\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)",
+      "token_count": 153,
+      "embedding": null
+    },
+    {
+      "chunk_index": 94,
+      "page_number": 43,
+      "heading_path": null,
+      "content": "3. Dạng chuẩn 3 (3NF)\n4. Tất cả các câu đều sai.\n188 Nếu lược đồ R(A,B,C), có phụ thuộc hàm A->B và B->C. Thuộc tính nào mang ý\nnghĩa quyết định?\n1. B, C\n2. A, B\n3. A\n4. A, B, C\n189 Nếu một lược đồ quan hệ có 5 thuộc tính, khóa của lược đồ gồm 3 thuộc tính. Khi\nđó ta sẽ có bao nhiêu siêu khóa:\n1. 2\n2. 5\n3. 4\n4. 3\n190 Nếu NK->ME là một phụ thuộc hàm của lược đồ quan hệ H(N,K,M,E), thì:\n1. NK là khóa của H\n2. NK là khóa chính của H.\n3. Không thể tồn tại 2 bộ trong H mà có cùng giá trị của N và K.\n4. Tất cả các câu đều đúng.\n191 Nếu quan hệ R được phân rã thành {R1, R2, R3, …,Rn} và sự phân rã này bảo\ntoàn thông tin thì:\n1. Phép kết tự nhiên giữa R1, R2, ..., Rn sẽ trả về số bộ bằng với số bộ của quan\nhệ R ban đầu.\n2. Mỗi quan hệ R1, R2, ...,Rn đều đạt dạng chuẩn 3NF.",
+      "token_count": 194,
+      "embedding": null
+    },
+    {
+      "chunk_index": 95,
+      "page_number": 43,
+      "heading_path": null,
+      "content": "số bộ bằng với số bộ của quan\nhệ R ban đầu.\n2. Mỗi quan hệ R1, R2, ...,Rn đều đạt dạng chuẩn 3NF.\n3. Phép kết tự nhiên giữa R1, R2, ..., Rn sẽ trả về số bộ nhiều hơn số bộ của\nquan hệ R ban đầu.\n4. Không có câu nào đúng.\n192 Người sử dụng có thể hiểu được một cơ sở dữ liệu thông qua một tập hợp các\nbảng, đó gọi là mô hình gì?\n1. Quan hệ\n2. Phân cấp\n3. Mạng\n4. Hướng đối tượng\n193 Nguyên tắc chỉ đạo trong thiết kế CSDL là:\n1. Giảm thiểu sự bất thường khi thêm hoặc xoá dữ liệu.\n2. Giảm thiểu sự bất thường khi cập nhật dữ liệu.\n3. Giảm thiểu dư thừa dữ liệu.\n4. Tất cả điều đúng.\n194 Nguyên tắc chỉ đạo trong việc chuẩn hoá CSDL:",
+      "token_count": 158,
+      "embedding": null
+    },
+    {
+      "chunk_index": 96,
+      "page_number": 44,
+      "heading_path": null,
+      "content": "1. Giảm thiểu sự bất thường khi thêm hoặc xoá dữ liệu.\n2. Giảm thiểu sự bất thường khi cập nhật dữ liệu.\n3. Giảm thiểu dư thừa dữ liệu.\n4. Tất cả điều đúng.\n195 Những đặc tính cơ bản để phân biệt DBMS với các hệ thống lập trình khác?\n1. Khả năng quản lý dữ liệu\n2. Khả năng truy xuất dữ liệu\n3. Quản lý giao tác\n4. Tất cả các phương án trên.\n196 Nơi có thể lưu trữ dữ liệu của các ứng dụng. Trong hệ thống CSDL gọi là:\n1. DBMS\n2. Database\n3. CPU\n4. Hard drive\n197 Phát biểu nào sau đây không phải là một lược đồ quan hệ?\n1. Y(D, E, F)\n2. Z(J, K(L, M))\n3. X(B, C)\n4. W(A)\n198 Phép toán nào sau đây trong đại số quan hệ yêu cầu tất cả các bảng phải có cùng\ntập thuộc tính?\n1. Phép kết (Join), Phép chiếu (Projection), Phép kết tự nhiên (natural join)",
+      "token_count": 187,
+      "embedding": null
+    },
+    {
+      "chunk_index": 97,
+      "page_number": 44,
+      "heading_path": null,
+      "content": "cùng\ntập thuộc tính?\n1. Phép kết (Join), Phép chiếu (Projection), Phép kết tự nhiên (natural join)\n2. Phép chia (Division), Phép giao (Intersection), Phép nhân(Multiplication)\n3. Phép chia (Division), Phép giao (Intersection), Phép trừ (Minus)\n4. Phép hợp (Union), Phép giao (Intersection), Phép trừ (Minus).\n199 Phép toán nào trong đại số học (algebra) bao gồm từ OVER, tiếp đó là một danh\nsách các cột?\n1. DELETE (Phép Xoá)\n2. PROJECT (Phép chiếu)\n3. INTERSECT (Phép giao)\n4. Union (Phép hợp)\n200 Phép toán nào trong đại số học quan hệ lấy một tập hợp con dọc của một bảng?\n1. SELECT\n2. DELETE\n3. PROGRAM\n4. PROJECT (Phép chiếu)\n201 Phép toán nào trong đại số quan hệ được sử dụng để lấy một tập kết hợp gồm mọi\ndòng trong bảng thứ nhất với mọi dòng trong bảng thứ hai.",
+      "token_count": 193,
+      "embedding": null
+    },
+    {
+      "chunk_index": 98,
+      "page_number": 45,
+      "heading_path": null,
+      "content": "1. Union (Phép hợp)\n2. Difference (Phép trừ)\n3. Product (Phép tích Descartes)\n4. Intersection (Phép giao)\n202 Quan hệ (Relation), bộ (Tuple), thuộc tính (Attribute) thì đồng nghĩa tương ứng\ntheo thứ tự sau:\n1. Bảng (Table), cột(column), dòng(row)\n2. Mẫu tin (Record), tập tin (File), trường(Field)\n3. Tập tin (File), mẫu tin (record), trường (field)\n4. Dòng(row), cột(column) và giá trị (Value).\n203 Quan hệ nhiều-nhiều (n-n) trong lược đồ ERD có thể được trình bày trong mô hình\nquan hệ bởi:\n1. Một khoá chính\n2. Một thuộc tính duy nhất\n3. Một miền giá trị.\n4. Một quan hệ với hai khoá ngoại.\n204 Ràng buộc CHECK có thể được cài đặt trong câu lệnh nào sau đây?\n1. Create table\n2. Alter table\n3. Cả 2 phương án: 1 và 2\n4. Drop table",
+      "token_count": 183,
+      "embedding": null
+    },
+    {
+      "chunk_index": 99,
+      "page_number": 45,
+      "heading_path": null,
+      "content": "trong câu lệnh nào sau đây?\n1. Create table\n2. Alter table\n3. Cả 2 phương án: 1 và 2\n4. Drop table\n205 Ràng buộc tòan vẹn nào sao đây sẽ tự động tạo ra một chỉ mục (index) khi được\nđịnh nghĩa?\n1. Ràng buộc khóa ngoại (Foreign keys)\n2. Ràng buộc miền giá trị (Check Constraint)\n3. Ràng buộc khóa chính (Primary keys)\n4. Ràng buộc NOT NULL\n206 SinhVien (MaSV, HoSV, TenSV, DiaChi, ThanhPho,MaVung)\nDựa vào lược đồ quan hệ trên, Liệt kê danh sách các sinh viên có tên bắt đầu là N?\n1. Select * From SinhVien\nWhere TenSV like 'N%'\n2. Select * From SinhVien\nWhere left(TenSV,1)= 'N'\n3. Select * From SinhVien\nWhere TenSV in (select tensv from SinhVien Where tensv like 'N%' )\n4. Tất cả các phương án trên.\n207 SinhVien (MaSV, HoSV, TenSV, DiaChi, ThanhPho,MaVung)",
+      "token_count": 190,
+      "embedding": null
+    },
+    {
+      "chunk_index": 100,
+      "page_number": 46,
+      "heading_path": null,
+      "content": "Dựa vào lược đồ quan hệ trên, Liệt kê tất cả các thông tin cuả sinh viên mà có mã sinh\nviên từ 1100 đến 1200?\n1. Select * From SinhVien\n2. Select * From SinhVien\nWhere MaSV between 1100 and 1200\n3. Select SinhVien\nWhere MaSV between 1100 and 1200\n4. Select Masv From SinhVien\nWhere MaSV >=1100\n208 SinhVien (MaSV, HoSV, TenSV, DiaChi, ThanhPho,MaVung)\nDựa vào lược đồ quan hệ trên, thay đổi mã vùng cuả của sinh viên ở Tp.HCM thành\n08?\n1. Update SinhVien\nSet MaVung='08'\nWhere ThanhPho='Tp.HCM'\n2. Update MaVung='08'\nWhere ThanhPho='Tp.HCM'\n3. Update SinhVien\nWhere ThanhPho='Tp.HCM' And MaVung='08'\n4. Tất cả các phương án trên.\n209 Sự phân biệt giữa dữ liệu và thông tin nào sau đây là chính xác nhất?\n1. Dữ liệu và thông tin về bản chất là hoàn toàn giống nhau",
+      "token_count": 191,
+      "embedding": null
+    },
+    {
+      "chunk_index": 101,
+      "page_number": 46,
+      "heading_path": null,
+      "content": "tin nào sau đây là chính xác nhất?\n1. Dữ liệu và thông tin về bản chất là hoàn toàn giống nhau\n2. Dữ liệu được lưu trữ ở mức thô, thông tin là đã được qua xử lý\n3. Không có sự phân biệt giữa dữ liệu và thông tin\n4. Lựa chọn khác\n210 Sự thể hiện (Bảng hai chiều) của lược đồ quan hệ Q tại thời điểm bất kỳ gọi là?\n1. Quan hệ\n2. Bộ dữ liệu\n3. Lược đồ quan hệ\n4. Lựa chọn khác\n211 Tạo lập một Cơ Sở dữ liệu là quá trình:\n1. Cấu trúc Cơ Sở dữ liệu\n2. Xử lý Cơ Sở dữ liệu\n3. Thiết kế Cơ Sở dữ liệu\n4. Truy vấn Cơ Sở dữ liệu\n212 Tập tất cả các thuộc tính của đối tượng cùng với các mối liên hệ giữa chúng gọi là?\n1. Quan hệ\n2. Bộ dữ liệu\n3. Lược đồ quan hệ",
+      "token_count": 163,
+      "embedding": null
+    },
+    {
+      "chunk_index": 102,
+      "page_number": 47,
+      "heading_path": null,
+      "content": "4. Lựa chọn khác\n213 Tất cả các hàm sau đây được xây dựng sẳn trong SQL, ngoại trừ:\n1. COUNT\n2. TOTAL\n3. AVG\n4. MIN\n214 Phép toán nào sau đây, chỉ có hiệu lực khi thực hiện trên các quan hệ trong cùng\nlược đồ CSDL\n1. Intersection (Phép giao)\n2. Không có phương án nào.\n3. Equi-Join (Phép kết bằng)\n4. Cartesian product (Tích Descartes)\n215 Thuộc tính mà xác định duy nhất một bộ trong một quan hệ được gọi là:\n1. Khoá ngoại.\n2. Khoá dự tuyển và khoá chính.\n3. Khoá chính\n4. Khoá dự tuyển.\n216 Phép toán nào sau đây dùng để lấy các dòng dữ liệu có trong cả hai Table A và B.\n1. union (Phép hợp)\n2. Intersection (Phép giao)\n3. product (Phép tích)\n4. difference (Phép trừ)\n217 Trong câu lệnh truy vấn dữ liệu, để đặt bí danh (alias) cho bảng, cột ta sử dụng từ\nkhóa gì?\n1. =\n2. as\n3. &\n4. ->",
+      "token_count": 197,
+      "embedding": null
+    },
+    {
+      "chunk_index": 103,
+      "page_number": 47,
+      "heading_path": null,
+      "content": "truy vấn dữ liệu, để đặt bí danh (alias) cho bảng, cột ta sử dụng từ\nkhóa gì?\n1. =\n2. as\n3. &\n4. ->\n218 Trong câu lệnh truy vấn dữ liệu, mệnh đề nào dùng để giới hạn số cột?\n1. Select\n2. From\n3. Where\n4. Having\n219 Trong lệnh cập nhật dữ liệu, nếu ta không dùng mệnh đề WHERE thì:\n1. Sẽ không thực hiện lệnh cập nhật\n2. Chỉ một số dòng được cập nhật\n3. Không có dòng nào được cập nhật\n4. Tất cả các dòng sẽ được cập nhật",
+      "token_count": 105,
+      "embedding": null
+    },
+    {
+      "chunk_index": 104,
+      "page_number": 48,
+      "heading_path": null,
+      "content": "220 Trong mô hình dữ liệu quan hệ, các đặc trưng riêng của đối tượng được gọi là?\n1. Thuộc tính\n2. đặc trưng riêng\n3. quan hệ\n4. Lựa chọn khác\n221 Trong SQL để định nghĩa một số DECIMAL có tối đa 7 số, có 4 chữ số thập phân.\nTa khai báo:\n1. DECIMAL (7,3)\n2. DECIMAL (4,3)\n3. DECIMAL (7,4)\n4. DECIMAL (8,3)\n222 Trong SQL, tên bảng (Table Name) phải duy nhất\n_______________________________.\n1. cho tất cả các người sử dụng.\n2. trong phạm vi của một database.\n3. cho tất cả các database.\n4. trong tất cả các bảng mà được tạo ra bởi một người sử dụng nào đó.\n223 Xét hai quan hệ R và S. Hãy cho biết kết quả của lệnh truy vấn sau:\nSelect A From R Where B = ANY (Select B From S)\nR\nA B C\n-----------\na1 b1 c1\na1 b2 c2\na2 b1 c1\na2 b3 c2\na2 b3 c3\na4 b3 c3\nS\nB C\n---------\nb1 c1\nb2 c2\nb4 c3\nb5 c2",
+      "token_count": 198,
+      "embedding": null
+    },
+    {
+      "chunk_index": 105,
+      "page_number": 48,
+      "heading_path": null,
+      "content": "b1 c1\na1 b2 c2\na2 b1 c1\na2 b3 c2\na2 b3 c3\na4 b3 c3\nS\nB C\n---------\nb1 c1\nb2 c2\nb4 c3\nb5 c2\n1. Một bảng gồm 1 cột A có 3 dòng (a1), (a1) và (a2)\n2. Một bảng gồm 1 cột B và 2 dòng (b1) và (b2)\n3. Một bảng gồm 1 cột A có 3 dòng (a1), (a1) và (a4)\n4. Một bảng gồm 1 cột A có 5 dòng (a1), (a1), (a2), (a2) và (a2)\n224 Xét lược đồ quan hệ R(T,V,X,P,K) với tập phụ hàm F={T V - >X, X P - >K, X - >T, K\n->P} .Bao đóng của tậpf {T, V, K} là:",
+      "token_count": 108,
+      "embedding": null
+    },
+    {
+      "chunk_index": 106,
+      "page_number": 49,
+      "heading_path": null,
+      "content": "1. {T V K P}\n2. {T V X P K}\n3. {T V K X}\n4. {T V K}\n225 Xét lược đồ quan hệ R = (I ,A,N,G,X) với tập phụ thuộc hàm F= {I A -> N G X , I ->\nX} .Khóa của R là:\n1. I\n2. A X\n3. I A\n4. lựa chọn khác\n226 Xét lược đồ quan hệ R(A,B,C,D) với tập phụ hàm F={A->BC, B->D}. Gỉa sử tập\nkhóa K={A}. R sẽ đạt thấp nhất là dạng chuẩn nào?\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyce-Codd (BCNF)\n227 Xét lược đồ quan hệ R(A,B,C,D) với tập phụ hàm F={A->BCD}. Gỉa sử tập khóa\nK={A}. R sẽ đạt thấp nhất là dạng chuẩn nào?\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyce-Codd (BCNF)\n228 Xét quan hệ R với tâp thuộc tính B C V K M. Với tập phụ thuộc hàm: B->C, C V->M\nvà M K->B. Hãy xác định tất cả các khóa của R.\n1. B V K, C V K và V K M",
+      "token_count": 200,
+      "embedding": null
+    },
+    {
+      "chunk_index": 107,
+      "page_number": 49,
+      "heading_path": null,
+      "content": "phụ thuộc hàm: B->C, C V->M\nvà M K->B. Hãy xác định tất cả các khóa của R.\n1. B V K, C V K và V K M\n2. B V M, C V K và V K M\n3. V K, B Kvà V K M\n4. B V, C K và V M\n229 Xét quan hệ R(A B C D E F H) với tập phụ thuộc hàm: A -> D, AE -> H, DF -> BC, E\n-> C,\nH -> E\nPhân rã R thành 3 quan hệ: (AD) (EC) (ABEFH). Phép phân rã đạt chuẩn:\n1. Dạng chuẩn Boyce-Codd (BCNF)\n2. Dạng chuẩn 3 (3NF)\n3. Lựa chọn khác\n4. Dạng chuẩn 1 (1NF)\n230 Xét quan hệ student(sno, sname, cname, cno). Gỉa sử các khóa của Student là\n(sno, cno) , (sname, cname) .\nXác định dạng chuẩn của student:",
+      "token_count": 142,
+      "embedding": null
+    },
+    {
+      "chunk_index": 108,
+      "page_number": 50,
+      "heading_path": null,
+      "content": "1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn Boyce-Codd (BCNF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn 2 (2NF)\n231 Xét R(A,B,C) với tập phụ thuộc hàm F={A->BC; A->C; B->C}. Phụ thuộc hàm nào\ntrrong F là dư thừa?\n1. A->BC\n2. A->C\n3. B->C\n4. Lựa chọn khác\n232 Xét R(A,B,C,D) có khóa chính là A, là 2NF nhưng không đạt 3NF. Phụ thuộc hàm\nnào sau đây là không đúng:\n1. B->C\n2. A->B\n3. C->A\n4. A->C\n233 Xét R(E,J,C,Q,G). Phụ thuộc hàm sau đây trong tập F= {E -> J; E Q -> C; Q J -> G;\nJ -> C} là dư thừa:\n1. J -> C\n2. Q J -> G\n3. E Q-> C\n4. E -> J\n234 Xét R(K,G,B,H,Z,C) Với tập phụ thuộc hàm F={K -> G, K -> B, B H -> Z, B H -> C,\nG -> Z}. Phụ thuộc hàm nào sau đây không được suy ra từ F?\n1. K -> Z\n2. B H -> Z C\n3. K H -> C\n4. G -> B H",
+      "token_count": 180,
+      "embedding": null
+    },
+    {
+      "chunk_index": 109,
+      "page_number": 50,
+      "heading_path": null,
+      "content": "Phụ thuộc hàm nào sau đây không được suy ra từ F?\n1. K -> Z\n2. B H -> Z C\n3. K H -> C\n4. G -> B H\n235 Xét R{K , O , U , F , T } với tập phụ thuộc hàm F={ K -> F,T ;F-> O,U; K,U -> O }.\nXác định dạng chuẩn của R?\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyce-Codd (BCNF)\n236 Cho lược đồ quan hệ NhanVien(MaNV, HoTenNV, Luong, MaPB, NguoiQL,\nNgaySinh) và tập phụ thuộc hàm {MaNV->HoTenNV, Luong, MaPB, MaTruongPhong,\nNgaySinh; MaPB->MaTruongPhong}.\nXác định dạng chuẩn cao nhất cuả bảng nhân viên.\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)",
+      "token_count": 145,
+      "embedding": null
+    },
+    {
+      "chunk_index": 110,
+      "page_number": 51,
+      "heading_path": null,
+      "content": "3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyce-Codd (BCNF)\n237 Cho lược đồ quan hệ R(A,B,C,D) và tập phụ thuộc hàm F={AB->C,D->B,C->ABD}.\nXác định dạng chuẩn cao nhất cuả lược đồ quan hệ R.\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyce-Codd (BCNF)\n238 Cho lược đồ quan hệ R(A,B,C,D,E,H) và tập phụ thuộc hàm F={A->E,C->D,E-\n>DH}. Xác định dạng chuẩn cao nhất cuả lược đồ quan hệ R.\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyce-Codd (BCNF)\n239 Cho lược đồ quan hệ R(A,B,C,D,E,I) và tập phụ thuộc hàm F={ACD->EBI,CE-\n>AD}. Xác định dạng chuẩn cao nhất cuả lược đồ quan hệ R.\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyce-Codd (BCNF)",
+      "token_count": 187,
+      "embedding": null
+    },
+    {
+      "chunk_index": 111,
+      "page_number": 51,
+      "heading_path": null,
+      "content": "Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyce-Codd (BCNF)\n240 Cho lược đồ quan hệ R(B,F,D,H,I) và tập phụ thuộc hàm T={B->HI,H->FD,BD->F}.\nTìm bao đóng cuả tập thuộc tính {BH}.\n1. {FDHI}\n2. {BFDH}\n3. {BFDHI}\n4. {BFHI}\n241 Cho lược đồ quan hệ R(B,P,V,L,H) và tập phụ thuộc hàm F={B->P, P->V, PV->B,B-\n>L,H->B, L->H}.\nTập thuộc tính nào sau đây không phải là khoá?\n1. L\n2. B\n3. H\n4. Tất cả các phương án trên đều là khoá.\n242 Cho lược đồ quan hệ R(C,A,M,I,Z) và tập phụ thuộc hàm T={C->IZ,I->AM,CM->A}.\nTìm bao đóng cuả tập thuộc tính {AIZ}.\n1. {CAMI}\n2. {AMIZ}\n3. {CIAM}\n4. {ZIMC}",
+      "token_count": 154,
+      "embedding": null
+    },
+    {
+      "chunk_index": 112,
+      "page_number": 52,
+      "heading_path": null,
+      "content": "243 Cho lược đồ quan hệ R(C,F,O,A,K) và tập phụ thuộc hàm T={C->AK,A->FO,CO-\n>F}. Xác định dạng chuẩn cao nhất cuả lược đồ quan hệ R.\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyce-Codd (BCNF)\n244 Cho lược đồ quan hệ R(E,S,J,W,N) và tập phụ thuộc hàm F={ES->JN, S->W, W-\n>E}. Phụ thuộc hàm nào sau đây không được suy diễn ra từ tập F?\n1. SJ->WN\n2. S->N\n3. ES->E\n4. EW->JN\n245 Cho lược đồ quan hệ R(F,B,K,C,I) và tập phụ thuộc hàm T={FB->KI, B->C, C->F}.\nPhụ thuộc hàm nào sau đây không được suy diễn ra từ tập T?\n1. FC->KI\n2. B->I\n3. BK->CI\n4. FB->F\n246 Cho lược đồ quan hệ R(G,M,V,N,H,P) và tập phụ thuộc hàm F={G->M,G->N, G->H,\nG->P , M->V, NHP->M}. Xác định dạng chuẩn cao nhất cuả lược đồ quan hệ R.\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)",
+      "token_count": 197,
+      "embedding": null
+    },
+    {
+      "chunk_index": 113,
+      "page_number": 52,
+      "heading_path": null,
+      "content": "Xác định dạng chuẩn cao nhất cuả lược đồ quan hệ R.\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyce-Codd (BCNF)\n247 Cho lược đồ quan hệ R(I,Q,N,C,H) và tập phụ thuộc hàm F={IQ->NH, Q->C, C->I}.\nPhụ thuộc hàm nào sau đây không được suy diễn ra từ tập F?\n1. QN->CH\n2. IC->NH\n3. IQ->I\n4. Q->H\n248 Cho lược đồ quan hệ R(N,G,P,M) và tập phụ thuộc hàm F={NGP->M, M->P}. Xác\nđịnh dạng chuẩn cao nhất cuả lược đồ quan hệ R.\n1. Dạng chuẩn 1 (1NF)\n2. Dạng chuẩn 2 (2NF)\n3. Dạng chuẩn 3 (3NF)\n4. Dạng chuẩn Boyce-Codd (BCNF)\n249 Cho lược đồ quan hệ R(S,G,F,Y,N) và tập phụ thuộc hàm T={S->G, G->F, GF->S,S-\n>Y,S->N,N->S}.\nTập thuộc tính nào sau đây không phải là khoá?\n1. N\n2. GF",
+      "token_count": 177,
+      "embedding": null
+    },
+    {
+      "chunk_index": 114,
+      "page_number": 53,
+      "heading_path": null,
+      "content": "3. Y\n4. S\n250 SQL cung cấp một số các hàm thống kê theo nhóm. Hàm nào sau đây không có\ntrong SQL?\n1. MIN\n2. MAX\n3. COUNT\n4. Average",
+      "token_count": 33,
+      "embedding": null
+    }
+  ],
+  "items": [],
+  "compiled_at": "2026-12-03T09:49:16.206Z",
+  "used_ai": false
+}

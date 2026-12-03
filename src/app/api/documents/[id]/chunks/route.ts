@@ -1,6 +1,10 @@
 import { and, asc, eq } from "drizzle-orm";
 import { AppError, handleApiError, ok } from "@/lib/api-response";
 import { requireSession } from "@/lib/auth/session";
+import {
+  visibleChunksWhere,
+  visibleDocumentsWhere,
+} from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
 import { documentChunks, documents } from "@/lib/db/schema";
 
@@ -22,7 +26,7 @@ export async function GET(request: Request, context: RouteContext) {
         rawMarkdown: documents.rawMarkdown,
       })
       .from(documents)
-      .where(and(eq(documents.id, id), eq(documents.userId, session.user.id)))
+      .where(and(eq(documents.id, id), visibleDocumentsWhere(session.user.id)))
       .limit(1);
 
     const doc = docRows[0];
@@ -32,7 +36,7 @@ export async function GET(request: Request, context: RouteContext) {
 
     const conditions = [
       eq(documentChunks.documentId, doc.id),
-      eq(documentChunks.userId, session.user.id),
+      visibleChunksWhere(session.user.id),
     ];
     if (chunkId) {
       conditions.push(eq(documentChunks.id, chunkId));
