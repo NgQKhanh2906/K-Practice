@@ -4,12 +4,17 @@ import type { NextRequest } from "next/server";
 import { z } from "zod";
 import { AppError, handleApiError, ok } from "@/lib/api-response";
 import { requireSession } from "@/lib/auth/session";
+import {
+  ensureUserFsrsCards,
+  getEffectiveSubjectsForUser,
+  updateSubjectForUser,
+  visibleStudyItemsWhere,
+} from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
 import {
   fsrsCards,
   studyItems,
   studyPlansDaily,
-  subjects,
   users,
   type AllocationItem,
   type PomodoroBlock,
@@ -37,6 +42,8 @@ export async function POST(request: NextRequest) {
     const now = new Date();
     const planDate = getVietnamDateString(now);
 
+    await ensureUserFsrsCards(userId);
+
     const [userRows, subjectRows, itemRows, cardRows, existingPlanRows] =
       await Promise.all([
         appDb
@@ -47,20 +54,7 @@ export async function POST(request: NextRequest) {
           .from(users)
           .where(eq(users.id, userId))
           .limit(1),
-        appDb
-          .select({
-            id: subjects.id,
-            name: subjects.name,
-            code: subjects.code,
-            examDate: subjects.examDate,
-            bufferDays: subjects.bufferDays,
-            severityWeight: subjects.severityWeight,
-            dailyUnitMinutes: subjects.dailyUnitMinutes,
-            masteryScore: subjects.masteryScore,
-            color: subjects.color,
-          })
-          .from(subjects)
-          .where(eq(subjects.userId, userId)),
+        getEffectiveSubjectsForUser(userId),
         appDb
           .select({
             id: studyItems.id,
@@ -70,7 +64,7 @@ export async function POST(request: NextRequest) {
           })
           .from(studyItems)
           .where(
-            and(eq(studyItems.userId, userId), eq(studyItems.isVerified, true))
+            and(visibleStudyItemsWhere(userId), eq(studyItems.isVerified, true))
           ),
         appDb
           .select({
@@ -147,15 +141,9 @@ export async function POST(request: NextRequest) {
 
       if (target && target.bufferDays > 0) {
         const nextBuffer = target.bufferDays >= 2 ? target.bufferDays - 2 : 0;
-        await appDb
-          .update(subjects)
-          .set({
-            bufferDays: nextBuffer,
-            updatedAt: now,
-          })
-          .where(
-            and(eq(subjects.id, target.subjectId), eq(subjects.userId, userId))
-          );
+        await updateSubjectForUser(userId, target.subjectId, {
+          buffer_days: nextBuffer,
+        });
 
         for (const inp of schedulerInputs) {
           if (inp.subjectId === target.subjectId) {

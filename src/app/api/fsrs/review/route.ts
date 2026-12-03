@@ -3,17 +3,17 @@ import type { NextRequest } from "next/server";
 import { z } from "zod";
 import { AppError, handleApiError, ok } from "@/lib/api-response";
 import { requireSession } from "@/lib/auth/session";
+import {
+  getEffectiveSubjectForUser,
+  recomputeAndSaveSubjectMastery,
+} from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
 import {
   fsrsCards,
   reviewLogs,
   studyItems,
-  subjects,
 } from "@/lib/db/schema";
-import {
-  getEffectiveRetention,
-  scheduleCardReview,
-} from "@/lib/fsrs/fsrs-engine";
+import { scheduleCardReview } from "@/lib/fsrs/fsrs-engine";
 import { calculateDaysLeft } from "@/lib/fsrs/scheduler";
 
 const reviewRequestSchema = z.object({
@@ -33,12 +33,10 @@ export async function POST(request: NextRequest) {
     const cardRows = await appDb
       .select({
         card: fsrsCards,
-        subjectId: subjects.id,
-        examDate: subjects.examDate,
+        subjectId: studyItems.subjectId,
       })
       .from(fsrsCards)
       .innerJoin(studyItems, eq(fsrsCards.studyItemId, studyItems.id))
-      .innerJoin(subjects, eq(studyItems.subjectId, subjects.id))
       .where(
         and(eq(fsrsCards.id, parsed.card_id), eq(fsrsCards.userId, userId))
       )
@@ -49,8 +47,16 @@ export async function POST(request: NextRequest) {
       throw new AppError("NOT_FOUND", "Không tìm thấy thẻ FSRS.", 404);
     }
 
+    const effectiveSubject = await getEffectiveSubjectForUser(
+      userId,
+      found.subjectId
+    );
+    if (!effectiveSubject) {
+      throw new AppError("NOT_FOUND", "Không tìm thấy môn học.", 404);
+    }
+
     const now = new Date();
-    const daysLeft = calculateDaysLeft(found.examDate, now);
+    const daysLeft = calculateDaysLeft(effectiveSubject.examDate, now);
 
     const scheduleResult = scheduleCardReview(
       {
@@ -112,58 +118,13 @@ export async function POST(request: NextRequest) {
         reviewedAt: scheduleResult.reviewLog.reviewedAt,
       });
 
-      const subjectItems = await tx
-        .select({
-          itemId: studyItems.id,
-          state: fsrsCards.state,
-          lapses: fsrsCards.lapses,
-          stability: fsrsCards.stability,
-        })
-        .from(studyItems)
-        .leftJoin(
-          fsrsCards,
-          and(
-            eq(fsrsCards.studyItemId, studyItems.id),
-            eq(fsrsCards.userId, userId)
-          )
-        )
-        .where(
-          and(
-            eq(studyItems.userId, userId),
-            eq(studyItems.subjectId, found.subjectId),
-            eq(studyItems.isVerified, true)
-          )
-        );
-
-      let scoreSum = 0;
-      for (const item of subjectItems) {
-        if (item.state === "review") {
-          scoreSum +=
-            (item.lapses ?? 0) === 0 || (item.stability ?? 0) >= 5 ? 1.0 : 0.85;
-        } else if (item.state === "learning" || item.state === "relearning") {
-          scoreSum += 0.35;
-        }
-      }
-
-      const mastery =
-        subjectItems.length > 0
-          ? Math.min(1, Math.max(0, scoreSum / subjectItems.length))
-          : 0;
-      const masteryStr = mastery.toFixed(3);
-      const retentionStr = getEffectiveRetention(daysLeft).toFixed(2);
-
-      await tx
-        .update(subjects)
-        .set({
-          masteryScore: masteryStr,
-          targetRetention: retentionStr,
-          updatedAt: now,
-        })
-        .where(
-          and(eq(subjects.id, found.subjectId), eq(subjects.userId, userId))
-        );
-
-      return masteryStr;
+      return recomputeAndSaveSubjectMastery(
+        tx,
+        userId,
+        found.subjectId,
+        effectiveSubject.examDate,
+        now
+      );
     });
 
     return ok({

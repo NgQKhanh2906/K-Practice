@@ -8,29 +8,19 @@ import {
   CheckCircle2,
   Database,
   FileCode2,
-  FileUp,
   Filter,
-  Loader2,
   RefreshCw,
   Search,
   Sparkles,
   UploadCloud,
 } from "lucide-react";
 import { EmptyState } from "@/components/shared/empty-state";
+import { FeatureInDevDialog } from "@/components/shared/feature-in-dev-dialog";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { Select } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -60,20 +50,6 @@ interface SqlStudyItemRow {
   fsrs_state: "new" | "learning" | "review" | "relearning" | null;
   fsrs_lapses: number;
   created_at: string;
-}
-
-interface ImportHtmlResult {
-  imported: Array<{
-    study_item_id: string;
-    title: string;
-    taxonomy_tag: string;
-    grading_mode: "dql" | "dml" | "ddl";
-    sandbox_verified: boolean;
-  }>;
-  failed: Array<{
-    filename: string;
-    error: string;
-  }>;
 }
 
 type CompletionFilter = "all" | "completed" | "in_progress" | "not_started";
@@ -126,12 +102,6 @@ export default function SqlLabListPage() {
 
   // Import HTML Modal State
   const [importOpen, setImportOpen] = React.useState(false);
-  const [importSubjectId, setImportSubjectId] = React.useState("");
-  const [selectedFiles, setSelectedFiles] = React.useState<File[]>([]);
-  const [importing, setImporting] = React.useState(false);
-  const [importError, setImportError] = React.useState<string | null>(null);
-  const [importResult, setImportResult] =
-    React.useState<ImportHtmlResult | null>(null);
 
   const fetchSqlLabPayload = React.useCallback(async () => {
     const [itemsRes, subjectsRes] = await Promise.all([
@@ -165,13 +135,6 @@ export default function SqlLabListPage() {
       setItems(payload.items);
       if (payload.subjects) {
         setSubjects(payload.subjects);
-        if (payload.subjects.length > 0) {
-          const list = payload.subjects;
-          setImportSubjectId((prev) => {
-            if (prev) return prev;
-            return list[0].id;
-          });
-        }
       }
     },
     []
@@ -317,60 +280,7 @@ export default function SqlLabListPage() {
   ]);
 
   const handleOpenImportModal = () => {
-    setImportError(null);
-    setImportResult(null);
-    setSelectedFiles([]);
     setImportOpen(true);
-  };
-
-  const handleImportSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setImportError(null);
-    setImportResult(null);
-
-    if (!importSubjectId) {
-      setImportError("Vui lòng chọn môn học đích trước khi nhập đề SQL.");
-      return;
-    }
-    if (selectedFiles.length === 0) {
-      setImportError("Vui lòng chọn ít nhất một tệp .html từ DBLab PTIT.");
-      return;
-    }
-
-    setImporting(true);
-    try {
-      const formData = new FormData();
-      formData.append("subject_id", importSubjectId);
-      for (const file of selectedFiles) {
-        formData.append("files[]", file);
-      }
-
-      const res = await fetch("/api/sql-lab/import-html", {
-        method: "POST",
-        body: formData,
-      });
-
-      const json = (await res.json()) as {
-        data?: ImportHtmlResult;
-        error?: { message?: string };
-      };
-
-      if (!res.ok || !json.data) {
-        setImportError(
-          json.error?.message ?? "Không thể phân tích và nhập đề HTML lúc này."
-        );
-        return;
-      }
-
-      setImportResult(json.data);
-      if (json.data.imported.length > 0) {
-        await loadData();
-      }
-    } catch {
-      setImportError("Lỗi kết nối máy chủ khi tải lên tệp .html.");
-    } finally {
-      setImporting(false);
-    }
   };
 
   return (
@@ -786,140 +696,11 @@ export default function SqlLabListPage() {
       )}
 
       {/* Import .html DBLab Modal */}
-      <Dialog open={importOpen} onOpenChange={setImportOpen}>
-        <DialogContent className="max-w-xl">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <FileUp className="h-5 w-5 text-[var(--brand-primary)]" />
-              Import đề bài SQL (.html DBLab / db-pshit)
-            </DialogTitle>
-            <DialogDescription>
-              Tải lên 1 hoặc nhiều tệp .html từ hệ thống DBLab PTIT. Hệ thống sẽ
-              phân tích đề bài, sinh dữ liệu kiểm thử MySQL 8.0 và chạy xác minh
-              trên Sandbox trước khi lưu.
-            </DialogDescription>
-          </DialogHeader>
-
-          <form onSubmit={(e) => void handleImportSubmit(e)} className="mt-4 space-y-4">
-            <div className="space-y-1.5">
-              <Label htmlFor="import-subject">Môn học đích</Label>
-              {subjects.length === 0 ? (
-                <p className="text-xs text-[var(--status-danger)]">
-                  Bạn chưa có môn học nào. Hãy tạo môn học trước tại trang{" "}
-                  <Link href="/subjects" className="underline">
-                    Môn học
-                  </Link>
-                  .
-                </p>
-              ) : (
-                <Select
-                  id="import-subject"
-                  value={importSubjectId}
-                  onChange={(e) => setImportSubjectId(e.target.value)}
-                >
-                  {subjects.map((subj) => (
-                    <option key={subj.id} value={subj.id}>
-                      {subj.name} {subj.code ? `(${subj.code})` : ""}
-                    </option>
-                  ))}
-                </Select>
-              )}
-            </div>
-
-            <div className="space-y-1.5">
-              <Label htmlFor="import-html-files">
-                Chọn tệp .html đề bài (tối đa 5 MB / tệp)
-              </Label>
-              <Input
-                id="import-html-files"
-                type="file"
-                accept=".html,.htm"
-                multiple
-                onChange={(e) => {
-                  const list = Array.from(e.target.files ?? []);
-                  setSelectedFiles(list);
-                }}
-              />
-              {selectedFiles.length > 0 && (
-                <p className="text-xs text-[var(--text-secondary)]">
-                  Đã chọn {selectedFiles.length} tệp:{" "}
-                  <span className="font-mono">
-                    {selectedFiles.map((f) => f.name).join(", ")}
-                  </span>
-                </p>
-              )}
-            </div>
-
-            {importError && (
-              <Alert variant="danger">
-                <AlertDescription className="text-xs">
-                  {importError}
-                </AlertDescription>
-              </Alert>
-            )}
-
-            {importResult && (
-              <div className="space-y-2 rounded-[18px] border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/50 p-3.5 text-xs">
-                <p className="font-semibold text-[var(--text-primary)]">
-                  Kết quả nhập đề: {importResult.imported.length} thành công,{" "}
-                  {importResult.failed.length} thất bại
-                </p>
-                {importResult.imported.map((imp) => (
-                  <div
-                    key={imp.study_item_id}
-                    className="flex items-center justify-between gap-2 rounded-[14px] bg-[var(--status-success-bg)] px-3 py-2 text-[var(--status-success)]"
-                  >
-                    <span className="truncate font-medium">
-                      {imp.title} ({imp.taxonomy_tag})
-                    </span>
-                    <Link
-                      href={`/sql-lab/${imp.study_item_id}`}
-                      className="shrink-0 font-semibold underline"
-                    >
-                      Làm ngay
-                    </Link>
-                  </div>
-                ))}
-                {importResult.failed.map((fail, idx) => (
-                  <div
-                    key={idx}
-                    className="rounded-[14px] bg-[var(--status-danger-bg)] px-3 py-2 text-[var(--status-danger)]"
-                  >
-                    <strong>{fail.filename}:</strong> {fail.error}
-                  </div>
-                ))}
-              </div>
-            )}
-
-            <DialogFooter>
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => setImportOpen(false)}
-                disabled={importing}
-              >
-                Đóng
-              </Button>
-              <Button
-                type="submit"
-                disabled={importing || subjects.length === 0}
-              >
-                {importing ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    Đang phân tích &amp; kiểm thử...
-                  </>
-                ) : (
-                  <>
-                    <UploadCloud className="h-4 w-4" />
-                    Tải lên &amp; Xác minh Sandbox
-                  </>
-                )}
-              </Button>
-            </DialogFooter>
-          </form>
-        </DialogContent>
-      </Dialog>
+      <FeatureInDevDialog
+        open={importOpen}
+        onOpenChange={setImportOpen}
+        featureName="Nhập đề bài SQL (.html DBLab) cá nhân"
+      />
     </div>
   );
 }

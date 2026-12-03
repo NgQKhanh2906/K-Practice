@@ -4,9 +4,11 @@ import * as React from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
+  ArrowRight,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  FolderOpen,
   RefreshCw,
   UploadCloud,
 } from "lucide-react";
@@ -15,6 +17,7 @@ import {
   type VerifyStudyItem,
 } from "@/components/ingest/split-verify-panel";
 import { EmptyState } from "@/components/shared/empty-state";
+import { FeatureInDevDialog } from "@/components/shared/feature-in-dev-dialog";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -36,6 +39,7 @@ export default function VerifyPage() {
   const [loading, setLoading] = React.useState(true);
   const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
   const [bannerNotice, setBannerNotice] = React.useState<string | null>(null);
+  const [devDialogOpen, setDevDialogOpen] = React.useState(false);
 
   const fetchQueueData = React.useCallback(async (subjectFilter: string) => {
     const params = new URLSearchParams({
@@ -155,6 +159,23 @@ export default function VerifyPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => setDevDialogOpen(true)}
+          >
+            <UploadCloud className="h-3.5 w-3.5" />
+            <span>Hậu kiểm tài liệu cá nhân</span>
+          </Button>
+          <Link
+            href="/materials"
+            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-[var(--brand-primary)] px-4 text-xs font-medium text-white shadow-[var(--shadow-brand-pill)] transition-[background-color] duration-150 hover:bg-[var(--brand-primary-hover)]"
+          >
+            <FolderOpen className="h-3.5 w-3.5" />
+            <span>Tài liệu chung</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
           <div className="w-full sm:w-56">
             <Select
               aria-label="Lọc theo môn học"
@@ -239,15 +260,28 @@ export default function VerifyPage() {
       ) : !currentItem ? (
         <EmptyState
           title="Hàng đợi hậu kiểm đang trống"
-          description="Tất cả câu hỏi đã được duyệt vào kho FSRS. Bạn có thể nạp thêm tài liệu mới hoặc bắt đầu làm đề thi ngay."
+          description="Toàn bộ câu hỏi dùng chung đã được kiểm chứng sẵn sàng để học ngay. Tính năng hậu kiểm tài liệu cá nhân hiện đang trong quá trình phát triển."
           icon={<CheckCircle2 className="h-6 w-6 text-[var(--status-success)]" />}
           illustrationSrc="/images/nature/empty-verify-sprout.png"
           illustrationAlt="Linh vật chồi non soi giọt sương bên bờ suối xanh"
-          actionLabel="Nạp thêm tài liệu"
-          actionHref="/ingest"
+          actionLabel="Hậu kiểm tài liệu cá nhân"
+          onAction={() => setDevDialogOpen(true)}
         />
       ) : (
-        <div className="space-y-4">
+        <div
+          className="space-y-4"
+          onClickCapture={(e) => {
+            const target = e.target as HTMLElement | null;
+            if (target?.closest("button[type='submit'], button")) {
+              const btnText = target.closest("button")?.textContent ?? "";
+              if (/duyệt|lưu|xóa/i.test(btnText)) {
+                e.preventDefault();
+                e.stopPropagation();
+                setDevDialogOpen(true);
+              }
+            }
+          }}
+        >
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-[22px] border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-3 shadow-[var(--shadow-bento-card)]">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-medium text-[var(--text-secondary)]">
@@ -331,6 +365,12 @@ export default function VerifyPage() {
           />
         </div>
       )}
+
+      <FeatureInDevDialog
+        open={devDialogOpen}
+        onOpenChange={setDevDialogOpen}
+        featureName="Hậu kiểm tài liệu cá nhân"
+      />
     </div>
   );
 }

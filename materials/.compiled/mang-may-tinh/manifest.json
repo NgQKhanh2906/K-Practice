@@ -1,0 +1,79 @@
+{
+  "subject_name": "Mạng máy tính",
+  "subject_slug": "mang-may-tinh",
+  "config": {
+    "code": null,
+    "exam_date": "2027-01-02",
+    "buffer_days": 2,
+    "severity_weight": 1,
+    "daily_unit_minutes": 3,
+    "color": "#7C3AED"
+  },
+  "files": {
+    "mmt-essay-b1.items.json": {
+      "sha256": "30dcf2b32b12bb37afc0641668158349415ea69e20080a2374f47d9f6bbc3794",
+      "artifact_file": "30dcf2b32b12bb37.json",
+      "source_type": "docx",
+      "chunks_count": 2,
+      "items_count": 12,
+      "compiled_at": "2026-12-03T09:49:17.853Z"
+    },
+    "mmt-essay-b2.items.json": {
+      "sha256": "2a4c562c8043ead204bf924eabb8c20d6b7537272a53556accbac29bcd633d9b",
+      "artifact_file": "2a4c562c8043ead2.json",
+      "source_type": "docx",
+      "chunks_count": 4,
+      "items_count": 20,
+      "compiled_at": "2026-12-03T09:49:17.860Z"
+    },
+    "mmt-essay-b3.items.json": {
+      "sha256": "9616b2b2aaa91469e77f042f411d2d91df6c67f83bcf47b6b73f39013e2b89b0",
+      "artifact_file": "9616b2b2aaa91469.json",
+      "source_type": "docx",
+      "chunks_count": 2,
+      "items_count": 13,
+      "compiled_at": "2026-12-03T09:49:17.867Z"
+    },
+    "mmt-essay-b4.items.json": {
+      "sha256": "ca16d49d074d312d26bb59e429fb18d655193c9285cac6d5b4798a49e2766048",
+      "artifact_file": "ca16d49d074d312d.json",
+      "source_type": "docx",
+      "chunks_count": 2,
+      "items_count": 13,
+      "compiled_at": "2026-12-03T09:49:17.872Z"
+    },
+    "mmt-ngan-hang-1-marked.items.json": {
+      "sha256": "8580c26f5c137704b20a949faaf8dbf56b6658bbc69c57b340c5f9f7188178f1",
+      "artifact_file": "8580c26f5c137704.json",
+      "source_type": "docx",
+      "chunks_count": 31,
+      "items_count": 267,
+      "compiled_at": "2026-12-03T09:49:17.879Z"
+    },
+    "mmt-ngan-hang-2.items.json": {
+      "sha256": "b90982db37d214b096c1f12f34ae60cf39b947267194903e2cbfcb05d36ad6bb",
+      "artifact_file": "b90982db37d214b0.json",
+      "source_type": "docx",
+      "chunks_count": 8,
+      "items_count": 60,
+      "compiled_at": "2026-12-03T09:49:17.886Z"
+    },
+    "mmt-nh1-resolved-mcq.items.json": {
+      "sha256": "8f5cd1b22987d3a0f00869ae4b94cbea67bd2e7198365086d9cd1d00981a2000",
+      "artifact_file": "8f5cd1b22987d3a0.json",
+      "source_type": "docx",
+      "chunks_count": 3,
+      "items_count": 29,
+      "compiled_at": "2026-12-03T09:49:17.889Z"
+    },
+    "Ngân hàng 1.pdf": {
+      "sha256": "0b94b109e45e3cb5413b3c5d93535a90aedfc43e770384713abf50b1f3466f38",
+      "artifact_file": "0b94b109e45e3cb5.json",
+      "source_type": "pdf",
+      "chunks_count": 107,
+      "items_count": 0,
+      "compiled_at": "2026-12-03T09:49:18.089Z"
+    }
+  },
+  "updated_at": "2026-12-03T09:49:18.091Z"
+}

@@ -1,0 +1,435 @@
+{
+  "relative_path": "mmt-essay-b3.items.json",
+  "title": "mmt-essay-b3.items",
+  "source_type": "docx",
+  "content_hash": "9616b2b2aaa91469e77f042f411d2d91df6c67f83bcf47b6b73f39013e2b89b0",
+  "total_pages": 1,
+  "raw_markdown": "<!-- PAGE:1 -->\n# Bộ câu hỏi biên soạn: mmt-essay-b3.items\n- [Tự luận] Trình bày khái niệm mạng chuyển mạch gói. Vẽ sơ đồ và giải thích cơ chế hoạt động của các mạng chuyển mạch gói.\n- [Tự luận] Trình bày các chức năng chính của một router và cách phân loại router.\n- [Tự luận] Vẽ sơ đồ và trình bày kiến trúc tổng quan của một router. Dữ liệu đầu vào và đầu ra router được xử lý như thế nào?\n- [Tự luận] Trình bày khuôn dạng của IP datagram, nêu ý nghĩa của các tham số.\n- [Tự luận] Vẽ sơ đồ và mô tả việc phân mảnh và tổng hợp các gói tin IP trong quá trình truyền dữ liệu trên mạng Internet. Cho một ví dụ cụ thể.\n- [Tự luận] Cho một ví dụ về địa chỉ IPv4 và giải thích. Trình bày phân lớp địa chỉ trong IPv4.\n- [Tự luận] Trình bày chức năng và cơ chế hoạt động của NAT (Network Address Translation).\n- [Tự luận] Trình bày chức năng và cơ chế hoạt động của ICMP (Internet Control Message Protocol).\n- [Tự luận] IPv6 có những khác biệt gì so với IPv4? Cho một ví dụ địa chỉ IPv6 và giải thích.\n- [Tự luận] Trình bày giải thuật định tuyến trạng thái kết nối (Link State). Đặc điểm cơ bản của giao thức định tuyến OSPF.\n- [Tự luận] Trình bày giải thuật định tuyến Vector khoảng cách (Distance Vector). Đặc điểm cơ bản của giao thức định tuyến RIP.\n- [Tự luận] Trình bày giải thuật định tuyến phân cấp (Hierarchical Routing).\n- [Tự luận] Trình bày tóm tắt các dịch vụ mà tầng liên kết cung cấp.",
+  "chunks": [
+    {
+      "chunk_index": 0,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: mmt-essay-b3.items",
+      "content": "- [Tự luận] Trình bày khái niệm mạng chuyển mạch gói. Vẽ sơ đồ và giải thích cơ chế hoạt động của các mạng chuyển mạch gói.\n- [Tự luận] Trình bày các chức năng chính của một router và cách phân loại router.\n- [Tự luận] Vẽ sơ đồ và trình bày kiến trúc tổng quan của một router. Dữ liệu đầu vào và đầu ra router được xử lý như thế nào?\n- [Tự luận] Trình bày khuôn dạng của IP datagram, nêu ý nghĩa của các tham số.\n- [Tự luận] Vẽ sơ đồ và mô tả việc phân mảnh và tổng hợp các gói tin IP trong quá trình truyền dữ liệu trên mạng Internet. Cho một ví dụ cụ thể.\n- [Tự luận] Cho một ví dụ về địa chỉ IPv4 và giải thích. Trình bày phân lớp địa chỉ trong IPv4.\n- [Tự luận] Trình bày chức năng và cơ chế hoạt động của NAT (Network Address Translation).",
+      "token_count": 186,
+      "embedding": null
+    },
+    {
+      "chunk_index": 1,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: mmt-essay-b3.items",
+      "content": "IPv4.\n- [Tự luận] Trình bày chức năng và cơ chế hoạt động của NAT (Network Address Translation).\n- [Tự luận] Trình bày chức năng và cơ chế hoạt động của ICMP (Internet Control Message Protocol).\n- [Tự luận] IPv6 có những khác biệt gì so với IPv4? Cho một ví dụ địa chỉ IPv6 và giải thích.\n- [Tự luận] Trình bày giải thuật định tuyến trạng thái kết nối (Link State). Đặc điểm cơ bản của giao thức định tuyến OSPF.\n- [Tự luận] Trình bày giải thuật định tuyến Vector khoảng cách (Distance Vector). Đặc điểm cơ bản của giao thức định tuyến RIP.\n- [Tự luận] Trình bày giải thuật định tuyến phân cấp (Hierarchical Routing).\n- [Tự luận] Trình bày tóm tắt các dịch vụ mà tầng liên kết cung cấp.",
+      "token_count": 172,
+      "embedding": null
+    }
+  ],
+  "items": [
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b3.items.json:9616b2b2aaa9:essay:0",
+      "item_type": "essay",
+      "topic_tag": "Mạng chuyển mạch gói",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày khái niệm mạng chuyển mạch gói. Vẽ sơ đồ và giải thích cơ chế hoạt động của các mạng chuyển mạch gói.",
+        "model_answer_markdown": "### 1. Khái niệm\nMạng chuyển mạch gói (Packet-Switched Network) chia dữ liệu ứng dụng thành từng khối nhỏ gọi là gói tin (packet). Mỗi gói mang phần header (địa chỉ nguồn/đích, thông tin điều khiển) và di chuyển độc lập qua các router theo cơ chế lưu trữ và chuyển tiếp (store-and-forward).\n\n### 2. Sơ đồ và cơ chế hoạt động\n```text\n[Host A] --gói 1,2--> [Router 1] --(lưu, đọc header, đẩy tiếp)--> [Router 2] --> [Host B]\n                         [Hàng đợi nếu nhiều gói cùng đến]\n```\n- **Lưu trữ và chuyển tiếp:** Router phải nhận trọn vẹn toàn bộ gói tin rồi mới tra bảng định tuyến và đẩy gói ra liên kết kế tiếp.\n- **Chia sẻ thống kê (Statistical Multiplexing):** Đường truyền không dành riêng cho kết nối nào mà chia sẻ động cho mọi gói tin đang cần đi; nếu lưu lượng vượt công suất, gói chờ trong hàng đợi hoặc bị hủy nếu tràn đệm.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu khái niệm chia dữ liệu thành gói tin có header và chia sẻ động tài nguyên đường truyền",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c2",
+            "key_concept": "Vẽ sơ đồ đường đi gói tin qua các router kèm hàng đợi",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c3",
+            "key_concept": "Giải thích đúng cơ chế store-and-forward và hiện tượng hàng đợi/mất gói",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b3.items.json:9616b2b2aaa9:essay:1",
+      "item_type": "essay",
+      "topic_tag": "Chức năng và phân loại Router",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày các chức năng chính của một router và cách phân loại router.",
+        "model_answer_markdown": "### 1. Chức năng chính của Router\n- **Định tuyến (Routing):** Chạy các giao thức/thuật toán định tuyến (OSPF, RIP, BGP) để xây dựng bảng định tuyến tối ưu.\n- **Chuyển tiếp (Forwarding):** Dựa vào địa chỉ đích trong IP header và bảng chuyển tiếp để đưa gói từ cổng vào sang đúng cổng ra.\n\n### 2. Phân loại Router\n- **Theo phạm vi mạng:** Router truy nhập/biên (Edge Router - kết nối LAN ra WAN), Router lõi (Core Router - tốc độ cực cao ở mạng xương sống).\n- **Theo cơ chế định tuyến:** Router định tuyến tĩnh vs định tuyến động; Router nội miền (Interior Gateway - chạy RIP/OSPF trong cùng AS) vs liên miền (Border/Exterior Gateway - chạy BGP giữa các AS).",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày đúng 2 chức năng cốt lõi của router: Định tuyến (Routing) và Chuyển tiếp (Forwarding)",
+            "point_weight": 0.5,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c2",
+            "key_concept": "Phân loại router theo vai trò vị trí (Edge/Core) hoặc phạm vi định tuyến (nội miền/liên miền)",
+            "point_weight": 0.5,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b3.items.json:9616b2b2aaa9:essay:2",
+      "item_type": "essay",
+      "topic_tag": "Kiến trúc tổng quan của Router",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Vẽ sơ đồ và trình bày kiến trúc tổng quan của một router. Dữ liệu đầu vào và đầu ra router được xử lý như thế nào?",
+        "model_answer_markdown": "### 1. Sơ đồ 4 thành phần chính của Router\n```text\n  [Cổng vào] ---> [ Bộ chuyển mạch (Switching Fabric) ] ---> [Cổng ra]\n                                   ^\n                                   |\n                       [ Bộ xử lý định tuyến ]\n```\n\n### 2. Xử lý dữ liệu tại cổng vào và cổng ra\n- **Cổng vào (Input Port):** (1) Kết thúc vật lý đường truyền -> (2) Xử lý tầng liên kết (gỡ frame) -> (3) Tra cứu bảng chuyển tiếp (Longest Prefix Matching) và xếp hàng đợi đầu vào (tránh HOL blocking) trước khi đi qua Switching Fabric (qua bộ nhớ, bus hoặc ma trận nối chéo crossbar).\n- **Cổng ra (Output Port):** (1) Đệm gói tin từ Switching Fabric và lập lịch đẩy gói (Scheduling - FIFO, Priority, WFQ) -> (2) Đóng khung tầng liên kết -> (3) Phát tín hiệu ra tầng vật lý.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Vẽ và nêu đúng 4 thành phần kiến trúc router: Input ports, Switching fabric, Output ports, Routing processor",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c2",
+            "key_concept": "Mô tả đúng 3 bước xử lý tại Input Port (vật lý, liên kết, tra bảng/hàng đợi)",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c3",
+            "key_concept": "Mô tả đúng 3 bước xử lý tại Output Port (hàng đợi/lập lịch, đóng khung, phát vật lý)",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b3.items.json:9616b2b2aaa9:essay:3",
+      "item_type": "essay",
+      "topic_tag": "Khuôn dạng IPv4 Datagram",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày khuôn dạng của IP datagram, nêu ý nghĩa của các tham số.",
+        "model_answer_markdown": "Header IPv4 chuẩn tối thiểu 20 byte:\n- **Version (4 bit):** Phiên bản IP (giá trị `4`).\n- **Header Length / IHL (4 bit):** Độ dài header theo từ 32-bit (thường bằng `5` = 20 byte).\n- **Type of Service / DSCP-ECN (8 bit):** Phân loại ưu tiên dịch vụ và báo nghẽn.\n- **Total Length (16 bit):** Tổng chiều dài gói IP (header + data) tính bằng byte (tối đa 65.535 byte).\n- **Identification (16 bit), Flags (3 bit), Fragment Offset (13 bit):** Dùng cho phân mảnh và ghép mảnh gói tin.\n- **Time to Live - TTL (8 bit):** Số hop tối đa gói được phép đi qua, giảm 1 ở mỗi router để tránh lặp vô hạn.\n- **Protocol (8 bit):** Chỉ giao thức tầng trên (`6` = TCP, `17` = UDP).\n- **Header Checksum (16 bit):** Kiểm tra lỗi riêng phần IP header.\n- **Source IP & Destination IP (mỗi trường 32 bit):** Địa chỉ IP nguồn và đích.\n- **Options & Data:** Tham số mở rộng và payload tầng giao vận.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu đúng kích thước header IPv4 chuẩn tối thiểu 20 byte và các trường định danh phiên bản/độ dài",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c2",
+            "key_concept": "Giải thích đúng nhóm trường phân mảnh (ID, Flags, Offset), TTL, Protocol và Header Checksum",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c3",
+            "key_concept": "Giải thích đúng Source IP, Destination IP và phần Payload",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b3.items.json:9616b2b2aaa9:essay:4",
+      "item_type": "essay",
+      "topic_tag": "Phân mảnh và tổng hợp gói tin IP",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Vẽ sơ đồ và mô tả việc phân mảnh và tổng hợp các gói tin IP trong quá trình truyền dữ liệu trên mạng Internet. Cho một ví dụ cụ thể.",
+        "model_answer_markdown": "### 1. Nguyên lý phân mảnh và tái hợp\nKhi gói IP kích thước lớn đi qua liên kết có MTU nhỏ hơn, router chia phần dữ liệu IP thành nhiều mảnh (mỗi mảnh là 1 gói IP có kích thước <= MTU, phần dữ liệu phải chia hết cho 8 byte trừ mảnh cuối). Việc **tái hợp (reassembly)** chỉ thực hiện tại **máy đích**, không thực hiện ở router trung gian.\n\n### 2. Ví dụ cụ thể\nGói tin tổng 4000 byte (20 byte header + 3980 byte data, `ID = 777`) đi qua liên kết có `MTU = 1500` byte (tối đa 1480 byte data/mảnh, chia hết cho 8):\n```text\n  Gói gốc: [TotalLen=4000, ID=777, MF=0, Offset=0]\n      |\n      v  (Router phân mảnh theo MTU=1500)\n  Mảnh 1: [TotalLen=1500 (1480 data), ID=777, MF=1, Offset=0]\n  Mảnh 2: [TotalLen=1500 (1480 data), ID=777, MF=1, Offset=185 (1480/8)]\n  Mảnh 3: [TotalLen=1040 (1020 data), ID=777, MF=0, Offset=370 (2960/8)]\n```",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Giải thích đúng lý do phân mảnh (do MTU) và nguyên tắc chỉ ghép mảnh ở máy đích",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c2",
+            "key_concept": "Nêu đúng vai trò của các trường ID, MF (More Fragments) và Offset (đơn vị 8 byte)",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c3",
+            "key_concept": "Tính toán chính xác ví dụ minh họa với Length, MF và Offset của từng mảnh",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b3.items.json:9616b2b2aaa9:essay:5",
+      "item_type": "essay",
+      "topic_tag": "Địa chỉ IPv4 và phân lớp",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Cho một ví dụ về địa chỉ IPv4 và giải thích. Trình bày phân lớp địa chỉ trong IPv4.",
+        "model_answer_markdown": "### 1. Ví dụ địa chỉ IPv4\nVí dụ: `192.168.1.10` (viết ở dạng thập phân có dấu chấm, tương ứng 32 bit chia làm 4 octet 8-bit). Địa chỉ gồm hai phần: **NetID** (định danh mạng) và **HostID** (định danh thiết bị trong mạng).\n\n### 2. Phân lớp địa chỉ IPv4 (Classful Addressing)\n- **Lớp A:** Bit đầu `0` (`1.0.0.0 - 126.255.255.255`), 8 bit NetID / 24 bit HostID, dùng cho mạng rất lớn.\n- **Lớp B:** 2 bit đầu `10` (`128.0.0.0 - 191.255.255.255`), 16 bit NetID / 16 bit HostID, mạng vừa.\n- **Lớp C:** 3 bit đầu `110` (`192.0.0.0 - 223.255.255.255`), 24 bit NetID / 8 bit HostID, mạng nhỏ.\n- **Lớp D:** 4 bit đầu `1110` (`224.0.0.0 - 239.255.255.255`), dùng cho Multicast.\n- **Lớp E:** 4 bit đầu `1111` (`240.0.0.0 - 255.255.255.255`), dự phòng nghiên cứu.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Cho ví dụ IPv4 hợp lệ và giải thích cấu trúc 32-bit (4 octet, NetID và HostID)",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c2",
+            "key_concept": "Trình bày chính xác 5 lớp A, B, C, D, E với bit nhận dạng, dải địa chỉ và mục đích",
+            "point_weight": 0.65,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b3.items.json:9616b2b2aaa9:essay:6",
+      "item_type": "essay",
+      "topic_tag": "Dịch địa chỉ mạng NAT",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày chức năng và cơ chế hoạt động của NAT (Network Address Translation).",
+        "model_answer_markdown": "### 1. Chức năng của NAT\nCho phép toàn bộ mạng cục bộ (dùng dải IP riêng như `10.0.0.0/8`, `192.168.0.0/16`) truy cập Internet thông qua chỉ một hoặc một vài địa chỉ IP công cộng (Public IP), giúp tiết kiệm không gian IPv4 và che giấu cấu trúc mạng nội bộ.\n\n### 2. Cơ chế hoạt động (NAT Translation Table)\n1. **Chiều đi (LAN -> WAN):** Máy nội bộ gửi gói từ `(IP_private, Port_src)` ra ngoài. NAT Router thay địa chỉ nguồn thành `(IP_public, Port_NAT_mới)` và lưu ánh xạ 2 chiều vào **NAT Table**.\n2. **Chiều về (WAN -> LAN):** Gói phản hồi từ Internet gửi tới `(IP_public, Port_NAT_mới)`. NAT Router tra NAT Table để đổi đích về đúng `(IP_private, Port_src)` và chuyển vào máy nội bộ tương ứng.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu đúng chức năng tiết kiệm IPv4 công cộng và ánh xạ IP riêng sang IP công cộng",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c2",
+            "key_concept": "Giải thích chi tiết cơ chế NAT Table cho cả gói tin chiều đi và chiều về kèm Port",
+            "point_weight": 0.65,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b3.items.json:9616b2b2aaa9:essay:7",
+      "item_type": "essay",
+      "topic_tag": "Giao thức ICMP",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày chức năng và cơ chế hoạt động của ICMP (Internet Control Message Protocol).",
+        "model_answer_markdown": "### 1. Chức năng của ICMP\nICMP là giao thức điều khiển phụ trợ của tầng Mạng (đóng gói trực tiếp bên trong payload của IP datagram, `Protocol = 1`), dùng để báo lỗi truyền gói tin và kiểm tra/chẩn đoán tình trạng mạng giữa các host và router.\n\n### 2. Cơ chế hoạt động\n- Thông điệp ICMP chứa cặp trường **Type** và **Code** xác định loại thông báo, kèm một phần header và 8 byte đầu của gói IP gây lỗi.\n- **Các nhóm thông điệp chính:**\n  - Truy vấn/kiểm tra: `Echo Request (Type 8)` và `Echo Reply (Type 0)` (dùng trong lệnh `ping`).\n  - Báo lỗi: `Destination Unreachable (Type 3)`, `Time Exceeded (Type 11, Code 0)` khi `TTL = 0` (được lệnh `traceroute` khai thác để dò từng chặng router).",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu đúng vị trí tầng mạng (đóng gói trong IP) và chức năng báo lỗi, chẩn đoán mạng của ICMP",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c2",
+            "key_concept": "Trình bày cấu trúc Type/Code và các ứng dụng thực tế tiêu biểu (Ping, Traceroute)",
+            "point_weight": 0.6,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b3.items.json:9616b2b2aaa9:essay:8",
+      "item_type": "essay",
+      "topic_tag": "So sánh IPv6 và IPv4",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "IPv6 có những khác biệt gì so với IPv4? Cho một ví dụ địa chỉ IPv6 và giải thích.",
+        "model_answer_markdown": "### 1. Những khác biệt chính giữa IPv6 và IPv4\n- **Không gian địa chỉ:** Tăng từ 32 bit (IPv4) lên **128 bit** (IPv6).\n- **Header cố định 40 byte:** Gọn hơn và bỏ các trường gây chậm ở router như Header Checksum và các trường phân mảnh (router không phân mảnh gói IPv6, chỉ host nguồn dùng Path MTU Discovery).\n- **Thay thế/bổ sung tính năng:** Hỗ trợ tự động cấu hình địa chỉ không trạng thái (SLAAC), tích hợp hỗ trợ bảo mật IPsec tốt hơn, thay `TTL` bằng `Hop Limit` và thêm `Flow Label` cho QoS.\n\n### 2. Ví dụ địa chỉ IPv6\nVí dụ: `2001:0db8:85a3:0000:0000:8a2e:0370:7334` (rút gọn thành `2001:db8:85a3::8a2e:370:7334`). Gồm 8 nhóm 16-bit viết bằng hệ hexa, cho phép bỏ số `0` đầu mỗi nhóm và thay chuỗi nhóm `0` liên tiếp bằng `::` (tối đa 1 lần trong một địa chỉ).",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu các điểm khác biệt cốt lõi: kích thước 128-bit, header cố định 40 byte, bỏ checksum/phân mảnh tại router",
+            "point_weight": 0.6,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c2",
+            "key_concept": "Cho ví dụ IPv6 hợp lệ và giải thích quy tắc viết, rút gọn 0 đầu và dấu ::",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b3.items.json:9616b2b2aaa9:essay:9",
+      "item_type": "essay",
+      "topic_tag": "Định tuyến Link State và OSPF",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày giải thuật định tuyến trạng thái kết nối (Link State). Đặc điểm cơ bản của giao thức định tuyến OSPF.",
+        "model_answer_markdown": "### 1. Giải thuật Link State (Dijkstra)\nLà thuật toán định tuyến toàn cục (global): mỗi router quảng bá trạng thái các liên kết kề của mình (LSA) tới **tất cả** các router trong vùng qua cơ chế flooding. Khi có đầy đủ bản đồ mạng (LSDB đồng nhất), từng router chạy thuật toán **Dijkstra** để tính cây đường đi ngắn nhất tới mọi đích và lập bảng chuyển tiếp.\n\n### 2. Đặc điểm cơ bản của OSPF\n- Giao thức định tuyến nội miền (IGP) chuẩn mở dùng thuật toán Link State.\n- Bản tin OSPF đóng gói trực tiếp trong gói IP (`Protocol = 89`).\n- Hỗ trợ phân vùng phân cấp (**Area**, trung tâm là Backbone Area 0) để mở rộng cho mạng lớn.\n- Hỗ trợ xác thực bản tin định tuyến, cân bằng tải đa đường đồng chi phí (ECMP) và tính chi phí linh hoạt theo băng thông.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Giải thích đúng cơ chế Link State: flooding LSA toàn mạng để đồng bộ topology rồi chạy Dijkstra",
+            "point_weight": 0.55,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c2",
+            "key_concept": "Nêu các đặc điểm cơ bản của OSPF (chuẩn mở, đóng gói IP, hỗ trợ Area phân cấp, xác thực)",
+            "point_weight": 0.45,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b3.items.json:9616b2b2aaa9:essay:10",
+      "item_type": "essay",
+      "topic_tag": "Định tuyến Distance Vector và RIP",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày giải thuật định tuyến Vector khoảng cách (Distance Vector). Đặc điểm cơ bản của giao thức định tuyến RIP.",
+        "model_answer_markdown": "### 1. Giải thuật Distance Vector (Bellman-Ford)\nLà thuật toán phân tán, lặp và không đồng bộ: mỗi router chỉ biết khoảng cách tới các nút láng giềng trực tiếp và định kỳ gửi **vector khoảng cách** (bảng khoảng cách ước lượng tới mọi đích) cho **các láng giềng**. Khi nhận thông tin mới, router cập nhật đường đi theo phương trình Bellman-Ford: $D_x(y) = \\min_v \\{ c(x, v) + D_v(y) \\}$. Nhược điểm có thể gặp tình trạng \"đếm tới vô cùng\" (count-to-infinity) khi liên kết đứt (khắc phục bằng split horizon / poisoned reverse).\n\n### 2. Đặc điểm cơ bản của RIP\n- Dùng độ đo chi phí là **hop count** (số bước nhảy qua router), mỗi liên kết có chi phí bằng `1`.\n- Giới hạn tối đa **15 hop** (`16` coi như không thể tới đích -> chỉ phù hợp mạng nhỏ).\n- Trao đổi bảng định tuyến định kỳ mỗi **30 giây** bằng giao thức **UDP cổng 520**.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Giải thích đúng cơ chế Distance Vector (trao đổi vector với láng giềng, công thức Bellman-Ford, vấn đề đếm tới vô cùng)",
+            "point_weight": 0.55,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c2",
+            "key_concept": "Nêu đúng đặc điểm RIP: hop count tối đa 15, chu kỳ 30s, dùng UDP cổng 520",
+            "point_weight": 0.45,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b3.items.json:9616b2b2aaa9:essay:11",
+      "item_type": "essay",
+      "topic_tag": "Định tuyến phân cấp (Hierarchical Routing)",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày giải thuật định tuyến phân cấp (Hierarchical Routing).",
+        "model_answer_markdown": "### 1. Mục đích\nKhi mạng Internet có hàng tỷ địa chỉ và hàng triệu router, không thể lưu toàn bộ bảng định tuyến phẳng hay chạy chung một thuật toán Link State/DV trên toàn cầu. Định tuyến phân cấp chia mạng lớn thành các **Hệ tự trị (AS - Autonomous System)** độc lập.\n\n### 2. Cơ chế hoạt động\n- **Định tuyến nội miền (Intra-AS):** Các router trong cùng một AS toàn quyền chạy chung một giao thức (OSPF, RIP) để tìm đường tối ưu trong nội bộ AS đó.\n- **Định tuyến liên miền (Inter-AS):** Các Gateway Router ở biên của mỗi AS chạy giao thức chung (như **BGP**) để trao đổi thông tin tầm với giữa các AS dựa trên cả chính sách kinh doanh và kỹ thuật (chọn tuyến theo hot-potato routing để đẩy gói sang AS khác nhanh nhất).",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu đúng lý do cần định tuyến phân cấp (khả năng mở rộng bảng định tuyến và quyền tự chủ quản trị)",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c2",
+            "key_concept": "Phân biệt rõ định tuyến nội miền trong AS (OSPF/RIP) và liên miền giữa các AS qua Gateway Router (BGP)",
+            "point_weight": 0.65,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b3.items.json:9616b2b2aaa9:essay:12",
+      "item_type": "essay",
+      "topic_tag": "Dịch vụ tầng Liên kết dữ liệu",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày tóm tắt các dịch vụ mà tầng liên kết cung cấp.",
+        "model_answer_markdown": "Tầng liên kết dữ liệu (Data Link Layer) đảm bảo truyền gói tin qua **một chặng liên kết vật lý kề nhau** với các dịch vụ chính:\n1. **Đóng khung (Framing):** Đóng gói IP datagram thành các frame, thêm Link header và trailer (chứa địa chỉ MAC nguồn/đích).\n2. **Điều khiển truy nhập đường truyền (Medium Access Control - MAC):** Điều phối quyền truyền khi nhiều nút cùng chia sẻ một kênh quảng bá để tránh xung đột.\n3. **Truyền tin cậy qua một chặng (Reliable Delivery):** Ít dùng trên cáp quang/đồng tốc độ cao (như Ethernet), nhưng dùng ở mạng không dây dễ lỗi (như Wi-Fi 802.11).\n4. **Phát hiện và sửa lỗi (Error Detection & Correction):** Dùng Parity bit, Checksum hoặc CRC để phát hiện bit lỗi do nhiễu vật lý.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu đúng phạm vi truyền qua một chặng liên kết (node-to-node)",
+            "point_weight": 0.2,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c2",
+            "key_concept": "Trình bày đầy đủ 4 nhóm dịch vụ: Đóng khung, MAC, Truyền tin cậy trên chặng và Phát hiện/sửa lỗi",
+            "point_weight": 0.8,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          }
+        ]
+      }
+    }
+  ],
+  "compiled_at": "2026-12-03T09:49:17.867Z",
+  "used_ai": false
+}

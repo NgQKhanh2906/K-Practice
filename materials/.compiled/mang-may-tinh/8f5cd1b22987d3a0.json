@@ -1,0 +1,647 @@
+{
+  "relative_path": "mmt-nh1-resolved-mcq.items.json",
+  "title": "mmt-nh1-resolved-mcq.items",
+  "source_type": "docx",
+  "content_hash": "8f5cd1b22987d3a0f00869ae4b94cbea67bd2e7198365086d9cd1d00981a2000",
+  "total_pages": 1,
+  "raw_markdown": "<!-- PAGE:1 -->\n# Bộ câu hỏi biên soạn: mmt-nh1-resolved-mcq.items\n- [MCQ] Cáp UTP Cat5e sử dụng đầu nối nào?\n- [MCQ] Giải thông (bandwidth) là:\n- [MCQ] Thông lượng (throughput) là:\n- [MCQ] Độ suy hao là:\n- [MCQ] Độ nhiễu điện từ là:\n- [MCQ] Chức năng của tầng vật lý là:\n- [MCQ] Tầng nào thực hiện việc chuyển giao các thông điệp giữa các tiến trình trên các thiết bị?\n- [MCQ] Trong mô hình OSI, việc mở và đóng các cuộc hội thoại giữa các máy tính là trách nhiệm của:\n- [MCQ] Theo mô hình OSI, định dạng ảnh JPG nằm ở tầng:\n- [MCQ] Đơn vị dữ liệu ở tầng Internet là:\n- [MCQ] Giao thức truyền thông trong DNS sử dụng cổng dịch vụ số:\n- [MCQ] Trong những thông điệp HTTP trả lời dưới đây, thông điệp nào đúng?\n- [MCQ] Các ứng dụng dùng giao thức TCP:\n- [MCQ] Các ứng dụng dùng giao thức UDP:\n- [MCQ] TCP socket được xác định bởi:\n- [MCQ] IPv4 có bao nhiêu địa chỉ IP?\n- [MCQ] Giao thức OSPF sử dụng thuật toán tìm đường đi nào?\n- [MCQ] Giao thức RIP sử dụng thuật toán tìm đường đi nào?\n- [MCQ] Địa chỉ lớp nào cho phép mượn 15 bits để chia subnets?\n- [MCQ] Việt Nam được trung tâm thông tin Châu Á Thái Bình Dương APNIC phân địa chỉ IP thuộc lớp nào?\n- [MCQ] Địa chỉ IP `203.162.0.11` thuộc địa chỉ lớp nào?\n- [MCQ] Cấu trúc khuôn dạng của địa chỉ IP lớp B là:\n- [MCQ] Kết nối mạng có giá trị MTU là 1500 bytes. Kích thước gói dữ liệu lớn nhất có thể truyền qua kết nối này là:\n- [MCQ] Sử dụng lệnh `ipconfig` khi muốn:\n- [MCQ] Lệnh `tracert` dùng để:\n- [MCQ] Lệnh nào sẽ hiển thị kết quả danh sách các kết nối/cổng đang lắng nghe (`Proto Local Address Foreign Address State`)?\n- [MCQ] Công cụ nào chuyên dùng để bắt và phân tích chi tiết các gói tin trên mạng (theo đáp án trang 37 Ngân hàng 1)?\n- [MCQ] Lệnh kiểm tra đường đi từng bước của gói tin kèm địa chỉ IP các router trung gian là lệnh nào?\n- [MCQ] Những khẳng định nào sau đây là đúng khi nói về các mô hình kết nối ADSL?",
+  "chunks": [
+    {
+      "chunk_index": 0,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: mmt-nh1-resolved-mcq.items",
+      "content": "- [MCQ] Cáp UTP Cat5e sử dụng đầu nối nào?\n- [MCQ] Giải thông (bandwidth) là:\n- [MCQ] Thông lượng (throughput) là:\n- [MCQ] Độ suy hao là:\n- [MCQ] Độ nhiễu điện từ là:\n- [MCQ] Chức năng của tầng vật lý là:\n- [MCQ] Tầng nào thực hiện việc chuyển giao các thông điệp giữa các tiến trình trên các thiết bị?\n- [MCQ] Trong mô hình OSI, việc mở và đóng các cuộc hội thoại giữa các máy tính là trách nhiệm của:\n- [MCQ] Theo mô hình OSI, định dạng ảnh JPG nằm ở tầng:\n- [MCQ] Đơn vị dữ liệu ở tầng Internet là:\n- [MCQ] Giao thức truyền thông trong DNS sử dụng cổng dịch vụ số:\n- [MCQ] Trong những thông điệp HTTP trả lời dưới đây, thông điệp nào đúng?\n- [MCQ] Các ứng dụng dùng giao thức TCP:\n- [MCQ] Các ứng dụng dùng giao thức UDP:\n- [MCQ] TCP socket được xác định bởi:\n- [MCQ] IPv4 có bao nhiêu địa chỉ IP?",
+      "token_count": 200,
+      "embedding": null
+    },
+    {
+      "chunk_index": 1,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: mmt-nh1-resolved-mcq.items",
+      "content": "dùng giao thức UDP:\n- [MCQ] TCP socket được xác định bởi:\n- [MCQ] IPv4 có bao nhiêu địa chỉ IP?\n- [MCQ] Giao thức OSPF sử dụng thuật toán tìm đường đi nào?\n- [MCQ] Giao thức RIP sử dụng thuật toán tìm đường đi nào?\n- [MCQ] Địa chỉ lớp nào cho phép mượn 15 bits để chia subnets?\n- [MCQ] Việt Nam được trung tâm thông tin Châu Á Thái Bình Dương APNIC phân địa chỉ IP thuộc lớp nào?\n- [MCQ] Địa chỉ IP `203.162.0.11` thuộc địa chỉ lớp nào?\n- [MCQ] Cấu trúc khuôn dạng của địa chỉ IP lớp B là:\n- [MCQ] Kết nối mạng có giá trị MTU là 1500 bytes. Kích thước gói dữ liệu lớn nhất có thể truyền qua kết nối này là:\n- [MCQ] Sử dụng lệnh `ipconfig` khi muốn:\n- [MCQ] Lệnh `tracert` dùng để:",
+      "token_count": 170,
+      "embedding": null
+    },
+    {
+      "chunk_index": 2,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: mmt-nh1-resolved-mcq.items",
+      "content": "qua kết nối này là:\n- [MCQ] Sử dụng lệnh `ipconfig` khi muốn:\n- [MCQ] Lệnh `tracert` dùng để:\n- [MCQ] Lệnh nào sẽ hiển thị kết quả danh sách các kết nối/cổng đang lắng nghe (`Proto Local Address Foreign Address State`)?\n- [MCQ] Công cụ nào chuyên dùng để bắt và phân tích chi tiết các gói tin trên mạng (theo đáp án trang 37 Ngân hàng 1)?\n- [MCQ] Lệnh kiểm tra đường đi từng bước của gói tin kèm địa chỉ IP các router trung gian là lệnh nào?\n- [MCQ] Những khẳng định nào sau đây là đúng khi nói về các mô hình kết nối ADSL?",
+      "token_count": 131,
+      "embedding": null
+    }
+  ],
+  "items": [
+    {
+      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:0",
+      "item_type": "mcq",
+      "topic_tag": "Mạng máy tính INT1336",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 2,
+      "content_json": {
+        "question_markdown": "Cáp UTP Cat5e sử dụng đầu nối nào?",
+        "options": [
+          "RJ-58",
+          "BNC",
+          "RJ-45",
+          "ST"
+        ],
+        "correct_answer": 2,
+        "explanation": "Cáp xoắn đôi UTP Cat5e sử dụng đầu nối chuẩn RJ-45 (8P8C).",
+        "source_page": 2
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:1",
+      "item_type": "mcq",
+      "topic_tag": "Mạng máy tính INT1336",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 7,
+      "content_json": {
+        "question_markdown": "Giải thông (bandwidth) là:",
+        "options": [
+          "Tốc độ truyền dữ liệu trên đường truyền",
+          "Độ đo phạm vi tần số mà đường truyền có thể đáp ứng được",
+          "Độ đo sự yếu đi của tín hiệu trên đường truyền",
+          "Độ đo sự ảnh hưởng của tiếng ồn điện từ bên ngoài đến tín hiệu đường truyền"
+        ],
+        "correct_answer": 1,
+        "explanation": "Theo nghĩa vật lý (analog), giải thông (bandwidth) đo độ rộng dải tần số mà kênh truyền đáp ứng được.",
+        "source_page": 7
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:2",
+      "item_type": "mcq",
+      "topic_tag": "Mạng máy tính INT1336",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 7,
+      "content_json": {
+        "question_markdown": "Thông lượng (throughput) là:",
+        "options": [
+          "Tốc độ truyền dữ liệu trên đường truyền",
+          "Độ đo phạm vi tần số mà đường truyền có thể đáp ứng được",
+          "Độ đo sự yếu đi của tín hiệu trên đường truyền",
+          "Độ đo sự ảnh hưởng của tiếng ồn điện từ bên ngoài đến tín hiệu đường truyền"
+        ],
+        "correct_answer": 0,
+        "explanation": "Thông lượng (throughput) là tốc độ truyền dữ liệu thực tế đạt được giữa bên gửi và bên nhận.",
+        "source_page": 7
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:3",
+      "item_type": "mcq",
+      "topic_tag": "Mạng máy tính INT1336",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 8,
+      "content_json": {
+        "question_markdown": "Độ suy hao là:",
+        "options": [
+          "Tốc độ truyền dữ liệu trên đường truyền",
+          "Độ đo phạm vi tần số mà đường truyền có thể đáp ứng được",
+          "Độ đo sự yếu đi của tín hiệu trên đường truyền",
+          "Độ đo sự ảnh hưởng của tiếng ồn điện từ bên ngoài đến tín hiệu đường truyền"
+        ],
+        "correct_answer": 2,
+        "explanation": "Độ suy hao (attenuation) biểu thị mức độ giảm biên độ/năng lượng của tín hiệu khi lan truyền.",
+        "source_page": 8
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:4",
+      "item_type": "mcq",
+      "topic_tag": "Mạng máy tính INT1336",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 8,
+      "content_json": {
+        "question_markdown": "Độ nhiễu điện từ là:",
+        "options": [
+          "Tốc độ truyền dữ liệu trên đường truyền",
+          "Độ đo phạm vi tần số mà đường truyền có thể đáp ứng được",
+          "Độ đo sự yếu đi của tín hiệu trên đường truyền",
+          "Độ đo sự ảnh hưởng của tiếng ồn điện từ bên ngoài đến tín hiệu đường truyền"
+        ],
+        "correct_answer": 3,
+        "explanation": "Nhiễu điện từ (EMI) đo tác động của nguồn nhiễu bên ngoài lên tín hiệu trên đường truyền.",
+        "source_page": 8
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:5",
+      "item_type": "mcq",
+      "topic_tag": "Mạng máy tính INT1336",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 9,
+      "content_json": {
+        "question_markdown": "Chức năng của tầng vật lý là:",
+        "options": [
+          "Đảm bảo các yêu cầu truyền/nhận các chuỗi bit qua các phương tiện vật lý",
+          "Kiểm soát lỗi và luồng dữ liệu",
+          "Tạo khung thông tin",
+          "Phân mảnh và đóng gói dữ liệu"
+        ],
+        "correct_answer": 0,
+        "explanation": "Tầng Vật lý (Physical Layer) truyền và nhận các luồng bit thô dưới dạng tín hiệu qua đường truyền vật lý.",
+        "source_page": 9
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:6",
+      "item_type": "mcq",
+      "topic_tag": "Mạng máy tính INT1336",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 10,
+      "content_json": {
+        "question_markdown": "Tầng nào thực hiện việc chuyển giao các thông điệp giữa các tiến trình trên các thiết bị?",
+        "options": [
+          "Tầng mạng",
+          "Tầng giao vận",
+          "Tầng liên kết dữ liệu",
+          "Tầng phiên"
+        ],
+        "correct_answer": 1,
+        "explanation": "Tầng Giao vận (Transport Layer) cung cấp truyền thông logic đầu-cuối giữa các tiến trình (process-to-process).",
+        "source_page": 10
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:7",
+      "item_type": "mcq",
+      "topic_tag": "Mạng máy tính INT1336",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 10,
+      "content_json": {
+        "question_markdown": "Trong mô hình OSI, việc mở và đóng các cuộc hội thoại giữa các máy tính là trách nhiệm của:",
+        "options": [
+          "Tầng phiên",
+          "Tầng giao vận",
+          "Tầng liên kết dữ liệu",
+          "Tầng vật lý"
+        ],
+        "correct_answer": 0,
+        "explanation": "Tầng Phiên (Session Layer) quản lý việc thiết lập, duy trì, đồng bộ và kết thúc các phiên hội thoại.",
+        "source_page": 10
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:8",
+      "item_type": "mcq",
+      "topic_tag": "Mạng máy tính INT1336",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 11,
+      "content_json": {
+        "question_markdown": "Theo mô hình OSI, định dạng ảnh JPG nằm ở tầng:",
+        "options": [
+          "Ứng dụng",
+          "Phiên",
+          "Trình diễn",
+          "Mạng"
+        ],
+        "correct_answer": 2,
+        "explanation": "Chuẩn biểu diễn, mã hóa và nén dữ liệu đa phương tiện (như JPG) thuộc chức năng của tầng Trình diễn (Presentation).",
+        "source_page": 11
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:9",
+      "item_type": "mcq",
+      "topic_tag": "Mạng máy tính INT1336",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 12,
+      "content_json": {
+        "question_markdown": "Đơn vị dữ liệu ở tầng Internet là:",
+        "options": [
+          "Byte",
+          "Data",
+          "Frame",
+          "Datagram"
+        ],
+        "correct_answer": 3,
+        "explanation": "Ở tầng Internet (tầng Mạng), đơn vị dữ liệu gọi là Datagram (hoặc Packet).",
+        "source_page": 12
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:10",
+      "item_type": "mcq",
+      "topic_tag": "Mạng máy tính INT1336",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 13,
+      "content_json": {
+        "question_markdown": "Giao thức truyền thông trong DNS sử dụng cổng dịch vụ số:",
+        "options": [
+          "21",
+          "25",
+          "53",
+          "110"
+        ],
+        "correct_answer": 2,
+        "explanation": "DNS sử dụng cổng mặc định 53 (chủ yếu UDP 53, dùng TCP 53 khi đồng bộ zone hoặc gói lớn).",
+        "source_page": 13
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:11",
+      "item_type": "mcq",
+      "topic_tag": "Mạng máy tính INT1336",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 15,
+      "content_json": {
+        "question_markdown": "Trong những thông điệp HTTP trả lời dưới đây, thông điệp nào đúng?",
+        "options": [
+          "200 \"OK\"",
+          "201 \"Moved Permanently\"",
+          "404 \"Not Modified\"",
+          "20 \"Not Implemented\""
+        ],
+        "correct_answer": 0,
+        "explanation": "`200 OK` là mã trạng thái chuẩn; Moved Permanently là 301, Not Modified là 304, Not Implemented là 501.",
+        "source_page": 15
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:12",
+      "item_type": "mcq",
+      "topic_tag": "Mạng máy tính INT1336",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 16,
+      "content_json": {
+        "question_markdown": "Các ứng dụng dùng giao thức TCP:",
+        "options": [
+          "Web, truyền file, Email",
+          "Web, DNS, điện thoại Internet",
+          "Hội thảo từ xa, điện thoại Internet, streaming media",
+          "Telnet, DNS, Email"
+        ],
+        "correct_answer": 0,
+        "explanation": "Web (HTTP), truyền file (FTP) và Email (SMTP/IMAP/POP3) yêu cầu toàn vẹn dữ liệu tuyệt đối nên dùng TCP.",
+        "source_page": 16
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:13",
+      "item_type": "mcq",
+      "topic_tag": "Mạng máy tính INT1336",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 16,
+      "content_json": {
+        "question_markdown": "Các ứng dụng dùng giao thức UDP:",
+        "options": [
+          "Web, truyền file, Email",
+          "Web, DNS, điện thoại Internet",
+          "Hội thảo từ xa, điện thoại Internet, streaming media",
+          "Telnet, DNS, Email"
+        ],
+        "correct_answer": 2,
+        "explanation": "Các ứng dụng đa phương tiện thời gian thực (hội thảo, VoIP, streaming) sử dụng UDP để giảm độ trễ.",
+        "source_page": 16
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:14",
+      "item_type": "mcq",
+      "topic_tag": "Mạng máy tính INT1336",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 21,
+      "content_json": {
+        "question_markdown": "TCP socket được xác định bởi:",
+        "options": [
+          "Địa chỉ IP nguồn, địa chỉ IP đích",
+          "Địa chỉ IP nguồn, số port nguồn, địa chỉ IP đích",
+          "Địa chỉ IP nguồn, địa chỉ IP đích, số port đích",
+          "Địa chỉ IP nguồn, số port nguồn, địa chỉ IP đích, số port đích"
+        ],
+        "correct_answer": 3,
+        "explanation": "Kết nối hướng kết nối TCP phân kênh dựa trên đủ bộ 4 thông số nguồn và đích.",
+        "source_page": 21
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:15",
+      "item_type": "mcq",
+      "topic_tag": "Mạng máy tính INT1336",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 23,
+      "content_json": {
+        "question_markdown": "IPv4 có bao nhiêu địa chỉ IP?",
+        "options": [
+          "$2^{8}$",
+          "$2^{16}$",
+          "$2^{32}$",
+          "$2^{64}$"
+        ],
+        "correct_answer": 2,
+        "explanation": "Địa chỉ IPv4 dài 32 bit nên có tối đa $2^{32}$ địa chỉ (xác nhận theo chữ đỏ trên trang 23).",
+        "source_page": 23
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:16",
+      "item_type": "mcq",
+      "topic_tag": "Mạng máy tính INT1336",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 23,
+      "content_json": {
+        "question_markdown": "Giao thức OSPF sử dụng thuật toán tìm đường đi nào?",
+        "options": [
+          "Flooding",
+          "Distance vector routing",
+          "Link state",
+          "Bellman-Ford"
+        ],
+        "correct_answer": 2,
+        "explanation": "OSPF chạy thuật toán Link State (Dijkstra).",
+        "source_page": 23
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:17",
+      "item_type": "mcq",
+      "topic_tag": "Mạng máy tính INT1336",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 23,
+      "content_json": {
+        "question_markdown": "Giao thức RIP sử dụng thuật toán tìm đường đi nào?",
+        "options": [
+          "Flooding",
+          "Distance vector routing",
+          "Link state",
+          "Bellman-Ford"
+        ],
+        "correct_answer": 1,
+        "explanation": "RIP sử dụng giao thức định tuyến Vector khoảng cách (Distance vector routing), xác nhận chữ đỏ trên trang 23.",
+        "source_page": 23
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:18",
+      "item_type": "mcq",
+      "topic_tag": "Mạng máy tính INT1336",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 24,
+      "content_json": {
+        "question_markdown": "Địa chỉ lớp nào cho phép mượn 15 bits để chia subnets?",
+        "options": [
+          "Lớp A",
+          "Lớp B",
+          "Lớp C",
+          "Không câu nào đúng"
+        ],
+        "correct_answer": 0,
+        "explanation": "Lớp A có 24 bit HostID nên mượn 15 bit vẫn còn 9 bit host; lớp B chỉ có 16 bit HostID, nếu mượn 15 bit chỉ còn 1 bit host (không đủ 2 bit địa chỉ mạng và broadcast).",
+        "source_page": 24
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:19",
+      "item_type": "mcq",
+      "topic_tag": "Mạng máy tính INT1336",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 24,
+      "content_json": {
+        "question_markdown": "Việt Nam được trung tâm thông tin Châu Á Thái Bình Dương APNIC phân địa chỉ IP thuộc lớp nào?",
+        "options": [
+          "Lớp A",
+          "Lớp B",
+          "Lớp C",
+          "Lớp D"
+        ],
+        "correct_answer": 2,
+        "explanation": "Theo bộ ngân hàng câu hỏi PTIT (chữ đỏ trang 24), vùng địa chỉ truyền thống cấp qua APNIC cho Việt Nam thuộc lớp C (như dải `203.162.x.x`).",
+        "source_page": 24
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:20",
+      "item_type": "mcq",
+      "topic_tag": "Mạng máy tính INT1336",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 24,
+      "content_json": {
+        "question_markdown": "Địa chỉ IP `203.162.0.11` thuộc địa chỉ lớp nào?",
+        "options": [
+          "Lớp A",
+          "Lớp B",
+          "Lớp C",
+          "Lớp D"
+        ],
+        "correct_answer": 2,
+        "explanation": "Octet đầu tiên 203 nằm trong dải 192 - 223, thuộc địa chỉ IPv4 lớp C.",
+        "source_page": 24
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:21",
+      "item_type": "mcq",
+      "topic_tag": "Mạng máy tính INT1336",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 24,
+      "content_json": {
+        "question_markdown": "Cấu trúc khuôn dạng của địa chỉ IP lớp B là:",
+        "options": [
+          "Bit 1: 0, bit 2-8: NetID, 9-32: HostID",
+          "Bit 1: 0, bit 2-16: NetID, 17-32: HostID",
+          "Bit 1-2: 10, bit 3-8: NetID, 9-32: HostID",
+          "Bit 1-2: 10, bit 3-16: NetID, 17-32: HostID"
+        ],
+        "correct_answer": 3,
+        "explanation": "Địa chỉ lớp B có 2 bit đầu là `10`, bit 3-16 là NetID (14 bit) và bit 17-32 là HostID (16 bit).",
+        "source_page": 24
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:22",
+      "item_type": "mcq",
+      "topic_tag": "Mạng máy tính INT1336",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 28,
+      "content_json": {
+        "question_markdown": "Kết nối mạng có giá trị MTU là 1500 bytes. Kích thước gói dữ liệu lớn nhất có thể truyền qua kết nối này là:",
+        "options": [
+          "1400 bytes",
+          "1480 bytes",
+          "1500 bytes",
+          "1600 bytes"
+        ],
+        "correct_answer": 2,
+        "explanation": "MTU = 1500 bytes cho phép gói tin IP (packet) truyền qua liên kết có kích thước tối đa là 1500 bytes (phần payload sau IP header là 1480 bytes).",
+        "source_page": 28
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:23",
+      "item_type": "mcq",
+      "topic_tag": "Mạng máy tính INT1336",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 36,
+      "content_json": {
+        "question_markdown": "Sử dụng lệnh `ipconfig` khi muốn:",
+        "options": [
+          "Xác định đường đi của các gói tin từ nguồn đến đích",
+          "Biết trạng thái cấu hình TCP/IP của máy tính (cấu hình về các card mạng)",
+          "Phân tích gói tin nhằm giải quyết một vấn đề cụ thể của mạng",
+          "Kiểm tra lỗi mạng"
+        ],
+        "correct_answer": 1,
+        "explanation": "Lệnh `ipconfig` hiển thị thông tin cấu hình IP, Subnet Mask, Default Gateway và DNS của các giao diện mạng.",
+        "source_page": 36
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:24",
+      "item_type": "mcq",
+      "topic_tag": "Mạng máy tính INT1336",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 36,
+      "content_json": {
+        "question_markdown": "Lệnh `tracert` dùng để:",
+        "options": [
+          "Xác định đường đi của các gói tin từ nguồn đến đích (qua các nút mạng nào)",
+          "Biết trạng thái cấu hình TCP/IP của máy tính (cấu hình về các card mạng)",
+          "Phân tích gói tin nhằm giải quyết một vấn đề cụ thể của mạng",
+          "Kiểm tra lỗi mạng"
+        ],
+        "correct_answer": 0,
+        "explanation": "Lệnh `tracert` (`traceroute`) theo dõi từng chặng router mà gói tin đi qua từ nguồn tới đích.",
+        "source_page": 36
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:25",
+      "item_type": "mcq",
+      "topic_tag": "Mạng máy tính INT1336",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 37,
+      "content_json": {
+        "question_markdown": "Lệnh nào sẽ hiển thị kết quả danh sách các kết nối/cổng đang lắng nghe (`Proto Local Address Foreign Address State`)?",
+        "options": [
+          "Ping",
+          "Tracert",
+          "Netstat",
+          "Ipconfig"
+        ],
+        "correct_answer": 2,
+        "explanation": "Lệnh `netstat` hiển thị các kết nối mạng đang hoạt động và các cổng đang mở ở trạng thái LISTENING.",
+        "source_page": 37
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:26",
+      "item_type": "mcq",
+      "topic_tag": "Mạng máy tính INT1336",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 37,
+      "content_json": {
+        "question_markdown": "Công cụ nào chuyên dùng để bắt và phân tích chi tiết các gói tin trên mạng (theo đáp án trang 37 Ngân hàng 1)?",
+        "options": [
+          "Ping",
+          "Tracert",
+          "Netstat",
+          "Wireshark"
+        ],
+        "correct_answer": 3,
+        "explanation": "Wireshark là công cụ bắt và phân tích gói tin mạng (xác nhận chữ đỏ `D. Wireshark` trên trang 37).",
+        "source_page": 37
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:27",
+      "item_type": "mcq",
+      "topic_tag": "Mạng máy tính INT1336",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 37,
+      "content_json": {
+        "question_markdown": "Lệnh kiểm tra đường đi từng bước của gói tin kèm địa chỉ IP các router trung gian là lệnh nào?",
+        "options": [
+          "Ping",
+          "Ping -a",
+          "Tracert",
+          "Netstat"
+        ],
+        "correct_answer": 2,
+        "explanation": "Xác nhận chữ đỏ `C. Tracert` trên trang 37.",
+        "source_page": 37
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:28",
+      "item_type": "mcq",
+      "topic_tag": "Mạng máy tính INT1336",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 38,
+      "content_json": {
+        "question_markdown": "Những khẳng định nào sau đây là đúng khi nói về các mô hình kết nối ADSL?",
+        "options": [
+          "Mô hình PPPoA (Point to Point over ATM)",
+          "Mô hình PPPoE (Point to Point over Ethernet) RFC 2516",
+          "Mô hình IP over ATM (RFC 1483R)",
+          "Tất cả đều đúng"
+        ],
+        "correct_answer": 3,
+        "explanation": "Các mô hình kết nối ADSL phổ biến gồm cả PPPoA, PPPoE và IPoA (IP over ATM).",
+        "source_page": 38
+      }
+    }
+  ],
+  "compiled_at": "2026-12-03T09:49:17.889Z",
+  "used_ai": false
+}

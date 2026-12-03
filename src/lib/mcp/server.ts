@@ -2,6 +2,12 @@ import { and, asc, eq } from "drizzle-orm";
 import { createMcpHandler } from "mcp-handler";
 import { z } from "zod";
 import { hashTokenSha256, verifyTokenTimingSafe } from "@/lib/crypto";
+import {
+  ensureUserFsrsCards,
+  getEffectiveSubjectForUser,
+  getEffectiveSubjectsForUser,
+  visibleStudyItemsWhere,
+} from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
 import {
   fsrsCards,
@@ -161,6 +167,8 @@ async function computeDailyStudyPlan(
   targetDate: string,
   now: Date
 ) {
+  await ensureUserFsrsCards(userId);
+
   const [userRows, subjectRows, itemRows, cardRows, existingPlanRows] =
     await Promise.all([
       appDb
@@ -171,20 +179,7 @@ async function computeDailyStudyPlan(
         .from(users)
         .where(eq(users.id, userId))
         .limit(1),
-      appDb
-        .select({
-          id: subjects.id,
-          name: subjects.name,
-          code: subjects.code,
-          examDate: subjects.examDate,
-          bufferDays: subjects.bufferDays,
-          severityWeight: subjects.severityWeight,
-          dailyUnitMinutes: subjects.dailyUnitMinutes,
-          masteryScore: subjects.masteryScore,
-          color: subjects.color,
-        })
-        .from(subjects)
-        .where(eq(subjects.userId, userId)),
+      getEffectiveSubjectsForUser(userId),
       appDb
         .select({
           id: studyItems.id,
@@ -195,7 +190,7 @@ async function computeDailyStudyPlan(
         })
         .from(studyItems)
         .where(
-          and(eq(studyItems.userId, userId), eq(studyItems.isVerified, true))
+          and(visibleStudyItemsWhere(userId), eq(studyItems.isVerified, true))
         ),
       appDb
         .select({
@@ -314,15 +309,7 @@ export function createKPracticeMcpHandler(userId: string) {
           annotations: { readOnlyHint: true },
         },
         async ({ subject_id, query, limit }) => {
-          const subjectRows = await appDb
-            .select({ id: subjects.id, name: subjects.name })
-            .from(subjects)
-            .where(
-              and(eq(subjects.id, subject_id), eq(subjects.userId, userId))
-            )
-            .limit(1);
-
-          const subject = subjectRows[0];
+          const subject = await getEffectiveSubjectForUser(userId, subject_id);
           if (!subject) {
             return jsonTextResult({
               subject_id,
@@ -360,10 +347,11 @@ export function createKPracticeMcpHandler(userId: string) {
           annotations: { readOnlyHint: true },
         },
         async ({ subject_id }) => {
+          await ensureUserFsrsCards(userId);
           const now = new Date();
           const conditions = [
             eq(fsrsCards.userId, userId),
-            eq(studyItems.userId, userId),
+            visibleStudyItemsWhere(userId),
           ];
           if (subject_id) {
             conditions.push(eq(studyItems.subjectId, subject_id));
@@ -548,8 +536,9 @@ export function createKPracticeMcpHandler(userId: string) {
             });
           }
 
+          await ensureUserFsrsCards(userId);
           const conditions = [
-            eq(studyItems.userId, userId),
+            visibleStudyItemsWhere(userId),
             eq(studyItems.itemType, "sql"),
           ];
           if (taxonomy_tag && isSqlTaxonomyTag(taxonomy_tag)) {

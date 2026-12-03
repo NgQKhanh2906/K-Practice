@@ -16,6 +16,11 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { computeAnalyticsSummary } from "@/lib/analytics/overview";
 import { AppError } from "@/lib/api-response";
 import { requireSession } from "@/lib/auth/session";
+import {
+  ensureUserFsrsCards,
+  getEffectiveSubjectsForUser,
+  visibleStudyItemsWhere,
+} from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
 import {
   examAttempts,
@@ -23,7 +28,6 @@ import {
   reviewLogs,
   studyItems,
   studyPlansDaily,
-  subjects,
   users,
   type AllocationItem,
   type PomodoroBlock,
@@ -72,6 +76,8 @@ async function loadDashboardData(userId: string): Promise<LoadedDashboardData> {
   const now = new Date();
   const planDate = getVietnamDateString(now);
 
+  await ensureUserFsrsCards(userId);
+
   const [
     userRows,
     subjectRows,
@@ -89,20 +95,7 @@ async function loadDashboardData(userId: string): Promise<LoadedDashboardData> {
       .from(users)
       .where(eq(users.id, userId))
       .limit(1),
-    appDb
-      .select({
-        id: subjects.id,
-        name: subjects.name,
-        code: subjects.code,
-        examDate: subjects.examDate,
-        bufferDays: subjects.bufferDays,
-        severityWeight: subjects.severityWeight,
-        dailyUnitMinutes: subjects.dailyUnitMinutes,
-        masteryScore: subjects.masteryScore,
-        color: subjects.color,
-      })
-      .from(subjects)
-      .where(eq(subjects.userId, userId)),
+    getEffectiveSubjectsForUser(userId),
     appDb
       .select({
         id: studyItems.id,
@@ -113,7 +106,7 @@ async function loadDashboardData(userId: string): Promise<LoadedDashboardData> {
         isVerified: studyItems.isVerified,
       })
       .from(studyItems)
-      .where(eq(studyItems.userId, userId)),
+      .where(visibleStudyItemsWhere(userId)),
     appDb
       .select({
         id: fsrsCards.id,

@@ -1,0 +1,437 @@
+{
+  "relative_path": "csdl-356-resolved.items.json",
+  "title": "csdl-356-resolved.items",
+  "source_type": "docx",
+  "content_hash": "cbb12d2422fca170e47203a4e85025eaf4e621ac3389f74f2582bca91d0814a4",
+  "total_pages": 1,
+  "raw_markdown": "<!-- PAGE:1 -->\n# Bộ câu hỏi biên soạn: csdl-356-resolved.items\n- [MCQ] Câu nào trong các câu dưới đây sai khi nói về hệ CSDL cá nhân?\n- [MCQ] Câu nào sai trong các câu dưới đây khi nói về ưu điểm của hệ CSDL khách-chủ?\n- [MCQ] Mục tiêu của cơ sở dữ liệu là gì?\n- [MCQ] Ràng buộc logic là gì?\n- [MCQ] Trong CSDL mạng, khi thêm các bản ghi mới thì:\n- [MCQ] Các phép toán gộp nhóm (hàm tổng hợp) được sử dụng sau mệnh đề nào?\n- [MCQ] Chọn một khẳng định sau đây là đúng nhất:\n- [MCQ] Cho quan hệ `R` gồm các thuộc tính: `K#` mã thuê bao, `TB` tên thuê bao, `SDT` số điện thoại, `DC` địa chỉ. Chọn câu đúng sau đây khi tính tổng các thuê bao có cùng tên là Lê Ngọc Hà:\n- [MCQ] Cho quan hệ `R` gồm các thuộc tính: `K#` mã thuê bao, `TB` tên thuê bao, `SDT` số điện thoại, `DC` địa chỉ. Chọn câu đúng sau đây khi tính tổng có bao nhiêu thuê bao trên \"Đường Nguyễn Trãi\":\n- [MCQ] Cơ sở dữ liệu là:\n- [MCQ] Người sử dụng có thể truy nhập:\n- [MCQ] Mô hình quan niệm là:\n- [MCQ] Mô hình CSDL phân cấp là mô hình:\n- [MCQ] Ngôn ngữ thao tác dữ liệu (DML):\n- [MCQ] Mô hình thực thể - quan hệ cơ bản bao gồm các lớp đối tượng:\n- [MCQ] Hệ tiên đề Armstrong cho các phụ thuộc hàm gồm các quy tắc:\n- [MCQ] Phép kết nối JOIN là phép toán:\n- [MCQ] Phép chiếu được thực hiện sau mệnh đề nào trong cấu trúc `SELECT - FROM - WHERE`?\n- [MCQ] Cho $\\Omega = \\{A, B, C\\}$ và $F = \\{A \\to C, A \\to B\\}$. Phát biểu nào sau đây đúng?",
+  "chunks": [
+    {
+      "chunk_index": 0,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-356-resolved.items",
+      "content": "- [MCQ] Câu nào trong các câu dưới đây sai khi nói về hệ CSDL cá nhân?\n- [MCQ] Câu nào sai trong các câu dưới đây khi nói về ưu điểm của hệ CSDL khách-chủ?\n- [MCQ] Mục tiêu của cơ sở dữ liệu là gì?\n- [MCQ] Ràng buộc logic là gì?\n- [MCQ] Trong CSDL mạng, khi thêm các bản ghi mới thì:\n- [MCQ] Các phép toán gộp nhóm (hàm tổng hợp) được sử dụng sau mệnh đề nào?\n- [MCQ] Chọn một khẳng định sau đây là đúng nhất:\n- [MCQ] Cho quan hệ `R` gồm các thuộc tính: `K#` mã thuê bao, `TB` tên thuê bao, `SDT` số điện thoại, `DC` địa chỉ. Chọn câu đúng sau đây khi tính tổng các thuê bao có cùng tên là Lê Ngọc Hà:",
+      "token_count": 151,
+      "embedding": null
+    },
+    {
+      "chunk_index": 1,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-356-resolved.items",
+      "content": "thoại, `DC` địa chỉ. Chọn câu đúng sau đây khi tính tổng các thuê bao có cùng tên là Lê Ngọc Hà:\n- [MCQ] Cho quan hệ `R` gồm các thuộc tính: `K#` mã thuê bao, `TB` tên thuê bao, `SDT` số điện thoại, `DC` địa chỉ. Chọn câu đúng sau đây khi tính tổng có bao nhiêu thuê bao trên \"Đường Nguyễn Trãi\":\n- [MCQ] Cơ sở dữ liệu là:\n- [MCQ] Người sử dụng có thể truy nhập:\n- [MCQ] Mô hình quan niệm là:\n- [MCQ] Mô hình CSDL phân cấp là mô hình:\n- [MCQ] Ngôn ngữ thao tác dữ liệu (DML):\n- [MCQ] Mô hình thực thể - quan hệ cơ bản bao gồm các lớp đối tượng:\n- [MCQ] Hệ tiên đề Armstrong cho các phụ thuộc hàm gồm các quy tắc:\n- [MCQ] Phép kết nối JOIN là phép toán:\n- [MCQ] Phép chiếu được thực hiện sau mệnh đề nào trong cấu trúc `SELECT - FROM - WHERE`?",
+      "token_count": 186,
+      "embedding": null
+    },
+    {
+      "chunk_index": 2,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-356-resolved.items",
+      "content": "toán:\n- [MCQ] Phép chiếu được thực hiện sau mệnh đề nào trong cấu trúc `SELECT - FROM - WHERE`?\n- [MCQ] Cho $\\Omega = \\{A, B, C\\}$ và $F = \\{A \\to C, A \\to B\\}$. Phát biểu nào sau đây đúng?",
+      "token_count": 48,
+      "embedding": null
+    }
+  ],
+  "items": [
+    {
+      "external_key": "co-so-du-lieu:csdl-356-resolved.items.json:cbb12d2422fc:mcq:0",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu (356 câu)",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "question_markdown": "Câu nào trong các câu dưới đây sai khi nói về hệ CSDL cá nhân?",
+        "options": [
+          "Người dùng đóng vai trò là người quản trị CSDL",
+          "Tính an toàn của hệ CSDL cá nhân rất cao",
+          "Hệ CSDL cá nhân được lưu trữ trên 1 máy",
+          "Hệ CSDL chỉ cho phép 1 người dùng tại một thời điểm"
+        ],
+        "correct_answer": 1,
+        "explanation": "CSDL cá nhân thiếu cơ chế phân quyền và kiểm soát truy cập nhiều người dùng phức tạp nên tính an toàn không cao.",
+        "source_page": 1
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-356-resolved.items.json:cbb12d2422fc:mcq:1",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu (356 câu)",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 2,
+      "content_json": {
+        "question_markdown": "Câu nào sai trong các câu dưới đây khi nói về ưu điểm của hệ CSDL khách-chủ?",
+        "options": [
+          "Chi phí cho truyền thông giảm",
+          "Bổ sung thêm máy khách là dễ dàng",
+          "Phát triển và sử dụng các hệ CSDL khách-chủ khá đơn giản, dễ dàng",
+          "Nâng cao khả năng đảm bảo tính nhất quán của dữ liệu"
+        ],
+        "correct_answer": 2,
+        "explanation": "Việc phát triển, triển khai và quản trị kiến trúc khách-chủ phức tạp hơn so với hệ thống đơn máy.",
+        "source_page": 2
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-356-resolved.items.json:cbb12d2422fc:mcq:2",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu (356 câu)",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 4,
+      "content_json": {
+        "question_markdown": "Mục tiêu của cơ sở dữ liệu là gì?",
+        "options": [
+          "Không làm thay đổi chiến lược truy nhập cơ sở dữ liệu",
+          "Bảo đảm tính độc lập dữ liệu",
+          "Không làm thay đổi cấu trúc lưu trữ dữ liệu",
+          "Dữ liệu chỉ được biểu diễn, mô tả một cách duy nhất"
+        ],
+        "correct_answer": 1,
+        "explanation": "Một trong những mục tiêu cốt lõi của hệ CSDL là bảo đảm tính độc lập dữ liệu giữa tầng vật lý và tầng ứng dụng.",
+        "source_page": 4
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-356-resolved.items.json:cbb12d2422fc:mcq:3",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu (356 câu)",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 4,
+      "content_json": {
+        "question_markdown": "Ràng buộc logic là gì?",
+        "options": [
+          "Mối quan hệ giữa các thuộc tính được biểu diễn bằng các phụ thuộc hàm",
+          "Mối quan hệ giữa các thuộc tính được biểu diễn bằng các biểu thức toán học",
+          "Các phép so sánh",
+          "Các phép toán quan hệ"
+        ],
+        "correct_answer": 1,
+        "explanation": "Ràng buộc logic biểu diễn điều kiện/mối quan hệ giữa các thuộc tính bằng các biểu thức toán học hoặc vị từ logic.",
+        "source_page": 4
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-356-resolved.items.json:cbb12d2422fc:mcq:4",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu (356 câu)",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 7,
+      "content_json": {
+        "question_markdown": "Trong CSDL mạng, khi thêm các bản ghi mới thì:",
+        "options": [
+          "Phải đảm bảo được tính nhất quán và tính toàn vẹn của dữ liệu",
+          "Dư thừa thông tin",
+          "Không đảm bảo tính nhất quán và toàn vẹn của dữ liệu",
+          "Mâu thuẫn thông tin"
+        ],
+        "correct_answer": 0,
+        "explanation": "Khi thêm bản ghi vào CSDL mạng phải duy trì tính nhất quán và tính toàn vẹn của các liên kết con trỏ.",
+        "source_page": 7
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-356-resolved.items.json:cbb12d2422fc:mcq:5",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu (356 câu)",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 8,
+      "content_json": {
+        "question_markdown": "Các phép toán gộp nhóm (hàm tổng hợp) được sử dụng sau mệnh đề nào?",
+        "options": [
+          "SELECT",
+          "FROM",
+          "WHERE",
+          "GROUP BY"
+        ],
+        "correct_answer": 0,
+        "explanation": "Các hàm tổng hợp như COUNT, SUM, AVG, MIN, MAX được đặt trong mệnh đề SELECT (hoặc HAVING), không dùng trực tiếp trong WHERE hay danh sách GROUP BY.",
+        "source_page": 8
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-356-resolved.items.json:cbb12d2422fc:mcq:6",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu (356 câu)",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 9,
+      "content_json": {
+        "question_markdown": "Chọn một khẳng định sau đây là đúng nhất:",
+        "options": [
+          "Sự không nhất quán dữ liệu trong lưu trữ làm cho dữ liệu mất đi tính toàn vẹn",
+          "Tính toàn vẹn dữ liệu đảm bảo dữ liệu luôn luôn đúng",
+          "Tính nhất quán dữ liệu đảm bảo cho sự cập nhật, bổ sung dễ dàng",
+          "Tổ chức lưu trữ theo lý thuyết cơ sở dữ liệu, các thuộc tính có thể lặp lại"
+        ],
+        "correct_answer": 0,
+        "explanation": "Khi cùng một dữ liệu lưu ở nhiều nơi không đồng bộ (không nhất quán), tính toàn vẹn dữ liệu bị phá vỡ.",
+        "source_page": 9
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-356-resolved.items.json:cbb12d2422fc:mcq:7",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu (356 câu)",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 12,
+      "content_json": {
+        "question_markdown": "Cho quan hệ `R` gồm các thuộc tính: `K#` mã thuê bao, `TB` tên thuê bao, `SDT` số điện thoại, `DC` địa chỉ. Chọn câu đúng sau đây khi tính tổng các thuê bao có cùng tên là Lê Ngọc Hà:",
+        "options": [
+          "SELECT COUNT FROM R WHERE TB = \"Lê Ngọc Hà\"",
+          "SELECT TB, DC FROM R WHERE TB = \"Lê Ngọc Hà\"",
+          "SELECT * FROM R WHERE TB = \"Lê Ngọc Hà\"",
+          "SELECT * FROM R WHERE TB = \"Lê Ngọc Hà\" GROUP BY TB"
+        ],
+        "correct_answer": 0,
+        "explanation": "Cần dùng hàm đếm `COUNT` kèm điều kiện lọc `WHERE TB = \"Lê Ngọc Hà\"` (trong SQL chuẩn viết `COUNT(*)`).",
+        "source_page": 12
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-356-resolved.items.json:cbb12d2422fc:mcq:8",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu (356 câu)",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 12,
+      "content_json": {
+        "question_markdown": "Cho quan hệ `R` gồm các thuộc tính: `K#` mã thuê bao, `TB` tên thuê bao, `SDT` số điện thoại, `DC` địa chỉ. Chọn câu đúng sau đây khi tính tổng có bao nhiêu thuê bao trên \"Đường Nguyễn Trãi\":",
+        "options": [
+          "SELECT * FROM R",
+          "SELECT * FROM R GROUP BY TB HAVING DC = \"Đường Nguyễn Trãi\"",
+          "SELECT COUNT FROM R WHERE DC = \"Đường Nguyễn Trãi\"",
+          "SELECT * FROM R WHERE DC = \"Đường Nguyễn Trãi\""
+        ],
+        "correct_answer": 2,
+        "explanation": "Đếm số thuê bao trên đường Nguyễn Trãi sử dụng hàm `COUNT` và điều kiện `WHERE DC = \"Đường Nguyễn Trãi\"`.",
+        "source_page": 12
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-356-resolved.items.json:cbb12d2422fc:mcq:9",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu (356 câu)",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 12,
+      "content_json": {
+        "question_markdown": "Cơ sở dữ liệu là:",
+        "options": [
+          "Một bộ sưu tập rất lớn về các loại dữ liệu tác nghiệp, lưu trữ theo quy tắc.",
+          "Một bộ sưu tập rất lớn về các loại dữ liệu tác nghiệp",
+          "Tập các File dữ liệu tác nghiệp.",
+          "Kho dữ liệu tác nghiệp"
+        ],
+        "correct_answer": 0,
+        "explanation": "Cơ sở dữ liệu là tập hợp các dữ liệu có liên quan với nhau, được tổ chức và lưu trữ theo quy tắc nhất định.",
+        "source_page": 12
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-356-resolved.items.json:cbb12d2422fc:mcq:10",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu (356 câu)",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 14,
+      "content_json": {
+        "question_markdown": "Người sử dụng có thể truy nhập:",
+        "options": [
+          "Một phần cơ sở dữ liệu",
+          "Phụ thuộc vào quyền truy nhập.",
+          "Toàn bộ cơ sở dữ liệu",
+          "Hạn chế"
+        ],
+        "correct_answer": 1,
+        "explanation": "Phạm vi truy nhập cơ sở dữ liệu của mỗi người dùng phụ thuộc vào quyền được hệ quản trị CSDL cấp.",
+        "source_page": 14
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-356-resolved.items.json:cbb12d2422fc:mcq:11",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu (356 câu)",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 14,
+      "content_json": {
+        "question_markdown": "Mô hình quan niệm là:",
+        "options": [
+          "Cách nhìn dữ liệu ở mức ngoài.",
+          "Nội dung thông tin của một phần dữ liệu dưới cách nhìn của người sử dụng.",
+          "Cách nhìn dữ liệu một cách tổng quát của người sử dụng.",
+          "Nội dung thông tin của một phần dữ liệu."
+        ],
+        "correct_answer": 2,
+        "explanation": "Mức quan niệm (Conceptual Level) mô tả cấu trúc logic tổng thể của toàn bộ CSDL đối với cộng đồng người dùng.",
+        "source_page": 14
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-356-resolved.items.json:cbb12d2422fc:mcq:12",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu (356 câu)",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 15,
+      "content_json": {
+        "question_markdown": "Mô hình CSDL phân cấp là mô hình:",
+        "options": [
+          "Dữ liệu được biểu diễn bằng con trỏ.",
+          "Dữ liệu được biểu diễn bằng cấu trúc cây.",
+          "Dữ liệu được biểu diễn bằng mối quan hệ thực thể",
+          "Dữ liệu được biểu diễn bằng bảng"
+        ],
+        "correct_answer": 1,
+        "explanation": "Mô hình dữ liệu phân cấp (Hierarchical Model) tổ chức dữ liệu theo cấu trúc cây cha-con.",
+        "source_page": 15
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-356-resolved.items.json:cbb12d2422fc:mcq:13",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu (356 câu)",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 19,
+      "content_json": {
+        "question_markdown": "Ngôn ngữ thao tác dữ liệu (DML):",
+        "options": [
+          "Là các phép toán được xây dựng trên đại số quan hệ.",
+          "Là các phép chèn thêm, sửa đổi và loại bỏ",
+          "Là các phép toán số học",
+          "Là các phép toán: hợp, giao, trừ..."
+        ],
+        "correct_answer": 1,
+        "explanation": "Ngôn ngữ thao tác dữ liệu (DML) cung cấp các lệnh truy vấn, thêm (INSERT), sửa (UPDATE) và xóa (DELETE) dữ liệu.",
+        "source_page": 19
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-356-resolved.items.json:cbb12d2422fc:mcq:14",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu (356 câu)",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 19,
+      "content_json": {
+        "question_markdown": "Mô hình thực thể - quan hệ cơ bản bao gồm các lớp đối tượng:",
+        "options": [
+          "Thực thể và thuộc tính",
+          "Môi trường và ranh giới môi trường",
+          "Thực thể, mối quan hệ và thuộc tính.",
+          "Các mối quan hệ"
+        ],
+        "correct_answer": 2,
+        "explanation": "Mô hình ER (Entity-Relationship) gồm 3 thành phần cơ bản: Tập thực thể (Entity), Mối quan hệ (Relationship) và Thuộc tính (Attribute).",
+        "source_page": 19
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-356-resolved.items.json:cbb12d2422fc:mcq:15",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu (356 câu)",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 20,
+      "content_json": {
+        "question_markdown": "Hệ tiên đề Armstrong cho các phụ thuộc hàm gồm các quy tắc:",
+        "options": [
+          "Phản xạ, hợp và tách.",
+          "Phản xạ, bắc cầu, hợp và tách.",
+          "Phản xạ, gia tăng, hợp và tách.",
+          "Phản xạ, gia tăng, bắc cầu."
+        ],
+        "correct_answer": 3,
+        "explanation": "Ba tiên đề cơ bản trong hệ tiên đề Armstrong là Phản xạ (Reflexivity), Gia tăng (Augmentation) và Bắc cầu (Transitivity).",
+        "source_page": 20
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-356-resolved.items.json:cbb12d2422fc:mcq:16",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu (356 câu)",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 26,
+      "content_json": {
+        "question_markdown": "Phép kết nối JOIN là phép toán:",
+        "options": [
+          "Tạo một quan hệ mới",
+          "Tạo một quan hệ mới, các thuộc tính là các thuộc tính quan hệ nguồn.",
+          "Tạo một quan hệ mới, thỏa mãn một tân từ xác định.",
+          "Tạo một quan hệ mới, kết nối nhiều quan hệ trên miền thuộc tính chung"
+        ],
+        "correct_answer": 3,
+        "explanation": "Phép JOIN kết hợp các bộ dữ liệu từ hai hay nhiều quan hệ dựa trên thuộc tính chung hoặc điều kiện kết nối.",
+        "source_page": 26
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-356-resolved.items.json:cbb12d2422fc:mcq:17",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu (356 câu)",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 27,
+      "content_json": {
+        "question_markdown": "Phép chiếu được thực hiện sau mệnh đề nào trong cấu trúc `SELECT - FROM - WHERE`?",
+        "options": [
+          "FROM",
+          "SELECT",
+          "GROUP BY HAVING",
+          "WHERE"
+        ],
+        "correct_answer": 1,
+        "explanation": "Trong SQL, mệnh đề SELECT xác định danh sách các cột cần giữ lại, tương ứng với phép chiếu trong đại số quan hệ.",
+        "source_page": 27
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-356-resolved.items.json:cbb12d2422fc:mcq:18",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu (356 câu)",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 52,
+      "content_json": {
+        "question_markdown": "Cho $\\Omega = \\{A, B, C\\}$ và $F = \\{A \\to C, A \\to B\\}$. Phát biểu nào sau đây đúng?",
+        "options": [
+          "Không tồn tại các thuộc tính không khóa.",
+          "$\\{A, C\\}$, $\\{B, E\\}$ là khóa của quan hệ trên.",
+          "Quan hệ trên có dạng chuẩn không 2NF.",
+          "Tồn tại các thuộc tính không khóa."
+        ],
+        "correct_answer": 3,
+        "explanation": "Bao đóng $A^+ = ABC$, suy ra khóa duy nhất là $\\{A\\}$. Do đó $B$ và $C$ là các thuộc tính không khóa.",
+        "source_page": 52
+      }
+    }
+  ],
+  "compiled_at": "2026-12-03T09:49:16.480Z",
+  "used_ai": false
+}

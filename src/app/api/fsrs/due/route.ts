@@ -3,8 +3,12 @@ import type { NextRequest } from "next/server";
 import { z } from "zod";
 import { AppError, handleApiError, ok } from "@/lib/api-response";
 import { requireSession } from "@/lib/auth/session";
+import {
+  ensureUserFsrsCards,
+  getEffectiveSubjectsForUser,
+} from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
-import { fsrsCards, studyItems, subjects } from "@/lib/db/schema";
+import { fsrsCards, studyItems } from "@/lib/db/schema";
 import {
   getEffectiveRetention,
   isLeechCard,
@@ -27,25 +31,18 @@ export async function GET(request: NextRequest) {
     };
     const query = dueQuerySchema.parse(rawParams);
     const now = new Date();
+    await ensureUserFsrsCards(userId);
+    const effectiveSubjects = await getEffectiveSubjectsForUser(userId);
+    const subjectMap = new Map(effectiveSubjects.map((s) => [s.id, s]));
 
     let requestedSubjectRetention: number | null = null;
     if (query.subject_id) {
-      const subjRows = await appDb
-        .select({
-          id: subjects.id,
-          examDate: subjects.examDate,
-        })
-        .from(subjects)
-        .where(
-          and(eq(subjects.id, query.subject_id), eq(subjects.userId, userId))
-        )
-        .limit(1);
-
-      if (!subjRows[0]) {
+      const subj = subjectMap.get(query.subject_id);
+      if (!subj) {
         throw new AppError("NOT_FOUND", "Không tìm thấy môn học.", 404);
       }
 
-      const daysLeft = calculateDaysLeft(subjRows[0].examDate, now);
+      const daysLeft = calculateDaysLeft(subj.examDate, now);
       requestedSubjectRetention = getEffectiveRetention(daysLeft);
     }
 
@@ -71,55 +68,54 @@ export async function GET(request: NextRequest) {
         lapses: fsrsCards.lapses,
         consecutiveAgain: fsrsCards.consecutiveAgain,
         lastReview: fsrsCards.lastReview,
+        subjectId: studyItems.subjectId,
         itemType: studyItems.itemType,
         topicTag: studyItems.topicTag,
         taxonomyTag: studyItems.taxonomyTag,
         difficultyLevel: studyItems.difficultyLevel,
         contentJson: studyItems.contentJson,
-        subjectId: subjects.id,
-        subjectName: subjects.name,
-        subjectColor: subjects.color,
-        examDate: subjects.examDate,
       })
       .from(fsrsCards)
       .innerJoin(studyItems, eq(fsrsCards.studyItemId, studyItems.id))
-      .innerJoin(subjects, eq(studyItems.subjectId, subjects.id))
       .where(and(...conditions));
 
-    const enriched = rows.map((row) => {
-      const daysLeft = calculateDaysLeft(row.examDate, now);
-      const effectiveRetention = getEffectiveRetention(daysLeft);
-      return {
-        card_id: row.cardId,
-        study_item_id: row.studyItemId,
-        state: row.state,
-        due: row.due,
-        stability: row.stability,
-        difficulty: row.difficulty,
-        elapsed_days: row.elapsedDays,
-        scheduled_days: row.scheduledDays,
-        reps: row.reps,
-        lapses: row.lapses,
-        consecutive_again: row.consecutiveAgain,
-        last_review: row.lastReview,
-        is_leech: isLeechCard(row.lapses, row.consecutiveAgain),
-        subject: {
-          id: row.subjectId,
-          name: row.subjectName,
-          color: row.subjectColor,
-          days_left: daysLeft,
-          effective_target_retention: effectiveRetention,
-        },
-        study_item: {
-          id: row.studyItemId,
-          item_type: row.itemType,
-          topic_tag: row.topicTag,
-          taxonomy_tag: row.taxonomyTag,
-          difficulty_level: row.difficultyLevel,
-          content_json: row.contentJson,
-        },
-      };
-    });
+    const enriched = rows
+      .filter((row) => subjectMap.has(row.subjectId))
+      .map((row) => {
+        const subj = subjectMap.get(row.subjectId)!;
+        const daysLeft = calculateDaysLeft(subj.examDate, now);
+        const effectiveRetention = getEffectiveRetention(daysLeft);
+        return {
+          card_id: row.cardId,
+          study_item_id: row.studyItemId,
+          state: row.state,
+          due: row.due,
+          stability: row.stability,
+          difficulty: row.difficulty,
+          elapsed_days: row.elapsedDays,
+          scheduled_days: row.scheduledDays,
+          reps: row.reps,
+          lapses: row.lapses,
+          consecutive_again: row.consecutiveAgain,
+          last_review: row.lastReview,
+          is_leech: isLeechCard(row.lapses, row.consecutiveAgain),
+          subject: {
+            id: subj.id,
+            name: subj.name,
+            color: subj.color,
+            days_left: daysLeft,
+            effective_target_retention: effectiveRetention,
+          },
+          study_item: {
+            id: row.studyItemId,
+            item_type: row.itemType,
+            topic_tag: row.topicTag,
+            taxonomy_tag: row.taxonomyTag,
+            difficulty_level: row.difficultyLevel,
+            content_json: row.contentJson,
+          },
+        };
+      });
 
     const { learning_queue, review_queue } = partitionDueQueues(enriched, now);
 

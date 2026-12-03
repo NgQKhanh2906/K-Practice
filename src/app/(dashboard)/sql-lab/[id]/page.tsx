@@ -5,6 +5,10 @@ import { ArrowLeft } from "lucide-react";
 import { SqlLabWorkspace } from "@/components/sql-lab/sql-lab-workspace";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { getServerSession } from "@/lib/auth/session";
+import {
+  ensureUserFsrsCards,
+  visibleStudyItemsWhere,
+} from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
 import {
   fsrsCards,
@@ -29,6 +33,7 @@ export default async function SqlLabDetailPage({
 
   const { id } = await params;
   const userId = session.user.id;
+  await ensureUserFsrsCards(userId);
 
   const [itemRows, cardRows] = await Promise.all([
     appDb
@@ -42,7 +47,7 @@ export default async function SqlLabDetailPage({
       .where(
         and(
           eq(studyItems.id, id),
-          eq(studyItems.userId, userId),
+          visibleStudyItemsWhere(userId),
           eq(studyItems.itemType, "sql")
         )
       )

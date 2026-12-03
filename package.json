@@ -13,7 +13,10 @@
     "db:push": "drizzle-kit push",
     "db:generate": "drizzle-kit generate",
     "db:seed": "tsx src/lib/db/seed.ts",
-    "db:verify": "tsx scripts/verify-db.ts"
+    "db:verify": "tsx scripts/verify-db.ts",
+    "materials:compile": "tsx scripts/materials-sync.ts --compile-only",
+    "materials:upsert": "tsx scripts/materials-sync.ts --upsert-only",
+    "materials:sync": "tsx scripts/materials-sync.ts"
   },
   "dependencies": {
     "@aidalinfo/office-to-markdown": "latest",

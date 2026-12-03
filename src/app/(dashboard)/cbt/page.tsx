@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { and, asc, desc, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { ArrowLeft, Brain, Clock, Play, Shuffle } from "lucide-react";
 import {
   ExamBuilderForm,
@@ -10,6 +10,11 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getServerSession } from "@/lib/auth/session";
+import {
+  ensureUserFsrsCards,
+  getEffectiveSubjectsForUser,
+  visibleStudyItemsWhere,
+} from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
 import { examAttempts, fsrsCards, studyItems, subjects } from "@/lib/db/schema";
 
@@ -21,13 +26,10 @@ export default async function CbtLauncherPage() {
     redirect("/login");
   }
   const userId = session.user.id;
+  await ensureUserFsrsCards(userId);
 
   const [subjectRows, mcqRows, recentInterleaved] = await Promise.all([
-    appDb
-      .select()
-      .from(subjects)
-      .where(eq(subjects.userId, userId))
-      .orderBy(asc(subjects.examDate), asc(subjects.name)),
+    getEffectiveSubjectsForUser(userId),
     appDb
       .select({
         id: studyItems.id,
@@ -46,7 +48,7 @@ export default async function CbtLauncherPage() {
       )
       .where(
         and(
-          eq(studyItems.userId, userId),
+          visibleStudyItemsWhere(userId),
           eq(studyItems.itemType, "mcq"),
           eq(studyItems.isVerified, true)
         )

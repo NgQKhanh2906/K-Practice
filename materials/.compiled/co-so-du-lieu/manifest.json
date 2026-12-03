@@ -1,0 +1,103 @@
+{
+  "subject_name": "Cơ sở dữ liệu",
+  "subject_slug": "co-so-du-lieu",
+  "config": {
+    "code": null,
+    "exam_date": "2027-01-02",
+    "buffer_days": 2,
+    "severity_weight": 1,
+    "daily_unit_minutes": 3,
+    "color": "#0D9488"
+  },
+  "files": {
+    "cau-hoi-trac-nghiem-mon-csdl_compress.pdf": {
+      "sha256": "f15bea44fb10d8a3639e4d4a521f59e3f0c19978673e96099dd1edcad9ed2d8a",
+      "artifact_file": "f15bea44fb10d8a3.json",
+      "source_type": "pdf",
+      "chunks_count": 115,
+      "items_count": 0,
+      "compiled_at": "2026-12-03T09:49:16.206Z"
+    },
+    "Cau-trắc-nghiệm-CSDL-356 cau.pdf": {
+      "sha256": "63fafb8f8bf683c26c59d2289abff30591fc34fac688a6c40aad0823b2159e85",
+      "artifact_file": "63fafb8f8bf683c2.json",
+      "source_type": "pdf",
+      "chunks_count": 160,
+      "items_count": 0,
+      "compiled_at": "2026-12-03T09:49:16.430Z"
+    },
+    "csdl-250-marked.items.json": {
+      "sha256": "172ff43d766dd47935554366ed480459c094db59367aa3c5d9e46287ed59736c",
+      "artifact_file": "172ff43d766dd479.json",
+      "source_type": "docx",
+      "chunks_count": 36,
+      "items_count": 178,
+      "compiled_at": "2026-12-03T09:49:16.443Z"
+    },
+    "csdl-250-resolved.items.json": {
+      "sha256": "6a97c5b57ed44616b1f31fabe89cfc322de18d76277285bd5309e66a69412300",
+      "artifact_file": "6a97c5b57ed44616.json",
+      "source_type": "docx",
+      "chunks_count": 15,
+      "items_count": 72,
+      "compiled_at": "2026-12-03T09:49:16.464Z"
+    },
+    "csdl-356-marked.items.json": {
+      "sha256": "58fd9d08cc102c70f02a7afc705872d1c426afbe9c690365fce6f67d1ecb4886",
+      "artifact_file": "58fd9d08cc102c70.json",
+      "source_type": "docx",
+      "chunks_count": 45,
+      "items_count": 336,
+      "compiled_at": "2026-12-03T09:49:16.473Z"
+    },
+    "csdl-356-resolved.items.json": {
+      "sha256": "cbb12d2422fca170e47203a4e85025eaf4e621ac3389f74f2582bca91d0814a4",
+      "artifact_file": "cbb12d2422fca170.json",
+      "source_type": "docx",
+      "chunks_count": 3,
+      "items_count": 19,
+      "compiled_at": "2026-12-03T09:49:16.480Z"
+    },
+    "csdl-lythuyet-1-p1.items.json": {
+      "sha256": "d62aae55e0edc507a811e65133427b333cb575fedc8ad893a5514b5a991fbbb8",
+      "artifact_file": "d62aae55e0edc507.json",
+      "source_type": "docx",
+      "chunks_count": 11,
+      "items_count": 45,
+      "compiled_at": "2026-12-03T09:49:16.484Z"
+    },
+    "csdl-lythuyet-1-p2.items.json": {
+      "sha256": "e0f3856cfddb316a18e5cb190689b2b78087c5b2548a5e43819e06d25cd569b8",
+      "artifact_file": "e0f3856cfddb316a.json",
+      "source_type": "docx",
+      "chunks_count": 8,
+      "items_count": 41,
+      "compiled_at": "2026-12-03T09:49:16.499Z"
+    },
+    "csdl-lythuyet-1-p3.items.json": {
+      "sha256": "9b81f8f7d783519de13cd82df408210e707e32a91de4bfbe36f98f65bd40e4b0",
+      "artifact_file": "9b81f8f7d783519d.json",
+      "source_type": "docx",
+      "chunks_count": 11,
+      "items_count": 43,
+      "compiled_at": "2026-12-03T09:49:16.505Z"
+    },
+    "csdl-lythuyet-2-p1.items.json": {
+      "sha256": "4a31fa0f6362af1b60b7e4c7d8ed6be0fb4711a8ad67d40b42fc0668287f873b",
+      "artifact_file": "4a31fa0f6362af1b.json",
+      "source_type": "docx",
+      "chunks_count": 7,
+      "items_count": 54,
+      "compiled_at": "2026-12-03T09:49:16.508Z"
+    },
+    "csdl-lythuyet-2-p2.items.json": {
+      "sha256": "4711ad7f33036052de2c54a119281615af38d8cebb9cb92c414a2550a3aa3176",
+      "artifact_file": "4711ad7f33036052.json",
+      "source_type": "docx",
+      "chunks_count": 8,
+      "items_count": 53,
+      "compiled_at": "2026-12-03T09:49:16.512Z"
+    }
+  },
+  "updated_at": "2026-12-03T09:49:16.513Z"
+}

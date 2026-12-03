@@ -39,3 +39,9 @@ desktop.ini
 .idea/
 *.swp
 *.swo
+
+# Local Materials Binary Sources (Compiled JSON cache is committed for zero-AI deploy)
+materials/*
+!materials/README.md
+!materials/.compiled/
+!materials/.compiled/**

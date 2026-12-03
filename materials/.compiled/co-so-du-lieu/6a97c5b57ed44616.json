@@ -1,0 +1,1646 @@
+{
+  "relative_path": "csdl-250-resolved.items.json",
+  "title": "csdl-250-resolved.items",
+  "source_type": "docx",
+  "content_hash": "6a97c5b57ed44616b1f31fabe89cfc322de18d76277285bd5309e66a69412300",
+  "total_pages": 1,
+  "raw_markdown": "<!-- PAGE:1 -->\n# Bộ câu hỏi biên soạn: csdl-250-resolved.items\n- [MCQ] Cho lược đồ CSDL: `NhanVien(MaNV, HoNV, TenNV, DiaChi, ThanhPho)`, `KhachHang(MaKH, TenKH, DiaChi, ThanhPho, SoDu, GioiHanTinDung)`, `HoaDon(MaHD, NgayLapHoaDon, MaKH, MaNV)`, `ChiTietHoaDon(MaHD, MaSP, SoLuong, GiaBan)`, `SanPham(MaSP, MoTa, NhomHang, KhoHang, GiaGoc)`. Liệt kê các sản phẩm có giá lớn hơn giá trung bình của các sản phẩm?\n- [MCQ] Cho mô hình thực thể kết hợp (Mô hình ER giữa Học Viên và Môn học với quan hệ nhiều-nhiều). Hãy chuyển từ mô hình ER sang lược đồ Cơ sở dữ liệu?\n- [MCQ] Các mối kết hợp có trong mô hình ER quản lý nhân viên - dự án (gồm thực thể NHÂN VIÊN, DỰ ÁN, PHÒNG BAN, LĨNH VỰC) là:\n- [MCQ] Cho bảng `NhanVien(MaNV, TenNV, Luong, NgayBatDauVaoLam)`. Tạo câu truy vấn SQL để tìm nhân viên có lương cao nhất.\n- [MCQ] Cho bảng `NhanVien(MaNV, TenNV, Luong, NgayBatDauVaoLam)`. Tạo câu truy vấn SQL để tìm tất cả các nhân viên bắt đầu vào làm việc trong năm 2005?\n- [MCQ] Cho bảng `NhanVien(MaNV, TenNV, Luong, NgayBatDauVaoLam)`. Tạo câu truy vấn SQL để tìm tất cả các nhân viên mà có ký tự đầu của tên là 'S'?\n- [MCQ] Cho 2 bảng: `PhongBan(MaPB, TenPB, TruongPhong, DonVi, ViTri)`, `NhanVien(MaNV, HoTen, MaPB, CongViec, NamSinh, Luong)`. Tạo truy vấn để liệt kê danh sách các phòng ban và họ tên trưởng phòng của phòng ban đó gồm `MaPB, MaNV, HoTen`.\n- [MCQ] Cho bảng `SanPham(MaSP, MoTa, NhomHang, KhoHang, GiaGoc, SoLuongTon)`. Liệt kê danh sách các sản phẩm chứa trong kho số 3 và có Số Lượng Tồn lớn hơn 30?\n- [MCQ] Cho CSDL: `SinhVien(MaSV, TenSV, DiaChi, MaKhoaHoc)`, `KetQua(MaSV, MaMH, Diem)`, `MonHoc(MaMH, TenMH)`. Câu truy vấn `SELECT TenMH, count(*) FROM MonHoc s, KetQua k WHERE s.MaMH=k.MaMH And Diem>40 And k.MaMH in (Select MaMH From KetQua Group by MaMH Having count(*)>5) GROUP BY TenMH` trả về gì?\n- [MCQ] Cho hai quan hệ $C(N, W)$ và $A(W, D)$ và hai truy vấn: $P$: `SELECT N FROM C, A WHERE C.W=A.W;` và $T$: `SELECT N FROM C WHERE W in (SELECT W From A);`. Phát biểu nào đúng?\n- [MCQ] Cho lược đồ `SinhVien(MaSV, ..., MaLop)`, `Lop(MaLop, TenLop, ...)`. Tạo query tính sĩ số thực trên từng lớp gồm `MaLop, TenLop, SiSo`?\n- [MCQ] Cho `SinhVien(MaSV, HoSV, TenSV, ...)` và `KetQua(MaSV, MaMH, LanThi, Diem)`. Liệt kê danh sách các sinh viên gồm `(MaSV, HoSV, TenSV)` đăng ký ít nhất là 3 môn học.\n- [MCQ] Cho `NhaCungCap(MaNCC, TenNCC, ThanhPho)`, `HangHoa(MaHang, TenHang, MauSac)`, `CungUng(MaNCC, MaHang, SoLuong)`. Liệt kê `MaHang, TenHang` và số nhà cung cấp đến từ Atlanta cung cấp sản phẩm có số lượng > 100?\n- [MCQ] Cho lược đồ quan hệ $Q(A,B,C,D)$ và tập phụ thuộc hàm $F=\\{AB\\to C, B\\to D, BC\\to A\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?\n- [MCQ] Cho lược đồ quan hệ $Q(A,B,C,D)$ và tập phụ thuộc hàm $F=\\{AB\\to C, D\\to B, C\\to ABD\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?\n- [MCQ] Cho lược đồ quan hệ $Q(A,B,C,D,E,G)$ và tập phụ thuộc hàm $F=\\{A\\to BC, C\\to DE, E\\to G\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?\n- [MCQ] Cho lược đồ quan hệ $Q(A,B,C,D,E,G,H)$ và tập phụ thuộc hàm $F=\\{A\\to BC, D\\to E, H\\to G\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?\n- [MCQ] Cho lược đồ quan hệ $Q(A,B,C,D,E,G,H)$ và tập phụ thuộc hàm $F=\\{C\\to AB, D\\to E, B\\to G\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?\n- [MCQ] Cho lược đồ quan hệ $Q(A,B,C,D,E,I)$ và tập phụ thuộc hàm $F=\\{ACD\\to EBI, CE\\to AD\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?\n- [MCQ] Cho lược đồ quan hệ $Q(C,S,Z)$ và tập phụ thuộc hàm $F=\\{CS\\to Z, Z\\to C\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?\n- [MCQ] Cho mô hình ER quản lý đăng ký môn học (sinh viên đăng ký nhiều môn, có thuộc tính ngày nhập học trên Học Viên). Chuyển sang lược đồ CSDL tương ứng?\n- [MCQ] Để tạo bảng CSDL ta sử dụng lệnh:\n- [MCQ] Giả sử bảng `Employee` có $n$ dòng dữ liệu ($n>1$). Kết quả truy vấn `SELECT e1.name, e2.name FROM employee e1, employee e2` có bao nhiêu dòng?\n- [MCQ] Hai thực thể kết hợp với nhau theo mối kết hợp 1-n (không phát sinh thuộc tính trong mối kết hợp) thì khi chuyển sang quan hệ số quan hệ sẽ là?\n- [MCQ] Hai thực thể kết hợp với nhau theo mối kết hợp n-n thì khi chuyển sang quan hệ số quan hệ sẽ là?\n- [MCQ] Chuyển mô hình thực thể kết hợp (Học Viên - Phiếu Ghi Danh có thuộc tính Ngày nhập học - Môn học) sang lược đồ Cơ sở dữ liệu?\n- [MCQ] Khi chuyển mô hình ERD quản lý nhân viên - dự án (NHÂN VIÊN, PHÒNG BAN, DỰ ÁN, LĨNH VỰC, với 2 mối kết hợp n-n) sang mô hình quan hệ thì số quan hệ là bao nhiêu?\n- [MCQ] Khi chuyển sang mô hình quan hệ mối kết hợp giữa NHÂN VIÊN và DỰ ÁN (tham gia n-n) thì sẽ có số quan hệ là?\n- [MCQ] Khi chuyển sang mô hình quan hệ toàn bộ mô hình ERD con gồm 3 thực thể và 1 mối kết hợp n-n ở trên thì số quan hệ là:\n- [MCQ] Ký tự nào sau đây được dùng để thay thế cho tất cả các cột trong mệnh đề SELECT?\n- [MCQ] Mệnh đề gì để giới hạn giá trị đã thống kê của một cột nào đó cho lớn hơn một giá trị cho trước?\n- [MCQ] Mệnh đề nào sau đây được dùng để đặt điều kiện chọn nhóm trong câu lệnh truy vấn dữ liệu?\n- [MCQ] Mệnh đề SELECT trong ngôn ngữ truy vấn dữ liệu SQL có tác dụng:\n- [MCQ] Mệnh đề WHERE trong ngôn ngữ truy vấn dữ liệu SQL có tác dụng:\n- [MCQ] Mô hình chuẩn để thiết kế hệ thống thông tin là mô hình nào sau đây?\n- [MCQ] Mối kết hợp \"Quản lý trực tiếp\" (nhân viên quản lý nhân viên) được gọi là:\n- [MCQ] Mối kết hợp \"Quản lý trực tiếp\" (một nhân viên quản lý nhiều nhân viên khác, mỗi nhân viên có tối đa một người quản lý) trong sơ đồ ER là mối kết hợp:\n- [MCQ] Mối kết hợp \"Quản lý\" (giữa Nhân viên và Phòng ban) trong sơ đồ ER là mối kết hợp:\n- [MCQ] Mối kết hợp \"Tham gia\" (giữa Nhân viên và Dự án) là mối kết hợp:\n- [MCQ] Mối kết hợp \"Thuộc\" (giữa Nhân viên và Phòng ban) là mối kết hợp:\n- [MCQ] Mối kết hợp giữa hai thực thể NHÂN VIÊN và LĨNH VỰC trong sơ đồ ER là mối kết hợp:\n- [MCQ] Mối kết hợp giữa SÁCH và TÁC GIẢ là mối kết hợp gì?\n- [MCQ] Một cột không là khóa chính trong lược đồ quan hệ này mà là khóa chính trong lược đồ quan hệ khác gọi là:\n- [MCQ] Một cột không phải là cột khóa nếu nó:\n- [MCQ] Một lược đồ quan hệ (đã đạt 1NF) có khóa là một thuộc tính đơn thì ít nhất là đạt chuẩn:\n- [MCQ] Một lược đồ quan hệ mà các thuộc tính đều mang giá trị đơn (nguyên tố) thì sẽ đạt chuẩn:\n- [MCQ] Một lược đồ quan hệ (đạt 1NF) mà các thuộc tính không khóa đều phụ thuộc đầy đủ vào khóa thì sẽ đạt chuẩn:\n- [MCQ] Một lược đồ quan hệ (đạt 2NF) mà các thuộc tính không khóa không phụ thuộc bắc cầu vào khóa thì sẽ đạt chuẩn:\n- [MCQ] Một số mô hình dữ liệu sử dụng cho hệ thống cơ sở dữ liệu là?\n- [MCQ] Một thuộc tính nguyên tố (prime attribute / thuộc tính khóa) theo ngân hàng câu hỏi này là thuộc tính mà:\n- [MCQ] Một truy vấn làm thay đổi dữ liệu là một truy vấn:\n- [MCQ] Nếu lược đồ $R(A,B,C)$ có phụ thuộc hàm $A\\to B$ và $B\\to C$. Thuộc tính nào mang ý nghĩa quyết định (khóa)?\n- [MCQ] Nếu một lược đồ quan hệ có 5 thuộc tính, khóa duy nhất của lược đồ gồm 3 thuộc tính. Khi đó ta sẽ có bao nhiêu siêu khóa?\n- [MCQ] Cho `SinhVien(MaSV, HoSV, TenSV, DiaChi, ThanhPho, MaVung)`. Liệt kê tất cả thông tin sinh viên có mã sinh viên từ 1100 đến 1200?\n- [MCQ] Sự thể hiện (bảng hai chiều) của lược đồ quan hệ Q tại thời điểm bất kỳ gọi là:\n- [MCQ] Tập tất cả các thuộc tính của đối tượng cùng với các mối liên hệ giữa chúng gọi là:\n- [MCQ] Trong câu lệnh truy vấn dữ liệu SQL, để đặt bí danh (alias) cho bảng, cột ta sử dụng từ khóa gì?\n- [MCQ] Xét lược đồ quan hệ $R = (I,A,N,G,X)$ với tập phụ thuộc hàm $F = \\{IA \\to NGX, I \\to X\\}$. Khóa của $R$ là:\n- [MCQ] Xét lược đồ quan hệ $R(A,B,C,D)$ với tập phụ thuộc hàm $F=\\{A\\to BC, B\\to D\\}$, khóa $K=\\{A\\}$. Dạng chuẩn cao nhất của $R$ là:\n- [MCQ] Xét lược đồ quan hệ $R(A,B,C,D)$ với tập phụ thuộc hàm $F=\\{A\\to BCD\\}$, khóa $K=\\{A\\}$. $R$ đạt ít nhất tới dạng chuẩn nào sau đây (theo đáp án trang 49)?\n- [MCQ] Xét quan hệ $R(A,B,C,D,E,F,H)$ với $F=\\{A\\to D, AE\\to H, DF\\to BC, E\\to C, H\\to E\\}$. Phân rã $R$ thành $(AD)$, $(EC)$, $(ABEFH)$. Phép phân rã đạt chuẩn nào?\n- [MCQ] Xét quan hệ `student(sno, sname, cname, cno)` có các khóa `(sno, cno)` và `(sname, cname)`. Xác định dạng chuẩn cao nhất của `student`?\n- [MCQ] Xét $R(A,B,C,D)$ có khóa chính là $A$, đạt 2NF nhưng không đạt 3NF. Phụ thuộc hàm nào sau đây là không đúng?\n- [MCQ] Xét $R(K,O,U,F,T)$ với tập phụ thuộc hàm $F=\\{K\\to FT, F\\to OU, KU\\to O\\}$. Xác định dạng chuẩn của $R$?\n- [MCQ] Cho `NhanVien(MaNV, HoTenNV, Luong, MaPB, MaTruongPhong, NgaySinh)` và tập phụ thuộc hàm $\\{MaNV \\to HoTenNV, Luong, MaPB, MaTruongPhong, NgaySinh; MaPB \\to MaTruongPhong\\}$. Xác định dạng chuẩn cao nhất của bảng nhân viên.\n- [MCQ] Cho lược đồ quan hệ $R(A,B,C,D)$ và tập phụ thuộc hàm $F=\\{AB\\to C, D\\to B, C\\to ABD\\}$. Xác định dạng chuẩn cao nhất của lược đồ quan hệ $R$.\n- [MCQ] Cho lược đồ quan hệ $R(A,B,C,D,E,H)$ và tập phụ thuộc hàm $F=\\{A\\to E, C\\to D, E\\to DH\\}$. Xác định dạng chuẩn cao nhất của lược đồ quan hệ $R$.\n- [MCQ] Cho lược đồ quan hệ $R(A,B,C,D,E,I)$ và tập phụ thuộc hàm $F=\\{ACD\\to EBI, CE\\to AD\\}$. Xác định dạng chuẩn cao nhất của lược đồ quan hệ $R$.\n- [MCQ] Cho lược đồ quan hệ $R(C,F,O,A,K)$ và tập phụ thuộc hàm $T=\\{C\\to AK, A\\to FO, CO\\to F\\}$. Xác định dạng chuẩn cao nhất của lược đồ quan hệ $R$.\n- [MCQ] Cho lược đồ quan hệ $R(G,M,V,N,H,P)$ và tập phụ thuộc hàm $F=\\{G\\to M, G\\to N, G\\to H, G\\to P, M\\to V, NHP\\to M\\}$. Xác định dạng chuẩn cao nhất của lược đồ quan hệ $R$.\n- [MCQ] Cho lược đồ quan hệ $R(N,G,P,M)$ và tập phụ thuộc hàm $F=\\{NGP\\to M, M\\to P\\}$. Xác định dạng chuẩn cao nhất của lược đồ quan hệ $R$.\n- [MCQ] Cho lược đồ quan hệ $R(S,G,F,Y,N)$ và tập phụ thuộc hàm $T=\\{S\\to G, G\\to F, GF\\to S, S\\to Y, S\\to N, N\\to S\\}$. Tập thuộc tính nào sau đây không phải là khóa?",
+  "chunks": [
+    {
+      "chunk_index": 0,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-250-resolved.items",
+      "content": "- [MCQ] Cho lược đồ CSDL: `NhanVien(MaNV, HoNV, TenNV, DiaChi, ThanhPho)`, `KhachHang(MaKH, TenKH, DiaChi, ThanhPho, SoDu, GioiHanTinDung)`, `HoaDon(MaHD, NgayLapHoaDon, MaKH, MaNV)`, `ChiTietHoaDon(MaHD, MaSP, SoLuong, GiaBan)`, `SanPham(MaSP, MoTa, NhomHang, KhoHang, GiaGoc)`. Liệt kê các sản phẩm có giá lớn hơn giá trung bình của các sản phẩm?\n- [MCQ] Cho mô hình thực thể kết hợp (Mô hình ER giữa Học Viên và Môn học với quan hệ nhiều-nhiều). Hãy chuyển từ mô hình ER sang lược đồ Cơ sở dữ liệu?\n- [MCQ] Các mối kết hợp có trong mô hình ER quản lý nhân viên - dự án (gồm thực thể NHÂN VIÊN, DỰ ÁN, PHÒNG BAN, LĨNH VỰC) là:\n- [MCQ] Cho bảng `NhanVien(MaNV, TenNV, Luong, NgayBatDauVaoLam)`. Tạo câu truy vấn SQL để tìm nhân viên có lương cao nhất.",
+      "token_count": 188,
+      "embedding": null
+    },
+    {
+      "chunk_index": 1,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-250-resolved.items",
+      "content": "TenNV, Luong, NgayBatDauVaoLam)`. Tạo câu truy vấn SQL để tìm nhân viên có lương cao nhất.\n- [MCQ] Cho bảng `NhanVien(MaNV, TenNV, Luong, NgayBatDauVaoLam)`. Tạo câu truy vấn SQL để tìm tất cả các nhân viên bắt đầu vào làm việc trong năm 2005?\n- [MCQ] Cho bảng `NhanVien(MaNV, TenNV, Luong, NgayBatDauVaoLam)`. Tạo câu truy vấn SQL để tìm tất cả các nhân viên mà có ký tự đầu của tên là 'S'?\n- [MCQ] Cho 2 bảng: `PhongBan(MaPB, TenPB, TruongPhong, DonVi, ViTri)`, `NhanVien(MaNV, HoTen, MaPB, CongViec, NamSinh, Luong)`. Tạo truy vấn để liệt kê danh sách các phòng ban và họ tên trưởng phòng của phòng ban đó gồm `MaPB, MaNV, HoTen`.\n- [MCQ] Cho bảng `SanPham(MaSP, MoTa, NhomHang, KhoHang, GiaGoc, SoLuongTon)`. Liệt kê danh sách các sản phẩm chứa trong kho số 3 và có Số Lượng Tồn lớn hơn 30?",
+      "token_count": 199,
+      "embedding": null
+    },
+    {
+      "chunk_index": 2,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-250-resolved.items",
+      "content": "SoLuongTon)`. Liệt kê danh sách các sản phẩm chứa trong kho số 3 và có Số Lượng Tồn lớn hơn 30?\n- [MCQ] Cho CSDL: `SinhVien(MaSV, TenSV, DiaChi, MaKhoaHoc)`, `KetQua(MaSV, MaMH, Diem)`, `MonHoc(MaMH, TenMH)`. Câu truy vấn `SELECT TenMH, count(*) FROM MonHoc s, KetQua k WHERE s.MaMH=k.MaMH And Diem>40 And k.MaMH in (Select MaMH From KetQua Group by MaMH Having count(*)>5) GROUP BY TenMH` trả về gì?\n- [MCQ] Cho hai quan hệ $C(N, W)$ và $A(W, D)$ và hai truy vấn: $P$: `SELECT N FROM C, A WHERE C.W=A.W;` và $T$: `SELECT N FROM C WHERE W in (SELECT W From A);`. Phát biểu nào đúng?\n- [MCQ] Cho lược đồ `SinhVien(MaSV, ..., MaLop)`, `Lop(MaLop, TenLop, ...)`. Tạo query tính sĩ số thực trên từng lớp gồm `MaLop, TenLop, SiSo`?",
+      "token_count": 182,
+      "embedding": null
+    },
+    {
+      "chunk_index": 3,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-250-resolved.items",
+      "content": "`Lop(MaLop, TenLop, ...)`. Tạo query tính sĩ số thực trên từng lớp gồm `MaLop, TenLop, SiSo`?\n- [MCQ] Cho `SinhVien(MaSV, HoSV, TenSV, ...)` và `KetQua(MaSV, MaMH, LanThi, Diem)`. Liệt kê danh sách các sinh viên gồm `(MaSV, HoSV, TenSV)` đăng ký ít nhất là 3 môn học.\n- [MCQ] Cho `NhaCungCap(MaNCC, TenNCC, ThanhPho)`, `HangHoa(MaHang, TenHang, MauSac)`, `CungUng(MaNCC, MaHang, SoLuong)`. Liệt kê `MaHang, TenHang` và số nhà cung cấp đến từ Atlanta cung cấp sản phẩm có số lượng > 100?\n- [MCQ] Cho lược đồ quan hệ $Q(A,B,C,D)$ và tập phụ thuộc hàm $F=\\{AB\\to C, B\\to D, BC\\to A\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?\n- [MCQ] Cho lược đồ quan hệ $Q(A,B,C,D)$ và tập phụ thuộc hàm $F=\\{AB\\to C, D\\to B, C\\to ABD\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?",
+      "token_count": 189,
+      "embedding": null
+    },
+    {
+      "chunk_index": 4,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-250-resolved.items",
+      "content": "và tập phụ thuộc hàm $F=\\{AB\\to C, D\\to B, C\\to ABD\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?\n- [MCQ] Cho lược đồ quan hệ $Q(A,B,C,D,E,G)$ và tập phụ thuộc hàm $F=\\{A\\to BC, C\\to DE, E\\to G\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?\n- [MCQ] Cho lược đồ quan hệ $Q(A,B,C,D,E,G,H)$ và tập phụ thuộc hàm $F=\\{A\\to BC, D\\to E, H\\to G\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?\n- [MCQ] Cho lược đồ quan hệ $Q(A,B,C,D,E,G,H)$ và tập phụ thuộc hàm $F=\\{C\\to AB, D\\to E, B\\to G\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?\n- [MCQ] Cho lược đồ quan hệ $Q(A,B,C,D,E,I)$ và tập phụ thuộc hàm $F=\\{ACD\\to EBI, CE\\to AD\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?\n- [MCQ] Cho lược đồ quan hệ $Q(C,S,Z)$ và tập phụ thuộc hàm $F=\\{CS\\to Z, Z\\to C\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?",
+      "token_count": 190,
+      "embedding": null
+    },
+    {
+      "chunk_index": 5,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-250-resolved.items",
+      "content": "hệ $Q(C,S,Z)$ và tập phụ thuộc hàm $F=\\{CS\\to Z, Z\\to C\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?\n- [MCQ] Cho mô hình ER quản lý đăng ký môn học (sinh viên đăng ký nhiều môn, có thuộc tính ngày nhập học trên Học Viên). Chuyển sang lược đồ CSDL tương ứng?\n- [MCQ] Để tạo bảng CSDL ta sử dụng lệnh:\n- [MCQ] Giả sử bảng `Employee` có $n$ dòng dữ liệu ($n>1$). Kết quả truy vấn `SELECT e1.name, e2.name FROM employee e1, employee e2` có bao nhiêu dòng?\n- [MCQ] Hai thực thể kết hợp với nhau theo mối kết hợp 1-n (không phát sinh thuộc tính trong mối kết hợp) thì khi chuyển sang quan hệ số quan hệ sẽ là?\n- [MCQ] Hai thực thể kết hợp với nhau theo mối kết hợp n-n thì khi chuyển sang quan hệ số quan hệ sẽ là?",
+      "token_count": 176,
+      "embedding": null
+    },
+    {
+      "chunk_index": 6,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-250-resolved.items",
+      "content": "Hai thực thể kết hợp với nhau theo mối kết hợp n-n thì khi chuyển sang quan hệ số quan hệ sẽ là?\n- [MCQ] Chuyển mô hình thực thể kết hợp (Học Viên - Phiếu Ghi Danh có thuộc tính Ngày nhập học - Môn học) sang lược đồ Cơ sở dữ liệu?\n- [MCQ] Khi chuyển mô hình ERD quản lý nhân viên - dự án (NHÂN VIÊN, PHÒNG BAN, DỰ ÁN, LĨNH VỰC, với 2 mối kết hợp n-n) sang mô hình quan hệ thì số quan hệ là bao nhiêu?\n- [MCQ] Khi chuyển sang mô hình quan hệ mối kết hợp giữa NHÂN VIÊN và DỰ ÁN (tham gia n-n) thì sẽ có số quan hệ là?\n- [MCQ] Khi chuyển sang mô hình quan hệ toàn bộ mô hình ERD con gồm 3 thực thể và 1 mối kết hợp n-n ở trên thì số quan hệ là:\n- [MCQ] Ký tự nào sau đây được dùng để thay thế cho tất cả các cột trong mệnh đề SELECT?",
+      "token_count": 183,
+      "embedding": null
+    },
+    {
+      "chunk_index": 7,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-250-resolved.items",
+      "content": "hệ là:\n- [MCQ] Ký tự nào sau đây được dùng để thay thế cho tất cả các cột trong mệnh đề SELECT?\n- [MCQ] Mệnh đề gì để giới hạn giá trị đã thống kê của một cột nào đó cho lớn hơn một giá trị cho trước?\n- [MCQ] Mệnh đề nào sau đây được dùng để đặt điều kiện chọn nhóm trong câu lệnh truy vấn dữ liệu?\n- [MCQ] Mệnh đề SELECT trong ngôn ngữ truy vấn dữ liệu SQL có tác dụng:\n- [MCQ] Mệnh đề WHERE trong ngôn ngữ truy vấn dữ liệu SQL có tác dụng:\n- [MCQ] Mô hình chuẩn để thiết kế hệ thống thông tin là mô hình nào sau đây?\n- [MCQ] Mối kết hợp \"Quản lý trực tiếp\" (nhân viên quản lý nhân viên) được gọi là:\n- [MCQ] Mối kết hợp \"Quản lý trực tiếp\" (một nhân viên quản lý nhiều nhân viên khác, mỗi nhân viên có tối đa một người quản lý) trong sơ đồ ER là mối kết hợp:",
+      "token_count": 190,
+      "embedding": null
+    },
+    {
+      "chunk_index": 8,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-250-resolved.items",
+      "content": "lý nhiều nhân viên khác, mỗi nhân viên có tối đa một người quản lý) trong sơ đồ ER là mối kết hợp:\n- [MCQ] Mối kết hợp \"Quản lý\" (giữa Nhân viên và Phòng ban) trong sơ đồ ER là mối kết hợp:\n- [MCQ] Mối kết hợp \"Tham gia\" (giữa Nhân viên và Dự án) là mối kết hợp:\n- [MCQ] Mối kết hợp \"Thuộc\" (giữa Nhân viên và Phòng ban) là mối kết hợp:\n- [MCQ] Mối kết hợp giữa hai thực thể NHÂN VIÊN và LĨNH VỰC trong sơ đồ ER là mối kết hợp:\n- [MCQ] Mối kết hợp giữa SÁCH và TÁC GIẢ là mối kết hợp gì?\n- [MCQ] Một cột không là khóa chính trong lược đồ quan hệ này mà là khóa chính trong lược đồ quan hệ khác gọi là:\n- [MCQ] Một cột không phải là cột khóa nếu nó:\n- [MCQ] Một lược đồ quan hệ (đã đạt 1NF) có khóa là một thuộc tính đơn thì ít nhất là đạt chuẩn:",
+      "token_count": 187,
+      "embedding": null
+    },
+    {
+      "chunk_index": 9,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-250-resolved.items",
+      "content": "[MCQ] Một lược đồ quan hệ (đã đạt 1NF) có khóa là một thuộc tính đơn thì ít nhất là đạt chuẩn:\n- [MCQ] Một lược đồ quan hệ mà các thuộc tính đều mang giá trị đơn (nguyên tố) thì sẽ đạt chuẩn:\n- [MCQ] Một lược đồ quan hệ (đạt 1NF) mà các thuộc tính không khóa đều phụ thuộc đầy đủ vào khóa thì sẽ đạt chuẩn:\n- [MCQ] Một lược đồ quan hệ (đạt 2NF) mà các thuộc tính không khóa không phụ thuộc bắc cầu vào khóa thì sẽ đạt chuẩn:\n- [MCQ] Một số mô hình dữ liệu sử dụng cho hệ thống cơ sở dữ liệu là?\n- [MCQ] Một thuộc tính nguyên tố (prime attribute / thuộc tính khóa) theo ngân hàng câu hỏi này là thuộc tính mà:\n- [MCQ] Một truy vấn làm thay đổi dữ liệu là một truy vấn:\n- [MCQ] Nếu lược đồ $R(A,B,C)$ có phụ thuộc hàm $A\\to B$ và $B\\to C$. Thuộc tính nào mang ý nghĩa quyết định (khóa)?",
+      "token_count": 196,
+      "embedding": null
+    },
+    {
+      "chunk_index": 10,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-250-resolved.items",
+      "content": "đồ $R(A,B,C)$ có phụ thuộc hàm $A\\to B$ và $B\\to C$. Thuộc tính nào mang ý nghĩa quyết định (khóa)?\n- [MCQ] Nếu một lược đồ quan hệ có 5 thuộc tính, khóa duy nhất của lược đồ gồm 3 thuộc tính. Khi đó ta sẽ có bao nhiêu siêu khóa?\n- [MCQ] Cho `SinhVien(MaSV, HoSV, TenSV, DiaChi, ThanhPho, MaVung)`. Liệt kê tất cả thông tin sinh viên có mã sinh viên từ 1100 đến 1200?\n- [MCQ] Sự thể hiện (bảng hai chiều) của lược đồ quan hệ Q tại thời điểm bất kỳ gọi là:\n- [MCQ] Tập tất cả các thuộc tính của đối tượng cùng với các mối liên hệ giữa chúng gọi là:\n- [MCQ] Trong câu lệnh truy vấn dữ liệu SQL, để đặt bí danh (alias) cho bảng, cột ta sử dụng từ khóa gì?\n- [MCQ] Xét lược đồ quan hệ $R = (I,A,N,G,X)$ với tập phụ thuộc hàm $F = \\{IA \\to NGX, I \\to X\\}$. Khóa của $R$ là:",
+      "token_count": 192,
+      "embedding": null
+    },
+    {
+      "chunk_index": 11,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-250-resolved.items",
+      "content": "đồ quan hệ $R = (I,A,N,G,X)$ với tập phụ thuộc hàm $F = \\{IA \\to NGX, I \\to X\\}$. Khóa của $R$ là:\n- [MCQ] Xét lược đồ quan hệ $R(A,B,C,D)$ với tập phụ thuộc hàm $F=\\{A\\to BC, B\\to D\\}$, khóa $K=\\{A\\}$. Dạng chuẩn cao nhất của $R$ là:\n- [MCQ] Xét lược đồ quan hệ $R(A,B,C,D)$ với tập phụ thuộc hàm $F=\\{A\\to BCD\\}$, khóa $K=\\{A\\}$. $R$ đạt ít nhất tới dạng chuẩn nào sau đây (theo đáp án trang 49)?\n- [MCQ] Xét quan hệ $R(A,B,C,D,E,F,H)$ với $F=\\{A\\to D, AE\\to H, DF\\to BC, E\\to C, H\\to E\\}$. Phân rã $R$ thành $(AD)$, $(EC)$, $(ABEFH)$. Phép phân rã đạt chuẩn nào?\n- [MCQ] Xét quan hệ `student(sno, sname, cname, cno)` có các khóa `(sno, cno)` và `(sname, cname)`. Xác định dạng chuẩn cao nhất của `student`?",
+      "token_count": 178,
+      "embedding": null
+    },
+    {
+      "chunk_index": 12,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-250-resolved.items",
+      "content": "cno)` có các khóa `(sno, cno)` và `(sname, cname)`. Xác định dạng chuẩn cao nhất của `student`?\n- [MCQ] Xét $R(A,B,C,D)$ có khóa chính là $A$, đạt 2NF nhưng không đạt 3NF. Phụ thuộc hàm nào sau đây là không đúng?\n- [MCQ] Xét $R(K,O,U,F,T)$ với tập phụ thuộc hàm $F=\\{K\\to FT, F\\to OU, KU\\to O\\}$. Xác định dạng chuẩn của $R$?\n- [MCQ] Cho `NhanVien(MaNV, HoTenNV, Luong, MaPB, MaTruongPhong, NgaySinh)` và tập phụ thuộc hàm $\\{MaNV \\to HoTenNV, Luong, MaPB, MaTruongPhong, NgaySinh; MaPB \\to MaTruongPhong\\}$. Xác định dạng chuẩn cao nhất của bảng nhân viên.\n- [MCQ] Cho lược đồ quan hệ $R(A,B,C,D)$ và tập phụ thuộc hàm $F=\\{AB\\to C, D\\to B, C\\to ABD\\}$. Xác định dạng chuẩn cao nhất của lược đồ quan hệ $R$.",
+      "token_count": 177,
+      "embedding": null
+    },
+    {
+      "chunk_index": 13,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-250-resolved.items",
+      "content": "thuộc hàm $F=\\{AB\\to C, D\\to B, C\\to ABD\\}$. Xác định dạng chuẩn cao nhất của lược đồ quan hệ $R$.\n- [MCQ] Cho lược đồ quan hệ $R(A,B,C,D,E,H)$ và tập phụ thuộc hàm $F=\\{A\\to E, C\\to D, E\\to DH\\}$. Xác định dạng chuẩn cao nhất của lược đồ quan hệ $R$.\n- [MCQ] Cho lược đồ quan hệ $R(A,B,C,D,E,I)$ và tập phụ thuộc hàm $F=\\{ACD\\to EBI, CE\\to AD\\}$. Xác định dạng chuẩn cao nhất của lược đồ quan hệ $R$.\n- [MCQ] Cho lược đồ quan hệ $R(C,F,O,A,K)$ và tập phụ thuộc hàm $T=\\{C\\to AK, A\\to FO, CO\\to F\\}$. Xác định dạng chuẩn cao nhất của lược đồ quan hệ $R$.\n- [MCQ] Cho lược đồ quan hệ $R(G,M,V,N,H,P)$ và tập phụ thuộc hàm $F=\\{G\\to M, G\\to N, G\\to H, G\\to P, M\\to V, NHP\\to M\\}$. Xác định dạng chuẩn cao nhất của lược đồ quan hệ $R$.",
+      "token_count": 183,
+      "embedding": null
+    },
+    {
+      "chunk_index": 14,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-250-resolved.items",
+      "content": "G\\to N, G\\to H, G\\to P, M\\to V, NHP\\to M\\}$. Xác định dạng chuẩn cao nhất của lược đồ quan hệ $R$.\n- [MCQ] Cho lược đồ quan hệ $R(N,G,P,M)$ và tập phụ thuộc hàm $F=\\{NGP\\to M, M\\to P\\}$. Xác định dạng chuẩn cao nhất của lược đồ quan hệ $R$.\n- [MCQ] Cho lược đồ quan hệ $R(S,G,F,Y,N)$ và tập phụ thuộc hàm $T=\\{S\\to G, G\\to F, GF\\to S, S\\to Y, S\\to N, N\\to S\\}$. Tập thuộc tính nào sau đây không phải là khóa?",
+      "token_count": 102,
+      "embedding": null
+    }
+  ],
+  "items": [
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:0",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "question_markdown": "Cho lược đồ CSDL: `NhanVien(MaNV, HoNV, TenNV, DiaChi, ThanhPho)`, `KhachHang(MaKH, TenKH, DiaChi, ThanhPho, SoDu, GioiHanTinDung)`, `HoaDon(MaHD, NgayLapHoaDon, MaKH, MaNV)`, `ChiTietHoaDon(MaHD, MaSP, SoLuong, GiaBan)`, `SanPham(MaSP, MoTa, NhomHang, KhoHang, GiaGoc)`. Liệt kê các sản phẩm có giá lớn hơn giá trung bình của các sản phẩm?",
+        "options": [
+          "Select * From SanPham Where GiaGoc>(Select Avg(GiaGoc) From SanPham)",
+          "Select * From SanPham Where GiaGoc>(Select Avg(GiaGoc) From SanPham Group by MaSP)",
+          "Select * From SanPham Where GiaGoc> Avg(GiaGoc)",
+          "Select * From SanPham Group by MaSP Having GiaGoc> Avg(GiaGoc)"
+        ],
+        "correct_answer": 0,
+        "explanation": "Cần dùng truy vấn con `(Select Avg(GiaGoc) From SanPham)` tính trung bình toàn bảng, không nhóm theo MaSP.",
+        "source_page": 1
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:1",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 2,
+      "content_json": {
+        "question_markdown": "Cho mô hình thực thể kết hợp (Mô hình ER giữa Học Viên và Môn học với quan hệ nhiều-nhiều). Hãy chuyển từ mô hình ER sang lược đồ Cơ sở dữ liệu?",
+        "options": [
+          "Học Viên(Mã học viên, tên học viên, địa chỉ, ngày sinh, số điện thoại, ngày nhập học, mã môn học); Môn học(Mã môn học, tên môn học, thời lượng) — Khóa chính là Mã học viên và Mã môn học",
+          "Học Viên(Mã học viên, tên học viên, địa chỉ, ngày sinh, số điện thoại, ngày nhập học, Mã môn học); Môn học(Mã môn học, tên môn học, thời lượng, Mã học viên)",
+          "Học Viên(Mã học viên, tên học viên, địa chỉ, ngày sinh, số điện thoại); Môn học(Mã môn học, tên môn học, thời lượng); Học Viên Mon Hoc(Mã học viên, Mã môn học)",
+          "Học Viên(Mã học viên, tên học viên, địa chỉ, ngày sinh, số điện thoại); Môn học(Mã môn học, tên môn học, thời lượng, Mã học viên)"
+        ],
+        "correct_answer": 2,
+        "explanation": "Quan hệ nhiều-nhiều giữa Học Viên và Môn học khi chuyển sang lược đồ quan hệ phải tách thành bảng trung gian `Học Viên Mon Hoc(Mã học viên, Mã môn học)` (xác nhận chữ đỏ trang 2).",
+        "source_page": 2
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:2",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 3,
+      "content_json": {
+        "question_markdown": "Các mối kết hợp có trong mô hình ER quản lý nhân viên - dự án (gồm thực thể NHÂN VIÊN, DỰ ÁN, PHÒNG BAN, LĨNH VỰC) là:",
+        "options": [
+          "NHÂN VIÊN, QUẢN LÝ TRỰC TIẾP, QUẢN LÝ, THAM GIA, THUỘC",
+          "NHÂN VIÊN, LĨNH VỰC, QUẢN LÝ, THAM GIA, THUỘC",
+          "QUẢN LÝ, QUẢN LÝ TRỰC TIẾP, THAM GIA, THUỘC",
+          "Tất cả đều sai"
+        ],
+        "correct_answer": 2,
+        "explanation": "NHÂN VIÊN và LĨNH VỰC là tập thực thể; 4 mối kết hợp là QUẢN LÝ, QUẢN LÝ TRỰC TIẾP, THAM GIA, THUỘC.",
+        "source_page": 3
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:3",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 6,
+      "content_json": {
+        "question_markdown": "Cho bảng `NhanVien(MaNV, TenNV, Luong, NgayBatDauVaoLam)`. Tạo câu truy vấn SQL để tìm nhân viên có lương cao nhất.",
+        "options": [
+          "SELECT * FROM NhanVien ORDER BY Luong DESC;",
+          "SELECT top 1 * FROM NhanVien ORDER BY Luong;",
+          "SELECT top 1 * FROM NhanVien ORDER BY Luong DESC;",
+          "SELECT top 1 * FROM NhanVien;"
+        ],
+        "correct_answer": 2,
+        "explanation": "Sắp xếp giảm dần theo `Luong DESC` và lấy `top 1` để được nhân viên có lương cao nhất.",
+        "source_page": 6
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:4",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 7,
+      "content_json": {
+        "question_markdown": "Cho bảng `NhanVien(MaNV, TenNV, Luong, NgayBatDauVaoLam)`. Tạo câu truy vấn SQL để tìm tất cả các nhân viên bắt đầu vào làm việc trong năm 2005?",
+        "options": [
+          "SELECT * FROM NhanVien WHERE NgayBatDauVaoLam=2005;",
+          "SELECT * FROM NhanVien WHERE NgayBatDauVaoLam>='01/01/2005';",
+          "SELECT * FROM NhanVien WHERE year(NgayBatDauVaoLam)=2005;",
+          "SELECT * FROM NhanVien WHERE NgayBatDauVaoLam<'01/01/2006';"
+        ],
+        "correct_answer": 2,
+        "explanation": "Dùng hàm `year(NgayBatDauVaoLam)=2005` để lọc chính xác năm vào làm là 2005.",
+        "source_page": 7
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:5",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 7,
+      "content_json": {
+        "question_markdown": "Cho bảng `NhanVien(MaNV, TenNV, Luong, NgayBatDauVaoLam)`. Tạo câu truy vấn SQL để tìm tất cả các nhân viên mà có ký tự đầu của tên là 'S'?",
+        "options": [
+          "SELECT * FROM NhanVien WHERE TenNV IN ['S'];",
+          "SELECT * FROM NhanVien WHERE TenNV LIKE 'S%';",
+          "SELECT * FROM TenNV WHERE NhanVien LIKE 'S*';",
+          "SELECT EmpNo FROM NhanVien WHERE TenNV LIKE 'S';"
+        ],
+        "correct_answer": 1,
+        "explanation": "Trong SQL chuẩn dùng toán tử `LIKE 'S%'` để khớp chuỗi bắt đầu bằng ký tự S.",
+        "source_page": 7
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:6",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 7,
+      "content_json": {
+        "question_markdown": "Cho 2 bảng: `PhongBan(MaPB, TenPB, TruongPhong, DonVi, ViTri)`, `NhanVien(MaNV, HoTen, MaPB, CongViec, NamSinh, Luong)`. Tạo truy vấn để liệt kê danh sách các phòng ban và họ tên trưởng phòng của phòng ban đó gồm `MaPB, MaNV, HoTen`.",
+        "options": [
+          "Select n.MaPB, MaNV, Tennv From nhanvien n, phongban p Where n.manv=p.truongphong",
+          "Select n.MaPB, MaNV, Tennv From nhanvien n, phongban p Where n.mapb=p.mapb",
+          "Select n.MaPB, MaNV, Tennv From nhanvien n, phongban p Where n.mapb=p.mapb Group by n.MaPB, MaNV, Tennv",
+          "Select n.MaPB, MaNV, Tennv From nhanvien n, phongban p Where n.mapb=p.mapb Order by n.MaPB"
+        ],
+        "correct_answer": 0,
+        "explanation": "Điều kiện kết nối để lấy trưởng phòng là `n.manv = p.truongphong`.",
+        "source_page": 7
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:7",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 8,
+      "content_json": {
+        "question_markdown": "Cho bảng `SanPham(MaSP, MoTa, NhomHang, KhoHang, GiaGoc, SoLuongTon)`. Liệt kê danh sách các sản phẩm chứa trong kho số 3 và có Số Lượng Tồn lớn hơn 30?",
+        "options": [
+          "Select * From SanPham",
+          "Select * From SanPham Where KhoHang=3 and SoLuongTon>30",
+          "Select * From SanPham Where KhoHang=3 or SoLuongTon>30",
+          "Select sum(MaSP) as SLTon From SanPham Where KhoHang=3 Group by MaSP Having SLTon>30"
+        ],
+        "correct_answer": 1,
+        "explanation": "Hai điều kiện phải thỏa mãn đồng thời nên dùng toán tử `AND`: `KhoHang=3 and SoLuongTon>30`.",
+        "source_page": 8
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:8",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 16,
+      "content_json": {
+        "question_markdown": "Cho CSDL: `SinhVien(MaSV, TenSV, DiaChi, MaKhoaHoc)`, `KetQua(MaSV, MaMH, Diem)`, `MonHoc(MaMH, TenMH)`. Câu truy vấn `SELECT TenMH, count(*) FROM MonHoc s, KetQua k WHERE s.MaMH=k.MaMH And Diem>40 And k.MaMH in (Select MaMH From KetQua Group by MaMH Having count(*)>5) GROUP BY TenMH` trả về gì?",
+        "options": [
+          "Danh sách các tên môn học có trên 5 sinh viên học.",
+          "Trả về tên môn học và số sinh viên tham gia học. Mỗi môn học có nhiều hơn 5 sinh viên học và có điểm lớn hơn 40.",
+          "Câu truy vấn trên bị lỗi.",
+          "Danh sách các tên môn học có trên 5 sinh viên học mà có điểm lớn hơn 40."
+        ],
+        "correct_answer": 1,
+        "explanation": "Truy vấn trả về tên môn học và số lượng (`count(*)`) tương ứng các bản ghi có `Diem>40` của môn có tổng trên 5 sinh viên học.",
+        "source_page": 16
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:9",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 16,
+      "content_json": {
+        "question_markdown": "Cho hai quan hệ $C(N, W)$ và $A(W, D)$ và hai truy vấn: $P$: `SELECT N FROM C, A WHERE C.W=A.W;` và $T$: `SELECT N FROM C WHERE W in (SELECT W From A);`. Phát biểu nào đúng?",
+        "options": [
+          "P và T trả về kết quả như nhau.",
+          "P và T trả về kết quả khác nhau",
+          "Kết quả của P luôn luôn chứa kết quả của T.",
+          "Kết quả của T luôn luôn chứa kết quả của P."
+        ],
+        "correct_answer": 2,
+        "explanation": "Nếu A có giá trị W lặp lại, phép kết ở P tạo thêm bản sao còn T dùng `IN` chỉ lọc mỗi bộ trong C tối đa 1 lần; do đó tập kết quả của P luôn chứa T.",
+        "source_page": 16
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:10",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 18,
+      "content_json": {
+        "question_markdown": "Cho lược đồ `SinhVien(MaSV, ..., MaLop)`, `Lop(MaLop, TenLop, ...)`. Tạo query tính sĩ số thực trên từng lớp gồm `MaLop, TenLop, SiSo`?",
+        "options": [
+          "Select S.Malop, TenLop, SiSo=Sum(MaSV) From Lop L, SinhVien S Group by S.Malop, TenLop",
+          "Select S.Malop, TenLop, SiSo=Sum(MaSV) From Lop L, SinhVien S Where L.Malop=S.MaLop Group by S.Malop, TenLop",
+          "Select S.Malop, TenLop, SiSo=Count(MaSV) From Lop L, SinhVien S Where L.Malop=S.MaLop Group by S.Malop, TenLop",
+          "Select S.Malop, TenLop, SiSo=Count(SinhVien) From Lop L, SinhVien S Where L.Malop=S.MaLop Group by S.Malop, TenLop"
+        ],
+        "correct_answer": 2,
+        "explanation": "Đếm sĩ số phải dùng hàm `Count(MaSV)` kết nối `L.Malop = S.MaLop` và nhóm theo `S.Malop, TenLop`.",
+        "source_page": 18
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:11",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 18,
+      "content_json": {
+        "question_markdown": "Cho `SinhVien(MaSV, HoSV, TenSV, ...)` và `KetQua(MaSV, MaMH, LanThi, Diem)`. Liệt kê danh sách các sinh viên gồm `(MaSV, HoSV, TenSV)` đăng ký ít nhất là 3 môn học.",
+        "options": [
+          "Select K.MaSV, HoSV, TenSV From SinhVien S, KetQua K Where S.MASV=K.MASV And count(MaMH)>=3",
+          "Select K.MaSV, HoSV, TenSV From SinhVien S, KetQua K Where S.MaSV=K.MaSV Having count(MaMH)>=3",
+          "Select K.MaSV, HoSV, TenSV From SinhVien S, KetQua K Where S.MaSV=K.MaSV Group by K.MaSV, HoSV, TenSV Having count(MaMH)>=3",
+          "Select K.MaSV, HoSV, TenSV From SinhVien S, KetQua K Where S.MASV=K.MASV And count(MaMH)>=3 Group by K.MaSV, HoSV, TenSV"
+        ],
+        "correct_answer": 2,
+        "explanation": "Điều kiện trên hàm tổng hợp `count(MaMH)>=3` phải đặt sau `GROUP BY ... HAVING`.",
+        "source_page": 18
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:12",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 20,
+      "content_json": {
+        "question_markdown": "Cho `NhaCungCap(MaNCC, TenNCC, ThanhPho)`, `HangHoa(MaHang, TenHang, MauSac)`, `CungUng(MaNCC, MaHang, SoLuong)`. Liệt kê `MaHang, TenHang` và số nhà cung cấp đến từ Atlanta cung cấp sản phẩm có số lượng > 100?",
+        "options": [
+          "Select Y.MaHang, Y.TenHang, Count(*) From NhaCungCap X, HangHoa Y, CungUng Z Where X.MaNCC = Z.MaNCC and Z.MaHang = Y.MaHang and X.ThanhPho= 'Atlanta' and Z.SoLuong > 100;",
+          "Select Y.MaHang, Y.TenHang, Count(*) From NhaCungCap X, HangHoa Y, CungUng Z Where X.MaNCC = Z.MaNCC and Z.MaHang = Y.MaHang and X.ThanhPho= 'Atlanta' Group by Y.MaHang, Y.TenHang Having Count(*) > 100 Order by Y.MaHang ;",
+          "Select Y.MaHang, Y.TenHang, Count(*) From NhaCungCap X, HangHoa Y, CungUng Z Where X.MaNCC = Z.MaNCC and Z.MaHang = Y.MaHang and X.ThanhPho= 'Atlanta' and Z.SoLuong > 100 Group by Y.MaHang, Y.TenHang Order by Y.MaHang ;",
+          "Select Y.MaHang, Y.TenHang, Count(*) From NhaCungCap X, HangHoa Y, CungUng Z Where X.MaNCC = Z.MaNCC and Z.MaHang = Y.MaHang and X.ThanhPho= 'Atlanta' and Z.SoLuong > 100 Order by Y.MaHang ;"
+        ],
+        "correct_answer": 2,
+        "explanation": "Cần lọc `X.ThanhPho='Atlanta' and Z.SoLuong > 100` ở `WHERE`, sau đó `GROUP BY Y.MaHang, Y.TenHang` để dùng `Count(*)`.",
+        "source_page": 20
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:13",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 21,
+      "content_json": {
+        "question_markdown": "Cho lược đồ quan hệ $Q(A,B,C,D)$ và tập phụ thuộc hàm $F=\\{AB\\to C, B\\to D, BC\\to A\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?",
+        "options": [
+          "Dạng chuẩn 1 (1NF)",
+          "Dạng chuẩn 2 (2NF)",
+          "Dạng chuẩn 3 (3NF)",
+          "Dạng chuẩn Boyce-Codd (BCNF)"
+        ],
+        "correct_answer": 0,
+        "explanation": "Các khóa dự tuyển là $AB$ và $BC$; $D$ là thuộc tính không khóa nhưng $B \\to D$ phụ thuộc bộ phận vào một phần của khóa -> vi phạm 2NF, chỉ đạt 1NF.",
+        "source_page": 21
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:14",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 21,
+      "content_json": {
+        "question_markdown": "Cho lược đồ quan hệ $Q(A,B,C,D)$ và tập phụ thuộc hàm $F=\\{AB\\to C, D\\to B, C\\to ABD\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?",
+        "options": [
+          "Dạng chuẩn 1 (1NF)",
+          "Dạng chuẩn 2 (2NF)",
+          "Dạng chuẩn 3 (3NF)",
+          "Dạng chuẩn Boyce-Codd (BCNF)"
+        ],
+        "correct_answer": 2,
+        "explanation": "Các khóa là $C$, $AB$, $AD$; mọi thuộc tính đều là thuộc tính khóa nên đạt 3NF, nhưng $D \\to B$ có vế trái $D$ không phải siêu khóa -> chưa đạt BCNF.",
+        "source_page": 21
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:15",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 22,
+      "content_json": {
+        "question_markdown": "Cho lược đồ quan hệ $Q(A,B,C,D,E,G)$ và tập phụ thuộc hàm $F=\\{A\\to BC, C\\to DE, E\\to G\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?",
+        "options": [
+          "Dạng chuẩn 1 (1NF)",
+          "Dạng chuẩn 2 (2NF)",
+          "Dạng chuẩn 3 (3NF)",
+          "Dạng chuẩn Boyce-Codd (BCNF)"
+        ],
+        "correct_answer": 1,
+        "explanation": "Khóa duy nhất là $\\{A\\}$ (1 thuộc tính) nên đạt 2NF; có phụ thuộc bắc cầu $A \\to C \\to D,E$ nên không đạt 3NF.",
+        "source_page": 22
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:16",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 22,
+      "content_json": {
+        "question_markdown": "Cho lược đồ quan hệ $Q(A,B,C,D,E,G,H)$ và tập phụ thuộc hàm $F=\\{A\\to BC, D\\to E, H\\to G\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?",
+        "options": [
+          "Dạng chuẩn 1 (1NF)",
+          "Dạng chuẩn 2 (2NF)",
+          "Dạng chuẩn 3 (3NF)",
+          "Dạng chuẩn Boyce-Codd (BCNF)"
+        ],
+        "correct_answer": 0,
+        "explanation": "Khóa duy nhất là $\\{A,D,H\\}$; các phụ thuộc $A \\to BC$, $D \\to E$, $H \\to G$ là phụ thuộc bộ phận vào khóa -> chỉ đạt 1NF.",
+        "source_page": 22
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:17",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 22,
+      "content_json": {
+        "question_markdown": "Cho lược đồ quan hệ $Q(A,B,C,D,E,G,H)$ và tập phụ thuộc hàm $F=\\{C\\to AB, D\\to E, B\\to G\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?",
+        "options": [
+          "Dạng chuẩn 1 (1NF)",
+          "Dạng chuẩn 2 (2NF)",
+          "Dạng chuẩn 3 (3NF)",
+          "Dạng chuẩn Boyce-Codd (BCNF)"
+        ],
+        "correct_answer": 0,
+        "explanation": "Khóa duy nhất là $\\{C,D,H\\}$; phụ thuộc $C \\to AB$ và $D \\to E$ phụ thuộc vào bộ phận của khóa -> chỉ đạt 1NF.",
+        "source_page": 22
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:18",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 22,
+      "content_json": {
+        "question_markdown": "Cho lược đồ quan hệ $Q(A,B,C,D,E,I)$ và tập phụ thuộc hàm $F=\\{ACD\\to EBI, CE\\to AD\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?",
+        "options": [
+          "Dạng chuẩn 1 (1NF)",
+          "Dạng chuẩn 2 (2NF)",
+          "Dạng chuẩn 3 (3NF)",
+          "Dạng chuẩn Boyce-Codd (BCNF)"
+        ],
+        "correct_answer": 3,
+        "explanation": "Hai khóa dự tuyển là $ACD$ và $CE$; mọi vế trái của các phụ thuộc hàm không tầm thường đều là siêu khóa -> đạt BCNF.",
+        "source_page": 22
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:19",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 22,
+      "content_json": {
+        "question_markdown": "Cho lược đồ quan hệ $Q(C,S,Z)$ và tập phụ thuộc hàm $F=\\{CS\\to Z, Z\\to C\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?",
+        "options": [
+          "Dạng chuẩn 1 (1NF)",
+          "Dạng chuẩn 2 (2NF)",
+          "Dạng chuẩn 3 (3NF)",
+          "Dạng chuẩn Boyce-Codd (BCNF)"
+        ],
+        "correct_answer": 2,
+        "explanation": "Khóa là $CS$ và $ZS$; mọi thuộc tính đều là thuộc tính khóa nên đạt 3NF, nhưng $Z \\to C$ có $Z$ không là siêu khóa nên không đạt BCNF.",
+        "source_page": 22
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:20",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 24,
+      "content_json": {
+        "question_markdown": "Cho mô hình ER quản lý đăng ký môn học (sinh viên đăng ký nhiều môn, có thuộc tính ngày nhập học trên Học Viên). Chuyển sang lược đồ CSDL tương ứng?",
+        "options": [
+          "Học Viên(Mã học viên, tên học viên, địa chỉ, ngày sinh, số điện thoại, ngày nhập học, mã môn học); Môn học(Mã môn học, tên môn học, thời lượng)",
+          "Học Viên(Mã học viên, tên học viên, địa chỉ, ngày sinh, số điện thoại, ngày nhập học, Mã môn học); Môn học(Mã môn học, tên môn học, thời lượng, Mã học viên)",
+          "Học Viên(Mã học viên, tên học viên, địa chỉ, ngày sinh, số điện thoại, ngày nhập học); Môn học(Mã môn học, tên môn học, thời lượng); GhiDanh(Mã học viên, Mã môn học)",
+          "Học Viên(Mã học viên, tên học viên, địa chỉ, ngày sinh, số điện thoại, ngày nhập học); Môn học(Mã môn học, tên môn học, thời lượng, Mã học viên)"
+        ],
+        "correct_answer": 0,
+        "explanation": "Trong mô hình ER trang 24 là quan hệ 1-n giữa Môn học và Học Viên nên khóa ngoại `mã môn học` đưa vào bảng `Học Viên` (xác nhận chữ đỏ trang 24).",
+        "source_page": 24
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:21",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 26,
+      "content_json": {
+        "question_markdown": "Để tạo bảng CSDL ta sử dụng lệnh:",
+        "options": [
+          "CREATE DATABASE",
+          "CREATE TABLE",
+          "ALTER TABLE",
+          "Lựa chọn khác"
+        ],
+        "correct_answer": 1,
+        "explanation": "Lệnh `CREATE TABLE` dùng để tạo bảng mới trong SQL.",
+        "source_page": 26
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:22",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 27,
+      "content_json": {
+        "question_markdown": "Giả sử bảng `Employee` có $n$ dòng dữ liệu ($n>1$). Kết quả truy vấn `SELECT e1.name, e2.name FROM employee e1, employee e2` có bao nhiêu dòng?",
+        "options": [
+          "0",
+          "> n",
+          "n",
+          "< n"
+        ],
+        "correct_answer": 1,
+        "explanation": "Phép tích Đề-các (self cross join) trả về $n \\times n = n^2$ dòng; với $n > 1$ thì $n^2 > n$.",
+        "source_page": 27
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:23",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 27,
+      "content_json": {
+        "question_markdown": "Hai thực thể kết hợp với nhau theo mối kết hợp 1-n (không phát sinh thuộc tính trong mối kết hợp) thì khi chuyển sang quan hệ số quan hệ sẽ là?",
+        "options": [
+          "2",
+          "3",
+          "1",
+          "Tất cả đều sai"
+        ],
+        "correct_answer": 0,
+        "explanation": "Mối kết hợp 1-n chỉ cần thêm khóa ngoại của thực thể bên 1 vào bảng thực thể bên n, giữ nguyên 2 quan hệ.",
+        "source_page": 27
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:24",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 27,
+      "content_json": {
+        "question_markdown": "Hai thực thể kết hợp với nhau theo mối kết hợp n-n thì khi chuyển sang quan hệ số quan hệ sẽ là?",
+        "options": [
+          "2",
+          "3",
+          "1",
+          "Tất cả đều sai"
+        ],
+        "correct_answer": 1,
+        "explanation": "Mối kết hợp nhiều-nhiều (n-n) bắt buộc tách thành một bảng trung gian thứ 3, tổng cộng có 3 quan hệ.",
+        "source_page": 27
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:25",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 28,
+      "content_json": {
+        "question_markdown": "Chuyển mô hình thực thể kết hợp (Học Viên - Phiếu Ghi Danh có thuộc tính Ngày nhập học - Môn học) sang lược đồ Cơ sở dữ liệu?",
+        "options": [
+          "Học Viên(..., mã môn học); Môn học(...)",
+          "Học Viên(Mã học viên, tên học viên, địa chỉ, ngày sinh, số điện thoại); Môn học(Mã môn học, tên môn học, thời lượng); Phiếu Ghi Danh(Mã học viên, Mã môn học, Ngày nhập học)",
+          "Học Viên(..., Mã môn học); Môn học(...); GhiDanh(Mã học viên, Mã môn học)",
+          "Học Viên(...); Môn học(..., Mã học viên)"
+        ],
+        "correct_answer": 1,
+        "explanation": "Thuộc tính `Ngày nhập học` thuộc mối kết hợp n-n nên chuyển vào quan hệ trung gian `Phiếu Ghi Danh(Mã học viên, Mã môn học, Ngày nhập học)` (xác nhận chữ đỏ trang 28).",
+        "source_page": 28
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:26",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 29,
+      "content_json": {
+        "question_markdown": "Khi chuyển mô hình ERD quản lý nhân viên - dự án (NHÂN VIÊN, PHÒNG BAN, DỰ ÁN, LĨNH VỰC, với 2 mối kết hợp n-n) sang mô hình quan hệ thì số quan hệ là bao nhiêu?",
+        "options": [
+          "5",
+          "6",
+          "7",
+          "4"
+        ],
+        "correct_answer": 1,
+        "explanation": "4 thực thể + 2 bảng trung gian cho mối kết hợp n-n tạo thành 6 quan hệ (xác nhận chữ đỏ `6` trang 29).",
+        "source_page": 29
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:27",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 29,
+      "content_json": {
+        "question_markdown": "Khi chuyển sang mô hình quan hệ mối kết hợp giữa NHÂN VIÊN và DỰ ÁN (tham gia n-n) thì sẽ có số quan hệ là?",
+        "options": [
+          "3",
+          "2",
+          "4",
+          "5"
+        ],
+        "correct_answer": 0,
+        "explanation": "Mối kết hợp n-n giữa 2 thực thể NHÂN VIÊN và DỰ ÁN tạo ra 3 quan hệ (xác nhận chữ đỏ `3` trang 30).",
+        "source_page": 29
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:28",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 30,
+      "content_json": {
+        "question_markdown": "Khi chuyển sang mô hình quan hệ toàn bộ mô hình ERD con gồm 3 thực thể và 1 mối kết hợp n-n ở trên thì số quan hệ là:",
+        "options": [
+          "3",
+          "6",
+          "4",
+          "5"
+        ],
+        "correct_answer": 2,
+        "explanation": "Xác nhận chữ đỏ `4` trang 30.",
+        "source_page": 30
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:29",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 32,
+      "content_json": {
+        "question_markdown": "Ký tự nào sau đây được dùng để thay thế cho tất cả các cột trong mệnh đề SELECT?",
+        "options": [
+          "&",
+          "@",
+          "#",
+          "*"
+        ],
+        "correct_answer": 3,
+        "explanation": "Dấu `*` (`SELECT *`) chọn toàn bộ các cột trong bảng.",
+        "source_page": 32
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:30",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 33,
+      "content_json": {
+        "question_markdown": "Mệnh đề gì để giới hạn giá trị đã thống kê của một cột nào đó cho lớn hơn một giá trị cho trước?",
+        "options": [
+          "SELECT",
+          "GROUP BY",
+          "HAVING",
+          "WHERE"
+        ],
+        "correct_answer": 2,
+        "explanation": "Mệnh đề `HAVING` lọc điều kiện trên các giá trị đã gộp nhóm và thống kê.",
+        "source_page": 33
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:31",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 33,
+      "content_json": {
+        "question_markdown": "Mệnh đề nào sau đây được dùng để đặt điều kiện chọn nhóm trong câu lệnh truy vấn dữ liệu?",
+        "options": [
+          "Select",
+          "Where",
+          "Find",
+          "Having"
+        ],
+        "correct_answer": 3,
+        "explanation": "`HAVING` dùng để đặt điều kiện lọc theo nhóm sau `GROUP BY`.",
+        "source_page": 33
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:32",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 34,
+      "content_json": {
+        "question_markdown": "Mệnh đề SELECT trong ngôn ngữ truy vấn dữ liệu SQL có tác dụng:",
+        "options": [
+          "Giới hạn số dòng trong kết quả",
+          "Giới hạn số cột trong kết quả",
+          "Thiết lập điều kiện",
+          "Lựa chọn khác"
+        ],
+        "correct_answer": 1,
+        "explanation": "Mệnh đề `SELECT` thực hiện phép chiếu để chọn và giới hạn các cột trả về.",
+        "source_page": 34
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:33",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 34,
+      "content_json": {
+        "question_markdown": "Mệnh đề WHERE trong ngôn ngữ truy vấn dữ liệu SQL có tác dụng:",
+        "options": [
+          "Giới hạn số cột trong kết quả",
+          "Thiết lập điều kiện",
+          "Xác định nguồn dữ liệu trong truy vấn",
+          "Lựa chọn khác"
+        ],
+        "correct_answer": 1,
+        "explanation": "Mệnh đề `WHERE` thiết lập điều kiện lọc bản ghi thỏa mãn.",
+        "source_page": 34
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:34",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 34,
+      "content_json": {
+        "question_markdown": "Mô hình chuẩn để thiết kế hệ thống thông tin là mô hình nào sau đây?",
+        "options": [
+          "Mô hình E-R",
+          "Mô hình dữ liệu quan hệ",
+          "Lựa chọn khác",
+          "Tất cả lựa chọn trên"
+        ],
+        "correct_answer": 0,
+        "explanation": "Mô hình thực thể kết hợp (E-R) là mô hình chuẩn mức quan niệm để phân tích và thiết kế hệ thống thông tin.",
+        "source_page": 34
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:35",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 34,
+      "content_json": {
+        "question_markdown": "Mối kết hợp \"Quản lý trực tiếp\" (nhân viên quản lý nhân viên) được gọi là:",
+        "options": [
+          "Mối kết hợp được sinh ra từ một mối kết hợp khác",
+          "Nhiều mối kết hợp khác nhau trên một cặp thực thể",
+          "Mối kết hợp đệ qui",
+          "Tất cả đều sai"
+        ],
+        "correct_answer": 2,
+        "explanation": "Mối kết hợp trên cùng một tập thực thể gọi là mối kết hợp đệ qui (xác nhận chữ đỏ trang 34).",
+        "source_page": 34
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:36",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 35,
+      "content_json": {
+        "question_markdown": "Mối kết hợp \"Quản lý trực tiếp\" (một nhân viên quản lý nhiều nhân viên khác, mỗi nhân viên có tối đa một người quản lý) trong sơ đồ ER là mối kết hợp:",
+        "options": [
+          "1-0",
+          "0-n",
+          "1-1",
+          "1-n"
+        ],
+        "correct_answer": 2,
+        "explanation": "Theo chữ đỏ trên trang 35 của bộ đề gốc đánh dấu `1-1` (nhân viên - trưởng phòng/người quản lý tương ứng).",
+        "source_page": 35
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:37",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 35,
+      "content_json": {
+        "question_markdown": "Mối kết hợp \"Quản lý\" (giữa Nhân viên và Phòng ban) trong sơ đồ ER là mối kết hợp:",
+        "options": [
+          "0-1",
+          "0-n",
+          "1-1",
+          "1-n"
+        ],
+        "correct_answer": 3,
+        "explanation": "Xác nhận chữ đỏ `1-n` trên trang 36.",
+        "source_page": 35
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:38",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 36,
+      "content_json": {
+        "question_markdown": "Mối kết hợp \"Tham gia\" (giữa Nhân viên và Dự án) là mối kết hợp:",
+        "options": [
+          "1-n",
+          "n-1",
+          "1-1",
+          "n-n"
+        ],
+        "correct_answer": 3,
+        "explanation": "Một nhân viên có thể tham gia nhiều dự án và một dự án có nhiều nhân viên -> mối kết hợp nhiều-nhiều (`n-n`, xác nhận chữ đỏ trang 36).",
+        "source_page": 36
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:39",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 36,
+      "content_json": {
+        "question_markdown": "Mối kết hợp \"Thuộc\" (giữa Nhân viên và Phòng ban) là mối kết hợp:",
+        "options": [
+          "1-1",
+          "1-n",
+          "n-n",
+          "n-1"
+        ],
+        "correct_answer": 1,
+        "explanation": "Một phòng ban có nhiều nhân viên thuộc về, mỗi nhân viên thuộc một phòng ban -> `1-n` (xác nhận chữ đỏ trang 36).",
+        "source_page": 36
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:40",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 37,
+      "content_json": {
+        "question_markdown": "Mối kết hợp giữa hai thực thể NHÂN VIÊN và LĨNH VỰC trong sơ đồ ER là mối kết hợp:",
+        "options": [
+          "1-1",
+          "1-n",
+          "n-n",
+          "Tất cả đều sai"
+        ],
+        "correct_answer": 3,
+        "explanation": "Xác nhận chữ đỏ `Tất cả đều sai` trên trang 37 (do không có kết hợp trực tiếp hoặc thuộc loại khác).",
+        "source_page": 37
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:41",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 37,
+      "content_json": {
+        "question_markdown": "Mối kết hợp giữa SÁCH và TÁC GIẢ là mối kết hợp gì?",
+        "options": [
+          "1-n",
+          "1-1",
+          "n-1",
+          "n-n"
+        ],
+        "correct_answer": 3,
+        "explanation": "Một cuốn sách có thể do nhiều tác giả viết và một tác giả có thể viết nhiều cuốn sách -> `n-n` (xác nhận chữ đỏ trang 37).",
+        "source_page": 37
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:42",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 40,
+      "content_json": {
+        "question_markdown": "Một cột không là khóa chính trong lược đồ quan hệ này mà là khóa chính trong lược đồ quan hệ khác gọi là:",
+        "options": [
+          "quan hệ",
+          "khóa",
+          "khóa ngoại",
+          "khóa dự tuyển"
+        ],
+        "correct_answer": 2,
+        "explanation": "Khóa ngoại (Foreign Key) dùng để tham chiếu tới khóa chính của quan hệ khác.",
+        "source_page": 40
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:43",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 40,
+      "content_json": {
+        "question_markdown": "Một cột không phải là cột khóa nếu nó:",
+        "options": [
+          "Không phải là một phần của khóa chính.",
+          "Là một phần của khóa chính.",
+          "Nằm trong dạng chuẩn 1 (1NF)",
+          "Nằm trong dạng chuẩn 2 (2NF)"
+        ],
+        "correct_answer": 0,
+        "explanation": "Thuộc tính không nằm trong khóa dự tuyển/khóa chính là thuộc tính không khóa.",
+        "source_page": 40
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:44",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 41,
+      "content_json": {
+        "question_markdown": "Một lược đồ quan hệ (đã đạt 1NF) có khóa là một thuộc tính đơn thì ít nhất là đạt chuẩn:",
+        "options": [
+          "Dạng chuẩn 1 (1NF)",
+          "Dạng chuẩn 2 (2NF)",
+          "Dạng chuẩn 3 (3NF)",
+          "Dạng chuẩn Boyce-Codd (BCNF)"
+        ],
+        "correct_answer": 1,
+        "explanation": "Nếu mọi khóa chỉ gồm 1 thuộc tính thì không thể tồn tại phụ thuộc bộ phận vào một phần của khóa, do đó đạt ít nhất 2NF.",
+        "source_page": 41
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:45",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 41,
+      "content_json": {
+        "question_markdown": "Một lược đồ quan hệ mà các thuộc tính đều mang giá trị đơn (nguyên tố) thì sẽ đạt chuẩn:",
+        "options": [
+          "Dạng chuẩn 1 (1NF)",
+          "Dạng chuẩn 2 (2NF)",
+          "Dạng chuẩn 3 (3NF)",
+          "Dạng chuẩn Boyce-Codd (BCNF)"
+        ],
+        "correct_answer": 0,
+        "explanation": "Điều kiện định nghĩa dạng chuẩn 1 (1NF) là mọi thuộc tính đều chỉ chứa giá trị đơn (nguyên tố).",
+        "source_page": 41
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:46",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 41,
+      "content_json": {
+        "question_markdown": "Một lược đồ quan hệ (đạt 1NF) mà các thuộc tính không khóa đều phụ thuộc đầy đủ vào khóa thì sẽ đạt chuẩn:",
+        "options": [
+          "Dạng chuẩn 1 (1NF)",
+          "Dạng chuẩn 2 (2NF)",
+          "Dạng chuẩn 3 (3NF)",
+          "Dạng chuẩn Boyce-Codd (BCNF)"
+        ],
+        "correct_answer": 1,
+        "explanation": "Định nghĩa dạng chuẩn 2 (2NF): đạt 1NF và mọi thuộc tính không khóa phụ thuộc hàm đầy đủ vào khóa.",
+        "source_page": 41
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:47",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 41,
+      "content_json": {
+        "question_markdown": "Một lược đồ quan hệ (đạt 2NF) mà các thuộc tính không khóa không phụ thuộc bắc cầu vào khóa thì sẽ đạt chuẩn:",
+        "options": [
+          "Dạng chuẩn 1 (1NF)",
+          "Dạng chuẩn 2 (2NF)",
+          "Dạng chuẩn 3 (3NF)",
+          "Dạng chuẩn Boyce-Codd (BCNF)"
+        ],
+        "correct_answer": 2,
+        "explanation": "Định nghĩa dạng chuẩn 3 (3NF): đạt 2NF và không tồn tại phụ thuộc bắc cầu từ khóa tới thuộc tính không khóa.",
+        "source_page": 41
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:48",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 42,
+      "content_json": {
+        "question_markdown": "Một số mô hình dữ liệu sử dụng cho hệ thống cơ sở dữ liệu là?",
+        "options": [
+          "Mô hình E-R",
+          "Mô hình dữ liệu quan hệ",
+          "Mô hình dữ liệu mạng, phân cấp, hướng đối tượng",
+          "Tất cả các phương án trên"
+        ],
+        "correct_answer": 3,
+        "explanation": "Tất cả đều là các mô hình dữ liệu phổ biến trong lịch sử và hiện tại (xác nhận chữ đỏ trang 42).",
+        "source_page": 42
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:49",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 42,
+      "content_json": {
+        "question_markdown": "Một thuộc tính nguyên tố (prime attribute / thuộc tính khóa) theo ngân hàng câu hỏi này là thuộc tính mà:",
+        "options": [
+          "Là thành phần của một khóa ngoại",
+          "Là một giá trị đơn",
+          "Là thành phần của ít nhất một khóa dự tuyển",
+          "Là thành phần của khóa chính"
+        ],
+        "correct_answer": 2,
+        "explanation": "Prime attribute được dịch trong bộ đề là thuộc tính nguyên tố — thuộc tính nằm trong ít nhất một khóa dự tuyển (xác nhận chữ đỏ trang 42).",
+        "source_page": 42
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:50",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 42,
+      "content_json": {
+        "question_markdown": "Một truy vấn làm thay đổi dữ liệu là một truy vấn:",
+        "options": [
+          "Addition (thêm)",
+          "Update (cập nhật)",
+          "Delete (xóa)",
+          "Select (lựa chọn)"
+        ],
+        "correct_answer": 1,
+        "explanation": "Truy vấn hành động cập nhật dữ liệu (Update) làm thay đổi dữ liệu trong bảng (xác nhận chữ đỏ trang 42).",
+        "source_page": 42
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:51",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 43,
+      "content_json": {
+        "question_markdown": "Nếu lược đồ $R(A,B,C)$ có phụ thuộc hàm $A\\to B$ và $B\\to C$. Thuộc tính nào mang ý nghĩa quyết định (khóa)?",
+        "options": [
+          "B, C",
+          "A, B",
+          "A",
+          "A, B, C"
+        ],
+        "correct_answer": 2,
+        "explanation": "Bao đóng $A^+ = ABC$, suy ra thuộc tính $A$ xác định toàn bộ các thuộc tính còn lại của $R$.",
+        "source_page": 43
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:52",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 43,
+      "content_json": {
+        "question_markdown": "Nếu một lược đồ quan hệ có 5 thuộc tính, khóa duy nhất của lược đồ gồm 3 thuộc tính. Khi đó ta sẽ có bao nhiêu siêu khóa?",
+        "options": [
+          "2",
+          "5",
+          "4",
+          "3"
+        ],
+        "correct_answer": 2,
+        "explanation": "Còn $5 - 3 = 2$ thuộc tính ngoài khóa; mỗi tập con của 2 thuộc tính đó ghép với khóa tạo một siêu khóa, nên có $2^2 = 4$ siêu khóa.",
+        "source_page": 43
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:53",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 45,
+      "content_json": {
+        "question_markdown": "Cho `SinhVien(MaSV, HoSV, TenSV, DiaChi, ThanhPho, MaVung)`. Liệt kê tất cả thông tin sinh viên có mã sinh viên từ 1100 đến 1200?",
+        "options": [
+          "Select * From SinhVien",
+          "Select * From SinhVien Where MaSV between 1100 and 1200",
+          "Select SinhVien Where MaSV between 1100 and 1200",
+          "Select Masv From SinhVien Where MaSV >=1100"
+        ],
+        "correct_answer": 1,
+        "explanation": "Dùng `SELECT *` và điều kiện `WHERE MaSV BETWEEN 1100 AND 1200`.",
+        "source_page": 45
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:54",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 46,
+      "content_json": {
+        "question_markdown": "Sự thể hiện (bảng hai chiều) của lược đồ quan hệ Q tại thời điểm bất kỳ gọi là:",
+        "options": [
+          "Quan hệ",
+          "Bộ dữ liệu",
+          "Lược đồ quan hệ",
+          "Lựa chọn khác"
+        ],
+        "correct_answer": 0,
+        "explanation": "Thể hiện tại một thời điểm (tập các bộ dữ liệu dạng bảng) của lược đồ quan hệ Q được gọi là Quan hệ (Relation).",
+        "source_page": 46
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:55",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 46,
+      "content_json": {
+        "question_markdown": "Tập tất cả các thuộc tính của đối tượng cùng với các mối liên hệ giữa chúng gọi là:",
+        "options": [
+          "Quan hệ",
+          "Bộ dữ liệu",
+          "Lược đồ quan hệ",
+          "Lựa chọn khác"
+        ],
+        "correct_answer": 2,
+        "explanation": "Lược đồ quan hệ (Relation Schema) mô tả cấu trúc gồm tên quan hệ, tập thuộc tính và các ràng buộc.",
+        "source_page": 46
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:56",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 47,
+      "content_json": {
+        "question_markdown": "Trong câu lệnh truy vấn dữ liệu SQL, để đặt bí danh (alias) cho bảng, cột ta sử dụng từ khóa gì?",
+        "options": [
+          "=",
+          "as",
+          "&",
+          "->"
+        ],
+        "correct_answer": 1,
+        "explanation": "Từ khóa `AS` được dùng để đặt bí danh cho cột hoặc bảng trong SQL.",
+        "source_page": 47
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:57",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 49,
+      "content_json": {
+        "question_markdown": "Xét lược đồ quan hệ $R = (I,A,N,G,X)$ với tập phụ thuộc hàm $F = \\{IA \\to NGX, I \\to X\\}$. Khóa của $R$ là:",
+        "options": [
+          "I",
+          "A X",
+          "I A",
+          "Lựa chọn khác"
+        ],
+        "correct_answer": 2,
+        "explanation": "$I$ và $A$ không xuất hiện ở vế phải nên phải có mặt trong mọi khóa, và $(IA)^+ = IANGX$ -> khóa là `IA` (xác nhận chữ đỏ trang 49).",
+        "source_page": 49
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:58",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 49,
+      "content_json": {
+        "question_markdown": "Xét lược đồ quan hệ $R(A,B,C,D)$ với tập phụ thuộc hàm $F=\\{A\\to BC, B\\to D\\}$, khóa $K=\\{A\\}$. Dạng chuẩn cao nhất của $R$ là:",
+        "options": [
+          "Dạng chuẩn 1 (1NF)",
+          "Dạng chuẩn 2 (2NF)",
+          "Dạng chuẩn 3 (3NF)",
+          "Dạng chuẩn Boyce-Codd (BCNF)"
+        ],
+        "correct_answer": 1,
+        "explanation": "Khóa gồm 1 thuộc tính $A$ nên đạt 2NF; tồn tại phụ thuộc bắc cầu $A \\to B \\to D$ nên không đạt 3NF (xác nhận chữ đỏ trang 49).",
+        "source_page": 49
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:59",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 49,
+      "content_json": {
+        "question_markdown": "Xét lược đồ quan hệ $R(A,B,C,D)$ với tập phụ thuộc hàm $F=\\{A\\to BCD\\}$, khóa $K=\\{A\\}$. $R$ đạt ít nhất tới dạng chuẩn nào sau đây (theo đáp án trang 49)?",
+        "options": [
+          "Dạng chuẩn 1 (1NF)",
+          "Dạng chuẩn 2 (2NF)",
+          "Dạng chuẩn 3 (3NF)",
+          "Dạng chuẩn Boyce-Codd (BCNF)"
+        ],
+        "correct_answer": 2,
+        "explanation": "Với $F=\\{A\\to BCD\\}$, $A$ là khóa duy nhất và không có phụ thuộc bộ phận hay bắc cầu; đáp án chữ đỏ trang 49 chọn 3NF (thực tế còn đạt cả BCNF).",
+        "source_page": 49
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:60",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 49,
+      "content_json": {
+        "question_markdown": "Xét quan hệ $R(A,B,C,D,E,F,H)$ với $F=\\{A\\to D, AE\\to H, DF\\to BC, E\\to C, H\\to E\\}$. Phân rã $R$ thành $(AD)$, $(EC)$, $(ABEFH)$. Phép phân rã đạt chuẩn nào?",
+        "options": [
+          "Dạng chuẩn Boyce-Codd (BCNF)",
+          "Dạng chuẩn 3 (3NF)",
+          "Lựa chọn khác",
+          "Dạng chuẩn 1 (1NF)"
+        ],
+        "correct_answer": 1,
+        "explanation": "Các quan hệ con đều đạt chuẩn 3NF (xác nhận chữ đỏ trang 49).",
+        "source_page": 49
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:61",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 49,
+      "content_json": {
+        "question_markdown": "Xét quan hệ `student(sno, sname, cname, cno)` có các khóa `(sno, cno)` và `(sname, cname)`. Xác định dạng chuẩn cao nhất của `student`?",
+        "options": [
+          "Dạng chuẩn 1 (1NF)",
+          "Dạng chuẩn Boyce-Codd (BCNF)",
+          "Dạng chuẩn 3 (3NF)",
+          "Dạng chuẩn 2 (2NF)"
+        ],
+        "correct_answer": 2,
+        "explanation": "Mọi thuộc tính đều thuộc khóa dự tuyển nên đạt 3NF (xác nhận chữ đỏ trang 50).",
+        "source_page": 49
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:62",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 50,
+      "content_json": {
+        "question_markdown": "Xét $R(A,B,C,D)$ có khóa chính là $A$, đạt 2NF nhưng không đạt 3NF. Phụ thuộc hàm nào sau đây là không đúng?",
+        "options": [
+          "B->C",
+          "A->B",
+          "C->A",
+          "A->C"
+        ],
+        "correct_answer": 2,
+        "explanation": "Nếu $C \\to A$ thì $C$ cũng trở thành khóa và mọi thuộc tính phụ thuộc trực tiếp vào khóa (chữ đỏ trang 50 chọn `C->A`).",
+        "source_page": 50
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:63",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 50,
+      "content_json": {
+        "question_markdown": "Xét $R(K,O,U,F,T)$ với tập phụ thuộc hàm $F=\\{K\\to FT, F\\to OU, KU\\to O\\}$. Xác định dạng chuẩn của $R$?",
+        "options": [
+          "Dạng chuẩn 1 (1NF)",
+          "Dạng chuẩn 2 (2NF)",
+          "Dạng chuẩn 3 (3NF)",
+          "Dạng chuẩn Boyce-Codd (BCNF)"
+        ],
+        "correct_answer": 1,
+        "explanation": "Khóa duy nhất là $\\{K\\}$ nên đạt 2NF; tồn tại $K \\to F \\to OU$ (phụ thuộc bắc cầu) nên chưa đạt 3NF (xác nhận chữ đỏ trang 50).",
+        "source_page": 50
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:64",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 50,
+      "content_json": {
+        "question_markdown": "Cho `NhanVien(MaNV, HoTenNV, Luong, MaPB, MaTruongPhong, NgaySinh)` và tập phụ thuộc hàm $\\{MaNV \\to HoTenNV, Luong, MaPB, MaTruongPhong, NgaySinh; MaPB \\to MaTruongPhong\\}$. Xác định dạng chuẩn cao nhất của bảng nhân viên.",
+        "options": [
+          "Dạng chuẩn 1 (1NF)",
+          "Dạng chuẩn 2 (2NF)",
+          "Dạng chuẩn 3 (3NF)",
+          "Dạng chuẩn Boyce-Codd (BCNF)"
+        ],
+        "correct_answer": 1,
+        "explanation": "Khóa là `MaNV` (1 thuộc tính) nên đạt 2NF; có phụ thuộc bắc cầu `MaNV -> MaPB -> MaTruongPhong` nên không đạt 3NF (xác nhận chữ đỏ trang 50).",
+        "source_page": 50
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:65",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 51,
+      "content_json": {
+        "question_markdown": "Cho lược đồ quan hệ $R(A,B,C,D)$ và tập phụ thuộc hàm $F=\\{AB\\to C, D\\to B, C\\to ABD\\}$. Xác định dạng chuẩn cao nhất của lược đồ quan hệ $R$.",
+        "options": [
+          "Dạng chuẩn 1 (1NF)",
+          "Dạng chuẩn 2 (2NF)",
+          "Dạng chuẩn 3 (3NF)",
+          "Dạng chuẩn Boyce-Codd (BCNF)"
+        ],
+        "correct_answer": 2,
+        "explanation": "Các khóa là $C$, $AB$, $AD$; tất cả thuộc tính đều là thuộc tính khóa nên đạt 3NF, vi phạm BCNF ở $D \\to B$.",
+        "source_page": 51
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:66",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 51,
+      "content_json": {
+        "question_markdown": "Cho lược đồ quan hệ $R(A,B,C,D,E,H)$ và tập phụ thuộc hàm $F=\\{A\\to E, C\\to D, E\\to DH\\}$. Xác định dạng chuẩn cao nhất của lược đồ quan hệ $R$.",
+        "options": [
+          "Dạng chuẩn 1 (1NF)",
+          "Dạng chuẩn 2 (2NF)",
+          "Dạng chuẩn 3 (3NF)",
+          "Dạng chuẩn Boyce-Codd (BCNF)"
+        ],
+        "correct_answer": 0,
+        "explanation": "Khóa duy nhất là $\\{A,B,C\\}$; các phụ thuộc $A \\to E$ và $C \\to D$ phụ thuộc bộ phận vào khóa -> chỉ đạt 1NF.",
+        "source_page": 51
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:67",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 51,
+      "content_json": {
+        "question_markdown": "Cho lược đồ quan hệ $R(A,B,C,D,E,I)$ và tập phụ thuộc hàm $F=\\{ACD\\to EBI, CE\\to AD\\}$. Xác định dạng chuẩn cao nhất của lược đồ quan hệ $R$.",
+        "options": [
+          "Dạng chuẩn 1 (1NF)",
+          "Dạng chuẩn 2 (2NF)",
+          "Dạng chuẩn 3 (3NF)",
+          "Dạng chuẩn Boyce-Codd (BCNF)"
+        ],
+        "correct_answer": 3,
+        "explanation": "Hai khóa dự tuyển là $ACD$ và $CE$; mọi phụ thuộc đều có vế trái là siêu khóa -> đạt BCNF.",
+        "source_page": 51
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:68",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 52,
+      "content_json": {
+        "question_markdown": "Cho lược đồ quan hệ $R(C,F,O,A,K)$ và tập phụ thuộc hàm $T=\\{C\\to AK, A\\to FO, CO\\to F\\}$. Xác định dạng chuẩn cao nhất của lược đồ quan hệ $R$.",
+        "options": [
+          "Dạng chuẩn 1 (1NF)",
+          "Dạng chuẩn 2 (2NF)",
+          "Dạng chuẩn 3 (3NF)",
+          "Dạng chuẩn Boyce-Codd (BCNF)"
+        ],
+        "correct_answer": 1,
+        "explanation": "Khóa là $\\{C\\}$ nên đạt 2NF; tồn tại bắc cầu $C \\to A \\to FO$ nên không đạt 3NF.",
+        "source_page": 52
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:69",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 52,
+      "content_json": {
+        "question_markdown": "Cho lược đồ quan hệ $R(G,M,V,N,H,P)$ và tập phụ thuộc hàm $F=\\{G\\to M, G\\to N, G\\to H, G\\to P, M\\to V, NHP\\to M\\}$. Xác định dạng chuẩn cao nhất của lược đồ quan hệ $R$.",
+        "options": [
+          "Dạng chuẩn 1 (1NF)",
+          "Dạng chuẩn 2 (2NF)",
+          "Dạng chuẩn 3 (3NF)",
+          "Dạng chuẩn Boyce-Codd (BCNF)"
+        ],
+        "correct_answer": 1,
+        "explanation": "Khóa duy nhất là $\\{G\\}$ (1 thuộc tính) nên đạt 2NF; tồn tại $G \\to M \\to V$ nên không đạt 3NF.",
+        "source_page": 52
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:70",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 52,
+      "content_json": {
+        "question_markdown": "Cho lược đồ quan hệ $R(N,G,P,M)$ và tập phụ thuộc hàm $F=\\{NGP\\to M, M\\to P\\}$. Xác định dạng chuẩn cao nhất của lược đồ quan hệ $R$.",
+        "options": [
+          "Dạng chuẩn 1 (1NF)",
+          "Dạng chuẩn 2 (2NF)",
+          "Dạng chuẩn 3 (3NF)",
+          "Dạng chuẩn Boyce-Codd (BCNF)"
+        ],
+        "correct_answer": 2,
+        "explanation": "Các khóa là $NGP$ và $NGM$; $P$ là thuộc tính khóa nên đạt 3NF, vi phạm BCNF tại $M \\to P$.",
+        "source_page": 52
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:6a97c5b57ed4:mcq:71",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 52,
+      "content_json": {
+        "question_markdown": "Cho lược đồ quan hệ $R(S,G,F,Y,N)$ và tập phụ thuộc hàm $T=\\{S\\to G, G\\to F, GF\\to S, S\\to Y, S\\to N, N\\to S\\}$. Tập thuộc tính nào sau đây không phải là khóa?",
+        "options": [
+          "N",
+          "GF",
+          "Y",
+          "S"
+        ],
+        "correct_answer": 2,
+        "explanation": "$S^+ = N^+ = (GF)^+ = SGFYN$, còn $Y^+ = Y$ nên `Y` không phải là khóa.",
+        "source_page": 52
+      }
+    }
+  ],
+  "compiled_at": "2026-12-03T09:49:16.464Z",
+  "used_ai": false
+}

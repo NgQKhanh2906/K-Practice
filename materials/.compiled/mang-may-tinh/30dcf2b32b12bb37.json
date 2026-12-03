@@ -1,0 +1,539 @@
+{
+  "relative_path": "mmt-essay-b1.items.json",
+  "title": "mmt-essay-b1.items",
+  "source_type": "docx",
+  "content_hash": "30dcf2b32b12bb37afc0641668158349415ea69e20080a2374f47d9f6bbc3794",
+  "total_pages": 1,
+  "raw_markdown": "<!-- PAGE:1 -->\n# Bộ câu hỏi biên soạn: mmt-essay-b1.items\n- [Tự luận] Vẽ sơ đồ và trình bày việc ghép kênh và phân kênh trong quá trình vận chuyển các đoạn dữ liệu.\n- [Tự luận] So sánh về chức năng, phương thức hoạt động và ưu nhược điểm của hai giao thức TCP và UDP. Cho một số ví dụ ứng dụng trên mạng Internet sử dụng các giao thức này ở tầng Giao vận.\n- [Tự luận] Trình bày khuôn dạng của TCP segment, nêu ý nghĩa của các tham số.\n- [Tự luận] Trình bày khuôn dạng của UDP segment, nêu ý nghĩa của các tham số.\n- [Tự luận] Vẽ sơ đồ mô tả và trình bày nguyên lý của việc truyền dữ liệu tin cậy.\n- [Tự luận] Trình bày cơ chế hoạt động của giao thức truyền tin cậy (rdt – reliable data transfer protocol), từ phiên bản rdt1.0, rdt2.0, rdt2.2 đến rdt3.0.\n- [Tự luận] Vẽ sơ đồ và giải thích các tình huống phải truyền lại khi thực hiện truyền dữ liệu tin cậy sử dụng giao thức TCP trong hai trường hợp: mất gói tin báo nhận ACK và bị timeout sớm.\n- [Tự luận] Trình bày phương pháp điều khiển luồng dữ liệu của giao thức TCP.\n- [Tự luận] Trình bày phương pháp quản lý kết nối của giao thức TCP.\n- [Tự luận] Trình bày phương pháp điều khiển tắc nghẽn của giao thức TCP.\n- [Tự luận] Trình bày tóm tắt các chức năng chính của tầng mạng.\n- [Tự luận] Trình bày khái niệm kênh ảo và cách xây dựng một kết nối ảo. Vẽ sơ đồ thể hiện việc các giao thức trao đổi tín hiệu để thiết lập một mạch ảo truyền dữ liệu trên mạng và giải thích.",
+  "chunks": [
+    {
+      "chunk_index": 0,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: mmt-essay-b1.items",
+      "content": "- [Tự luận] Vẽ sơ đồ và trình bày việc ghép kênh và phân kênh trong quá trình vận chuyển các đoạn dữ liệu.\n- [Tự luận] So sánh về chức năng, phương thức hoạt động và ưu nhược điểm của hai giao thức TCP và UDP. Cho một số ví dụ ứng dụng trên mạng Internet sử dụng các giao thức này ở tầng Giao vận.\n- [Tự luận] Trình bày khuôn dạng của TCP segment, nêu ý nghĩa của các tham số.\n- [Tự luận] Trình bày khuôn dạng của UDP segment, nêu ý nghĩa của các tham số.\n- [Tự luận] Vẽ sơ đồ mô tả và trình bày nguyên lý của việc truyền dữ liệu tin cậy.\n- [Tự luận] Trình bày cơ chế hoạt động của giao thức truyền tin cậy (rdt – reliable data transfer protocol), từ phiên bản rdt1.0, rdt2.0, rdt2.2 đến rdt3.0.",
+      "token_count": 174,
+      "embedding": null
+    },
+    {
+      "chunk_index": 1,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: mmt-essay-b1.items",
+      "content": "tin cậy (rdt – reliable data transfer protocol), từ phiên bản rdt1.0, rdt2.0, rdt2.2 đến rdt3.0.\n- [Tự luận] Vẽ sơ đồ và giải thích các tình huống phải truyền lại khi thực hiện truyền dữ liệu tin cậy sử dụng giao thức TCP trong hai trường hợp: mất gói tin báo nhận ACK và bị timeout sớm.\n- [Tự luận] Trình bày phương pháp điều khiển luồng dữ liệu của giao thức TCP.\n- [Tự luận] Trình bày phương pháp quản lý kết nối của giao thức TCP.\n- [Tự luận] Trình bày phương pháp điều khiển tắc nghẽn của giao thức TCP.\n- [Tự luận] Trình bày tóm tắt các chức năng chính của tầng mạng.\n- [Tự luận] Trình bày khái niệm kênh ảo và cách xây dựng một kết nối ảo. Vẽ sơ đồ thể hiện việc các giao thức trao đổi tín hiệu để thiết lập một mạch ảo truyền dữ liệu trên mạng và giải thích.",
+      "token_count": 192,
+      "embedding": null
+    }
+  ],
+  "items": [
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b1.items.json:30dcf2b32b12:essay:0",
+      "item_type": "essay",
+      "topic_tag": "Tang Giao van - Ghep kenh va Phan kenh",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Vẽ sơ đồ và trình bày việc ghép kênh và phân kênh trong quá trình vận chuyển các đoạn dữ liệu.",
+        "model_answer_markdown": "### 1. Sơ đồ ghép kênh (Multiplexing) và phân kênh (Demultiplexing)\n\n```text\n           PHÍA GỬI (Host A)                             PHÍA NHẬN (Host B)\n  +---------+  +---------+  +---------+         +---------+  +---------+  +---------+\n  | Tiến    |  | Tiến    |  | Tiến    |         | Tiến    |  | Tiến    |  | Tiến    |\n  | trình 1 |  | trình 2 |  | trình 3 |         | trình 1 |  | trình 2 |  | trình 3 |\n  +----+----+  +----+----+  +----+----+         +----+----+  +----+----+  +----+----+\n       |            |            |                   ^            ^            ^\n  [Socket 1]   [Socket 2]   [Socket 3]          [Socket 1]   [Socket 2]   [Socket 3]\n       \\            |            /                   |            |            |\n        +-----------+-----------+                    +------------+------------+\n                    |                                             ^\n                    v                                             |\n       +-------------------------+                   +-------------------------+\n       |  Tầng Giao vận:         |                   |  Tầng Giao vận:         |\n       |  GHÉP KÊNH (Multiplex)  |                   |  PHÂN KÊNH (Demultiplex)|\n       |  (Gắn Port nguồn/đích)  |                   |  (Đọc Port/IP đích)     |\n       +------------+------------+                   +------------+------------+\n                    | Segment                                     ^ Segment\n                    v                                             |\n       +-------------------------+      Mạng         +-------------------------+\n       |       Tầng Mạng         +------------------>+       Tầng Mạng         |\n       +-------------------------+     Datagram      +-------------------------+\n```\n\n### 2. Trình bày quá trình ghép kênh và phân kênh\n\n* **Ghép kênh (Multiplexing - tại máy gửi):** Tầng giao vận thu thập dữ liệu từ nhiều socket (tương ứng với nhiều tiến trình ứng dụng đang chạy đồng thời trên cùng một máy tính), đóng gói từng khối dữ liệu với phần tiêu đề (header) tầng giao vận (chứa số hiệu cổng nguồn và cổng đích) để tạo thành các đoạn dữ liệu (segment), sau đó chuyển xuống tầng mạng để truyền đi.\n* **Phân kênh (Demultiplexing - tại máy nhận):** Tầng giao vận nhận các segment từ tầng mạng, kiểm tra thông tin định danh trong header để xác định chính xác socket đích và bàn giao dữ liệu cho đúng tiến trình ứng dụng tương ứng.\n\n### 3. Hai cơ chế phân kênh phổ biến\n\n* **Phân kênh không kết nối (UDP):** Mỗi UDP socket được định danh bằng bộ 2 thông số: **(Địa chỉ IP đích, Số hiệu cổng đích)**. Các gói tin từ nhiều nguồn khác nhau nhưng có cùng IP đích và cổng đích đều được chuyển vào chung một socket.\n* **Phân kênh hướng kết nối (TCP):** Mỗi TCP socket được định danh bằng bộ 4 thông số: **(Địa chỉ IP nguồn, Cổng nguồn, Địa chỉ IP đích, Cổng đích)**. Hai kết nối đến cùng một cổng dịch vụ trên server nhưng khác IP nguồn hoặc cổng nguồn sẽ được phân tách vào hai socket độc lập.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Vẽ đúng sơ đồ luồng dữ liệu từ các tiến trình qua socket, tầng giao vận (ghép kênh/phân kênh) và tầng mạng",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          },
+          {
+            "id": "c2",
+            "key_concept": "Trình bày chính xác khái niệm và hoạt động ghép kênh (Multiplexing) tại phía gửi",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          },
+          {
+            "id": "c3",
+            "key_concept": "Trình bày chính xác khái niệm và hoạt động phân kênh (Demultiplexing) tại phía nhận",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          },
+          {
+            "id": "c4",
+            "key_concept": "Phân biệt cơ chế phân kênh UDP (bộ 2: IP đích, cổng đích) và TCP (bộ 4: IP nguồn, cổng nguồn, IP đích, cổng đích)",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b1.items.json:30dcf2b32b12:essay:1",
+      "item_type": "essay",
+      "topic_tag": "Tang Giao van - So sanh TCP va UDP",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "So sánh về chức năng, phương thức hoạt động và ưu nhược điểm của hai giao thức TCP và UDP. Cho một số ví dụ ứng dụng trên mạng Internet sử dụng các giao thức này ở tầng Giao vận.",
+        "model_answer_markdown": "### 1. Bảng so sánh chức năng và phương thức hoạt động của TCP và UDP\n\n| Tiêu chí | TCP (Transmission Control Protocol) | UDP (User Datagram Protocol) |\n| :--- | :--- | :--- |\n| **Phương thức hoạt động** | Hướng kết nối (Connection-oriented): thiết lập kết nối qua bắt tay 3 bước trước khi truyền và đóng kết nối sau khi xong. | Không kết nối (Connectionless): gửi trực tiếp từng datagram mà không cần bắt tay thiết lập kết nối. |\n| **Độ tin cậy** | Tin cậy: đảm bảo dữ liệu đến đúng thứ tự, không mất mát, không trùng lặp nhờ số thứ tự, ACK, checksum và truyền lại. | Không tin cậy (nỗ lực tối đa - Best-effort): gói tin có thể bị mất, đến sai thứ tự; chỉ có kiểm tra lỗi cơ bản (checksum). |\n| **Điều khiển luồng và tắc nghẽn** | Có cơ chế điều khiển luồng (flow control) và điều khiển tắc nghẽn (congestion control). | Không có điều khiển luồng và không có điều khiển tắc nghẽn. |\n| **Cấu trúc truyền** | Truyền theo luồng byte (byte-stream), không bảo toàn ranh giới thông điệp. | Truyền theo từng gói thông điệp độc lập (message-oriented), bảo toàn ranh giới gói. |\n| **Kích thước Header** | Lớn (tối thiểu 20 byte, tối đa 60 byte). | Nhỏ và cố định (8 byte). |\n\n### 2. Ưu điểm và nhược điểm\n\n* **TCP:**\n  * *Ưu điểm:* Đảm bảo toàn vẹn dữ liệu tuyệt đối, tự động thích ứng với tải mạng và năng lực bộ đệm của máy nhận.\n  * *Nhược điểm:* Độ trễ khởi tạo cao (do bắt tay 3 bước), chi phí header lớn, tốc độ truyền có thể bị gián đoạn khi phải chờ truyền lại gói mất.\n* **UDP:**\n  * *Ưu điểm:* Tốc độ truyền nhanh, độ trễ thấp, không tốn tài nguyên duy trì trạng thái kết nối, header gọn nhẹ, hỗ trợ truyền quảng bá (broadcast) và đa hướng (multicast).\n  * *Nhược điểm:* Không đảm bảo dữ liệu đến đích hoặc đúng thứ tự; ứng dụng phải tự xử lý độ tin cậy nếu cần; dễ gây tắc nghẽn mạng nếu gửi tốc độ cao.\n\n### 3. Ví dụ ứng dụng trên Internet\n\n* **Ứng dụng sử dụng TCP:** Duyệt web (HTTP/HTTPS), truyền tập tin (FTP), gửi/nhận thư điện tử (SMTP, IMAP, POP3), truy cập từ xa (SSH, Telnet).\n* **Ứng dụng sử dụng UDP:** Phân giải tên miền (DNS), cấp phát địa chỉ IP động (DHCP), quản trị mạng (SNMP), thoại và hội nghị trực tuyến (VoIP), phát video trực tiếp (live streaming), trò chơi trực tuyến thời gian thực.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "So sánh phương thức hoạt động (hướng kết nối vs không kết nối) và kích thước/cấu trúc gói tin",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          },
+          {
+            "id": "c2",
+            "key_concept": "So sánh các chức năng lõi: độ tin cậy, truyền lại, thứ tự gói, điều khiển luồng và điều khiển tắc nghẽn",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          },
+          {
+            "id": "c3",
+            "key_concept": "Phân tích rõ ưu điểm và nhược điểm của từng giao thức",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          },
+          {
+            "id": "c4",
+            "key_concept": "Nêu đúng các ví dụ ứng dụng thực tế sử dụng TCP và UDP",
+            "point_weight": 0.2,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b1.items.json:30dcf2b32b12:essay:2",
+      "item_type": "essay",
+      "topic_tag": "Tang Giao van - Khuon dang TCP Segment",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày khuôn dạng của TCP segment, nêu ý nghĩa của các tham số.",
+        "model_answer_markdown": "### 1. Khuôn dạng của TCP Segment\n\nMột TCP segment gồm phần tiêu đề (header, tối thiểu 20 byte) và phần dữ liệu ứng dụng (data):\n\n```text\n 0                   1                   2                   3\n 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1\n+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+\n|      Source Port (16 bit)     |   Destination Port (16 bit)   |\n+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+\n|                   Sequence Number (32 bit)                    |\n+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+\n|                Acknowledgment Number (32 bit)                 |\n+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+\n| HdrLen|   Unused  |C|E|U|A|P|R|S|F|  Receive Window (16 bit)  |\n| (4bit)|   (4 bit) |W|C|R|C|S|S|Y|I|                           |\n|       |           |R|E|G|K|H|T|N|N|                           |\n+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+\n|        Checksum (16 bit)      |   Urgent Data Pointer (16bit) |\n+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+\n|                    Options (độ dài thay đổi)                  |\n+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+\n|                                                               |\n|                 Application Data (Payload)                    |\n|                                                               |\n+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+\n```\n\n### 2. Ý nghĩa các tham số trong TCP Header\n\n* **Source Port (16 bit) & Destination Port (16 bit):** Số hiệu cổng của tiến trình gửi và tiến trình nhận, phục vụ việc ghép kênh và phân kênh.\n* **Sequence Number (32 bit):** Số thứ tự tính theo byte của byte dữ liệu đầu tiên trong segment này trên luồng dữ liệu, giúp bên nhận sắp xếp lại đúng thứ tự và phát hiện gói trùng.\n* **Acknowledgment Number (32 bit):** Số thứ tự của byte tiếp theo mà bên nhận kỳ vọng nhận được từ bên gửi (cơ chế báo nhận tích lũy - cumulative ACK).\n* **Header Length / Data Offset (4 bit):** Chỉ ra độ dài phần tiêu đề TCP tính theo đơn vị từ 32-bit (4 byte). Khi không có trường Options, giá trị là 5 (tương đương 20 byte).\n* **Unused / Reserved (4 bit - hoặc 6 bit theo chuẩn cũ):** Dành dự trữ cho các mở rộng trong tương lai, mặc định bằng 0.\n* **Các bit cờ điều khiển (Flags):**\n  * **ACK:** Xác nhận giá trị trong trường Acknowledgment Number là hợp lệ.\n  * **SYN:** Đồng bộ số thứ tự ban đầu khi thiết lập kết nối.\n  * **FIN:** Yêu cầu kết thúc kết nối từ phía gửi.\n  * **RST:** Khởi tạo lại (ngắt khẩn cấp) kết nối khi xảy ra lỗi.\n  * **PSH:** Yêu cầu tầng giao vận đẩy dữ liệu lên tầng ứng dụng ngay lập tức.\n  * **URG:** Báo hiệu trong segment có dữ liệu khẩn cấp.\n  * **CWR, ECE (tùy chọn ECN):** Thông báo tắc nghẽn tường minh.\n* **Receive Window (16 bit):** Cho biết dung lượng bộ đệm còn trống (tính theo byte) của bên nhận, dùng cho cơ chế điều khiển luồng.\n* **Checksum (16 bit):** Mã kiểm tra lỗi (tổng bù 1) cho cả tiêu đề giả (pseudo-header), TCP header và dữ liệu.\n* **Urgent Data Pointer (16 bit):** Chỉ vị trí kết thúc của dữ liệu khẩn cấp (chỉ có ý nghĩa khi cờ URG = 1).\n* **Options (tùy chọn):** Chứa các tham số mở rộng như kích thước đoạn tối đa (MSS), tỉ lệ cửa sổ (Window Scale), dấu thời gian (Timestamp).\n* **Application Data:** Dữ liệu thực tế từ tầng ứng dụng cần truyền đi.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Vẽ hoặc mô tả đúng cấu trúc tổng thể TCP segment (header tối thiểu 20 byte, các hàng 32-bit, phần dữ liệu)",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c2",
+            "key_concept": "Giải thích đúng Source/Destination Port, Sequence Number và Acknowledgment Number",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c3",
+            "key_concept": "Giải thích đúng Header Length và các cờ điều khiển chính (ACK, SYN, FIN, RST, PSH, URG)",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c4",
+            "key_concept": "Giải thích đúng Receive Window, Checksum, Urgent Pointer và trường Options",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b1.items.json:30dcf2b32b12:essay:3",
+      "item_type": "essay",
+      "topic_tag": "Tang Giao van - Khuon dang UDP Segment",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày khuôn dạng của UDP segment, nêu ý nghĩa của các tham số.",
+        "model_answer_markdown": "### 1. Khuôn dạng của UDP Segment\n\nUDP có cấu trúc tiêu đề rất gọn nhẹ, cố định 8 byte (gồm 4 trường, mỗi trường 16 bit), theo sau là phần dữ liệu ứng dụng:\n\n```text\n 0                   1                   2                   3\n 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1\n+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+\n|      Source Port (16 bit)     |   Destination Port (16 bit)   |\n+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+\n|        Length (16 bit)        |       Checksum (16 bit)       |\n+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+\n|                                                               |\n|                 Application Data (Payload)                    |\n|                                                               |\n+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+\n```\n\n### 2. Ý nghĩa của các tham số\n\n* **Source Port (16 bit):** Số hiệu cổng của tiến trình gửi dữ liệu. Tham số này là tùy chọn (có thể đặt bằng 0 nếu bên gửi không cần nhận gói tin phản hồi), dùng để bên nhận biết địa chỉ trả lời khi cần.\n* **Destination Port (16 bit):** Số hiệu cổng của tiến trình đích trên máy nhận, giúp tầng giao vận thực hiện phân kênh dữ liệu đến đúng socket.\n* **Length (16 bit):** Tổng độ dài tính bằng byte của toàn bộ UDP segment (bao gồm cả 8 byte UDP header và phần dữ liệu ứng dụng). Giá trị nhỏ nhất là 8 byte (khi không có dữ liệu).\n* **Checksum (16 bit):** Giá trị kiểm tra lỗi bằng phương pháp cộng bù 1 (1's complement) trên phần tiêu đề giả IP, UDP header và dữ liệu. Cho phép bên nhận phát hiện lỗi bit phát sinh trong quá trình truyền; nếu phát hiện lỗi, gói tin thường bị loại bỏ.\n* **Application Data (Payload):** Khối dữ liệu do tiến trình tầng ứng dụng chuyển xuống để truyền đi (ví dụ: bản tin truy vấn DNS, khung âm thanh VoIP).",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày đúng cấu trúc UDP segment với phần header cố định 8 byte (4 trường 16-bit) và phần dữ liệu",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c2",
+            "key_concept": "Nêu đúng ý nghĩa của Source Port và Destination Port",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c3",
+            "key_concept": "Nêu đúng ý nghĩa của trường Length (tổng độ dài header + dữ liệu tính theo byte)",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c4",
+            "key_concept": "Nêu đúng ý nghĩa và cách hoạt động cơ bản của trường Checksum",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b1.items.json:30dcf2b32b12:essay:4",
+      "item_type": "essay",
+      "topic_tag": "Tang Giao van - Nguyen ly truyen du lieu tin cay",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Vẽ sơ đồ mô tả và trình bày nguyên lý của việc truyền dữ liệu tin cậy.",
+        "model_answer_markdown": "### 1. Sơ đồ mô hình truyền dữ liệu tin cậy (RDT)\n\n```text\n   Tầng Ứng dụng (Bên gửi)                  Tầng Ứng dụng (Bên nhận)\n              |                                         ^\n     rdt_send(data)                            deliver_data(data)\n              v                                         |\n  +-----------------------+                 +-----------------------+\n  |  Giao thức RDT (Gửi)  |                 | Giao thức RDT (Nhận)  |\n  +-----------+-----------+                 +-----------+-----------+\n              |         ^                     |         ^\n    udt_send(pkt)  rdt_rcv(rcvpkt)  udt_send(ack)  rdt_rcv(rcvpkt)\n              v         |                     v         |\n  +-----------------------------------------------------------------+\n  |         Kênh truyền không tin cậy (Unreliable Channel)          |\n  |      (Có thể xảy ra lỗi bit, mất gói, trễ hoặc đảo thứ tự)      |\n  +-----------------------------------------------------------------+\n```\n\n### 2. Nguyên lý truyền dữ liệu tin cậy\n\nMục tiêu của truyền dữ liệu tin cậy là cung cấp một kênh truyền trừu tượng đảm bảo dữ liệu từ bên gửi đến bên nhận **không bị lỗi bit, không bị mất, không bị trùng lặp và giữ đúng thứ tự**, mặc dù kênh truyền vật lý/tầng mạng bên dưới không đáng tin cậy.\n\nĐể đạt được điều này, giao thức truyền tin cậy kết hợp các cơ chế cốt lõi sau:\n\n1. **Phát hiện lỗi (Error Detection):** Bên gửi tính toán mã kiểm tra lỗi (Checksum) gắn vào gói tin. Bên nhận tính lại checksum để phát hiện các bit bị biến đổi trong quá trình truyền.\n2. **Phản hồi từ bên nhận (Receiver Feedback):** Bên nhận gửi lại các bản tin điều khiển để thông báo trạng thái nhận gói:\n   * **ACK (Acknowledgment):** Xác nhận đã nhận gói tin nguyên vẹn.\n   * **NAK (Negative Acknowledgment):** Báo gói tin bị lỗi, yêu cầu gửi lại (hoặc thay thế bằng ACK trùng lặp).\n3. **Truyền lại (Retransmission):** Khi nhận được báo lỗi hoặc khi hết thời gian chờ, bên gửi phát lại gói tin tương ứng.\n4. **Đánh số thứ tự gói tin (Sequence Numbers):** Gắn số thứ tự vào mỗi gói tin để bên nhận phát hiện và loại bỏ gói bị trùng lặp (khi ACK bị lỗi hoặc bị trễ) cũng như sắp xếp lại đúng thứ tự.\n5. **Bộ định thời (Timer):** Bên gửi khởi động bộ đếm thời gian mỗi khi gửi gói. Nếu hết thời gian chờ (timeout) mà chưa nhận được ACK, bên gửi coi như gói tin hoặc ACK đã bị mất và chủ động truyền lại.\n6. **Truyền ống dẫn (Pipelining):** Cho phép gửi liên tiếp nhiều gói tin chưa cần chờ ACK ngay (dùng cửa sổ trượt như Go-Back-N hoặc Selective Repeat) để nâng cao hiệu suất sử dụng băng thông so với cơ chế dừng-và-chờ (Stop-and-Wait).",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Vẽ đúng sơ đồ phân tầng giữa giao thức RDT (rdt_send, deliver_data) và kênh không tin cậy (udt_send, rdt_rcv) với luồng hai chiều",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c2",
+            "key_concept": "Nêu rõ mục tiêu của truyền tin cậy (không lỗi, không mất, không trùng, đúng thứ tự trên kênh không tin cậy)",
+            "point_weight": 0.2,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c3",
+            "key_concept": "Trình bày đầy đủ các cơ chế nền tảng: Checksum, ACK/NAK, truyền lại, số thứ tự gói và bộ định thời (Timer)",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c4",
+            "key_concept": "Đề cập đến nguyên lý nâng cao hiệu suất bằng truyền ống dẫn (Pipelining / Go-Back-N / Selective Repeat)",
+            "point_weight": 0.15,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b1.items.json:30dcf2b32b12:essay:5",
+      "item_type": "essay",
+      "topic_tag": "Tang Giao van - Cac phien ban giao thuc RDT",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày cơ chế hoạt động của giao thức truyền tin cậy (rdt – reliable data transfer protocol), từ phiên bản rdt1.0, rdt2.0, rdt2.2 đến rdt3.0.",
+        "model_answer_markdown": "Giao thức truyền dữ liệu tin cậy (RDT) được xây dựng tăng dần qua từng phiên bản theo mức độ phức tạp của kênh truyền bên dưới:\n\n### 1. Phiên bản rdt1.0 (Kênh truyền hoàn toàn tin cậy)\n* **Giả thiết kênh truyền:** Không xảy ra lỗi bit và không mất gói tin.\n* **Cơ chế hoạt động:** Rất đơn giản, chỉ có 1 trạng thái ở mỗi bên. Bên gửi nhận dữ liệu từ tầng trên, đóng gói và gửi xuống kênh. Bên nhận nhận gói, tách dữ liệu và giao lên tầng trên. Không cần cơ chế phản hồi hay truyền lại.\n\n### 2. Phiên bản rdt2.0 (Kênh truyền có lỗi bit)\n* **Giả thiết kênh truyền:** Gói tin không bị mất nhưng có thể bị lỗi bit.\n* **Cơ chế hoạt động (Dừng và chờ - Stop-and-Wait):**\n  * Bổ sung **Checksum** (phát hiện lỗi), **ACK/NAK** (phản hồi từ bên nhận) và **Truyền lại**.\n  * Bên gửi phát gói tin rồi dừng chờ phản hồi. Nếu nhận được **ACK**, bên gửi chuyển sang gửi gói kế tiếp. Nếu nhận được **NAK**, bên gửi truyền lại gói cũ.\n* **Hạn chế:** Nếu chính gói ACK hoặc NAK bị lỗi bit, bên gửi không biết bên nhận đã nhận đúng dữ liệu hay chưa. Nếu gửi lại sẽ gây trùng dữ liệu vì chưa có số thứ tự (được khắc phục từ rdt2.1 bằng cách thêm số thứ tự 0 và 1).\n\n### 3. Phiên bản rdt2.2 (Giao thức không dùng NAK trên kênh có lỗi bit)\n* **Giả thiết kênh truyền:** Có lỗi bit, không mất gói.\n* **Cơ chế hoạt động:** Loại bỏ hoàn toàn gói NAK, chỉ sử dụng **ACK kèm số thứ tự** (ACK 0 hoặc ACK 1) để xác nhận gói tin hợp lệ nhận được gần nhất.\n* Nếu bên nhận nhận được gói bị lỗi hoặc sai số thứ tự, nó gửi lại ACK của gói hợp lệ trước đó. Khi bên gửi nhận được **ACK trùng lặp** (duplicate ACK) cho gói trước, nó hiểu gói hiện tại gặp lỗi và thực hiện truyền lại.\n\n### 4. Phiên bản rdt3.0 (Kênh truyền có cả lỗi bit và mất gói)\n* **Giả thiết kênh truyền:** Gói tin vừa có thể bị lỗi bit, vừa có thể bị mất (mất gói dữ liệu hoặc mất gói ACK).\n* **Cơ chế hoạt động (Giao thức bit luân phiên - Alternating-Bit Protocol):**\n  * Kế thừa toàn bộ cơ chế của rdt2.2 (checksum, số thứ tự 0/1, ACK có số thứ tự) và bổ sung **bộ định thời đếm ngược (Countdown Timer)** tại bên gửi.\n  * Sau khi gửi gói tin, bên gửi khởi động timer. Nếu hết thời gian chờ (timeout) mà chưa nhận được ACK đúng số thứ tự, bên gửi mặc định gói dữ liệu hoặc ACK đã bị mất và truyền lại gói tin, đồng thời khởi động lại timer.\n  * Trường hợp gói ACK chỉ bị trễ chứ không mất dẫn đến bên gửi phát lại gói trùng, bên nhận dựa vào số thứ tự 0/1 để loại bỏ bản sao trùng lặp và vẫn gửi ACK tương ứng.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày đúng giả thiết và cơ chế rdt1.0 (kênh lý tưởng, không lỗi, không mất)",
+            "point_weight": 0.15,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c2",
+            "key_concept": "Trình bày đúng rdt2.0 (kênh lỗi bit, checksum, ACK/NAK, stop-and-wait và hạn chế khi ACK/NAK bị lỗi)",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c3",
+            "key_concept": "Trình bày đúng rdt2.2 (bỏ NAK, dùng ACK kèm số thứ tự 0/1, xử lý duplicate ACK)",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c4",
+            "key_concept": "Trình bày đúng rdt3.0 (kênh vừa lỗi bit vừa mất gói, bổ sung Timer/Timeout và xử lý gói trùng do trễ)",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b1.items.json:30dcf2b32b12:essay:6",
+      "item_type": "essay",
+      "topic_tag": "Tang Giao van - Truyen lai trong TCP",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Vẽ sơ đồ và giải thích các tình huống phải truyền lại khi thực hiện truyền dữ liệu tin cậy sử dụng giao thức TCP trong hai trường hợp: mất gói tin báo nhận ACK và bị timeout sớm.",
+        "model_answer_markdown": "### 1. Trường hợp 1: Mất gói tin báo nhận ACK\n\n#### Sơ đồ trao đổi\n```text\nHost A (Bên gửi)                                  Host B (Bên nhận)\n   |                                                      |\n   |---- Seq=92, 8 bytes data --------------------------->|\n   | [Khởi động Timer]                                    | (Nhận đúng byte 92..99)\n   |                                                      |\n   |               X <------ ACK=100 ---------------------|\n   |           (ACK bị mất)                               |\n   |                                                      |\n [Timeout!]                                               |\n   |---- Seq=92, 8 bytes data (Truyền lại) -------------->|\n   | [Khởi động lại Timer]                                | (Phát hiện gói trùng,\n   |                                                      |  hủy dữ liệu trùng)\n   |<----------------------- ACK=100 ---------------------|\n   | [Hủy Timer]                                          |\n```\n\n#### Giải thích\n* Host A gửi segment có số thứ tự `Seq=92` chứa 8 byte dữ liệu (byte 92 đến 99) và bắt đầu đếm thời gian (Timer).\n* Host B nhận thành công segment và gửi gói báo nhận `ACK=100` (báo đã nhận đến byte 99, chờ byte 100), nhưng gói `ACK=100` bị mất trên mạng.\n* Khi bộ định thời của Host A hết hạn (**Timeout**), Host A không biết gói dữ liệu hay gói ACK bị mất nên buộc phải truyền lại segment `Seq=92` và khởi động lại Timer.\n* Host B nhận lại `Seq=92`, dựa vào số thứ tự nhận biết dữ liệu này đã có trước đó nên loại bỏ phần dữ liệu trùng (không giao lại cho tầng ứng dụng) và gửi lại `ACK=100` để xác nhận cho Host A.\n\n---\n\n### 2. Trường hợp 2: Bị Timeout sớm (Premature Timeout)\n\n#### Sơ đồ trao đổi\n```text\nHost A (Bên gửi)                                  Host B (Bên nhận)\n   |                                                      |\n   |---- Seq=92, 8 bytes data --------------------------->|\n   | [Khởi động Timer]                                    | (Nhận byte 92..99)\n   |---- Seq=100, 20 bytes data ------------------------->|\n   |                                      ACK=100 --------| (Nhận byte 100..119)\n   |                             (đến trễ)  /             |\n   |                                       /  ACK=120 ----|\n [Timeout sớm!]                           /      /        |\n   |---- Seq=92, 8 bytes (Truyền lại) ---+------+-------->|\n   | [Khởi động lại Timer]               |      |         |\n   |<--------------- ACK=100 ------------+      |         |\n   |<--------------- ACK=120 -------------------+         | (Nhận gói trùng Seq=92,\n   | [Hủy Timer - xác nhận đến byte 119]                  |  hủy dữ liệu trùng)\n   |<----------------------- ACK=120 ---------------------|\n```\n\n#### Giải thích\n* Host A gửi liên tiếp hai segment: `Seq=92` (8 byte) và `Seq=100` (20 byte). Host B nhận đủ cả hai và lần lượt gửi về `ACK=100` và `ACK=120`.\n* Do độ trễ mạng lớn, cả hai gói ACK chưa kịp về đến Host A trước khi Timer của segment `Seq=92` hết hạn (**Timeout sớm**).\n* Host A buộc phải truyền lại segment `Seq=92` và đặt lại Timer.\n* Ngay sau đó, `ACK=100` rồi `ACK=120` về đến Host A. Nhờ cơ chế **báo nhận tích lũy (Cumulative ACK)**, khi nhận được `ACK=120`, Host A biết toàn bộ dữ liệu đến byte 119 (bao gồm cả `Seq=92` và `Seq=100`) đã tới đích an toàn nên không truyền lại `Seq=100` nữa.\n* Phía Host B khi nhận được gói truyền lại `Seq=92` sẽ phát hiện trùng lặp, bỏ qua dữ liệu trùng và gửi lại `ACK=120` (byte tiếp theo đang chờ).",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Vẽ đúng sơ đồ trường hợp mất gói tin ACK với các giá trị Seq/ACK và mốc Timeout hợp lý",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c2",
+            "key_concept": "Giải thích đúng cơ chế truyền lại khi mất ACK và cách bên nhận xử lý gói trùng lặp",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c3",
+            "key_concept": "Vẽ đúng sơ đồ trường hợp Timeout sớm khi ACK đến trễ",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c4",
+            "key_concept": "Giải thích đúng vai trò của Cumulative ACK và cách tránh truyền lại không cần thiết trong trường hợp Timeout sớm",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b1.items.json:30dcf2b32b12:essay:7",
+      "item_type": "essay",
+      "topic_tag": "Tang Giao van - Dieu khien luong TCP",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày phương pháp điều khiển luồng dữ liệu của giao thức TCP.",
+        "model_answer_markdown": "### 1. Mục đích của điều khiển luồng (Flow Control)\nĐiều khiển luồng là dịch vụ cân bằng tốc độ truyền giữa bên gửi và bên nhận, nhằm ngăn chặn bên gửi truyền dữ liệu quá nhanh làm **tràn bộ đệm nhận (Receive Buffer)** của bên nhận khi tiến trình ứng dụng phía nhận đọc dữ liệu chậm.\n\n### 2. Cơ chế hoạt động dựa trên cửa sổ nhận (`rwnd`)\n\nTCP thực hiện điều khiển luồng bằng cách sử dụng trường **Receive Window (`rwnd`)** trong phần tiêu đề TCP:\n\n1. **Theo dõi dung lượng trống tại bên nhận:**\n   Bên nhận cấp phát một bộ đệm có kích thước tổng là `RcvBuffer` và duy trì hai biến:\n   * `LastByteRead`: Số thứ tự byte cuối cùng mà tiến trình ứng dụng đã đọc khỏi bộ đệm.\n   * `LastByteRcvd`: Số thứ tự byte cuối cùng đã đến từ mạng và được lưu vào bộ đệm.\n\n   Để không tràn bộ đệm, cần đảm bảo:\n   `LastByteRcvd - LastByteRead <= RcvBuffer`\n\n   Dung lượng còn trống trong bộ đệm nhận (`rwnd`) được tính bằng công thức:\n   `rwnd = RcvBuffer - (LastByteRcvd - LastByteRead)`\n\n2. **Quảng bá cửa sổ nhận:**\n   Bên nhận ghi giá trị `rwnd` hiện tại vào trường **Receive Window** trong mỗi TCP segment (gói ACK hoặc dữ liệu) gửi ngược lại cho bên gửi.\n\n3. **Giới hạn tốc độ gửi tại bên gửi:**\n   Bên gửi theo dõi hai biến `LastByteSent` (byte cuối cùng đã gửi) và `LastByteAcked` (byte cuối cùng đã được xác nhận). Trong suốt vòng đời kết nối, bên gửi luôn đảm bảo lượng dữ liệu đang truyền trên mạng chưa được ACK không vượt quá `rwnd`:\n   `LastByteSent - LastByteAcked <= rwnd`\n\n### 3. Xử lý tình huống đặc biệt khi `rwnd = 0`\n* Khi bộ đệm bên nhận đầy (`rwnd = 0`), bên gửi ngừng truyền dữ liệu mới. Tuy nhiên, nếu bên nhận sau đó giải phóng bộ đệm nhưng không có dữ liệu để gửi ngược lại, bên gửi sẽ không nhận được thông báo cập nhật `rwnd`, dẫn đến bế tắc (deadlock).\n* **Cách giải quyết của TCP:** Khi `rwnd = 0`, bên gửi định kỳ gửi các gói tin thăm dò kích thước 1 byte (zero-window probe). Bên nhận trả về ACK kèm giá trị `rwnd` mới nhất; khi `rwnd > 0`, bên gửi tiếp tục truyền bình thường.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu rõ mục tiêu của điều khiển luồng TCP là chống tràn bộ đệm bên nhận (RcvBuffer)",
+            "point_weight": 0.2,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c2",
+            "key_concept": "Trình bày chính xác công thức tính cửa sổ nhận rwnd = RcvBuffer - (LastByteRcvd - LastByteRead)",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c3",
+            "key_concept": "Nêu rõ cách quảng bá rwnd trong TCP header và điều kiện ràng buộc phía gửi: LastByteSent - LastByteAcked <= rwnd",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c4",
+            "key_concept": "Giải thích tình huống bế tắc khi rwnd = 0 và cơ chế gửi gói thăm dò 1 byte để khắc phục",
+            "point_weight": 0.2,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b1.items.json:30dcf2b32b12:essay:8",
+      "item_type": "essay",
+      "topic_tag": "Tang Giao van - Quan ly ket noi TCP",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày phương pháp quản lý kết nối của giao thức TCP.",
+        "model_answer_markdown": "Quản lý kết nối trong TCP bao gồm hai giai đoạn chính: **thiết lập kết nối** (bắt tay 3 bước) và **đóng kết nối** (bắt tay 4 bước).\n\n### 1. Thiết lập kết nối TCP (Bắt tay 3 bước - 3-Way Handshake)\nMục đích là đồng bộ hóa số thứ tự ban đầu (ISN) và cấp phát tài nguyên (bộ đệm, biến trạng thái) ở cả Client và Server:\n\n1. **Bước 1 (SYN):** Client gửi một TCP segment đặc biệt (không chứa dữ liệu ứng dụng) với cờ `SYN = 1`, chọn ngẫu nhiên số thứ tự ban đầu `seq = client_isn`. Client chuyển sang trạng thái `SYN_SENT`.\n2. **Bước 2 (SYN-ACK):** Server nhận được SYN, cấp phát bộ đệm và biến TCP, sau đó gửi lại segment với `SYN = 1`, `ACK = 1`, `ack = client_isn + 1`, và chọn số thứ tự ban đầu của mình `seq = server_isn`. Server chuyển sang trạng thái `SYN_RCVD`.\n3. **Bước 3 (ACK):** Client nhận được SYN-ACK, cấp phát bộ đệm và biến TCP, gửi lại segment xác nhận với `SYN = 0`, `ACK = 1`, `seq = client_isn + 1`, `ack = server_isn + 1` (segment này đã có thể mang dữ liệu ứng dụng). Client chuyển sang trạng thái `ESTABLISHED`; khi Server nhận được gói này cũng chuyển sang `ESTABLISHED`.\n\n### 2. Đóng kết nối TCP (Bắt tay 4 bước - 4-Way Handshake)\nDo TCP là kết nối song công (full-duplex), mỗi chiều truyền dữ liệu được đóng độc lập:\n\n1. **Bước 1 (FIN từ Client):** Khi muốn đóng kết nối, Client gửi segment có cờ `FIN = 1` và chuyển sang trạng thái `FIN_WAIT_1`.\n2. **Bước 2 (ACK từ Server):** Server nhận được FIN, gửi lại gói xác nhận `ACK = 1` và chuyển sang trạng thái `CLOSE_WAIT`. Client nhận được ACK chuyển sang `FIN_WAIT_2` (lúc này chiều Client -> Server đã đóng, nhưng Server vẫn có thể tiếp tục gửi nốt dữ liệu cho Client).\n3. **Bước 3 (FIN từ Server):** Khi Server hoàn tất gửi dữ liệu, Server gửi segment có cờ `FIN = 1` cho Client và chuyển sang trạng thái `LAST_ACK`.\n4. **Bước 4 (ACK từ Client):** Client nhận được FIN, gửi lại `ACK = 1` và chuyển sang trạng thái `TIME_WAIT` (chờ một khoảng thời gian bằng 2 lần thời gian sống tối đa của segment - thường 30s đến 120s - để đảm bảo nếu gói ACK cuối bị mất thì có thể truyền lại, đồng thời tránh gói tin cũ trên mạng gây nhiễu kết nối mới). Sau đó Client chuyển sang `CLOSED`. Server ngay khi nhận được ACK cuối cũng giải phóng tài nguyên và chuyển sang `CLOSED`.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày đúng 3 bước thiết lập kết nối (SYN, SYN-ACK, ACK) kèm các cờ và số thứ tự seq/ack",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c2",
+            "key_concept": "Nêu rõ việc cấp phát bộ đệm/biến và các trạng thái chính khi thiết lập (SYN_SENT, SYN_RCVD, ESTABLISHED)",
+            "point_weight": 0.15,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c3",
+            "key_concept": "Trình bày đúng 4 bước đóng kết nối (FIN, ACK, FIN, ACK) theo tính chất song công của TCP",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c4",
+            "key_concept": "Giải thích ý nghĩa của trạng thái TIME_WAIT trước khi giải phóng hoàn toàn kết nối",
+            "point_weight": 0.15,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b1.items.json:30dcf2b32b12:essay:9",
+      "item_type": "essay",
+      "topic_tag": "Tang Giao van - Dieu khien tac nghen TCP",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày phương pháp điều khiển tắc nghẽn của giao thức TCP.",
+        "model_answer_markdown": "### 1. Nguyên lý chung của điều khiển tắc nghẽn TCP\nTCP sử dụng phương pháp **điều khiển tắc nghẽn đầu cuối (end-to-end)**: mạng không cung cấp phản hồi trực tiếp mà bên gửi tự suy đoán tình trạng tắc nghẽn dựa trên các sự kiện mất gói tin (Timeout hoặc nhận 3 ACK trùng lặp).\n\nBên gửi duy trì biến **cửa sổ tắc nghẽn (`cwnd` - Congestion Window)** và ngưỡng khởi động chậm (`ssthresh`). Lượng dữ liệu đang gửi chưa được ACK luôn bị giới hạn bởi cả điều khiển tắc nghẽn và điều khiển luồng:\n`LastByteSent - LastByteAcked <= min(cwnd, rwnd)`\n\nTốc độ gửi xấp xỉ `cwnd / RTT`.\n\n### 2. Ba giai đoạn trong thuật toán điều khiển tắc nghẽn TCP (TCP Reno)\n\n1. **Khởi động chậm (Slow Start):**\n   * Khi kết nối mới thiết lập, `cwnd` khởi tạo nhỏ (thường là 1 MSS).\n   * Mỗi khi nhận được một ACK hợp lệ, `cwnd` tăng thêm 1 MSS. Kết quả là `cwnd` **tăng gấp đôi theo hàm mũ sau mỗi RTT**.\n   * Giai đoạn này kết thúc khi xảy ra mất gói hoặc khi `cwnd >= ssthresh` (chuyển sang Tránh tắc nghẽn).\n\n2. **Tránh tắc nghẽn (Congestion Avoidance):**\n   * Khi `cwnd >= ssthresh`, tốc độ gửi đã tiệm cận giới hạn mạng nên TCP chuyển sang tăng thận trọng (tăng cộng tính - Additive Increase).\n   * Mỗi khi nhận được ACK, `cwnd` tăng thêm `MSS * (MSS / cwnd)`, tức là **tăng tuyến tính khoảng 1 MSS sau mỗi RTT**.\n\n3. **Phản ứng khi phát hiện tắc nghẽn và Phục hồi nhanh (Fast Recovery):**\n   * **Trường hợp 1 - Xảy ra Timeout (tắc nghẽn nghiêm trọng):**\n     Đặt `ssthresh = cwnd / 2`, giảm mạnh `cwnd = 1 MSS` và quay lại giai đoạn **Khởi động chậm**.\n   * **Trường hợp 2 - Nhận 3 ACK trùng lặp (3 Duplicate ACKs - tắc nghẽn nhẹ):**\n     Các gói sau vẫn tới được đích nên mạng chưa tắc hoàn toàn. TCP thực hiện **Truyền lại nhanh (Fast Retransmit)** ngay lập tức mà không chờ Timeout.\n     * Ở phiên bản **TCP Reno:** đặt `ssthresh = cwnd / 2`, đặt `cwnd = ssthresh + 3 MSS` (tương đương giảm một nửa cửa sổ - Multiplicative Decrease) rồi đi vào giai đoạn **Phục hồi nhanh (Fast Recovery)** trước khi chuyển sang Tránh tắc nghẽn.\n     * Ở phiên bản **TCP Tahoe** (cũ hơn): luôn đưa `cwnd` về `1 MSS` bất kể là Timeout hay 3 Duplicate ACKs.\n\n### 3. Đặc tính AIMD\nSự kết hợp giữa tăng tuyến tính trong Congestion Avoidance và giảm một nửa khi có 3 Duplicate ACKs tạo nên cơ chế **AIMD (Additive Increase, Multiplicative Decrease)** với đồ thị `cwnd` có dạng răng cưa, giúp các luồng TCP chia sẻ băng thông công bằng và ổn định.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày khái niệm cửa sổ tắc nghẽn (cwnd), ngưỡng ssthresh và ràng buộc LastByteSent - LastByteAcked <= min(cwnd, rwnd)",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c2",
+            "key_concept": "Giải thích đúng giai đoạn Khởi động chậm (Slow Start: tăng gấp đôi theo hàm mũ mỗi RTT)",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c3",
+            "key_concept": "Giải thích đúng giai đoạn Tránh tắc nghẽn (Congestion Avoidance: tăng tuyến tính 1 MSS mỗi RTT)",
+            "point_weight": 0.2,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c4",
+            "key_concept": "Phân biệt chính xác cách xử lý khi Timeout (cwnd = 1 MSS) và khi có 3 Duplicate ACKs (Fast Retransmit, Fast Recovery, nguyên lý AIMD)",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b1.items.json:30dcf2b32b12:essay:10",
+      "item_type": "essay",
+      "topic_tag": "Tang Mang - Chuc nang chinh",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày tóm tắt các chức năng chính của tầng mạng.",
+        "model_answer_markdown": "Tầng mạng (Network Layer) chịu trách nhiệm vận chuyển các gói tin (datagram/packet) từ máy chủ gửi đến máy chủ nhận qua nhiều mạng trung gian. Các chức năng chính bao gồm:\n\n1. **Chuyển tiếp (Forwarding - Mặt phẳng dữ liệu / Data Plane):**\n   * Là chức năng cục bộ tại từng bộ định tuyến (router).\n   * Khi một gói tin đến một cổng đầu vào của router, router tra cứu tiêu đề gói tin trong bảng chuyển tiếp (forwarding table) để đẩy gói tin ra đúng cổng đầu ra tương ứng trong thời gian cực ngắn (nano giây).\n\n2. **Định tuyến (Routing - Mặt phẳng điều khiển / Control Plane):**\n   * Là chức năng toàn cục trên toàn mạng nhằm tìm ra tuyến đường tối ưu từ nút nguồn đến nút đích.\n   * Sử dụng các thuật toán và giao thức định tuyến (như OSPF, RIP, BGP) để tính toán đường đi và xây dựng/cập nhật bảng chuyển tiếp cho từng router.\n\n3. **Đánh địa chỉ logic (Logical Addressing):**\n   * Cung cấp hệ thống địa chỉ logic duy nhất và phân cấp (như địa chỉ IPv4, IPv6) để định danh các giao diện mạng trên toàn cầu và hỗ trợ gom tuyến (route aggregation).\n\n4. **Thiết lập kết nối (Connection Setup - trong các mạng mạch ảo):**\n   * Ở một số kiến trúc tầng mạng hướng kết nối (như ATM, Frame Relay, MPLS), tầng mạng thực hiện bắt tay thiết lập đường đi logic và khởi tạo trạng thái tại các router dọc tuyến trước khi truyền dữ liệu.\n\n5. **Phân mảnh và hợp nhất gói tin (Fragmentation & Reassembly):**\n   * Nếu kích thước gói tin vượt quá đơn vị truyền tối đa (MTU) của liên kết vật lý phía dưới, tầng mạng chia nhỏ gói tin thành các mảnh nhỏ hơn (ví dụ trong IPv4) và ghép lại tại máy đích.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày chính xác chức năng Chuyển tiếp (Forwarding - hành động cục bộ tại router dựa trên bảng chuyển tiếp)",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c2",
+            "key_concept": "Trình bày chính xác chức năng Định tuyến (Routing - xác định đường đi toàn cục từ nguồn đến đích bằng thuật toán định tuyến)",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c3",
+            "key_concept": "Nêu thêm các chức năng hỗ trợ quan trọng: Thiết lập kết nối (mạng mạch ảo), đánh địa chỉ logic (IP) và phân mảnh/hợp nhất gói tin",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b1.items.json:30dcf2b32b12:essay:11",
+      "item_type": "essay",
+      "topic_tag": "Tang Mang - Kenh ao va Mach ao",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày khái niệm kênh ảo và cách xây dựng một kết nối ảo. Vẽ sơ đồ thể hiện việc các giao thức trao đổi tín hiệu để thiết lập một mạch ảo truyền dữ liệu trên mạng và giải thích.",
+        "model_answer_markdown": "### 1. Khái niệm kênh ảo / mạch ảo (Virtual Circuit - VC)\n**Kênh ảo (mạch ảo)** là một cơ chế cung cấp dịch vụ hướng kết nối ở tầng mạng, trong đó một tuyến đường logic cố định giữa máy gửi và máy nhận được thiết lập trước khi các gói tin được truyền đi. Tất cả các gói tin thuộc cùng một kênh ảo đều đi theo đúng tuyến đường đã định sẵn này.\n\nMột mạch ảo bao gồm 3 thành phần:\n1. **Một đường dẫn (Path):** Chuỗi các liên kết và router nằm giữa máy nguồn và máy đích.\n2. **Số hiệu mạch ảo (VC Number):** Mỗi chặng liên kết dọc theo đường dẫn được gán một mã số VC riêng (có thể thay đổi khi đi qua từng router để tránh xung đột số hiệu).\n3. **Các mục trong bảng chuyển tiếp:** Mỗi router trên tuyến lưu trạng thái ánh xạ `(Cổng vào, VC vào) -> (Cổng ra, VC ra)`.\n\n### 2. Cách xây dựng và vận hành một kết nối ảo\nVòng đời của một kết nối ảo gồm 3 giai đoạn:\n* **Giai đoạn 1 - Thiết lập mạch ảo (VC Setup):** Tầng giao vận yêu cầu tầng mạng thiết lập kết nối. Các router dọc đường đi nhận bản tin báo hiệu, chọn số hiệu VC cho từng chặng, cấp phát tài nguyên (như băng thông nếu cần) và ghi mục tương ứng vào bảng chuyển tiếp.\n* **Giai đoạn 2 - Truyền dữ liệu (Data Transfer):** Các gói tin mang số hiệu VC trong header đi dọc theo tuyến; mỗi router tra bảng chuyển tiếp, đổi sang số hiệu VC của chặng kế tiếp và đẩy ra cổng tương ứng.\n* **Giai đoạn 3 - Giải phóng mạch ảo (VC Teardown):** Khi kết thúc truyền, máy gửi hoặc máy nhận báo hiệu cho mạng để các router dọc tuyến xóa bỏ các mục VC tương ứng và giải phóng tài nguyên.\n\n### 3. Sơ đồ trao đổi tín hiệu thiết lập mạch ảo\n\n```text\nHost A                     Mạng (Các Router dọc tuyến)                    Host B\n  |                                     |                                   |\n  |-- (1) Initiate call (Yêu cầu) ----->|                                   |\n  |                                     |-- (2) Incoming call (Báo gọi) --->|\n  |                                     |<-- (3) Accept call (Chấp nhận) ---|\n  |<-- (4) Call connected (Đã nối) -----|                                   |\n  |                                     |                                   |\n  |=========== (5) Data flow begins (Bắt đầu truyền dữ liệu) ==============>|\n  |                                     |             (6) Receive data      |\n```\n\n### 4. Giải thích quá trình trao đổi tín hiệu (Signaling)\n* **(1) Initiate call:** Host A gửi bản tin báo hiệu yêu cầu thiết lập mạch ảo vào mạng, cung cấp địa chỉ của Host B và các tham số chất lượng dịch vụ cần thiết.\n* **(2) Incoming call:** Các router trong mạng xác định đường đi tới Host B, tạm thời chọn số hiệu VC trên từng chặng liên kết và chuyển tiếp bản tin báo hiệu đến Host B để thông báo có yêu cầu kết nối đến.\n* **(3) Accept call:** Host B kiểm tra và đồng ý thiết lập kết nối, gửi bản tin chấp nhận ngược lại vào mạng.\n* **(4) Call connected:** Bản tin chấp nhận đi ngược qua các router dọc tuyến để xác nhận chính thức các mục trong bảng chuyển tiếp và gửi thông báo kết nối thành công về Host A.\n* **(5) Data flow begins:** Mạch ảo đã hoàn tất, Host A bắt đầu gửi các gói dữ liệu gắn số hiệu VC vào mạng.\n* **(6) Receive data:** Các gói dữ liệu được các router chuyển tiếp nhanh theo bảng VC (thay đổi số hiệu VC qua từng chặng) và đến đúng Host B theo thứ tự.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày đúng khái niệm kênh ảo/mạch ảo và 3 thành phần cấu thành (đường dẫn, số hiệu VC, bảng chuyển tiếp tại router)",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c2",
+            "key_concept": "Trình bày đúng 3 giai đoạn xây dựng và vận hành kết nối ảo (VC Setup, Data Transfer, VC Teardown)",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c3",
+            "key_concept": "Vẽ đúng sơ đồ trao đổi tín hiệu 6 bước giữa Host A, các router mạng và Host B",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c4",
+            "key_concept": "Giải thích rõ ràng ý nghĩa từng bước trao đổi tín hiệu từ khởi tạo đến truyền nhận dữ liệu",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          }
+        ]
+      }
+    }
+  ],
+  "compiled_at": "2026-12-03T09:49:17.853Z",
+  "used_ai": false
+}

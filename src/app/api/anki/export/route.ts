@@ -6,6 +6,11 @@ import {
 } from "@/lib/anki/apkg-builder";
 import { ankiExportRequestSchema } from "@/lib/anki/backup-schema";
 import { requireSession } from "@/lib/auth/session";
+import {
+  getEffectiveSubjectForUser,
+  visibleStudyItemsWhere,
+  visibleSubjectsWhere,
+} from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
 import { fsrsCards, studyItems, subjects } from "@/lib/db/schema";
 
@@ -19,22 +24,15 @@ export async function POST(request: Request) {
     let deckName = "K-Practice";
 
     if (parsed.subject_id) {
-      const subjectRows = await appDb
-        .select({ id: subjects.id, name: subjects.name })
-        .from(subjects)
-        .where(
-          and(eq(subjects.id, parsed.subject_id), eq(subjects.userId, userId))
-        )
-        .limit(1);
-
-      if (!subjectRows[0]) {
+      const subject = await getEffectiveSubjectForUser(userId, parsed.subject_id);
+      if (!subject) {
         throw new AppError("NOT_FOUND", "Không tìm thấy môn học.", 404);
       }
-      deckName = `K-Practice::${subjectRows[0].name}`;
+      deckName = `K-Practice::${subject.name}`;
     }
 
     const conditions = [
-      eq(studyItems.userId, userId),
+      visibleStudyItemsWhere(userId),
       eq(studyItems.isVerified, true),
     ];
 
@@ -67,7 +65,7 @@ export async function POST(request: Request) {
       .from(studyItems)
       .innerJoin(
         subjects,
-        and(eq(studyItems.subjectId, subjects.id), eq(subjects.userId, userId))
+        and(eq(studyItems.subjectId, subjects.id), visibleSubjectsWhere(userId))
       )
       .leftJoin(
         fsrsCards,

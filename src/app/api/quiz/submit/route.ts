@@ -4,17 +4,20 @@ import type { NextRequest } from "next/server";
 import { z } from "zod";
 import { AppError, handleApiError, ok } from "@/lib/api-response";
 import { requireSession } from "@/lib/auth/session";
+import {
+  getEffectiveSubjectForUser,
+  recomputeAndSaveSubjectMastery,
+  visibleStudyItemsWhere,
+} from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
 import {
   examAttempts,
   fsrsCards,
   reviewLogs,
   studyItems,
-  subjects,
   type McqContent,
 } from "@/lib/db/schema";
 import {
-  getEffectiveRetention,
   isLeechCard,
   scheduleCardReview,
 } from "@/lib/fsrs/fsrs-engine";
@@ -71,12 +74,8 @@ export async function POST(request: NextRequest) {
     const parsed = submitQuizSchema.parse(rawBody);
 
     const attemptRows = await appDb
-      .select({
-        attempt: examAttempts,
-        examDate: subjects.examDate,
-      })
+      .select()
       .from(examAttempts)
-      .innerJoin(subjects, eq(examAttempts.subjectId, subjects.id))
       .where(
         and(
           eq(examAttempts.id, parsed.attempt_id),
@@ -85,12 +84,19 @@ export async function POST(request: NextRequest) {
       )
       .limit(1);
 
-    const foundAttempt = attemptRows[0];
-    if (!foundAttempt) {
+    const attempt = attemptRows[0];
+    if (!attempt) {
       throw new AppError("NOT_FOUND", "Không tìm thấy phiên thi.", 404);
     }
 
-    const { attempt, examDate } = foundAttempt;
+    const effectiveSubject = await getEffectiveSubjectForUser(
+      userId,
+      attempt.subjectId
+    );
+    if (!effectiveSubject) {
+      throw new AppError("NOT_FOUND", "Không tìm thấy môn học.", 404);
+    }
+    const examDate = effectiveSubject.examDate;
     if (attempt.completedAt !== null) {
       throw new AppError(
         "VALIDATION_ERROR",
@@ -127,7 +133,7 @@ export async function POST(request: NextRequest) {
         })
         .from(studyItems)
         .where(
-          and(eq(studyItems.userId, userId), inArray(studyItems.id, itemIds))
+          and(visibleStudyItemsWhere(userId), inArray(studyItems.id, itemIds))
         ),
       appDb
         .select()
@@ -437,54 +443,13 @@ export async function POST(request: NextRequest) {
       }
 
       // Recompute subject mastery_score and target_retention
-      const subjectItems = await tx
-        .select({
-          itemId: studyItems.id,
-          state: fsrsCards.state,
-          lapses: fsrsCards.lapses,
-          stability: fsrsCards.stability,
-        })
-        .from(studyItems)
-        .leftJoin(
-          fsrsCards,
-          and(
-            eq(fsrsCards.studyItemId, studyItems.id),
-            eq(fsrsCards.userId, userId)
-          )
-        )
-        .where(
-          and(
-            eq(studyItems.userId, userId),
-            eq(studyItems.subjectId, attempt.subjectId),
-            eq(studyItems.isVerified, true)
-          )
-        );
-
-      let scoreSum = 0;
-      for (const sItem of subjectItems) {
-        if (sItem.state === "review") {
-          scoreSum +=
-            (sItem.lapses ?? 0) === 0 || (sItem.stability ?? 0) >= 5 ? 1.0 : 0.85;
-        } else if (sItem.state === "learning" || sItem.state === "relearning") {
-          scoreSum += 0.35;
-        }
-      }
-
-      const mastery =
-        subjectItems.length > 0
-          ? Math.min(1, Math.max(0, scoreSum / subjectItems.length))
-          : 0;
-
-      await tx
-        .update(subjects)
-        .set({
-          masteryScore: mastery.toFixed(3),
-          targetRetention: getEffectiveRetention(daysLeft).toFixed(2),
-          updatedAt: now,
-        })
-        .where(
-          and(eq(subjects.id, attempt.subjectId), eq(subjects.userId, userId))
-        );
+      await recomputeAndSaveSubjectMastery(
+        tx,
+        userId,
+        attempt.subjectId,
+        examDate,
+        now
+      );
     });
 
     return ok({

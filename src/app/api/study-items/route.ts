@@ -4,6 +4,10 @@ import { z } from "zod";
 import { AppError, handleApiError, ok } from "@/lib/api-response";
 import { SQL_TAXONOMY_TAGS } from "@/lib/ai/schemas";
 import { requireSession } from "@/lib/auth/session";
+import {
+  ensureUserFsrsCards,
+  visibleStudyItemsWhere,
+} from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
 import {
   documents,
@@ -58,6 +62,8 @@ export async function GET(request: Request) {
     const session = await requireSession();
     const { searchParams } = new URL(request.url);
 
+    await ensureUserFsrsCards(session.user.id);
+
     const subjectId = searchParams.get("subject_id")?.trim() || null;
     const itemTypeParam = searchParams.get("item_type")?.trim() || null;
     const taxonomyParam = searchParams.get("taxonomy_tag")?.trim() || null;
@@ -71,7 +77,7 @@ export async function GET(request: Request) {
     );
     const offset = (page - 1) * limit;
 
-    const conditions = [eq(studyItems.userId, session.user.id)];
+    const conditions = [visibleStudyItemsWhere(session.user.id)];
 
     if (subjectId) {
       conditions.push(eq(studyItems.subjectId, subjectId));
@@ -111,6 +117,7 @@ export async function GET(request: Request) {
         .select({
           id: studyItems.id,
           subjectId: studyItems.subjectId,
+          isSystem: studyItems.isSystem,
           subjectName: subjects.name,
           documentId: studyItems.documentId,
           documentTitle: documents.title,
@@ -172,6 +179,7 @@ export async function GET(request: Request) {
         return {
           id: row.id,
           subject_id: row.subjectId,
+          is_system: row.isSystem,
           subject_name: row.subjectName ?? "Môn học",
           document_id: row.documentId,
           document_title: row.documentTitle ?? null,

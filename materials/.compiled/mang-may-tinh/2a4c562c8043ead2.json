@@ -1,0 +1,647 @@
+{
+  "relative_path": "mmt-essay-b2.items.json",
+  "title": "mmt-essay-b2.items",
+  "source_type": "docx",
+  "content_hash": "2a4c562c8043ead204bf924eabb8c20d6b7537272a53556accbac29bcd633d9b",
+  "total_pages": 1,
+  "raw_markdown": "<!-- PAGE:1 -->\n# Bộ câu hỏi biên soạn: mmt-essay-b2.items\n- [Tự luận] Trình bày khái niệm mạng máy tính và một cách phân loại mạng máy tính.\n- [Tự luận] Trình bày khái niệm mạng máy tính và kiến trúc mạng máy tính.\n- [Tự luận] Trình bày khái niệm mạng Internet và các thành phần của mạng Internet. Kể tên các chuẩn của mạng Internet.\n- [Tự luận] Trình bày khái niệm mạng Internet và các dịch vụ truyền tin trên mạng Internet.\n- [Tự luận] So sánh giữa hai kỹ thuật chuyển mạch kênh và chuyển mạch gói.\n- [Tự luận] Trình bày kiến trúc mạng Internet và các nhà cung cấp dịch vụ Internet (ISP – Internet Service Provider).\n- [Tự luận] Nêu khái niệm trễ và mất mát trong các mạng chuyển mạch gói. Trình bày các nguyên nhân dẫn đến việc trễ trong quá trình truyền tin trên mạng.\n- [Tự luận] Vẽ sơ đồ minh họa kiến trúc phân tầng tổng quát và trình bày nguyên lý phân tầng khi thiết kế mạng máy tính.\n- [Tự luận] Trình bày tóm tắt chức năng của các tầng trong mô hình tham chiếu OSI.\n- [Tự luận] Vẽ sơ đồ minh họa và giải thích mối quan hệ giữa các đơn vị dữ liệu ở các tầng kề nhau trong mô hình OSI.\n- [Tự luận] Vẽ sơ đồ và mô tả quá trình đóng gói để vận chuyển dữ liệu từ hệ thống A sang hệ thống B trong mô hình mạng Internet. Nêu tên các loại gói tin tương ứng với từng tầng.\n- [Tự luận] Trình bày tóm tắt chức năng của các tầng trong mô hình TCP/IP và kể tên một số giao thức tương ứng với từng tầng trong mô hình này.\n- [Tự luận] Trình bày các kiến trúc của ứng dụng: client/server và peer-to-peer. Lấy ví dụ ứng dụng mạng tương ứng với mỗi loại kiến trúc này.\n- [Tự luận] Trình bày các dịch vụ vận chuyển mà một ứng dụng cần và yêu cầu về các dịch vụ này đối với một số ứng dụng phổ biến như truyền file, thư điện tử, web, audio/video thời gian thực, tin nhắn nhanh, trò chơi tương tác.\n- [Tự luận] Trình bày 2 ứng dụng trên mạng máy tính đã học trong chương trình: nêu tên gọi, mục đích, giao thức sử dụng, cơ chế hoạt động.\n- [Tự luận] Trình bày 2 ứng dụng mạng: Web và DNS. Nêu mục đích của ứng dụng, giao thức sử dụng (cả tầng ứng dụng và tầng giao vận) và cơ chế hoạt động của ứng dụng.\n- [Tự luận] Trình bày 2 ứng dụng mạng: Thư điện tử (email) và chia sẻ file P2P. Nêu mục đích của ứng dụng, giao thức sử dụng (cả tầng ứng dụng và tầng giao vận) và cơ chế hoạt động của ứng dụng.\n- [Tự luận] Lấy một ví dụ và viết chương trình ứng dụng lập trình socket với TCP.\n- [Tự luận] Lấy một ví dụ và viết chương trình ứng dụng lập trình socket với UDP.\n- [Tự luận] Trình bày tóm tắt các dịch vụ mà tầng giao vận cung cấp.",
+  "chunks": [
+    {
+      "chunk_index": 0,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: mmt-essay-b2.items",
+      "content": "- [Tự luận] Trình bày khái niệm mạng máy tính và một cách phân loại mạng máy tính.\n- [Tự luận] Trình bày khái niệm mạng máy tính và kiến trúc mạng máy tính.\n- [Tự luận] Trình bày khái niệm mạng Internet và các thành phần của mạng Internet. Kể tên các chuẩn của mạng Internet.\n- [Tự luận] Trình bày khái niệm mạng Internet và các dịch vụ truyền tin trên mạng Internet.\n- [Tự luận] So sánh giữa hai kỹ thuật chuyển mạch kênh và chuyển mạch gói.\n- [Tự luận] Trình bày kiến trúc mạng Internet và các nhà cung cấp dịch vụ Internet (ISP – Internet Service Provider).\n- [Tự luận] Nêu khái niệm trễ và mất mát trong các mạng chuyển mạch gói. Trình bày các nguyên nhân dẫn đến việc trễ trong quá trình truyền tin trên mạng.",
+      "token_count": 179,
+      "embedding": null
+    },
+    {
+      "chunk_index": 1,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: mmt-essay-b2.items",
+      "content": "chuyển mạch gói. Trình bày các nguyên nhân dẫn đến việc trễ trong quá trình truyền tin trên mạng.\n- [Tự luận] Vẽ sơ đồ minh họa kiến trúc phân tầng tổng quát và trình bày nguyên lý phân tầng khi thiết kế mạng máy tính.\n- [Tự luận] Trình bày tóm tắt chức năng của các tầng trong mô hình tham chiếu OSI.\n- [Tự luận] Vẽ sơ đồ minh họa và giải thích mối quan hệ giữa các đơn vị dữ liệu ở các tầng kề nhau trong mô hình OSI.\n- [Tự luận] Vẽ sơ đồ và mô tả quá trình đóng gói để vận chuyển dữ liệu từ hệ thống A sang hệ thống B trong mô hình mạng Internet. Nêu tên các loại gói tin tương ứng với từng tầng.\n- [Tự luận] Trình bày tóm tắt chức năng của các tầng trong mô hình TCP/IP và kể tên một số giao thức tương ứng với từng tầng trong mô hình này.",
+      "token_count": 186,
+      "embedding": null
+    },
+    {
+      "chunk_index": 2,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: mmt-essay-b2.items",
+      "content": "các tầng trong mô hình TCP/IP và kể tên một số giao thức tương ứng với từng tầng trong mô hình này.\n- [Tự luận] Trình bày các kiến trúc của ứng dụng: client/server và peer-to-peer. Lấy ví dụ ứng dụng mạng tương ứng với mỗi loại kiến trúc này.\n- [Tự luận] Trình bày các dịch vụ vận chuyển mà một ứng dụng cần và yêu cầu về các dịch vụ này đối với một số ứng dụng phổ biến như truyền file, thư điện tử, web, audio/video thời gian thực, tin nhắn nhanh, trò chơi tương tác.\n- [Tự luận] Trình bày 2 ứng dụng trên mạng máy tính đã học trong chương trình: nêu tên gọi, mục đích, giao thức sử dụng, cơ chế hoạt động.\n- [Tự luận] Trình bày 2 ứng dụng mạng: Web và DNS. Nêu mục đích của ứng dụng, giao thức sử dụng (cả tầng ứng dụng và tầng giao vận) và cơ chế hoạt động của ứng dụng.",
+      "token_count": 194,
+      "embedding": null
+    },
+    {
+      "chunk_index": 3,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: mmt-essay-b2.items",
+      "content": "ứng dụng, giao thức sử dụng (cả tầng ứng dụng và tầng giao vận) và cơ chế hoạt động của ứng dụng.\n- [Tự luận] Trình bày 2 ứng dụng mạng: Thư điện tử (email) và chia sẻ file P2P. Nêu mục đích của ứng dụng, giao thức sử dụng (cả tầng ứng dụng và tầng giao vận) và cơ chế hoạt động của ứng dụng.\n- [Tự luận] Lấy một ví dụ và viết chương trình ứng dụng lập trình socket với TCP.\n- [Tự luận] Lấy một ví dụ và viết chương trình ứng dụng lập trình socket với UDP.\n- [Tự luận] Trình bày tóm tắt các dịch vụ mà tầng giao vận cung cấp.",
+      "token_count": 132,
+      "embedding": null
+    }
+  ],
+  "items": [
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b2.items.json:2a4c562c8043:essay:0",
+      "item_type": "essay",
+      "topic_tag": "Khái niệm và phân loại mạng máy tính",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày khái niệm mạng máy tính và một cách phân loại mạng máy tính.",
+        "model_answer_markdown": "### 1. Khái niệm mạng máy tính\nMạng máy tính là tập hợp các máy tính và thiết bị mạng độc lập được kết nối với nhau thông qua các phương tiện truyền dẫn (hữu tuyến hoặc vô tuyến) và tuân theo các giao thức truyền thông thống nhất nhằm trao đổi dữ liệu và chia sẻ tài nguyên.\n\n### 2. Phân loại theo phạm vi địa lý\n- **PAN (Personal Area Network):** Mạng cá nhân trong phạm vi vài mét (Bluetooth, USB).\n- **LAN (Local Area Network):** Mạng cục bộ trong một phòng, tòa nhà hoặc khuôn viên trường học.\n- **MAN (Metropolitan Area Network):** Mạng đô thị phủ trong phạm vi một thành phố.\n- **WAN (Wide Area Network):** Mạng diện rộng kết nối nhiều quốc gia, châu lục (ví dụ mạng Internet).",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu đúng định nghĩa mạng máy tính (các thiết bị kết nối qua đường truyền theo giao thức để chia sẻ tài nguyên)",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 39
+          },
+          {
+            "id": "c2",
+            "key_concept": "Phân loại rõ các mạng theo phạm vi địa lý (PAN, LAN, MAN, WAN) kèm ví dụ",
+            "point_weight": 0.6,
+            "source_chunk_id": "curated",
+            "source_page": 39
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b2.items.json:2a4c562c8043:essay:1",
+      "item_type": "essay",
+      "topic_tag": "Kiến trúc mạng máy tính",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày khái niệm mạng máy tính và kiến trúc mạng máy tính.",
+        "model_answer_markdown": "### 1. Mạng máy tính\nLà hệ thống gồm nhiều thiết bị đầu cuối (host), thiết bị chuyển mạch trung gian (router, switch) và đường truyền kết nối với nhau để truyền thông dữ liệu.\n\n### 2. Kiến trúc mạng máy tính\nKiến trúc mạng là cách tổ chức phân tầng (layered architecture) gồm tập hợp các tầng (layers) và giao thức (protocols) của mỗi tầng:\n- **Cấu trúc phân tầng:** Mỗi tầng đảm nhận một nhóm chức năng riêng biệt, cung cấp dịch vụ cho tầng ngay trên nó và sử dụng dịch vụ của tầng ngay dưới nó.\n- **Giao thức (Protocol):** Quy định khuôn dạng bản tin, thứ tự trao đổi và hành động xử lý giữa các thực thể đồng mức.\n- Hai mô hình kiến trúc tiêu biểu là **OSI (7 tầng)** và **TCP/IP (4 hoặc 5 tầng)**.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu khái niệm mạng máy tính",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          },
+          {
+            "id": "c2",
+            "key_concept": "Trình bày khái niệm kiến trúc mạng phân tầng, giao thức và dịch vụ giữa các tầng",
+            "point_weight": 0.45,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          },
+          {
+            "id": "c3",
+            "key_concept": "Nêu được hai mô hình chuẩn OSI và TCP/IP",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b2.items.json:2a4c562c8043:essay:2",
+      "item_type": "essay",
+      "topic_tag": "Tổng quan mạng Internet",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày khái niệm mạng Internet và các thành phần của mạng Internet. Kể tên các chuẩn của mạng Internet.",
+        "model_answer_markdown": "### 1. Khái niệm và thành phần mạng Internet\nInternet là mạng toàn cầu kết nối hàng tỷ thiết bị tính toán. Gồm 3 nhóm thành phần vật lý chính:\n- **Thiết bị đầu cuối (End systems / Hosts):** PC, máy chủ, điện thoại thông minh, thiết bị IoT.\n- **Liên kết truyền thông (Communication links):** Cáp quang, cáp đồng xoắn đôi, sóng vô tuyến (Wi-Fi, 4G/5G).\n- **Thiết bị chuyển mạch gói (Packet switches):** Router và Switch định tuyến gói tin.\n\n### 2. Các chuẩn mạng Internet\nDo **IETF (Internet Engineering Task Force)** ban hành dưới dạng tài liệu **RFC (Request For Comments)**, ví dụ: RFC 791 (IP), RFC 793 (TCP), RFC 2616/9110 (HTTP), RFC 1034/1035 (DNS).",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày đúng khái niệm Internet và 3 thành phần cấu thành (hosts, links, packet switches)",
+            "point_weight": 0.6,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          },
+          {
+            "id": "c2",
+            "key_concept": "Nêu đúng cơ quan ban hành chuẩn IETF và các tài liệu chuẩn RFC tiêu biểu",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b2.items.json:2a4c562c8043:essay:3",
+      "item_type": "essay",
+      "topic_tag": "Dịch vụ truyền tin trên Internet",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày khái niệm mạng Internet và các dịch vụ truyền tin trên mạng Internet.",
+        "model_answer_markdown": "### 1. Mạng Internet dưới góc nhìn dịch vụ\nInternet là hạ tầng truyền thông cung cấp dịch vụ trao đổi dữ liệu cho các ứng dụng phân tán (Web, Email, Streaming, Game...).\n\n### 2. Hai loại dịch vụ truyền tin cốt lõi (qua tầng Giao vận)\n- **Dịch vụ hướng kết nối, tin cậy (TCP):** Thiết lập kết nối trước khi truyền, đảm bảo dữ liệu đến đúng thứ tự, không mất mát, hỗ trợ điều khiển luồng và điều khiển tắc nghẽn.\n- **Dịch vụ không kết nối, nỗ lực tối đa (UDP):** Không cần bắt tay thiết lập kết nối, truyền nhanh, độ trễ thấp nhưng không đảm bảo tin cậy, không có điều khiển luồng/tắc nghẽn.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày góc nhìn hạ tầng cung cấp dịch vụ cho ứng dụng phân tán",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          },
+          {
+            "id": "c2",
+            "key_concept": "Phân tích đúng dịch vụ truyền tin tin cậy (TCP) và dịch vụ không kết nối (UDP)",
+            "point_weight": 0.7,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b2.items.json:2a4c562c8043:essay:4",
+      "item_type": "essay",
+      "topic_tag": "Chuyển mạch kênh và chuyển mạch gói",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "So sánh giữa hai kỹ thuật chuyển mạch kênh và chuyển mạch gói.",
+        "model_answer_markdown": "| Tiêu chí | Chuyển mạch kênh (Circuit Switching) | Chuyển mạch gói (Packet Switching) |\n| :--- | :--- | :--- |\n| **Tài nguyên truyền** | Dành riêng cố định cho mỗi cuộc gọi (FDM hoặc TDM) | Chia sẻ động theo nhu cầu (thống kê ghép kênh) |\n| **Thiết lập kết nối** | Bắt buộc thiết lập kênh vật lý trước khi truyền | Không bắt buộc thiết lập đường dành riêng |\n| **Hiệu suất đường truyền** | Thấp nếu người dùng im lặng/nhàn rỗi | Cao nhờ nhiều luồng cùng chia sẻ băng thông |\n| **Độ trễ và mất gói** | Trễ truyền ổn định, không mất gói do hàng đợi | Có trễ hàng đợi và nguy cơ mất gói khi nghẽn |\n| **Ứng dụng tiêu biểu** | Mạng điện thoại truyền thống | Mạng Internet |",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "So sánh cơ chế cấp phát tài nguyên (dành riêng vs chia sẻ động)",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          },
+          {
+            "id": "c2",
+            "key_concept": "So sánh hiệu suất sử dụng băng thông và độ trễ/tắc nghẽn",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          },
+          {
+            "id": "c3",
+            "key_concept": "Nêu ví dụ ứng dụng thực tế của hai kỹ thuật",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b2.items.json:2a4c562c8043:essay:5",
+      "item_type": "essay",
+      "topic_tag": "Kiến trúc Internet và ISP",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày kiến trúc mạng Internet và các nhà cung cấp dịch vụ Internet (ISP – Internet Service Provider).",
+        "model_answer_markdown": "### 1. Kiến trúc mạng của mạng (Network of Networks)\nCác mạng truy nhập đầu cuối được kết nối với nhau thông qua hệ thống các ISP phân cấp và điểm trao đổi lưu lượng (IXP):\n- **Access ISP (ISP truy nhập):** Cung cấp kết nối trực tiếp tới hộ gia đình, doanh nghiệp, trường đại học.\n- **Regional ISP (ISP vùng):** Kết nối các Access ISP trong một khu vực.\n- **Tier-1 ISP (ISP cấp 1):** Các nhà mạng xương sống toàn cầu, kết nối ngang hàng (peering) trực tiếp với nhau không qua bên thứ ba.\n- **IXP (Internet Exchange Point) & Content Provider Network:** Nơi các ISP giao lưu lượng trực tiếp và mạng riêng của các nhà cung cấp nội dung lớn (Google, Meta, CDN).",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày cấu trúc phân cấp các mạng ISP (Access, Regional, Tier-1)",
+            "point_weight": 0.6,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          },
+          {
+            "id": "c2",
+            "key_concept": "Nêu được vai trò của IXP và mạng nhà cung cấp nội dung",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b2.items.json:2a4c562c8043:essay:6",
+      "item_type": "essay",
+      "topic_tag": "Trễ và mất mát trong mạng chuyển mạch gói",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Nêu khái niệm trễ và mất mát trong các mạng chuyển mạch gói. Trình bày các nguyên nhân dẫn đến việc trễ trong quá trình truyền tin trên mạng.",
+        "model_answer_markdown": "### 1. Khái niệm trễ và mất mát\n- **Trễ (Delay):** Tổng thời gian để một gói tin di chuyển từ nút nguồn tới nút đích.\n- **Mất mát (Packet Loss):** Xảy ra khi bộ đệm (queue/buffer) tại router bị đầy làm gói tin đến sau bị loại bỏ.\n\n### 2. Bốn thành phần gây trễ tại mỗi nút\n$$d_{nodal} = d_{proc} + d_{queue} + d_{trans} + d_{prop}$$\n1. **Trễ xử lý ($d_{proc}$):** Thời gian router kiểm tra header, lỗi bit và tra bảng định tuyến.\n2. **Trễ hàng đợi ($d_{queue}$):** Thời gian gói tin phải chờ trong buffer trước khi được đẩy ra đường truyền (phụ thuộc lưu lượng mạng).\n3. **Trễ truyền tải ($d_{trans} = L / R$):** Thời gian đẩy toàn bộ $L$ bit của gói lên đường truyền tốc độ $R$.\n4. **Trễ lan truyền ($d_{prop} = d / s$):** Thời gian tín hiệu vật lý di chuyển quãng đường $d$ với vận tốc truyền $s$.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu đúng khái niệm trễ và nguyên nhân mất gói do tràn bộ đệm",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          },
+          {
+            "id": "c2",
+            "key_concept": "Trình bày đầy đủ 4 thành phần trễ (xử lý, hàng đợi, truyền tải L/R, lan truyền d/s)",
+            "point_weight": 0.7,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b2.items.json:2a4c562c8043:essay:7",
+      "item_type": "essay",
+      "topic_tag": "Nguyên lý phân tầng mạng máy tính",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Vẽ sơ đồ minh họa kiến trúc phân tầng tổng quát và trình bày nguyên lý phân tầng khi thiết kế mạng máy tính.",
+        "model_answer_markdown": "### 1. Sơ đồ kiến trúc phân tầng tổng quát\n```text\n  Máy A                                      Máy B\n+-------+   Giao thức tầng N (đồng mức)    +-------+\n| Tầng N| <==============================> | Tầng N|\n+---+---+                                  +---+---+\n    | Dịch vụ tầng N-1                         ^\n    v                                          |\n+-------+   Giao thức tầng N-1             +-------+\n|TầngN-1| <==============================> |TầngN-1|\n+-------+                                  +-------+\n```\n\n### 2. Nguyên lý phân tầng\n- Hệ thống truyền thông phức tạp được chia thành nhiều tầng chồng lên nhau; mỗi tầng chỉ giải quyết một phần chức năng cụ thể.\n- Tầng dưới cung cấp dịch vụ cho tầng trên qua giao diện dịch vụ (SAP), che giấu chi tiết cài đặt bên trong.\n- Hai thực thể cùng tầng trên hai máy khác nhau giao tiếp logic bằng giao thức đồng mức; thực tế dữ liệu đi xuống tới tầng vật lý, qua đường truyền rồi đi ngược lên tầng đích.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Vẽ đúng sơ đồ phân tầng với giao thức đồng mức và truyền vật lý dọc theo tháp giao thức",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          },
+          {
+            "id": "c2",
+            "key_concept": "Nêu rõ nguyên lý tách chức năng, che giấu cài đặt và cung cấp dịch vụ giữa các tầng kề nhau",
+            "point_weight": 0.65,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b2.items.json:2a4c562c8043:essay:8",
+      "item_type": "essay",
+      "topic_tag": "Mô hình tham chiếu OSI",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày tóm tắt chức năng của các tầng trong mô hình tham chiếu OSI.",
+        "model_answer_markdown": "Mô hình OSI gồm 7 tầng từ dưới lên trên:\n1. **Physical (Vật lý):** Truyền chuỗi bit thô qua môi trường vật lý (tín hiệu điện, quang, vô tuyến).\n2. **Data Link (Liên kết dữ liệu):** Đóng khung (frame), định địa chỉ MAC, phát hiện lỗi và điều khiển truy nhập đường truyền.\n3. **Network (Mạng):** Định địa chỉ logic (IP), định tuyến và chuyển tiếp gói tin giữa các mạng.\n4. **Transport (Giao vận):** Truyền thông đầu-cuối giữa các tiến trình (TCP/UDP), phân kênh và đảm bảo độ tin cậy.\n5. **Session (Phiên):** Thiết lập, quản lý và đồng bộ phiên hội thoại giữa các ứng dụng.\n6. **Presentation (Trình diễn):** Định dạng dữ liệu, mã hóa/giải mã và nén dữ liệu.\n7. **Application (Ứng dụng):** Cung cấp giao thức dịch vụ trực tiếp cho người dùng và phần mềm (HTTP, SMTP, DNS).",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Liệt kê đúng thứ tự 7 tầng trong mô hình OSI",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          },
+          {
+            "id": "c2",
+            "key_concept": "Trình bày đúng chức năng cốt lõi của cả 7 tầng",
+            "point_weight": 0.7,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b2.items.json:2a4c562c8043:essay:9",
+      "item_type": "essay",
+      "topic_tag": "Đơn vị dữ liệu PDU trong OSI",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Vẽ sơ đồ minh họa và giải thích mối quan hệ giữa các đơn vị dữ liệu ở các tầng kề nhau trong mô hình OSI.",
+        "model_answer_markdown": "### 1. Sơ đồ quan hệ SDU - PCI - PDU\n```text\n  Tầng N+1 :  [         Dữ liệu N+1 (SDU tầng N)         ]\n                                  |\n                                  v\n  Tầng N   :  [ Header N (PCI) |       SDU tầng N        ]  = PDU tầng N\n                                  |\n                                  v\n  Tầng N-1 :  [Header N-1 |        PDU tầng N (= SDU N-1)       ] = PDU N-1\n```\n\n### 2. Giải thích mối quan hệ\n- **PDU (Protocol Data Unit):** Đơn vị dữ liệu giao thức của một tầng (`PDU_N = PCI_N + SDU_N`).\n- **SDU (Service Data Unit):** Phần dữ liệu tầng trên bàn giao xuống cho tầng dưới truyền giúp (`PDU` của tầng `N+1` trở thành `SDU` của tầng `N`).\n- **PCI (Protocol Control Information):** Phần header/trailer chứa thông tin điều khiển do tầng `N` thêm vào trước khi giao xuống tầng `N-1`.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Vẽ đúng sơ đồ đóng gói lồng nhau giữa các tầng kề nhau",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          },
+          {
+            "id": "c2",
+            "key_concept": "Giải thích đúng mối quan hệ giữa PDU, SDU và PCI (PDU_N = PCI_N + SDU_N)",
+            "point_weight": 0.65,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b2.items.json:2a4c562c8043:essay:10",
+      "item_type": "essay",
+      "topic_tag": "Đóng gói dữ liệu trong mô hình Internet",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Vẽ sơ đồ và mô tả quá trình đóng gói để vận chuyển dữ liệu từ hệ thống A sang hệ thống B trong mô hình mạng Internet. Nêu tên các loại gói tin tương ứng với từng tầng.",
+        "model_answer_markdown": "### 1. Sơ đồ đóng gói (Encapsulation)\n```text\n  Ứng dụng :          [ Message ]\n  Giao vận :       [Ht| Message ]          -> Segment\n  Mạng     :    [Hn|Ht| Message ]          -> Datagram (Packet)\n  Liên kết : [Hl|Hn|Ht| Message ]          -> Frame\n  Vật lý   : 0101100101...                 -> Bit stream\n```\n\n### 2. Quá trình đóng gói và tên gói tin theo tầng\n1. **Tầng Ứng dụng:** Sinh ra thông điệp (**Message**).\n2. **Tầng Giao vận:** Gắn Transport header tạo thành **Segment**.\n3. **Tầng Mạng:** Gắn IP header tạo thành **Datagram** (Packet).\n4. **Tầng Liên kết dữ liệu:** Gắn Link header/trailer tạo thành **Frame**.\n5. **Tầng Vật lý:** Chuyển frame thành chuỗi bit lên đường truyền; khi đi qua switch/router trung gian chỉ bóc tới tầng Liên kết hoặc tầng Mạng rồi đóng gói lại, cuối cùng máy B gỡ bỏ header theo chiều ngược lại (decapsulation).",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Vẽ sơ đồ đóng gói dần phần header qua 5 tầng từ A tới B",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          },
+          {
+            "id": "c2",
+            "key_concept": "Nêu đúng tên đơn vị dữ liệu từng tầng: Message, Segment, Datagram, Frame, Bit",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          },
+          {
+            "id": "c3",
+            "key_concept": "Mô tả quá trình đóng gói ở máy gửi, xử lý tại router/switch và mở gói ở máy nhận",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b2.items.json:2a4c562c8043:essay:11",
+      "item_type": "essay",
+      "topic_tag": "Mô hình TCP/IP",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày tóm tắt chức năng của các tầng trong mô hình TCP/IP và kể tên một số giao thức tương ứng với từng tầng trong mô hình này.",
+        "model_answer_markdown": "Mô hình TCP/IP chuẩn gồm 4 tầng (hoặc 5 tầng khi tách tầng Vật lý):\n1. **Application (Ứng dụng):** Cung cấp dịch vụ mạng trực tiếp cho ứng dụng. Giao thức: HTTP, HTTPS, FTP, SMTP, DNS, DHCP.\n2. **Transport (Giao vận):** Truyền dữ liệu đầu-cuối giữa các tiến trình, phân kênh và kiểm soát lỗi/tắc nghẽn. Giao thức: TCP, UDP.\n3. **Internet (Mạng):** Định địa chỉ IP và định tuyến gói tin liên mạng. Giao thức: IPv4, IPv6, ICMP, OSPF, RIP.\n4. **Network Access / Link & Physical (Truy nhập mạng):** Đóng khung, địa chỉ MAC và truyền tín hiệu vật lý. Giao thức/chuẩn: Ethernet (IEEE 802.3), Wi-Fi (802.11), PPP, ARP.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày đúng 4 tầng (hoặc 5 tầng) của mô hình TCP/IP và chức năng từng tầng",
+            "point_weight": 0.55,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          },
+          {
+            "id": "c2",
+            "key_concept": "Kể đúng các giao thức tiêu biểu tương ứng với mỗi tầng",
+            "point_weight": 0.45,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b2.items.json:2a4c562c8043:essay:12",
+      "item_type": "essay",
+      "topic_tag": "Kiến trúc ứng dụng mạng",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày các kiến trúc của ứng dụng: client/server và peer-to-peer. Lấy ví dụ ứng dụng mạng tương ứng với mỗi loại kiến trúc này.",
+        "model_answer_markdown": "### 1. Kiến trúc Client-Server\n- **Server:** Máy chủ luôn hoạt động 24/7 với địa chỉ IP cố định, tiếp nhận và phục vụ yêu cầu từ nhiều Client.\n- **Client:** Giao tiếp trực tiếp với Server (không liên lạc trực tiếp giữa các Client với nhau).\n- **Ví dụ:** Web (HTTP), Email (SMTP/IMAP), FTP.\n\n### 2. Kiến trúc Peer-to-Peer (P2P)\n- Không phụ thuộc máy chủ trung tâm luôn bật; các nút ngang hàng (peers) vừa là client vừa là server, trao đổi trực tiếp dữ liệu với nhau và tự mở rộng năng lực khi có thêm peer mới.\n- **Ví dụ:** Chia sẻ tệp BitTorrent, mạng blockchain, một số hệ thống gọi thoại/P2P.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Phân tích đúng đặc điểm kiến trúc Client-Server và ví dụ",
+            "point_weight": 0.5,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          },
+          {
+            "id": "c2",
+            "key_concept": "Phân tích đúng đặc điểm kiến trúc Peer-to-Peer và ví dụ",
+            "point_weight": 0.5,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b2.items.json:2a4c562c8043:essay:13",
+      "item_type": "essay",
+      "topic_tag": "Yêu cầu dịch vụ vận chuyển của ứng dụng",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày các dịch vụ vận chuyển mà một ứng dụng cần và yêu cầu về các dịch vụ này đối với một số ứng dụng phổ biến như truyền file, thư điện tử, web, audio/video thời gian thực, tin nhắn nhanh, trò chơi tương tác.",
+        "model_answer_markdown": "### 1. Bốn nhóm yêu cầu dịch vụ vận chuyển\n- **Độ tin cậy dữ liệu (Data loss):** Không mất dữ liệu vs chấp nhận mất một phần.\n- **Thông lượng (Throughput):** Băng thông tối thiểu để ứng dụng chạy mượt.\n- **Thời gian / Độ trễ (Timing):** Ràng buộc trễ tối đa cho tương tác thời gian thực.\n- **Bảo mật (Security):** Mã hóa, toàn vẹn, xác thực (TLS).\n\n### 2. Bảng yêu cầu của các ứng dụng phổ biến\n| Ứng dụng | Mất dữ liệu | Thông lượng | Nhạy cảm trễ |\n| :--- | :--- | :--- | :--- |\n| **Truyền file / Email / Web** | Không cho phép mất (cần TCP) | Co giãn (elastic) | Không khắt khe |\n| **Audio/Video thời gian thực** | Chấp nhận mất ít | Audio: vài kbps-100kbps; Video: vài trăm kbps-Mbps | Rất nhạy (trăm ms) |\n| **Tin nhắn nhanh** | Không cho phép mất | Co giãn | Trung bình |\n| **Trò chơi tương tác** | Chấp nhận mất ít | Vài kbps trở lên | Rất khắt khe (< 100ms) |",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu đúng 4 loại dịch vụ vận chuyển: độ tin cậy, thông lượng, thời gian/độ trễ và bảo mật",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          },
+          {
+            "id": "c2",
+            "key_concept": "Chỉ rõ yêu cầu tương ứng cho từng ứng dụng: truyền file, email, web, streaming, chat, game",
+            "point_weight": 0.6,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b2.items.json:2a4c562c8043:essay:14",
+      "item_type": "essay",
+      "topic_tag": "Ứng dụng mạng phổ biến (HTTP & Email)",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày 2 ứng dụng trên mạng máy tính đã học trong chương trình: nêu tên gọi, mục đích, giao thức sử dụng, cơ chế hoạt động.",
+        "model_answer_markdown": "### 1. Ứng dụng Web (World Wide Web)\n- **Mục đích:** Truy xuất và hiển thị tài liệu siêu văn bản, hình ảnh, đa phương tiện từ máy chủ Web.\n- **Giao thức:** HTTP/HTTPS ở tầng Ứng dụng, dùng TCP (cổng 80/443) ở tầng Giao vận.\n- **Cơ chế hoạt động:** Mô hình Request-Response (HTTP Client gửi GET/POST tới Server, Server trả về mã trạng thái như `200 OK` kèm nội dung HTML/object; hỗ trợ kết nối liên tục Persistent HTTP và Cookie/Cache).\n\n### 2. Ứng dụng Thư điện tử (Email)\n- **Mục đích:** Soạn, gửi và nhận thư điện tử không đồng bộ.\n- **Giao thức:** SMTP (đẩy thư, cổng 25/587), POP3/IMAP (lấy thư từ hộp thư) trên nền TCP.\n- **Cơ chế hoạt động:** User Agent gửi thư qua SMTP tới Mail Server người gửi -> Mail Server người gửi chuyển tiếp qua SMTP tới Mail Server người nhận -> Người nhận tải thư bằng POP3/IMAP hoặc Webmail HTTP.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày đủ mục đích, giao thức (HTTP/TCP) và cơ chế Request-Response của Web",
+            "point_weight": 0.5,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          },
+          {
+            "id": "c2",
+            "key_concept": "Trình bày đủ mục đích, giao thức (SMTP, POP3/IMAP trên TCP) và luồng truyền thư của Email",
+            "point_weight": 0.5,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b2.items.json:2a4c562c8043:essay:15",
+      "item_type": "essay",
+      "topic_tag": "Ứng dụng Web và DNS",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày 2 ứng dụng mạng: Web và DNS. Nêu mục đích của ứng dụng, giao thức sử dụng (cả tầng ứng dụng và tầng giao vận) và cơ chế hoạt động của ứng dụng.",
+        "model_answer_markdown": "### 1. Web\n- **Mục đích:** Chia sẻ và truy cập tài nguyên siêu văn bản qua URL.\n- **Giao thức:** HTTP (tầng Ứng dụng) chạy trên TCP (tầng Giao vận, cổng 80/443).\n- **Cơ chế:** Client mở kết nối TCP tới Web Server, gửi HTTP Request (`GET`, `POST`...), nhận HTTP Response chứa header và body đối tượng Web.\n\n### 2. DNS (Domain Name System)\n- **Mục đích:** Phân giải tên miền dễ nhớ thành địa chỉ IP và ánh xạ bí danh/mail server.\n- **Giao thức:** DNS (tầng Ứng dụng) chủ yếu chạy trên UDP cổng 53 (dùng TCP cho zone transfer hoặc bản tin lớn).\n- **Cơ chế:** Hệ thống cơ sở dữ liệu phân tán phân cấp gồm Root DNS, TLD DNS và Authoritative DNS. Local DNS Server thực hiện truy vấn đệ quy/lặp để tìm IP trả về cho máy khách và lưu cache theo TTL.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu đúng mục đích, giao thức HTTP/TCP và cơ chế của ứng dụng Web",
+            "point_weight": 0.5,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          },
+          {
+            "id": "c2",
+            "key_concept": "Nêu đúng mục đích, giao thức DNS/UDP (cổng 53) và cơ chế phân cấp Root/TLD/Authoritative + cache",
+            "point_weight": 0.5,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b2.items.json:2a4c562c8043:essay:16",
+      "item_type": "essay",
+      "topic_tag": "Ứng dụng Email và chia sẻ file P2P",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày 2 ứng dụng mạng: Thư điện tử (email) và chia sẻ file P2P. Nêu mục đích của ứng dụng, giao thức sử dụng (cả tầng ứng dụng và tầng giao vận) và cơ chế hoạt động của ứng dụng.",
+        "model_answer_markdown": "### 1. Thư điện tử (Email)\n- **Mục đích:** Trao đổi thông điệp và tệp đính kèm không đồng bộ giữa các hộp thư.\n- **Giao thức:** SMTP (gửi thư), IMAP/POP3 (nhận thư) ở tầng Ứng dụng; chạy trên **TCP** để đảm bảo không mất nội dung thư.\n- **Cơ chế:** Gồm 3 thành phần (User Agent, Mail Server, SMTP); thư đi theo cơ chế lưu trữ và chuyển tiếp qua hai máy chủ thư.\n\n### 2. Chia sẻ file P2P (ví dụ BitTorrent)\n- **Mục đích:** Phân phối file dung lượng lớn nhanh chóng bằng cách tận dụng băng thông tải lên của các máy tải.\n- **Giao thức:** Giao thức BitTorrent (tầng Ứng dụng) chạy trên **TCP** (hoặc uTP trên UDP).\n- **Cơ chế:** File được chia nhỏ thành các mảnh (chunks, ví dụ 256 KB). Nhóm peer tải cùng file gọi là torrent; Tracker quản lý danh sách peer; các peer trao đổi mảnh trực tiếp theo chiến lược ưu tiên mảnh hiếm nhất (rarest first) và cơ chế tit-for-tat.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày đủ mục đích, SMTP/POP3/IMAP trên TCP và cơ chế của Email",
+            "point_weight": 0.5,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          },
+          {
+            "id": "c2",
+            "key_concept": "Trình bày đủ mục đích, giao thức P2P/TCP và cơ chế chia chunk, Tracker, rarest-first/tit-for-tat",
+            "point_weight": 0.5,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b2.items.json:2a4c562c8043:essay:17",
+      "item_type": "essay",
+      "topic_tag": "Lập trình Socket với TCP",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Lấy một ví dụ và viết chương trình ứng dụng lập trình socket với TCP.",
+        "model_answer_markdown": "Ví dụ: Ứng dụng Echo viết bằng Python sử dụng TCP Socket (chuyển chữ thường thành chữ hoa):\n\n**TCP Server:**\n```python\nfrom socket import *\nserverSocket = socket(AF_INET, SOCK_STREAM)\nserverSocket.bind(('', 12000))\nserverSocket.listen(1)\nwhile True:\n    connSocket, addr = serverSocket.accept()\n    msg = connSocket.recv(1024).decode()\n    connSocket.send(msg.upper().encode())\n    connSocket.close()\n```\n\n**TCP Client:**\n```python\nfrom socket import *\nclientSocket = socket(AF_INET, SOCK_STREAM)\nclientSocket.connect(('127.0.0.1', 12000))\nclientSocket.send('hello tcp'.encode())\nreply = clientSocket.recv(1024).decode()\nclientSocket.close()\n```",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Cài đặt đúng phía TCP Server với socket(SOCK_STREAM), bind, listen, accept, recv/send, close",
+            "point_weight": 0.55,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          },
+          {
+            "id": "c2",
+            "key_concept": "Cài đặt đúng phía TCP Client với socket(SOCK_STREAM), connect, send, recv, close",
+            "point_weight": 0.45,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b2.items.json:2a4c562c8043:essay:18",
+      "item_type": "essay",
+      "topic_tag": "Lập trình Socket với UDP",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Lấy một ví dụ và viết chương trình ứng dụng lập trình socket với UDP.",
+        "model_answer_markdown": "Ví dụ: Ứng dụng chuyển chữ hoa viết bằng Python sử dụng UDP Socket:\n\n**UDP Server:**\n```python\nfrom socket import *\nserverSocket = socket(AF_INET, SOCK_DGRAM)\nserverSocket.bind(('', 12000))\nwhile True:\n    msg, clientAddr = serverSocket.recvfrom(2048)\n    serverSocket.sendto(msg.decode().upper().encode(), clientAddr)\n```\n\n**UDP Client:**\n```python\nfrom socket import *\nclientSocket = socket(AF_INET, SOCK_DGRAM)\nclientSocket.sendto('hello udp'.encode(), ('127.0.0.1', 12000))\nreply, serverAddr = clientSocket.recvfrom(2048)\nclientSocket.close()\n```",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Cài đặt đúng phía UDP Server với socket(SOCK_DGRAM), bind, recvfrom, sendto (không dùng listen/accept)",
+            "point_weight": 0.55,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          },
+          {
+            "id": "c2",
+            "key_concept": "Cài đặt đúng phía UDP Client với socket(SOCK_DGRAM), sendto kèm địa chỉ đích, recvfrom, close",
+            "point_weight": 0.45,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          }
+        ]
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-essay-b2.items.json:2a4c562c8043:essay:19",
+      "item_type": "essay",
+      "topic_tag": "Dịch vụ tầng Giao vận",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày tóm tắt các dịch vụ mà tầng giao vận cung cấp.",
+        "model_answer_markdown": "Tầng giao vận (Transport Layer) cung cấp truyền thông logic giữa các tiến trình ứng dụng chạy trên các máy khác nhau thông qua các dịch vụ chính:\n1. **Ghép kênh và phân kênh (Multiplexing / Demultiplexing):** Mở rộng dịch vụ giao vận từ host-to-host của tầng mạng thành process-to-process thông qua số hiệu cổng (Port).\n2. **Kiểm tra lỗi (Error Checking):** Dùng trường Checksum phát hiện lỗi bit trong segment.\n3. **Truyền dữ liệu tin cậy (Reliable Data Transfer - ở TCP):** Đảm bảo không mất, không lỗi, đúng thứ tự bằng Sequence number, ACK và truyền lại.\n4. **Điều khiển luồng (Flow Control - ở TCP):** Tránh tràn bộ đệm nhận qua `rwnd`.\n5. **Điều khiển tắc nghẽn (Congestion Control - ở TCP):** Điều chỉnh tốc độ gửi theo tải mạng qua `cwnd`.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu rõ vai trò truyền thông logic giữa các tiến trình (process-to-process) và ghép/phân kênh theo Port",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          },
+          {
+            "id": "c2",
+            "key_concept": "Nêu đúng các dịch vụ kiểm tra lỗi, truyền tin cậy, điều khiển luồng và điều khiển tắc nghẽn",
+            "point_weight": 0.6,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          }
+        ]
+      }
+    }
+  ],
+  "compiled_at": "2026-12-03T09:49:17.860Z",
+  "used_ai": false
+}

@@ -4,6 +4,11 @@ import type { NextRequest } from "next/server";
 import { z } from "zod";
 import { AppError, handleApiError, ok } from "@/lib/api-response";
 import { requireSession } from "@/lib/auth/session";
+import {
+  ensureUserFsrsCards,
+  getEffectiveSubjectsForUser,
+  visibleStudyItemsWhere,
+} from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
 import {
   fsrsCards,
@@ -40,6 +45,8 @@ function timingSafeSecretMatch(provided: string, expected: string): boolean {
 async function computeAndPersistUserPlan(userId: string, now: Date) {
   const planDate = getVietnamDateString(now);
 
+  await ensureUserFsrsCards(userId);
+
   const [userRows, subjectRows, itemRows, cardRows, existingPlanRows] =
     await Promise.all([
       appDb
@@ -50,20 +57,7 @@ async function computeAndPersistUserPlan(userId: string, now: Date) {
         .from(users)
         .where(eq(users.id, userId))
         .limit(1),
-      appDb
-        .select({
-          id: subjects.id,
-          name: subjects.name,
-          code: subjects.code,
-          examDate: subjects.examDate,
-          bufferDays: subjects.bufferDays,
-          severityWeight: subjects.severityWeight,
-          dailyUnitMinutes: subjects.dailyUnitMinutes,
-          masteryScore: subjects.masteryScore,
-          color: subjects.color,
-        })
-        .from(subjects)
-        .where(eq(subjects.userId, userId)),
+      getEffectiveSubjectsForUser(userId),
       appDb
         .select({
           id: studyItems.id,
@@ -73,7 +67,7 @@ async function computeAndPersistUserPlan(userId: string, now: Date) {
         })
         .from(studyItems)
         .where(
-          and(eq(studyItems.userId, userId), eq(studyItems.isVerified, true))
+          and(visibleStudyItemsWhere(userId), eq(studyItems.isVerified, true))
         ),
       appDb
         .select({

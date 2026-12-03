@@ -1,0 +1,1047 @@
+{
+  "relative_path": "csdl-lythuyet-1-p1.items.json",
+  "title": "csdl-lythuyet-1-p1.items",
+  "source_type": "docx",
+  "content_hash": "d62aae55e0edc507a811e65133427b333cb575fedc8ad893a5514b5a991fbbb8",
+  "total_pages": 1,
+  "raw_markdown": "<!-- PAGE:1 -->\n# Bộ câu hỏi biên soạn: csdl-lythuyet-1-p1.items\n- [MCQ] Trong lược đồ quan hệ, thuộc tính dẫn xuất của ER thường được xử lý thế nào khi ánh xạ sang quan hệ?\n- [MCQ] Trong mô hình quan hệ, một 'thuộc tính đa trị' từ ER khi ánh xạ sang lược đồ quan hệ thường được biểu diễn bằng:\n- [MCQ] Cho lược đồ ERD tổng quát hóa `Vehicle(VID)` liên kết `isa` xuống hai thực thể con `Car(Seats)` và `Truck(Capacity)`. Quan hệ nào dưới đây thể hiện lược đồ trên (theo chuẩn tách bảng cha-con)?\n- [MCQ] Ta có thực thể `Order` và `Customer`, mỗi đơn hàng thuộc về đúng 1 khách hàng, một khách hàng có nhiều đơn. Kiểu quan hệ và cách triển khai nào sau đây là đúng?\n- [MCQ] Một sinh viên có thể học nhiều môn học, và mỗi môn học có thể được nhiều sinh viên đăng ký. Mối quan hệ giữa `SinhVien` và `MonHoc` là gì?\n- [MCQ] Cho lược đồ ERD mô tả: \"Một khách hàng có thể có nhiều đơn hàng; mỗi đơn hàng thuộc về đúng một khách hàng.\" Quan hệ nào đúng?\n- [MCQ] Cho hình ERD: `[NHANVIEN] — <thamgia> — [DUAN]` (với ký hiệu `<thamgia>` nối đường đơn hai phía không mũi tên/chân chim). Hỏi đây là loại mối quan hệ nào?\n- [MCQ] Nếu thực thể `NHÂN_VIÊN` có thuộc tính `PhụThuộc` (chứa thông tin người thân của nhân viên), mô hình đúng là:\n- [MCQ] Trong lược đồ ERD, thuộc tính `Số CMND` của thực thể `Giảng viên` là duy nhất cho mỗi giảng viên. `Số CMND` được biểu diễn là loại thuộc tính gì?\n- [MCQ] Thuộc tính \"Tuổi\" được tính từ \"Ngày sinh\" là loại thuộc tính gì trong ERD?\n- [MCQ] Trong mô hình ERD, thuộc tính đa trị được biểu diễn bằng:\n- [MCQ] Mối quan hệ \"Khoa - Trưởng khoa\" (một khoa có đúng một trưởng khoa, một giảng viên chỉ có thể làm trưởng cho một khoa) là loại quan hệ gì?\n- [MCQ] Trong mô hình ERD, thực thể yếu (weak entity) được xác định bởi:\n- [MCQ] Cho mô tả: \"Một khoa có nhiều lớp học, mỗi lớp học thuộc một khoa\". Khi chuyển sang mô hình quan hệ, khóa ngoại sẽ đặt ở đâu?\n- [MCQ] `Dependent` là thực thể yếu của `Employee`. Ánh xạ đúng sang mô hình quan hệ là:\n- [MCQ] `Library(1) — has — Book(N)`. Ánh xạ đúng sang mô hình quan hệ là:\n- [MCQ] `Product` có thuộc tính đa trị `Tag`. Cách ánh xạ đúng là:\n- [MCQ] Quan hệ N-N `Enroll` giữa `Student` và `Course`, có thuộc tính `Grade`. Ánh xạ đúng là:\n- [MCQ] `Person(PID, Name)` là thực thể tổng quát, `Student` là thực thể con với thuộc tính `Major`. Lược đồ quan hệ nào sau đây là đúng?\n- [MCQ] Cho kịch bản quản lý Sinh viên tham gia Câu lạc bộ. Mỗi sinh viên có thể tham gia nhiều Câu lạc bộ, mỗi Câu lạc bộ có nhiều Sinh viên tham gia. Thiết kế nào sau đây đúng?\n- [MCQ] Chọn phát biểu đúng về khóa ngoại (FK): Nếu bảng `CHILD` chứa FK trỏ đến bảng `PARENT`, điều nào sau đây đúng?\n- [MCQ] Kịch bản về một công ty cần quản lý Nhân viên và Dự án. Một nhân viên có thể tham gia nhiều dự án, mỗi dự án có nhiều nhân viên thực hiện. Một nhân viên cũng có thể quản lý các dự án. Mỗi dự án do một nhân viên quản lý. Thiết kế nào sau đây là đúng?\n- [MCQ] Ràng buộc duy nhất cho quan hệ 1-1: Nếu chọn đặt FK trong bảng A trỏ sang B, cần gì để đảm bảo ràng buộc 1-1?\n- [MCQ] `Dependent(BirthDate, DepName)` là thực thể yếu phụ thuộc `Employee(EmpID)`. Ký hiệu lược đồ ER nào phù hợp nhất?\n- [MCQ] Cho kịch bản mua bán hàng hóa: Quan hệ `CUSTOMER-ORDER`: mỗi `ORDER` bắt buộc thuộc đúng một `CUSTOMER`; `CUSTOMER` có thể có nhiều `ORDERS`. Phát biểu nào sau đây đúng?\n- [MCQ] `Customer` có thuộc tính đa trị dạng phức `Phone = {(CountryCode, PhoneNo)}`. Ánh xạ đúng sang quan hệ là gì?\n- [MCQ] Trong hệ thống quản lý hồ sơ, mỗi người dùng (`User`) có thể có nhiều hồ sơ (`Profile`) và hồ sơ luôn thuộc về một người dùng nào đó. Ký hiệu ERD nào đúng?\n- [MCQ] Cho quan hệ `ENROLL` có `PK(SID, CID)`. Phát biểu nào đúng?\n- [MCQ] Quản lý dự án: Mỗi `Employee` có thể làm việc cho nhiều `Project`, và một `Project` có thể có nhiều `Employee`, quan hệ có thuộc tính `Role`, `Hours`. Cách biểu diễn ERD nào phù hợp nhất?\n- [MCQ] Mỗi đơn hàng `Order(OrderID)` có nhiều chi tiết đơn hàng `OrderDetail(LineNo)`, để xác định chi tiết đơn hàng cần biết mã đơn hàng. Lược đồ ERD nào thể hiện đúng?\n- [MCQ] Mỗi sinh viên (`Student`) có thể đăng ký nhiều học phần (`Course`), mỗi học phần có nhiều sinh viên. Kết thúc khóa học, điểm (`Grade`) của SV được lưu theo thông tin đăng ký. Lược đồ ER nào phù hợp nhất?\n- [MCQ] Cho quan hệ ba ngôi `PRESCRIBE` (`DOCTOR` kê `DRUG` cho `PATIENT`, có thuộc tính `Dose`). Mỗi `DOCTOR` kê nhiều `DRUGS` cho nhiều `PATIENTS`. Mỗi `PATIENT` chỉ được kê đơn từ một `DOCTOR`. Thiết kế khóa chính bảng `PRESCRIBE` nào sau đây đúng?\n- [MCQ] CSDL quản lý dạy và học với ràng buộc: mỗi Sinh viên có thể học nhiều môn học, mỗi môn học có nhiều sinh viên học, mỗi sinh viên có thể học một môn nhiều lần. Mỗi môn học có một sinh viên làm trợ giảng trong mỗi lần được học; mỗi sinh viên chỉ làm trợ giảng tối đa cho một môn học trong tối đa một lần học. Thiết kế nào đúng?\n- [MCQ] Trong quản lý người dùng, một `ROLE(RID, NAME)` có thể là `ADMIN(FUNC)` hoặc `USER(INTEREST)`. Ký hiệu ERD nào thể hiện quan hệ chuyên biệt hóa trên?\n- [MCQ] Một khách sạn `Hotel(HotelID)` có nhiều phòng `Room(RoomNo)`, phòng được xác định qua số phòng và khách sạn. Ký hiệu ERD nào thể hiện đúng?\n- [MCQ] Thiết kế cho quan hệ 1-1 khi cả hai tập thực thể đều tham gia toàn phần và có cùng ngữ nghĩa (mỗi A có đúng 1 B và mỗi B có đúng 1 A, A và B bản chất mô tả cùng một đối tượng). Cách thiết kế gọn nhất là:\n- [MCQ] `STUDENT(Major)` và `EMPLOYEE(Salary)` đều là `PERSON(PID, Name)`. Lược đồ ERD nào thể hiện quan hệ kế thừa này?\n- [MCQ] Cho quan hệ ba ngôi `SPJ`: `SUPPLIER` cung cấp `PART` cho `PROJECT`, có thuộc tính `Qty`. Mỗi `PROJECT` được cung cấp nhiều `PARTS` từ nhiều `SUPPLIERS`; mỗi `SUPPLIER` cung cấp nhiều `PARTS` cho nhiều `PROJECTS`. Lược đồ bảng `SPJ` nào đúng?\n- [MCQ] Trong mạng xã hội, người dùng kết bạn với người dùng khác và thời gian kết bạn được xác định qua thuộc tính `SinceDate`. ERD nào mô tả đúng?\n- [MCQ] Cho một tập thực thể mạnh `STUDENT` có thuộc tính khóa ứng viên `SID`, và một thuộc tính `Email` chứa các giá trị không trùng lặp. Phát biểu nào sau đây đúng?\n- [MCQ] Nếu chọn đặt khóa ngoại `FK` trong bảng `A` trỏ sang `B`, cần điều kiện gì để đảm bảo đúng quan hệ 1-1?\n- [MCQ] Trong hệ thống quản lý xe, `CAR(Seats)` và `TRUCK(Payload)` đều là `VEHICLE(VID, Brand)`. Thiết kế ERD nào phù hợp?\n- [MCQ] Cho kịch bản quản lý đào tạo theo tín chỉ: Mỗi Sinh viên học nhiều Môn học, mỗi Môn học được học bởi nhiều Sinh viên. Một Sinh viên có thể học một Môn học nhiều lần. Thiết kế nào sau đây phù hợp nhất?\n- [MCQ] Trong hệ thống quản lý trường quay, một diễn viên (`Actor`) có thể đóng nhiều phim (`Movie`), một phim có nhiều diễn viên, diễn viên sẽ có vai trò (`Role`) khác nhau trong mỗi phim mình đóng. Thiết kế ERD nào thể hiện đúng?\n- [MCQ] Thuộc tính dẫn xuất: `Age` của `PERSON` tính từ `BirthDate`. Khi ánh xạ sang mô hình quan hệ, cách đúng là gì?",
+  "chunks": [
+    {
+      "chunk_index": 0,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-lythuyet-1-p1.items",
+      "content": "- [MCQ] Trong lược đồ quan hệ, thuộc tính dẫn xuất của ER thường được xử lý thế nào khi ánh xạ sang quan hệ?\n- [MCQ] Trong mô hình quan hệ, một 'thuộc tính đa trị' từ ER khi ánh xạ sang lược đồ quan hệ thường được biểu diễn bằng:\n- [MCQ] Cho lược đồ ERD tổng quát hóa `Vehicle(VID)` liên kết `isa` xuống hai thực thể con `Car(Seats)` và `Truck(Capacity)`. Quan hệ nào dưới đây thể hiện lược đồ trên (theo chuẩn tách bảng cha-con)?\n- [MCQ] Ta có thực thể `Order` và `Customer`, mỗi đơn hàng thuộc về đúng 1 khách hàng, một khách hàng có nhiều đơn. Kiểu quan hệ và cách triển khai nào sau đây là đúng?\n- [MCQ] Một sinh viên có thể học nhiều môn học, và mỗi môn học có thể được nhiều sinh viên đăng ký. Mối quan hệ giữa `SinhVien` và `MonHoc` là gì?",
+      "token_count": 187,
+      "embedding": null
+    },
+    {
+      "chunk_index": 1,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-lythuyet-1-p1.items",
+      "content": "và mỗi môn học có thể được nhiều sinh viên đăng ký. Mối quan hệ giữa `SinhVien` và `MonHoc` là gì?\n- [MCQ] Cho lược đồ ERD mô tả: \"Một khách hàng có thể có nhiều đơn hàng; mỗi đơn hàng thuộc về đúng một khách hàng.\" Quan hệ nào đúng?\n- [MCQ] Cho hình ERD: `[NHANVIEN] — <thamgia> — [DUAN]` (với ký hiệu `<thamgia>` nối đường đơn hai phía không mũi tên/chân chim). Hỏi đây là loại mối quan hệ nào?\n- [MCQ] Nếu thực thể `NHÂN_VIÊN` có thuộc tính `PhụThuộc` (chứa thông tin người thân của nhân viên), mô hình đúng là:\n- [MCQ] Trong lược đồ ERD, thuộc tính `Số CMND` của thực thể `Giảng viên` là duy nhất cho mỗi giảng viên. `Số CMND` được biểu diễn là loại thuộc tính gì?\n- [MCQ] Thuộc tính \"Tuổi\" được tính từ \"Ngày sinh\" là loại thuộc tính gì trong ERD?",
+      "token_count": 188,
+      "embedding": null
+    },
+    {
+      "chunk_index": 2,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-lythuyet-1-p1.items",
+      "content": "thuộc tính gì?\n- [MCQ] Thuộc tính \"Tuổi\" được tính từ \"Ngày sinh\" là loại thuộc tính gì trong ERD?\n- [MCQ] Trong mô hình ERD, thuộc tính đa trị được biểu diễn bằng:\n- [MCQ] Mối quan hệ \"Khoa - Trưởng khoa\" (một khoa có đúng một trưởng khoa, một giảng viên chỉ có thể làm trưởng cho một khoa) là loại quan hệ gì?\n- [MCQ] Trong mô hình ERD, thực thể yếu (weak entity) được xác định bởi:\n- [MCQ] Cho mô tả: \"Một khoa có nhiều lớp học, mỗi lớp học thuộc một khoa\". Khi chuyển sang mô hình quan hệ, khóa ngoại sẽ đặt ở đâu?\n- [MCQ] `Dependent` là thực thể yếu của `Employee`. Ánh xạ đúng sang mô hình quan hệ là:\n- [MCQ] `Library(1) — has — Book(N)`. Ánh xạ đúng sang mô hình quan hệ là:\n- [MCQ] `Product` có thuộc tính đa trị `Tag`. Cách ánh xạ đúng là:",
+      "token_count": 188,
+      "embedding": null
+    },
+    {
+      "chunk_index": 3,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-lythuyet-1-p1.items",
+      "content": "xạ đúng sang mô hình quan hệ là:\n- [MCQ] `Product` có thuộc tính đa trị `Tag`. Cách ánh xạ đúng là:\n- [MCQ] Quan hệ N-N `Enroll` giữa `Student` và `Course`, có thuộc tính `Grade`. Ánh xạ đúng là:\n- [MCQ] `Person(PID, Name)` là thực thể tổng quát, `Student` là thực thể con với thuộc tính `Major`. Lược đồ quan hệ nào sau đây là đúng?\n- [MCQ] Cho kịch bản quản lý Sinh viên tham gia Câu lạc bộ. Mỗi sinh viên có thể tham gia nhiều Câu lạc bộ, mỗi Câu lạc bộ có nhiều Sinh viên tham gia. Thiết kế nào sau đây đúng?\n- [MCQ] Chọn phát biểu đúng về khóa ngoại (FK): Nếu bảng `CHILD` chứa FK trỏ đến bảng `PARENT`, điều nào sau đây đúng?",
+      "token_count": 158,
+      "embedding": null
+    },
+    {
+      "chunk_index": 4,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-lythuyet-1-p1.items",
+      "content": "đúng về khóa ngoại (FK): Nếu bảng `CHILD` chứa FK trỏ đến bảng `PARENT`, điều nào sau đây đúng?\n- [MCQ] Kịch bản về một công ty cần quản lý Nhân viên và Dự án. Một nhân viên có thể tham gia nhiều dự án, mỗi dự án có nhiều nhân viên thực hiện. Một nhân viên cũng có thể quản lý các dự án. Mỗi dự án do một nhân viên quản lý. Thiết kế nào sau đây là đúng?\n- [MCQ] Ràng buộc duy nhất cho quan hệ 1-1: Nếu chọn đặt FK trong bảng A trỏ sang B, cần gì để đảm bảo ràng buộc 1-1?\n- [MCQ] `Dependent(BirthDate, DepName)` là thực thể yếu phụ thuộc `Employee(EmpID)`. Ký hiệu lược đồ ER nào phù hợp nhất?\n- [MCQ] Cho kịch bản mua bán hàng hóa: Quan hệ `CUSTOMER-ORDER`: mỗi `ORDER` bắt buộc thuộc đúng một `CUSTOMER`; `CUSTOMER` có thể có nhiều `ORDERS`. Phát biểu nào sau đây đúng?",
+      "token_count": 193,
+      "embedding": null
+    },
+    {
+      "chunk_index": 5,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-lythuyet-1-p1.items",
+      "content": "buộc thuộc đúng một `CUSTOMER`; `CUSTOMER` có thể có nhiều `ORDERS`. Phát biểu nào sau đây đúng?\n- [MCQ] `Customer` có thuộc tính đa trị dạng phức `Phone = {(CountryCode, PhoneNo)}`. Ánh xạ đúng sang quan hệ là gì?\n- [MCQ] Trong hệ thống quản lý hồ sơ, mỗi người dùng (`User`) có thể có nhiều hồ sơ (`Profile`) và hồ sơ luôn thuộc về một người dùng nào đó. Ký hiệu ERD nào đúng?\n- [MCQ] Cho quan hệ `ENROLL` có `PK(SID, CID)`. Phát biểu nào đúng?\n- [MCQ] Quản lý dự án: Mỗi `Employee` có thể làm việc cho nhiều `Project`, và một `Project` có thể có nhiều `Employee`, quan hệ có thuộc tính `Role`, `Hours`. Cách biểu diễn ERD nào phù hợp nhất?",
+      "token_count": 161,
+      "embedding": null
+    },
+    {
+      "chunk_index": 6,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-lythuyet-1-p1.items",
+      "content": "có nhiều `Employee`, quan hệ có thuộc tính `Role`, `Hours`. Cách biểu diễn ERD nào phù hợp nhất?\n- [MCQ] Mỗi đơn hàng `Order(OrderID)` có nhiều chi tiết đơn hàng `OrderDetail(LineNo)`, để xác định chi tiết đơn hàng cần biết mã đơn hàng. Lược đồ ERD nào thể hiện đúng?\n- [MCQ] Mỗi sinh viên (`Student`) có thể đăng ký nhiều học phần (`Course`), mỗi học phần có nhiều sinh viên. Kết thúc khóa học, điểm (`Grade`) của SV được lưu theo thông tin đăng ký. Lược đồ ER nào phù hợp nhất?\n- [MCQ] Cho quan hệ ba ngôi `PRESCRIBE` (`DOCTOR` kê `DRUG` cho `PATIENT`, có thuộc tính `Dose`). Mỗi `DOCTOR` kê nhiều `DRUGS` cho nhiều `PATIENTS`. Mỗi `PATIENT` chỉ được kê đơn từ một `DOCTOR`. Thiết kế khóa chính bảng `PRESCRIBE` nào sau đây đúng?",
+      "token_count": 183,
+      "embedding": null
+    },
+    {
+      "chunk_index": 7,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-lythuyet-1-p1.items",
+      "content": "`PATIENT` chỉ được kê đơn từ một `DOCTOR`. Thiết kế khóa chính bảng `PRESCRIBE` nào sau đây đúng?\n- [MCQ] CSDL quản lý dạy và học với ràng buộc: mỗi Sinh viên có thể học nhiều môn học, mỗi môn học có nhiều sinh viên học, mỗi sinh viên có thể học một môn nhiều lần. Mỗi môn học có một sinh viên làm trợ giảng trong mỗi lần được học; mỗi sinh viên chỉ làm trợ giảng tối đa cho một môn học trong tối đa một lần học. Thiết kế nào đúng?\n- [MCQ] Trong quản lý người dùng, một `ROLE(RID, NAME)` có thể là `ADMIN(FUNC)` hoặc `USER(INTEREST)`. Ký hiệu ERD nào thể hiện quan hệ chuyên biệt hóa trên?\n- [MCQ] Một khách sạn `Hotel(HotelID)` có nhiều phòng `Room(RoomNo)`, phòng được xác định qua số phòng và khách sạn. Ký hiệu ERD nào thể hiện đúng?",
+      "token_count": 185,
+      "embedding": null
+    },
+    {
+      "chunk_index": 8,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-lythuyet-1-p1.items",
+      "content": "phòng `Room(RoomNo)`, phòng được xác định qua số phòng và khách sạn. Ký hiệu ERD nào thể hiện đúng?\n- [MCQ] Thiết kế cho quan hệ 1-1 khi cả hai tập thực thể đều tham gia toàn phần và có cùng ngữ nghĩa (mỗi A có đúng 1 B và mỗi B có đúng 1 A, A và B bản chất mô tả cùng một đối tượng). Cách thiết kế gọn nhất là:\n- [MCQ] `STUDENT(Major)` và `EMPLOYEE(Salary)` đều là `PERSON(PID, Name)`. Lược đồ ERD nào thể hiện quan hệ kế thừa này?\n- [MCQ] Cho quan hệ ba ngôi `SPJ`: `SUPPLIER` cung cấp `PART` cho `PROJECT`, có thuộc tính `Qty`. Mỗi `PROJECT` được cung cấp nhiều `PARTS` từ nhiều `SUPPLIERS`; mỗi `SUPPLIER` cung cấp nhiều `PARTS` cho nhiều `PROJECTS`. Lược đồ bảng `SPJ` nào đúng?",
+      "token_count": 171,
+      "embedding": null
+    },
+    {
+      "chunk_index": 9,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-lythuyet-1-p1.items",
+      "content": "mỗi `SUPPLIER` cung cấp nhiều `PARTS` cho nhiều `PROJECTS`. Lược đồ bảng `SPJ` nào đúng?\n- [MCQ] Trong mạng xã hội, người dùng kết bạn với người dùng khác và thời gian kết bạn được xác định qua thuộc tính `SinceDate`. ERD nào mô tả đúng?\n- [MCQ] Cho một tập thực thể mạnh `STUDENT` có thuộc tính khóa ứng viên `SID`, và một thuộc tính `Email` chứa các giá trị không trùng lặp. Phát biểu nào sau đây đúng?\n- [MCQ] Nếu chọn đặt khóa ngoại `FK` trong bảng `A` trỏ sang `B`, cần điều kiện gì để đảm bảo đúng quan hệ 1-1?\n- [MCQ] Trong hệ thống quản lý xe, `CAR(Seats)` và `TRUCK(Payload)` đều là `VEHICLE(VID, Brand)`. Thiết kế ERD nào phù hợp?",
+      "token_count": 160,
+      "embedding": null
+    },
+    {
+      "chunk_index": 10,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-lythuyet-1-p1.items",
+      "content": "lý xe, `CAR(Seats)` và `TRUCK(Payload)` đều là `VEHICLE(VID, Brand)`. Thiết kế ERD nào phù hợp?\n- [MCQ] Cho kịch bản quản lý đào tạo theo tín chỉ: Mỗi Sinh viên học nhiều Môn học, mỗi Môn học được học bởi nhiều Sinh viên. Một Sinh viên có thể học một Môn học nhiều lần. Thiết kế nào sau đây phù hợp nhất?\n- [MCQ] Trong hệ thống quản lý trường quay, một diễn viên (`Actor`) có thể đóng nhiều phim (`Movie`), một phim có nhiều diễn viên, diễn viên sẽ có vai trò (`Role`) khác nhau trong mỗi phim mình đóng. Thiết kế ERD nào thể hiện đúng?\n- [MCQ] Thuộc tính dẫn xuất: `Age` của `PERSON` tính từ `BirthDate`. Khi ánh xạ sang mô hình quan hệ, cách đúng là gì?",
+      "token_count": 164,
+      "embedding": null
+    }
+  ],
+  "items": [
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:0",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "question_markdown": "Trong lược đồ quan hệ, thuộc tính dẫn xuất của ER thường được xử lý thế nào khi ánh xạ sang quan hệ?",
+        "options": [
+          "Bắt buộc lưu thành một cột NOT NULL",
+          "Bỏ qua và tính bằng view/truy vấn khi cần",
+          "Luôn tạo bảng riêng cho thuộc tính này",
+          "Ghép vào khóa chính"
+        ],
+        "correct_answer": 1,
+        "explanation": "Thuộc tính dẫn xuất có thể suy ra từ các thuộc tính khác nên thường không lưu cứng mà tính khi truy vấn hoặc qua View.",
+        "source_page": 1
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:1",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 2,
+      "content_json": {
+        "question_markdown": "Trong mô hình quan hệ, một 'thuộc tính đa trị' từ ER khi ánh xạ sang lược đồ quan hệ thường được biểu diễn bằng:",
+        "options": [
+          "Bảng phụ (owner_id, value) với PK(owner_id, value)",
+          "Danh sách giá trị phân tách bởi dấu phẩy trong một cột",
+          "Một cột JSON bắt buộc",
+          "Một cột TEXT NOT NULL"
+        ],
+        "correct_answer": 0,
+        "explanation": "Để đảm bảo dạng chuẩn 1 (1NF), thuộc tính đa trị được tách ra thành một bảng riêng có khóa chính ghép `(owner_id, value)`.",
+        "source_page": 2
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:2",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 3,
+      "content_json": {
+        "question_markdown": "Cho lược đồ ERD tổng quát hóa `Vehicle(VID)` liên kết `isa` xuống hai thực thể con `Car(Seats)` và `Truck(Capacity)`. Quan hệ nào dưới đây thể hiện lược đồ trên (theo chuẩn tách bảng cha-con)?",
+        "options": [
+          "VEHICLE(VID PK); VEHICLE_TYPE(VID, Type, Seats, Capacity)",
+          "VEHICLE(VID PK); CAR(VID PK/FK->VEHICLE, Seats); TRUCK(VID PK/FK->VEHICLE, Capacity)",
+          "VEHICLE(VID PK, Seats, Capacity)",
+          "CAR(VID PK, Seats); TRUCK(VID PK, Capacity)"
+        ],
+        "correct_answer": 1,
+        "explanation": "Ánh xạ tổng quát hóa/chuyên biệt hóa theo phương pháp tạo bảng cha và các bảng con dùng `VID` vừa làm PK vừa làm FK trỏ về `VEHICLE`.",
+        "source_page": 3
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:3",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 4,
+      "content_json": {
+        "question_markdown": "Ta có thực thể `Order` và `Customer`, mỗi đơn hàng thuộc về đúng 1 khách hàng, một khách hàng có nhiều đơn. Kiểu quan hệ và cách triển khai nào sau đây là đúng?",
+        "options": [
+          "Quan hệ 1-N từ Customer sang Order; thêm CustomerID (FK) vào Order",
+          "Quan hệ 1-N từ Order sang Customer; thêm OrderID (FK) vào Customer",
+          "Quan hệ 1-1; thêm khóa ngoại CustomerID vào Order và OrderID vào Customer",
+          "Quan hệ N-N; tạo bảng trung gian CUSTOMER_ORDER(CustomerID, OrderID)"
+        ],
+        "correct_answer": 0,
+        "explanation": "Trong quan hệ 1-N, khóa ngoại luôn được đặt ở bảng phía nhiều (`Order` chứa `CustomerID`).",
+        "source_page": 4
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:4",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 5,
+      "content_json": {
+        "question_markdown": "Một sinh viên có thể học nhiều môn học, và mỗi môn học có thể được nhiều sinh viên đăng ký. Mối quan hệ giữa `SinhVien` và `MonHoc` là gì?",
+        "options": [
+          "N-1",
+          "1-1",
+          "1-N",
+          "N-N"
+        ],
+        "correct_answer": 3,
+        "explanation": "Một sinh viên học nhiều môn và một môn có nhiều sinh viên đăng ký là quan hệ nhiều-nhiều (`N-N`).",
+        "source_page": 5
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:5",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 6,
+      "content_json": {
+        "question_markdown": "Cho lược đồ ERD mô tả: \"Một khách hàng có thể có nhiều đơn hàng; mỗi đơn hàng thuộc về đúng một khách hàng.\" Quan hệ nào đúng?",
+        "options": [
+          "KHÁCH_HÀNG(1) - ĐƠN_HÀNG(1)",
+          "KHÁCH_HÀNG(1) - ĐƠN_HÀNG(N)",
+          "KHÁCH_HÀNG(N) - ĐƠN_HÀNG(1)",
+          "KHÁCH_HÀNG(N) - ĐƠN_HÀNG(N)"
+        ],
+        "correct_answer": 1,
+        "explanation": "Một khách hàng tương ứng nhiều đơn hàng: `KHÁCH_HÀNG(1) - ĐƠN_HÀNG(N)`.",
+        "source_page": 6
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:6",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 7,
+      "content_json": {
+        "question_markdown": "Cho hình ERD: `[NHANVIEN] — <thamgia> — [DUAN]` (với ký hiệu `<thamgia>` nối đường đơn hai phía không mũi tên/chân chim). Hỏi đây là loại mối quan hệ nào?",
+        "options": [
+          "N-N",
+          "Tự liên kết",
+          "1-1",
+          "1-N"
+        ],
+        "correct_answer": 2,
+        "explanation": "Trên ký hiệu nét đơn cả hai đầu biểu thị mối quan hệ 1-1.",
+        "source_page": 7
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:7",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 8,
+      "content_json": {
+        "question_markdown": "Nếu thực thể `NHÂN_VIÊN` có thuộc tính `PhụThuộc` (chứa thông tin người thân của nhân viên), mô hình đúng là:",
+        "options": [
+          "PhụThuộc là thuộc tính của Nhân viên",
+          "PhụThuộc là thực thể riêng (yếu), có quan hệ 1-N với Nhân viên",
+          "Cả A và B đều đúng tùy mục đích",
+          "PhụThuộc là thuộc tính đa trị"
+        ],
+        "correct_answer": 1,
+        "explanation": "Người thân có các thông tin riêng (họ tên, ngày sinh, quan hệ) và phụ thuộc nhân viên nên chuẩn nhất mô hình hóa thành thực thể yếu quan hệ 1-N (bộ đề chấp nhận tùy mục đích).",
+        "source_page": 8
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:8",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 9,
+      "content_json": {
+        "question_markdown": "Trong lược đồ ERD, thuộc tính `Số CMND` của thực thể `Giảng viên` là duy nhất cho mỗi giảng viên. `Số CMND` được biểu diễn là loại thuộc tính gì?",
+        "options": [
+          "Thuộc tính đa trị",
+          "Thuộc tính tổng hợp",
+          "Thuộc tính khóa",
+          "Thuộc tính dẫn xuất"
+        ],
+        "correct_answer": 2,
+        "explanation": "Thuộc tính có giá trị duy nhất dùng để định danh thực thể là thuộc tính khóa.",
+        "source_page": 9
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:9",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 10,
+      "content_json": {
+        "question_markdown": "Thuộc tính \"Tuổi\" được tính từ \"Ngày sinh\" là loại thuộc tính gì trong ERD?",
+        "options": [
+          "Đơn trị",
+          "Dẫn xuất",
+          "Tổng hợp",
+          "Đa trị"
+        ],
+        "correct_answer": 1,
+        "explanation": "Tuổi được suy ra từ Ngày sinh nên là thuộc tính dẫn xuất (derived attribute).",
+        "source_page": 10
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:10",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 11,
+      "content_json": {
+        "question_markdown": "Trong mô hình ERD, thuộc tính đa trị được biểu diễn bằng:",
+        "options": [
+          "Hình chữ nhật",
+          "Hình elip đôi",
+          "Hình elip nét đứt",
+          "Hình thoi"
+        ],
+        "correct_answer": 1,
+        "explanation": "Ký hiệu Chen chuẩn dùng hình elip hai nét (elip đôi) cho thuộc tính đa trị; elip nét đứt là thuộc tính dẫn xuất.",
+        "source_page": 11
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:11",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 12,
+      "content_json": {
+        "question_markdown": "Mối quan hệ \"Khoa - Trưởng khoa\" (một khoa có đúng một trưởng khoa, một giảng viên chỉ có thể làm trưởng cho một khoa) là loại quan hệ gì?",
+        "options": [
+          "N-N",
+          "1-1",
+          "1-N",
+          "Tự liên kết"
+        ],
+        "correct_answer": 1,
+        "explanation": "Mỗi khoa gắn với tối đa 1 trưởng khoa và mỗi giảng viên làm trưởng tối đa 1 khoa -> quan hệ 1-1.",
+        "source_page": 12
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:12",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 13,
+      "content_json": {
+        "question_markdown": "Trong mô hình ERD, thực thể yếu (weak entity) được xác định bởi:",
+        "options": [
+          "Không có thuộc tính khóa riêng",
+          "Chỉ có quan hệ 1-1",
+          "Có thuộc tính đa trị",
+          "Có thuộc tính khóa riêng"
+        ],
+        "correct_answer": 0,
+        "explanation": "Thực thể yếu không có khóa chính độc lập mà phải mượn khóa của thực thể chủ kết hợp với khóa từng phần của mình.",
+        "source_page": 13
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:13",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 14,
+      "content_json": {
+        "question_markdown": "Cho mô tả: \"Một khoa có nhiều lớp học, mỗi lớp học thuộc một khoa\". Khi chuyển sang mô hình quan hệ, khóa ngoại sẽ đặt ở đâu?",
+        "options": [
+          "Đặt trong bảng Lớp",
+          "Không cần khóa ngoại",
+          "Đặt trong bảng trung gian",
+          "Đặt trong bảng Khoa"
+        ],
+        "correct_answer": 0,
+        "explanation": "Trong quan hệ 1-N (Khoa 1 - N Lớp), khóa ngoại `MaKhoa` phải đặt ở bảng phía nhiều là bảng Lớp (trong ảnh gốc chọn nhầm D).",
+        "source_page": 14
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:14",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 15,
+      "content_json": {
+        "question_markdown": "`Dependent` là thực thể yếu của `Employee`. Ánh xạ đúng sang mô hình quan hệ là:",
+        "options": [
+          "DEP(EmpID, DepName PK), không FK",
+          "EMP(EmpID PK); DEP(EmpID FK, DepName, BirthDate, PK(EmpID, DepName))",
+          "EMP_DEP(EmpID, DepName PK)",
+          "EMP(EmpID PK, DepName); DEP(DepName PK)"
+        ],
+        "correct_answer": 1,
+        "explanation": "Thực thể yếu ánh xạ thành bảng riêng mang `EmpID` (FK tới `EMP`) ghép cùng khóa từng phần `DepName` làm `PK(EmpID, DepName)`.",
+        "source_page": 15
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:15",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 16,
+      "content_json": {
+        "question_markdown": "`Library(1) — has — Book(N)`. Ánh xạ đúng sang mô hình quan hệ là:",
+        "options": [
+          "BOOK(BID PK); LIB(LID PK, BID)",
+          "LIB(LID PK, BID FK); BOOK(BID PK)",
+          "LIB_BOOK(LID, BID, PK(LID, BID)); LIB(LID PK); BOOK(BID PK)",
+          "LIB(LID PK); BOOK(BID PK, LID FK->LIB)"
+        ],
+        "correct_answer": 3,
+        "explanation": "Quan hệ 1-N từ Library sang Book đặt khóa ngoại `LID` trong bảng `BOOK` tham chiếu `LIB`.",
+        "source_page": 16
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:16",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 17,
+      "content_json": {
+        "question_markdown": "`Product` có thuộc tính đa trị `Tag`. Cách ánh xạ đúng là:",
+        "options": [
+          "PRODUCT(PID PK, Tags TEXT)",
+          "PRODUCT(PID PK, Tag1, Tag2, Tag3)",
+          "PRODUCT(PID PK); TAG(Tag PK); không cần bảng trung gian",
+          "PRODUCT(PID PK,...); PRODUCT_TAG(PID FK, Tag, PK(PID, Tag))"
+        ],
+        "correct_answer": 3,
+        "explanation": "Thuộc tính đa trị tách thành bảng `PRODUCT_TAG(PID FK, Tag)` với khóa chính ghép `(PID, Tag)`.",
+        "source_page": 17
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:17",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 18,
+      "content_json": {
+        "question_markdown": "Quan hệ N-N `Enroll` giữa `Student` và `Course`, có thuộc tính `Grade`. Ánh xạ đúng là:",
+        "options": [
+          "COURSE(CID PK, SID FK, Grade); STUDENT(SID PK)",
+          "ENROLL(SID PK, CID PK, Grade), không FK",
+          "STUDENT(SID PK, CID FK, Grade); COURSE(CID PK)",
+          "STUDENT(SID PK); COURSE(CID PK); ENROLL(SID FK, CID FK, Grade, PK(SID, CID))"
+        ],
+        "correct_answer": 3,
+        "explanation": "Quan hệ N-N tạo bảng trung gian `ENROLL` chứa cặp FK `(SID, CID)` làm khóa chính cùng thuộc tính `Grade`.",
+        "source_page": 18
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:18",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 19,
+      "content_json": {
+        "question_markdown": "`Person(PID, Name)` là thực thể tổng quát, `Student` là thực thể con với thuộc tính `Major`. Lược đồ quan hệ nào sau đây là đúng?",
+        "options": [
+          "PERSON(PID PK, Name); STUDENT(SID PK, Name, Major)",
+          "PERSON(PID PK, Name, Major)",
+          "STUDENT(PID PK, Name, Major); không cần bảng PERSON",
+          "PERSON(PID PK, Name); STUDENT(PID PK/FK->PERSON, Major)"
+        ],
+        "correct_answer": 3,
+        "explanation": "Bảng con `STUDENT` kế thừa `PID` từ `PERSON` làm PK đồng thời là FK trỏ về `PERSON` và bổ sung `Major`.",
+        "source_page": 19
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:19",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 20,
+      "content_json": {
+        "question_markdown": "Cho kịch bản quản lý Sinh viên tham gia Câu lạc bộ. Mỗi sinh viên có thể tham gia nhiều Câu lạc bộ, mỗi Câu lạc bộ có nhiều Sinh viên tham gia. Thiết kế nào sau đây đúng?",
+        "options": [
+          "ERD có 3 tập thực thể, 2 liên kết",
+          "ERD có 2 tập thực thể, 1 liên kết 1-N",
+          "ERD có 2 tập thực thể, 1 liên kết M-N",
+          "ERD có 2 tập thực thể, 1 liên kết N-1"
+        ],
+        "correct_answer": 2,
+        "explanation": "Có 2 tập thực thể (`SinhVien`, `CauLacBo`) liên kết nhiều-nhiều (`M-N`).",
+        "source_page": 20
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:20",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 21,
+      "content_json": {
+        "question_markdown": "Chọn phát biểu đúng về khóa ngoại (FK): Nếu bảng `CHILD` chứa FK trỏ đến bảng `PARENT`, điều nào sau đây đúng?",
+        "options": [
+          "FK luôn là PK của CHILD.",
+          "FK tham chiếu bất kỳ cột nào của PARENT, không cần UNIQUE.",
+          "FK phải tham chiếu cột (hoặc tập cột) là PK hoặc UNIQUE của PARENT.",
+          "FK không thể NULL trong mọi trường hợp."
+        ],
+        "correct_answer": 2,
+        "explanation": "Khóa ngoại bắt buộc phải tham chiếu tới khóa chính (PRIMARY KEY) hoặc khóa duy nhất (UNIQUE) của bảng cha.",
+        "source_page": 21
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:21",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 22,
+      "content_json": {
+        "question_markdown": "Kịch bản về một công ty cần quản lý Nhân viên và Dự án. Một nhân viên có thể tham gia nhiều dự án, mỗi dự án có nhiều nhân viên thực hiện. Một nhân viên cũng có thể quản lý các dự án. Mỗi dự án do một nhân viên quản lý. Thiết kế nào sau đây là đúng?",
+        "options": [
+          "ERD có 2 tập thực thể, 1 liên kết M-N",
+          "ERD có 2 tập thực thể, 1 liên kết 1-N",
+          "ERD có 2 tập thực thể, 1 liên kết M-N, 1 liên kết 1-N",
+          "ERD có 3 tập thực thể, 1 liên kết M-N, 1 liên kết 1-N"
+        ],
+        "correct_answer": 2,
+        "explanation": "Hai thực thể `Nhân viên` và `Dự án` có hai mối liên kết riêng biệt: `Tham gia` (M-N) và `Quản lý` (1-N).",
+        "source_page": 22
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:22",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 23,
+      "content_json": {
+        "question_markdown": "Ràng buộc duy nhất cho quan hệ 1-1: Nếu chọn đặt FK trong bảng A trỏ sang B, cần gì để đảm bảo ràng buộc 1-1?",
+        "options": [
+          "FK phải NOT NULL là đủ.",
+          "Chỉ cần INDEX trên FK.",
+          "Không cần ràng buộc gì, ER tự đảm bảo.",
+          "FK phải UNIQUE (và thêm NOT NULL nếu A tham gia toàn phần)."
+        ],
+        "correct_answer": 3,
+        "explanation": "Đặt `UNIQUE` lên FK ngăn nhiều dòng trong A cùng trỏ tới một dòng của B, đảm bảo tính 1-1.",
+        "source_page": 23
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:23",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 24,
+      "content_json": {
+        "question_markdown": "`Dependent(BirthDate, DepName)` là thực thể yếu phụ thuộc `Employee(EmpID)`. Ký hiệu lược đồ ER nào phù hợp nhất?",
+        "options": [
+          "Dependent (khung chữ nhật đôi), DepName (gạch chân nét đứt), belong (hình thoi đôi), nối toàn phần tới Dependent và EmpID gạch chân nét liền",
+          "Dependent (khung chữ nhật đôi), DepName (không gạch chân), belong (hình thoi đôi), nối đơn tới Employee",
+          "Dependent (khung chữ nhật đơn), DepName (gạch chân nét đứt), belong (hình thoi đôi)",
+          "Dependent (khung chữ nhật đôi), DepName (gạch chân nét liền), belong (hình thoi đơn)"
+        ],
+        "correct_answer": 0,
+        "explanation": "Theo ký hiệu Chen chuẩn: thực thể yếu dùng khung đôi, quan hệ định danh dùng hình thoi đôi, khóa từng phần (`DepName`) gạch chân nét đứt và tham gia toàn phần (nét đôi).",
+        "source_page": 24
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:24",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 25,
+      "content_json": {
+        "question_markdown": "Cho kịch bản mua bán hàng hóa: Quan hệ `CUSTOMER-ORDER`: mỗi `ORDER` bắt buộc thuộc đúng một `CUSTOMER`; `CUSTOMER` có thể có nhiều `ORDERS`. Phát biểu nào sau đây đúng?",
+        "options": [
+          "ORDER là tập thực thể yếu, phụ thuộc xác định vào CUSTOMER.",
+          "Đây là quan hệ 1-N từ CUSTOMER -> ORDER.",
+          "Đây là quan hệ 1-N từ ORDER -> CUSTOMER.",
+          "Đây là quan hệ 1-N từ CUSTOMER -> ORDER và ORDER tham gia toàn phần."
+        ],
+        "correct_answer": 3,
+        "explanation": "Mỗi ORDER bắt buộc thuộc về một CUSTOMER nên tham gia toàn phần bên ORDER trong quan hệ 1-N từ CUSTOMER -> ORDER (bộ đề gốc chọn B nhưng D chính xác đầy đủ hơn về điều kiện bắt buộc).",
+        "source_page": 25
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:25",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 26,
+      "content_json": {
+        "question_markdown": "`Customer` có thuộc tính đa trị dạng phức `Phone = {(CountryCode, PhoneNo)}`. Ánh xạ đúng sang quan hệ là gì?",
+        "options": [
+          "CUSTOMER(CID PK, Name, Phones TEXT)",
+          "CUSTOMER(CID PK, Name); PHONE(CountryCode, PhoneNo, CID FK, PK(CountryCode, PhoneNo))",
+          "CUSTOMER(CID PK, Name); CUSTOMER_PHONE(CID FK, CountryCode, PhoneNo, PK(CID, CountryCode, PhoneNo))",
+          "CUSTOMER(CID PK, Name, CountryCode, PhoneNo)"
+        ],
+        "correct_answer": 2,
+        "explanation": "Thuộc tính đa trị phức được tách thành bảng `CUSTOMER_PHONE` gồm `CID FK` và các thành phần con `(CountryCode, PhoneNo)` cùng làm khóa chính ghép.",
+        "source_page": 26
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:26",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 27,
+      "content_json": {
+        "question_markdown": "Trong hệ thống quản lý hồ sơ, mỗi người dùng (`User`) có thể có nhiều hồ sơ (`Profile`) và hồ sơ luôn thuộc về một người dùng nào đó. Ký hiệu ERD nào đúng?",
+        "options": [
+          "User tham gia tùy chọn (1 nét) — has — Profile tham gia toàn phần nhiều (nét đôi + chân chim)",
+          "User tham gia toàn phần đơn (nét đôi) — has — Profile nhiều",
+          "User (1 và chỉ 1) — has — Profile (nhiều, bắt buộc)",
+          "User (1) — has — Profile (nhiều tùy chọn)"
+        ],
+        "correct_answer": 2,
+        "explanation": "Mỗi Profile luôn thuộc đúng 1 User (`User` bên 1 bắt buộc) và mỗi User có thể có 0 hoặc nhiều Profile (`Profile` bên nhiều).",
+        "source_page": 27
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:27",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 28,
+      "content_json": {
+        "question_markdown": "Cho quan hệ `ENROLL` có `PK(SID, CID)`. Phát biểu nào đúng?",
+        "options": [
+          "(SID, CID) là khóa chính; SID hoặc CID riêng lẻ không định danh duy nhất bản ghi.",
+          "SID và CID đều là các khóa dự bị riêng lẻ.",
+          "Khóa chính chỉ cần 1 thuộc tính, nên PK(SID, CID) là sai.",
+          "CID là khóa ngoại nên không được nằm trong khóa chính, khóa chính chỉ cần SID."
+        ],
+        "correct_answer": 0,
+        "explanation": "Khóa chính kết hợp (composite PK) gồm cả hai cột `(SID, CID)` mới đảm bảo tính duy nhất cho từng dòng.",
+        "source_page": 28
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:28",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 29,
+      "content_json": {
+        "question_markdown": "Quản lý dự án: Mỗi `Employee` có thể làm việc cho nhiều `Project`, và một `Project` có thể có nhiều `Employee`, quan hệ có thuộc tính `Role`, `Hours`. Cách biểu diễn ERD nào phù hợp nhất?",
+        "options": [
+          "Gắn Role lên Employee và Hours lên Project",
+          "Gắn cả hai thuộc tính Role và Hours vào hình thoi quan hệ `work` nối nhiều-nhiều giữa Employee và Project",
+          "Tách Role thành thực thể riêng",
+          "Không gán Role và Hours vào quan hệ"
+        ],
+        "correct_answer": 1,
+        "explanation": "Vì `Role` và `Hours` phụ thuộc cặp `(Employee, Project)`, chúng là thuộc tính của mối kết hợp N-N `work`.",
+        "source_page": 29
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:29",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 30,
+      "content_json": {
+        "question_markdown": "Mỗi đơn hàng `Order(OrderID)` có nhiều chi tiết đơn hàng `OrderDetail(LineNo)`, để xác định chi tiết đơn hàng cần biết mã đơn hàng. Lược đồ ERD nào thể hiện đúng?",
+        "options": [
+          "OrderDetail khung đôi, LineNo gạch chân nét đứt, `has` hình thoi đôi nối tới Order(OrderID gạch chân nét liền)",
+          "OrderDetail khung đôi, LineNo gạch chân nét liền, `has` hình thoi đôi",
+          "OrderDetail khung đơn, LineNo gạch chân nét liền, `has` hình thoi đơn",
+          "OrderDetail khung đôi, LineNo gạch chân nét liền, `has` hình thoi đơn"
+        ],
+        "correct_answer": 0,
+        "explanation": "`OrderDetail` là thực thể yếu (khung đôi), `LineNo` là khóa từng phần (gạch chân nét đứt) và quan hệ định danh `has` dùng hình thoi đôi.",
+        "source_page": 30
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:30",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 31,
+      "content_json": {
+        "question_markdown": "Mỗi sinh viên (`Student`) có thể đăng ký nhiều học phần (`Course`), mỗi học phần có nhiều sinh viên. Kết thúc khóa học, điểm (`Grade`) của SV được lưu theo thông tin đăng ký. Lược đồ ER nào phù hợp nhất?",
+        "options": [
+          "Gắn thực thể kết hợp / thuộc tính `Grade` vào mối quan hệ N-N `enroll` giữa Student và Course",
+          "Gắn thuộc tính `grade` vào thực thể Student",
+          "Gắn thuộc tính `grade` vào thực thể Course",
+          "Tách hoàn toàn không liên kết"
+        ],
+        "correct_answer": 0,
+        "explanation": "Điểm số thuộc về từng lần đăng ký của cặp `(Student, Course)` nên gắn với mối quan hệ `enroll`.",
+        "source_page": 31
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:31",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 32,
+      "content_json": {
+        "question_markdown": "Cho quan hệ ba ngôi `PRESCRIBE` (`DOCTOR` kê `DRUG` cho `PATIENT`, có thuộc tính `Dose`). Mỗi `DOCTOR` kê nhiều `DRUGS` cho nhiều `PATIENTS`. Mỗi `PATIENT` chỉ được kê đơn từ một `DOCTOR`. Thiết kế khóa chính bảng `PRESCRIBE` nào sau đây đúng?",
+        "options": [
+          "PRESCRIBE(DID FK, RID FK, PID FK, Dose, PK(PID))",
+          "PRESCRIBE(DID PK, RID PK, PID PK, Dose) (không FK)",
+          "PRESCRIBE(DID FK, RID FK, PID FK, Dose, PK(DID, RID, PID))",
+          "PRESCRIBE(DID FK, RID FK, PID FK, Dose, PK(PID, RID))"
+        ],
+        "correct_answer": 3,
+        "explanation": "Một bệnh nhân được kê nhiều thuốc nhưng chỉ bởi 1 bác sĩ, nên `(PID, RID)` xác định duy nhất `DID` và `Dose` -> `PK(PID, RID)` (ảnh gốc chọn nhầm A).",
+        "source_page": 32
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:32",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 33,
+      "content_json": {
+        "question_markdown": "CSDL quản lý dạy và học với ràng buộc: mỗi Sinh viên có thể học nhiều môn học, mỗi môn học có nhiều sinh viên học, mỗi sinh viên có thể học một môn nhiều lần. Mỗi môn học có một sinh viên làm trợ giảng trong mỗi lần được học; mỗi sinh viên chỉ làm trợ giảng tối đa cho một môn học trong tối đa một lần học. Thiết kế nào đúng?",
+        "options": [
+          "ERD có 3 tập thực thể, 2 liên kết 1-N, 1 liên kết 1-1",
+          "ERD có 3 tập thực thể, 1 liên kết M-N, 1 liên kết 1-N",
+          "ERD có 2 tập thực thể, 1 liên kết M-N, 1 liên kết 1-1",
+          "ERD có 2 tập thực thể, 1 liên kết M-N, 1 liên kết 1-N"
+        ],
+        "correct_answer": 0,
+        "explanation": "Do có nhiều lần học (tạo thêm thực thể/lớp học phần thứ 3), ERD gồm 3 tập thực thể với 2 liên kết 1-N và 1 liên kết 1-1 cho vai trò trợ giảng.",
+        "source_page": 33
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:33",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 34,
+      "content_json": {
+        "question_markdown": "Trong quản lý người dùng, một `ROLE(RID, NAME)` có thể là `ADMIN(FUNC)` hoặc `USER(INTEREST)`. Ký hiệu ERD nào thể hiện quan hệ chuyên biệt hóa trên?",
+        "options": [
+          "Hình thoi `has` nối ROLE với ADMIN và USER",
+          "Tam giác ngược `ISA` nối ROLE xuống ADMIN(Func) và USER(Interest) kèm cung phân tách",
+          "Tam giác ngược `has` nối ROLE xuống ADMIN và USER",
+          "Hình thoi `ISA` nối ROLE với ADMIN và USER"
+        ],
+        "correct_answer": 1,
+        "explanation": "Quan hệ cha-con chuyên biệt hóa dùng ký hiệu tam giác `ISA` trỏ từ lớp cha `ROLE` xuống hai lớp con `ADMIN` và `USER`.",
+        "source_page": 34
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:34",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 35,
+      "content_json": {
+        "question_markdown": "Một khách sạn `Hotel(HotelID)` có nhiều phòng `Room(RoomNo)`, phòng được xác định qua số phòng và khách sạn. Ký hiệu ERD nào thể hiện đúng?",
+        "options": [
+          "Room khung đôi, RoomNo gạch chân nét liền, `belong` hình thoi đơn",
+          "Room khung đôi, RoomNo gạch chân nét liền, `belong` hình thoi đôi",
+          "Room khung đôi, RoomNo gạch chân nét đứt, `belong` hình thoi đôi, nối với Hotel(HotelID gạch chân nét liền)",
+          "Room khung đơn, RoomNo gạch chân nét đứt, `belong` hình thoi đôi"
+        ],
+        "correct_answer": 2,
+        "explanation": "`Room` là thực thể yếu (khung đôi) nên `RoomNo` là khóa từng phần (gạch chân nét đứt) và quan hệ `belong` là hình thoi đôi (ảnh gốc chọn nhầm A).",
+        "source_page": 35
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:35",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 36,
+      "content_json": {
+        "question_markdown": "Thiết kế cho quan hệ 1-1 khi cả hai tập thực thể đều tham gia toàn phần và có cùng ngữ nghĩa (mỗi A có đúng 1 B và mỗi B có đúng 1 A, A và B bản chất mô tả cùng một đối tượng). Cách thiết kế gọn nhất là:",
+        "options": [
+          "Không thể ánh xạ 1-1 toàn phần trong mô hình quan hệ.",
+          "Gộp A và B thành 1 bảng duy nhất chứa thuộc tính của cả hai.",
+          "Chỉ cần để khóa ngoại FK ở một phía và không cần ràng buộc UNIQUE.",
+          "Tạo các bảng A và B, và bắt buộc dùng bảng trung gian AB để kết nối."
+        ],
+        "correct_answer": 1,
+        "explanation": "Khi hai thực thể tham gia toàn phần quan hệ 1-1 và có cùng đối tượng thực tế, gộp chung thành 1 bảng là gọn nhất (ảnh gốc chọn nhầm A).",
+        "source_page": 36
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:36",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 37,
+      "content_json": {
+        "question_markdown": "`STUDENT(Major)` và `EMPLOYEE(Salary)` đều là `PERSON(PID, Name)`. Lược đồ ERD nào thể hiện quan hệ kế thừa này?",
+        "options": [
+          "Hình thoi `has` nối Person xuống Student và Employee",
+          "Hình thoi `ISA` nối Person xuống Student và Employee",
+          "Tam giác ngược `has` nối Person xuống Student và Employee",
+          "Tam giác ngược `ISA` nối Person xuống Student và Employee"
+        ],
+        "correct_answer": 3,
+        "explanation": "Quan hệ tổng quát hóa/chuyên biệt hóa `IS-A` dùng ký hiệu tam giác `ISA` (trong bộ đề gốc chọn B hình thoi ISA).",
+        "source_page": 37
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:37",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 38,
+      "content_json": {
+        "question_markdown": "Cho quan hệ ba ngôi `SPJ`: `SUPPLIER` cung cấp `PART` cho `PROJECT`, có thuộc tính `Qty`. Mỗi `PROJECT` được cung cấp nhiều `PARTS` từ nhiều `SUPPLIERS`; mỗi `SUPPLIER` cung cấp nhiều `PARTS` cho nhiều `PROJECTS`. Lược đồ bảng `SPJ` nào đúng?",
+        "options": [
+          "SPJ(SID PK, PID PK, JID PK, Qty) (không FK)",
+          "SPJ(SID FK, PID FK, JID FK, Qty, PK(SID, PID, JID))",
+          "SPJ(SID FK, PID FK, JID FK, Qty, PK(SID, PID))",
+          "SPJ(SID FK, PID FK, JID FK, Qty, PK(PID, JID))"
+        ],
+        "correct_answer": 1,
+        "explanation": "Quan hệ ba ngôi N:N:N đòi hỏi cả ba khóa ngoại `(SID, PID, JID)` cùng cấu thành khóa chính của bảng trung gian `SPJ` (ảnh gốc chọn nhầm D).",
+        "source_page": 38
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:38",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 39,
+      "content_json": {
+        "question_markdown": "Trong mạng xã hội, người dùng kết bạn với người dùng khác và thời gian kết bạn được xác định qua thuộc tính `SinceDate`. ERD nào mô tả đúng?",
+        "options": [
+          "User nối Friend với SinceDate gắn vào Friend",
+          "User — friend — User với SinceDate gắn ở một đầu",
+          "User — friend — Friend với SinceDate gắn vào Friend",
+          "SinceDate gắn lên mối quan hệ `has` giữa User và Friend"
+        ],
+        "correct_answer": 3,
+        "explanation": "`SinceDate` phải là thuộc tính của mối quan hệ kết bạn (theo 4 hình của đề gốc, hình D gắn `SinceDate` vào hình thoi quan hệ `has`).",
+        "source_page": 39
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:39",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 40,
+      "content_json": {
+        "question_markdown": "Cho một tập thực thể mạnh `STUDENT` có thuộc tính khóa ứng viên `SID`, và một thuộc tính `Email` chứa các giá trị không trùng lặp. Phát biểu nào sau đây đúng?",
+        "options": [
+          "UNIQUE và PRIMARY KEY giống hệt nhau.",
+          "Email UNIQUE thì không cần SID nữa.",
+          "Email có thể là khóa ứng viên và cần ràng buộc UNIQUE.",
+          "Email có thể UNIQUE nhưng không thể làm PK."
+        ],
+        "correct_answer": 2,
+        "explanation": "Email có giá trị duy nhất nên cũng là một khóa ứng viên (candidate key) và nên đặt ràng buộc `UNIQUE`.",
+        "source_page": 40
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:40",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 41,
+      "content_json": {
+        "question_markdown": "Nếu chọn đặt khóa ngoại `FK` trong bảng `A` trỏ sang `B`, cần điều kiện gì để đảm bảo đúng quan hệ 1-1?",
+        "options": [
+          "FK phải NOT NULL là đủ (và A tham gia toàn phần).",
+          "FK phải UNIQUE (và thêm NOT NULL nếu A tham gia toàn phần).",
+          "Không cần ràng buộc gì, ER tự đảm bảo.",
+          "Chỉ cần INDEX trên FK (và thêm NOT NULL nếu A tham gia toàn phần)."
+        ],
+        "correct_answer": 1,
+        "explanation": "Để mỗi bản ghi B chỉ tương ứng tối đa 1 bản ghi A, khóa ngoại trong A bắt buộc phải có ràng buộc `UNIQUE` (ảnh gốc chọn nhầm A).",
+        "source_page": 41
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:41",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 42,
+      "content_json": {
+        "question_markdown": "Trong hệ thống quản lý xe, `CAR(Seats)` và `TRUCK(Payload)` đều là `VEHICLE(VID, Brand)`. Thiết kế ERD nào phù hợp?",
+        "options": [
+          "Hình thoi `has` nối VEHICLE xuống CAR và TRUCK",
+          "Hình thoi `ISA` nối VEHICLE xuống CAR(Seats) và TRUCK(Payload)",
+          "Tam giác `ISA` nối VEHICLE xuống CAR(Seats) và TRUCK(Payload)",
+          "Chỉ gộp thành 1 bảng VEHICLE(VID PK, Brand, Seats, Payload)"
+        ],
+        "correct_answer": 2,
+        "explanation": "Chuyên biệt hóa `CAR` và `TRUCK` từ `VEHICLE` biểu diễn chuẩn bằng ký hiệu tam giác `ISA` (bộ đề gốc chọn B hình thoi ISA).",
+        "source_page": 42
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:42",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 43,
+      "content_json": {
+        "question_markdown": "Cho kịch bản quản lý đào tạo theo tín chỉ: Mỗi Sinh viên học nhiều Môn học, mỗi Môn học được học bởi nhiều Sinh viên. Một Sinh viên có thể học một Môn học nhiều lần. Thiết kế nào sau đây phù hợp nhất?",
+        "options": [
+          "ERD có 3 tập thực thể, 2 liên kết 1-N",
+          "ERD có 3 tập thực thể, 1 liên kết 1-N, 1 liên kết M-N",
+          "ERD có 2 tập thực thể, 1 liên kết M-N",
+          "ERD có 2 tập thực thể, 1 liên kết 1-N"
+        ],
+        "correct_answer": 1,
+        "explanation": "Khi sinh viên có thể học lại cùng một môn nhiều lần (khác học kỳ/lớp), cần thêm thực thể thứ 3 (như Lớp học phần / Lần đăng ký) với 1 liên kết 1-N và 1 liên kết M-N (hoặc 2 liên kết 1-N).",
+        "source_page": 43
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:43",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 44,
+      "content_json": {
+        "question_markdown": "Trong hệ thống quản lý trường quay, một diễn viên (`Actor`) có thể đóng nhiều phim (`Movie`), một phim có nhiều diễn viên, diễn viên sẽ có vai trò (`Role`) khác nhau trong mỗi phim mình đóng. Thiết kế ERD nào thể hiện đúng?",
+        "options": [
+          "Thuộc tính `Role` gắn vào thực thể `Movie`",
+          "Thuộc tính `Role` gắn vào thực thể `Actor`",
+          "Thuộc tính `Role` (hình elip) gắn trực tiếp vào hình thoi quan hệ nhiều-nhiều `cast`",
+          "Gắn `Role` thành thực thể chữ nhật nối với `cast`"
+        ],
+        "correct_answer": 2,
+        "explanation": "Vai trò diễn viên phụ thuộc cả `Actor` lẫn `Movie`, do đó phải là thuộc tính của mối kết hợp `cast` (ảnh gốc chọn nhầm B).",
+        "source_page": 44
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:44",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 45,
+      "content_json": {
+        "question_markdown": "Thuộc tính dẫn xuất: `Age` của `PERSON` tính từ `BirthDate`. Khi ánh xạ sang mô hình quan hệ, cách đúng là gì?",
+        "options": [
+          "Lưu Age trực tiếp trong PERSON để truy vấn nhanh.",
+          "Lưu Age và BirthDate; đồng bộ bằng trigger là bắt buộc trong mô hình quan hệ.",
+          "Không lưu Age; chỉ lưu BirthDate và tính Age khi cần.",
+          "Tạo bảng AGE(PID PK, Age)."
+        ],
+        "correct_answer": 2,
+        "explanation": "Thuộc tính dẫn xuất không nên lưu cố định vì giá trị thay đổi theo thời gian; chỉ cần lưu `BirthDate` và tính `Age` khi truy vấn (ảnh gốc chọn nhầm A).",
+        "source_page": 45
+      }
+    }
+  ],
+  "compiled_at": "2026-12-03T09:49:16.484Z",
+  "used_ai": false
+}

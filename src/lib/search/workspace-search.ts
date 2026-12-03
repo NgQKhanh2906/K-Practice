@@ -2,6 +2,11 @@ import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 import { appDb } from "@/lib/db";
 import {
+  getEffectiveSubjectsForUser,
+  visibleDocumentsWhere,
+  visibleStudyItemsWhere,
+} from "@/lib/catalog/shared-catalog";
+import {
   documents,
   studyItems,
   subjects,
@@ -289,22 +294,14 @@ export async function searchWorkspace(params: {
     searchType === "essay" ||
     searchType === "sql";
 
-  const itemConditions = [eq(studyItems.userId, params.userId)];
+  const itemConditions = [visibleStudyItemsWhere(params.userId)];
   if (searchType === "mcq" || searchType === "essay" || searchType === "sql") {
     itemConditions.push(eq(studyItems.itemType, searchType));
   }
 
   const [subjectRows, documentRows, itemRows] = await Promise.all([
     includeSubjects
-      ? appDb
-          .select({
-            id: subjects.id,
-            name: subjects.name,
-            code: subjects.code,
-            examDate: subjects.examDate,
-          })
-          .from(subjects)
-          .where(eq(subjects.userId, params.userId))
+      ? getEffectiveSubjectsForUser(params.userId)
       : Promise.resolve([]),
     includeDocuments
       ? appDb
@@ -319,7 +316,7 @@ export async function searchWorkspace(params: {
           })
           .from(documents)
           .leftJoin(subjects, eq(documents.subjectId, subjects.id))
-          .where(eq(documents.userId, params.userId))
+          .where(visibleDocumentsWhere(params.userId))
       : Promise.resolve([]),
     includeItems
       ? appDb

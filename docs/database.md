@@ -190,7 +190,8 @@ erDiagram
 | Tên cột | Kiểu dữ liệu MySQL 8.0 | Ràng buộc | Mặc định | Mô tả |
 | :--- | :--- | :--- | :--- | :--- |
 | `id` | `VARCHAR(36)` | `PRIMARY KEY` | — | UUID môn học |
-| `user_id` | `VARCHAR(36)` | `NOT NULL, FK -> users(id) ON DELETE CASCADE` | — | Chủ sở hữu môn học |
+| `user_id` | `VARCHAR(36)` | `NOT NULL, FK -> users(id) ON DELETE CASCADE` | — | Chủ sở hữu (`user_system_catalog` nếu là môn dùng chung) |
+| `is_system` | `BOOLEAN` | `NOT NULL` | `FALSE` | `TRUE` nếu là môn học dùng chung toàn hệ thống (chỉ đọc nội dung) |
 | `name` | `VARCHAR(160)` | `NOT NULL` | — | Tên môn học (VD: Cơ sở dữ liệu PTIT) |
 | `code` | `VARCHAR(32)` | `NULL` | `NULL` | Mã học phần (VD: `INT1313`) |
 | `exam_date` | `DATE` | `NOT NULL` | — | Ngày thi dự kiến |
@@ -202,6 +203,20 @@ erDiagram
 | `color` | `VARCHAR(7)` | `NOT NULL` | `'#2563EB'` | Mã màu Hex hiển thị trên Dashboard |
 | `created_at` | `DATETIME(3)` | `NOT NULL` | `CURRENT_TIMESTAMP(3)` | Ngày tạo |
 | `updated_at` | `DATETIME(3)` | `NOT NULL` | `CURRENT_TIMESTAMP(3)` | Ngày cập nhật |
+
+#### Bảng 1B: `user_subject_settings` (Tùy chỉnh lịch thi & tiến độ cá nhân trên môn dùng chung)
+| Tên cột | Kiểu dữ liệu MySQL 8.0 | Ràng buộc | Mặc định | Mô tả |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `VARCHAR(36)` | `PRIMARY KEY` | — | UUID cấu hình cá nhân |
+| `user_id` | `VARCHAR(36)` | `NOT NULL, FK -> users(id) ON DELETE CASCADE` | — | Người dùng sở hữu cấu hình |
+| `subject_id` | `VARCHAR(36)` | `NOT NULL, FK -> subjects(id) ON DELETE CASCADE` | — | Môn học được tùy chỉnh (`UNIQUE(user_id, subject_id)`) |
+| `exam_date` | `DATE` | `NOT NULL` | — | Ngày thi riêng của người dùng |
+| `buffer_days` | `TINYINT UNSIGNED` | `NOT NULL` | `2` | Số ngày đệm riêng (`0..7`) |
+| `severity_weight` | `DECIMAL(3,2)` | `NOT NULL` | `1.00` | Trọng số ưu tiên riêng (`0.80..1.50`) |
+| `daily_unit_minutes` | `TINYINT UNSIGNED` | `NOT NULL` | `3` | Phút trung bình mỗi đơn vị |
+| `target_retention` | `DECIMAL(3,2)` | `NOT NULL` | `0.90` | Ngưỡng FSRS hiệu lực cho người dùng |
+| `mastery_score` | `DECIMAL(4,3)` | `NOT NULL` | `0.000` | Độ thành thạo riêng của người dùng trên môn này |
+| `color` | `VARCHAR(7)` | `NOT NULL` | `'#2563EB'` | Màu thẻ hiển thị |
 
 #### Bảng 2: `documents` (Tài liệu đầu vào đa nguồn)
 | Tên cột | Kiểu dữ liệu MySQL 8.0 | Ràng buộc | Mặc định | Mô tả |
