@@ -76,7 +76,7 @@ function normalizeCmp(text: string): string {
 }
 
 function isNoiseLine(text: string): boolean {
-  const t = text.trim();
+  const t = text.normalize("NFC").trim();
   if (!t) return true;
   if (/^-+\s*Page\s+\d+\s*-+$/i.test(t)) return true;
   if (/^\d{1,3}$/.test(t)) return true;
@@ -87,8 +87,9 @@ function isNoiseLine(text: string): boolean {
   if (/^messages\.(studocu|pdf_cover|downloaded_by)/i.test(t)) return true;
   if (/^CÂU HỎI TRẮC NGHIỆM$/i.test(t)) return true;
   if (/^270 CÂU HỎI TRẮC NGHIỆM/i.test(t)) return true;
-  if (/^1\.\s*Ngân hàng câu h[oỏ]i thi dạng trắc nghiệm/i.test(t)) return true;
-  if (/^2\.\s*Ngân hàng câu h[oỏ]i thi dạng tự luận/i.test(t)) return true;
+  if (/^1\.\s*Ngân hàng câu hỏi thi dạng trắc nghiệm/i.test(t)) return true;
+  if (/^2\.\s*Ngân hàng câu hỏi thi dạng tự luận/i.test(t)) return true;
+  if (/^là 2 điểm\.?$/i.test(t)) return true;
   return false;
 }
 
@@ -303,7 +304,7 @@ export async function extractPdfMarkedLines(
           const prev = curSub[curSub.length - 1];
           const gap = seg.x - (prev.x + prev.width);
           const trimmed = seg.text.trim();
-          if (gap >= 18 && /^(?:[A-Da-d][.)]|[1-4]\.|\[[a-d]\]--)/.test(trimmed)) {
+          if (gap >= 18 && /^(?:[A-Da-d][.)]|[1-4]\.|\[[a-d]\](?:--|—|–|-))/.test(trimmed)) {
             subRows.push([seg]);
             continue;
           }
@@ -343,7 +344,8 @@ export async function extractPdfMarkedLines(
 const QUESTION_START_RE =
   /^(?:Câu\s+hỏi\s+(\d+(?:\.\d+)?)\s*[:.-]?|Câu\s+(\d+(?:\.\d+)?)\s*[.:–-]\s*|(\d{1,3})\s*[.)–-]\s+(?=[A-ZÀ-Ỹa-zà-ỹ“("])|(\d{1,3})\s+(?=[A-ZÀ-Ỹ_]{1}[a-zà-ỹA-ZÀ-Ỹ_]))/;
 
-const OPTION_START_RE = /^(?:([A-Da-d])[.)]\s+|([1-4])\.\s+|\[([a-d])\]--\s*)/;
+const OPTION_START_RE =
+  /^(?:([A-Da-d])[.)](?:\s+|(?=[A-ZÀ-Ỹ0-9“(]))|([1-4])\.\s+|\[([a-d])\](?:--|—|–|-)\s*)/;
 
 function splitInlineMultiOptions(line: ExtractedMarkedLine): Array<{
   text: string;
@@ -365,9 +367,28 @@ function splitInlineMultiOptions(line: ExtractedMarkedLine): Array<{
     return total > 0 ? red / total : 0;
   };
 
-  const inlineSplit = line.text.split(/(?=\s+[B-Db-d][.)]\s+)/);
-  if (inlineSplit.length > 1 && OPTION_START_RE.test(line.text)) {
-    return inlineSplit.map((chunk) => {
+  let parts: string[] = [line.text];
+  if (OPTION_START_RE.test(line.text)) {
+    parts = line.text.split(
+      /(?=\s+[B-D][.)]\s*(?=[A-ZÀ-Ỹa-zà-ỹ0-9“(])|\s+[b-d][.)]\s+(?=[A-ZÀ-Ỹa-zà-ỹ0-9“(])|\s+\[[b-d]\](?:--|—|–))/
+    );
+  } else if (/(?:[?:!.)]|\S)\s+(?:[A-Da-d][.)]\s*[A-ZÀ-Ỹ0-9“("']|\[[a-d]\](?:--|—|–))/.test(line.text)) {
+    parts = line.text.split(
+      /(?<=[?:!.)])\s+(?=[A-Da-d][.)]\s*[A-ZÀ-Ỹ0-9“("']|\[[a-d]\](?:--|—|–))|\s+(?=\[[b-d]\](?:--|—|–))/
+    );
+    if (parts.length > 1) {
+      parts = parts.flatMap((part, idx) =>
+        idx > 0 && OPTION_START_RE.test(part.trim())
+          ? part.split(
+              /(?=\s+[B-D][.)]\s*(?=[A-ZÀ-Ỹa-zà-ỹ0-9“(])|\s+[b-d][.)]\s+(?=[A-ZÀ-Ỹa-zà-ỹ0-9“(]))/
+            )
+          : [part]
+      );
+    }
+  }
+
+  if (parts.length > 1) {
+    return parts.map((chunk) => {
       const cTrim = chunk.trim();
       const matchingSegs = line.segments.filter((s) =>
         normalizeCmp(cTrim).includes(normalizeCmp(s.text))
@@ -451,7 +472,7 @@ export function parseMarkedLinesToDataset(
       /^[1-4]\.\s+/.test(txt) &&
       (curBlock.optionItems.length > 0 || !QUESTION_START_RE.test(txt));
 
-    if (optMatch && (!qMatch || /^[A-Da-da]\./.test(txt) || looksLikeNumericOptionInsideBlock || (curBlock && /^[1-4]\.\s+/.test(txt) && curBlock.optionItems.length < 4 && Number(optMatch[2]) === curBlock.optionItems.length + 1))) {
+    if (optMatch && (!qMatch || /^[A-Da-d][.)]/.test(txt) || looksLikeNumericOptionInsideBlock || (curBlock && /^[1-4]\.\s+/.test(txt) && curBlock.optionItems.length < 4 && Number(optMatch[2]) === curBlock.optionItems.length + 1))) {
       if (!curBlock) continue;
       inNoteOrExplanation = false;
       const label = (optMatch[1] ?? optMatch[2] ?? optMatch[3] ?? "").toUpperCase();

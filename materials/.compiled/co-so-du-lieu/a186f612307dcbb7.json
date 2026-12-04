@@ -1,0 +1,1005 @@
+{
+  "relative_path": "csdl-lythuyet-1-p3.items.json",
+  "title": "csdl-lythuyet-1-p3.items",
+  "source_type": "docx",
+  "content_hash": "a186f612307dcbb71821bea3e698dc9a641219103b2dd869bb224dfa634dc0bc",
+  "total_pages": 1,
+  "raw_markdown": "<!-- PAGE:1 -->\n# Bộ câu hỏi biên soạn: csdl-lythuyet-1-p3.items\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{AB \\to C, C \\to D, D \\to E, E \\to C\\}$. Phân rã BCNF (lossless) đúng là:\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{AB \\to C, C \\to B, B \\to D, D \\to E\\}$. Giả sử R ở 1NF. Dạng chuẩn cao nhất là:\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{A \\to BC, B \\to D, CE \\to A\\}$. Giả sử R ở 1NF. Dạng chuẩn cao nhất là:\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{BC \\to A, A \\to B, D \\to E\\}$. Khóa ứng viên (khóa dự bị) trong các phương án sau của R là:\n- [MCQ] Cho $R(A,B,C,D)$, $F = \\{A \\to B, B \\to C, C \\to A\\}$. Phân rã BCNF (lossless) với ít quan hệ nhất là:\n- [MCQ] Cho `R(StudentID, CourseID, Instructor, InstructorOffice)` với FD: `(StudentID,CourseID) -> Instructor` và `Instructor -> InstructorOffice`. Phân rã BCNF (lossless) đúng là:\n- [MCQ] Cho `R(StudentID, CourseID, Instructor, Office, Dept)` với FD: `(StudentID,CourseID) -> Instructor`, `Instructor -> Office`, `Instructor -> Dept`. Giả sử R ở 1NF. Dạng chuẩn cao nhất là:\n- [MCQ] Cho $R(A,B,C,D)$, $F = \\{A \\to B, B \\to A, B \\to C\\}$. Phân rã BCNF (lossless) đúng là:\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{A \\to C, C \\to A, BD \\to E\\}$. Khóa ứng viên (khóa dự bị) của R là:\n- [MCQ] Phát biểu nào sau đây mô tả đúng điều kiện của chuẩn BCNF?\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{AB \\to C, C \\to B, B \\to D, D \\to E\\}$. Phân rã BCNF (lossless) đúng là:\n- [MCQ] Cho ERD: `Student(SID PK, Name)` quan hệ 1-N với thực thể yếu `Transcript(Term khóa từng phần, GPA, thuộc tính đa trị NoteNo)`. Kết quả ánh xạ đúng là:\n- [MCQ] Cho lược đồ ER: `Driver(DID PK, Name)` có bội số `0..1` liên kết `assigned_to(AssignedDate)` với `1` `Vehicle(VID PK, Model)`. Ánh xạ nào phù hợp?\n- [MCQ] Cho ERD: `City(CityID PK, CityName)` (1) `Has` (N) thực thể yếu `District(DistrictNo nét đứt, DistrictName)` (1) `Contains` (M) `Address(AddressID PK, Location(Street, HouseNo))`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Course(CID PK, Title)` (N) và `Semester(SemID PK, Name)` (M) nối qua `Offering(Room)` với một `Instructor(IID PK, Name)` phụ trách (nhánh đơn). Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Flight(FlightID PK, Code)` (1) `has` (M) thực thể yếu `Seat(SeatNo nét đứt, Class)` liên kết 1-1 `For` với `Ticket(TicketID PK, Price)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: Quan hệ ba ngôi `ASSIGN(Hours)` giữa `Employee(EmpID, Name)` (N), `Machine(MachineID, Model)` (M), `Shift(ShiftID, ShiftName)` (P); đồng thời `Machine` tham gia toàn phần (N) vào `Belongs` (1) `Workshop(WorkshopID, Name)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Student(SID PK, Name)` (M) `Attends` (N) `Event(EID PK, Name)`, trong đó `Attends` có thuộc tính đa trị `AttendanceRecord`. Ánh xạ đúng là:\n- [MCQ] Cho ERD dây chuyền thực thể yếu: `Company(CompID)` (1) `employs` (N toàn phần) `Employee(EmpID nét đứt)` (1) `has` (N toàn phần) `Dependent(DepName nét đứt)` (1) `enrolls` (N toàn phần) `Insurance(InsuranceType nét đứt)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Vendor(VID, Name)` (N) `Signs(SignDate)` (M) `Contract(ConID, Title)` (N toàn phần) `Belongs` (1) `Country(CountryID, Name)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Professor(ProfID PK, Name)` (`0..1`) `chairs` (`1`) `Department(DeptID PK, DeptName)`. Ánh xạ nào phù hợp nhất?\n- [MCQ] Cho ERD: `Book(BookID PK, Title)` (1) `Has` (N) thực thể yếu `Chapter(ChapNo nét đứt, ChapTitle, thuộc tính đa trị Keywords)`. Ánh xạ đúng là:\n- [MCQ] `Building` có `Address` là thuộc tính phức hợp `(Street, City, Zip)` và có thuộc tính đa trị `FacilityName`. Mô hình quan hệ phù hợp là:\n- [MCQ] Cho ERD: `Order(OrderID PK, OrderDate)` (1) `Signs` (M) thực thể yếu `Line(LineNo nét đứt, Qty, UnitPrice)` (N toàn phần) `Belongs` (1) `Product(ProdID PK, ProdName)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: Quan hệ ba ngôi `Supply(Price)` giữa `Farmer(FarmerID, Name)` (N), `Market(MarketID, Name, thuộc tính đa trị PhoneNumber)` (M), `Crop(CropID, Name)` (P). Ánh xạ đúng là:\n- [MCQ] Cho ERD: Thực thể `Building(BuildingID PK)` có thuộc tính phức hợp `Address(Street, ZIPcode, City)` và thuộc tính đa trị `FacilityName`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Vendor(VID PK, Name)` (N) `signs(SignDate)` (M) `Contract(ConID PK, Title)` (N toàn phần) `belongs_to` (1) `Country(CountryID PK, Name)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Driver(DriverID PK, Name)` (M) `Delivers` (N) `Shipment(ShipmentID PK, Code)` (N toàn phần) `originated_from` (1) `Warehouse(WarehouseID PK, Location)`; quan hệ `Delivers` có thực thể kết hợp `DeliveryInfo(StartDate, VehicleType, EndDate)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Publisher(PubID PK, Name)` (1) `Publishes` (N toàn phần) `Book(BookID PK, Title, thuộc tính đa trị Keywords)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Asset(AssetID PK, Value, Type)` chuyên biệt hóa `ISA` thành `Vehicle(PlateNo)` và `Building(Address)`; `Asset` (N toàn phần) `Insures` (1) `InsuranceCompany(CompID PK, Name)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Hospital(HospitalID PK, Name)` (1) `admits` (N toàn phần) `Patient(PatientID PK, Name)` (M) `diagnosed_with` (N) `Disease(DiseaseID PK, Name)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Order(OrderID PK, OrderDate)` (1) `has` (N toàn phần) thực thể yếu `Line(LineNo nét đứt, Qty, UnitPrice)` (N toàn phần) `for` (1) `Product(ProdID PK, ProdName)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Project(ProjectID PK, StartDate, EndDate, Title, Cost, thuộc tính dẫn xuất Duration, thuộc tính đa trị ItemName)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Airline(AirLineID PK, Name)` (1) `Operates(Date)` (M toàn phần) `Flight(FlightID PK, Seats)`, và `Flight` có 2 mối quan hệ `Lands(Time)` (N-1 toàn phần) và `Departs(Time)` (M-1 toàn phần) tới `AirPort(AirPortID PK, Name)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Citizen(CID PK, Name)` (`0..1`) `owns(IssueDate)` (`1`) `Passport(PassportNo PK)`. Ánh xạ phù hợp nhất là:\n- [MCQ] Cho ERD: `Doctor(DID PK, Name)` (M) `Works at(Role, thuộc tính đa trị Schedule)` (N) `Clinic(ClinicID PK, Name)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Citizen(CID PK, Name)` (1) `Owns(IssueDate)` (1 toàn phần bên Passport) `Passport(PassportNo PK, Type)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD đệ qui: `Customer(CustID PK, Name)` liên kết 1 (bên người giới thiệu) - M toàn phần (bên được giới thiệu) qua `Refers`. Ánh xạ đúng là:\n- [MCQ] Cho ERD đệ qui: `COURSE(CID PK, Title, thuộc tính đa trị Topic)` (M) `PREREQ(MinGrade)` (N) `COURSE`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Student(SID PK, Name, Major, thuộc tính đa trị Email)` (N) `enroll(Semester, Grade)` (M) `Course(CID PK, Title)`. Ánh xạ phù hợp nhất là:\n- [MCQ] Cho ERD: `Person(PID PK, Name, Type)` chuyên biệt hóa `ISA` thành `Employee(Position)` và `Customer(Job)`; riêng `Customer` (N) `Purchases(PurchaseDate)` (M) `Product(ProdID PK, Name)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Employee(EmpID PK, Name)` (M) `Works_On` với thực thể kết hợp `Assignment(StartDate, Role, EndDate)` (N) `Project(ProjectID PK, Title)` (N toàn phần) `located_in` (1) `Office(OfficeID PK, Location)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `[Customer] — <places> —< [Order]` (quan hệ 1-N từ Customer sang Order). Hãy chọn lược đồ quan hệ tương ứng:",
+  "chunks": [
+    {
+      "chunk_index": 0,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-lythuyet-1-p3.items",
+      "content": "- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{AB \\to C, C \\to D, D \\to E, E \\to C\\}$. Phân rã BCNF (lossless) đúng là:\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{AB \\to C, C \\to B, B \\to D, D \\to E\\}$. Giả sử R ở 1NF. Dạng chuẩn cao nhất là:\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{A \\to BC, B \\to D, CE \\to A\\}$. Giả sử R ở 1NF. Dạng chuẩn cao nhất là:\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{BC \\to A, A \\to B, D \\to E\\}$. Khóa ứng viên (khóa dự bị) trong các phương án sau của R là:\n- [MCQ] Cho $R(A,B,C,D)$, $F = \\{A \\to B, B \\to C, C \\to A\\}$. Phân rã BCNF (lossless) với ít quan hệ nhất là:\n- [MCQ] Cho `R(StudentID, CourseID, Instructor, InstructorOffice)` với FD: `(StudentID,CourseID) -> Instructor` và `Instructor -> InstructorOffice`. Phân rã BCNF (lossless) đúng là:",
+      "token_count": 188,
+      "embedding": null
+    },
+    {
+      "chunk_index": 1,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-lythuyet-1-p3.items",
+      "content": "-> Instructor` và `Instructor -> InstructorOffice`. Phân rã BCNF (lossless) đúng là:\n- [MCQ] Cho `R(StudentID, CourseID, Instructor, Office, Dept)` với FD: `(StudentID,CourseID) -> Instructor`, `Instructor -> Office`, `Instructor -> Dept`. Giả sử R ở 1NF. Dạng chuẩn cao nhất là:\n- [MCQ] Cho $R(A,B,C,D)$, $F = \\{A \\to B, B \\to A, B \\to C\\}$. Phân rã BCNF (lossless) đúng là:\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{A \\to C, C \\to A, BD \\to E\\}$. Khóa ứng viên (khóa dự bị) của R là:\n- [MCQ] Phát biểu nào sau đây mô tả đúng điều kiện của chuẩn BCNF?\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{AB \\to C, C \\to B, B \\to D, D \\to E\\}$. Phân rã BCNF (lossless) đúng là:",
+      "token_count": 164,
+      "embedding": null
+    },
+    {
+      "chunk_index": 2,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-lythuyet-1-p3.items",
+      "content": "Cho $R(A,B,C,D,E)$, $F = \\{AB \\to C, C \\to B, B \\to D, D \\to E\\}$. Phân rã BCNF (lossless) đúng là:\n- [MCQ] Cho ERD: `Student(SID PK, Name)` quan hệ 1-N với thực thể yếu `Transcript(Term khóa từng phần, GPA, thuộc tính đa trị NoteNo)`. Kết quả ánh xạ đúng là:\n- [MCQ] Cho lược đồ ER: `Driver(DID PK, Name)` có bội số `0..1` liên kết `assigned_to(AssignedDate)` với `1` `Vehicle(VID PK, Model)`. Ánh xạ nào phù hợp?\n- [MCQ] Cho ERD: `City(CityID PK, CityName)` (1) `Has` (N) thực thể yếu `District(DistrictNo nét đứt, DistrictName)` (1) `Contains` (M) `Address(AddressID PK, Location(Street, HouseNo))`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Course(CID PK, Title)` (N) và `Semester(SemID PK, Name)` (M) nối qua `Offering(Room)` với một `Instructor(IID PK, Name)` phụ trách (nhánh đơn). Ánh xạ đúng là:",
+      "token_count": 199,
+      "embedding": null
+    },
+    {
+      "chunk_index": 3,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-lythuyet-1-p3.items",
+      "content": "nối qua `Offering(Room)` với một `Instructor(IID PK, Name)` phụ trách (nhánh đơn). Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Flight(FlightID PK, Code)` (1) `has` (M) thực thể yếu `Seat(SeatNo nét đứt, Class)` liên kết 1-1 `For` với `Ticket(TicketID PK, Price)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: Quan hệ ba ngôi `ASSIGN(Hours)` giữa `Employee(EmpID, Name)` (N), `Machine(MachineID, Model)` (M), `Shift(ShiftID, ShiftName)` (P); đồng thời `Machine` tham gia toàn phần (N) vào `Belongs` (1) `Workshop(WorkshopID, Name)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Student(SID PK, Name)` (M) `Attends` (N) `Event(EID PK, Name)`, trong đó `Attends` có thuộc tính đa trị `AttendanceRecord`. Ánh xạ đúng là:",
+      "token_count": 171,
+      "embedding": null
+    },
+    {
+      "chunk_index": 4,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-lythuyet-1-p3.items",
+      "content": "`Event(EID PK, Name)`, trong đó `Attends` có thuộc tính đa trị `AttendanceRecord`. Ánh xạ đúng là:\n- [MCQ] Cho ERD dây chuyền thực thể yếu: `Company(CompID)` (1) `employs` (N toàn phần) `Employee(EmpID nét đứt)` (1) `has` (N toàn phần) `Dependent(DepName nét đứt)` (1) `enrolls` (N toàn phần) `Insurance(InsuranceType nét đứt)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Vendor(VID, Name)` (N) `Signs(SignDate)` (M) `Contract(ConID, Title)` (N toàn phần) `Belongs` (1) `Country(CountryID, Name)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Professor(ProfID PK, Name)` (`0..1`) `chairs` (`1`) `Department(DeptID PK, DeptName)`. Ánh xạ nào phù hợp nhất?\n- [MCQ] Cho ERD: `Book(BookID PK, Title)` (1) `Has` (N) thực thể yếu `Chapter(ChapNo nét đứt, ChapTitle, thuộc tính đa trị Keywords)`. Ánh xạ đúng là:",
+      "token_count": 197,
+      "embedding": null
+    },
+    {
+      "chunk_index": 5,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-lythuyet-1-p3.items",
+      "content": "(N) thực thể yếu `Chapter(ChapNo nét đứt, ChapTitle, thuộc tính đa trị Keywords)`. Ánh xạ đúng là:\n- [MCQ] `Building` có `Address` là thuộc tính phức hợp `(Street, City, Zip)` và có thuộc tính đa trị `FacilityName`. Mô hình quan hệ phù hợp là:\n- [MCQ] Cho ERD: `Order(OrderID PK, OrderDate)` (1) `Signs` (M) thực thể yếu `Line(LineNo nét đứt, Qty, UnitPrice)` (N toàn phần) `Belongs` (1) `Product(ProdID PK, ProdName)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: Quan hệ ba ngôi `Supply(Price)` giữa `Farmer(FarmerID, Name)` (N), `Market(MarketID, Name, thuộc tính đa trị PhoneNumber)` (M), `Crop(CropID, Name)` (P). Ánh xạ đúng là:\n- [MCQ] Cho ERD: Thực thể `Building(BuildingID PK)` có thuộc tính phức hợp `Address(Street, ZIPcode, City)` và thuộc tính đa trị `FacilityName`. Ánh xạ đúng là:",
+      "token_count": 196,
+      "embedding": null
+    },
+    {
+      "chunk_index": 6,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-lythuyet-1-p3.items",
+      "content": "tính phức hợp `Address(Street, ZIPcode, City)` và thuộc tính đa trị `FacilityName`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Vendor(VID PK, Name)` (N) `signs(SignDate)` (M) `Contract(ConID PK, Title)` (N toàn phần) `belongs_to` (1) `Country(CountryID PK, Name)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Driver(DriverID PK, Name)` (M) `Delivers` (N) `Shipment(ShipmentID PK, Code)` (N toàn phần) `originated_from` (1) `Warehouse(WarehouseID PK, Location)`; quan hệ `Delivers` có thực thể kết hợp `DeliveryInfo(StartDate, VehicleType, EndDate)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Publisher(PubID PK, Name)` (1) `Publishes` (N toàn phần) `Book(BookID PK, Title, thuộc tính đa trị Keywords)`. Ánh xạ đúng là:",
+      "token_count": 173,
+      "embedding": null
+    },
+    {
+      "chunk_index": 7,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-lythuyet-1-p3.items",
+      "content": "(1) `Publishes` (N toàn phần) `Book(BookID PK, Title, thuộc tính đa trị Keywords)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Asset(AssetID PK, Value, Type)` chuyên biệt hóa `ISA` thành `Vehicle(PlateNo)` và `Building(Address)`; `Asset` (N toàn phần) `Insures` (1) `InsuranceCompany(CompID PK, Name)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Hospital(HospitalID PK, Name)` (1) `admits` (N toàn phần) `Patient(PatientID PK, Name)` (M) `diagnosed_with` (N) `Disease(DiseaseID PK, Name)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Order(OrderID PK, OrderDate)` (1) `has` (N toàn phần) thực thể yếu `Line(LineNo nét đứt, Qty, UnitPrice)` (N toàn phần) `for` (1) `Product(ProdID PK, ProdName)`. Ánh xạ đúng là:",
+      "token_count": 171,
+      "embedding": null
+    },
+    {
+      "chunk_index": 8,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-lythuyet-1-p3.items",
+      "content": "nét đứt, Qty, UnitPrice)` (N toàn phần) `for` (1) `Product(ProdID PK, ProdName)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Project(ProjectID PK, StartDate, EndDate, Title, Cost, thuộc tính dẫn xuất Duration, thuộc tính đa trị ItemName)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Airline(AirLineID PK, Name)` (1) `Operates(Date)` (M toàn phần) `Flight(FlightID PK, Seats)`, và `Flight` có 2 mối quan hệ `Lands(Time)` (N-1 toàn phần) và `Departs(Time)` (M-1 toàn phần) tới `AirPort(AirPortID PK, Name)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Citizen(CID PK, Name)` (`0..1`) `owns(IssueDate)` (`1`) `Passport(PassportNo PK)`. Ánh xạ phù hợp nhất là:\n- [MCQ] Cho ERD: `Doctor(DID PK, Name)` (M) `Works at(Role, thuộc tính đa trị Schedule)` (N) `Clinic(ClinicID PK, Name)`. Ánh xạ đúng là:",
+      "token_count": 192,
+      "embedding": null
+    },
+    {
+      "chunk_index": 9,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-lythuyet-1-p3.items",
+      "content": "(M) `Works at(Role, thuộc tính đa trị Schedule)` (N) `Clinic(ClinicID PK, Name)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Citizen(CID PK, Name)` (1) `Owns(IssueDate)` (1 toàn phần bên Passport) `Passport(PassportNo PK, Type)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD đệ qui: `Customer(CustID PK, Name)` liên kết 1 (bên người giới thiệu) - M toàn phần (bên được giới thiệu) qua `Refers`. Ánh xạ đúng là:\n- [MCQ] Cho ERD đệ qui: `COURSE(CID PK, Title, thuộc tính đa trị Topic)` (M) `PREREQ(MinGrade)` (N) `COURSE`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Student(SID PK, Name, Major, thuộc tính đa trị Email)` (N) `enroll(Semester, Grade)` (M) `Course(CID PK, Title)`. Ánh xạ phù hợp nhất là:",
+      "token_count": 168,
+      "embedding": null
+    },
+    {
+      "chunk_index": 10,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-lythuyet-1-p3.items",
+      "content": "đa trị Email)` (N) `enroll(Semester, Grade)` (M) `Course(CID PK, Title)`. Ánh xạ phù hợp nhất là:\n- [MCQ] Cho ERD: `Person(PID PK, Name, Type)` chuyên biệt hóa `ISA` thành `Employee(Position)` và `Customer(Job)`; riêng `Customer` (N) `Purchases(PurchaseDate)` (M) `Product(ProdID PK, Name)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Employee(EmpID PK, Name)` (M) `Works_On` với thực thể kết hợp `Assignment(StartDate, Role, EndDate)` (N) `Project(ProjectID PK, Title)` (N toàn phần) `located_in` (1) `Office(OfficeID PK, Location)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `[Customer] — <places> —< [Order]` (quan hệ 1-N từ Customer sang Order). Hãy chọn lược đồ quan hệ tương ứng:",
+      "token_count": 167,
+      "embedding": null
+    }
+  ],
+  "items": [
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:0",
+      "item_type": "mcq",
+      "topic_tag": "Phân rã BCNF và Chuẩn hóa",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 100,
+      "content_json": {
+        "question_markdown": "Cho $R(A,B,C,D,E)$, $F = \\{AB \\to C, C \\to D, D \\to E, E \\to C\\}$. Phân rã BCNF (lossless) đúng là:",
+        "options": [
+          "{R1(A,B,C,D), R2(C,E)}",
+          "{R1(C,D), R2(C,E), R3(A,B,C)}",
+          "{R1(A,B,C), R2(C,D,E)}",
+          "{R1(A,B,E), R2(B,C,D), R3(D,E)}"
+        ],
+        "correct_answer": 2,
+        "explanation": "Trong $R_2(C,D,E)$, cả $C$, $D$ và $E$ đều là khóa vì $C \\to D \\to E \\to C$, nên $R_1(A,B,C)$ và $R_2(C,D,E)$ đều đạt BCNF, lossless qua $C$ và bảo toàn toàn bộ $F$.",
+        "source_page": 100
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:1",
+      "item_type": "mcq",
+      "topic_tag": "Dạng chuẩn (1NF, 2NF, 3NF, BCNF)",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 101,
+      "content_json": {
+        "question_markdown": "Cho $R(A,B,C,D,E)$, $F = \\{AB \\to C, C \\to B, B \\to D, D \\to E\\}$. Giả sử R ở 1NF. Dạng chuẩn cao nhất là:",
+        "options": [
+          "chỉ 1NF",
+          "BCNF",
+          "2NF (nhưng không phải 3NF)",
+          "3NF"
+        ],
+        "correct_answer": 0,
+        "explanation": "Các khóa ứng viên là $AB$ và $AC$; thuộc tính không khóa $D$ phụ thuộc bộ phận vào $B$ ($B \\to D$) nên vi phạm 2NF -> chỉ đạt 1NF.",
+        "source_page": 101
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:2",
+      "item_type": "mcq",
+      "topic_tag": "Dạng chuẩn (1NF, 2NF, 3NF, BCNF)",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 102,
+      "content_json": {
+        "question_markdown": "Cho $R(A,B,C,D,E)$, $F = \\{A \\to BC, B \\to D, CE \\to A\\}$. Giả sử R ở 1NF. Dạng chuẩn cao nhất là:",
+        "options": [
+          "BCNF",
+          "3NF",
+          "chỉ 1NF",
+          "2NF (nhưng không phải 3NF)"
+        ],
+        "correct_answer": 2,
+        "explanation": "Các khóa ứng viên là $AE$ và $CE$; phụ thuộc $A \\to BC$ kéo theo $B$ phụ thuộc bộ phận vào một phần khóa $AE$ -> chỉ đạt 1NF.",
+        "source_page": 102
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:3",
+      "item_type": "mcq",
+      "topic_tag": "Tìm khóa ứng viên",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 103,
+      "content_json": {
+        "question_markdown": "Cho $R(A,B,C,D,E)$, $F = \\{BC \\to A, A \\to B, D \\to E\\}$. Khóa ứng viên (khóa dự bị) trong các phương án sau của R là:",
+        "options": [
+          "BCD",
+          "ABC",
+          "ABD",
+          "BD"
+        ],
+        "correct_answer": 0,
+        "explanation": "$C$ và $D$ không có ở vế phải nên phải nằm trong mọi khóa; $(BCD)^+ = ABCDE$ -> `BCD` là khóa ứng viên.",
+        "source_page": 103
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:4",
+      "item_type": "mcq",
+      "topic_tag": "Phân rã BCNF và Chuẩn hóa",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 104,
+      "content_json": {
+        "question_markdown": "Cho $R(A,B,C,D)$, $F = \\{A \\to B, B \\to C, C \\to A\\}$. Phân rã BCNF (lossless) với ít quan hệ nhất là:",
+        "options": [
+          "{R1(A,B), R2(B,C), R3(C,A), R4(C,D)}",
+          "{R1(A,C), R2(B,C), R3(B,D)}",
+          "{R1(A,B,C), R2(A,D)}",
+          "{R1(A,D), R2(B,D), R3(C,D)}"
+        ],
+        "correct_answer": 2,
+        "explanation": "Trong $R_1(A,B,C)$, $A, B, C$ đều là khóa nên đạt BCNF; kết hợp $R_2(A,D)$ nối qua $A$ không mất thông tin chỉ với 2 quan hệ.",
+        "source_page": 104
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:5",
+      "item_type": "mcq",
+      "topic_tag": "Phân rã BCNF và Chuẩn hóa",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 105,
+      "content_json": {
+        "question_markdown": "Cho `R(StudentID, CourseID, Instructor, InstructorOffice)` với FD: `(StudentID,CourseID) -> Instructor` và `Instructor -> InstructorOffice`. Phân rã BCNF (lossless) đúng là:",
+        "options": [
+          "{R1(StudentID, CourseID, InstructorOffice), R2(Instructor, InstructorOffice)}",
+          "{R1(StudentID, Instructor), R2(CourseID, InstructorOffice)}",
+          "{R1(Instructor, InstructorOffice), R2(StudentID, CourseID, Instructor)}",
+          "{R1(StudentID, CourseID), R2(Instructor, InstructorOffice)}"
+        ],
+        "correct_answer": 2,
+        "explanation": "Tách phụ thuộc vi phạm `Instructor -> InstructorOffice` thành `R1(Instructor, InstructorOffice)` và phần còn lại `R2(StudentID, CourseID, Instructor)`.",
+        "source_page": 105
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:6",
+      "item_type": "mcq",
+      "topic_tag": "Dạng chuẩn (1NF, 2NF, 3NF, BCNF)",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 106,
+      "content_json": {
+        "question_markdown": "Cho `R(StudentID, CourseID, Instructor, Office, Dept)` với FD: `(StudentID,CourseID) -> Instructor`, `Instructor -> Office`, `Instructor -> Dept`. Giả sử R ở 1NF. Dạng chuẩn cao nhất là:",
+        "options": [
+          "2NF (nhưng không phải 3NF)",
+          "chỉ 1NF",
+          "BCNF",
+          "3NF"
+        ],
+        "correct_answer": 0,
+        "explanation": "Khóa duy nhất là `(StudentID, CourseID)` và không có phụ thuộc bộ phận nên đạt 2NF; tồn tại phụ thuộc bắc cầu qua `Instructor` -> chưa đạt 3NF.",
+        "source_page": 106
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:7",
+      "item_type": "mcq",
+      "topic_tag": "Phân rã BCNF và Chuẩn hóa",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 107,
+      "content_json": {
+        "question_markdown": "Cho $R(A,B,C,D)$, $F = \\{A \\to B, B \\to A, B \\to C\\}$. Phân rã BCNF (lossless) đúng là:",
+        "options": [
+          "{R1(B,A,C), R2(B,D)}",
+          "{R1(A,B), R2(B,C), R3(A,D)}",
+          "{R1(A,C), R2(B,C,D)}",
+          "{R1(A,B,C), R2(C,D)}"
+        ],
+        "correct_answer": 0,
+        "explanation": "Trong $R_1(B,A,C)$, cả $A$ và $B$ đều là khóa nên đạt BCNF; $R_1 \\cap R_2 = \\{B\\}$ là khóa của $R_1$ nên nối lossless với $R_2(B,D)$.",
+        "source_page": 107
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:8",
+      "item_type": "mcq",
+      "topic_tag": "Tìm khóa ứng viên",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 108,
+      "content_json": {
+        "question_markdown": "Cho $R(A,B,C,D,E)$, $F = \\{A \\to C, C \\to A, BD \\to E\\}$. Khóa ứng viên (khóa dự bị) của R là:",
+        "options": [
+          "ABD",
+          "ABE",
+          "BD",
+          "ACD"
+        ],
+        "correct_answer": 0,
+        "explanation": "$B$ và $D$ không xuất hiện ở vế phải nên luôn thuộc khóa; thêm $A$ (hoặc $C$) cho $(ABD)^+ = ABCDE$.",
+        "source_page": 108
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:9",
+      "item_type": "mcq",
+      "topic_tag": "Dạng chuẩn (1NF, 2NF, 3NF, BCNF)",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 109,
+      "content_json": {
+        "question_markdown": "Phát biểu nào sau đây mô tả đúng điều kiện của chuẩn BCNF?",
+        "options": [
+          "Với mọi FD X -> Y, X phải là khóa chính.",
+          "Mọi thuộc tính không khóa đều phụ thuộc bắc cầu vào khóa chính.",
+          "Không tồn tại bất kỳ phụ thuộc hàm nào trong quan hệ.",
+          "Với mọi FD không tầm thường X -> Y, X phải là siêu khóa."
+        ],
+        "correct_answer": 3,
+        "explanation": "Định nghĩa chuẩn BCNF: với mọi phụ thuộc hàm không tầm thường $X \\to Y$, vế trái $X$ bắt buộc là siêu khóa.",
+        "source_page": 109
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:10",
+      "item_type": "mcq",
+      "topic_tag": "Phân rã BCNF và Chuẩn hóa",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 110,
+      "content_json": {
+        "question_markdown": "Cho $R(A,B,C,D,E)$, $F = \\{AB \\to C, C \\to B, B \\to D, D \\to E\\}$. Phân rã BCNF (lossless) đúng là:",
+        "options": [
+          "{R1(D,E), R2(B,D), R3(B,C), R4(A,C)}",
+          "{R1(B,C,D), R2(A,B,E)}",
+          "{R1(A,B), R2(B,C), R3(C,D), R4(D,E)}",
+          "{R1(A,B,C), R2(B,D,E)}"
+        ],
+        "correct_answer": 0,
+        "explanation": "Từng lược đồ con $(D,E)$, $(B,D)$, $(B,C)$, $(A,C)$ đều đạt BCNF và kết nối không mất thông tin lần lượt qua $C$ ($C\\to B$), $B$ ($B\\to D$), $D$ ($D\\to E$).",
+        "source_page": 110
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:11",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 111,
+      "content_json": {
+        "question_markdown": "Cho ERD: `Student(SID PK, Name)` quan hệ 1-N với thực thể yếu `Transcript(Term khóa từng phần, GPA, thuộc tính đa trị NoteNo)`. Kết quả ánh xạ đúng là:",
+        "options": [
+          "STUDENT(SID PK, Name); TRANSCRIPT(SID FK->STUDENT(SID), Term, GPA, PK(SID, Term)); TRANSCRIPT_NOTE(SID FK, Term FK, NoteNo, PK(SID, Term, NoteNo))",
+          "STUDENT(SID PK, Name, Term, GPA); TRANSCRIPT(...); TRANSCRIPT_NOTE(...)",
+          "STUDENT(SID PK, Name); TRANSCRIPT(..., PK(Term)); TRANSCRIPT_NOTE(..., NoteNo PK)",
+          "STUDENT(SID PK, Name); TRANSCRIPT(Term PK, ...); TRANSCRIPT_NOTE(NoteNo PK, ...)"
+        ],
+        "correct_answer": 0,
+        "explanation": "`Transcript` là thực thể yếu nên khóa chính là `(SID, Term)`, và thuộc tính đa trị `NoteNo` tách thành `TRANSCRIPT_NOTE` với `PK(SID, Term, NoteNo)`.",
+        "source_page": 111
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:12",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 112,
+      "content_json": {
+        "question_markdown": "Cho lược đồ ER: `Driver(DID PK, Name)` có bội số `0..1` liên kết `assigned_to(AssignedDate)` với `1` `Vehicle(VID PK, Model)`. Ánh xạ nào phù hợp?",
+        "options": [
+          "VEHICLE(VID PK, Model); DRIVER(DID PK, Name); ASSIGNED_TO(VID PK/FK, DID FK, AssignedDate)",
+          "VEHICLE(VID PK, Model, DID FK->DRIVER); DRIVER(DID PK, Name); ASSIGNED_TO(DID PK, AssignedDate)",
+          "VEHICLE(VID PK, Model); DRIVER(DID PK, Name, VID FK->VEHICLE NOT NULL, AssignedDate)",
+          "VEHICLE(VID PK, Model, DID FK->DRIVER NOT NULL UNIQUE, AssignedDate); DRIVER(DID PK, Name)"
+        ],
+        "correct_answer": 3,
+        "explanation": "Mỗi Vehicle gắn với đúng 1 Driver (`NOT NULL`) và mỗi Driver chỉ điều khiển tối đa 1 Vehicle (`UNIQUE`), nên đặt `DID FK NOT NULL UNIQUE` cùng `AssignedDate` trong `VEHICLE`.",
+        "source_page": 112
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:13",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 113,
+      "content_json": {
+        "question_markdown": "Cho ERD: `City(CityID PK, CityName)` (1) `Has` (N) thực thể yếu `District(DistrictNo nét đứt, DistrictName)` (1) `Contains` (M) `Address(AddressID PK, Location(Street, HouseNo))`. Ánh xạ đúng là:",
+        "options": [
+          "CITY(CityID PK, CityName); DISTRICT(CityID FK->CITY(CityID), DistrictNo, DistrictName, PK(CityID, DistrictNo)); ADDRESS(AddressID PK, Street, HouseNo, CityID, DistrictNo, FK(CityID, DistrictNo)->DISTRICT(CityID, DistrictNo) NOT NULL)",
+          "CITY(CityID PK, CityName, DistrictNo FK); DISTRICT(DistrictNo PK, DistrictName); ADDRESS(AddressID PK, Location TEXT, DistrictNo FK)",
+          "CITY(CityID PK, CityName); DISTRICT(...); ADDRESS(AddressID PK, Street, HouseNo, CityID FK->CITY, DistrictNo FK->DISTRICT)",
+          "CITY(CityID PK, CityName); DISTRICT(CityID, DistrictNo, DistrictName, PK(CityID, DistrictNo)); ADDRESS(..., FK->DISTRICT NOT NULL)"
+        ],
+        "correct_answer": 0,
+        "explanation": "`District` kế thừa `CityID` làm PK kép `(CityID, DistrictNo)` với `FK->CITY`, và `Address` dùng khóa ngoại kép `(CityID, DistrictNo)` tham chiếu `DISTRICT` cùng các thuộc tính lá `Street, HouseNo`.",
+        "source_page": 113
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:14",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 114,
+      "content_json": {
+        "question_markdown": "Cho ERD: `Course(CID PK, Title)` (N) và `Semester(SemID PK, Name)` (M) nối qua `Offering(Room)` với một `Instructor(IID PK, Name)` phụ trách (nhánh đơn). Ánh xạ đúng là:",
+        "options": [
+          "COURSE; SEMESTER; OFFERING(CID, SemID, Room); INSTRUCTOR; TEACH(IID, SemID)",
+          "COURSE(CID PK, Title); SEMESTER(SemID PK, Name); INSTRUCTOR(IID PK, Name); OFFERING(CID FK->COURSE(CID), SemID FK->SEMESTER(SemID), Room, IID FK->INSTRUCTOR(IID) NOT NULL, PK(CID, SemID))",
+          "COURSE; SEMESTER; INSTRUCTOR; OFFERING(...); TEACH(IID, CID)",
+          "COURSE; SEMESTER; INSTRUCTOR; OFFERING(..., PK(CID, SemID, IID))"
+        ],
+        "correct_answer": 1,
+        "explanation": "Mỗi cặp `(Course, Semester)` ở quan hệ M-N `Offering` chỉ do một `Instructor` phụ trách nên `IID` là khóa ngoại `NOT NULL` trong `OFFERING`, còn khóa chính là `PK(CID, SemID)`.",
+        "source_page": 114
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:15",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 115,
+      "content_json": {
+        "question_markdown": "Cho ERD: `Flight(FlightID PK, Code)` (1) `has` (M) thực thể yếu `Seat(SeatNo nét đứt, Class)` liên kết 1-1 `For` với `Ticket(TicketID PK, Price)`. Ánh xạ đúng là:",
+        "options": [
+          "FLIGHT(FlightID PK, Code); SEAT(SeatNo PK, Class); TICKET(TicketID PK, Price, FlightID FK, SeatNo FK NOT NULL UNIQUE)",
+          "FLIGHT(FlightID PK, Code); SEAT(FlightID FK, SeatNo, Class, PK(FlightID, SeatNo)); TICKET(TicketID PK, Price, FlightID FK->FLIGHT, SeatNo FK->SEAT(SeatNo))",
+          "FLIGHT(FlightID PK, Code); SEAT(..., PK(FlightID, SeatNo)); TICKET(TicketID PK, SeatNo FK NOT NULL UNIQUE)",
+          "FLIGHT(FlightID PK, Code); SEAT(FlightID FK->FLIGHT, SeatNo, Class, PK(FlightID, SeatNo)); TICKET(TicketID PK, Price, FlightID, SeatNo, FK(FlightID, SeatNo)->SEAT(FlightID, SeatNo) NOT NULL UNIQUE)"
+        ],
+        "correct_answer": 3,
+        "explanation": "`SEAT` có khóa chính ghép `(FlightID, SeatNo)`, nên `TICKET` tham chiếu bằng khóa ngoại ghép `(FlightID, SeatNo) -> SEAT(FlightID, SeatNo)` kèm `NOT NULL UNIQUE` cho quan hệ 1-1.",
+        "source_page": 115
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:16",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 116,
+      "content_json": {
+        "question_markdown": "Cho ERD: Quan hệ ba ngôi `ASSIGN(Hours)` giữa `Employee(EmpID, Name)` (N), `Machine(MachineID, Model)` (M), `Shift(ShiftID, ShiftName)` (P); đồng thời `Machine` tham gia toàn phần (N) vào `Belongs` (1) `Workshop(WorkshopID, Name)`. Ánh xạ đúng là:",
+        "options": [
+          "WORKSHOP(WorkshopID PK, Name); MACHINE(MachineID PK, Model, WorkshopID FK->WORKSHOP(WorkshopID) NOT NULL); EMPLOYEE(EmpID PK, Name); SHIFT(ShiftID PK, ShiftName); ASSIGN(EmpID FK, MachineID FK, ShiftID FK, Hours, PK(EmpID, MachineID, ShiftID))",
+          "WORKSHOP; MACHINE(MachineID PK, Model); EMPLOYEE; SHIFT; ASSIGN(..., PK(EmpID, MachineID, ShiftID))",
+          "WORKSHOP; MACHINE(...); EMPLOYEE; SHIFT; ASSIGN(WorkshopID FK, EmpID FK, ShiftID FK, Hours, PK(WorkshopID, EmpID, ShiftID))",
+          "WORKSHOP; MACHINE(...); EMPLOYEE; SHIFT; ASSIGN(..., PK(EmpID, ShiftID))"
+        ],
+        "correct_answer": 0,
+        "explanation": "Mỗi Machine bắt buộc thuộc 1 Workshop (`WorkshopID FK NOT NULL`), và quan hệ 3 ngôi M-N-P ánh xạ thành `ASSIGN` với khóa chính ghép cả 3 thực thể.",
+        "source_page": 116
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:17",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 117,
+      "content_json": {
+        "question_markdown": "Cho ERD: `Student(SID PK, Name)` (M) `Attends` (N) `Event(EID PK, Name)`, trong đó `Attends` có thuộc tính đa trị `AttendanceRecord`. Ánh xạ đúng là:",
+        "options": [
+          "STUDENT; EVENT; ATTENDS(SID FK, EID FK, AttendanceRecord, PK(SID, EID))",
+          "STUDENT(SID PK, Name); EVENT(EID PK, Name); ATTENDS(SID FK->STUDENT, EID FK->EVENT, PK(SID, EID)); ATTENDANCE_RECORD(SID, EID, FK(SID, EID)->ATTENDS, AttendanceRecord, PK(SID, EID, AttendanceRecord))",
+          "STUDENT; EVENT; ATTENDANCE(AttendanceRecord PK, SID FK, EID FK)",
+          "STUDENT(SID PK, Name); EVENT(EID PK, Name); ATTENDANCE(SID FK, EID FK, AttendanceRecord PK)"
+        ],
+        "correct_answer": 1,
+        "explanation": "Thuộc tính đa trị gắn trên mối quan hệ M-N phải tách thành bảng phụ riêng tham chiếu tới `(SID, EID)` của `ATTENDS` với khóa chính `(SID, EID, AttendanceRecord)`.",
+        "source_page": 117
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:18",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 118,
+      "content_json": {
+        "question_markdown": "Cho ERD dây chuyền thực thể yếu: `Company(CompID)` (1) `employs` (N toàn phần) `Employee(EmpID nét đứt)` (1) `has` (N toàn phần) `Dependent(DepName nét đứt)` (1) `enrolls` (N toàn phần) `Insurance(InsuranceType nét đứt)`. Ánh xạ đúng là:",
+        "options": [
+          "COMPANY(CompID PK); EMPLOYEE(CompID FK, EmpID, PK(CompID, EmpID)); DEPENDENT(CompID FK, EmpID FK, DepName, PK(CompID, EmpID, DepName)); INSURANCE(CompID FK, EmpID FK, DepName FK, InsuranceType, PK(CompID, EmpID, DepName, InsuranceType))",
+          "INSURANCE(..., PK(DepName, InsuranceType))",
+          "EMPLOYEE(CompID, EmpID); DEPENDENT(...); INSURANCE(...) (không ghi FK)",
+          "COMPANY(CompID PK); EMPLOYEE(CompID FK->COMPANY, EmpID, PK(CompID, EmpID)); DEPENDENT(CompID, EmpID, DepName, FK(CompID, EmpID)->EMPLOYEE, PK(CompID, EmpID, DepName)); INSURANCE(CompID, EmpID, DepName, InsuranceType, FK(CompID, EmpID, DepName)->DEPENDENT, PK(CompID, EmpID, DepName, InsuranceType))"
+        ],
+        "correct_answer": 3,
+        "explanation": "Mỗi thực thể yếu kế thừa toàn bộ khóa chính ghép từ thực thể chủ ngay trước nó bằng một khóa ngoại ghép tương ứng.",
+        "source_page": 118
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:19",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 119,
+      "content_json": {
+        "question_markdown": "Cho ERD: `Vendor(VID, Name)` (N) `Signs(SignDate)` (M) `Contract(ConID, Title)` (N toàn phần) `Belongs` (1) `Country(CountryID, Name)`. Ánh xạ đúng là:",
+        "options": [
+          "VENDOR; CONTRACT(ConID PK); COUNTRY; SIGNS(..., PK(SignDate))",
+          "VENDOR(VID PK, Name); COUNTRY(CountryID PK, Name); CONTRACT(ConID PK, Title, CountryID FK->COUNTRY(CountryID) NOT NULL); SIGNS(VID FK->VENDOR(VID), ConID FK->CONTRACT(ConID), SignDate, PK(VID, ConID))",
+          "VENDOR(..., ConID FK, SignDate); CONTRACT(...); COUNTRY(...)",
+          "VENDOR; CONTRACT; COUNTRY; SIGNS(..., CountryID FK, PK(VID, CountryID))"
+        ],
+        "correct_answer": 1,
+        "explanation": "Quan hệ N-1 toàn phần đưa `CountryID FK NOT NULL` vào `CONTRACT`; quan hệ N-M `Signs` tách thành bảng `SIGNS` có `PK(VID, ConID)`.",
+        "source_page": 119
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:20",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 120,
+      "content_json": {
+        "question_markdown": "Cho ERD: `Professor(ProfID PK, Name)` (`0..1`) `chairs` (`1`) `Department(DeptID PK, DeptName)`. Ánh xạ nào phù hợp nhất?",
+        "options": [
+          "PROFESSOR(ProfID PK, Name); DEPARTMENT(DeptID PK, DeptName, ProfID FK)",
+          "PROFESSOR(ProfID PK, Name); DEPARTMENT(DeptID PK, DeptName); CHAIRS(ProfID PK, DeptID PK)",
+          "PROFESSOR(ProfID PK, Name); DEPARTMENT(DeptID PK, DeptName, ChairProfID FK->PROFESSOR NOT NULL UNIQUE)",
+          "PROFESSOR(ProfID PK, Name, DeptID FK->DEPARTMENT NOT NULL); DEPARTMENT(DeptID PK, DeptName)"
+        ],
+        "correct_answer": 2,
+        "explanation": "Mỗi khoa phải có đúng 1 trưởng khoa (`NOT NULL`) và mỗi giáo sư chỉ làm trưởng tối đa 1 khoa (`UNIQUE`), nên đặt `ChairProfID FK NOT NULL UNIQUE` trong `DEPARTMENT`.",
+        "source_page": 120
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:21",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 121,
+      "content_json": {
+        "question_markdown": "Cho ERD: `Book(BookID PK, Title)` (1) `Has` (N) thực thể yếu `Chapter(ChapNo nét đứt, ChapTitle, thuộc tính đa trị Keywords)`. Ánh xạ đúng là:",
+        "options": [
+          "BOOK; CHAPTER(ChapNo PK, BookID FK); KEYWORD(Keywords, ChapNo FK)",
+          "BOOK(BookID PK, Title); CHAPTER(BookID FK->BOOK(BookID), ChapNo, ChapTitle, PK(BookID, ChapNo)); CHAPTER_KEYWORDS(BookID, ChapNo, FK(BookID, ChapNo)->CHAPTER(BookID, ChapNo), Keywords, PK(BookID, ChapNo, Keywords))",
+          "BOOK; CHAPTER(..., PK(BookID, ChapNo)); CHAPTER_KEYWORDS(ChapNo FK, Keywords, PK(ChapNo, Keywords))",
+          "BOOK(BookID PK, Title, ChapNo, ChapTitle); CHAPTER_KEYWORDS(BookID FK, Keywords)"
+        ],
+        "correct_answer": 1,
+        "explanation": "`CHAPTER` mang khóa chính kép `(BookID, ChapNo)` nên bảng tách cho thuộc tính đa trị `Keywords` phải dùng khóa ngoại kép `(BookID, ChapNo)` và `PK(BookID, ChapNo, Keywords)`.",
+        "source_page": 121
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:22",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 122,
+      "content_json": {
+        "question_markdown": "`Building` có `Address` là thuộc tính phức hợp `(Street, City, Zip)` và có thuộc tính đa trị `FacilityName`. Mô hình quan hệ phù hợp là:",
+        "options": [
+          "FACILITY(FacilityName PK); BUILDING(...); HAS(BuildingID FK, FacilityName FK, PK(FacilityName))",
+          "BUILDING(BuildingID PK, Street, City, Zip); BUILDING_FACILITY(BuildingID FK->BUILDING, FacilityName, PK(BuildingID, FacilityName))",
+          "BUILDING(BuildingID PK, Street, City, Zip, FacilityName)",
+          "BUILDING(BuildingID PK, Address TEXT, FacilityName TEXT)"
+        ],
+        "correct_answer": 1,
+        "explanation": "Thuộc tính phức hợp trải phẳng thành các cột `Street, City, Zip`; thuộc tính đa trị `FacilityName` tách thành bảng `BUILDING_FACILITY`.",
+        "source_page": 122
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:23",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 123,
+      "content_json": {
+        "question_markdown": "Cho ERD: `Order(OrderID PK, OrderDate)` (1) `Signs` (M) thực thể yếu `Line(LineNo nét đứt, Qty, UnitPrice)` (N toàn phần) `Belongs` (1) `Product(ProdID PK, ProdName)`. Ánh xạ đúng là:",
+        "options": [
+          "ORDERS(OrderID PK, OrderDate); PRODUCT(ProdID PK, ProdName); LINE(OrderID FK->ORDERS(OrderID), LineNo, ProdID FK->PRODUCT(ProdID) NOT NULL, Qty, UnitPrice, PK(OrderID, LineNo))",
+          "ORDERS(..., LineNo); PRODUCT; LINE(LineNo PK, ...)",
+          "ORDERS; PRODUCT; LINE(..., PK(LineNo))",
+          "ORDERS; PRODUCT(..., OrderID FK); LINE(..., PK(OrderID, ProdID))"
+        ],
+        "correct_answer": 0,
+        "explanation": "`Line` là thực thể yếu của `Order` (`PK(OrderID, LineNo)`) và tham gia toàn phần với `Product` (`ProdID FK NOT NULL`).",
+        "source_page": 123
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:24",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 124,
+      "content_json": {
+        "question_markdown": "Cho ERD: Quan hệ ba ngôi `Supply(Price)` giữa `Farmer(FarmerID, Name)` (N), `Market(MarketID, Name, thuộc tính đa trị PhoneNumber)` (M), `Crop(CropID, Name)` (P). Ánh xạ đúng là:",
+        "options": [
+          "MARKET; PHONE(PhoneNumber PK, MarketID FK); SUPPLY(..., PK(FarmerID, MarketID, CropID))",
+          "MARKET(MarketID PK, Name, PhoneNumber); FARMER; CROP; SUPPLY(...)",
+          "MARKET; MARKET_PHONE(...); FARMER; CROP; SUPPLY(FarmerID, CropID, MarketID, Price, PK(...)) (không ghi FK)",
+          "MARKET(MarketID PK, Name); MARKET_PHONE(MarketID FK->MARKET(MarketID), PhoneNumber, PK(MarketID, PhoneNumber)); FARMER(FarmerID PK, Name); CROP(CropID PK, Name); SUPPLY(FarmerID FK->FARMER(FarmerID), CropID FK->CROP(CropID), MarketID FK->MARKET(MarketID), Price, PK(FarmerID, CropID, MarketID))"
+        ],
+        "correct_answer": 3,
+        "explanation": "Đáp án D ánh xạ đầy đủ thuộc tính đa trị `MARKET_PHONE` cùng khóa ngoại chuẩn cho bảng 3 ngôi `SUPPLY`.",
+        "source_page": 124
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:25",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 125,
+      "content_json": {
+        "question_markdown": "Cho ERD: Thực thể `Building(BuildingID PK)` có thuộc tính phức hợp `Address(Street, ZIPcode, City)` và thuộc tính đa trị `FacilityName`. Ánh xạ đúng là:",
+        "options": [
+          "BUILDING(BuildingID PK, Street, City, Zip, FacilityName)",
+          "BUILDING(BuildingID PK, Street, City, Zip); BUILDING_FACILITY(BuildingID FK->BUILDING, FacilityName, PK(BuildingID, FacilityName))",
+          "FACILITY; BUILDING; HAS(..., PK(FacilityName))",
+          "BUILDING(BuildingID PK, Address, FacilityName)"
+        ],
+        "correct_answer": 1,
+        "explanation": "Tách riêng `BUILDING_FACILITY` cho thuộc tính đa trị và làm phẳng `Address` thành `Street, City, Zip`.",
+        "source_page": 125
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:26",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 126,
+      "content_json": {
+        "question_markdown": "Cho ERD: `Vendor(VID PK, Name)` (N) `signs(SignDate)` (M) `Contract(ConID PK, Title)` (N toàn phần) `belongs_to` (1) `Country(CountryID PK, Name)`. Ánh xạ đúng là:",
+        "options": [
+          "VENDOR(VID PK, Name, ConID FK, SignDate); CONTRACT; COUNTRY",
+          "VENDOR; CONTRACT(ConID PK, Name); COUNTRY; SIGNS(..., PK(SignDate))",
+          "VENDOR; CONTRACT; COUNTRY; SIGNS(..., CountryID FK, PK(VID, CountryID))",
+          "VENDOR(VID PK, Name); COUNTRY(CountryID PK, Name); CONTRACT(ConID PK, Title, CountryID FK->COUNTRY NOT NULL); SIGNS(VID FK->VENDOR, ConID FK->CONTRACT, SignDate, PK(VID, ConID))"
+        ],
+        "correct_answer": 3,
+        "explanation": "Contract tham gia toàn phần vào `belongs_to` (1 Country) nên chứa `CountryID FK NOT NULL`, còn quan hệ N-M `signs` tách thành bảng `SIGNS(VID, ConID, SignDate)`.",
+        "source_page": 126
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:27",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 127,
+      "content_json": {
+        "question_markdown": "Cho ERD: `Driver(DriverID PK, Name)` (M) `Delivers` (N) `Shipment(ShipmentID PK, Code)` (N toàn phần) `originated_from` (1) `Warehouse(WarehouseID PK, Location)`; quan hệ `Delivers` có thực thể kết hợp `DeliveryInfo(StartDate, VehicleType, EndDate)`. Ánh xạ đúng là:",
+        "options": [
+          "DRIVER; SHIPMENT; WAREHOUSE(..., ShipmentID FK); DELIVERS(..., DeliveryInfo TEXT)",
+          "DRIVER; SHIPMENT(..., WarehouseID FK NOT NULL); WAREHOUSE; DELIVERS(DriverID, ShipmentID); DELIVERY_INFO(..., PK(DriverID, ShipmentID, StartDate))",
+          "DRIVER(DriverID PK, Name); SHIPMENT(ShipmentID PK, Code, WarehouseID FK->WAREHOUSE NOT NULL); WAREHOUSE(WarehouseID PK, Location); DELIVERS(DriverID FK->DRIVER, ShipmentID FK->SHIPMENT, StartDate, EndDate, VehicleType, PK(DriverID, ShipmentID))",
+          "DRIVER; SHIPMENT(..., WarehouseID FK); WAREHOUSE; DELIVERS(..., WarehouseID FK, PK(DriverID, ShipmentID, WarehouseID))"
+        ],
+        "correct_answer": 2,
+        "explanation": "`SHIPMENT` nhận `WarehouseID FK NOT NULL`, còn các thuộc tính của `DeliveryInfo` thuộc về từng cặp `(DriverID, ShipmentID)` trong bảng `DELIVERS`.",
+        "source_page": 127
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:28",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 128,
+      "content_json": {
+        "question_markdown": "Cho ERD: `Publisher(PubID PK, Name)` (1) `Publishes` (N toàn phần) `Book(BookID PK, Title, thuộc tính đa trị Keywords)`. Ánh xạ đúng là:",
+        "options": [
+          "PUBLISHER(PubID PK, Name); BOOK(BookID PK, Title, PubID FK->PUBLISHER(PubID) NOT NULL); BOOK_KEYWORDS(BookID FK->BOOK(BookID), Keywords, PK(BookID, Keywords))",
+          "PUBLISHER; BOOK; BOOK_KEYWORDS(BookID, PubID, Keywords, PK(BookID, PubID, Keywords))",
+          "PUBLISHER(..., BookID FK); BOOK; BOOK_KEYWORDS",
+          "PUBLISHER; BOOK; BOOK_KEYWORDS(Keywords PK, BookID FK)"
+        ],
+        "correct_answer": 0,
+        "explanation": "`BOOK` mang `PubID FK NOT NULL` và `BOOK_KEYWORDS` tách riêng khóa đa trị với `PK(BookID, Keywords)`.",
+        "source_page": 128
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:29",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 129,
+      "content_json": {
+        "question_markdown": "Cho ERD: `Asset(AssetID PK, Value, Type)` chuyên biệt hóa `ISA` thành `Vehicle(PlateNo)` và `Building(Address)`; `Asset` (N toàn phần) `Insures` (1) `InsuranceCompany(CompID PK, Name)`. Ánh xạ đúng là:",
+        "options": [
+          "INSURANCE_COMPANY; VEHICLE(PlateNo PK, AssetID FK); BUILDING(Address PK, AssetID FK); ASSET; INSURES(...)",
+          "INSURANCE_COMPANY; ASSET(..., CompID FK); VEHICLE(PlateNo PK, ...); BUILDING(Address PK, ...)",
+          "INSURANCE_COMPANY; ASSET; VEHICLE(AssetID-V PK/FK, PlateNo); BUILDING(AssetID-B PK/FK, Address); INSURES(...)",
+          "INSURANCE_COMPANY(CompID PK, Name); ASSET(AssetID PK, Value, Type, CompID FK->INSURANCE_COMPANY(CompID) NOT NULL); VEHICLE(AssetID-V PK/FK->ASSET, PlateNo); BUILDING(AssetID-B PK/FK->ASSET, Address)"
+        ],
+        "correct_answer": 3,
+        "explanation": "Quan hệ N-1 toàn phần đưa `CompID FK NOT NULL` vào `ASSET`; hai lớp con `VEHICLE` và `BUILDING` dùng `AssetID` làm PK/FK trỏ tới `ASSET`.",
+        "source_page": 129
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:30",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 130,
+      "content_json": {
+        "question_markdown": "Cho ERD: `Hospital(HospitalID PK, Name)` (1) `admits` (N toàn phần) `Patient(PatientID PK, Name)` (M) `diagnosed_with` (N) `Disease(DiseaseID PK, Name)`. Ánh xạ đúng là:",
+        "options": [
+          "HOSPITAL; PATIENT(..., HospitalID FK); DISEASE; DIAGNOSED_WITH(PatientID FK, DiseaseID FK, HospitalID FK, PK(PatientID, DiseaseID))",
+          "HOSPITAL(HospitalID PK, Name); PATIENT(PatientID PK, Name, HospitalID FK->HOSPITAL NOT NULL); DISEASE(DiseaseID PK, Name); DIAGNOSED_WITH(PatientID FK->PATIENT, DiseaseID FK->DISEASE, PK(PatientID, DiseaseID))",
+          "HOSPITAL(..., PatientID FK); PATIENT(..., DiseaseID FK); DISEASE; DIAGNOSED_WITH(...)",
+          "HOSPITAL; PATIENT(..., HospitalID FK NOT NULL, DiseaseID FK NOT NULL); DISEASE"
+        ],
+        "correct_answer": 1,
+        "explanation": "`PATIENT` tham gia toàn phần vào `admits` (N-1) nên giữ `HospitalID FK NOT NULL`, còn `diagnosed_with` (M-N) tách thành `DIAGNOSED_WITH(PatientID, DiseaseID)`.",
+        "source_page": 130
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:31",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 131,
+      "content_json": {
+        "question_markdown": "Cho ERD: `Order(OrderID PK, OrderDate)` (1) `has` (N toàn phần) thực thể yếu `Line(LineNo nét đứt, Qty, UnitPrice)` (N toàn phần) `for` (1) `Product(ProdID PK, ProdName)`. Ánh xạ đúng là:",
+        "options": [
+          "ORDERS(OrderID PK, OrderDate, LineNo); PRODUCT; LINE(LineNo PK, Qty, UnitPrice, ProdID FK)",
+          "ORDERS(OrderID PK, OrderDate); PRODUCT(ProdID PK, ProdName); LINE(OrderID FK->ORDERS, LineNo, ProdID FK->PRODUCT NOT NULL, Qty, UnitPrice, PK(OrderID, LineNo))",
+          "ORDERS; PRODUCT; LINE(OrderID FK, LineNo, ProdID FK, Qty, UnitPrice, PK(LineNo))",
+          "ORDERS; PRODUCT(..., OrderID FK); LINE(OrderID FK, ProdID FK, Qty, PK(OrderID, ProdID))"
+        ],
+        "correct_answer": 1,
+        "explanation": "`LINE` kế thừa `OrderID` ghép với `LineNo` thành `PK(OrderID, LineNo)` và tham chiếu `ProdID NOT NULL` tới `PRODUCT`.",
+        "source_page": 131
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:32",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 132,
+      "content_json": {
+        "question_markdown": "Cho ERD: `Project(ProjectID PK, StartDate, EndDate, Title, Cost, thuộc tính dẫn xuất Duration, thuộc tính đa trị ItemName)`. Ánh xạ đúng là:",
+        "options": [
+          "PROJECT(ProjectID, Title, Cost, EndDate, StartDate, ItemName)",
+          "PROJECT(ProjectID, Title, Cost, EndDate, StartDate); BUDGET_ITEM(ItemName PK, ProjectID FK->PROJECT)",
+          "PROJECT(ProjectID, Title, Cost, EndDate, StartDate, Duration, ItemName)",
+          "PROJECT(ProjectID, Title, Cost, EndDate, StartDate); PROJECT_ITEM(ProjectID, ItemName, PK(ProjectID, ItemName))"
+        ],
+        "correct_answer": 3,
+        "explanation": "Bỏ qua thuộc tính dẫn xuất `Duration` (tính từ StartDate/EndDate) và tách thuộc tính đa trị `ItemName` thành bảng `PROJECT_ITEM(ProjectID, ItemName)`.",
+        "source_page": 132
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:33",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 133,
+      "content_json": {
+        "question_markdown": "Cho ERD: `Airline(AirLineID PK, Name)` (1) `Operates(Date)` (M toàn phần) `Flight(FlightID PK, Seats)`, và `Flight` có 2 mối quan hệ `Lands(Time)` (N-1 toàn phần) và `Departs(Time)` (M-1 toàn phần) tới `AirPort(AirPortID PK, Name)`. Ánh xạ đúng là:",
+        "options": [
+          "AIRLINE; AIRPORT; FLIGHT(FlightID PK, Seats); DEPARTS(...); LANDS(...); OPERATES(..., PK(AirLineID, FlightID))",
+          "AIRLINE(AirLineID PK, Name); AIRPORT(AirPortID PK, Name); FLIGHT(FlightID PK, AirLineID FK->AIRLINE(AirLineID) NOT NULL, OriginAirportID FK->AIRPORT(AirPortID) NOT NULL, DestAirportID FK->AIRPORT(AirPortID) NOT NULL, LandTime, DepartTime, Date)",
+          "AIRLINE; AIRPORT; FLIGHT(FlightID PK, AirLineID FK, AirportID FK, Seats)",
+          "AIRLINE; AIRPORT; FLIGHT(...); ROUTE(..., PK(FromAirportID, ToAirportID))"
+        ],
+        "correct_answer": 1,
+        "explanation": "Cả 3 quan hệ từ `Flight` tới `Airline`, sân bay đi (`OriginAirportID`) và sân bay đến (`DestAirportID`) đều là nhiều-một toàn phần nên đưa thành FK `NOT NULL` cùng `Date, DepartTime, LandTime` vào `FLIGHT`.",
+        "source_page": 133
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:34",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 134,
+      "content_json": {
+        "question_markdown": "Cho ERD: `Citizen(CID PK, Name)` (`0..1`) `owns(IssueDate)` (`1`) `Passport(PassportNo PK)`. Ánh xạ phù hợp nhất là:",
+        "options": [
+          "CITIZEN(CID PK, Name, PassportNo FK NOT NULL); PASSPORT(PassportNo PK, IssueDate)",
+          "CITIZEN(CID PK, Name); PASSPORT(PassportNo PK, IssueDate, CID FK->CITIZEN NOT NULL UNIQUE)",
+          "CITIZEN(CID PK, Name, PassportNo FK UNIQUE); PASSPORT(PassportNo PK, IssueDate)",
+          "CITIZEN; PASSPORT; OWNS(CID FK, PassportNo FK, IssueDate, PK(CID))"
+        ],
+        "correct_answer": 1,
+        "explanation": "Mỗi Passport bắt buộc thuộc đúng 1 Citizen (`NOT NULL`) và mỗi Citizen có tối đa 1 Passport (`UNIQUE`), đặt `CID FK NOT NULL UNIQUE` trong `PASSPORT`.",
+        "source_page": 134
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:35",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 135,
+      "content_json": {
+        "question_markdown": "Cho ERD: `Doctor(DID PK, Name)` (M) `Works at(Role, thuộc tính đa trị Schedule)` (N) `Clinic(ClinicID PK, Name)`. Ánh xạ đúng là:",
+        "options": [
+          "DOCTOR(..., ClinicID FK); CLINIC; SCHEDULE(Role, Schedule, DID FK)",
+          "DOCTOR(DID PK, Name); CLINIC(ClinicID PK, Name); WORKS_AT(DID FK->DOCTOR(DID), ClinicID FK->CLINIC(ClinicID), Role, PK(DID, ClinicID)); WORK_SCHEDULE(DID, ClinicID, Schedule, FK(DID, ClinicID)->WORKS_AT(DID, ClinicID), PK(DID, ClinicID, Schedule))",
+          "DOCTOR; CLINIC; WORKS_AT(DID FK, ClinicID FK, Schedule, Role, PK(DID, ClinicID))",
+          "DOCTOR; CLINIC; WORKS_AT(DID FK, ClinicID FK, Schedule, Role, PK(DID, ClinicID, Schedule))"
+        ],
+        "correct_answer": 1,
+        "explanation": "`WORKS_AT` chứa `PK(DID, ClinicID)` và `Role`; thuộc tính đa trị `Schedule` của quan hệ phải tách thành bảng `WORK_SCHEDULE` tham chiếu `(DID, ClinicID)`.",
+        "source_page": 135
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:36",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 136,
+      "content_json": {
+        "question_markdown": "Cho ERD: `Citizen(CID PK, Name)` (1) `Owns(IssueDate)` (1 toàn phần bên Passport) `Passport(PassportNo PK, Type)`. Ánh xạ đúng là:",
+        "options": [
+          "CITIZEN(CID PK, Name); PASSPORT(PassportNo PK, Type, IssueDate, CID FK->CITIZEN(CID) NOT NULL UNIQUE)",
+          "CITIZEN(CID PK, Name, PassportNo FK->PASSPORT(PassportNo) NOT NULL); PASSPORT(PassportNo PK, Type, IssueDate)",
+          "CITIZEN; PASSPORT; OWNS(CID FK, PassportNo FK, IssueDate, PK(CID))",
+          "CITIZEN(..., IssueDate, PassportNo FK UNIQUE); PASSPORT(PassportNo PK, Type)"
+        ],
+        "correct_answer": 0,
+        "explanation": "`Passport` tham gia toàn phần vào quan hệ 1-1 nên đặt `CID FK NOT NULL UNIQUE` cùng `IssueDate` vào bảng `PASSPORT`.",
+        "source_page": 136
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:37",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 137,
+      "content_json": {
+        "question_markdown": "Cho ERD đệ qui: `Customer(CustID PK, Name)` liên kết 1 (bên người giới thiệu) - M toàn phần (bên được giới thiệu) qua `Refers`. Ánh xạ đúng là:",
+        "options": [
+          "CUSTOMER(CustID PK, Name, ReferrerID FK->CUSTOMER(CustID) NOT NULL)",
+          "CUSTOMER(CustID PK, Name); REFERS(RefCustID PK, CustID FK->CUSTOMER(CustID))",
+          "CUSTOMER(CustID PK, Name, ReferrerID FK->CUSTOMER(CustID) NOT NULL UNIQUE)",
+          "CUSTOMER(CustID PK, Name); REFERS(CustID FK, RefCustID FK, PK(RefCustID))"
+        ],
+        "correct_answer": 0,
+        "explanation": "Quan hệ đệ qui 1-M toàn phần đặt khóa ngoại `ReferrerID FK->CUSTOMER(CustID) NOT NULL` ngay trong `CUSTOMER` (không thêm `UNIQUE` vì một người có thể giới thiệu nhiều người khác).",
+        "source_page": 137
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:38",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 139,
+      "content_json": {
+        "question_markdown": "Cho ERD đệ qui: `COURSE(CID PK, Title, thuộc tính đa trị Topic)` (M) `PREREQ(MinGrade)` (N) `COURSE`. Ánh xạ đúng là:",
+        "options": [
+          "COURSE(CID PK, Title); TOPIC(Topic PK, CID FK); PREREQ(CID FK, Topic FK, MinGrade)",
+          "COURSE(CID PK, Title); PREREQ(CID FK, PreCID FK, MinGrade, PK(MinGrade))",
+          "COURSE(CID PK, Title, Topic); COURSE_TOPIC(...); PREREQ(..., PK(CID))",
+          "COURSE(CID PK, Title); COURSE_TOPIC(CID FK->COURSE(CID), Topic, PK(CID, Topic)); PREREQ(CID FK->COURSE(CID), PreCID FK->COURSE(CID), MinGrade, PK(CID, PreCID))"
+        ],
+        "correct_answer": 3,
+        "explanation": "Thuộc tính đa trị `Topic` tách thành `COURSE_TOPIC(CID, Topic)` và quan hệ đệ qui M-N `PREREQ` tạo bảng có `PK(CID, PreCID)` cùng `MinGrade`.",
+        "source_page": 139
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:39",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 140,
+      "content_json": {
+        "question_markdown": "Cho ERD: `Student(SID PK, Name, Major, thuộc tính đa trị Email)` (N) `enroll(Semester, Grade)` (M) `Course(CID PK, Title)`. Ánh xạ phù hợp nhất là:",
+        "options": [
+          "STUDENT; COURSE; ENROLL(SID FK, CID FK, Semester, Grade); EMAIL(Email PK, SID FK)",
+          "STUDENT(SID PK, Name, Major); STUDENT_EMAIL(SID FK->STUDENT, Email, PK(SID, Email)); COURSE(CID PK, Title); ENROLL(SID FK->STUDENT, CID FK->COURSE, Semester, Grade, PK(SID, CID, Semester))",
+          "STUDENT; COURSE; ENROLL(..., PK(Semester))",
+          "STUDENT(SID PK, Name, Major, Emails TEXT); COURSE; ENROLL(..., PK(SID, CID))"
+        ],
+        "correct_answer": 1,
+        "explanation": "Tách thuộc tính đa trị `Email` thành `STUDENT_EMAIL(SID, Email)` và đưa `Semester` vào khóa chính của `ENROLL` nếu sinh viên có thể đăng ký qua nhiều học kỳ.",
+        "source_page": 140
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:40",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 141,
+      "content_json": {
+        "question_markdown": "Cho ERD: `Person(PID PK, Name, Type)` chuyên biệt hóa `ISA` thành `Employee(Position)` và `Customer(Job)`; riêng `Customer` (N) `Purchases(PurchaseDate)` (M) `Product(ProdID PK, Name)`. Ánh xạ đúng là:",
+        "options": [
+          "PERSON(PID PK, Name, IsCustomer, Job, IsEmployee, Position); PRODUCT; PURCHASE(PID FK->PERSON, ProdID FK, ...)",
+          "PERSON(PID PK, Name, Type); CUSTOMER(PID-C PK/FK->PERSON(PID), Job); EMPLOYEE(PID-E PK/FK->PERSON(PID), Position); PRODUCT(ProdID PK, Name); PURCHASE(ProductID FK->PRODUCT, PID FK->PERSON(PID), PurchaseDate, PK(PID, ProductID, PurchaseDate))",
+          "PERSON; CUSTOMER(CustID PK, ...); EMPLOYEE(EmpID PK, ...); PRODUCT; PURCHASE(CustID FK, ...)",
+          "PERSON(PID PK, Name, Type); CUSTOMER(PID-C PK/FK->PERSON(PID), Job); EMPLOYEE(PID-E PK/FK->PERSON(PID), Position); PRODUCT(ProdID PK, Name); PURCHASE(PID FK->CUSTOMER(PID-C), ProdID FK->PRODUCT(ProdID), PurchaseDate, PK(PID, ProdID))"
+        ],
+        "correct_answer": 3,
+        "explanation": "Do quan hệ `Purchases` nối từ thực thể con `Customer` sang `Product`, khóa ngoại trong `PURCHASE` phải tham chiếu `CUSTOMER(PID-C)`.",
+        "source_page": 141
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:41",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 142,
+      "content_json": {
+        "question_markdown": "Cho ERD: `Employee(EmpID PK, Name)` (M) `Works_On` với thực thể kết hợp `Assignment(StartDate, Role, EndDate)` (N) `Project(ProjectID PK, Title)` (N toàn phần) `located_in` (1) `Office(OfficeID PK, Location)`. Ánh xạ đúng là:",
+        "options": [
+          "EMPLOYEE; PROJECT(ProjectID PK, Title, OfficeID FK); OFFICE; WORKS_ON(EmpID FK, ProjectID FK, OfficeID FK, ...)",
+          "EMPLOYEE; PROJECT(..., OfficeID FK NOT NULL); OFFICE; WORKS_ON(EmpID, ProjectID); ASSIGNMENT(..., PK(EmpID, ProjectID, StartDate))",
+          "EMPLOYEE(EmpID PK, Name); PROJECT(ProjectID PK, Title, OfficeID FK->OFFICE NOT NULL); OFFICE(OfficeID PK, Location); WORKS_ON(EmpID FK->EMPLOYEE, ProjectID FK->PROJECT, StartDate, EndDate, Role, PK(EmpID, ProjectID))",
+          "EMPLOYEE; PROJECT; OFFICE(..., ProjectID FK NOT NULL); WORKS_ON(..., Assignment TEXT)"
+        ],
+        "correct_answer": 2,
+        "explanation": "`PROJECT` chứa `OfficeID FK NOT NULL` (vì tham gia toàn phần vào `located_in`), còn `WORKS_ON` chứa `(EmpID, ProjectID)` cùng các thuộc tính `StartDate, EndDate, Role`.",
+        "source_page": 142
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:42",
+      "item_type": "mcq",
+      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 143,
+      "content_json": {
+        "question_markdown": "Cho ERD: `[Customer] — <places> —< [Order]` (quan hệ 1-N từ Customer sang Order). Hãy chọn lược đồ quan hệ tương ứng:",
+        "options": [
+          "CUSTOMER(CustID PK, OrderID FK); ORDER(OrderID PK, ...)",
+          "CUSTOMER(CustID PK, ...); ORDER(OrderID PK, CustID FK->CUSTOMER)",
+          "CUSTOMER(CustID PK, ...); ORDER(OrderID PK); CUST_ORDER(CustID, OrderID)",
+          "ORDER(OrderID PK, ...); CUSTOMER(CustID PK, OrderID)"
+        ],
+        "correct_answer": 1,
+        "explanation": "Trong quan hệ 1-N, khóa ngoại `CustID` trỏ về `CUSTOMER` được đặt trong bảng phía nhiều `ORDER`.",
+        "source_page": 143
+      }
+    }
+  ],
+  "compiled_at": "2026-12-04T10:43:12.610Z",
+  "used_ai": false
+}

@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { embedMany } from "ai";
-import { eq, sql } from "drizzle-orm";
+import { and, eq, notInArray, sql } from "drizzle-orm";
 import type { RowDataPacket } from "mysql2";
 import type mysql from "mysql2/promise";
 import {
@@ -547,7 +547,25 @@ export async function upsertCompiledCatalogFromDisk(
               },
             });
         }
+
+        const activeItemIds = itemRows.map((row) => row.id);
+        await appDb
+          .delete(studyItems)
+          .where(
+            and(
+              eq(studyItems.documentId, docId),
+              eq(studyItems.isSystem, true),
+              notInArray(studyItems.id, activeItemIds)
+            )
+          );
+
         itemsUpserted += itemRows.length;
+      } else {
+        await appDb
+          .delete(studyItems)
+          .where(
+            and(eq(studyItems.documentId, docId), eq(studyItems.isSystem, true))
+          );
       }
     }
   }
@@ -598,7 +616,24 @@ export async function ensureSharedCatalogReady(): Promise<void> {
           !existingIds.has(deterministicUuid(`subject:${manifest.subject_slug}`))
       );
 
-      if (hasMissingSubject) {
+      const existingDocRows = await appDb
+        .select({ id: documents.id, contentHash: documents.contentHash })
+        .from(documents)
+        .where(eq(documents.isSystem, true));
+      const existingDocHashes = new Map(
+        existingDocRows.map((row) => [row.id, row.contentHash])
+      );
+
+      const hasOutdatedDocument = manifests.some(({ manifest }) =>
+        Object.entries(manifest.files).some(([relPath, fileEntry]) => {
+          const docId = deterministicUuid(
+            `doc:${manifest.subject_slug}:${relPath}`
+          );
+          return existingDocHashes.get(docId) !== fileEntry.sha256;
+        })
+      );
+
+      if (hasMissingSubject || hasOutdatedDocument) {
         const summary = await upsertCompiledCatalogFromDisk({
           materialsRoot: path.resolve(
             /*turbopackIgnore: true*/ process.cwd(),
