@@ -3,7 +3,7 @@
   "subject_slug": "co-so-du-lieu",
   "config": {
     "code": null,
-    "exam_date": "2027-01-02",
+    "exam_date": "2027-01-03",
     "buffer_days": 2,
     "severity_weight": 1,
     "daily_unit_minutes": 3,
@@ -16,7 +16,7 @@
       "source_type": "pdf",
       "chunks_count": 115,
       "items_count": 0,
-      "compiled_at": "2026-12-03T09:49:16.206Z"
+      "compiled_at": "2026-12-04T10:43:12.165Z"
     },
     "Cau-trắc-nghiệm-CSDL-356 cau.pdf": {
       "sha256": "63fafb8f8bf683c26c59d2289abff30591fc34fac688a6c40aad0823b2159e85",
@@ -24,7 +24,7 @@
       "source_type": "pdf",
       "chunks_count": 160,
       "items_count": 0,
-      "compiled_at": "2026-12-03T09:49:16.430Z"
+      "compiled_at": "2026-12-04T10:43:12.449Z"
     },
     "csdl-250-marked.items.json": {
       "sha256": "172ff43d766dd47935554366ed480459c094db59367aa3c5d9e46287ed59736c",
@@ -32,23 +32,23 @@
       "source_type": "docx",
       "chunks_count": 36,
       "items_count": 178,
-      "compiled_at": "2026-12-03T09:49:16.443Z"
+      "compiled_at": "2026-12-04T10:43:12.477Z"
     },
     "csdl-250-resolved.items.json": {
-      "sha256": "6a97c5b57ed44616b1f31fabe89cfc322de18d76277285bd5309e66a69412300",
-      "artifact_file": "6a97c5b57ed44616.json",
+      "sha256": "47aa94e17dc5bea396257151505e98b9a0d31b7e5ed18d8a9d0183084ff8d8de",
+      "artifact_file": "47aa94e17dc5bea3.json",
       "source_type": "docx",
       "chunks_count": 15,
       "items_count": 72,
-      "compiled_at": "2026-12-03T09:49:16.464Z"
+      "compiled_at": "2026-12-04T10:43:12.524Z"
     },
     "csdl-356-marked.items.json": {
-      "sha256": "58fd9d08cc102c70f02a7afc705872d1c426afbe9c690365fce6f67d1ecb4886",
-      "artifact_file": "58fd9d08cc102c70.json",
+      "sha256": "59f998fa4063b0c683acd48e002f07099b374bbbca8bbe6b3aa858793773de32",
+      "artifact_file": "59f998fa4063b0c6.json",
       "source_type": "docx",
       "chunks_count": 45,
       "items_count": 336,
-      "compiled_at": "2026-12-03T09:49:16.473Z"
+      "compiled_at": "2026-12-04T10:43:12.539Z"
     },
     "csdl-356-resolved.items.json": {
       "sha256": "cbb12d2422fca170e47203a4e85025eaf4e621ac3389f74f2582bca91d0814a4",
@@ -56,7 +56,7 @@
       "source_type": "docx",
       "chunks_count": 3,
       "items_count": 19,
-      "compiled_at": "2026-12-03T09:49:16.480Z"
+      "compiled_at": "2026-12-04T10:43:12.552Z"
     },
     "csdl-lythuyet-1-p1.items.json": {
       "sha256": "d62aae55e0edc507a811e65133427b333cb575fedc8ad893a5514b5a991fbbb8",
@@ -64,7 +64,7 @@
       "source_type": "docx",
       "chunks_count": 11,
       "items_count": 45,
-      "compiled_at": "2026-12-03T09:49:16.484Z"
+      "compiled_at": "2026-12-04T10:43:12.559Z"
     },
     "csdl-lythuyet-1-p2.items.json": {
       "sha256": "e0f3856cfddb316a18e5cb190689b2b78087c5b2548a5e43819e06d25cd569b8",
@@ -72,15 +72,15 @@
       "source_type": "docx",
       "chunks_count": 8,
       "items_count": 41,
-      "compiled_at": "2026-12-03T09:49:16.499Z"
+      "compiled_at": "2026-12-04T10:43:12.597Z"
     },
     "csdl-lythuyet-1-p3.items.json": {
-      "sha256": "9b81f8f7d783519de13cd82df408210e707e32a91de4bfbe36f98f65bd40e4b0",
-      "artifact_file": "9b81f8f7d783519d.json",
+      "sha256": "a186f612307dcbb71821bea3e698dc9a641219103b2dd869bb224dfa634dc0bc",
+      "artifact_file": "a186f612307dcbb7.json",
       "source_type": "docx",
       "chunks_count": 11,
       "items_count": 43,
-      "compiled_at": "2026-12-03T09:49:16.505Z"
+      "compiled_at": "2026-12-04T10:43:12.610Z"
     },
     "csdl-lythuyet-2-p1.items.json": {
       "sha256": "4a31fa0f6362af1b60b7e4c7d8ed6be0fb4711a8ad67d40b42fc0668287f873b",
@@ -88,7 +88,7 @@
       "source_type": "docx",
       "chunks_count": 7,
       "items_count": 54,
-      "compiled_at": "2026-12-03T09:49:16.508Z"
+      "compiled_at": "2026-12-04T10:43:12.618Z"
     },
     "csdl-lythuyet-2-p2.items.json": {
       "sha256": "4711ad7f33036052de2c54a119281615af38d8cebb9cb92c414a2550a3aa3176",
@@ -96,8 +96,8 @@
       "source_type": "docx",
       "chunks_count": 8,
       "items_count": 53,
-      "compiled_at": "2026-12-03T09:49:16.512Z"
+      "compiled_at": "2026-12-04T10:43:12.625Z"
     }
   },
-  "updated_at": "2026-12-03T09:49:16.513Z"
+  "updated_at": "2026-12-04T10:43:12.627Z"
 }

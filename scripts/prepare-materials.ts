@@ -136,6 +136,92 @@ function sanitizeLatexIfNeeded(text: string): string {
   return text.replace(/(?<!\\)\$/g, "\\$");
 }
 
+interface MarkedItemRow {
+  item_type: "mcq";
+  topic_tag: string;
+  difficulty_level: number;
+  question_markdown: string;
+  options: string[];
+  correct_answer: number;
+  explanation: string;
+  source_page: number;
+}
+
+/**
+ * Vá các câu mà bản PDF tô đỏ/bôi vàng bị sai kiến thức hoặc đáp án phụ thuộc vị trí A/C.
+ */
+function applyVerifiedMarkedPatches(outJsonName: string, items: MarkedItemRow[]): MarkedItemRow[] {
+  if (outJsonName === "csdl-356-marked.items.json") {
+    return items.map((item) => {
+      const q = item.question_markdown;
+      if (/^Phép chọn được thực hiện sau mệnh đề nào trong SELECT - FROM - WHERE\??$/i.test(q)) {
+        const whereIdx = item.options.findIndex((o) => o.trim().toUpperCase() === "WHERE");
+        if (whereIdx >= 0) {
+          return {
+            ...item,
+            correct_answer: whereIdx,
+            explanation:
+              "Trong SQL, phép chọn (lọc bộ thỏa điều kiện) thực hiện ở mệnh đề WHERE sau FROM (bản PDF gốc tô nhầm chữ SELECT).",
+          };
+        }
+      }
+      if (q === "Ngôn ngữ thao tác dữ liệu quan hệ:" && item.source_page === 19) {
+        const idx = item.options.findIndex((o) => o.includes("Đơn giản và thụân tiện"));
+        if (idx >= 0) {
+          return {
+            ...item,
+            correct_answer: idx,
+            explanation:
+              "Ngôn ngữ thao tác dữ liệu quan hệ đơn giản và thuận tiện cho người sử dụng (nhất quán với câu cùng nội dung ở trang 5; bản PDF trang 19 tô nhầm).",
+          };
+        }
+      }
+      if (q === "Trong SQL, ngôn ngữ thao tác dữ liệu DML bao gồm các chức năng::" && item.source_page === 21) {
+        const idx = item.options.findIndex((o) => o.includes("Truy vấn thông tin, thêm, sửa, xoá dữ liệu"));
+        if (idx >= 0) {
+          return {
+            ...item,
+            correct_answer: idx,
+            explanation:
+              "DML (Data Manipulation Language) gồm các lệnh truy vấn, thêm, sửa, xóa dữ liệu (SELECT, INSERT, UPDATE, DELETE); tạo/sửa cấu trúc thuộc DDL và phân quyền thuộc DCL.",
+          };
+        }
+      }
+      if (q === "Phép chọn SELECT là phép toán:" && item.source_page === 26) {
+        const idx = item.options.findIndex((o) => o.includes("thoả mãn một tân từ xác định"));
+        if (idx >= 0) {
+          return {
+            ...item,
+            correct_answer: idx,
+            explanation:
+              "Phép chọn trong đại số quan hệ rút ra tập các bộ thỏa mãn một điều kiện/tân từ xác định.",
+          };
+        }
+      }
+      return item;
+    });
+  }
+
+  if (outJsonName === "mmt-ngan-hang-1-marked.items.json") {
+    return items.map((item) => {
+      if (
+        item.question_markdown === "Địa chỉ IP nào sau đây là hợp lệ:" &&
+        item.source_page === 23 &&
+        item.options[3] === "A và C đều đúng" &&
+        item.options[0] === "192.168.1.2" &&
+        item.options[2] === "10.20.30.40"
+      ) {
+        const nextOpts = [...item.options];
+        nextOpts[3] = "192.168.1.2 và 10.20.30.40 đều đúng";
+        return { ...item, options: nextOpts };
+      }
+      return item;
+    });
+  }
+
+  return items;
+}
+
 async function moveDuplicateIfExists(fromRel: string, toRel: string): Promise<boolean> {
   const fromAbs = path.resolve(fromRel);
   const toAbs = path.resolve(toRel);
@@ -175,16 +261,19 @@ async function main() {
       defaultTopicTag: job.defaultTopic,
     });
 
-    const validItems = ds.markedMcqs.map((m) => ({
-      item_type: "mcq" as const,
-      topic_tag: job.defaultTopic.slice(0, 120),
-      difficulty_level: 2,
-      question_markdown: sanitizeLatexIfNeeded(m.questionMarkdown),
-      options: m.options.map((o) => sanitizeLatexIfNeeded(o)),
-      correct_answer: m.correctAnswer,
-      explanation: sanitizeLatexIfNeeded(m.explanation),
-      source_page: m.sourcePage,
-    }));
+    const validItems = applyVerifiedMarkedPatches(
+      job.outJsonName,
+      ds.markedMcqs.map((m) => ({
+        item_type: "mcq" as const,
+        topic_tag: job.defaultTopic.slice(0, 120),
+        difficulty_level: 2,
+        question_markdown: sanitizeLatexIfNeeded(m.questionMarkdown),
+        options: m.options.map((o) => sanitizeLatexIfNeeded(o)),
+        correct_answer: m.correctAnswer,
+        explanation: sanitizeLatexIfNeeded(m.explanation),
+        source_page: m.sourcePage,
+      }))
+    );
 
     const outJsonAbs = path.resolve("materials", job.subject, job.outJsonName);
     await fs.writeFile(

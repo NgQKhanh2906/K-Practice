@@ -3,7 +3,7 @@
   "subject_slug": "lich-su-dang-cong-san-viet-nam",
   "config": {
     "code": null,
-    "exam_date": "2027-01-02",
+    "exam_date": "2027-01-03",
     "buffer_days": 2,
     "severity_weight": 1,
     "daily_unit_minutes": 3,
@@ -16,7 +16,7 @@
       "source_type": "pdf",
       "chunks_count": 146,
       "items_count": 0,
-      "compiled_at": "2026-12-03T09:49:17.026Z"
+      "compiled_at": "2026-12-04T10:43:13.450Z"
     },
     "CHƯƠNG 1 - BÀI TẬP TN.pdf": {
       "sha256": "ac6a7b12a2aa31955a399818eafd515174156382a5862414e271cda89bf8e7d5",
@@ -24,7 +24,7 @@
       "source_type": "pdf",
       "chunks_count": 34,
       "items_count": 0,
-      "compiled_at": "2026-12-03T09:49:17.200Z"
+      "compiled_at": "2026-12-04T10:43:13.594Z"
     },
     "CHƯƠNG 2 - BÀI TẬP TN.pdf": {
       "sha256": "fdd021d9d995af40c6f64d68ba6b0d91cf6abb201570e2d0f23838a7b26d0db6",
@@ -32,7 +32,7 @@
       "source_type": "pdf",
       "chunks_count": 52,
       "items_count": 0,
-      "compiled_at": "2026-12-03T09:49:17.413Z"
+      "compiled_at": "2026-12-04T10:43:13.828Z"
     },
     "CHƯƠNG 3  - BÀI TẬP TN .pdf": {
       "sha256": "a9a0eca323e4b83d45fe1a845eee5a11ae64e929b41c22395c862f06b0cef61d",
@@ -40,7 +40,7 @@
       "source_type": "pdf",
       "chunks_count": 60,
       "items_count": 0,
-      "compiled_at": "2026-12-03T09:49:17.617Z"
+      "compiled_at": "2026-12-04T10:43:14.054Z"
     },
     "lsd-270-marked.items.json": {
       "sha256": "4c22888c8740d5372ddbc3ac7a80a1276cdc4ed620811cb5b7fe8888857e64b9",
@@ -48,23 +48,23 @@
       "source_type": "docx",
       "chunks_count": 55,
       "items_count": 266,
-      "compiled_at": "2026-12-03T09:49:17.626Z"
+      "compiled_at": "2026-12-04T10:43:14.066Z"
     },
     "lsd-chuong-1-marked.items.json": {
-      "sha256": "5af26856a8f781eef95bd783f27f043e1e8c21e28c7594765f3e3302bc6beb7a",
-      "artifact_file": "5af26856a8f781ee.json",
+      "sha256": "5c190beb928de31854696ebe2de975336effab4cc1b08ee28b1b70aa2a9e3f8c",
+      "artifact_file": "5c190beb928de318.json",
       "source_type": "docx",
       "chunks_count": 6,
       "items_count": 34,
-      "compiled_at": "2026-12-03T09:49:17.634Z"
+      "compiled_at": "2026-12-04T10:43:14.077Z"
     },
     "lsd-chuong-2-marked.items.json": {
-      "sha256": "939cc4604c89976e6e228bec4f5a4a60c59e3349b131b0fdf89cd844bce85a5b",
-      "artifact_file": "939cc4604c89976e.json",
+      "sha256": "68e735ad5786c8eed9b371c95a5e845660e89724d8ff8a1e7cbf498e836a678f",
+      "artifact_file": "68e735ad5786c8ee.json",
       "source_type": "docx",
       "chunks_count": 11,
       "items_count": 50,
-      "compiled_at": "2026-12-03T09:49:17.639Z"
+      "compiled_at": "2026-12-04T10:43:14.084Z"
     },
     "lsd-chuong-3-marked.items.json": {
       "sha256": "c40e861be9208c9f4b8267c4af25cf5919cddbf83f2a48116d9eb32e2e9e903f",
@@ -72,7 +72,7 @@
       "source_type": "docx",
       "chunks_count": 13,
       "items_count": 60,
-      "compiled_at": "2026-12-03T09:49:17.645Z"
+      "compiled_at": "2026-12-04T10:43:14.092Z"
     },
     "lsd-ptit-marked.items.json": {
       "sha256": "e4eeadadc8995b68cdb128dcc45fde4b73123f6248fef227a751925537a53901",
@@ -80,23 +80,23 @@
       "source_type": "docx",
       "chunks_count": 18,
       "items_count": 87,
-      "compiled_at": "2026-12-03T09:49:17.650Z"
+      "compiled_at": "2026-12-04T10:43:14.101Z"
     },
     "lsd-resolved.items.json": {
-      "sha256": "1e56a447f35f49673dde40ab1cb79352c14f448bf75fb079fcb3120132d13351",
-      "artifact_file": "1e56a447f35f4967.json",
+      "sha256": "c8fbf522f32cbf6aa7ffe5a45b205f2a376119381c053469a522095c17bffec1",
+      "artifact_file": "c8fbf522f32cbf6a.json",
       "source_type": "docx",
       "chunks_count": 5,
-      "items_count": 27,
-      "compiled_at": "2026-12-03T09:49:17.654Z"
+      "items_count": 26,
+      "compiled_at": "2026-12-04T10:43:14.110Z"
     },
     "lsd-tonghop-marked.items.json": {
-      "sha256": "a92f1c0bbcea25135f109bd0123d967533438dffd9f9996127833849d2f8af9e",
-      "artifact_file": "a92f1c0bbcea2513.json",
+      "sha256": "0ee77b5476cb956bc0f8378ec671af0a0ce7afc790b4a630dd5172993b100e09",
+      "artifact_file": "0ee77b5476cb956b.json",
       "source_type": "docx",
       "chunks_count": 14,
-      "items_count": 103,
-      "compiled_at": "2026-12-03T09:49:17.659Z"
+      "items_count": 104,
+      "compiled_at": "2026-12-04T10:43:14.116Z"
     },
     "trac-nghiem-lich-su-dang.pdf": {
       "sha256": "edc5837d491bcc1f83a2d9ecd4d267d49bc7751683d0ffee4122fbddac029a6f",
@@ -104,7 +104,7 @@
       "source_type": "pdf",
       "chunks_count": 58,
       "items_count": 0,
-      "compiled_at": "2026-12-03T09:49:17.762Z"
+      "compiled_at": "2026-12-04T10:43:14.254Z"
     },
     "TRẮC NGHIỆM LỊCH SỬ ĐẢNG.pdf": {
       "sha256": "b7b969971681e7fcf1ba7681683eb7e997e31fe50842f2d251cbd77448304f8e",
@@ -112,8 +112,8 @@
       "source_type": "pdf",
       "chunks_count": 41,
       "items_count": 0,
-      "compiled_at": "2026-12-03T09:49:17.846Z"
+      "compiled_at": "2026-12-04T10:43:14.363Z"
     }
   },
-  "updated_at": "2026-12-03T09:49:17.848Z"
+  "updated_at": "2026-12-04T10:43:14.364Z"
 }

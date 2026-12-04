@@ -3,7 +3,7 @@
   "subject_slug": "mang-may-tinh",
   "config": {
     "code": null,
-    "exam_date": "2027-01-02",
+    "exam_date": "2027-01-03",
     "buffer_days": 2,
     "severity_weight": 1,
     "daily_unit_minutes": 3,
@@ -16,7 +16,7 @@
       "source_type": "docx",
       "chunks_count": 2,
       "items_count": 12,
-      "compiled_at": "2026-12-03T09:49:17.853Z"
+      "compiled_at": "2026-12-04T10:43:14.371Z"
     },
     "mmt-essay-b2.items.json": {
       "sha256": "2a4c562c8043ead204bf924eabb8c20d6b7537272a53556accbac29bcd633d9b",
@@ -24,7 +24,7 @@
       "source_type": "docx",
       "chunks_count": 4,
       "items_count": 20,
-      "compiled_at": "2026-12-03T09:49:17.860Z"
+      "compiled_at": "2026-12-04T10:43:14.377Z"
     },
     "mmt-essay-b3.items.json": {
       "sha256": "9616b2b2aaa91469e77f042f411d2d91df6c67f83bcf47b6b73f39013e2b89b0",
@@ -32,7 +32,7 @@
       "source_type": "docx",
       "chunks_count": 2,
       "items_count": 13,
-      "compiled_at": "2026-12-03T09:49:17.867Z"
+      "compiled_at": "2026-12-04T10:43:14.381Z"
     },
     "mmt-essay-b4.items.json": {
       "sha256": "ca16d49d074d312d26bb59e429fb18d655193c9285cac6d5b4798a49e2766048",
@@ -40,15 +40,15 @@
       "source_type": "docx",
       "chunks_count": 2,
       "items_count": 13,
-      "compiled_at": "2026-12-03T09:49:17.872Z"
+      "compiled_at": "2026-12-04T10:43:14.386Z"
     },
     "mmt-ngan-hang-1-marked.items.json": {
-      "sha256": "8580c26f5c137704b20a949faaf8dbf56b6658bbc69c57b340c5f9f7188178f1",
-      "artifact_file": "8580c26f5c137704.json",
+      "sha256": "9738ea0c6bb4767d4306d9ea2cbe00e9d32289ab3845c30e3b67fb278795afd2",
+      "artifact_file": "9738ea0c6bb4767d.json",
       "source_type": "docx",
       "chunks_count": 31,
       "items_count": 267,
-      "compiled_at": "2026-12-03T09:49:17.879Z"
+      "compiled_at": "2026-12-04T10:43:14.392Z"
     },
     "mmt-ngan-hang-2.items.json": {
       "sha256": "b90982db37d214b096c1f12f34ae60cf39b947267194903e2cbfcb05d36ad6bb",
@@ -56,7 +56,7 @@
       "source_type": "docx",
       "chunks_count": 8,
       "items_count": 60,
-      "compiled_at": "2026-12-03T09:49:17.886Z"
+      "compiled_at": "2026-12-04T10:43:14.397Z"
     },
     "mmt-nh1-resolved-mcq.items.json": {
       "sha256": "8f5cd1b22987d3a0f00869ae4b94cbea67bd2e7198365086d9cd1d00981a2000",
@@ -64,7 +64,7 @@
       "source_type": "docx",
       "chunks_count": 3,
       "items_count": 29,
-      "compiled_at": "2026-12-03T09:49:17.889Z"
+      "compiled_at": "2026-12-04T10:43:14.401Z"
     },
     "Ngân hàng 1.pdf": {
       "sha256": "0b94b109e45e3cb5413b3c5d93535a90aedfc43e770384713abf50b1f3466f38",
@@ -72,8 +72,8 @@
       "source_type": "pdf",
       "chunks_count": 107,
       "items_count": 0,
-      "compiled_at": "2026-12-03T09:49:18.089Z"
+      "compiled_at": "2026-12-04T10:43:14.631Z"
     }
   },
-  "updated_at": "2026-12-03T09:49:18.091Z"
+  "updated_at": "2026-12-04T10:43:14.634Z"
 }
