@@ -22,7 +22,7 @@ import {
 const generateQuizSchema = z.object({
   subject_id: z.string().min(1, "Vui lòng chọn môn học."),
   mode: z.enum(["chapter", "mock", "weakness", "interleaved"]),
-  question_count: z.number().int().min(1).max(100),
+  question_count: z.number().int().min(1).max(10000),
   topic_tags: z.array(z.string().min(1)).optional(),
   time_limit_sec: z.number().int().min(60).max(14400).nullable().optional(),
   shuffle_options: z.boolean().optional().default(true),
