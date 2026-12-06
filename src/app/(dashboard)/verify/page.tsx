@@ -162,19 +162,19 @@ export default function VerifyPage() {
           <Button
             type="button"
             variant="outline"
-            size="sm"
             onClick={() => setDevDialogOpen(true)}
+            className="h-10 px-4 text-xs"
           >
             <UploadCloud className="h-3.5 w-3.5" />
             <span>Hậu kiểm tài liệu cá nhân</span>
           </Button>
           <Link
             href="/materials"
-            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-[var(--brand-primary)] px-4 text-xs font-medium text-white shadow-[var(--shadow-brand-pill)] transition-[background-color] duration-150 hover:bg-[var(--brand-primary-hover)]"
+            className="inline-flex h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--brand-primary)] px-4 text-xs font-semibold text-white shadow-[var(--shadow-brand-pill)] transition-[background-color,transform] duration-150 hover:bg-[var(--brand-primary-hover)] active:scale-[0.98]"
           >
-            <FolderOpen className="h-3.5 w-3.5" />
+            <FolderOpen className="h-3.5 w-3.5 shrink-0" />
             <span>Tài liệu chung</span>
-            <ArrowRight className="h-3.5 w-3.5" />
+            <ArrowRight className="h-3.5 w-3.5 shrink-0" />
           </Link>
           <div className="w-full sm:w-56">
             <Select
@@ -195,9 +195,10 @@ export default function VerifyPage() {
           <Button
             type="button"
             variant="outline"
-            size="sm"
+            loading={loading}
+            loadingText="Đang tải..."
             onClick={() => void loadQueue(selectedSubjectId)}
-            disabled={loading}
+            className="h-10 px-4 text-xs"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             <span>Làm mới</span>
@@ -250,6 +251,8 @@ export default function VerifyPage() {
               type="button"
               variant="outline"
               size="sm"
+              loading={loading}
+              loadingText="Đang tải..."
               onClick={() => void loadQueue(selectedSubjectId)}
             >
               <RefreshCw className="h-3.5 w-3.5" />

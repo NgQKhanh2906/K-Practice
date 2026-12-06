@@ -24,7 +24,10 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { NumericInput } from "@/components/ui/numeric-input";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useToast } from "@/components/ui/toast";
+import { parseNumericDraft } from "@/lib/numeric-input";
 
 interface SettingsData {
   daily_budget_mins: number;
@@ -38,17 +41,25 @@ interface SettingsData {
 }
 
 export default function SettingsPage() {
+  const { toast } = useToast();
   const [data, setData] = React.useState<SettingsData | null>(null);
   const [loading, setLoading] = React.useState(true);
   const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
   const [successMsg, setSuccessMsg] = React.useState<string | null>(null);
 
   const [dailyBudget, setDailyBudget] = React.useState("240");
+  const [budgetError, setBudgetError] = React.useState<string | null>(null);
   const [primaryKey, setPrimaryKey] = React.useState("");
   const [sqlKey, setSqlKey] = React.useState("");
   const [backupKey, setBackupKey] = React.useState("");
 
   const [saving, setSaving] = React.useState(false);
+  const [clearingSlot, setClearingSlot] = React.useState<
+    "primary" | "sql" | "backup" | null
+  >(null);
+  const [saveFeedback, setSaveFeedback] = React.useState<
+    "idle" | "success" | "error"
+  >("idle");
   const [regeneratingMcp, setRegeneratingMcp] = React.useState(false);
   const [plainMcpToken, setPlainMcpToken] = React.useState<string | null>(null);
   const [copiedToken, setCopiedToken] = React.useState(false);
@@ -113,14 +124,26 @@ export default function SettingsPage() {
     e.preventDefault();
     setErrorMsg(null);
     setSuccessMsg(null);
+    setBudgetError(null);
+    setSaveFeedback("idle");
 
-    const budgetNum = Number(dailyBudget);
-    if (!Number.isInteger(budgetNum) || budgetNum < 30 || budgetNum > 960) {
-      setErrorMsg(
-        "Quỹ thời gian học mỗi ngày phải là số nguyên từ 30 đến 960 phút."
-      );
+    const parsedBudget = parseNumericDraft(dailyBudget, {
+      min: 30,
+      max: 960,
+      integer: true,
+      label: "Quỹ thời gian học mỗi ngày",
+    });
+    if (!parsedBudget.valid || parsedBudget.value === null) {
+      const msg =
+        parsedBudget.error ??
+        "Quỹ thời gian học mỗi ngày phải là số nguyên từ 30 đến 960 phút.";
+      setBudgetError(msg);
+      setErrorMsg(msg);
+      setSaveFeedback("error");
+      toast.error("Cấu hình chưa hợp lệ", msg);
       return;
     }
+    const budgetNum = parsedBudget.value;
 
     const geminiKeysPayload: Record<string, string> = {};
     if (primaryKey.trim()) geminiKeysPayload.primary = primaryKey.trim();
@@ -146,7 +169,10 @@ export default function SettingsPage() {
       };
 
       if (!res.ok || !payload.data) {
-        setErrorMsg(payload.error?.message || "Không thể lưu cấu hình.");
+        const msg = payload.error?.message || "Không thể lưu cấu hình.";
+        setErrorMsg(msg);
+        setSaveFeedback("error");
+        toast.error("Không thể lưu cấu hình", msg);
         return;
       }
 
@@ -154,11 +180,17 @@ export default function SettingsPage() {
       setPrimaryKey("");
       setSqlKey("");
       setBackupKey("");
-      setSuccessMsg(
-        "Đã lưu cấu hình thành công. Khóa API đã được mã hóa AES-256-GCM trong cơ sở dữ liệu."
-      );
+      setSaveFeedback("success");
+      window.setTimeout(() => setSaveFeedback("idle"), 2400);
+      const okMsg =
+        "Đã lưu cấu hình thành công. Khóa API đã được mã hóa AES-256-GCM trong cơ sở dữ liệu.";
+      setSuccessMsg(okMsg);
+      toast.success("Đã lưu cấu hình");
     } catch {
-      setErrorMsg("Lỗi kết nối máy chủ khi lưu cấu hình.");
+      const msg = "Lỗi kết nối máy chủ khi lưu cấu hình.";
+      setErrorMsg(msg);
+      setSaveFeedback("error");
+      toast.error("Mất kết nối máy chủ", msg);
     } finally {
       setSaving(false);
     }
@@ -167,6 +199,7 @@ export default function SettingsPage() {
   const handleClearKey = async (slot: "primary" | "sql" | "backup") => {
     setErrorMsg(null);
     setSuccessMsg(null);
+    setClearingSlot(slot);
     setSaving(true);
     try {
       const res = await fetch("/api/settings/keys", {
@@ -183,15 +216,21 @@ export default function SettingsPage() {
       };
 
       if (!res.ok || !payload.data) {
-        setErrorMsg(payload.error?.message || "Không thể xóa khóa API.");
+        const msg = payload.error?.message || "Không thể xóa khóa API.";
+        setErrorMsg(msg);
+        toast.error("Không thể xóa khóa", msg);
         return;
       }
 
       setData(payload.data);
       setSuccessMsg("Đã xóa khóa API khỏi tài khoản.");
+      toast.success("Đã xóa khóa API");
     } catch {
-      setErrorMsg("Lỗi kết nối máy chủ khi xóa khóa API.");
+      const msg = "Lỗi kết nối máy chủ khi xóa khóa API.";
+      setErrorMsg(msg);
+      toast.error("Mất kết nối máy chủ", msg);
     } finally {
+      setClearingSlot(null);
       setSaving(false);
     }
   };
@@ -213,9 +252,10 @@ export default function SettingsPage() {
       };
 
       if (!res.ok || !payload.data) {
-        setErrorMsg(
-          payload.error?.message || "Không thể tạo mới MCP Token."
-        );
+        const msg =
+          payload.error?.message || "Không thể tạo mới MCP Token.";
+        setErrorMsg(msg);
+        toast.error("Không thể tạo MCP Token", msg);
         return;
       }
 
@@ -223,8 +263,11 @@ export default function SettingsPage() {
       setPlainMcpToken(payload.data.plain_mcp_token ?? null);
       setCopiedToken(false);
       setSuccessMsg("Đã tạo MCP Token mới và lưu mã băm SHA-256 an toàn.");
+      toast.success("Đã tạo MCP Token mới");
     } catch {
-      setErrorMsg("Lỗi kết nối máy chủ khi tạo MCP Token.");
+      const msg = "Lỗi kết nối máy chủ khi tạo MCP Token.";
+      setErrorMsg(msg);
+      toast.error("Mất kết nối máy chủ", msg);
     } finally {
       setRegeneratingMcp(false);
     }
@@ -235,9 +278,10 @@ export default function SettingsPage() {
     try {
       await navigator.clipboard.writeText(plainMcpToken);
       setCopiedToken(true);
+      toast.success("Đã sao chép MCP Token");
       window.setTimeout(() => setCopiedToken(false), 2000);
     } catch {
-      // Bỏ qua nếu trình duyệt chặn clipboard API
+      toast.error("Trình duyệt chặn sao chép tự động");
     }
   };
 
@@ -318,10 +362,12 @@ export default function SettingsPage() {
                 type="button"
                 variant="outline"
                 size="sm"
+                loading={loading}
+                loadingText="Đang tải..."
                 onClick={() => void loadSettings()}
               >
                 <RefreshCw className="h-3.5 w-3.5" />
-                Thử lại
+                <span>Thử lại</span>
               </Button>
             )}
           </AlertDescription>
@@ -392,15 +438,24 @@ export default function SettingsPage() {
                   <Label htmlFor="daily-budget">
                     Quỹ thời gian / ngày (phút)
                   </Label>
-                  <Input
+                  <NumericInput
                     id="daily-budget"
-                    type="number"
                     min={30}
                     max={960}
-                    required
+                    invalid={Boolean(budgetError)}
+                    placeholder="30 - 960"
                     value={dailyBudget}
-                    onChange={(e) => setDailyBudget(e.target.value)}
+                    onValueChange={(nextRaw) => {
+                      setBudgetError(null);
+                      setSaveFeedback("idle");
+                      setDailyBudget(nextRaw);
+                    }}
                   />
+                  {budgetError && (
+                    <p className="text-xs font-medium text-[var(--status-danger)]">
+                      {budgetError}
+                    </p>
+                  )}
                 </div>
               </CardContent>
             </Card>
@@ -438,10 +493,12 @@ export default function SettingsPage() {
                               type="button"
                               variant="ghost"
                               size="sm"
+                              loading={clearingSlot === item.slot}
+                              loadingText="Đang xóa..."
                               disabled={saving}
                               onClick={() => void handleClearKey(item.slot)}
                             >
-                              Xóa khóa
+                              <span>Xóa khóa</span>
                             </Button>
                           </>
                         ) : (
@@ -465,9 +522,20 @@ export default function SettingsPage() {
                 ))}
 
                 <div className="pt-2">
-                  <Button type="submit" disabled={saving}>
+                  <Button
+                    type="submit"
+                    loading={saving && clearingSlot === null}
+                    loadingText="Đang lưu cấu hình..."
+                    feedbackState={saveFeedback}
+                    feedbackText={
+                      saveFeedback === "success"
+                        ? "Đã lưu cấu hình"
+                        : "Kiểm tra lại dữ liệu"
+                    }
+                    disabled={saving}
+                  >
                     <Save className="h-4 w-4" />
-                    {saving ? "Đang lưu cấu hình..." : "Lưu cấu hình"}
+                    <span>Lưu cấu hình</span>
                   </Button>
                 </div>
               </CardContent>
@@ -515,13 +583,14 @@ export default function SettingsPage() {
                         lại token này sau khi bạn rời trang.
                       </p>
                       <div className="flex items-center gap-2">
-                        <code className="flex-1 overflow-x-auto rounded-full bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-xs text-[var(--text-primary)]">
+                        <code className="flex-1 overflow-x-auto rounded-[16px] bg-[var(--bg-surface)] px-3.5 py-2 font-mono text-xs text-[var(--text-primary)]">
                           {plainMcpToken}
                         </code>
                         <Button
                           type="button"
                           variant="outline"
                           size="icon"
+                          feedbackState={copiedToken ? "success" : "idle"}
                           onClick={() => void handleCopyToken()}
                           aria-label="Sao chép MCP Token"
                         >
@@ -540,15 +609,16 @@ export default function SettingsPage() {
                   type="button"
                   variant="outline"
                   className="w-full"
+                  loading={regeneratingMcp}
+                  loadingText="Đang tạo token..."
                   onClick={() => void handleRegenerateMcpToken()}
-                  disabled={regeneratingMcp}
                 >
                   <RefreshCw className="h-4 w-4" />
-                  {regeneratingMcp
-                    ? "Đang tạo token..."
-                    : data?.has_mcp_token
+                  <span>
+                    {data?.has_mcp_token
                       ? "Tạo mới MCP Token"
                       : "Khởi tạo MCP Token"}
+                  </span>
                 </Button>
               </CardContent>
             </Card>

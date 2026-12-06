@@ -19,6 +19,10 @@ import {
   Sparkles,
 } from "lucide-react";
 import {
+  BreezeWisps,
+  FallingLeavesOverlay,
+} from "@/components/nature/nature-ambient-layer";
+import {
   BacklogRecoveryBanner,
   type RecoveryModeValue,
   type RecoveryOptionItem,
@@ -281,29 +285,31 @@ export function BentoDashboardClient({
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#13424E]/95 via-[#185260]/80 to-[#13424E]/35"
           />
+          <BreezeWisps />
+          <FallingLeavesOverlay />
 
           <div className="relative z-10 flex flex-wrap items-center justify-between gap-2.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/14 px-3 py-1 font-mono text-xs font-medium text-[#E4F7FA] backdrop-blur-sm tabular-nums">
-                <CalendarClock className="h-3.5 w-3.5 text-[#88D46B]" />
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white/14 px-3.5 py-1 font-mono text-xs font-medium text-[#E4F7FA] backdrop-blur-sm tabular-nums">
+                <CalendarClock className="h-3.5 w-3.5 shrink-0 text-[#88D46B]" />
                 {formatVietnamPlanDateLabel(schedule.planDate)}
               </span>
 
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FEF6D8]/22 px-3 py-1 font-mono text-xs font-semibold text-[#FDE68A] backdrop-blur-sm tabular-nums">
-                <Flame className="h-3.5 w-3.5 text-[#F4CF47]" />
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#FEF6D8]/22 px-3.5 py-1 font-mono text-xs font-semibold text-[#FDE68A] backdrop-blur-sm tabular-nums">
+                <Flame className="h-3.5 w-3.5 shrink-0 text-[#F4CF47]" />
                 {analytics.study_streak_days} ngày liên tiếp
               </span>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/14 px-3 py-1 font-mono text-xs font-medium text-white backdrop-blur-sm tabular-nums">
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white/14 px-3.5 py-1 font-mono text-xs font-medium text-white backdrop-blur-sm tabular-nums">
                 {liveCompletedMins}/{schedule.dailyBudgetMins} phút ({progressPct}
                 %)
               </span>
 
               <span
                 className={cn(
-                  "inline-flex items-center gap-1 rounded-full px-3 py-1 font-mono text-xs font-semibold tabular-nums",
+                  "inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-1 font-mono text-xs font-semibold tabular-nums",
                   isOverloaded
                     ? "bg-[#FEE2E2] text-[#991B1B]"
                     : "bg-[#E7F5DF] text-[#166534]"
@@ -582,9 +588,21 @@ export function BentoDashboardClient({
                 Chủ đề hay quên
               </p>
               {analytics.weak_topics.length === 0 ? (
-                <p className="rounded-[16px] bg-[var(--bg-surface-muted)] px-3.5 py-2.5 text-xs text-[var(--text-secondary)]">
-                  Chưa phát sinh thẻ quên nhiều. Hãy duy trì lịch ôn đều đặn.
-                </p>
+                <div className="flex items-center gap-3 rounded-[18px] bg-[var(--bg-surface-meadow)]/75 p-3">
+                  <div className="relative h-14 w-16 shrink-0 overflow-hidden rounded-[14px] border border-[var(--border-default)] bg-[var(--bg-surface)]">
+                    <Image
+                      src="/images/nature/empty-verify-sprout.png"
+                      alt="Chồi non khỏe mạnh trong khu vườn học tập"
+                      fill
+                      sizes="64px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+                    Chưa phát sinh thẻ quên nhiều. Hãy tiếp tục duy trì nhịp ôn
+                    tập đều đặn mỗi ngày.
+                  </p>
+                </div>
               ) : (
                 <div className="flex flex-wrap gap-1.5">
                   {analytics.weak_topics.slice(0, 6).map((topic) => (
@@ -729,6 +747,46 @@ export function BentoDashboardClient({
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--bg-surface)] text-[var(--text-primary)] transition-[background-color,color] duration-150 group-hover:bg-[var(--brand-primary)] group-hover:text-white">
                 <ArrowUpRight className="h-4 w-4" />
               </span>
+            </Link>
+          </div>
+        </section>
+
+        {/* d) Nature Meadow Study Companion Card */}
+        <section
+          aria-label="Không gian đồng hành thiên nhiên"
+          className="relative overflow-hidden rounded-[24px] border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-[var(--shadow-bento-card)]"
+        >
+          <div className="relative aspect-[16/9] w-full overflow-hidden bg-[var(--bg-surface-meadow)]">
+            <Image
+              src="/images/nature/empty-subjects-meadow.png"
+              alt="Đồng cỏ xanh buổi sáng của K-Practice"
+              fill
+              sizes="(max-width: 1280px) 100vw, 400px"
+              className="object-cover"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#FFFFFF] via-transparent to-transparent"
+            />
+            <FallingLeavesOverlay />
+          </div>
+          <div className="space-y-2.5 px-5 pt-2 pb-5">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-sm font-semibold text-[var(--text-primary)]">
+                Nhịp học xanh cùng Kho tài liệu chung
+              </h2>
+              <Badge variant="success">Sẵn sàng</Badge>
+            </div>
+            <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+              Khám phá giáo trình chuẩn hóa, đề trắc nghiệm KaTeX và bài tập
+              SQL Sandbox DBLab PTIT đã biên soạn sẵn.
+            </p>
+            <Link
+              href="/materials"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--bg-surface-muted)] px-4 text-xs font-semibold text-[var(--brand-primary)] transition-[background-color,color,transform] duration-150 hover:bg-[var(--brand-primary)] hover:text-white active:scale-[0.98]"
+            >
+              <span>Mở Kho tài liệu chung</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </div>
         </section>

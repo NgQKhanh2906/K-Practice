@@ -8,7 +8,6 @@ import {
   ChevronUp,
   Eraser,
   FileText,
-  Loader2,
   Lock,
   Search,
   Send,
@@ -36,6 +35,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
 
 export interface EssaySubjectOption {
@@ -106,6 +106,7 @@ export function EssayPracticePane({
   subjects,
   initialEssays,
 }: EssayPracticePaneProps) {
+  const { toast } = useToast();
   const [essays, setEssays] = React.useState<EssayStudyItemDTO[]>(initialEssays);
   const [selectedSubjectId, setSelectedSubjectId] =
     React.useState<string>("all");
@@ -284,9 +285,10 @@ export function EssayPracticePane({
       };
 
       if (!res.ok || !json.data) {
-        setGenError(
-          json.error?.message ?? "Không thể sinh câu tự luận từ giáo trình."
-        );
+        const msg =
+          json.error?.message ?? "Không thể sinh câu tự luận từ giáo trình.";
+        setGenError(msg);
+        toast.error("Không thể sinh đề tự luận", msg);
         return;
       }
 
@@ -317,8 +319,11 @@ export function EssayPracticePane({
       }
       setGenOpen(false);
       setGenTopicQuery("");
+      toast.success(`Đã sinh ${createdDtos.length} câu tự luận từ giáo trình`);
     } catch {
-      setGenError("Lỗi kết nối khi sinh đề tự luận.");
+      const msg = "Lỗi kết nối khi sinh đề tự luận.";
+      setGenError(msg);
+      toast.error("Mất kết nối máy chủ", msg);
     } finally {
       setGenerating(false);
     }
@@ -353,9 +358,10 @@ export function EssayPracticePane({
       };
 
       if (!res.ok || !json.data) {
-        setGradeError(
-          json.error?.message ?? "Không thể chấm bài tự luận lúc này."
-        );
+        const msg =
+          json.error?.message ?? "Không thể chấm bài tự luận lúc này.";
+        setGradeError(msg);
+        toast.error("Chưa chấm được bài", msg);
         return;
       }
 
@@ -367,8 +373,11 @@ export function EssayPracticePane({
           gradedAt: Date.now(),
         },
       }));
+      toast.success(`Đã chấm xong (${json.data.total_score_pct}%)`);
     } catch {
-      setGradeError("Lỗi kết nối máy chủ khi chấm bài tự luận.");
+      const msg = "Lỗi kết nối máy chủ khi chấm bài tự luận.";
+      setGradeError(msg);
+      toast.error("Mất kết nối máy chủ", msg);
     } finally {
       setGrading(false);
     }
@@ -534,7 +543,11 @@ export function EssayPracticePane({
                     </p>
 
                     <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[11px] text-[var(--text-muted)]">
-                      <Badge variant="outline" className="text-[10px]">
+                      <Badge
+                        variant="outline"
+                        title={item.topic_tag}
+                        className="max-w-[180px] truncate text-[10px]"
+                      >
                         {item.topic_tag}
                       </Badge>
                       <span>
@@ -558,7 +571,13 @@ export function EssayPracticePane({
                   <CardHeader className="pb-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
-                        <Badge variant="outline">{selectedEssay.topic_tag}</Badge>
+                        <Badge
+                          variant="outline"
+                          title={selectedEssay.topic_tag}
+                          className="max-w-[260px] truncate sm:max-w-md"
+                        >
+                          {selectedEssay.topic_tag}
+                        </Badge>
                         <Badge variant="secondary">
                           {DIFFICULTY_LABELS[selectedEssay.difficulty_level] ??
                             "Trung bình"}
@@ -669,20 +688,13 @@ export function EssayPracticePane({
 
                         <Button
                           type="button"
-                          disabled={grading || !answerText.trim()}
+                          loading={grading}
+                          loadingText="Đang chấm Checklist..."
+                          disabled={!answerText.trim()}
                           onClick={() => void handleGradeEssay()}
                         >
-                          {grading ? (
-                            <>
-                              <Loader2 className="h-4 w-4 animate-spin" />
-                              Đang chấm Checklist...
-                            </>
-                          ) : (
-                            <>
-                              <Send className="h-4 w-4" />
-                              Chấm bài theo Checklist
-                            </>
-                          )}
+                          <Send className="h-4 w-4" />
+                          <span>Chấm bài theo Checklist</span>
                         </Button>
                       </div>
                     </div>
@@ -815,18 +827,13 @@ export function EssayPracticePane({
               >
                 Hủy
               </Button>
-              <Button type="submit" disabled={generating}>
-                {generating ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    Đang truy hồi & Sinh đề...
-                  </>
-                ) : (
-                  <>
-                    <Sparkles className="h-4 w-4" />
-                    Sinh đề ngay
-                  </>
-                )}
+              <Button
+                type="submit"
+                loading={generating}
+                loadingText="Đang truy hồi & Sinh đề..."
+              >
+                <Sparkles className="h-4 w-4" />
+                <span>Sinh đề ngay</span>
               </Button>
             </DialogFooter>
           </form>

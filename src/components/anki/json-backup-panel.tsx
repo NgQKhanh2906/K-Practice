@@ -30,6 +30,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { useToast } from "@/components/ui/toast";
 
 interface RestoreCounts {
   restored_subjects: number;
@@ -41,6 +42,7 @@ interface RestoreCounts {
 }
 
 export function JsonBackupPanel() {
+  const { toast } = useToast();
   const [downloading, setDownloading] = React.useState(false);
   const [backupError, setBackupError] = React.useState<string | null>(null);
   const [backupSuccess, setBackupSuccess] = React.useState<string | null>(null);
@@ -92,13 +94,16 @@ export function JsonBackupPanel() {
       anchor.remove();
       URL.revokeObjectURL(url);
 
-      setBackupSuccess(`Đã tải xuống bản sao lưu ${fileName}.`);
+      const okMsg = `Đã tải xuống bản sao lưu ${fileName}.`;
+      setBackupSuccess(okMsg);
+      toast.success("Đã tải xuống bản sao lưu .json");
     } catch (err) {
-      setBackupError(
+      const msg =
         err instanceof Error
           ? err.message
-          : "Không thể tải xuống bản sao lưu."
-      );
+          : "Không thể tải xuống bản sao lưu.";
+      setBackupError(msg);
+      toast.error("Sao lưu thất bại", msg);
     } finally {
       setDownloading(false);
     }
@@ -163,12 +168,14 @@ export function JsonBackupPanel() {
       if (fileInputRef.current) {
         fileInputRef.current.value = "";
       }
+      toast.success("Đã khôi phục dữ liệu thành công");
     } catch (err) {
-      setRestoreError(
+      const msg =
         err instanceof Error
           ? err.message
-          : "Đã xảy ra lỗi khi khôi phục dữ liệu."
-      );
+          : "Đã xảy ra lỗi khi khôi phục dữ liệu.";
+      setRestoreError(msg);
+      toast.error("Khôi phục thất bại", msg);
     } finally {
       setRestoring(false);
     }
@@ -215,11 +222,12 @@ export function JsonBackupPanel() {
           <Button
             type="button"
             variant="secondary"
+            loading={downloading}
+            loadingText="Đang tạo bản sao lưu..."
             onClick={() => void handleDownloadBackup()}
-            disabled={downloading}
           >
             <HardDriveDownload className="h-4 w-4" />
-            {downloading ? "Đang tạo bản sao lưu..." : "Tải tệp sao lưu .json"}
+            <span>Tải tệp sao lưu .json</span>
           </Button>
         </CardContent>
       </Card>
@@ -354,10 +362,11 @@ export function JsonBackupPanel() {
             </Button>
             <Button
               type="button"
+              loading={restoring}
+              loadingText="Đang khôi phục..."
               onClick={() => void handleConfirmRestore()}
-              disabled={restoring}
             >
-              {restoring ? "Đang khôi phục..." : "Xác nhận khôi phục"}
+              <span>Xác nhận khôi phục</span>
             </Button>
           </DialogFooter>
         </DialogContent>

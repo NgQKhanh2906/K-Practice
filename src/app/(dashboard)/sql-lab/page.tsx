@@ -315,11 +315,12 @@ export default function SqlLabListPage() {
           <Button
             type="button"
             variant="outline"
+            loading={loading}
+            loadingText="Đang tải..."
             onClick={() => void loadData()}
-            disabled={loading}
           >
-            <RefreshCw className={cn("h-4 w-4", loading && "animate-spin")} />
-            Làm mới
+            <RefreshCw className="h-4 w-4" />
+            <span>Làm mới</span>
           </Button>
           <Button type="button" onClick={handleOpenImportModal}>
             <UploadCloud className="h-4 w-4" />
@@ -370,10 +371,12 @@ export default function SqlLabListPage() {
               type="button"
               variant="outline"
               size="sm"
+              loading={loading}
+              loadingText="Đang tải..."
               onClick={() => void loadData()}
             >
               <RefreshCw className="h-3.5 w-3.5" />
-              Thử lại
+              <span>Thử lại</span>
             </Button>
           </div>
         </Alert>
@@ -523,7 +526,7 @@ export default function SqlLabListPage() {
                     <div
                       role="group"
                       aria-label="Lọc theo chế độ chấm SQL"
-                      className="inline-flex flex-wrap items-center gap-1 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface-muted)] p-1"
+                      className="inline-flex flex-wrap items-center gap-1 rounded-[20px] border border-[var(--border-default)] bg-[var(--bg-surface-muted)] p-1.5 sm:rounded-full"
                     >
                       {(
                         [
@@ -631,7 +634,8 @@ export default function SqlLabListPage() {
                             <div className="flex flex-wrap items-center gap-1.5">
                               {taxMeta && taxSlug && (
                                 <span
-                                  className="inline-flex items-center rounded-full px-3 py-0.5 text-xs font-medium"
+                                  title={`${taxMeta.code}. ${taxMeta.name}`}
+                                  className="inline-flex max-w-full items-center truncate rounded-full px-3 py-1 text-xs font-medium leading-tight"
                                   style={{
                                     color: `var(--tax-${taxSlug}-text)`,
                                     backgroundColor: `var(--tax-${taxSlug}-bg)`,
@@ -678,10 +682,10 @@ export default function SqlLabListPage() {
 
                             <Link
                               href={`/sql-lab/${item.id}`}
-                              className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[var(--brand-primary)] px-4 text-xs font-medium text-white shadow-sm transition-[background-color] duration-150 hover:bg-[var(--brand-primary-hover)]"
+                              className="inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--brand-primary)] px-4 text-xs font-medium text-white shadow-sm transition-[background-color,transform] duration-150 hover:bg-[var(--brand-primary-hover)] active:scale-[0.98]"
                             >
-                              Mở phòng Lab
-                              <ArrowRight className="h-3.5 w-3.5" />
+                              <span>Mở phòng Lab</span>
+                              <ArrowRight className="h-3.5 w-3.5 shrink-0" />
                             </Link>
                           </div>
                         </CardContent>

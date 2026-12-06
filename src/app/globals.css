@@ -104,6 +104,39 @@ body {
   color: var(--text-primary);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   overflow-x: clip;
+  scrollbar-color: rgba(27, 107, 116, 0.28) transparent;
+  scrollbar-width: thin;
+}
+
+::selection {
+  background-color: rgba(27, 107, 116, 0.18);
+  color: var(--text-primary);
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href],
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    cursor: not-allowed;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
 }
 
 code,
@@ -206,6 +239,73 @@ pre,
   }
 }
 
+@keyframes nature-leaf-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0) rotate(-12deg);
+  }
+  12% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 0.65;
+    transform: translate3d(26px, 95px, 0) rotate(18deg);
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-14px, 210px, 0) rotate(42deg);
+  }
+}
+
+@keyframes nature-breeze-drift {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: translate3d(-18px, 0, 0);
+  }
+  50% {
+    opacity: 0.56;
+    transform: translate3d(24px, -4px, 0);
+  }
+}
+
+@keyframes route-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes nav-bar-indeterminate {
+  0% {
+    transform: translate3d(-65%, 0, 0) scaleX(0.35);
+  }
+  50% {
+    transform: translate3d(15%, 0, 0) scaleX(0.65);
+  }
+  100% {
+    transform: translate3d(115%, 0, 0) scaleX(0.35);
+  }
+}
+
+@keyframes toast-slide-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
 .animate-nature-cloud {
   animation: nature-cloud-drift 42s ease-in-out infinite;
   will-change: transform;
@@ -220,6 +320,30 @@ pre,
   transform-origin: top left;
   animation: nature-leaf-sway 9s ease-in-out infinite;
   will-change: transform;
+}
+
+.animate-nature-leaf-fall {
+  animation: nature-leaf-fall var(--leaf-duration, 14s) cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  animation-delay: var(--leaf-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.animate-nature-breeze {
+  animation: nature-breeze-drift 13s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-route-enter {
+  animation: route-enter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-nav-bar {
+  animation: nav-bar-indeterminate 1.25s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  transform-origin: left center;
+}
+
+.animate-toast-in {
+  animation: toast-slide-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

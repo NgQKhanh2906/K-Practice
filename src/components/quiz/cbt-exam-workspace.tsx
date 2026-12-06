@@ -11,6 +11,7 @@ import {
   ChevronRight,
   Clock,
   Flag,
+  Loader2,
   Lock,
   Maximize2,
   Minimize2,
@@ -34,6 +35,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
+import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
 import { QuestionNavigatorGrid } from "./question-navigator-grid";
 
@@ -177,6 +179,7 @@ export function CbtExamWorkspace({
   initialResults,
   initialPartialChecked,
 }: CbtExamWorkspaceProps) {
+  const { toast } = useToast();
   const draftKey = `kpractice_cbt_${attemptId}`;
 
   const [answers, setAnswers] = React.useState<Record<string, CbtAnswerState>>(
@@ -380,9 +383,10 @@ export function CbtExamWorkspace({
       };
 
       if (!res.ok || !json.data) {
-        setErrorMsg(
-          json.error?.message ?? "Không thể nộp bài lúc này. Vui lòng thử lại."
-        );
+        const msg =
+          json.error?.message ?? "Không thể nộp bài lúc này. Vui lòng thử lại.";
+        setErrorMsg(msg);
+        toast.error("Nộp bài thất bại", msg);
         autoSubmittedRef.current = false;
         return;
       }
@@ -398,6 +402,10 @@ export function CbtExamWorkspace({
       setTotalCount(json.data.total_count);
       setIsCompleted(true);
       setCurrentIndex(0);
+      toast.success(
+        `Đã nộp bài (${json.data.score.toFixed(2)}/10)`,
+        `Đúng ${json.data.correct_count}/${json.data.total_count} câu và đã cập nhật FSRS.`
+      );
 
       try {
         window.localStorage.removeItem(draftKey);
@@ -405,14 +413,17 @@ export function CbtExamWorkspace({
         // Ignore
       }
     } catch {
-      setErrorMsg("Lỗi kết nối máy chủ khi nộp bài. Bài làm vẫn được giữ an toàn.");
+      const msg =
+        "Lỗi kết nối máy chủ khi nộp bài. Bài làm vẫn được giữ an toàn.";
+      setErrorMsg(msg);
+      toast.error("Mất kết nối máy chủ", msg);
       autoSubmittedRef.current = false;
     } finally {
       window.clearTimeout(coldTimer);
       setColdStartBanner(false);
       setIsSubmitting(false);
     }
-  }, [answers, attemptId, draftKey, elapsedSec, isCompleted, isSubmitting, questions]);
+  }, [answers, attemptId, draftKey, elapsedSec, isCompleted, isSubmitting, questions, toast]);
 
   // Auto-submit when countdown hits zero
   const remainingSec =
@@ -471,9 +482,10 @@ export function CbtExamWorkspace({
         };
 
         if (!res.ok || !json.data?.results?.[0]) {
-          setErrorMsg(
-            json.error?.message ?? "Không thể kiểm tra đáp án câu này."
-          );
+          const msg =
+            json.error?.message ?? "Không thể kiểm tra đáp án câu này.";
+          setErrorMsg(msg);
+          toast.error("Không thể kiểm tra đáp án", msg);
           return;
         }
 
@@ -483,14 +495,16 @@ export function CbtExamWorkspace({
           [itemId]: checkedResult,
         }));
       } catch {
-        setErrorMsg("Lỗi kết nối khi kiểm tra đáp án.");
+        const msg = "Lỗi kết nối khi kiểm tra đáp án.";
+        setErrorMsg(msg);
+        toast.error("Mất kết nối khi kiểm tra", msg);
       } finally {
         window.clearTimeout(coldTimer);
         setColdStartBanner(false);
         setCheckingItemId(null);
       }
     },
-    [answers, attemptId, elapsedSec, isCompleted, mode]
+    [answers, attemptId, elapsedSec, isCompleted, mode, toast]
   );
 
   const handleSelectOption = React.useCallback(
@@ -721,7 +735,7 @@ export function CbtExamWorkspace({
         <div className="mt-4">
           <Link
             href="/quiz"
-            className="inline-flex h-10 items-center gap-2 rounded-md bg-[var(--brand-primary)] px-4 text-sm font-medium text-white"
+            className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--brand-primary)] px-5 text-sm font-semibold text-white shadow-[var(--shadow-brand-pill)] transition-[background-color] duration-150 hover:bg-[var(--brand-primary-hover)]"
           >
             <ArrowLeft className="h-4 w-4" />
             Quay lại Trắc nghiệm
@@ -845,7 +859,8 @@ export function CbtExamWorkspace({
               <Button
                 type="button"
                 size="sm"
-                disabled={isSubmitting}
+                loading={isSubmitting}
+                loadingText="Đang chấm..."
                 onClick={() => {
                   if (unansweredCount > 0 || flaggedCount > 0) {
                     setConfirmSubmitOpen(true);
@@ -855,7 +870,7 @@ export function CbtExamWorkspace({
                 }}
               >
                 <Send className="h-3.5 w-3.5" />
-                {isSubmitting ? "Đang chấm..." : "Nộp bài"}
+                <span>Nộp bài</span>
               </Button>
             )}
           </div>
@@ -967,7 +982,13 @@ export function CbtExamWorkspace({
                     <span className="rounded-full bg-[var(--bg-surface-muted)] px-3 py-1 font-mono text-xs font-semibold text-[var(--text-primary)] tabular-nums">
                       Câu {currentIndex + 1} / {questions.length}
                     </span>
-                    <Badge variant="outline">{currentQuestion.topic_tag}</Badge>
+                    <Badge
+                      variant="outline"
+                      title={currentQuestion.topic_tag}
+                      className="max-w-[260px] truncate sm:max-w-sm"
+                    >
+                      {currentQuestion.topic_tag}
+                    </Badge>
                     {currentQuestion.requires_feynman_on_wrong && !isCompleted && (
                       <Badge variant="warning">
                         <Brain className="mr-1 h-3 w-3" />
@@ -1031,14 +1052,21 @@ export function CbtExamWorkspace({
                         "border-[var(--brand-primary)] bg-[var(--brand-primary)]/12 shadow-[var(--shadow-bento-card)]";
                     }
 
+                    const isCheckingThis =
+                      checkingItemId === currentQuestion.study_item_id &&
+                      isSelected;
+
                     return (
                       <button
                         key={`${currentQuestion.study_item_id}_opt_${optIdx}`}
                         type="button"
                         disabled={isOptionDisabled}
+                        aria-busy={isCheckingThis ? "true" : undefined}
                         onClick={() => handleSelectOption(optIdx)}
                         className={cn(
-                          "flex w-full items-center gap-3.5 rounded-[22px] border px-4 py-3.5 text-left transition-[background-color,border-color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] disabled:cursor-default",
+                          "flex w-full items-center gap-3.5 rounded-[22px] border px-4 py-3.5 text-left transition-[background-color,border-color,box-shadow,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] active:scale-[0.99] disabled:cursor-default",
+                          checkingItemId === currentQuestion.study_item_id &&
+                            "disabled:cursor-wait",
                           optionStyle
                         )}
                       >
@@ -1050,7 +1078,14 @@ export function CbtExamWorkspace({
                               : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)]"
                           )}
                         >
-                          {OPTION_LETTERS[optIdx] ?? optIdx + 1}
+                          {isCheckingThis ? (
+                            <Loader2
+                              aria-hidden="true"
+                              className="h-3.5 w-3.5 animate-spin"
+                            />
+                          ) : (
+                            (OPTION_LETTERS[optIdx] ?? optIdx + 1)
+                          )}
                         </span>
                         <div className="min-w-0 flex-1 overflow-x-auto text-sm leading-relaxed text-[var(--text-primary)]">
                           <KatexRenderer content={optionText} />
@@ -1133,10 +1168,11 @@ export function CbtExamWorkspace({
                             <Button
                               type="button"
                               size="sm"
-                              disabled={
+                              loading={
                                 feynmanSubmittingId ===
                                 currentQuestion.study_item_id
                               }
+                              loadingText="Đang phân tích..."
                               onClick={() =>
                                 void handleUnlockFeynman(
                                   currentQuestion.study_item_id
@@ -1144,10 +1180,7 @@ export function CbtExamWorkspace({
                               }
                             >
                               <Unlock className="h-3.5 w-3.5" />
-                              {feynmanSubmittingId ===
-                              currentQuestion.study_item_id
-                                ? "Đang phân tích..."
-                                : "Gửi giải thích & Mở khóa"}
+                              <span>Gửi giải thích & Mở khóa</span>
                             </Button>
                           </div>
 
@@ -1242,7 +1275,8 @@ export function CbtExamWorkspace({
                   ) : !isCompleted ? (
                     <Button
                       type="button"
-                      disabled={isSubmitting}
+                      loading={isSubmitting}
+                      loadingText="Đang nộp..."
                       onClick={() => {
                         if (unansweredCount > 0 || flaggedCount > 0) {
                           setConfirmSubmitOpen(true);
@@ -1252,7 +1286,9 @@ export function CbtExamWorkspace({
                       }}
                     >
                       <Send className="h-4 w-4" />
-                      {mode === "chapter" ? "Hoàn thành & Lưu" : "Nộp bài"}
+                      <span>
+                        {mode === "chapter" ? "Hoàn thành & Lưu" : "Nộp bài"}
+                      </span>
                     </Button>
                   ) : (
                     <Button type="button" variant="outline" disabled>
@@ -1379,11 +1415,12 @@ export function CbtExamWorkspace({
             </Button>
             <Button
               type="button"
-              disabled={isSubmitting}
+              loading={isSubmitting}
+              loadingText="Đang nộp bài..."
               onClick={() => void handleSubmitExam()}
             >
               <Send className="h-4 w-4" />
-              {isSubmitting ? "Đang nộp bài..." : "Xác nhận nộp bài"}
+              <span>Xác nhận nộp bài</span>
             </Button>
           </DialogFooter>
         </DialogContent>

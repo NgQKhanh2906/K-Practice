@@ -33,9 +33,12 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { NumericInput } from "@/components/ui/numeric-input";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/shared/empty-state";
+import { useToast } from "@/components/ui/toast";
+import { parseNumericDraft } from "@/lib/numeric-input";
 import { cn } from "@/lib/utils";
 
 const COLOR_PRESETS = [
@@ -104,6 +107,7 @@ const INITIAL_FORM: SubjectFormState = {
 };
 
 export default function SubjectsPage() {
+  const { toast } = useToast();
   const [subjectsList, setSubjectsList] = React.useState<SubjectItem[]>([]);
   const [loading, setLoading] = React.useState(true);
   const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
@@ -206,30 +210,51 @@ export default function SubjectsPage() {
     e.preventDefault();
     setFormError(null);
 
-    const bufferDays = Number(formState.buffer_days);
-    const severityWeight = Number(formState.severity_weight);
-    const unitMins = Number(formState.daily_unit_minutes);
-
     if (!formState.name.trim()) {
       setFormError("Vui lòng nhập tên môn học.");
       return;
     }
-    if (!Number.isInteger(bufferDays) || bufferDays < 0 || bufferDays > 7) {
-      setFormError("Số ngày đệm phải là số nguyên từ 0 đến 7.");
+
+    const bufferCheck = parseNumericDraft(formState.buffer_days, {
+      min: 0,
+      max: 7,
+      integer: true,
+      label: "Số ngày đệm",
+    });
+    if (!bufferCheck.valid || bufferCheck.value === null) {
+      setFormError(bufferCheck.error ?? "Số ngày đệm phải là số nguyên từ 0 đến 7.");
       return;
     }
-    if (
-      Number.isNaN(severityWeight) ||
-      severityWeight < 0.8 ||
-      severityWeight > 1.5
-    ) {
-      setFormError("Trọng số mức độ nghiêm trọng phải nằm trong [0.8, 1.5].");
+
+    const severityCheck = parseNumericDraft(formState.severity_weight, {
+      min: 0.8,
+      max: 1.5,
+      integer: false,
+      label: "Trọng số mức độ",
+    });
+    if (!severityCheck.valid || severityCheck.value === null) {
+      setFormError(
+        severityCheck.error ?? "Trọng số mức độ nghiêm trọng phải nằm trong [0.8, 1.5]."
+      );
       return;
     }
-    if (!Number.isInteger(unitMins) || unitMins < 1 || unitMins > 60) {
-      setFormError("Thời lượng trung bình mỗi câu/bài phải từ 1 đến 60 phút.");
+
+    const unitCheck = parseNumericDraft(formState.daily_unit_minutes, {
+      min: 1,
+      max: 60,
+      integer: true,
+      label: "Phút / 1 câu hoặc bài",
+    });
+    if (!unitCheck.valid || unitCheck.value === null) {
+      setFormError(
+        unitCheck.error ?? "Thời lượng trung bình mỗi câu/bài phải từ 1 đến 60 phút."
+      );
       return;
     }
+
+    const bufferDays = bufferCheck.value;
+    const severityWeight = severityCheck.value;
+    const unitMins = unitCheck.value;
 
     setSubmitting(true);
     try {
@@ -267,14 +292,21 @@ export default function SubjectsPage() {
       };
 
       if (!res.ok) {
-        setFormError(payload.error?.message || "Không thể lưu môn học.");
+        const msg = payload.error?.message || "Không thể lưu môn học.";
+        setFormError(msg);
+        toast.error("Chưa lưu được môn học", msg);
         return;
       }
 
+      toast.success(
+        editingSubject ? "Đã cập nhật môn học" : "Đã tạo môn học mới"
+      );
       setFormOpen(false);
       await loadSubjects();
     } catch {
-      setFormError("Không thể kết nối máy chủ khi lưu môn học.");
+      const msg = "Không thể kết nối máy chủ khi lưu môn học.";
+      setFormError(msg);
+      toast.error("Mất kết nối máy chủ", msg);
     } finally {
       setSubmitting(false);
     }
@@ -288,17 +320,22 @@ export default function SubjectsPage() {
         method: "DELETE",
       });
       if (res.ok) {
+        toast.success(`Đã xóa môn "${deletingSubject.name}"`);
         setDeletingSubject(null);
         await loadSubjects();
       } else {
         const payload = (await res.json()) as {
           error?: { message?: string };
         };
-        setErrorMsg(payload.error?.message || "Không thể xóa môn học.");
+        const msg = payload.error?.message || "Không thể xóa môn học.";
+        setErrorMsg(msg);
+        toast.error("Không thể xóa môn học", msg);
         setDeletingSubject(null);
       }
     } catch {
-      setErrorMsg("Lỗi kết nối khi xóa môn học.");
+      const msg = "Lỗi kết nối khi xóa môn học.";
+      setErrorMsg(msg);
+      toast.error("Mất kết nối máy chủ", msg);
       setDeletingSubject(null);
     } finally {
       setDeleting(false);
@@ -427,10 +464,12 @@ export default function SubjectsPage() {
               type="button"
               variant="outline"
               size="sm"
+              loading={loading}
+              loadingText="Đang tải..."
               onClick={() => void loadSubjects()}
             >
               <RefreshCw className="h-3.5 w-3.5" />
-              Thử lại
+              <span>Thử lại</span>
             </Button>
           </AlertDescription>
         </Alert>
@@ -700,16 +739,14 @@ export default function SubjectsPage() {
 
               <div className="space-y-1.5">
                 <Label htmlFor="subj-buffer">Số ngày đệm tổng hợp (0-7)</Label>
-                <Input
+                <NumericInput
                   id="subj-buffer"
-                  type="number"
                   min={0}
                   max={7}
-                  step={1}
                   required
                   value={formState.buffer_days}
-                  onChange={(e) =>
-                    setFormState((s) => ({ ...s, buffer_days: e.target.value }))
+                  onValueChange={(nextRaw) =>
+                    setFormState((s) => ({ ...s, buffer_days: nextRaw }))
                   }
                 />
               </div>
@@ -720,18 +757,17 @@ export default function SubjectsPage() {
                 <Label htmlFor="subj-severity">
                   Trọng số mức độ (0.80-1.50)
                 </Label>
-                <Input
+                <NumericInput
                   id="subj-severity"
-                  type="number"
+                  allowDecimal
                   min={0.8}
                   max={1.5}
-                  step={0.05}
                   required
                   value={formState.severity_weight}
-                  onChange={(e) =>
+                  onValueChange={(nextRaw) =>
                     setFormState((s) => ({
                       ...s,
-                      severity_weight: e.target.value,
+                      severity_weight: nextRaw,
                     }))
                   }
                 />
@@ -741,18 +777,16 @@ export default function SubjectsPage() {
                 <Label htmlFor="subj-unit-mins">
                   Phút / 1 câu hoặc bài (1-60)
                 </Label>
-                <Input
+                <NumericInput
                   id="subj-unit-mins"
-                  type="number"
                   min={1}
                   max={60}
-                  step={1}
                   required
                   value={formState.daily_unit_minutes}
-                  onChange={(e) =>
+                  onValueChange={(nextRaw) =>
                     setFormState((s) => ({
                       ...s,
-                      daily_unit_minutes: e.target.value,
+                      daily_unit_minutes: nextRaw,
                     }))
                   }
                 />
@@ -791,12 +825,12 @@ export default function SubjectsPage() {
               >
                 Hủy
               </Button>
-              <Button type="submit" disabled={submitting}>
-                {submitting
-                  ? "Đang lưu..."
-                  : editingSubject
-                    ? "Lưu thay đổi"
-                    : "Tạo môn học"}
+              <Button
+                type="submit"
+                loading={submitting}
+                loadingText="Đang lưu..."
+              >
+                <span>{editingSubject ? "Lưu thay đổi" : "Tạo môn học"}</span>
               </Button>
             </DialogFooter>
           </form>
@@ -833,10 +867,11 @@ export default function SubjectsPage() {
             <Button
               type="button"
               variant="destructive"
-              disabled={deleting}
+              loading={deleting}
+              loadingText="Đang xóa..."
               onClick={handleDeleteSubject}
             >
-              {deleting ? "Đang xóa..." : "Xóa vĩnh viễn"}
+              <span>Xóa vĩnh viễn</span>
             </Button>
           </DialogFooter>
         </DialogContent>

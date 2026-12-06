@@ -93,7 +93,7 @@ export function BentoHeroShowcase() {
       <SusunPillRail
         role="tablist"
         aria-label="Không gian học tập K-Practice"
-        className="w-full"
+        className="grid w-full grid-cols-2 sm:flex sm:flex-wrap"
       >
         {STUDIO_PANELS.map((tab) => {
           const Icon = tab.icon;
@@ -106,7 +106,7 @@ export function BentoHeroShowcase() {
               aria-selected={active}
               onClick={() => setActiveTab(tab.id)}
               className={cn(
-                "inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-[13px] font-semibold transition-[background-color,color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
+                "inline-flex min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2.5 text-[13px] font-semibold transition-[background-color,color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] sm:flex-1 sm:py-2",
                 active
                   ? "bg-[var(--brand-primary)] text-white shadow-sm"
                   : "text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)] hover:text-[var(--text-primary)]"

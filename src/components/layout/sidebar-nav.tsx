@@ -12,11 +12,13 @@ import {
   FolderOpen,
   Layers,
   LayoutDashboard,
+  Loader2,
   Settings,
   UploadCloud,
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useNavigationStatus } from "./navigation-progress";
 
 export interface NavItem {
   label: string;
@@ -89,6 +91,7 @@ export function SidebarNav({
   onNavigate,
 }: SidebarNavProps) {
   const pathname = usePathname();
+  const { pendingHref } = useNavigationStatus();
 
   return (
     <nav
@@ -105,6 +108,9 @@ export function SidebarNav({
           (prefix) =>
             pathname === prefix || pathname?.startsWith(`${prefix}/`)
         );
+        const isPending =
+          pendingHref !== null &&
+          (pendingHref === item.href || pendingHref.startsWith(`${item.href}?`));
 
         return (
           <Link
@@ -113,25 +119,35 @@ export function SidebarNav({
             onClick={onNavigate}
             title={collapsed ? item.label : undefined}
             aria-label={collapsed ? item.label : undefined}
+            aria-busy={isPending ? "true" : undefined}
             className={cn(
-              "group flex items-center rounded-full text-sm font-medium transition-[background-color,color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
+              "group flex items-center rounded-full text-sm font-medium transition-[background-color,color,box-shadow,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] active:scale-[0.98]",
               collapsed
                 ? "h-11 w-11 justify-center"
                 : "w-full gap-3 px-3.5 py-2.5",
               isActive
                 ? "bg-[var(--brand-primary)] text-white shadow-[var(--shadow-brand-pill)]"
-                : "text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)] hover:text-[var(--text-primary)]"
+                : isPending
+                  ? "bg-[var(--brand-primary)]/12 text-[var(--brand-primary)]"
+                  : "text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)] hover:text-[var(--text-primary)]"
             )}
           >
-            <Icon
-              aria-hidden="true"
-              className={cn(
-                "h-4 w-4 shrink-0 transition-[color] duration-150",
-                isActive
-                  ? "text-white"
-                  : "text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]"
-              )}
-            />
+            {isPending && !isActive ? (
+              <Loader2
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0 animate-spin text-[var(--brand-primary)]"
+              />
+            ) : (
+              <Icon
+                aria-hidden="true"
+                className={cn(
+                  "h-4 w-4 shrink-0 transition-[color] duration-150",
+                  isActive
+                    ? "text-white"
+                    : "text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]"
+                )}
+              />
+            )}
             {!collapsed && <span className="truncate">{item.label}</span>}
           </Link>
         );

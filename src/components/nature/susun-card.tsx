@@ -72,7 +72,7 @@ export function SusunCard({
           bodyClassName
         )}
       >
-        <div className={cn("flex-1", cornerAction && "pb-10 pr-10 sm:pb-8 sm:pr-12")}>
+        <div className={cn("min-w-0 flex-1", cornerAction && "pb-12 pr-14 sm:pb-10 sm:pr-14")}>
           {children}
         </div>
 
@@ -96,7 +96,7 @@ export function SusunPillRail({
   return (
     <div
       className={cn(
-        "flex flex-wrap items-center gap-1.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] p-1.5 shadow-[var(--shadow-bento-card)]",
+        "flex flex-wrap items-center gap-1.5 rounded-[22px] border border-[var(--border-default)] bg-[var(--bg-surface)] p-1.5 shadow-[var(--shadow-bento-card)] sm:rounded-full",
         className
       )}
       {...props}

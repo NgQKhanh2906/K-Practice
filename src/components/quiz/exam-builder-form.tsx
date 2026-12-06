@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
   AlertTriangle,
   BookOpen,
@@ -22,6 +21,7 @@ import {
   Shuffle,
   Target,
 } from "lucide-react";
+import { useNavigationStatus } from "@/components/layout/navigation-progress";
 import { EmptyState } from "@/components/shared/empty-state";
 import { KatexRenderer } from "@/components/shared/katex-renderer";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -36,9 +36,12 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { NumericInput } from "@/components/ui/numeric-input";
 import { Select } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useToast } from "@/components/ui/toast";
+import { parseNumericDraft } from "@/lib/numeric-input";
 import { cn } from "@/lib/utils";
 
 export type QuizModeOption = "chapter" | "mock" | "weakness" | "interleaved";
@@ -172,7 +175,9 @@ export function ExamBuilderForm({
   lockedMode,
   defaultSubjectId,
 }: ExamBuilderFormProps) {
-  const router = useRouter();
+  const { navigate } = useNavigationStatus();
+  const { toast } = useToast();
+  const countInputRef = React.useRef<HTMLInputElement | null>(null);
   const effectiveDefaultMode = lockedMode ?? defaultMode;
 
   const [mode, setMode] = React.useState<QuizModeOption>(effectiveDefaultMode);
@@ -193,7 +198,10 @@ export function ExamBuilderForm({
     return initialSubj.topics.map((t) => t.tag);
   });
 
-  const [questionCount, setQuestionCount] = React.useState<number>(10);
+  const [questionCountInput, setQuestionCountInput] =
+    React.useState<string>("10");
+  const [countError, setCountError] = React.useState<string | null>(null);
+  const [isAllCount, setIsAllCount] = React.useState<boolean>(false);
   const [timeLimitSec, setTimeLimitSec] = React.useState<string>(
     effectiveDefaultMode === "mock" || effectiveDefaultMode === "interleaved"
       ? "1200"
@@ -244,33 +252,62 @@ export function ExamBuilderForm({
 
   const handleStartExam = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (!selectedSubject) return;
+    if (!selectedSubject || submitting) return;
 
     setErrorMessage(null);
+    setCountError(null);
 
     if (availableVerifiedCount === 0) {
-      setErrorMessage(
-        "Chủ đề hoặc môn học đang chọn chưa có câu hỏi trắc nghiệm nào đã duyệt."
-      );
+      const msg =
+        "Chủ đề hoặc môn học đang chọn chưa có câu hỏi trắc nghiệm nào đã duyệt.";
+      setErrorMessage(msg);
+      toast.error("Chưa có câu hỏi khả dụng", msg);
       return;
     }
 
     if (isInterleaved && selectedTopics.length < 2) {
-      setErrorMessage(
-        "Chế độ Interleaved CBT bắt buộc chọn tối thiểu 2 chủ đề khác nhau."
-      );
+      const msg =
+        "Chế độ Interleaved CBT bắt buộc chọn tối thiểu 2 chủ đề khác nhau.";
+      setErrorMessage(msg);
+      toast.error("Thiếu chủ đề trộn", msg);
       return;
     }
 
-    const safeCount = Math.max(
-      1,
-      Math.min(100, Math.min(questionCount, availableVerifiedCount))
-    );
+    const minRequired = isInterleaved ? 2 : 1;
+    let safeCount = availableVerifiedCount;
+
+    if (!isAllCount) {
+      const parsed = parseNumericDraft(questionCountInput, {
+        min: minRequired,
+        integer: true,
+        label: "Số lượng câu hỏi",
+      });
+
+      if (!parsed.valid || parsed.value === null) {
+        const msg = parsed.error ?? "Vui lòng nhập số lượng câu hỏi hợp lệ.";
+        setCountError(msg);
+        setErrorMessage(msg);
+        toast.error("Số lượng câu hỏi chưa hợp lệ", msg);
+        countInputRef.current?.focus();
+        return;
+      }
+
+      safeCount = Math.min(parsed.value, availableVerifiedCount);
+      if (parsed.value > availableVerifiedCount) {
+        setQuestionCountInput(String(safeCount));
+        toast.info(
+          `Đã tự động điều chỉnh về ${safeCount} câu`,
+          `Hiện có tối đa ${availableVerifiedCount} câu đã duyệt trong các chương đã chọn.`
+        );
+      }
+    }
 
     if (isInterleaved && safeCount < 2) {
-      setErrorMessage(
-        "Đề Interleaved CBT cần ít nhất 2 câu hỏi thuộc tối thiểu 2 chủ đề khác nhau."
-      );
+      const msg =
+        "Đề Interleaved CBT cần ít nhất 2 câu hỏi thuộc tối thiểu 2 chủ đề khác nhau.";
+      setCountError(msg);
+      setErrorMessage(msg);
+      toast.error("Không đủ câu hỏi", msg);
       return;
     }
 
@@ -301,15 +338,19 @@ export function ExamBuilderForm({
       };
 
       if (!res.ok || !json.data?.attempt_id) {
-        setErrorMessage(
-          json.error?.message ?? "Không thể khởi tạo đề thi. Vui lòng thử lại."
-        );
+        const msg =
+          json.error?.message ?? "Không thể khởi tạo đề thi. Vui lòng thử lại.";
+        setErrorMessage(msg);
+        toast.error("Không thể tạo đề thi", msg);
         return;
       }
 
-      router.push(`/cbt/session/${json.data.attempt_id}`);
+      toast.success("Đã tạo đề thi thành công", "Đang chuyển vào phòng làm bài...");
+      navigate(`/cbt/session/${json.data.attempt_id}`);
     } catch {
-      setErrorMessage("Lỗi kết nối máy chủ khi tạo đề thi.");
+      const msg = "Lỗi kết nối máy chủ khi tạo đề thi.";
+      setErrorMessage(msg);
+      toast.error("Mất kết nối máy chủ", msg);
     } finally {
       window.clearTimeout(coldTimer);
       setColdStartBanner(false);
@@ -352,10 +393,10 @@ export function ExamBuilderForm({
           {!lockedMode && (
             <Link
               href="/cbt"
-              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/60 px-4 text-xs font-medium text-[var(--text-primary)] transition-[background-color,border-color] duration-150 hover:bg-[var(--bg-surface-muted)]"
+              className="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/60 px-4 text-xs font-medium text-[var(--text-primary)] transition-[background-color,border-color,transform] duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-muted)] active:scale-[0.98]"
             >
-              <Shuffle className="h-3.5 w-3.5 text-[var(--brand-primary)]" />
-              Mở launcher Interleaved CBT
+              <Shuffle className="h-3.5 w-3.5 shrink-0 text-[var(--brand-primary)]" />
+              <span>Mở launcher Interleaved CBT</span>
             </Link>
           )}
         </div>
@@ -426,8 +467,8 @@ export function ExamBuilderForm({
           )}
 
           {/* Subject & Parameters */}
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            <div className="space-y-2">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-12">
+            <div className="min-w-0 space-y-2 xl:col-span-4">
               <Label htmlFor="quiz-subject-select">Môn học</Label>
               <Select
                 id="quiz-subject-select"
@@ -448,43 +489,85 @@ export function ExamBuilderForm({
               </Select>
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="quiz-count-input">
-                Số lượng câu hỏi (khả dụng:{" "}
-                <span className="font-mono tabular-nums">
-                  {availableVerifiedCount}
+            <div className="min-w-0 space-y-2 xl:col-span-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <Label htmlFor="quiz-count-input" className="leading-snug">
+                  Số lượng câu hỏi
+                </Label>
+                <span className="whitespace-nowrap rounded-full bg-[var(--bg-surface-muted)] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--text-secondary)] tabular-nums">
+                  Khả dụng: {availableVerifiedCount}
                 </span>
-                )
-              </Label>
-              <div className="flex items-center gap-2">
-                <Input
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <NumericInput
                   id="quiz-count-input"
-                  type="number"
+                  ref={countInputRef}
                   min={isInterleaved ? 2 : 1}
                   max={Math.max(1, availableVerifiedCount)}
-                  value={questionCount}
-                  onChange={(e) =>
-                    setQuestionCount(Math.max(1, Number(e.target.value) || 1))
+                  invalid={Boolean(countError)}
+                  placeholder="Nhập số"
+                  value={
+                    isAllCount
+                      ? availableVerifiedCount > 0
+                        ? String(availableVerifiedCount)
+                        : ""
+                      : questionCountInput
                   }
-                  className="font-mono tabular-nums"
+                  onValueChange={(nextRaw) => {
+                    setIsAllCount(false);
+                    setCountError(null);
+                    setErrorMessage(null);
+                    setQuestionCountInput(nextRaw);
+                  }}
+                  className="w-24 shrink-0 sm:w-28"
                 />
-                <div className="flex shrink-0 gap-1">
+                <div className="flex flex-wrap items-center gap-1.5">
                   {[5, 10, 20].map((preset) => (
                     <Button
                       key={preset}
                       type="button"
-                      variant={questionCount === preset ? "default" : "outline"}
+                      variant={
+                        !isAllCount && questionCountInput === String(preset)
+                          ? "default"
+                          : "outline"
+                      }
                       size="sm"
-                      onClick={() => setQuestionCount(preset)}
+                      onClick={() => {
+                        setIsAllCount(false);
+                        setCountError(null);
+                        setErrorMessage(null);
+                        setQuestionCountInput(String(preset));
+                      }}
                     >
                       {preset}
                     </Button>
                   ))}
+                  <Button
+                    type="button"
+                    variant={isAllCount ? "default" : "outline"}
+                    size="sm"
+                    disabled={availableVerifiedCount === 0}
+                    onClick={() => {
+                      setIsAllCount(true);
+                      setCountError(null);
+                      setErrorMessage(null);
+                      if (availableVerifiedCount > 0) {
+                        setQuestionCountInput(String(availableVerifiedCount));
+                      }
+                    }}
+                  >
+                    All
+                  </Button>
                 </div>
               </div>
+              {countError && (
+                <p className="text-xs font-medium text-[var(--status-danger)]">
+                  {countError}
+                </p>
+              )}
             </div>
 
-            <div className="space-y-2">
+            <div className="min-w-0 space-y-2 xl:col-span-3">
               <Label htmlFor="quiz-time-select">Giới hạn thời gian</Label>
               <Select
                 id="quiz-time-select"
@@ -571,15 +654,15 @@ export function ExamBuilderForm({
                       type="button"
                       onClick={() => toggleTopic(topic.tag)}
                       className={cn(
-                        "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-[background-color,border-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
+                        "inline-flex max-w-full items-center gap-2 rounded-[16px] border px-3.5 py-2 text-left text-xs font-medium leading-snug transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
                         isChecked
                           ? "border-[var(--brand-primary)] bg-[var(--brand-primary)]/12 text-[var(--text-primary)]"
-                          : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)]"
+                          : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-muted)]"
                       )}
                     >
                       <span
                         className={cn(
-                          "flex h-4 w-4 items-center justify-center rounded-full border transition-[background-color,border-color] duration-150",
+                          "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-[background-color,border-color] duration-150",
                           isChecked
                             ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white"
                             : "border-[var(--border-default)]"
@@ -587,10 +670,10 @@ export function ExamBuilderForm({
                       >
                         {isChecked && <Check className="h-2.5 w-2.5" />}
                       </span>
-                      <span>{topic.tag}</span>
+                      <span className="min-w-0 break-words">{topic.tag}</span>
                       <Badge
                         variant="secondary"
-                        className="font-mono text-[11px] tabular-nums"
+                        className="shrink-0 font-mono text-[11px] tabular-nums"
                       >
                         {topic.verifiedCount}
                       </Badge>
@@ -629,18 +712,18 @@ export function ExamBuilderForm({
 
             <Button
               type="submit"
+              loading={submitting}
+              loadingText="Đang tạo đề thi..."
               disabled={
-                submitting ||
-                availableVerifiedCount === 0 ||
-                interleavedBlocked
+                availableVerifiedCount === 0 || interleavedBlocked
               }
             >
               <Play className="h-4 w-4" />
-              {submitting
-                ? "Đang tạo đề thi..."
-                : isInterleaved
+              <span>
+                {isInterleaved
                   ? "Vào phòng thi Interleaved CBT"
                   : "Bắt đầu làm bài"}
+              </span>
             </Button>
           </div>
         </form>
@@ -656,6 +739,7 @@ export function QuizStudioTabs({
   subjects: BuilderSubjectOption[];
   defaultMode?: QuizModeOption;
 }) {
+  const { toast } = useToast();
   const [activeTab, setActiveTab] = React.useState<"builder" | "history">(
     "builder"
   );
@@ -683,15 +767,16 @@ export function QuizStudioTabs({
       setAttempts(json.data);
       setHasLoadedHistory(true);
     } catch (err) {
-      setHistoryError(
+      const msg =
         err instanceof Error
           ? err.message
-          : "Lỗi kết nối khi tải lịch sử làm bài."
-      );
+          : "Lỗi kết nối khi tải lịch sử làm bài.";
+      setHistoryError(msg);
+      toast.error("Không thể tải lịch sử", msg);
     } finally {
       setHistoryLoading(false);
     }
-  }, []);
+  }, [toast]);
 
   const handleTabChange = (val: string) => {
     const nextTab = val as "builder" | "history";
@@ -738,14 +823,10 @@ export function QuizStudioTabs({
                 variant="outline"
                 size="sm"
                 onClick={() => void loadHistory()}
-                disabled={historyLoading}
+                loading={historyLoading}
+                loadingText="Đang tải..."
               >
-                <RefreshCw
-                  className={cn(
-                    "h-3.5 w-3.5",
-                    historyLoading && "animate-spin"
-                  )}
-                />
+                <RefreshCw className="h-3.5 w-3.5" />
                 <span>Làm mới</span>
               </Button>
             </div>
@@ -1044,7 +1125,13 @@ export function QuizBankBrowser({ subjects, items }: QuizBankBrowserProps) {
                         />
                         {item.subjectName}
                       </span>
-                      <Badge variant="outline">{item.topicTag}</Badge>
+                      <Badge
+                        variant="outline"
+                        title={item.topicTag}
+                        className="max-w-[260px] truncate"
+                      >
+                        {item.topicTag}
+                      </Badge>
                       <Badge
                         variant={item.isVerified ? "success" : "warning"}
                       >

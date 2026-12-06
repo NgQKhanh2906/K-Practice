@@ -133,3 +133,89 @@ export function RollingHillsDivider({
     </div>
   );
 }
+
+const FALLING_LEAVES_CONFIG = [
+  { left: "8%", top: "4%", duration: "13s", delay: "0s", fill: "#88D46B", size: 16 },
+  { left: "24%", top: "10%", duration: "16s", delay: "-4s", fill: "#A8DF76", size: 14 },
+  { left: "46%", top: "2%", duration: "15s", delay: "-7s", fill: "#63D2C6", size: 15 },
+  { left: "68%", top: "8%", duration: "14s", delay: "-2s", fill: "#F4CF47", size: 13 },
+  { left: "86%", top: "5%", duration: "17s", delay: "-9s", fill: "#88D46B", size: 16 },
+] as const;
+
+export function FallingLeavesOverlay({ className }: { className?: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none absolute inset-0 overflow-hidden",
+        className
+      )}
+    >
+      {FALLING_LEAVES_CONFIG.map((leaf, idx) => (
+        <svg
+          key={idx}
+          width={leaf.size}
+          height={leaf.size}
+          viewBox="0 0 24 24"
+          fill="none"
+          style={
+            {
+              left: leaf.left,
+              top: leaf.top,
+              "--leaf-duration": leaf.duration,
+              "--leaf-delay": leaf.delay,
+            } as React.CSSProperties
+          }
+          className="animate-nature-leaf-fall absolute opacity-0"
+        >
+          <path
+            d="M4 20C4 11 10 5 20 4C19 14 13 20 4 20Z"
+            fill={leaf.fill}
+            fillOpacity="0.62"
+          />
+          <path
+            d="M5 19C9 14 13 10 18 6"
+            stroke="#FFFFFF"
+            strokeOpacity="0.55"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+          />
+        </svg>
+      ))}
+    </div>
+  );
+}
+
+export function BreezeWisps({ className }: { className?: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none absolute inset-0 overflow-hidden",
+        className
+      )}
+    >
+      <svg
+        viewBox="0 0 900 180"
+        fill="none"
+        className="animate-nature-breeze h-full w-full opacity-45"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M-40 58C140 36 280 76 470 50C620 30 760 54 940 36"
+          stroke="#FFFFFF"
+          strokeOpacity="0.48"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
+        <path
+          d="M40 112C230 94 370 132 560 106C700 88 810 108 940 94"
+          stroke="#A8DF76"
+          strokeOpacity="0.32"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+        />
+      </svg>
+    </div>
+  );
+}

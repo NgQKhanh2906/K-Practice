@@ -56,7 +56,7 @@ export function TabsList({
     <div
       role="tablist"
       className={cn(
-        "inline-flex flex-wrap items-center gap-1 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface-muted)] p-1.5 text-[var(--text-secondary)]",
+        "inline-flex flex-wrap items-center gap-1 rounded-[20px] border border-[var(--border-default)] bg-[var(--bg-surface-muted)] p-1.5 text-[var(--text-secondary)] sm:rounded-full",
         className
       )}
       {...props}
