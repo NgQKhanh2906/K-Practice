@@ -21,43 +21,52 @@ import {
   RollingHillsDivider,
 } from "@/components/nature/nature-ambient-layer";
 import { SusunCard } from "@/components/nature/susun-card";
+import { InfoTooltip } from "@/components/ui/info-tooltip";
 
 export const dynamic = "force-dynamic";
 
 const EDITORIAL_FEATURES = [
   {
-    tabLabel: "Trắc nghiệm & CBT",
-    title: "Số hóa đề LaTeX & Interleaved CBT",
+    tabLabel: "Trắc nghiệm & Ôn tập",
+    title: "Số hóa đề thi & Phòng thi tập trung",
     description:
-      "Số hóa đề PDF và DOCX giữ nguyên công thức KaTeX, hậu kiểm đối chiếu ảnh gốc và phòng thi trộn đa chương toàn màn hình.",
-    highlight: "Phím tắt 1-4 và khóa thẻ yếu bằng cổng Feynman",
+      "Chuyển đề PDF và Word thành bài trắc nghiệm giữ nguyên công thức toán học, kèm phòng thi toàn màn hình trộn kiến thức nhiều chương.",
+    highlight: "Hỗ trợ phím tắt 1-4 và yêu cầu giải thích lại các câu hay sai",
+    techInfo:
+      "Bảo toàn công thức bằng KaTeX, tráo thứ tự phương án theo Interleaved CBT và kích hoạt Cổng tự giải thích Feynman khi lặp lỗi.",
     href: "/register",
     icon: FileQuestion,
   },
   {
-    tabLabel: "Tự luận RAG",
-    title: "Chấm Analytic Checklist Tiếng Việt",
+    tabLabel: "Tự luận có dẫn chứng",
+    title: "Chấm tự luận đối chiếu giáo trình",
     description:
-      "Tìm kiếm ngữ nghĩa Hybrid Search trên MySQL 8.0, chấm 3 mức độ và trích dẫn trực tiếp số trang giáo trình gốc.",
-    highlight: "Đánh dấu Đạt đầy đủ, Đạt một phần hoặc Thiếu",
+      "Hệ thống tìm đoạn kiến thức liên quan trong giáo trình của bạn, chấm theo thang 3 mức độ và dẫn thẳng tới số trang gốc.",
+    highlight: "Phân loại rõ ý Đạt đầy đủ, Đạt một phần hoặc Còn thiếu",
+    techInfo:
+      "Kết hợp tìm kiếm từ khóa và vector (Hybrid Search RRF) trên MySQL 8.0 cùng bước kiểm chứng trích dẫn chống suy diễn.",
     href: "/register",
     icon: BookOpen,
   },
   {
-    tabLabel: "SQL Lab MySQL",
-    title: "Sandbox DBLab PTIT & Đối chiếu Diff",
+    tabLabel: "Thực hành SQL",
+    title: "Phòng thực hành SQL & So sánh kết quả",
     description:
-      "Thực thi cô lập DQL, DML và DDL trên MySQL 8.0 với đối chiếu Diff từng ô, khối Parsons kéo thả và gợi ý Socratic 3 nấc.",
-    highlight: "10 nhóm Taxonomy SQL và kiểm tra ràng buộc DDL",
+      "Chạy câu lệnh truy vấn trong môi trường tách biệt an toàn, đối chiếu bảng kết quả từng ô và nhận gợi ý từng bước khi vướng.",
+    highlight: "Chia theo 10 nhóm kỹ năng SQL và kiểm tra cả cấu trúc bảng",
+    techInfo:
+      "Sandbox cô lập DQL, DML, DDL trên MySQL 8.0, đối chiếu Diff từng dòng/cột, ghép khối Parsons và gia sư Socratic 3 nấc.",
     href: "/register",
     icon: Database,
   },
   {
-    tabLabel: "Lịch FSRS & Anki",
-    title: "Phân bổ Pomodoro & Xuất bộ thẻ .apkg",
+    tabLabel: "Lịch ôn & Anki",
+    title: "Phân bổ giờ học & Xuất thẻ Anki",
     description:
-      "Phân bổ quỹ phút theo thuật toán Largest Remainder, cảnh báo quá tải học tập và đóng gói bộ thẻ .apkg ngay trên trình duyệt.",
-    highlight: "Sao lưu phục hồi JSON an toàn theo từng tài khoản",
+      "Tự động chia thời lượng ôn tập theo ngày thi, cảnh báo khi bài tồn đọng quá tải và đóng gói bộ thẻ ôn ngoại tuyến.",
+    highlight: "Sao lưu, phục hồi dữ liệu an toàn theo từng tài khoản",
+    techInfo:
+      "Lập lịch ghi nhớ bằng thuật toán FSRS, chia phiên Pomodoro 25 phút theo Largest Remainder và đóng gói .apkg ngay trên trình duyệt bằng SQLite WASM.",
     href: "/login",
     icon: CalendarClock,
   },
@@ -174,8 +183,9 @@ export default async function HomePage({
                 Ôn thi đại học CNTT và thực hành SQL tập trung
               </h1>
               <p className="mx-auto mt-3.5 max-w-2xl text-[15px] leading-6 font-medium text-[var(--text-secondary)] sm:text-base">
-                Hợp nhất số hóa đề LaTeX, tự luận RAG Tiếng Việt, SQL Lab chuẩn
-                DBLab PTIT và lịch ôn tập FSRS trong một studio sáng gọn.
+                Hợp nhất số hóa đề thi, luyện tự luận trích dẫn giáo trình, thực
+                hành SQL và lịch ôn tập thông minh theo ngày thi trong một không
+                gian sáng gọn.
               </p>
 
               <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -254,9 +264,15 @@ export default async function HomePage({
                         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--bg-surface-muted)] text-[var(--brand-primary)]">
                           <Icon className="h-5 w-5" aria-hidden="true" />
                         </span>
-                        <h3 className="text-base font-bold leading-6 text-[var(--text-primary)]">
-                          {feature.title}
-                        </h3>
+                        <div className="flex flex-1 items-center gap-1.5">
+                          <h3 className="text-base font-bold leading-6 text-[var(--text-primary)]">
+                            {feature.title}
+                          </h3>
+                          <InfoTooltip
+                            title="Chi tiết kỹ thuật"
+                            content={feature.techInfo}
+                          />
+                        </div>
                       </div>
 
                       <p className="text-sm leading-6 text-[var(--text-secondary)]">

@@ -73,20 +73,7 @@ export function NavigationProvider({
   const navigate = React.useCallback(
     (href: string) => {
       beginNavigation(href);
-      const prefersReducedMotion =
-        typeof window !== "undefined" &&
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const docWithVt = document as Document & {
-        startViewTransition?: (cb: () => void) => void;
-      };
-
-      if (!prefersReducedMotion && typeof docWithVt.startViewTransition === "function") {
-        docWithVt.startViewTransition(() => {
-          router.push(href);
-        });
-      } else {
-        router.push(href);
-      }
+      router.push(href);
     },
     [beginNavigation, router]
   );

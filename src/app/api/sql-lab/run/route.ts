@@ -50,6 +50,7 @@ export async function POST(request: NextRequest) {
       querySql: parsed.user_sql,
       gradingMode: "run",
       timeoutMs: 3000,
+      deferCleanup: true,
     });
 
     return ok({

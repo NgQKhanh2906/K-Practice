@@ -26,12 +26,11 @@ interface SqlLabDetailPageProps {
 export default async function SqlLabDetailPage({
   params,
 }: SqlLabDetailPageProps) {
-  const session = await getServerSession();
+  const [session, { id }] = await Promise.all([getServerSession(), params]);
   if (!session) {
     redirect("/login");
   }
 
-  const { id } = await params;
   const userId = session.user.id;
   await ensureUserFsrsCards(userId);
 

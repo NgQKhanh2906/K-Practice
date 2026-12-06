@@ -12,11 +12,9 @@ import {
   Play,
   Puzzle,
   Send,
-  Sparkles,
   Type,
 } from "lucide-react";
 import { KatexRenderer } from "@/components/shared/katex-renderer";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -100,7 +98,6 @@ export function SqlLabWorkspace({
 
   const [running, setRunning] = React.useState(false);
   const [judging, setJudging] = React.useState(false);
-  const [coldStartBanner, setColdStartBanner] = React.useState(false);
 
   const [resultMode, setResultMode] = React.useState<
     "idle" | "run" | "judge" | "error"
@@ -184,10 +181,6 @@ export function SqlLabWorkspace({
     setRunning(true);
     setErrorMessage(null);
 
-    const coldTimer = window.setTimeout(() => {
-      setColdStartBanner(true);
-    }, 3000);
-
     try {
       const res = await fetch("/api/sql-lab/run", {
         method: "POST",
@@ -221,8 +214,6 @@ export function SqlLabWorkspace({
       setErrorMessage(msg);
       toast.error("Mất kết nối máy chủ", msg);
     } finally {
-      window.clearTimeout(coldTimer);
-      setColdStartBanner(false);
       setRunning(false);
     }
   };
@@ -239,10 +230,6 @@ export function SqlLabWorkspace({
 
     setJudging(true);
     setErrorMessage(null);
-
-    const coldTimer = window.setTimeout(() => {
-      setColdStartBanner(true);
-    }, 3000);
 
     try {
       const durationMs =
@@ -321,28 +308,12 @@ export function SqlLabWorkspace({
       setErrorMessage(msg);
       toast.error("Mất kết nối máy chủ", msg);
     } finally {
-      window.clearTimeout(coldTimer);
-      setColdStartBanner(false);
       setJudging(false);
     }
   };
 
   return (
     <div className="space-y-4">
-      {coldStartBanner && (
-        <Alert variant="info">
-          <div className="flex items-start gap-2.5">
-            <Sparkles className="mt-0.5 h-4 w-4 shrink-0" />
-            <div>
-              <AlertTitle>Đang đánh thức máy chủ Render Free</AlertTitle>
-              <AlertDescription className="text-xs">
-                Thao tác đầu tiên sau thời gian nghỉ thường mất 30–50 giây. Nội
-                dung SQL bạn đang nhập vẫn được giữ an toàn trong trình duyệt.
-              </AlertDescription>
-            </div>
-          </div>
-        </Alert>
-      )}
 
       {/* Workspace Top Bar */}
       <div className="flex flex-wrap items-start justify-between gap-3 rounded-[22px] border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-bento-card)] md:p-5">
@@ -404,7 +375,7 @@ export function SqlLabWorkspace({
           className="xl:hidden"
         >
           <Lightbulb className="h-4 w-4 text-[var(--status-warning)]" />
-          {mobileHintOpen ? "Ẩn Gia sư Socratic" : "Mở Gia sư Socratic"}
+          {mobileHintOpen ? "Ẩn gợi ý từng bước" : "Mở gợi ý từng bước"}
         </Button>
       </div>
 
@@ -465,7 +436,7 @@ export function SqlLabWorkspace({
             onValueChange={(v) => setActiveTab(v as SqlScaffoldingTab)}
           >
             <div className="flex flex-wrap items-center justify-between gap-2.5">
-              <TabsList className="w-full overflow-x-auto bg-[var(--bg-glass)] p-1.5 shadow-[var(--shadow-bento-float)] backdrop-blur-md sm:w-auto">
+              <TabsList className="w-full overflow-x-auto bg-[#FFFFFF]/95 p-1.5 shadow-[var(--shadow-bento-float)] sm:w-auto">
                 <TabsTrigger value="parsons" className="gap-1.5 text-xs sm:text-sm">
                   <Puzzle className="h-3.5 w-3.5" />
                   <span>SQL Parsons</span>

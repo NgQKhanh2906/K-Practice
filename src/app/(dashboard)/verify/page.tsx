@@ -4,11 +4,9 @@ import * as React from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
-  ArrowRight,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  FolderOpen,
   RefreshCw,
   UploadCloud,
 } from "lucide-react";
@@ -17,11 +15,11 @@ import {
   type VerifyStudyItem,
 } from "@/components/ingest/split-verify-panel";
 import { EmptyState } from "@/components/shared/empty-state";
-import { FeatureInDevDialog } from "@/components/shared/feature-in-dev-dialog";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { InfoTooltip } from "@/components/ui/info-tooltip";
 import { Select } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -39,11 +37,11 @@ export default function VerifyPage() {
   const [loading, setLoading] = React.useState(true);
   const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
   const [bannerNotice, setBannerNotice] = React.useState<string | null>(null);
-  const [devDialogOpen, setDevDialogOpen] = React.useState(false);
 
   const fetchQueueData = React.useCallback(async (subjectFilter: string) => {
     const params = new URLSearchParams({
       is_verified: "false",
+      scope: "personal",
       limit: "50",
       page: "1",
     });
@@ -147,35 +145,23 @@ export default function VerifyPage() {
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
-              Hàng đợi Hậu kiểm (Split-View)
+              Hàng đợi Hậu kiểm
             </h1>
+            <InfoTooltip
+              title="Kiểm tra trước khi đưa vào ôn tập"
+              content="Các câu hỏi trích xuất cần rà soát lại công thức toán học hoặc đáp án sẽ xuất hiện tại đây. Sau khi bạn bấm Duyệt, câu hỏi sẽ vào kho cá nhân và tự tạo lịch nhắc ôn."
+            />
             <Badge variant={items.length > 0 ? "warning" : "success"}>
               {items.length} câu chờ duyệt
             </Badge>
           </div>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">
-            Đối chiếu trang nguồn bên trái, sửa nhanh công thức LaTeX bên phải và bấm Duyệt để đưa vào kho ôn tập FSRS.
+            Đối chiếu nội dung gốc bên trái, chỉnh sửa nhanh bên phải và bấm Duyệt
+            để đưa vào kho ôn tập riêng của bạn.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() => setDevDialogOpen(true)}
-            className="h-10 px-4 text-xs"
-          >
-            <UploadCloud className="h-3.5 w-3.5" />
-            <span>Hậu kiểm tài liệu cá nhân</span>
-          </Button>
-          <Link
-            href="/materials"
-            className="inline-flex h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--brand-primary)] px-4 text-xs font-semibold text-white shadow-[var(--shadow-brand-pill)] transition-[background-color,transform] duration-150 hover:bg-[var(--brand-primary-hover)] active:scale-[0.98]"
-          >
-            <FolderOpen className="h-3.5 w-3.5 shrink-0" />
-            <span>Tài liệu chung</span>
-            <ArrowRight className="h-3.5 w-3.5 shrink-0" />
-          </Link>
           <div className="w-full sm:w-56">
             <Select
               aria-label="Lọc theo môn học"
@@ -195,10 +181,9 @@ export default function VerifyPage() {
           <Button
             type="button"
             variant="outline"
-            loading={loading}
-            loadingText="Đang tải..."
+            size="sm"
             onClick={() => void loadQueue(selectedSubjectId)}
-            className="h-10 px-4 text-xs"
+            disabled={loading}
           >
             <RefreshCw className="h-3.5 w-3.5" />
             <span>Làm mới</span>
@@ -251,8 +236,6 @@ export default function VerifyPage() {
               type="button"
               variant="outline"
               size="sm"
-              loading={loading}
-              loadingText="Đang tải..."
               onClick={() => void loadQueue(selectedSubjectId)}
             >
               <RefreshCw className="h-3.5 w-3.5" />
@@ -263,28 +246,15 @@ export default function VerifyPage() {
       ) : !currentItem ? (
         <EmptyState
           title="Hàng đợi hậu kiểm đang trống"
-          description="Toàn bộ câu hỏi dùng chung đã được kiểm chứng sẵn sàng để học ngay. Tính năng hậu kiểm tài liệu cá nhân hiện đang trong quá trình phát triển."
+          description="Tất cả câu hỏi cá nhân của bạn đã được duyệt vào kho ôn tập. Bạn có thể tải thêm tài liệu mới hoặc bắt đầu làm bài ngay."
           icon={<CheckCircle2 className="h-6 w-6 text-[var(--status-success)]" />}
           illustrationSrc="/images/nature/empty-verify-sprout.png"
           illustrationAlt="Linh vật chồi non soi giọt sương bên bờ suối xanh"
-          actionLabel="Hậu kiểm tài liệu cá nhân"
-          onAction={() => setDevDialogOpen(true)}
+          actionLabel="Nạp thêm tài liệu"
+          actionHref="/ingest"
         />
       ) : (
-        <div
-          className="space-y-4"
-          onClickCapture={(e) => {
-            const target = e.target as HTMLElement | null;
-            if (target?.closest("button[type='submit'], button")) {
-              const btnText = target.closest("button")?.textContent ?? "";
-              if (/duyệt|lưu|xóa/i.test(btnText)) {
-                e.preventDefault();
-                e.stopPropagation();
-                setDevDialogOpen(true);
-              }
-            }
-          }}
-        >
+        <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-[22px] border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-3 shadow-[var(--shadow-bento-card)]">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-medium text-[var(--text-secondary)]">
@@ -353,7 +323,7 @@ export default function VerifyPage() {
             onApproved={(id) =>
               removeItemFromQueue(
                 id,
-                "Đã duyệt câu hỏi vào kho và khởi tạo thẻ FSRS mới."
+                "Đã duyệt câu hỏi vào kho ôn tập cá nhân."
               )
             }
             onUpdated={(updated) => {
@@ -368,12 +338,6 @@ export default function VerifyPage() {
           />
         </div>
       )}
-
-      <FeatureInDevDialog
-        open={devDialogOpen}
-        onOpenChange={setDevDialogOpen}
-        featureName="Hậu kiểm tài liệu cá nhân"
-      />
     </div>
   );
 }

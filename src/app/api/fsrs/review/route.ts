@@ -123,7 +123,8 @@ export async function POST(request: NextRequest) {
         userId,
         found.subjectId,
         effectiveSubject.examDate,
-        now
+        now,
+        effectiveSubject
       );
     });
 

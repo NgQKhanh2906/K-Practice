@@ -7,6 +7,7 @@ import { requireSession } from "@/lib/auth/session";
 import {
   ensureUserFsrsCards,
   visibleStudyItemsWhere,
+  visibleSubjectsWhere,
 } from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
 import {
@@ -65,10 +66,13 @@ export async function GET(request: Request) {
     await ensureUserFsrsCards(session.user.id);
 
     const subjectId = searchParams.get("subject_id")?.trim() || null;
+    const topicTagParam = searchParams.get("topic_tag")?.trim() || null;
     const itemTypeParam = searchParams.get("item_type")?.trim() || null;
     const taxonomyParam = searchParams.get("taxonomy_tag")?.trim() || null;
     const isVerifiedParam = searchParams.get("is_verified")?.trim() || null;
     const fsrsStateParam = searchParams.get("fsrs_state")?.trim() || null;
+    const queryParam = searchParams.get("q")?.trim() || null;
+    const scopeParam = searchParams.get("scope")?.trim() || "all";
 
     const page = Math.max(1, Number(searchParams.get("page") ?? 1) || 1);
     const limit = Math.min(
@@ -77,10 +81,19 @@ export async function GET(request: Request) {
     );
     const offset = (page - 1) * limit;
 
-    const conditions = [visibleStudyItemsWhere(session.user.id)];
+    const conditions =
+      scopeParam === "personal"
+        ? [
+            eq(studyItems.userId, session.user.id),
+            eq(studyItems.isSystem, false),
+          ]
+        : [visibleStudyItemsWhere(session.user.id)];
 
     if (subjectId) {
       conditions.push(eq(studyItems.subjectId, subjectId));
+    }
+    if (topicTagParam) {
+      conditions.push(eq(studyItems.topicTag, topicTagParam));
     }
     if (itemTypeParam) {
       conditions.push(eq(studyItems.itemType, itemTypeSchema.parse(itemTypeParam)));
@@ -97,6 +110,12 @@ export async function GET(request: Request) {
     }
     if (fsrsStateParam) {
       conditions.push(eq(fsrsCards.state, fsrsStateSchema.parse(fsrsStateParam)));
+    }
+    if (queryParam) {
+      const likePattern = `%${queryParam.replace(/[%_\\]/g, (m) => `\\${m}`).toLowerCase()}%`;
+      conditions.push(
+        sql`(LOWER(${studyItems.topicTag}) LIKE ${likePattern} OR LOWER(COALESCE(JSON_UNQUOTE(JSON_EXTRACT(${studyItems.contentJson}, '$.question_markdown')), JSON_UNQUOTE(JSON_EXTRACT(${studyItems.contentJson}, '$.prompt_markdown')), JSON_UNQUOTE(JSON_EXTRACT(${studyItems.contentJson}, '$.title')), '')) LIKE ${likePattern})`
+      );
     }
 
     const whereClause = and(...conditions);
@@ -123,7 +142,7 @@ export async function GET(request: Request) {
           documentTitle: documents.title,
           documentSourceType: documents.sourceType,
           documentStorageKey: documents.storageKey,
-          documentRawMarkdown: documents.rawMarkdown,
+          documentRawMarkdown: sql<string | null>`CASE WHEN ${studyItems.isVerified} = 0 THEN ${documents.rawMarkdown} ELSE NULL END`,
           itemType: studyItems.itemType,
           topicTag: studyItems.topicTag,
           taxonomyTag: studyItems.taxonomyTag,
@@ -156,8 +175,17 @@ export async function GET(request: Request) {
 
     const total = Number(countRows[0]?.total ?? 0);
 
-    // Preload image data URLs only for unverified/image items when needed
-    const imagePreviewCache = new Map<string, string | null>();
+    // Preload image data URLs only for unverified/image items when needed, deduplicated by Promise
+    const imagePreviewCache = new Map<string, Promise<string | null>>();
+    const getImagePreview = (storageKey: string): Promise<string | null> => {
+      let cached = imagePreviewCache.get(storageKey);
+      if (!cached) {
+        cached = readStoredImageDataUrl(storageKey);
+        imagePreviewCache.set(storageKey, cached);
+      }
+      return cached;
+    };
+
     const serialized = await Promise.all(
       rows.map(async (row) => {
         let sourceImagePreviewUrl: string | null = null;
@@ -166,14 +194,7 @@ export async function GET(request: Request) {
           row.documentStorageKey &&
           !row.isVerified
         ) {
-          if (!imagePreviewCache.has(row.documentStorageKey)) {
-            imagePreviewCache.set(
-              row.documentStorageKey,
-              await readStoredImageDataUrl(row.documentStorageKey)
-            );
-          }
-          sourceImagePreviewUrl =
-            imagePreviewCache.get(row.documentStorageKey) ?? null;
+          sourceImagePreviewUrl = await getImagePreview(row.documentStorageKey);
         }
 
         return {
@@ -228,7 +249,7 @@ export async function POST(request: Request) {
       .where(
         and(
           eq(subjects.id, parsed.subject_id),
-          eq(subjects.userId, session.user.id)
+          visibleSubjectsWhere(session.user.id)
         )
       )
       .limit(1);
@@ -270,6 +291,7 @@ export async function POST(request: Request) {
     await appDb.insert(studyItems).values({
       id,
       userId: session.user.id,
+      isSystem: false,
       subjectId: parsed.subject_id,
       documentId: null,
       itemType: parsed.item_type,

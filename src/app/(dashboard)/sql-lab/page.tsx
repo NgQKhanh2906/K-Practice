@@ -11,7 +11,6 @@ import {
   Filter,
   RefreshCw,
   Search,
-  Sparkles,
   UploadCloud,
 } from "lucide-react";
 import { EmptyState } from "@/components/shared/empty-state";
@@ -20,6 +19,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { InfoTooltip } from "@/components/ui/info-tooltip";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { Select } from "@/components/ui/select";
@@ -86,7 +86,6 @@ export default function SqlLabListPage() {
   const [subjects, setSubjects] = React.useState<SubjectOption[]>([]);
   const [loading, setLoading] = React.useState(true);
   const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
-  const [coldStartBanner, setColdStartBanner] = React.useState(false);
 
   // Filters
   const [selectedTaxonomy, setSelectedTaxonomy] = React.useState<
@@ -144,10 +143,6 @@ export default function SqlLabListPage() {
     setLoading(true);
     setErrorMsg(null);
 
-    const coldTimer = window.setTimeout(() => {
-      setColdStartBanner(true);
-    }, 3000);
-
     try {
       const payload = await fetchSqlLabPayload();
       applyLoadedPayload(payload);
@@ -158,17 +153,12 @@ export default function SqlLabListPage() {
           : "Lỗi kết nối máy chủ khi tải danh sách SQL Lab."
       );
     } finally {
-      window.clearTimeout(coldTimer);
-      setColdStartBanner(false);
       setLoading(false);
     }
   }, [applyLoadedPayload, fetchSqlLabPayload]);
 
   React.useEffect(() => {
     let active = true;
-    const coldTimer = window.setTimeout(() => {
-      if (active) setColdStartBanner(true);
-    }, 3000);
 
     const urlTax = new URLSearchParams(window.location.search).get(
       "taxonomy"
@@ -192,16 +182,13 @@ export default function SqlLabListPage() {
         );
       })
       .finally(() => {
-        window.clearTimeout(coldTimer);
         if (active) {
-          setColdStartBanner(false);
           setLoading(false);
         }
       });
 
     return () => {
       active = false;
-      window.clearTimeout(coldTimer);
     };
   }, [applyLoadedPayload, fetchSqlLabPayload]);
 
@@ -285,29 +272,21 @@ export default function SqlLabListPage() {
 
   return (
     <div className="space-y-6">
-      {coldStartBanner && (
-        <Alert variant="info">
-          <div className="flex items-start gap-2.5">
-            <Sparkles className="mt-0.5 h-4 w-4 shrink-0" />
-            <div>
-              <AlertTitle>Đang đánh thức máy chủ Render Free</AlertTitle>
-              <AlertDescription className="text-xs">
-                Quá trình tải đầu tiên sau thời gian nghỉ có thể mất 30–50 giây.
-              </AlertDescription>
-            </div>
-          </div>
-        </Alert>
-      )}
-
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
-            Phòng Lab Thực hành SQL (MySQL 8.0)
-          </h1>
+          <div className="flex items-center gap-2">
+            <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+              Phòng Lab Thực hành SQL
+            </h1>
+            <InfoTooltip
+              title="Chuẩn đánh giá DQL / DML / DDL"
+              content="Luyện tập truy vấn DQL, thao tác dữ liệu DML và thiết kế bảng DDL trên MySQL 8.0 tách biệt theo 10 nhóm kỹ thuật db-pshit & DBLab PTIT."
+            />
+          </div>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">
-            Luyện tập truy vấn DQL, thao tác DML và thiết kế DDL theo chuẩn 10
-            nhóm kỹ thuật db-pshit &amp; DBLab PTIT.
+            Thực hành viết câu lệnh SQL, chạy thử trực tiếp và đối chiếu kết quả
+            theo 10 nhóm kỹ năng.
           </p>
         </div>
 
@@ -450,7 +429,11 @@ export default function SqlLabListPage() {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <CardTitle className="flex items-center gap-2 text-sm">
                       <Filter className="h-4 w-4 text-[var(--brand-primary)]" />
-                      Ma trận 10 nhóm Taxonomy SQL (db-pshit) &amp; Bộ lọc
+                      <span>Bộ lọc theo 10 nhóm kỹ năng SQL</span>
+                      <InfoTooltip
+                        title="Ma trận 10 nhóm kỹ thuật SQL"
+                        content="Phân loại bài tập theo 10 nhóm kỹ năng từ truy vấn cơ bản, nhóm/lọc tổng hợp, phép chia quan hệ, ghép bảng phức tạp đến thao tác dữ liệu (db-pshit)."
+                      />
                     </CardTitle>
                     <button
                       type="button"
@@ -682,6 +665,7 @@ export default function SqlLabListPage() {
 
                             <Link
                               href={`/sql-lab/${item.id}`}
+                              prefetch={false}
                               className="inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--brand-primary)] px-4 text-xs font-medium text-white shadow-sm transition-[background-color,transform] duration-150 hover:bg-[var(--brand-primary-hover)] active:scale-[0.98]"
                             >
                               <span>Mở phòng Lab</span>

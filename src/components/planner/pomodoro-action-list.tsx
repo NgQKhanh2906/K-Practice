@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { useRouter } from "next/navigation";
 import {
   Check,
   Loader2,
@@ -171,13 +170,177 @@ function findFirstPendingTarget(
   };
 }
 
+interface PomodoroClockSectionProps {
+  activeTarget: ActiveTimerTarget | null;
+  customMinutes: number | null;
+  isRunning: boolean;
+  isMuted: boolean;
+  activeBlockDone: boolean;
+  isActivePending: boolean;
+  onToggleRun: () => void;
+  onReset: () => void;
+  onToggleBlockDone: () => void;
+  onTimerComplete: () => void;
+}
+
+const PomodoroClockSection = React.memo(function PomodoroClockSection({
+  activeTarget,
+  customMinutes,
+  isRunning,
+  isMuted,
+  activeBlockDone,
+  isActivePending,
+  onToggleRun,
+  onReset,
+  onToggleBlockDone,
+  onTimerComplete,
+}: PomodoroClockSectionProps) {
+  const targetMinutes = customMinutes ?? activeTarget?.minutes ?? 25;
+  const activeDurationSeconds = targetMinutes * 60;
+  const [secondsLeft, setSecondsLeft] = React.useState(activeDurationSeconds);
+  const onCompleteRef = React.useRef(onTimerComplete);
+  const isMutedRef = React.useRef(isMuted);
+
+  React.useEffect(() => {
+    onCompleteRef.current = onTimerComplete;
+  }, [onTimerComplete]);
+
+  React.useEffect(() => {
+    isMutedRef.current = isMuted;
+  }, [isMuted]);
+
+  React.useEffect(() => {
+    if (!isRunning) return;
+    const intervalId = window.setInterval(() => {
+      setSecondsLeft((prev) => {
+        if (prev <= 1) {
+          window.clearInterval(intervalId);
+          if (!isMutedRef.current) {
+            playTwoNoteChime();
+          }
+          queueMicrotask(() => onCompleteRef.current());
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(intervalId);
+  }, [isRunning]);
+
+  const elapsedPct =
+    activeDurationSeconds > 0
+      ? Math.min(
+          100,
+          Math.max(
+            0,
+            ((activeDurationSeconds - secondsLeft) / activeDurationSeconds) * 100
+          )
+        )
+      : 0;
+
+  return (
+    <>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0 flex-1 space-y-1.5">
+          <div className="flex flex-wrap items-center gap-2">
+            {activeTarget ? (
+              <>
+                <span
+                  className="h-2.5 w-2.5 shrink-0 rounded-full"
+                  style={{ backgroundColor: activeTarget.color }}
+                />
+                <span className="truncate text-xs font-semibold text-[var(--text-primary)]">
+                  {activeTarget.subjectName}: {activeTarget.label}
+                </span>
+              </>
+            ) : (
+              <span className="text-xs font-semibold text-[var(--text-primary)]">
+                Chế độ tập trung tự do
+              </span>
+            )}
+          </div>
+
+          <p className="font-mono text-4xl font-bold tracking-tight text-[var(--text-primary)] tabular-nums sm:text-5xl">
+            {formatSecondsMmSs(secondsLeft)}
+          </p>
+
+          {activeTarget && (
+            <p className="truncate text-xs text-[var(--text-secondary)]">
+              {activeTarget.focusTask}
+            </p>
+          )}
+        </div>
+
+        {/* Center circular transport controls */}
+        <div className="flex shrink-0 items-center gap-2.5 self-start sm:self-center">
+          <button
+            type="button"
+            onClick={onReset}
+            aria-label="Đặt lại đồng hồ Pomodoro"
+            title="Đặt lại"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--bg-surface)] text-[var(--text-secondary)] shadow-[var(--shadow-bento-card)] transition-[background-color,color,transform] duration-150 hover:text-[var(--text-primary)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]"
+          >
+            <RotateCcw className="h-4 w-4" />
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleRun}
+            aria-label={isRunning ? "Tạm dừng đồng hồ" : "Bắt đầu đồng hồ"}
+            className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[var(--brand-primary)] text-white shadow-[var(--shadow-brand-pill)] transition-[background-color,transform] duration-150 hover:bg-[var(--brand-primary-hover)] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] focus-visible:ring-offset-2"
+          >
+            {isRunning ? (
+              <Pause className="h-5 w-5" />
+            ) : (
+              <Play className="ml-0.5 h-5 w-5" />
+            )}
+          </button>
+
+          {activeTarget && (
+            <button
+              type="button"
+              disabled={isActivePending}
+              aria-busy={isActivePending ? "true" : undefined}
+              onClick={onToggleBlockDone}
+              aria-label={
+                activeBlockDone
+                  ? "Bỏ đánh dấu hoàn thành phiên đang chọn"
+                  : "Đánh dấu hoàn thành phiên đang chọn"
+              }
+              title={activeBlockDone ? "Đã hoàn thành" : "Đánh dấu hoàn thành"}
+              className={cn(
+                "inline-flex h-10 w-10 items-center justify-center rounded-full shadow-[var(--shadow-bento-card)] transition-[background-color,color,transform] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] disabled:cursor-wait disabled:opacity-70",
+                activeBlockDone
+                  ? "bg-[var(--status-success)] text-white"
+                  : "bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)] hover:text-[var(--brand-primary)]"
+              )}
+            >
+              {isActivePending ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Check className="h-4 w-4" />
+              )}
+            </button>
+          )}
+        </div>
+      </div>
+
+      <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-surface)]">
+        <div
+          className="h-full rounded-full bg-[var(--brand-primary)] transition-[width] duration-300"
+          style={{ width: `${elapsedPct}%` }}
+        />
+      </div>
+    </>
+  );
+});
+
 export function PomodoroActionList({
   allocations,
   dailyBudgetMins,
   totalCompletedMins,
   onCompletedMinsChange,
 }: PomodoroActionListProps) {
-  const router = useRouter();
   const { toast } = useToast();
   const [optimisticDone, setOptimisticDone] = React.useState<
     Record<string, boolean>
@@ -214,11 +377,8 @@ export function PomodoroActionList({
     () => findFirstPendingTarget(allocations)
   );
   const [customMinutes, setCustomMinutes] = React.useState<number | null>(null);
-  const [secondsLeft, setSecondsLeft] = React.useState<number>(() => {
-    const initial = findFirstPendingTarget(allocations);
-    return (initial?.minutes ?? 25) * 60;
-  });
   const [isRunning, setIsRunning] = React.useState(false);
+  const [resetToken, setResetToken] = React.useState(0);
 
   const toggleMute = () => {
     if (typeof window === "undefined") {
@@ -263,7 +423,6 @@ export function PomodoroActionList({
         toast.success(
           nextDone ? "Đã hoàn thành phiên Pomodoro" : "Đã mở lại phiên Pomodoro"
         );
-        router.refresh();
       } catch {
         setOptimisticDone((prev) => {
           const copy = { ...prev };
@@ -277,36 +436,19 @@ export function PomodoroActionList({
         setPendingKey(null);
       }
     },
-    [router, toast]
+    [toast]
   );
 
-  React.useEffect(() => {
-    if (!isRunning) {
-      return;
+  const handleTimerComplete = React.useCallback(() => {
+    setIsRunning(false);
+    if (activeTarget) {
+      void toggleBlockDone(
+        activeTarget.subjectId,
+        activeTarget.blockIndex,
+        true
+      );
     }
-    const intervalId = window.setInterval(() => {
-      setSecondsLeft((prev) => {
-        if (prev <= 1) {
-          window.clearInterval(intervalId);
-          setIsRunning(false);
-          if (!isMuted) {
-            playTwoNoteChime();
-          }
-          if (activeTarget) {
-            void toggleBlockDone(
-              activeTarget.subjectId,
-              activeTarget.blockIndex,
-              true
-            );
-          }
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-
-    return () => window.clearInterval(intervalId);
-  }, [isRunning, isMuted, activeTarget, toggleBlockDone]);
+  }, [activeTarget, toggleBlockDone]);
 
   const handleSelectBlockForTimer = (
     alloc: SubjectPomodoroAllocation,
@@ -324,20 +466,23 @@ export function PomodoroActionList({
       focusTask: block.focus_task,
       minutes: block.minutes,
     });
-    setSecondsLeft(block.minutes * 60);
+    setResetToken((n) => n + 1);
   };
 
   const handleSelectPresetMinutes = (mins: number) => {
     setIsRunning(false);
     setCustomMinutes(mins);
-    setSecondsLeft(mins * 60);
+    setResetToken((n) => n + 1);
   };
 
-  const handleResetTimer = () => {
+  const handleResetTimer = React.useCallback(() => {
     setIsRunning(false);
-    const resetMins = customMinutes ?? activeTarget?.minutes ?? 25;
-    setSecondsLeft(resetMins * 60);
-  };
+    setResetToken((n) => n + 1);
+  }, []);
+
+  const handleToggleRun = React.useCallback(() => {
+    setIsRunning((prev) => !prev);
+  }, []);
 
   const computedCompleted = items.reduce(
     (sum, a) => sum + a.completed_mins,
@@ -351,19 +496,6 @@ export function PomodoroActionList({
   React.useEffect(() => {
     onCompletedMinsChange?.(displayCompleted);
   }, [displayCompleted, onCompletedMinsChange]);
-
-  const activeDurationSeconds =
-    (customMinutes ?? activeTarget?.minutes ?? 25) * 60;
-  const elapsedPct =
-    activeDurationSeconds > 0
-      ? Math.min(
-          100,
-          Math.max(
-            0,
-            ((activeDurationSeconds - secondsLeft) / activeDurationSeconds) * 100
-          )
-        )
-      : 0;
 
   const flatPillTasks = React.useMemo(() => {
     const pills: Array<{
@@ -449,112 +581,32 @@ export function PomodoroActionList({
 
       {/* Media-Controller Bento Focus Studio */}
       <div className="mt-4 rounded-[22px] bg-[var(--bg-surface-muted)] p-4 md:p-5">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="min-w-0 flex-1 space-y-1.5">
-            <div className="flex flex-wrap items-center gap-2">
-              {activeTarget ? (
-                <>
-                  <span
-                    className="h-2.5 w-2.5 shrink-0 rounded-full"
-                    style={{ backgroundColor: activeTarget.color }}
-                  />
-                  <span className="truncate text-xs font-semibold text-[var(--text-primary)]">
-                    {activeTarget.subjectName}: {activeTarget.label}
-                  </span>
-                </>
-              ) : (
-                <span className="text-xs font-semibold text-[var(--text-primary)]">
-                  Chế độ tập trung tự do
-                </span>
-              )}
-            </div>
-
-            <p className="font-mono text-4xl font-bold tracking-tight text-[var(--text-primary)] tabular-nums sm:text-5xl">
-              {formatSecondsMmSs(secondsLeft)}
-            </p>
-
-            {activeTarget && (
-              <p className="truncate text-xs text-[var(--text-secondary)]">
-                {activeTarget.focusTask}
-              </p>
-            )}
-          </div>
-
-          {/* Center circular transport controls */}
-          <div className="flex shrink-0 items-center gap-2.5 self-start sm:self-center">
-            <button
-              type="button"
-              onClick={handleResetTimer}
-              aria-label="Đặt lại đồng hồ Pomodoro"
-              title="Đặt lại"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--bg-surface)] text-[var(--text-secondary)] shadow-[var(--shadow-bento-card)] transition-[background-color,color,transform] duration-150 hover:text-[var(--text-primary)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]"
-            >
-              <RotateCcw className="h-4 w-4" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setIsRunning((prev) => !prev)}
-              aria-label={isRunning ? "Tạm dừng đồng hồ" : "Bắt đầu đồng hồ"}
-              className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[var(--brand-primary)] text-white shadow-[var(--shadow-brand-pill)] transition-[background-color,transform] duration-150 hover:bg-[var(--brand-primary-hover)] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] focus-visible:ring-offset-2"
-            >
-              {isRunning ? (
-                <Pause className="h-5 w-5" />
-              ) : (
-                <Play className="ml-0.5 h-5 w-5" />
-              )}
-            </button>
-
-            {activeTarget && (() => {
-              const activeKey = `${activeTarget.subjectId}:${activeTarget.blockIndex}`;
-              const isActivePending = pendingKey === activeKey;
-              return (
-                <button
-                  type="button"
-                  disabled={isActivePending}
-                  aria-busy={isActivePending ? "true" : undefined}
-                  onClick={() =>
-                    void toggleBlockDone(
-                      activeTarget.subjectId,
-                      activeTarget.blockIndex,
-                      !activeBlockDone
-                    )
-                  }
-                  aria-label={
-                    activeBlockDone
-                      ? "Bỏ đánh dấu hoàn thành phiên đang chọn"
-                      : "Đánh dấu hoàn thành phiên đang chọn"
-                  }
-                  title={
-                    activeBlockDone ? "Đã hoàn thành" : "Đánh dấu hoàn thành"
-                  }
-                  className={cn(
-                    "inline-flex h-10 w-10 items-center justify-center rounded-full shadow-[var(--shadow-bento-card)] transition-[background-color,color,transform] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] disabled:cursor-wait disabled:opacity-70",
-                    activeBlockDone
-                      ? "bg-[var(--status-success)] text-white"
-                      : "bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)] hover:text-[var(--brand-primary)]"
-                  )}
-                >
-                  {isActivePending ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                  ) : (
-                    <Check className="h-4 w-4" />
-                  )}
-                </button>
+        <PomodoroClockSection
+          key={`${activeTarget?.subjectId ?? "free"}:${activeTarget?.blockIndex ?? 0}:${customMinutes ?? activeTarget?.minutes ?? 25}:${resetToken}`}
+          activeTarget={activeTarget}
+          customMinutes={customMinutes}
+          isRunning={isRunning}
+          isMuted={isMuted}
+          activeBlockDone={activeBlockDone}
+          isActivePending={
+            activeTarget !== null &&
+            pendingKey === `${activeTarget.subjectId}:${activeTarget.blockIndex}`
+          }
+          onToggleRun={handleToggleRun}
+          onReset={handleResetTimer}
+          onToggleBlockDone={() => {
+            if (activeTarget) {
+              void toggleBlockDone(
+                activeTarget.subjectId,
+                activeTarget.blockIndex,
+                !activeBlockDone
               );
-            })()}
-          </div>
-        </div>
+            }
+          }}
+          onTimerComplete={handleTimerComplete}
+        />
 
-        {/* Progress track & custom duration pills */}
-        <div className="mt-4 space-y-3">
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-surface)]">
-            <div
-              className="h-full rounded-full bg-[var(--brand-primary)] transition-[width] duration-300"
-              style={{ width: `${elapsedPct}%` }}
-            />
-          </div>
-
+        <div className="mt-3 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="text-[11px] font-medium text-[var(--text-secondary)]">

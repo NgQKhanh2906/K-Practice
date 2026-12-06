@@ -13,11 +13,15 @@ import { appDb } from "@/lib/db";
 import {
   examAttempts,
   fsrsCards,
-  reviewLogs,
   studyItems,
   subjects,
   type McqContent,
 } from "@/lib/db/schema";
+import {
+  applyFeynmanUnlocksToPartialChecked,
+  findFeynmanUnlockedCardIds,
+} from "@/lib/quiz/attempt-loader";
+import { resolveDisplayedCorrectIndex } from "@/lib/quiz/cbt-helpers";
 
 const generateQuizSchema = z.object({
   subject_id: z.string().min(1, "Vui lòng chọn môn học."),
@@ -144,12 +148,13 @@ export async function POST(request: NextRequest) {
     const rawBody: unknown = await request.json();
     const parsed = generateQuizSchema.parse(rawBody);
 
-    const subject = await getEffectiveSubjectForUser(userId, parsed.subject_id);
+    const [subject] = await Promise.all([
+      getEffectiveSubjectForUser(userId, parsed.subject_id),
+      ensureUserFsrsCards(userId),
+    ]);
     if (!subject) {
       throw new AppError("NOT_FOUND", "Không tìm thấy môn học.", 404);
     }
-
-    await ensureUserFsrsCards(userId);
 
     const requestedTopics = Array.from(
       new Set((parsed.topic_tags ?? []).map((t) => t.trim()).filter(Boolean))
@@ -441,36 +446,24 @@ export async function GET(request: NextRequest) {
       feynman_locked: boolean;
     }> | null = null;
 
+    let hydratedPartialChecked = answersPayload?.partial_checked ?? null;
+    const cardIds = itemRows
+      .map((r) => r.cardId)
+      .filter((id): id is string => Boolean(id));
+
+    const needsFeynmanHydration =
+      Boolean(attempt.completedAt && answersPayload?.items) ||
+      Boolean(!attempt.completedAt && hydratedPartialChecked);
+
+    const unlockedCardIds = needsFeynmanHydration
+      ? await findFeynmanUnlockedCardIds({
+          userId,
+          cardIds,
+          sinceDate: attempt.startedAt,
+        })
+      : new Set<string>();
+
     if (attempt.completedAt && answersPayload?.items) {
-      const cardIds = itemRows
-        .map((r) => r.cardId)
-        .filter((id): id is string => Boolean(id));
-
-      const unlockedCardIds = new Set<string>();
-      if (cardIds.length > 0) {
-        const logRows = await appDb
-          .select({
-            cardId: reviewLogs.cardId,
-            feynmanExplanation: reviewLogs.feynmanExplanation,
-            reviewedAt: reviewLogs.reviewedAt,
-          })
-          .from(reviewLogs)
-          .where(
-            and(
-              eq(reviewLogs.userId, userId),
-              inArray(reviewLogs.cardId, cardIds)
-            )
-          );
-        for (const log of logRows) {
-          if (
-            log.feynmanExplanation &&
-            log.reviewedAt.getTime() >= attempt.completedAt.getTime()
-          ) {
-            unlockedCardIds.add(log.cardId);
-          }
-        }
-      }
-
       completedResults = answersPayload.items.map((ans) => {
         const row = itemMap.get(ans.study_item_id);
         const content = row?.contentJson as McqContent | undefined;
@@ -485,7 +478,9 @@ export async function GET(request: NextRequest) {
           : false;
         const stillLocked = ans.feynman_locked && !isUnlockedByFeynman;
         const correctDisplayIdx =
-          content !== undefined ? perm.indexOf(content.correct_answer) : null;
+          content !== undefined
+            ? resolveDisplayedCorrectIndex(content.correct_answer, perm)
+            : null;
 
         return {
           study_item_id: ans.study_item_id,
@@ -496,6 +491,13 @@ export async function GET(request: NextRequest) {
           explanation: stillLocked ? null : (content?.explanation ?? null),
           feynman_locked: stillLocked,
         };
+      });
+    } else if (!attempt.completedAt && hydratedPartialChecked) {
+      hydratedPartialChecked = applyFeynmanUnlocksToPartialChecked({
+        partialChecked: hydratedPartialChecked,
+        itemMap,
+        permutations,
+        unlockedCardIds,
       });
     }
 
@@ -515,7 +517,7 @@ export async function GET(request: NextRequest) {
       total_count: attempt.totalCount,
       time_spent_sec: attempt.timeSpentSec,
       questions,
-      partial_checked: answersPayload?.partial_checked ?? null,
+      partial_checked: hydratedPartialChecked,
       results: completedResults,
     });
   } catch (error) {

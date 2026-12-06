@@ -2,11 +2,26 @@
 
 import * as React from "react";
 import katex from "katex";
-import ReactMarkdown from "react-markdown";
+import "katex/dist/katex.min.css";
+import ReactMarkdown, { type Options as ReactMarkdownOptions } from "react-markdown";
 import rehypeKatex from "rehype-katex";
 import remarkMath from "remark-math";
 import { AlertTriangle } from "lucide-react";
 import { cn } from "@/lib/utils";
+
+const REMARK_PLUGINS: NonNullable<ReactMarkdownOptions["remarkPlugins"]> = [
+  remarkMath,
+];
+const REHYPE_PLUGINS: NonNullable<ReactMarkdownOptions["rehypePlugins"]> = [
+  [rehypeKatex, { throwOnError: false, strict: false }],
+];
+
+function hasRichMarkdownOrMath(text: string): boolean {
+  return (
+    /[$\\`*_#\[\]|<>~]/.test(text) ||
+    /^\s*(?:\d+\.|[-+])\s/m.test(text)
+  );
+}
 
 export interface LatexValidationResult {
   valid: boolean;
@@ -254,23 +269,51 @@ class KatexErrorBoundary extends React.Component<
 export interface KatexRendererProps {
   content: string;
   className?: string;
+  preValidate?: boolean;
 }
 
+const CONTENT_CONTAINER_CLASS =
+  "katex-content max-w-full overflow-x-auto break-words text-[15px] leading-relaxed text-[var(--text-primary)] [&_p]:mb-2 [&_p:last-child]:mb-0 [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:bg-[var(--bg-surface-muted)] [&_pre]:p-3 [&_code]:font-mono [&_code]:text-[13px] [&_table]:w-full [&_table]:border-collapse [&_th]:border [&_th]:border-[var(--border-default)] [&_th]:bg-[var(--bg-surface-muted)] [&_th]:px-2.5 [&_th]:py-1.5 [&_td]:border [&_td]:border-[var(--border-default)] [&_td]:px-2.5 [&_td]:py-1.5";
+
 /**
- * Safely renders Markdown + inline/display KaTeX math inside a horizontal scroll container,
- * pre-validating LaTeX braces/syntax and wrapping rendering in a React ErrorBoundary.
+ * Safely renders Markdown + inline/display KaTeX math inside a horizontal scroll container.
+ * Uses plain-text fast-path when no math/markdown tokens are present, and only runs
+ * explicit pre-validation when `preValidate` is enabled (e.g. editor preview).
  */
-export function KatexRenderer({ content, className }: KatexRendererProps) {
+export const KatexRenderer = React.memo(function KatexRenderer({
+  content,
+  className,
+  preValidate = false,
+}: KatexRendererProps) {
   const safeContent = content ?? "";
+
+  const isPlainText = React.useMemo(
+    () => !preValidate && !hasRichMarkdownOrMath(safeContent),
+    [preValidate, safeContent]
+  );
+
   const validation = React.useMemo(
-    () => validateLatexSyntax(safeContent),
-    [safeContent]
+    () => (preValidate ? validateLatexSyntax(safeContent) : { valid: true, errors: [] }),
+    [preValidate, safeContent]
   );
 
   const normalizedMarkdown = React.useMemo(
-    () => normalizeLatexDelimitersForMarkdown(safeContent),
-    [safeContent]
+    () => (isPlainText ? "" : normalizeLatexDelimitersForMarkdown(safeContent)),
+    [isPlainText, safeContent]
   );
+
+  if (isPlainText) {
+    const paragraphs = safeContent.split(/\n{2,}/);
+    return (
+      <div className={cn(CONTENT_CONTAINER_CLASS, className)}>
+        {paragraphs.map((para, idx) => (
+          <p key={idx} className="whitespace-pre-wrap">
+            {para}
+          </p>
+        ))}
+      </div>
+    );
+  }
 
   if (!validation.valid) {
     return (
@@ -296,19 +339,14 @@ export function KatexRenderer({ content, className }: KatexRendererProps) {
 
   return (
     <KatexErrorBoundary fallbackContent={safeContent}>
-      <div
-        className={cn(
-          "katex-content max-w-full overflow-x-auto break-words text-[15px] leading-relaxed text-[var(--text-primary)] [&_p]:mb-2 [&_p:last-child]:mb-0 [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:bg-[var(--bg-surface-muted)] [&_pre]:p-3 [&_code]:font-mono [&_code]:text-[13px] [&_table]:w-full [&_table]:border-collapse [&_th]:border [&_th]:border-[var(--border-default)] [&_th]:bg-[var(--bg-surface-muted)] [&_th]:px-2.5 [&_th]:py-1.5 [&_td]:border [&_td]:border-[var(--border-default)] [&_td]:px-2.5 [&_td]:py-1.5",
-          className
-        )}
-      >
+      <div className={cn(CONTENT_CONTAINER_CLASS, className)}>
         <ReactMarkdown
-          remarkPlugins={[remarkMath]}
-          rehypePlugins={[[rehypeKatex, { throwOnError: false, strict: false }]]}
+          remarkPlugins={REMARK_PLUGINS}
+          rehypePlugins={REHYPE_PLUGINS}
         >
           {normalizedMarkdown}
         </ReactMarkdown>
       </div>
     </KatexErrorBoundary>
   );
-}
+});

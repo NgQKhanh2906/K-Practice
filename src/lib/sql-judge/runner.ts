@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import type { FieldPacket, PoolConnection } from "mysql2/promise";
 import { AppError } from "@/lib/api-response";
 import { sandboxPool } from "@/lib/db/sandbox-pool";
+import { runInBackground } from "@/lib/server/background-task";
 import { validateUserSql, type SqlGuardMode } from "@/lib/sql-judge/guard";
 
 export interface RunInSandboxParams {
@@ -10,6 +11,21 @@ export interface RunInSandboxParams {
   querySql: string;
   gradingMode?: SqlGuardMode;
   timeoutMs?: number;
+  deferCleanup?: boolean;
+}
+
+export interface WithSandboxSchemaOptions {
+  deferCleanup?: boolean;
+}
+
+export function combineSqlStatements(scripts: Array<string | undefined>): string {
+  const parts: string[] = [];
+  for (const script of scripts) {
+    const trimmed = script?.trim();
+    if (!trimmed) continue;
+    parts.push(trimmed.endsWith(";") ? trimmed : `${trimmed};`);
+  }
+  return parts.join("\n");
 }
 
 export interface SandboxExecutionResult {
@@ -190,11 +206,13 @@ function extractResultSet(
  * guaranteeing cleanup via `DROP DATABASE IF EXISTS` in `finally`.
  */
 export async function withSandboxSchema<T>(
-  callback: (ctx: SandboxSessionContext) => Promise<T>
+  callback: (ctx: SandboxSessionContext) => Promise<T>,
+  options?: WithSandboxSchemaOptions
 ): Promise<T> {
   const schemaName = `sbx_${crypto.randomUUID().replace(/-/g, "")}`;
   let conn: PoolConnection | null = null;
   let connDestroyed = false;
+  let appliedTimeoutMs: number | null = null;
 
   try {
     conn = await sandboxPool.getConnection();
@@ -214,11 +232,14 @@ export async function withSandboxSchema<T>(
       );
     }
 
-    try {
-      await conn.query(`SET SESSION max_execution_time = ?;`, [timeoutMs]);
-    } catch {
-      // Some MySQL-compatible engines (e.g. TiDB versions) may restrict max_execution_time;
-      // Node-side Promise race + KILL QUERY remains enforced below.
+    if (appliedTimeoutMs !== timeoutMs) {
+      try {
+        await conn.query(`SET SESSION max_execution_time = ?;`, [timeoutMs]);
+        appliedTimeoutMs = timeoutMs;
+      } catch {
+        // Some MySQL-compatible engines (e.g. TiDB versions) may restrict max_execution_time;
+        // Node-side Promise race + KILL QUERY remains enforced below.
+      }
     }
 
     const threadId = conn.threadId;
@@ -270,9 +291,8 @@ export async function withSandboxSchema<T>(
 
   try {
     await conn.query(
-      `CREATE DATABASE \`${schemaName}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`
+      `CREATE DATABASE \`${schemaName}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; USE \`${schemaName}\`;`
     );
-    await conn.query(`USE \`${schemaName}\`;`);
 
     return await callback({
       schemaName,
@@ -282,7 +302,22 @@ export async function withSandboxSchema<T>(
   } catch (error) {
     throw mapSandboxMysqlError(error);
   } finally {
-    if (connDestroyed) {
+    const scheduleBackgroundDrop = () => {
+      runInBackground(`drop-sandbox:${schemaName}`, async () => {
+        await sandboxPool.query(`DROP DATABASE IF EXISTS \`${schemaName}\`;`);
+      });
+    };
+
+    if (options?.deferCleanup) {
+      if (conn && !connDestroyed) {
+        try {
+          conn.release();
+        } catch {
+          // ignore release errors
+        }
+      }
+      scheduleBackgroundDrop();
+    } else if (connDestroyed) {
       try {
         await sandboxPool.query(`DROP DATABASE IF EXISTS \`${schemaName}\`;`);
       } catch (dropError) {
@@ -318,16 +353,19 @@ export async function runInSandbox({
   querySql,
   gradingMode = "run",
   timeoutMs = DEFAULT_TIMEOUT_MS,
+  deferCleanup = false,
 }: RunInSandboxParams): Promise<SandboxExecutionResult> {
   validateUserSql(querySql, gradingMode);
 
-  return withSandboxSchema(async ({ conn, runTimedQuery }) => {
-    if (setupDdlSql.trim()) {
-      await conn.query(setupDdlSql);
-    }
-    if (seedDmlSql.trim()) {
-      await conn.query(seedDmlSql);
-    }
-    return runTimedQuery(querySql, timeoutMs);
-  });
+  const combinedInitSql = combineSqlStatements([setupDdlSql, seedDmlSql]);
+
+  return withSandboxSchema(
+    async ({ conn, runTimedQuery }) => {
+      if (combinedInitSql) {
+        await conn.query(combinedInitSql);
+      }
+      return runTimedQuery(querySql, timeoutMs);
+    },
+    { deferCleanup }
+  );
 }

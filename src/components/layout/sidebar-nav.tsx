@@ -60,7 +60,7 @@ export const SIDEBAR_NAV_ITEMS: NavItem[] = [
     matchPrefixes: ["/quiz", "/cbt"],
   },
   {
-    label: "Tự luận RAG",
+    label: "Luyện Tự luận",
     href: "/essay",
     icon: FileText,
   },
@@ -116,6 +116,7 @@ export function SidebarNav({
           <Link
             key={item.href}
             href={item.href}
+            prefetch={false}
             onClick={onNavigate}
             title={collapsed ? item.label : undefined}
             aria-label={collapsed ? item.label : undefined}

@@ -32,6 +32,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { InfoTooltip } from "@/components/ui/info-tooltip";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
@@ -391,18 +392,24 @@ export function EssayPracticePane({
     return (
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
-            Tự luận RAG & Cổng Feynman
-          </h1>
+          <div className="flex items-center gap-2">
+            <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+              Luyện Tự luận từ tài liệu
+            </h1>
+            <InfoTooltip
+              title="Cơ chế RAG & Chấm Checklist"
+              content="Hệ thống dùng tìm kiếm ngữ nghĩa Hybrid Search (FTS + Vector RRF) để trích đoạn giáo trình gốc, chấm 3 mức độ theo bằng chứng (không suy diễn) và áp dụng Cổng Feynman + lịch FSRS cho câu sai nhiều lần."
+            />
+          </div>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">
-            Sinh đề tự luận từ giáo trình đã nạp, chấm điểm theo Analytic
-            Checklist có trích dẫn trang nguồn.
+            Sinh đề tự luận từ tài liệu đã nạp và chấm điểm theo từng ý kèm dẫn
+            chứng trang nguồn.
           </p>
         </div>
 
         <EmptyState
           title="Chưa có môn học nào"
-          description="Hãy tạo ít nhất một môn học và nạp tài liệu giáo trình để bắt đầu luyện tập tự luận RAG."
+          description="Hãy tạo ít nhất một môn học và nạp tài liệu giáo trình để bắt đầu luyện tập tự luận."
           actionLabel="Quản lý Môn học"
           actionHref="/subjects"
         />
@@ -415,12 +422,18 @@ export function EssayPracticePane({
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
-            Tự luận RAG & Cổng Feynman
-          </h1>
+          <div className="flex items-center gap-2">
+            <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+              Luyện Tự luận từ tài liệu
+            </h1>
+            <InfoTooltip
+              title="Cơ chế RAG & Chấm Checklist"
+              content="Hệ thống dùng tìm kiếm ngữ nghĩa Hybrid Search (FTS + Vector RRF) từ tài liệu đã nạp, chấm Analytic Checklist 3 mức có kiểm chứng trích dẫn và quản lý lịch ôn bằng FSRS + Cổng Feynman."
+            />
+          </div>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">
-            Chấm phân tích 3 mức có dẫn chứng bài làm và liên kết trực tiếp tới
-            đoạn giáo trình gốc.
+            Chấm phân tích 3 mức độ bám sát bài làm và liên kết trực tiếp tới
+            đoạn tài liệu gốc.
           </p>
         </div>
 
@@ -526,7 +539,7 @@ export function EssayPracticePane({
                         {isLeech && (
                           <Badge variant="warning" className="gap-1 text-[10px]">
                             <Lock className="h-2.5 w-2.5" />
-                            Feynman
+                            Hay sai
                           </Badge>
                         )}
                         <Badge
@@ -586,7 +599,7 @@ export function EssayPracticePane({
                           selectedEssay.fsrs_consecutive_again >= 2) && (
                           <Badge variant="warning" className="gap-1">
                             <Lock className="h-3 w-3" />
-                            Thẻ hay quên (Lapses: {selectedEssay.fsrs_lapses})
+                            Câu hay quên (sai {selectedEssay.fsrs_lapses} lần)
                           </Badge>
                         )}
                       </div>
@@ -751,11 +764,11 @@ export function EssayPracticePane({
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-base">
               <Sparkles className="h-5 w-5 text-[var(--brand-primary)]" />
-              Sinh đề tự luận từ giáo trình RAG
+              Sinh đề tự luận từ tài liệu
             </DialogTitle>
             <DialogDescription>
-              Hệ thống truy hồi Hybrid Search từ các đoạn tài liệu đã nạp và
-              neo chặt số trang nguồn cho từng tiêu chí chấm.
+              Hệ thống tìm các đoạn kiến thức phù hợp nhất từ tài liệu đã nạp và
+              gắn số trang gốc cho từng ý chấm điểm.
             </DialogDescription>
           </DialogHeader>
 

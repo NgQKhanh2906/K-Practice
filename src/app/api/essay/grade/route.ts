@@ -33,6 +33,7 @@ import {
 } from "@/lib/db/schema";
 import { isLeechCard } from "@/lib/fsrs/fsrs-engine";
 import {
+  buildFallbackRubricChecklist,
   computeKeywordOverlapScore,
   filterUsableGeminiKeys,
   verifyChecklistEvidence,
@@ -148,14 +149,25 @@ export async function POST(request: NextRequest) {
     }
 
     const content = item.contentJson as EssayContent;
-    const checklist = Array.isArray(content.rubric_checklist)
+    const rawChecklist = Array.isArray(content.rubric_checklist)
       ? content.rubric_checklist
       : [];
+    const firstSource = Array.isArray(item.sourceChunkIds)
+      ? item.sourceChunkIds[0]
+      : undefined;
+    const checklist =
+      rawChecklist.length > 0
+        ? rawChecklist
+        : buildFallbackRubricChecklist({
+            modelAnswerMarkdown: content.model_answer_markdown ?? "",
+            sourceChunkId: firstSource?.chunk_id,
+            sourcePage: firstSource?.page_number,
+          });
 
     if (checklist.length === 0) {
       throw new AppError(
         "VALIDATION_ERROR",
-        "Câu hỏi tự luận này chưa có thang điểm rubric_checklist.",
+        "Câu hỏi tự luận này chưa có đáp án mẫu hoặc tiêu chí chấm.",
         400
       );
     }
@@ -210,31 +222,44 @@ export async function POST(request: NextRequest) {
     let overallComment = "";
 
     if (keyChain.length > 0) {
-      const systemPrompt = buildEssayGradingSystemPrompt({
-        promptMarkdown: content.prompt_markdown,
-        modelAnswerMarkdown: content.model_answer_markdown,
-        checklist: checklist.map((c) => ({
-          id: c.id,
-          key_concept: c.key_concept,
-          point_weight: c.point_weight,
-        })),
-      });
+      try {
+        const systemPrompt = buildEssayGradingSystemPrompt({
+          promptMarkdown: content.prompt_markdown,
+          modelAnswerMarkdown: content.model_answer_markdown,
+          checklist: checklist.map((c) => ({
+            id: c.id,
+            key_concept: c.key_concept,
+            point_weight: c.point_weight,
+          })),
+        });
 
-      const aiResponse = await runWithGeminiRotation(
-        keyChain,
-        async (apiKey) => {
-          const models = getGeminiModels(apiKey);
-          return generateObject({
-            model: models.standard,
-            schema: essayGradingResponseSchema,
-            system: systemPrompt,
-            prompt: `BÀI LÀM CỦA SINH VIÊN:\n${parsed.student_answer}`,
-          });
-        }
-      );
+        const aiResponse = await runWithGeminiRotation(
+          keyChain,
+          async (apiKey) => {
+            const models = getGeminiModels(apiKey);
+            return generateObject({
+              model: models.standard,
+              schema: essayGradingResponseSchema,
+              system: systemPrompt,
+              prompt: `BÀI LÀM CỦA SINH VIÊN:\n${parsed.student_answer}`,
+            });
+          }
+        );
 
-      rawChecklistResults = aiResponse.object.checklist_results;
-      overallComment = aiResponse.object.overall_comment?.trim() ?? "";
+        rawChecklistResults = aiResponse.object.checklist_results;
+        overallComment = aiResponse.object.overall_comment?.trim() ?? "";
+      } catch (aiError) {
+        console.warn(
+          "[essay/grade] Gemini unavailable, using deterministic offline grader:",
+          aiError instanceof Error ? aiError.message : aiError
+        );
+        const offline = buildDeterministicOfflineGrading(
+          parsed.student_answer,
+          checklist
+        );
+        rawChecklistResults = offline.checklist_results;
+        overallComment = offline.overall_comment;
+      }
     } else {
       const offline = buildDeterministicOfflineGrading(
         parsed.student_answer,

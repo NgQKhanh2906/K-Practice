@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, sql } from "drizzle-orm";
 import type { NextRequest } from "next/server";
 import { z } from "zod";
 import { AppError, handleApiError, ok } from "@/lib/api-response";
@@ -387,29 +387,16 @@ export async function POST(request: NextRequest) {
           and(eq(examAttempts.id, attempt.id), eq(examAttempts.userId, userId))
         );
 
-      for (const op of fsrsOps) {
-        if (op.isNewCard) {
-          await tx.insert(fsrsCards).values({
-            id: op.cardId,
-            userId,
-            studyItemId: op.studyItemId,
-            state: op.updatedCard.state,
-            due: op.updatedCard.due,
-            stability: op.updatedCard.stability,
-            difficulty: op.updatedCard.difficulty,
-            elapsedDays: op.updatedCard.elapsedDays,
-            scheduledDays: op.updatedCard.scheduledDays,
-            reps: op.updatedCard.reps,
-            lapses: op.updatedCard.lapses,
-            consecutiveAgain: op.updatedCard.consecutiveAgain,
-            lastReview: op.updatedCard.lastReview,
-            createdAt: now,
-            updatedAt: now,
-          });
-        } else {
-          await tx
-            .update(fsrsCards)
-            .set({
+      const FSRS_UPSERT_BATCH_SIZE = 200;
+      for (let i = 0; i < fsrsOps.length; i += FSRS_UPSERT_BATCH_SIZE) {
+        const chunk = fsrsOps.slice(i, i + FSRS_UPSERT_BATCH_SIZE);
+        await tx
+          .insert(fsrsCards)
+          .values(
+            chunk.map((op) => ({
+              id: op.cardId,
+              userId,
+              studyItemId: op.studyItemId,
               state: op.updatedCard.state,
               due: op.updatedCard.due,
               stability: op.updatedCard.stability,
@@ -420,26 +407,41 @@ export async function POST(request: NextRequest) {
               lapses: op.updatedCard.lapses,
               consecutiveAgain: op.updatedCard.consecutiveAgain,
               lastReview: op.updatedCard.lastReview,
+              createdAt: now,
               updatedAt: now,
-            })
-            .where(
-              and(eq(fsrsCards.id, op.cardId), eq(fsrsCards.userId, userId))
-            );
-        }
+            }))
+          )
+          .onDuplicateKeyUpdate({
+            set: {
+              state: sql`VALUES(\`state\`)`,
+              due: sql`VALUES(\`due\`)`,
+              stability: sql`VALUES(\`stability\`)`,
+              difficulty: sql`VALUES(\`difficulty\`)`,
+              elapsedDays: sql`VALUES(\`elapsed_days\`)`,
+              scheduledDays: sql`VALUES(\`scheduled_days\`)`,
+              reps: sql`VALUES(\`reps\`)`,
+              lapses: sql`VALUES(\`lapses\`)`,
+              consecutiveAgain: sql`VALUES(\`consecutive_again\`)`,
+              lastReview: sql`VALUES(\`last_review\`)`,
+              updatedAt: sql`VALUES(\`updated_at\`)`,
+            },
+          });
 
-        await tx.insert(reviewLogs).values({
-          id: op.reviewLog.id,
-          cardId: op.reviewLog.cardId,
-          userId: op.reviewLog.userId,
-          rating: op.reviewLog.rating,
-          stateBefore: op.reviewLog.stateBefore,
-          elapsedDays: op.reviewLog.elapsedDays,
-          scheduledDays: op.reviewLog.scheduledDays,
-          durationMs: op.reviewLog.durationMs,
-          feynmanExplanation: op.reviewLog.feynmanExplanation,
-          aiFeedbackJson: op.reviewLog.aiFeedbackJson,
-          reviewedAt: op.reviewLog.reviewedAt,
-        });
+        await tx.insert(reviewLogs).values(
+          chunk.map((op) => ({
+            id: op.reviewLog.id,
+            cardId: op.reviewLog.cardId,
+            userId: op.reviewLog.userId,
+            rating: op.reviewLog.rating,
+            stateBefore: op.reviewLog.stateBefore,
+            elapsedDays: op.reviewLog.elapsedDays,
+            scheduledDays: op.reviewLog.scheduledDays,
+            durationMs: op.reviewLog.durationMs,
+            feynmanExplanation: op.reviewLog.feynmanExplanation,
+            aiFeedbackJson: op.reviewLog.aiFeedbackJson,
+            reviewedAt: op.reviewLog.reviewedAt,
+          }))
+        );
       }
 
       // Recompute subject mastery_score and target_retention
@@ -448,7 +450,8 @@ export async function POST(request: NextRequest) {
         userId,
         attempt.subjectId,
         examDate,
-        now
+        now,
+        effectiveSubject
       );
     });
 

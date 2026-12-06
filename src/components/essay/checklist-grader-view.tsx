@@ -32,6 +32,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
+import { InfoTooltip } from "@/components/ui/info-tooltip";
 
 export interface EssayChecklistResultItem {
   checklist_id: string;
@@ -241,17 +242,17 @@ export function ChecklistGraderView({
 
       if (!res.ok || !json.data) {
         const msg =
-          json.error?.message ?? "Không thể cập nhật lịch ôn tập FSRS.";
+          json.error?.message ?? "Không thể cập nhật lịch ôn tập.";
         setFsrsError(msg);
-        toast.error("Chưa lưu được đánh giá FSRS", msg);
+        toast.error("Chưa lưu được đánh giá", msg);
         return;
       }
 
       setFsrsSaved(json.data);
-      toast.success("Đã cập nhật lịch ôn tập FSRS");
+      toast.success("Đã cập nhật lịch ôn tập");
       onFsrsUpdated?.(json.data);
     } catch {
-      const msg = "Lỗi kết nối khi lưu đánh giá FSRS.";
+      const msg = "Lỗi kết nối khi lưu đánh giá.";
       setFsrsError(msg);
       toast.error("Mất kết nối máy chủ", msg);
     } finally {
@@ -282,7 +283,7 @@ export function ChecklistGraderView({
               {isLocked && (
                 <Badge variant="warning" className="gap-1">
                   <Lock className="h-3 w-3" />
-                  Đang khóa Feynman
+                  Đang khóa đáp án
                 </Badge>
               )}
             </div>
@@ -303,8 +304,8 @@ export function ChecklistGraderView({
                   </AlertTitle>
                   <AlertDescription className="text-xs">
                     Điểm dưới 70% hoặc có ý đạt một phần. Hãy đối chiếu bài làm
-                    với đáp án chuẩn và nguồn giáo trình trước khi chọn nút
-                    FSRS bên dưới.
+                    với đáp án chuẩn và nguồn giáo trình trước khi lưu tiến độ
+                    bên dưới.
                   </AlertDescription>
                 </div>
               </div>
@@ -317,11 +318,15 @@ export function ChecklistGraderView({
                 <div className="flex items-start gap-2.5">
                   <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
                   <div className="space-y-1">
-                    <AlertTitle className="text-xs">
-                      Cổng Feynman đang khóa Đáp án chuẩn
+                    <AlertTitle className="flex items-center gap-1.5 text-xs">
+                      <span>Cần giải thích ngắn để mở Đáp án chuẩn</span>
+                      <InfoTooltip
+                        title="Cổng Tự giải thích kiểu Feynman"
+                        content="Khi câu hay sai (lặp lỗi >= 2 lần) đạt dưới 70%, bạn cần viết 2 câu tự giải thích nguyên nhân sai để mở khóa đáp án."
+                      />
                     </AlertTitle>
                     <AlertDescription className="text-xs">
-                      Thẻ này từng sai nhiều lần và lượt làm này dưới 70%. Hãy
+                      Câu này từng sai nhiều lần và lượt làm này dưới 70%. Hãy
                       tự giải thích nguyên nhân sai (tối thiểu 40 ký tự, 2 câu)
                       để mở khóa đáp án chuẩn.
                     </AlertDescription>
@@ -334,7 +339,7 @@ export function ChecklistGraderView({
                   className="shrink-0"
                 >
                   <Unlock className="h-4 w-4" />
-                  Mở Cổng Feynman
+                  Giải thích để mở khóa
                 </Button>
               </div>
             </Alert>
@@ -346,7 +351,7 @@ export function ChecklistGraderView({
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
                 <div className="space-y-1">
                   <AlertTitle className="text-xs">
-                    Nhận xét Cổng Feynman
+                    Nhận xét phần giải thích
                   </AlertTitle>
                   <AlertDescription className="text-xs">
                     {feynmanAiFeedback}
@@ -457,8 +462,7 @@ export function ChecklistGraderView({
                 <div className="flex flex-col items-center justify-center rounded-[18px] border border-dashed border-[var(--status-warning)]/60 bg-[var(--status-warning-bg)]/25 px-4 py-8 text-center">
                   <Lock className="mb-2 h-6 w-6 text-[var(--status-warning)]" />
                   <p className="text-xs text-[var(--text-secondary)]">
-                    Hoàn thành bước tự giải thích Feynman để mở khóa đáp án
-                    chuẩn.
+                    Hoàn thành bước tự giải thích ngắn để mở khóa đáp án chuẩn.
                   </p>
                   <Button
                     type="button"
@@ -466,7 +470,7 @@ export function ChecklistGraderView({
                     onClick={() => setFeynmanModalOpen(true)}
                     className="mt-3"
                   >
-                    Mở khóa qua Cổng Feynman
+                    Giải thích để mở khóa
                   </Button>
                 </div>
               ) : (
@@ -482,8 +486,12 @@ export function ChecklistGraderView({
       {/* FSRS Self-Rating Bar */}
       <Card>
         <CardHeader className="pb-2">
-          <CardTitle className="text-sm font-semibold">
-            Xác nhận mức ghi nhớ FSRS sau đối chiếu
+          <CardTitle className="flex items-center gap-1.5 text-sm font-semibold">
+            <span>Đánh giá mức độ ghi nhớ sau đối chiếu</span>
+            <InfoTooltip
+              title="Lịch ôn tập ngắt quãng FSRS"
+              content="Hệ thống tính khoảng thời gian nhắc ôn tiếp theo dựa trên độ khó, độ ổn định trí nhớ và mục tiêu ghi nhớ của môn học."
+            />
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -493,7 +501,7 @@ export function ChecklistGraderView({
                 <Clock className="mt-0.5 h-4 w-4 shrink-0" />
                 <div className="space-y-1">
                   <AlertTitle className="text-xs">
-                    Đã lưu lịch ôn tập FSRS thành công
+                    Đã lưu lịch ôn tập thành công
                   </AlertTitle>
                   <AlertDescription className="text-xs">
                     Trạng thái:{" "}
@@ -550,7 +558,7 @@ export function ChecklistGraderView({
 
       {/* Glass-Backed Citation Dialog */}
       <Dialog open={citationOpen} onOpenChange={setCitationOpen}>
-        <DialogContent className="max-h-[85vh] max-w-2xl overflow-y-auto border-[var(--border-default)] bg-[var(--bg-glass)] backdrop-blur-xl">
+        <DialogContent className="max-h-[85vh] max-w-2xl overflow-y-auto border-[var(--border-default)] bg-[#FFFFFF]/95">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-base">
               <BookMarked className="h-5 w-5 text-[var(--brand-primary)]" />
@@ -596,7 +604,7 @@ export function ChecklistGraderView({
                     ID: {citationChunk.id}
                   </Badge>
                 </div>
-                <div className="min-w-0 overflow-x-auto rounded-[18px] border border-[var(--border-default)] bg-[var(--bg-surface)]/85 p-4 text-sm leading-relaxed backdrop-blur-sm">
+                <div className="min-w-0 overflow-x-auto rounded-[18px] border border-[var(--border-default)] bg-[var(--bg-surface)]/95 p-4 text-sm leading-relaxed">
                   <KatexRenderer content={citationChunk.content} />
                 </div>
               </div>

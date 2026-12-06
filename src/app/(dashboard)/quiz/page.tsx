@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, sql } from "drizzle-orm";
 import { FileQuestion, Shuffle } from "lucide-react";
 import {
   QuizBankBrowser,
@@ -24,6 +24,8 @@ import {
 
 export const dynamic = "force-dynamic";
 
+const QUIZ_BANK_PAGE_SIZE = 20;
+
 export default async function QuizPage() {
   const session = await getServerSession();
   if (!session) {
@@ -32,31 +34,65 @@ export default async function QuizPage() {
   const userId = session.user.id;
   await ensureUserFsrsCards(userId);
 
-  const [subjectRows, mcqRows] = await Promise.all([
-    getEffectiveSubjectsForUser(userId),
-    appDb
-      .select({
-        id: studyItems.id,
-        subjectId: studyItems.subjectId,
-        topicTag: studyItems.topicTag,
-        difficultyLevel: studyItems.difficultyLevel,
-        isVerified: studyItems.isVerified,
-        contentJson: studyItems.contentJson,
-        cardState: fsrsCards.state,
-        cardLapses: fsrsCards.lapses,
-        cardConsecutiveAgain: fsrsCards.consecutiveAgain,
-      })
-      .from(studyItems)
-      .leftJoin(
-        fsrsCards,
-        and(
-          eq(fsrsCards.studyItemId, studyItems.id),
-          eq(fsrsCards.userId, userId)
+  const visibleMcqWhere = and(
+    visibleStudyItemsWhere(userId),
+    eq(studyItems.itemType, "mcq")
+  );
+
+  const [subjectRows, verifiedTopicStats, allTopicRows, totalCountRows, mcqPageRows] =
+    await Promise.all([
+      getEffectiveSubjectsForUser(userId),
+      appDb
+        .select({
+          subjectId: studyItems.subjectId,
+          topicTag: studyItems.topicTag,
+          verifiedCount: sql<number>`COUNT(*)`,
+          weakCount: sql<number>`SUM(CASE WHEN COALESCE(${fsrsCards.lapses}, 0) >= 1 OR COALESCE(${fsrsCards.consecutiveAgain}, 0) >= 1 THEN 1 ELSE 0 END)`,
+        })
+        .from(studyItems)
+        .leftJoin(
+          fsrsCards,
+          and(
+            eq(fsrsCards.studyItemId, studyItems.id),
+            eq(fsrsCards.userId, userId)
+          )
         )
-      )
-      .where(and(visibleStudyItemsWhere(userId), eq(studyItems.itemType, "mcq")))
-      .orderBy(desc(studyItems.createdAt)),
-  ]);
+        .where(and(visibleMcqWhere, eq(studyItems.isVerified, true)))
+        .groupBy(studyItems.subjectId, studyItems.topicTag),
+      appDb
+        .selectDistinct({
+          subjectId: studyItems.subjectId,
+          topicTag: studyItems.topicTag,
+        })
+        .from(studyItems)
+        .where(visibleMcqWhere),
+      appDb
+        .select({ total: sql<number>`COUNT(*)` })
+        .from(studyItems)
+        .where(visibleMcqWhere),
+      appDb
+        .select({
+          id: studyItems.id,
+          subjectId: studyItems.subjectId,
+          topicTag: studyItems.topicTag,
+          difficultyLevel: studyItems.difficultyLevel,
+          isVerified: studyItems.isVerified,
+          contentJson: studyItems.contentJson,
+          cardState: fsrsCards.state,
+          cardLapses: fsrsCards.lapses,
+        })
+        .from(studyItems)
+        .leftJoin(
+          fsrsCards,
+          and(
+            eq(fsrsCards.studyItemId, studyItems.id),
+            eq(fsrsCards.userId, userId)
+          )
+        )
+        .where(visibleMcqWhere)
+        .orderBy(desc(studyItems.createdAt))
+        .limit(QUIZ_BANK_PAGE_SIZE),
+    ]);
 
   const subjectMap = new Map(subjectRows.map((s) => [s.id, s]));
 
@@ -66,22 +102,27 @@ export default async function QuizPage() {
     Map<string, { verifiedCount: number; weakCount: number }>
   >();
 
-  for (const row of mcqRows) {
-    if (!row.isVerified) continue;
+  for (const row of verifiedTopicStats) {
     let subjTopics = topicStatsBySubject.get(row.subjectId);
     if (!subjTopics) {
       subjTopics = new Map();
       topicStatsBySubject.set(row.subjectId, subjTopics);
     }
-    const existing = subjTopics.get(row.topicTag) ?? {
-      verifiedCount: 0,
-      weakCount: 0,
-    };
-    existing.verifiedCount += 1;
-    if ((row.cardLapses ?? 0) >= 1 || (row.cardConsecutiveAgain ?? 0) >= 1) {
-      existing.weakCount += 1;
+    subjTopics.set(row.topicTag, {
+      verifiedCount: Number(row.verifiedCount ?? 0),
+      weakCount: Number(row.weakCount ?? 0),
+    });
+  }
+
+  const topicsBySubject: Record<string, string[]> = {};
+  for (const row of allTopicRows) {
+    if (!topicsBySubject[row.subjectId]) {
+      topicsBySubject[row.subjectId] = [];
     }
-    subjTopics.set(row.topicTag, existing);
+    topicsBySubject[row.subjectId].push(row.topicTag);
+  }
+  for (const list of Object.values(topicsBySubject)) {
+    list.sort((a, b) => a.localeCompare(b, "vi"));
   }
 
   const builderSubjects: BuilderSubjectOption[] = subjectRows.map((subj) => {
@@ -104,7 +145,7 @@ export default async function QuizPage() {
     };
   });
 
-  const bankItems: QuizBankItem[] = mcqRows.map((row) => {
+  const bankItems: QuizBankItem[] = mcqPageRows.map((row) => {
     const subj = subjectMap.get(row.subjectId);
     const content = row.contentJson as McqContent;
     return {
@@ -125,6 +166,9 @@ export default async function QuizPage() {
     };
   });
 
+  const totalMcqCount = Number(totalCountRows[0]?.total ?? bankItems.length);
+  const totalPages = Math.max(1, Math.ceil(totalMcqCount / QUIZ_BANK_PAGE_SIZE));
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
@@ -140,6 +184,7 @@ export default async function QuizPage() {
 
         <Link
           href="/cbt"
+          prefetch={false}
           className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--brand-primary)] px-5 text-sm font-semibold text-white shadow-[var(--shadow-brand-pill)] transition-[background-color] duration-150 hover:bg-[var(--brand-primary-hover)]"
         >
           <Shuffle className="h-4 w-4" />
@@ -165,7 +210,11 @@ export default async function QuizPage() {
               name: s.name,
               color: s.color,
             }))}
-            items={bankItems}
+            initialItems={bankItems}
+            initialTotal={totalMcqCount}
+            initialTotalPages={totalPages}
+            pageSize={QUIZ_BANK_PAGE_SIZE}
+            topicsBySubject={topicsBySubject}
           />
         </>
       )}
