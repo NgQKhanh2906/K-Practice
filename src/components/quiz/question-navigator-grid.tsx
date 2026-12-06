@@ -66,7 +66,7 @@ export function QuestionNavigatorGrid({
         </span>
       </div>
 
-      <div className="grid grid-cols-5 gap-2">
+      <div className="grid max-h-[320px] grid-cols-5 gap-2 overflow-y-auto p-0.5 pr-1">
         {questions.map((q, idx) => {
           const ans = answers[q.study_item_id];
           const isAnswered = ans !== undefined && ans.selected_index !== null;

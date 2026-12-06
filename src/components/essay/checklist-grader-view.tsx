@@ -6,7 +6,6 @@ import {
   BookMarked,
   CheckCircle2,
   Clock,
-  Loader2,
   Lock,
   Quote,
   Scale,
@@ -31,6 +30,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
 
 export interface EssayChecklistResultItem {
@@ -138,6 +138,7 @@ export function ChecklistGraderView({
   durationMs,
   onFsrsUpdated,
 }: ChecklistGraderViewProps) {
+  const { toast } = useToast();
   const [feynmanModalOpen, setFeynmanModalOpen] = React.useState(false);
   const [unlockedAnswer, setUnlockedAnswer] = React.useState<string | null>(
     null
@@ -239,16 +240,20 @@ export function ChecklistGraderView({
       };
 
       if (!res.ok || !json.data) {
-        setFsrsError(
-          json.error?.message ?? "Không thể cập nhật lịch ôn tập FSRS."
-        );
+        const msg =
+          json.error?.message ?? "Không thể cập nhật lịch ôn tập FSRS.";
+        setFsrsError(msg);
+        toast.error("Chưa lưu được đánh giá FSRS", msg);
         return;
       }
 
       setFsrsSaved(json.data);
+      toast.success("Đã cập nhật lịch ôn tập FSRS");
       onFsrsUpdated?.(json.data);
     } catch {
-      setFsrsError("Lỗi kết nối khi lưu đánh giá FSRS.");
+      const msg = "Lỗi kết nối khi lưu đánh giá FSRS.";
+      setFsrsError(msg);
+      toast.error("Mất kết nối máy chủ", msg);
     } finally {
       setSubmittingRating(null);
     }
@@ -514,19 +519,16 @@ export function ChecklistGraderView({
                   key={btn.rating}
                   type="button"
                   variant="outline"
+                  loading={submittingRating === btn.rating}
+                  loadingText="Đang lưu..."
                   disabled={submittingRating !== null}
                   onClick={() => void handleSubmitFsrs(btn.rating)}
                   className={cn(
-                    "h-auto flex-col items-start gap-0.5 px-3 py-2.5 text-left",
+                    "h-auto flex-col items-start gap-0.5 rounded-[18px] px-3.5 py-2.5 text-left",
                     btn.className
                   )}
                 >
-                  <span className="flex items-center gap-1.5 text-xs font-semibold">
-                    {submittingRating === btn.rating && (
-                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                    )}
-                    {btn.label}
-                  </span>
+                  <span className="text-xs font-semibold">{btn.label}</span>
                   <span className="text-[11px] opacity-80">{btn.sublabel}</span>
                 </Button>
               ))}
@@ -582,7 +584,11 @@ export function ChecklistGraderView({
                     Trang {citationChunk.page_number}
                   </Badge>
                   {citationChunk.heading_path && (
-                    <Badge variant="secondary">
+                    <Badge
+                      variant="secondary"
+                      title={citationChunk.heading_path}
+                      className="max-w-full truncate"
+                    >
                       {citationChunk.heading_path}
                     </Badge>
                   )}

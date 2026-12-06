@@ -4,6 +4,7 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import {
   Check,
+  Loader2,
   Pause,
   Play,
   RotateCcw,
@@ -13,6 +14,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
 
 export interface PomodoroBlockItem {
@@ -176,6 +178,7 @@ export function PomodoroActionList({
   onCompletedMinsChange,
 }: PomodoroActionListProps) {
   const router = useRouter();
+  const { toast } = useToast();
   const [optimisticDone, setOptimisticDone] = React.useState<
     Record<string, boolean>
   >({});
@@ -252,9 +255,14 @@ export function PomodoroActionList({
             delete copy[key];
             return copy;
           });
-          setErrorMsg("Không thể lưu trạng thái phiên Pomodoro.");
+          const msg = "Không thể lưu trạng thái phiên Pomodoro.";
+          setErrorMsg(msg);
+          toast.error("Chưa lưu được phiên học", msg);
           return;
         }
+        toast.success(
+          nextDone ? "Đã hoàn thành phiên Pomodoro" : "Đã mở lại phiên Pomodoro"
+        );
         router.refresh();
       } catch {
         setOptimisticDone((prev) => {
@@ -262,12 +270,14 @@ export function PomodoroActionList({
           delete copy[key];
           return copy;
         });
-        setErrorMsg("Mất kết nối khi lưu trạng thái phiên học.");
+        const msg = "Mất kết nối khi lưu trạng thái phiên học.";
+        setErrorMsg(msg);
+        toast.error("Mất kết nối máy chủ", msg);
       } finally {
         setPendingKey(null);
       }
     },
-    [router]
+    [router, toast]
   );
 
   React.useEffect(() => {
@@ -495,38 +505,44 @@ export function PomodoroActionList({
               )}
             </button>
 
-            {activeTarget && (
-              <button
-                type="button"
-                disabled={
-                  pendingKey ===
-                  `${activeTarget.subjectId}:${activeTarget.blockIndex}`
-                }
-                onClick={() =>
-                  void toggleBlockDone(
-                    activeTarget.subjectId,
-                    activeTarget.blockIndex,
-                    !activeBlockDone
-                  )
-                }
-                aria-label={
-                  activeBlockDone
-                    ? "Bỏ đánh dấu hoàn thành phiên đang chọn"
-                    : "Đánh dấu hoàn thành phiên đang chọn"
-                }
-                title={
-                  activeBlockDone ? "Đã hoàn thành" : "Đánh dấu hoàn thành"
-                }
-                className={cn(
-                  "inline-flex h-10 w-10 items-center justify-center rounded-full shadow-[var(--shadow-bento-card)] transition-[background-color,color,transform] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
-                  activeBlockDone
-                    ? "bg-[var(--status-success)] text-white"
-                    : "bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--brand-primary)]"
-                )}
-              >
-                <Check className="h-4 w-4" />
-              </button>
-            )}
+            {activeTarget && (() => {
+              const activeKey = `${activeTarget.subjectId}:${activeTarget.blockIndex}`;
+              const isActivePending = pendingKey === activeKey;
+              return (
+                <button
+                  type="button"
+                  disabled={isActivePending}
+                  aria-busy={isActivePending ? "true" : undefined}
+                  onClick={() =>
+                    void toggleBlockDone(
+                      activeTarget.subjectId,
+                      activeTarget.blockIndex,
+                      !activeBlockDone
+                    )
+                  }
+                  aria-label={
+                    activeBlockDone
+                      ? "Bỏ đánh dấu hoàn thành phiên đang chọn"
+                      : "Đánh dấu hoàn thành phiên đang chọn"
+                  }
+                  title={
+                    activeBlockDone ? "Đã hoàn thành" : "Đánh dấu hoàn thành"
+                  }
+                  className={cn(
+                    "inline-flex h-10 w-10 items-center justify-center rounded-full shadow-[var(--shadow-bento-card)] transition-[background-color,color,transform] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] disabled:cursor-wait disabled:opacity-70",
+                    activeBlockDone
+                      ? "bg-[var(--status-success)] text-white"
+                      : "bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)] hover:text-[var(--brand-primary)]"
+                  )}
+                >
+                  {isActivePending ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Check className="h-4 w-4" />
+                  )}
+                </button>
+              );
+            })()}
           </div>
         </div>
 
@@ -677,6 +693,7 @@ export function PomodoroActionList({
                             <button
                               type="button"
                               disabled={isPending}
+                              aria-busy={isPending ? "true" : undefined}
                               onClick={() =>
                                 void toggleBlockDone(
                                   alloc.subject_id,
@@ -686,13 +703,17 @@ export function PomodoroActionList({
                               }
                               aria-label={`Đánh dấu hoàn thành ${block.label}`}
                               className={cn(
-                                "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-[background-color,border-color,color] duration-150",
+                                "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-[background-color,border-color,color] duration-150 disabled:cursor-wait disabled:opacity-70",
                                 block.done
                                   ? "border-[var(--status-success)] bg-[var(--status-success)] text-white"
                                   : "border-[var(--border-default)] bg-[var(--bg-surface-muted)] hover:border-[var(--brand-primary)]"
                               )}
                             >
-                              {block.done && <Check className="h-3 w-3" />}
+                              {isPending ? (
+                                <Loader2 className="h-3 w-3 animate-spin" />
+                              ) : (
+                                block.done && <Check className="h-3 w-3" />
+                              )}
                             </button>
 
                             <div className="min-w-0 flex-1">

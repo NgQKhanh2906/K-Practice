@@ -29,6 +29,7 @@ import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { Select } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
 
 interface SubjectOption {
@@ -49,6 +50,7 @@ const ITEM_TYPE_LABELS: ReadonlyArray<{
 ];
 
 export function AnkiExportPanel() {
+  const { toast } = useToast();
   const [subjects, setSubjects] = React.useState<SubjectOption[]>([]);
   const [loadingSubjects, setLoadingSubjects] = React.useState(true);
   const [subjectsError, setSubjectsError] = React.useState<string | null>(null);
@@ -187,9 +189,9 @@ export function AnkiExportPanel() {
       if (json.data.total_cards === 0 || json.data.cards.length === 0) {
         setProgressPct(0);
         setStatusMessage(null);
-        setErrorMessage(
-          "Không có thẻ đã duyệt nào khớp với bộ lọc hiện tại."
-        );
+        const msg = "Không có thẻ đã duyệt nào khớp với bộ lọc hiện tại.";
+        setErrorMessage(msg);
+        toast.info("Không có thẻ phù hợp", msg);
         return;
       }
 
@@ -230,14 +232,16 @@ export function AnkiExportPanel() {
         deckName: json.data.deck_name,
         fileName,
       });
+      toast.success(`Đã đóng gói ${json.data.total_cards} thẻ (.apkg)`);
     } catch (err) {
       setProgressPct(0);
       setStatusMessage(null);
-      setErrorMessage(
+      const msg =
         err instanceof Error
           ? err.message
-          : "Đã xảy ra lỗi khi tạo tệp .apkg."
-      );
+          : "Đã xảy ra lỗi khi tạo tệp .apkg.";
+      setErrorMessage(msg);
+      toast.error("Xuất .apkg thất bại", msg);
     } finally {
       setExporting(false);
     }
@@ -270,10 +274,12 @@ export function AnkiExportPanel() {
             type="button"
             variant="outline"
             size="sm"
+            loading={loadingSubjects}
+            loadingText="Đang tải..."
             onClick={() => void loadSubjects()}
           >
             <RefreshCw className="h-3.5 w-3.5" />
-            Thử lại
+            <span>Thử lại</span>
           </Button>
         </AlertDescription>
       </Alert>
@@ -448,11 +454,12 @@ export function AnkiExportPanel() {
         <div className="flex flex-wrap items-center gap-3 pt-1">
           <Button
             type="button"
+            loading={exporting}
+            loadingText="Đang đóng gói .apkg..."
             onClick={() => void handleExport()}
-            disabled={exporting}
           >
             <Download className="h-4 w-4" />
-            {exporting ? "Đang đóng gói .apkg..." : "Tải về tệp .apkg"}
+            <span>Tải về tệp .apkg</span>
           </Button>
           <span className="text-xs text-[var(--text-secondary)]">
             Công thức LaTeX được chuyển tự động sang \(...\) và \[...\].

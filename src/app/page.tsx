@@ -14,7 +14,9 @@ import {
 import { getServerSession } from "@/lib/auth/session";
 import { BentoHeroShowcase } from "@/components/landing/bento-hero-showcase";
 import {
+  BreezeWisps,
   DriftingClouds,
+  FallingLeavesOverlay,
   FoliageCornerOverlay,
   RollingHillsDivider,
 } from "@/components/nature/nature-ambient-layer";
@@ -142,7 +144,7 @@ export default async function HomePage({
         </header>
       </div>
 
-      <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-7 px-3 py-5 sm:gap-9 sm:px-6 sm:py-8">
+      <main className="animate-route-enter mx-auto flex w-full max-w-7xl flex-1 flex-col gap-7 px-3 py-5 sm:gap-9 sm:px-6 sm:py-8">
         {/* Hero Panorama Stage (Susun-Susun Layered Canvas) */}
         <section
           aria-label="Giới thiệu không gian học tập"
@@ -164,6 +166,8 @@ export default async function HomePage({
               className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#EAF5FC]/92 via-[#EAF5FC]/68 to-[#EAF5FC]/15"
             />
             <DriftingClouds />
+            <BreezeWisps />
+            <FallingLeavesOverlay />
 
             <div className="relative z-10 mx-auto max-w-3xl text-center">
               <h1 className="text-[30px] font-extrabold leading-[1.12] tracking-[-0.025em] text-[var(--text-primary)] sm:text-[42px] lg:text-[48px]">

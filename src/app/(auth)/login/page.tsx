@@ -18,10 +18,17 @@ import {
   Mail,
 } from "lucide-react";
 import { signIn } from "@/lib/auth/auth-client";
+import { localizeAuthError } from "@/lib/auth/localize-auth-error";
+import { useNavigationStatus } from "@/components/layout/navigation-progress";
+import {
+  BreezeWisps,
+  FallingLeavesOverlay,
+} from "@/components/nature/nature-ambient-layer";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useToast } from "@/components/ui/toast";
 
 const STUDIO_HIGHLIGHTS = [
   {
@@ -48,6 +55,8 @@ const STUDIO_HIGHLIGHTS = [
 
 export default function LoginPage() {
   const router = useRouter();
+  const { navigate } = useNavigationStatus();
+  const { toast } = useToast();
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
   const [showPassword, setShowPassword] = React.useState(false);
@@ -66,15 +75,21 @@ export default function LoginPage() {
         callbackURL: "/dashboard",
       });
       if (res.error) {
-        setErrorMsg(
-          res.error.message || "Email hoặc mật khẩu không chính xác."
+        const msg = localizeAuthError(
+          res.error.message,
+          "Email hoặc mật khẩu không chính xác."
         );
+        setErrorMsg(msg);
+        toast.error("Đăng nhập chưa thành công", msg);
         return;
       }
-      router.push("/dashboard");
+      toast.success("Đăng nhập thành công");
+      navigate("/dashboard");
       router.refresh();
     } catch {
-      setErrorMsg("Không thể kết nối máy chủ đăng nhập. Vui lòng thử lại.");
+      const msg = "Không thể kết nối máy chủ đăng nhập. Vui lòng thử lại.";
+      setErrorMsg(msg);
+      toast.error("Mất kết nối máy chủ", msg);
     } finally {
       setLoading(false);
     }
@@ -90,8 +105,10 @@ export default function LoginPage() {
       });
       if (res?.error) {
         setErrorMsg(
-          res.error.message ||
+          localizeAuthError(
+            res.error.message,
             "Đăng nhập Google thất bại hoặc chưa cấu hình Google OAuth."
+          )
         );
       }
     } catch {
@@ -126,7 +143,7 @@ export default function LoginPage() {
         </Link>
       </div>
 
-      <div className="mx-auto flex w-full max-w-5xl flex-1 items-center justify-center">
+      <div className="animate-route-enter mx-auto flex w-full max-w-5xl flex-1 items-center justify-center">
         <div className="grid w-full grid-cols-1 overflow-hidden rounded-[34px] border border-[var(--border-default)] bg-[var(--bg-surface)] p-2.5 shadow-[var(--shadow-bento-float)] lg:grid-cols-12 lg:gap-3 lg:p-3">
           <aside className="relative hidden overflow-hidden rounded-[26px] bg-[var(--bg-editorial-deep)] p-8 text-white lg:col-span-5 lg:flex lg:flex-col lg:justify-between">
             <Image
@@ -141,6 +158,8 @@ export default function LoginPage() {
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#13424E]/88 via-[#1D5F6E]/68 to-[#13424E]/92"
             />
+            <BreezeWisps />
+            <FallingLeavesOverlay />
 
             <div className="relative z-10 space-y-3">
               <h2 className="text-2xl font-bold leading-snug tracking-tight">
@@ -244,8 +263,14 @@ export default function LoginPage() {
                   </div>
                 </div>
 
-                <Button type="submit" className="w-full" disabled={loading}>
-                  {loading ? "Đang đăng nhập..." : "Đăng nhập bằng Email"}
+                <Button
+                  type="submit"
+                  className="w-full"
+                  loading={loading}
+                  loadingText="Đang đăng nhập..."
+                  disabled={googleLoading}
+                >
+                  <span>Đăng nhập bằng Email</span>
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </form>
@@ -264,16 +289,14 @@ export default function LoginPage() {
               <Button
                 type="button"
                 variant="outline"
-                className="h-auto min-h-10 w-full whitespace-normal px-4 py-2.5 text-center leading-5"
+                loading={googleLoading}
+                loadingText="Đang chuyển hướng Google..."
+                disabled={loading}
+                className="h-auto min-h-10 w-full whitespace-normal rounded-[18px] px-4 py-2.5 text-center leading-5"
                 onClick={handleGoogleLogin}
-                disabled={googleLoading}
               >
                 <KeyRound className="h-4 w-4 shrink-0 text-[var(--brand-primary)]" />
-                <span>
-                  {googleLoading
-                    ? "Đang chuyển hướng Google..."
-                    : "Tiếp tục với Google (kèm quyền Drive Picker)"}
-                </span>
+                <span>Tiếp tục với Google (kèm quyền Drive Picker)</span>
               </Button>
 
               <p className="pt-2 text-center text-sm text-[var(--text-secondary)]">

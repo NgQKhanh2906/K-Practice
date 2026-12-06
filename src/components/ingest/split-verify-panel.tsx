@@ -31,6 +31,7 @@ import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
+import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
 
 export interface VerifyStudyItem {
@@ -104,6 +105,7 @@ export function SplitVerifyPanel({
   onUpdated,
   onDeleted,
 }: SplitVerifyPanelProps) {
+  const { toast } = useToast();
   const isMcq = item.item_type === "mcq";
   const initialContent = item.content_json;
 
@@ -291,8 +293,10 @@ export function SplitVerifyPanel({
         }
 
         if (approve) {
+          toast.success("Đã duyệt nhập kho câu hỏi");
           onApproved(item.id);
         } else {
+          toast.success("Đã lưu bản nháp chỉnh sửa");
           onUpdated({
             ...item,
             topic_tag: payload.data.topic_tag,
@@ -302,9 +306,10 @@ export function SplitVerifyPanel({
           });
         }
       } catch (err) {
-        setActionError(
-          err instanceof Error ? err.message : "Lỗi khi cập nhật mục học tập."
-        );
+        const msg =
+          err instanceof Error ? err.message : "Lỗi khi cập nhật mục học tập.";
+        setActionError(msg);
+        toast.error("Cập nhật chưa thành công", msg);
       } finally {
         setSaving(false);
       }
@@ -321,6 +326,7 @@ export function SplitVerifyPanel({
       options,
       questionText,
       saving,
+      toast,
       topicTag,
     ]
   );
@@ -348,11 +354,13 @@ export function SplitVerifyPanel({
         const payload = (await res.json()) as { error?: { message?: string } };
         throw new Error(payload.error?.message || "Không thể xóa mục này.");
       }
+      toast.success("Đã xóa câu hỏi khỏi hàng đợi");
       onDeleted(item.id);
     } catch (err) {
-      setActionError(
-        err instanceof Error ? err.message : "Lỗi xóa mục học tập."
-      );
+      const msg =
+        err instanceof Error ? err.message : "Lỗi xóa mục học tập.";
+      setActionError(msg);
+      toast.error("Không thể xóa", msg);
     } finally {
       setDeleting(false);
     }
@@ -380,7 +388,13 @@ export function SplitVerifyPanel({
               </CardDescription>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="outline">{item.subject_name}</Badge>
+              <Badge
+                variant="outline"
+                title={item.subject_name}
+                className="max-w-[200px] truncate"
+              >
+                {item.subject_name}
+              </Badge>
               <Badge
                 variant={item.confidence_score < 0.85 ? "warning" : "success"}
                 className="font-mono tabular-nums"
@@ -657,11 +671,13 @@ export function SplitVerifyPanel({
               type="button"
               variant="destructive"
               size="sm"
+              loading={deleting}
+              loadingText="Đang xóa..."
               onClick={() => void handleDelete()}
               disabled={saving || deleting}
             >
               <Trash2 className="h-3.5 w-3.5" />
-              <span>{deleting ? "Đang xóa..." : "Xóa câu này"}</span>
+              <span>Xóa câu này</span>
             </Button>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -672,6 +688,8 @@ export function SplitVerifyPanel({
               <Button
                 type="button"
                 variant="outline"
+                loading={saving}
+                loadingText="Đang lưu..."
                 onClick={() => void handleSave(false)}
                 disabled={saving || deleting}
               >
@@ -680,11 +698,13 @@ export function SplitVerifyPanel({
               </Button>
               <Button
                 type="button"
+                loading={saving}
+                loadingText="Đang duyệt..."
                 onClick={() => void handleSave(true)}
                 disabled={saving || deleting}
               >
                 <Check className="h-4 w-4" />
-                <span>{saving ? "Đang duyệt..." : "Duyệt nhập kho"}</span>
+                <span>Duyệt nhập kho</span>
               </Button>
             </div>
           </div>

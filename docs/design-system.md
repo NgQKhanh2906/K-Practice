@@ -106,21 +106,76 @@ Bốn nguyên tắc kỹ thuật bắt buộc:
 
 ---
 
-## 5. Quy chuẩn Tích hợp Figma (7 Hạng mục Kiến trúc Frontend)
+## 5. Quy chuẩn Tích hợp Figma (Design System Rules — 7 Hạng mục Chuẩn hóa)
 
-1. **Token Definitions:** Định nghĩa tập trung trong `:root` và `@theme inline` tại `src/app/globals.css`.
-2. **Component Library:** Primitives tại `src/components/ui/*` (CVA + `tailwind-merge`), thành phần hình khối & thiên nhiên tại `src/components/nature/*`.
-3. **Frameworks & Libraries:** Next.js App Router, React 19, Tailwind CSS v4, `lucide-react`, `katex`, `@monaco-editor/react`, `@uiw/react-codemirror`.
-4. **Asset Management:** Toàn bộ tranh minh họa lưu cục bộ trong `public/images/nature/` (không phụ thuộc CDN ngoài), dựng qua `next/image` với `aspect-ratio` cố định.
-5. **Icon System:** 100% `lucide-react`, tuyệt đối không dùng emoji hay ký tự Unicode trang trí.
-6. **Styling Approach:** Tailwind CSS v4 utilities kết hợp CSS variables và class `.susun-*`.
-7. **Project Structure:** Theo `docs/folder-structure.md`, bổ sung `src/components/nature/` và `public/images/nature/`.
+### 5.1. Token Definitions
+- Định nghĩa tập trung trong `:root` và `@theme inline` tại `src/app/globals.css`.
+- Cấu trúc 3 tầng:
+  - **Tầng nền & bề mặt:** `--bg-canvas`, `--bg-canvas-sky`, `--bg-canvas-meadow`, `--bg-surface`, `--bg-surface-muted`, `--bg-glass`, `--bg-editorial`, `--bg-editorial-deep`.
+  - **Tầng chữ & viền:** `--text-primary`, `--text-secondary`, `--text-muted`, `--border-default`, `--border-strong`, `--border-focus`.
+  - **Tầng ngữ nghĩa & SQL Taxonomy:** `--brand-primary`, `--brand-primary-hover`, `--brand-meadow`, `--brand-sky`, `--brand-sun`, `--brand-coral`, `--status-{success,warning,danger,info}` và `--tax-{01..10}-{text,bg}`.
+
+### 5.2. Component Library
+- Primitives tại `src/components/ui/*` xây dựng bằng `class-variance-authority` (CVA) + `cn()` (`clsx` + `tailwind-merge` trong `src/lib/utils.ts`).
+- Thành phần chuẩn hóa gồm: `Button` (6 trạng thái tương tác), `Input`, `NumericInput` (cho phép xóa rỗng hoàn toàn khi đang gõ), `Textarea`, `Select`, `Badge`, `Card`, `Dialog`, `Alert`, `Tabs`, `Table`, `Progress`, `Skeleton`, `ToastProvider`.
+- Thành phần hình khối & thiên nhiên tại `src/components/nature/*`: `SusunCard`, `SusunPillRail`, `DriftingClouds`, `FallingLeavesOverlay`, `BreezeWisps`, `FoliageCornerOverlay`, `RollingHillsDivider`.
+
+```tsx
+<Button loading={submitting} loadingText="Đang lưu..." feedbackState={saveState}>
+  Lưu thay đổi
+</Button>
+```
+
+### 5.3. Frameworks & Libraries
+- **Framework:** Next.js App Router (React 19), TypeScript strict (`tsc --noEmit`).
+- **Styling:** Tailwind CSS v4 (`@import "tailwindcss";` + `@theme inline`).
+- **Chuyên biệt:** `lucide-react`, `katex` + `react-markdown` + `rehype-katex`, `@monaco-editor/react` (lazy `ssr: false`), `@uiw/react-codemirror`.
+
+### 5.4. Asset Management
+- Toàn bộ tranh minh họa thiên nhiên lưu cục bộ tại `public/images/nature/` (không phụ thuộc CDN ngoài), dựng qua `next/image` với `aspect-ratio` và `sizes` cố định để đạt CLS = 0.
+- Logo thương hiệu và biểu tượng ứng dụng lưu tại `public/images/logo-kpractice.png`, `public/icon.png`, `public/og-cover.png`.
+
+### 5.5. Icon System
+- 100% sử dụng `lucide-react` với độ dày nét thống nhất (`14px`–`20px`), đặt `aria-hidden="true"` khi đi kèm nhãn chữ và `aria-label` rõ nghĩa cho nút chỉ có icon.
+- Tuyệt đối không dùng emoji hay ký tự Unicode trang trí.
+
+### 5.6. Styling Approach & Wrapping Guardrails
+- Tailwind CSS v4 utilities kết hợp CSS variables và class `.susun-*` trong `src/app/globals.css`.
+- **Quy tắc khoảng đệm chữ & bo góc:**
+  - `rounded-full` chỉ dùng cho nút/pill **1 dòng** (`whitespace-nowrap`); mọi chip/nút có thể xuống nhiều dòng (tên chương dài, nút phương án khôi phục) bắt buộc dùng `rounded-[16px]–[20px]` với `px-3.5 py-2` và `text-left leading-snug` để chữ không sát mép bo tròn.
+  - Tiêu đề (`h1, h2, h3`) dùng `text-wrap: balance`; văn bản mô tả dùng `text-wrap: pretty`.
+  - Mọi cột flex/grid chứa nhãn dài bắt buộc có `min-w-0`; không dồn quá 2 cụm control đối nghịch trên cùng 1 hàng hẹp dưới `390px`.
+  - Mọi CSS transition chỉ khai báo thuộc tính tường minh (`transition-[background-color,border-color,color,box-shadow,transform]`), tuyệt đối không dùng `transition-all`.
+
+### 5.7. Project Structure
+- Theo `docs/folder-structure.md`, bổ sung `src/components/nature/`, `src/components/ui/numeric-input.tsx`, `src/components/ui/toast.tsx`, `src/components/layout/navigation-progress.tsx` và các `loading.tsx` theo từng route segment trong `src/app/(dashboard)/`.
 
 ---
 
-## 6. Quy chuẩn 4 Trạng thái Màn hình Bắt buộc
+## 6. Quy chuẩn Trạng thái Tương tác & Chuyển trang
 
-1. **Loading State (Skeleton):** Khối Skeleton bo tròn `rounded-[16px]` mô phỏng đúng bố cục để tránh CLS.
+### 6.1. 6 Trạng thái Component Tương tác (Button & Controls)
+1. **Default:** Màu nền, viền và `cursor: pointer` rõ ràng (`button:not(:disabled)`).
+2. **Hover:** Đổi nền/viền rõ rệt kèm nâng nhẹ `-translate-y-[0.5px]` cho nút chính.
+3. **Active / Pressed:** Thu nhẹ `active:scale-[0.98]`.
+4. **Focus Visible:** Vòng sáng `ring-2 ring-[var(--border-focus)] ring-offset-2`.
+5. **Loading / Pending:** Tự động khóa `disabled` + `aria-busy="true"`, hiển thị `Loader2` xoay và `loadingText` chống bấm gửi lặp.
+6. **Success / Error Feedback:** Phản hồi trực quan ngắn trên nút (`feedbackState`) kết hợp `Toast` nổi (`useToast()`) và `Alert` inline nêu rõ nguyên nhân cùng cách khắc phục.
+
+### 6.2. Quy chuẩn Nhập liệu Số (`NumericInput`)
+- Lưu buffer chuỗi khi người dùng đang gõ để cho phép xóa sạch hoàn toàn về `""` (không tự động điền lại giá trị mặc định trên từng phím bấm).
+- Kiểm tra biên (`min`/`max`) khi `onBlur` hoặc khi submit form kèm thông báo lỗi tiếng Việt và `aria-invalid="true"`.
+
+### 6.3. Quy chuẩn Chuyển trang Mượt 3 Lớp
+1. **Lớp 1 (Immediate Feedback):** `NavigationProgressBar` (`h-[3px]`) chạy ngay khi bấm `<Link>` nội bộ hoặc điều hướng bằng router, đồng thời hiển thị trạng thái pending trên mục điều hướng được chọn.
+2. **Lớp 2 (Route Skeletons):** Các tệp `loading.tsx` dựng khung Skeleton Susun-Susun để route `force-dynamic` chuyển khung ngay lập tức.
+3. **Lớp 3 (Entrance Motion):** Container nội dung chính chạy `.animate-route-enter` (`200ms`, `cubic-bezier(0.22, 1, 0.36, 1)`) và tắt hoàn toàn khi bật `prefers-reduced-motion`.
+
+---
+
+## 7. Quy chuẩn 4 Trạng thái Màn hình Bắt buộc
+
+1. **Loading State (Skeleton):** Khối Skeleton bo tròn `rounded-[16px]`–`[26px]` mô phỏng đúng bố cục để tránh CLS.
 2. **Empty State (`src/components/shared/empty-state.tsx`):** Hỗ trợ ảnh minh họa thiên nhiên AI (`illustrationSrc`) trong khung bo góc `rounded-[22px]` hoặc icon tròn nền dịu kèm 1 nút hành động chính dạng pill.
 3. **Error State:** Khung viền đỏ nhẹ `rounded-[20px]` nêu rõ nguyên nhân bằng Tiếng Việt kèm nút thử lại.
 4. **Cold-Start State:** Banner pill nổi màu xanh dương nhẹ ở góc trên khi phản hồi đầu vượt `3.000 ms`.
