@@ -194,6 +194,7 @@ export function ExamBuilderForm({
   });
 
   const [questionCount, setQuestionCount] = React.useState<number>(10);
+  const [isAllCount, setIsAllCount] = React.useState<boolean>(false);
   const [timeLimitSec, setTimeLimitSec] = React.useState<string>(
     effectiveDefaultMode === "mock" || effectiveDefaultMode === "interleaved"
       ? "1200"
@@ -262,9 +263,12 @@ export function ExamBuilderForm({
       return;
     }
 
+    const requestedCount = isAllCount
+      ? availableVerifiedCount
+      : questionCount;
     const safeCount = Math.max(
       1,
-      Math.min(100, Math.min(questionCount, availableVerifiedCount))
+      Math.min(requestedCount, availableVerifiedCount)
     );
 
     if (isInterleaved && safeCount < 2) {
@@ -462,10 +466,15 @@ export function ExamBuilderForm({
                   type="number"
                   min={isInterleaved ? 2 : 1}
                   max={Math.max(1, availableVerifiedCount)}
-                  value={questionCount}
-                  onChange={(e) =>
-                    setQuestionCount(Math.max(1, Number(e.target.value) || 1))
+                  value={
+                    isAllCount
+                      ? Math.max(1, availableVerifiedCount)
+                      : questionCount
                   }
+                  onChange={(e) => {
+                    setIsAllCount(false);
+                    setQuestionCount(Math.max(1, Number(e.target.value) || 1));
+                  }}
                   className="font-mono tabular-nums"
                 />
                 <div className="flex shrink-0 gap-1">
@@ -473,13 +482,34 @@ export function ExamBuilderForm({
                     <Button
                       key={preset}
                       type="button"
-                      variant={questionCount === preset ? "default" : "outline"}
+                      variant={
+                        !isAllCount && questionCount === preset
+                          ? "default"
+                          : "outline"
+                      }
                       size="sm"
-                      onClick={() => setQuestionCount(preset)}
+                      onClick={() => {
+                        setIsAllCount(false);
+                        setQuestionCount(preset);
+                      }}
                     >
                       {preset}
                     </Button>
                   ))}
+                  <Button
+                    type="button"
+                    variant={isAllCount ? "default" : "outline"}
+                    size="sm"
+                    disabled={availableVerifiedCount === 0}
+                    onClick={() => {
+                      setIsAllCount(true);
+                      if (availableVerifiedCount > 0) {
+                        setQuestionCount(availableVerifiedCount);
+                      }
+                    }}
+                  >
+                    All
+                  </Button>
                 </div>
               </div>
             </div>
