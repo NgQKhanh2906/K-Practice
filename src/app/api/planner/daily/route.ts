@@ -133,28 +133,39 @@ async function computeAndPersistUserPlan(userId: string, now: Date) {
   );
 
   const planId = existingPlan?.id ?? crypto.randomUUID();
-  await appDb
-    .insert(studyPlansDaily)
-    .values({
-      id: planId,
-      userId,
-      planDate,
-      dailyBudgetMins: schedule.dailyBudgetMins,
-      overloadRatio: clampedOverloadRatio,
-      recoveryMode: schedule.recoveryMode,
-      allocationsJson: schedule.allocations as AllocationItem[],
-      completedMins: totalCompletedMins,
-    })
-    .onDuplicateKeyUpdate({
-      set: {
+  const planUnchanged =
+    existingPlan !== undefined &&
+    existingPlan.dailyBudgetMins === schedule.dailyBudgetMins &&
+    existingPlan.overloadRatio === clampedOverloadRatio &&
+    existingPlan.recoveryMode === schedule.recoveryMode &&
+    existingPlan.completedMins === totalCompletedMins &&
+    JSON.stringify(existingPlan.allocationsJson) ===
+      JSON.stringify(schedule.allocations);
+
+  if (!planUnchanged) {
+    await appDb
+      .insert(studyPlansDaily)
+      .values({
+        id: planId,
+        userId,
+        planDate,
         dailyBudgetMins: schedule.dailyBudgetMins,
         overloadRatio: clampedOverloadRatio,
         recoveryMode: schedule.recoveryMode,
         allocationsJson: schedule.allocations as AllocationItem[],
         completedMins: totalCompletedMins,
-        updatedAt: now,
-      },
-    });
+      })
+      .onDuplicateKeyUpdate({
+        set: {
+          dailyBudgetMins: schedule.dailyBudgetMins,
+          overloadRatio: clampedOverloadRatio,
+          recoveryMode: schedule.recoveryMode,
+          allocationsJson: schedule.allocations as AllocationItem[],
+          completedMins: totalCompletedMins,
+          updatedAt: now,
+        },
+      });
+  }
 
   return {
     id: planId,

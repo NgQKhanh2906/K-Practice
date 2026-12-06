@@ -1,5 +1,5 @@
 import { embed } from "ai";
-import { and, eq, sql } from "drizzle-orm";
+import { and, desc, eq, sql } from "drizzle-orm";
 import type { EssayChecklistGradeItem } from "@/lib/ai/schemas";
 import {
   getGeminiModels,
@@ -13,6 +13,12 @@ import {
   documents,
   type RubricChecklistItem,
 } from "@/lib/db/schema";
+import {
+  validateFeynmanExplanation,
+  type FeynmanValidationResult,
+} from "@/lib/rag/feynman-validation";
+
+export { validateFeynmanExplanation, type FeynmanValidationResult };
 
 export interface HybridCandidate {
   chunk_id: string;
@@ -50,13 +56,6 @@ export interface VerifiedChecklistResult {
   source_chunk_id: string;
   source_page: number;
   evidence_verified: boolean;
-}
-
-export interface FeynmanValidationResult {
-  valid: boolean;
-  reason?: string;
-  trimmed: string;
-  sentenceCount: number;
 }
 
 const DEFAULT_RRF_K = 60;
@@ -326,6 +325,7 @@ export async function hybridSearchChunks(params: {
   let rows: DbChunkRow[] = [];
 
   try {
+    const ftsExpr = sql<number>`MATCH(${documentChunks.content}) AGAINST(${trimmedQuery} IN NATURAL LANGUAGE MODE)`;
     rows = await appDb
       .select({
         chunkId: documentChunks.id,
@@ -335,7 +335,7 @@ export async function hybridSearchChunks(params: {
         headingPath: documentChunks.headingPath,
         content: documentChunks.content,
         embedding: documentChunks.embedding,
-        ftsScore: sql<number>`MATCH(${documentChunks.content}) AGAINST(${trimmedQuery} IN NATURAL LANGUAGE MODE)`,
+        ftsScore: ftsExpr,
       })
       .from(documentChunks)
       .innerJoin(documents, eq(documentChunks.documentId, documents.id))
@@ -344,7 +344,9 @@ export async function hybridSearchChunks(params: {
           visibleChunksWhere(params.userId),
           eq(documentChunks.subjectId, params.subjectId)
         )
-      );
+      )
+      .orderBy(desc(ftsExpr))
+      .limit(40);
   } catch {
     // Graceful fallback when FULLTEXT index is absent or query triggers FTS parser error
     const fallbackRows = await appDb
@@ -364,7 +366,8 @@ export async function hybridSearchChunks(params: {
           visibleChunksWhere(params.userId),
           eq(documentChunks.subjectId, params.subjectId)
         )
-      );
+      )
+      .limit(60);
 
     rows = fallbackRows.map((row) => ({ ...row, ftsScore: 0 }));
   }
@@ -516,42 +519,39 @@ export function verifyChecklistEvidence(
 }
 
 /**
- * Validates Feynman self-explanation: requires trimmed length >= 40 chars
- * and at least 2 distinct sentences (separated by `.`, `!`, `?`, or `\n`).
+ * Builds a balanced 1..3 point analytic rubric checklist from a reference model
+ * answer when an imported/OCR essay question lacks an explicit checklist.
  */
-export function validateFeynmanExplanation(
-  text: string
-): FeynmanValidationResult {
-  const trimmed = text.trim();
-  const sentences = trimmed
-    .split(/[.!?\n]+/)
-    .map((part) => part.trim())
-    .filter((part) => part.length >= 3);
+export function buildFallbackRubricChecklist(params: {
+  modelAnswerMarkdown: string;
+  sourceChunkId?: string | null;
+  sourcePage?: number | null;
+}): RubricChecklistItem[] {
+  const clean = params.modelAnswerMarkdown.replace(/\s+/g, " ").trim();
+  if (!clean) return [];
 
-  const sentenceCount = sentences.length;
+  const segments = clean
+    .split(/[.!?\n;]+/)
+    .map((s) => s.trim())
+    .filter((s) => s.length >= 8)
+    .slice(0, 3);
 
-  if (trimmed.length < 40) {
-    return {
-      valid: false,
-      reason: "Giải thích Feynman cần tối thiểu 40 ký tự.",
-      trimmed,
-      sentenceCount,
-    };
-  }
+  const items = segments.length > 0 ? segments : [clean.slice(0, 220)];
+  const baseWeight = Number((1 / items.length).toFixed(4));
+  const chunkId = params.sourceChunkId?.trim() || "manual_rubric";
+  const sourcePage =
+    typeof params.sourcePage === "number" && params.sourcePage >= 1
+      ? Math.round(params.sourcePage)
+      : 1;
 
-  if (sentenceCount < 2) {
-    return {
-      valid: false,
-      reason:
-        "Giải thích Feynman cần ít nhất 2 câu rõ ý (ngăn cách bằng dấu chấm, chấm hỏi, chấm than hoặc xuống dòng).",
-      trimmed,
-      sentenceCount,
-    };
-  }
-
-  return {
-    valid: true,
-    trimmed,
-    sentenceCount,
-  };
+  return items.map((concept, idx) => ({
+    id: `chk_auto_${idx + 1}`,
+    key_concept: concept.slice(0, 240),
+    point_weight:
+      idx === items.length - 1
+        ? Number((1 - baseWeight * (items.length - 1)).toFixed(4))
+        : baseWeight,
+    source_chunk_id: chunkId,
+    source_page: sourcePage,
+  }));
 }

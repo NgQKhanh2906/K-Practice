@@ -23,6 +23,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
+import { InfoTooltip } from "@/components/ui/info-tooltip";
 import { Select } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 
@@ -74,7 +75,7 @@ const SOURCE_TABS: Array<{
     limitLabel: "Tối đa 25 MB",
     title: "Kéo-thả tệp PDF vào đây hoặc bấm để chọn",
     description:
-      "Tự động tách lớp văn bản không tốn token trước khi chia lô 12 trang qua Gemini OCR nếu là PDF scan.",
+      "Hệ thống đọc văn bản trực tiếp hoặc nhận diện trang scan tự động để tách câu hỏi.",
     icon: FileText,
   },
   {
@@ -84,7 +85,7 @@ const SOURCE_TABS: Array<{
     limitLabel: "Tối đa 25 MB",
     title: "Kéo-thả tài liệu Word .docx vào đây hoặc bấm để chọn",
     description:
-      "Chuyển đổi công thức OMML sang LaTeX chuẩn xác ngay trên máy chủ trước khi trích xuất câu hỏi.",
+      "Giữ nguyên công thức toán học trong tài liệu Word khi tách thành câu hỏi.",
     icon: FileType2,
   },
   {
@@ -94,7 +95,7 @@ const SOURCE_TABS: Array<{
     limitLabel: "Tối đa 5 MB",
     title: "Kéo-thả ảnh chụp đề thi (PNG, JPG, WebP) hoặc bấm để chọn",
     description:
-      "Giữ bản xem trước ảnh gốc để đối chiếu song song trên màn hình Hậu kiểm Split-View.",
+      "Lưu ảnh gốc để đối chiếu trực tiếp cạnh câu hỏi trong bước Hậu kiểm.",
     icon: ImageIcon,
   },
   {
@@ -444,12 +445,19 @@ export function IngestionDropzone({
       <CardHeader>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <CardTitle className="flex items-center gap-2 text-lg">
-              <UploadCloud className="h-5 w-5 text-[var(--brand-primary)]" />
-              <span>Nạp tài liệu đa nguồn</span>
-            </CardTitle>
+            <div className="flex items-center gap-2">
+              <CardTitle className="flex items-center gap-2 text-lg">
+                <UploadCloud className="h-5 w-5 text-[var(--brand-primary)]" />
+                <span>Nạp tài liệu đa nguồn</span>
+              </CardTitle>
+              <InfoTooltip
+                title="Cơ chế tiền xử lý tiết kiệm"
+                content="Tệp Word (chuyển OMML sang LaTeX) và PDF văn bản được trích xuất cục bộ không tốn token AI trước khi chia lô 12 trang để tạo câu hỏi và kho ngữ liệu."
+              />
+            </div>
             <CardDescription className="mt-1">
-              Tiền xử lý không tốn token AI cho DOCX (OMML sang LaTeX) và PDF có lớp chữ trước khi chia lô 12 trang.
+              Chọn môn học (hệ thống hoặc cá nhân) và nguồn tệp bạn muốn tách câu
+              hỏi.
             </CardDescription>
           </div>
           <div className="flex flex-wrap gap-1.5">

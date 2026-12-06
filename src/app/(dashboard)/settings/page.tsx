@@ -23,6 +23,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { InfoTooltip } from "@/components/ui/info-tooltip";
 import { Label } from "@/components/ui/label";
 import { NumericInput } from "@/components/ui/numeric-input";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -183,7 +184,7 @@ export default function SettingsPage() {
       setSaveFeedback("success");
       window.setTimeout(() => setSaveFeedback("idle"), 2400);
       const okMsg =
-        "Đã lưu cấu hình thành công. Khóa API đã được mã hóa AES-256-GCM trong cơ sở dữ liệu.";
+        "Đã lưu cấu hình thành công. Khóa API của bạn đã được mã hóa an toàn.";
       setSuccessMsg(okMsg);
       toast.success("Đã lưu cấu hình");
     } catch {
@@ -262,7 +263,7 @@ export default function SettingsPage() {
       setData(payload.data);
       setPlainMcpToken(payload.data.plain_mcp_token ?? null);
       setCopiedToken(false);
-      setSuccessMsg("Đã tạo MCP Token mới và lưu mã băm SHA-256 an toàn.");
+      setSuccessMsg("Đã tạo MCP Token mới và lưu an toàn.");
       toast.success("Đã tạo MCP Token mới");
     } catch {
       const msg = "Lỗi kết nối máy chủ khi tạo MCP Token.";
@@ -289,7 +290,7 @@ export default function SettingsPage() {
     {
       slot: "primary" as const,
       id: "key-primary",
-      label: "Khóa 1: Chính (OCR / RAG / Trích xuất đề)",
+      label: "Khóa 1: Chính (Đọc tài liệu & Tạo câu hỏi)",
       masked: data?.gemini_keys_masked.primary ?? null,
       value: primaryKey,
       onChange: setPrimaryKey,
@@ -297,7 +298,7 @@ export default function SettingsPage() {
     {
       slot: "sql" as const,
       id: "key-sql",
-      label: "Khóa 2: SQL Lab & Gia sư Socratic",
+      label: "Khóa 2: Phòng Lab SQL & Gợi ý từng bước",
       masked: data?.gemini_keys_masked.sql ?? null,
       value: sqlKey,
       onChange: setSqlKey,
@@ -305,7 +306,7 @@ export default function SettingsPage() {
     {
       slot: "backup" as const,
       id: "key-backup",
-      label: "Khóa 3: Dự phòng khi gặp HTTP 429",
+      label: "Khóa 3: Dự phòng khi hết lượt",
       masked: data?.gemini_keys_masked.backup ?? null,
       value: backupKey,
       onChange: setBackupKey,
@@ -466,12 +467,15 @@ export default function SettingsPage() {
                   <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--bg-surface-muted)] text-[var(--brand-primary)]">
                     <Key className="h-4 w-4" />
                   </span>
-                  <span>Đa khóa Gemini API Free (BYOK Rotation)</span>
+                  <span>Khóa Gemini cá nhân</span>
+                  <InfoTooltip
+                    title="Bảo mật & Xoay vòng khóa BYOK"
+                    content="Khóa được mã hóa AES-256-GCM trước khi lưu MySQL và không bao giờ trả bản rõ về client. Hệ thống tự động xoay vòng sang khóa dự phòng nếu một khóa gặp giới hạn HTTP 429."
+                  />
                 </CardTitle>
                 <CardDescription>
-                  Khóa được mã hóa AES-256-GCM trước khi lưu MySQL và không bao
-                  giờ hiển thị lại bản rõ. Để trống nếu không muốn thay đổi khóa
-                  hiện có.
+                  Dùng khóa API riêng của bạn và tự động xoay vòng khi cần. Để
+                  trống nếu muốn giữ nguyên khóa hiện có.
                 </CardDescription>
               </CardHeader>
 
@@ -578,10 +582,15 @@ export default function SettingsPage() {
                   <Alert variant="warning">
                     <AlertTitle>Sao chép MCP Token ngay bây giờ</AlertTitle>
                     <AlertDescription className="mt-2 space-y-2">
-                      <p className="text-xs">
-                        Hệ thống chỉ lưu mã băm SHA-256 và không thể hiển thị
-                        lại token này sau khi bạn rời trang.
-                      </p>
+                      <div className="flex items-center gap-1.5 text-xs">
+                        <p>
+                          Token chỉ hiển thị một lần duy nhất ngay lúc tạo. Hãy
+                          lưu lại trước khi rời trang.
+                        </p>
+                        <InfoTooltip
+                          content="Máy chủ chỉ lưu mã băm một chiều SHA-256 nên không thể đọc hoặc khôi phục lại token gốc."
+                        />
+                      </div>
                       <div className="flex items-center gap-2">
                         <code className="flex-1 overflow-x-auto rounded-[16px] bg-[var(--bg-surface)] px-3.5 py-2 font-mono text-xs text-[var(--text-primary)]">
                           {plainMcpToken}

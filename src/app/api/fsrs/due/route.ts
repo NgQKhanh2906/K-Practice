@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { and, asc, eq, inArray, lte, sql } from "drizzle-orm";
 import type { NextRequest } from "next/server";
 import { z } from "zod";
 import { AppError, handleApiError, ok } from "@/lib/api-response";
@@ -31,8 +31,10 @@ export async function GET(request: NextRequest) {
     };
     const query = dueQuerySchema.parse(rawParams);
     const now = new Date();
-    await ensureUserFsrsCards(userId);
-    const effectiveSubjects = await getEffectiveSubjectsForUser(userId);
+    const [, effectiveSubjects] = await Promise.all([
+      ensureUserFsrsCards(userId),
+      getEffectiveSubjectsForUser(userId),
+    ]);
     const subjectMap = new Map(effectiveSubjects.map((s) => [s.id, s]));
 
     let requestedSubjectRetention: number | null = null;
@@ -46,83 +48,148 @@ export async function GET(request: NextRequest) {
       requestedSubjectRetention = getEffectiveRetention(daysLeft);
     }
 
-    const conditions = [
-      eq(fsrsCards.userId, userId),
-      eq(studyItems.isVerified, true),
-    ];
-    if (query.subject_id) {
-      conditions.push(eq(studyItems.subjectId, query.subject_id));
+    const visibleSubjectIds = Array.from(subjectMap.keys());
+    if (visibleSubjectIds.length === 0) {
+      return ok({
+        effective_target_retention: requestedSubjectRetention ?? 0.9,
+        total_due: 0,
+        learning_due_count: 0,
+        review_due_count: 0,
+        learning_queue: [],
+        review_queue: [],
+      });
     }
 
-    const rows = await appDb
-      .select({
-        cardId: fsrsCards.id,
-        studyItemId: fsrsCards.studyItemId,
-        state: fsrsCards.state,
-        due: fsrsCards.due,
-        stability: fsrsCards.stability,
-        difficulty: fsrsCards.difficulty,
-        elapsedDays: fsrsCards.elapsedDays,
-        scheduledDays: fsrsCards.scheduledDays,
-        reps: fsrsCards.reps,
-        lapses: fsrsCards.lapses,
-        consecutiveAgain: fsrsCards.consecutiveAgain,
-        lastReview: fsrsCards.lastReview,
-        subjectId: studyItems.subjectId,
-        itemType: studyItems.itemType,
-        topicTag: studyItems.topicTag,
-        taxonomyTag: studyItems.taxonomyTag,
-        difficultyLevel: studyItems.difficultyLevel,
-        contentJson: studyItems.contentJson,
-      })
-      .from(fsrsCards)
-      .innerJoin(studyItems, eq(fsrsCards.studyItemId, studyItems.id))
-      .where(and(...conditions));
+    const baseConditions = [
+      eq(fsrsCards.userId, userId),
+      eq(studyItems.isVerified, true),
+      lte(fsrsCards.due, now),
+      inArray(studyItems.subjectId, visibleSubjectIds),
+    ];
+    if (query.subject_id) {
+      baseConditions.push(eq(studyItems.subjectId, query.subject_id));
+    }
 
-    const enriched = rows
-      .filter((row) => subjectMap.has(row.subjectId))
-      .map((row) => {
-        const subj = subjectMap.get(row.subjectId)!;
-        const daysLeft = calculateDaysLeft(subj.examDate, now);
-        const effectiveRetention = getEffectiveRetention(daysLeft);
-        return {
-          card_id: row.cardId,
-          study_item_id: row.studyItemId,
-          state: row.state,
-          due: row.due,
-          stability: row.stability,
-          difficulty: row.difficulty,
-          elapsed_days: row.elapsedDays,
-          scheduled_days: row.scheduledDays,
-          reps: row.reps,
-          lapses: row.lapses,
-          consecutive_again: row.consecutiveAgain,
-          last_review: row.lastReview,
-          is_leech: isLeechCard(row.lapses, row.consecutiveAgain),
-          subject: {
-            id: subj.id,
-            name: subj.name,
-            color: subj.color,
-            days_left: daysLeft,
-            effective_target_retention: effectiveRetention,
-          },
-          study_item: {
-            id: row.studyItemId,
-            item_type: row.itemType,
-            topic_tag: row.topicTag,
-            taxonomy_tag: row.taxonomyTag,
-            difficulty_level: row.difficultyLevel,
-            content_json: row.contentJson,
-          },
-        };
-      });
+    const dueSelectFields = {
+      cardId: fsrsCards.id,
+      studyItemId: fsrsCards.studyItemId,
+      state: fsrsCards.state,
+      due: fsrsCards.due,
+      stability: fsrsCards.stability,
+      difficulty: fsrsCards.difficulty,
+      elapsedDays: fsrsCards.elapsedDays,
+      scheduledDays: fsrsCards.scheduledDays,
+      reps: fsrsCards.reps,
+      lapses: fsrsCards.lapses,
+      consecutiveAgain: fsrsCards.consecutiveAgain,
+      lastReview: fsrsCards.lastReview,
+      subjectId: studyItems.subjectId,
+      itemType: studyItems.itemType,
+      topicTag: studyItems.topicTag,
+      taxonomyTag: studyItems.taxonomyTag,
+      difficultyLevel: studyItems.difficultyLevel,
+      contentJson: studyItems.contentJson,
+    };
 
-    const { learning_queue, review_queue } = partitionDueQueues(enriched, now);
+    const [dueCountRows, learningRows, reviewRows] = await Promise.all([
+      appDb
+        .select({
+          subjectId: studyItems.subjectId,
+          state: fsrsCards.state,
+          cnt: sql<number>`COUNT(*)`,
+        })
+        .from(fsrsCards)
+        .innerJoin(studyItems, eq(fsrsCards.studyItemId, studyItems.id))
+        .where(and(...baseConditions))
+        .groupBy(studyItems.subjectId, fsrsCards.state),
+      appDb
+        .select(dueSelectFields)
+        .from(fsrsCards)
+        .innerJoin(studyItems, eq(fsrsCards.studyItemId, studyItems.id))
+        .where(
+          and(
+            ...baseConditions,
+            inArray(fsrsCards.state, ["new", "learning"])
+          )
+        )
+        .orderBy(asc(fsrsCards.due))
+        .limit(query.limit),
+      appDb
+        .select(dueSelectFields)
+        .from(fsrsCards)
+        .innerJoin(studyItems, eq(fsrsCards.studyItemId, studyItems.id))
+        .where(
+          and(
+            ...baseConditions,
+            inArray(fsrsCards.state, ["review", "relearning"])
+          )
+        )
+        .orderBy(asc(fsrsCards.due))
+        .limit(query.limit),
+    ]);
 
-    const maxRetentionInDue = enriched.reduce(
-      (maxVal, item) =>
-        Math.max(maxVal, item.subject.effective_target_retention),
-      0.9
+    let learningDueCount = 0;
+    let reviewDueCount = 0;
+    let maxRetentionInDue = 0.9;
+    for (const row of dueCountRows) {
+      const cnt = Number(row.cnt);
+      if (row.state === "new" || row.state === "learning") {
+        learningDueCount += cnt;
+      } else {
+        reviewDueCount += cnt;
+      }
+      const subj = subjectMap.get(row.subjectId);
+      if (subj) {
+        const ret = getEffectiveRetention(calculateDaysLeft(subj.examDate, now));
+        if (ret > maxRetentionInDue) {
+          maxRetentionInDue = ret;
+        }
+      }
+    }
+
+    const mapDueRow = (row: (typeof learningRows)[number]) => {
+      const subj = subjectMap.get(row.subjectId)!;
+      const daysLeft = calculateDaysLeft(subj.examDate, now);
+      const effectiveRetention = getEffectiveRetention(daysLeft);
+      return {
+        card_id: row.cardId,
+        study_item_id: row.studyItemId,
+        state: row.state,
+        due: row.due,
+        stability: row.stability,
+        difficulty: row.difficulty,
+        elapsed_days: row.elapsedDays,
+        scheduled_days: row.scheduledDays,
+        reps: row.reps,
+        lapses: row.lapses,
+        consecutive_again: row.consecutiveAgain,
+        last_review: row.lastReview,
+        is_leech: isLeechCard(row.lapses, row.consecutiveAgain),
+        subject: {
+          id: subj.id,
+          name: subj.name,
+          color: subj.color,
+          days_left: daysLeft,
+          effective_target_retention: effectiveRetention,
+        },
+        study_item: {
+          id: row.studyItemId,
+          item_type: row.itemType,
+          topic_tag: row.topicTag,
+          taxonomy_tag: row.taxonomyTag,
+          difficulty_level: row.difficultyLevel,
+          content_json: row.contentJson,
+        },
+      };
+    };
+
+    const { learning_queue } = partitionDueQueues(
+      learningRows.map(mapDueRow),
+      now
+    );
+    const { review_queue } = partitionDueQueues(
+      reviewRows.map(mapDueRow),
+      now
     );
 
     const effectiveTargetRetention =
@@ -130,9 +197,9 @@ export async function GET(request: NextRequest) {
 
     return ok({
       effective_target_retention: effectiveTargetRetention,
-      total_due: learning_queue.length + review_queue.length,
-      learning_due_count: learning_queue.length,
-      review_due_count: review_queue.length,
+      total_due: learningDueCount + reviewDueCount,
+      learning_due_count: learningDueCount,
+      review_due_count: reviewDueCount,
       learning_queue: learning_queue.slice(0, query.limit),
       review_queue: review_queue.slice(0, query.limit),
     });

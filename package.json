@@ -19,11 +19,9 @@
     "materials:sync": "tsx scripts/materials-sync.ts"
   },
   "dependencies": {
-    "@aidalinfo/office-to-markdown": "latest",
     "@ai-sdk/google": "latest",
+    "@aidalinfo/office-to-markdown": "latest",
     "@codemirror/lang-sql": "latest",
-    "@modelcontextprotocol/sdk": "latest",
-    "@monaco-editor/react": "latest",
     "@uiw/react-codemirror": "latest",
     "ai": "latest",
     "anki-apkg-export": "latest",

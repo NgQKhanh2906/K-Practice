@@ -27,7 +27,7 @@ interface QuestionNavigatorGridProps {
   className?: string;
 }
 
-export function QuestionNavigatorGrid({
+export const QuestionNavigatorGrid = React.memo(function QuestionNavigatorGrid({
   questions,
   currentIndex,
   onSelectQuestion,
@@ -66,7 +66,7 @@ export function QuestionNavigatorGrid({
         </span>
       </div>
 
-      <div className="grid max-h-[320px] grid-cols-5 gap-2 overflow-y-auto p-0.5 pr-1">
+      <div className="grid max-h-[320px] grid-cols-5 gap-2 overflow-y-auto p-2.5 pr-3 scroll-py-2">
         {questions.map((q, idx) => {
           const ans = answers[q.study_item_id];
           const isAnswered = ans !== undefined && ans.selected_index !== null;
@@ -94,7 +94,7 @@ export function QuestionNavigatorGrid({
               aria-label={`Câu ${idx + 1}${isAnswered ? ", đã trả lời" : ", chưa làm"}${isFlagged ? ", đã gắn cờ" : ""}`}
               aria-current={isCurrent ? "step" : undefined}
               className={cn(
-                "relative flex h-9 items-center justify-center rounded-full border font-mono text-xs font-semibold tabular-nums transition-[background-color,border-color,color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
+                "relative mx-auto flex h-9 w-10 items-center justify-center rounded-[12px] border font-mono text-xs font-semibold tabular-nums transition-[background-color,border-color,color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
                 stateClasses,
                 isCurrent &&
                   "ring-2 ring-[var(--border-focus)] ring-offset-2 ring-offset-[var(--bg-surface)]"
@@ -140,4 +140,4 @@ export function QuestionNavigatorGrid({
       </div>
     </div>
   );
-}
+});

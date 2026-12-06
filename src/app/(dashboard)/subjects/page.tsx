@@ -37,6 +37,7 @@ import { NumericInput } from "@/components/ui/numeric-input";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/shared/empty-state";
+import { InfoTooltip } from "@/components/ui/info-tooltip";
 import { useToast } from "@/components/ui/toast";
 import { parseNumericDraft } from "@/lib/numeric-input";
 import { cn } from "@/lib/utils";
@@ -390,12 +391,18 @@ export default function SubjectsPage() {
       <section className="rounded-[24px] border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-bento-card)] md:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0 space-y-1">
-            <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
-              Quản lý Môn học &amp; Kỳ thi
-            </h1>
+            <div className="flex items-center gap-2">
+              <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+                Quản lý Môn học &amp; Kỳ thi
+              </h1>
+              <InfoTooltip
+                title="Thuật toán lập lịch & Trọng số"
+                content="Các tham số ngày thi, ngày đệm và trọng số được dùng để tính mức độ ưu tiên theo Largest Remainder và điều chỉnh mục tiêu ghi nhớ của mô hình FSRS."
+              />
+            </div>
             <p className="text-sm text-[var(--text-secondary)]">
-              Thiết lập ngày thi, số ngày đệm và trọng số ưu tiên để thuật toán
-              FSRS chia lịch mỗi ngày.
+              Thiết lập ngày thi, số ngày đệm và mức độ ưu tiên để hệ thống sắp
+              xếp lịch học hằng ngày.
             </p>
           </div>
 
@@ -493,7 +500,7 @@ export default function SubjectsPage() {
       ) : subjectsList.length === 0 ? (
         <EmptyState
           title="Chưa có môn học nào"
-          description="Thêm môn học đầu tiên với ngày thi và trọng số ưu tiên để bắt đầu nhập đề cương và lập lịch ôn tập FSRS."
+          description="Thêm môn học đầu tiên với ngày thi và mức ưu tiên để bắt đầu nhập tài liệu và lập lịch ôn tập."
           icon={<BookOpen className="h-6 w-6" />}
           illustrationSrc="/images/nature/empty-subjects-meadow.png"
           illustrationAlt="Linh vật thiên nhiên đồng hành trên đồi cỏ xanh"
@@ -576,7 +583,7 @@ export default function SubjectsPage() {
                   <div className="grid grid-cols-2 gap-2.5 rounded-[18px] bg-[var(--bg-surface-muted)] p-3.5 text-xs">
                     <div>
                       <p className="text-[11px] text-[var(--text-muted)]">
-                        Ngưỡng FSRS
+                        Mục tiêu nhớ
                       </p>
                       <p className="mt-0.5 font-mono font-semibold text-[var(--text-primary)] tabular-nums">
                         {Math.round(subj.target_retention * 100)}%
@@ -623,6 +630,7 @@ export default function SubjectsPage() {
                     <div className="flex items-center gap-1">
                       <Link
                         href={`/quiz?subject_id=${encodeURIComponent(subj.id)}`}
+                        prefetch={false}
                         aria-label={`Ôn tập môn ${subj.name}`}
                         title="Vào ôn tập"
                         className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--bg-surface-muted)] text-[var(--text-primary)] transition-[background-color,color] duration-150 hover:bg-[var(--brand-primary)] hover:text-white"
@@ -680,7 +688,7 @@ export default function SubjectsPage() {
             <DialogDescription>
               {editingSubject?.is_system
                 ? "Tên và mã học phần của môn dùng chung được cố định. Bạn có thể tự chỉnh ngày thi, số ngày đệm, trọng số, thời lượng và màu sắc cho kế hoạch học của riêng mình."
-                : "Các tham số này quyết định trực tiếp thứ tự ưu tiên trên Dashboard và ngưỡng ghi nhớ FSRS."}
+                : "Các tham số này quyết định thứ tự ưu tiên trên Dashboard và tần suất nhắc ôn."}
             </DialogDescription>
           </DialogHeader>
 
@@ -852,7 +860,7 @@ export default function SubjectsPage() {
               <span className="font-semibold text-[var(--text-primary)]">
                 {deletingSubject?.name}
               </span>
-              ? Toàn bộ tài liệu, câu hỏi và thẻ FSRS thuộc môn này sẽ bị xóa
+              ? Toàn bộ tài liệu, câu hỏi và thẻ ôn tập thuộc môn này sẽ bị xóa
               vĩnh viễn.
             </DialogDescription>
           </DialogHeader>

@@ -35,8 +35,14 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
+import { InfoTooltip } from "@/components/ui/info-tooltip";
 import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
+import {
+  resolveDisplayedCorrectIndex,
+  tryAcquireInstantSelectionLock,
+} from "@/lib/quiz/cbt-helpers";
+import { validateFeynmanExplanation } from "@/lib/rag/feynman-validation";
 import { QuestionNavigatorGrid } from "./question-navigator-grid";
 
 export type QuizMode = "chapter" | "mock" | "weakness" | "interleaved";
@@ -117,6 +123,85 @@ function formatSecondsClock(totalSec: number): string {
   return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
 }
 
+interface ExamTimerClockProps {
+  initialElapsedSec: number;
+  timeLimitSec: number | null;
+  isPaused: boolean;
+  isCompleted: boolean;
+  onTickElapsed: (elapsedSec: number) => void;
+  onExpire: () => void;
+}
+
+const ExamTimerClock = React.memo(function ExamTimerClock({
+  initialElapsedSec,
+  timeLimitSec,
+  isPaused,
+  isCompleted,
+  onTickElapsed,
+  onExpire,
+}: ExamTimerClockProps) {
+  const [elapsedSec, setElapsedSec] = React.useState(initialElapsedSec);
+  const onTickRef = React.useRef(onTickElapsed);
+  const onExpireRef = React.useRef(onExpire);
+  const expiredFiredRef = React.useRef(false);
+
+  React.useEffect(() => {
+    onTickRef.current = onTickElapsed;
+  }, [onTickElapsed]);
+
+  React.useEffect(() => {
+    onExpireRef.current = onExpire;
+  }, [onExpire]);
+
+  React.useEffect(() => {
+    if (isPaused || isCompleted) return;
+    const timer = window.setInterval(() => {
+      setElapsedSec((prev) => {
+        const next = prev + 1;
+        onTickRef.current(next);
+        if (
+          timeLimitSec !== null &&
+          next >= timeLimitSec &&
+          !expiredFiredRef.current
+        ) {
+          expiredFiredRef.current = true;
+          queueMicrotask(() => onExpireRef.current());
+        }
+        return next;
+      });
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [isPaused, isCompleted, timeLimitSec]);
+
+  const remainingSec =
+    timeLimitSec !== null ? Math.max(0, timeLimitSec - elapsedSec) : null;
+  const isLowTime = remainingSec !== null && remainingSec <= 120;
+  const isCriticalTime = remainingSec !== null && remainingSec <= 30;
+
+  return (
+    <div
+      className={cn(
+        "flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 font-mono text-sm font-semibold tabular-nums shadow-sm",
+        isCriticalTime && !isCompleted
+          ? "border-[var(--status-danger)] bg-[var(--status-danger-bg)] text-[var(--status-danger)]"
+          : isLowTime && !isCompleted
+            ? "border-[var(--status-warning)] bg-[var(--status-warning-bg)] text-[var(--status-warning)]"
+            : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-primary)]"
+      )}
+      title={
+        timeLimitSec !== null ? "Thời gian còn lại" : "Thời gian đã làm"
+      }
+    >
+      <Clock className="h-4 w-4 shrink-0" />
+      <span>
+        {remainingSec !== null && !isCompleted
+          ? formatSecondsClock(remainingSec)
+          : formatSecondsClock(elapsedSec)}
+      </span>
+    </div>
+  );
+});
+
 function buildInitialAnswers(
   questions: CbtQuestionItem[],
   initialResults: CbtQuestionResult[] | null,
@@ -189,7 +274,10 @@ export function CbtExamWorkspace({
     Record<string, CbtQuestionResult>
   >(() => buildInitialResultsMap(initialResults, initialPartialChecked));
   const [currentIndex, setCurrentIndex] = React.useState(0);
-  const [elapsedSec, setElapsedSec] = React.useState(initialTimeSpentSec);
+  const [hydratedElapsedSec, setHydratedElapsedSec] =
+    React.useState(initialTimeSpentSec);
+  const [finalTimeSpentSec, setFinalTimeSpentSec] =
+    React.useState(initialTimeSpentSec);
   const [isCompleted, setIsCompleted] = React.useState(initialCompleted);
   const [score, setScore] = React.useState<number | null>(initialScore);
   const [correctCount, setCorrectCount] = React.useState(initialCorrectCount);
@@ -204,7 +292,6 @@ export function CbtExamWorkspace({
   );
   const [confirmSubmitOpen, setConfirmSubmitOpen] = React.useState(false);
   const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
-  const [coldStartBanner, setColdStartBanner] = React.useState(false);
   const [isFullscreen, setIsFullscreen] = React.useState(false);
   const [reviewFilter, setReviewFilter] = React.useState<
     "all" | "wrong" | "flagged"
@@ -222,9 +309,66 @@ export function CbtExamWorkspace({
   >({});
 
   const autoSubmittedRef = React.useRef(false);
+  const instantCheckLockRef = React.useRef<Set<string>>(new Set());
+  const elapsedSecRef = React.useRef<number>(initialTimeSpentSec);
+  const answersRef = React.useRef(answers);
+  const resultsRef = React.useRef(resultsByItemId);
+  const currentIndexRef = React.useRef(currentIndex);
+  const durationMapRef = React.useRef<Record<string, number>>({});
+  const activeItemIdRef = React.useRef<string | undefined>(
+    questions[0]?.study_item_id
+  );
+  const questionStartMsRef = React.useRef<number>(0);
+
+  React.useEffect(() => {
+    answersRef.current = answers;
+  }, [answers]);
+
+  React.useEffect(() => {
+    resultsRef.current = resultsByItemId;
+  }, [resultsByItemId]);
+
+  React.useEffect(() => {
+    currentIndexRef.current = currentIndex;
+  }, [currentIndex]);
+
+  const flushCurrentQuestionDuration = React.useCallback(() => {
+    const nowMs = Date.now();
+    const prevId = activeItemIdRef.current;
+    if (prevId && questionStartMsRef.current > 0) {
+      const delta = Math.max(0, nowMs - questionStartMsRef.current);
+      durationMapRef.current[prevId] =
+        (durationMapRef.current[prevId] ?? 0) + delta;
+    }
+    questionStartMsRef.current = nowMs;
+  }, []);
+
+  const persistDraftNow = React.useCallback(() => {
+    if (!draftHydrated || isCompleted) return;
+    flushCurrentQuestionDuration();
+    try {
+      const mergedAnswers: Record<string, CbtAnswerState> = {};
+      for (const [id, st] of Object.entries(answersRef.current)) {
+        mergedAnswers[id] = {
+          ...st,
+          duration_ms: durationMapRef.current[id] ?? st.duration_ms,
+        };
+      }
+      const payload: CbtDraftStorage = {
+        answers: mergedAnswers,
+        currentIndex: currentIndexRef.current,
+        elapsedSec: elapsedSecRef.current,
+        updatedAt: Date.now(),
+      };
+      window.localStorage.setItem(draftKey, JSON.stringify(payload));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [draftHydrated, draftKey, flushCurrentQuestionDuration, isCompleted]);
 
   // Hydrate draft from localStorage on mount when exam is still active
   React.useEffect(() => {
+    questionStartMsRef.current = Date.now();
     if (initialCompleted) {
       return;
     }
@@ -242,16 +386,16 @@ export function CbtExamWorkspace({
               for (const q of questions) {
                 const saved = parsed.answers?.[q.study_item_id];
                 if (saved) {
+                  const savedDur =
+                    typeof saved.duration_ms === "number" ? saved.duration_ms : 0;
+                  durationMapRef.current[q.study_item_id] = savedDur;
                   merged[q.study_item_id] = {
                     selected_index:
                       typeof saved.selected_index === "number"
                         ? saved.selected_index
                         : null,
                     flagged: Boolean(saved.flagged),
-                    duration_ms:
-                      typeof saved.duration_ms === "number"
-                        ? saved.duration_ms
-                        : 0,
+                    duration_ms: savedDur,
                   };
                 }
               }
@@ -264,14 +408,19 @@ export function CbtExamWorkspace({
             parsed.currentIndex < questions.length
           ) {
             setCurrentIndex(parsed.currentIndex);
+            activeItemIdRef.current =
+              questions[parsed.currentIndex]?.study_item_id;
           }
           if (typeof parsed.elapsedSec === "number" && parsed.elapsedSec >= 0) {
-            setElapsedSec(parsed.elapsedSec);
+            elapsedSecRef.current = parsed.elapsedSec;
+            setHydratedElapsedSec(parsed.elapsedSec);
+            setFinalTimeSpentSec(parsed.elapsedSec);
           }
         }
       } catch {
         // Ignore malformed localStorage draft
       } finally {
+        questionStartMsRef.current = Date.now();
         setDraftHydrated(true);
       }
     });
@@ -281,21 +430,27 @@ export function CbtExamWorkspace({
     };
   }, [draftKey, initialCompleted, questions]);
 
-  // Persist draft to localStorage
+  // Debounced draft persistence on answer/question change + flush on tab hide/unload
   React.useEffect(() => {
     if (!draftHydrated || isCompleted) return;
-    try {
-      const payload: CbtDraftStorage = {
-        answers,
-        currentIndex,
-        elapsedSec,
-        updatedAt: Date.now(),
-      };
-      window.localStorage.setItem(draftKey, JSON.stringify(payload));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [answers, currentIndex, draftHydrated, draftKey, elapsedSec, isCompleted]);
+    const timer = window.setTimeout(persistDraftNow, 1500);
+    return () => window.clearTimeout(timer);
+  }, [answers, currentIndex, draftHydrated, isCompleted, persistDraftNow]);
+
+  React.useEffect(() => {
+    if (!draftHydrated || isCompleted) return;
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") {
+        persistDraftNow();
+      }
+    };
+    window.addEventListener("beforeunload", persistDraftNow);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      window.removeEventListener("beforeunload", persistDraftNow);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [draftHydrated, isCompleted, persistDraftNow]);
 
   // Sync fullscreen status listener
   React.useEffect(() => {
@@ -309,49 +464,32 @@ export function CbtExamWorkspace({
 
   const currentQuestion = questions[currentIndex];
 
-  // Active timer & per-question duration tracker
+  // Track active question timing via ref without triggering 1s state re-renders
   React.useEffect(() => {
     if (!draftHydrated || isCompleted) return;
+    flushCurrentQuestionDuration();
+    activeItemIdRef.current = currentQuestion?.study_item_id;
+  }, [currentQuestion?.study_item_id, draftHydrated, flushCurrentQuestionDuration, isCompleted]);
 
-    const timer = window.setInterval(() => {
-      setElapsedSec((prev) => prev + 1);
-      if (currentQuestion) {
-        setAnswers((prev) => {
-          const cur = prev[currentQuestion.study_item_id] ?? {
-            selected_index: null,
-            flagged: false,
-            duration_ms: 0,
-          };
-          return {
-            ...prev,
-            [currentQuestion.study_item_id]: {
-              ...cur,
-              duration_ms: cur.duration_ms + 1000,
-            },
-          };
-        });
-      }
-    }, 1000);
-
-    return () => window.clearInterval(timer);
-  }, [currentQuestion, draftHydrated, isCompleted]);
+  const handleTickElapsed = React.useCallback((sec: number) => {
+    elapsedSecRef.current = sec;
+  }, []);
 
   const handleSubmitExam = React.useCallback(async () => {
     if (isSubmitting || isCompleted) return;
+    flushCurrentQuestionDuration();
+    const spentSec = elapsedSecRef.current;
     setConfirmSubmitOpen(false);
     setErrorMsg(null);
     setIsSubmitting(true);
 
-    const coldTimer = window.setTimeout(() => {
-      setColdStartBanner(true);
-    }, 3000);
-
     try {
+      const latestAnswers = answersRef.current;
       const payload = {
         attempt_id: attemptId,
-        time_spent_sec: elapsedSec,
+        time_spent_sec: spentSec,
         answers: questions.map((q) => {
-          const st = answers[q.study_item_id] ?? {
+          const st = latestAnswers[q.study_item_id] ?? {
             selected_index: null,
             flagged: false,
             duration_ms: 0,
@@ -360,7 +498,8 @@ export function CbtExamWorkspace({
             study_item_id: q.study_item_id,
             selected_index: st.selected_index,
             flagged: st.flagged,
-            duration_ms: st.duration_ms,
+            duration_ms:
+              durationMapRef.current[q.study_item_id] ?? st.duration_ms,
           };
         }),
       };
@@ -400,11 +539,12 @@ export function CbtExamWorkspace({
       setScore(json.data.score);
       setCorrectCount(json.data.correct_count);
       setTotalCount(json.data.total_count);
+      setFinalTimeSpentSec(spentSec);
       setIsCompleted(true);
       setCurrentIndex(0);
       toast.success(
         `Đã nộp bài (${json.data.score.toFixed(2)}/10)`,
-        `Đúng ${json.data.correct_count}/${json.data.total_count} câu và đã cập nhật FSRS.`
+        `Đúng ${json.data.correct_count}/${json.data.total_count} câu và đã lưu tiến độ ôn tập.`
       );
 
       try {
@@ -419,41 +559,33 @@ export function CbtExamWorkspace({
       toast.error("Mất kết nối máy chủ", msg);
       autoSubmittedRef.current = false;
     } finally {
-      window.clearTimeout(coldTimer);
-      setColdStartBanner(false);
       setIsSubmitting(false);
     }
-  }, [answers, attemptId, draftKey, elapsedSec, isCompleted, isSubmitting, questions, toast]);
+  }, [
+    attemptId,
+    draftKey,
+    flushCurrentQuestionDuration,
+    isCompleted,
+    isSubmitting,
+    questions,
+    toast,
+  ]);
 
-  // Auto-submit when countdown hits zero
-  const remainingSec =
-    timeLimitSec !== null ? Math.max(0, timeLimitSec - elapsedSec) : null;
-
-  React.useEffect(() => {
-    if (
-      draftHydrated &&
-      !isCompleted &&
-      timeLimitSec !== null &&
-      remainingSec === 0 &&
-      !autoSubmittedRef.current
-    ) {
-      autoSubmittedRef.current = true;
-      void handleSubmitExam();
-    }
-  }, [draftHydrated, handleSubmitExam, isCompleted, remainingSec, timeLimitSec]);
+  const handleTimerExpire = React.useCallback(() => {
+    if (!draftHydrated || isCompleted || autoSubmittedRef.current) return;
+    autoSubmittedRef.current = true;
+    void handleSubmitExam();
+  }, [draftHydrated, handleSubmitExam, isCompleted]);
 
   const handleInstantCheckQuestion = React.useCallback(
     async (itemId: string, selectedIndex: number) => {
       if (mode !== "chapter" || isCompleted) return;
+      flushCurrentQuestionDuration();
       setCheckingItemId(itemId);
       setErrorMsg(null);
 
-      const coldTimer = window.setTimeout(() => {
-        setColdStartBanner(true);
-      }, 3000);
-
       try {
-        const cur = answers[itemId] ?? {
+        const cur = answersRef.current[itemId] ?? {
           selected_index: selectedIndex,
           flagged: false,
           duration_ms: 0,
@@ -463,14 +595,14 @@ export function CbtExamWorkspace({
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             attempt_id: attemptId,
-            time_spent_sec: elapsedSec,
+            time_spent_sec: elapsedSecRef.current,
             check_only: true,
             answers: [
               {
                 study_item_id: itemId,
                 selected_index: selectedIndex,
                 flagged: cur.flagged,
-                duration_ms: cur.duration_ms,
+                duration_ms: durationMapRef.current[itemId] ?? cur.duration_ms,
               },
             ],
           }),
@@ -482,6 +614,15 @@ export function CbtExamWorkspace({
         };
 
         if (!res.ok || !json.data?.results?.[0]) {
+          instantCheckLockRef.current.delete(itemId);
+          setAnswers((prev) => {
+            const existing = prev[itemId];
+            if (!existing) return prev;
+            return {
+              ...prev,
+              [itemId]: { ...existing, selected_index: null },
+            };
+          });
           const msg =
             json.error?.message ?? "Không thể kiểm tra đáp án câu này.";
           setErrorMsg(msg);
@@ -495,23 +636,37 @@ export function CbtExamWorkspace({
           [itemId]: checkedResult,
         }));
       } catch {
+        instantCheckLockRef.current.delete(itemId);
+        setAnswers((prev) => {
+          const existing = prev[itemId];
+          if (!existing) return prev;
+          return {
+            ...prev,
+            [itemId]: { ...existing, selected_index: null },
+          };
+        });
         const msg = "Lỗi kết nối khi kiểm tra đáp án.";
         setErrorMsg(msg);
         toast.error("Mất kết nối khi kiểm tra", msg);
       } finally {
-        window.clearTimeout(coldTimer);
-        setColdStartBanner(false);
         setCheckingItemId(null);
       }
     },
-    [answers, attemptId, elapsedSec, isCompleted, mode, toast]
+    [attemptId, flushCurrentQuestionDuration, isCompleted, mode, toast]
   );
 
   const handleSelectOption = React.useCallback(
     (optionIndex: number) => {
       if (!currentQuestion || isCompleted) return;
       const itemId = currentQuestion.study_item_id;
-      if (mode === "chapter" && resultsByItemId[itemId]) {
+      if (
+        !tryAcquireInstantSelectionLock({
+          mode,
+          itemId,
+          hasExistingResult: Boolean(resultsRef.current[itemId]),
+          lockedItemIds: instantCheckLockRef.current,
+        })
+      ) {
         return;
       }
 
@@ -534,13 +689,7 @@ export function CbtExamWorkspace({
         void handleInstantCheckQuestion(itemId, optionIndex);
       }
     },
-    [
-      currentQuestion,
-      handleInstantCheckQuestion,
-      isCompleted,
-      mode,
-      resultsByItemId,
-    ]
+    [currentQuestion, handleInstantCheckQuestion, isCompleted, mode]
   );
 
   const handleToggleFlag = React.useCallback(() => {
@@ -565,6 +714,7 @@ export function CbtExamWorkspace({
   // Keyboard shortcuts: 1-4 select option, ArrowLeft/ArrowRight navigate
   React.useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.repeat) return;
       if (confirmSubmitOpen) return;
       if (event.metaKey || event.ctrlKey || event.altKey) return;
 
@@ -622,17 +772,20 @@ export function CbtExamWorkspace({
   };
 
   const handleUnlockFeynman = async (itemId: string) => {
-    const explanation = (feynmanInputs[itemId] ?? "").trim();
-    if (explanation.length < 40) {
+    const rawExplanation = feynmanInputs[itemId] ?? "";
+    const validation = validateFeynmanExplanation(rawExplanation);
+    if (!validation.valid) {
       setFeynmanFeedback((prev) => ({
         ...prev,
         [itemId]: {
           message:
+            validation.reason ??
             "Vui lòng nhập giải thích tối thiểu 40 ký tự (ít nhất 2 câu rõ ý).",
         },
       }));
       return;
     }
+    const explanation = validation.trimmed;
 
     setFeynmanSubmittingId(itemId);
     try {
@@ -650,7 +803,7 @@ export function CbtExamWorkspace({
           ...prev,
           [itemId]: {
             message:
-              "API Cổng Feynman (/api/essay/feynman) sẽ được kích hoạt ở Giai đoạn 4. Giải thích của bạn đã được ghi nhận cục bộ.",
+              "Không thể xác nhận giải thích lúc này. Giải thích của bạn đã được ghi nhận tạm trên trình duyệt.",
             isFallbackNotice: true,
           },
         }));
@@ -675,7 +828,7 @@ export function CbtExamWorkspace({
           ...prev,
           [itemId]: {
             message:
-              json.error?.message ?? "Không thể gửi giải thích Feynman lúc này.",
+              json.error?.message ?? "Không thể gửi giải thích lúc này.",
           },
         }));
         return;
@@ -687,9 +840,17 @@ export function CbtExamWorkspace({
           [itemId]: {
             message:
               json.data?.ai_feedback ??
-              "Đã mở khóa lời giải thông qua Cổng Feynman.",
+              "Đã mở khóa lời giải.",
           },
         }));
+        const matchedQuestion = questions.find(
+          (q) => q.study_item_id === itemId
+        );
+        const mappedCorrectIndex = resolveDisplayedCorrectIndex(
+          json.data?.unlocked_answer?.correct_index,
+          matchedQuestion?.option_permutation
+        );
+
         setResultsByItemId((prev) => {
           const existing = prev[itemId];
           if (!existing) return prev;
@@ -698,9 +859,7 @@ export function CbtExamWorkspace({
             [itemId]: {
               ...existing,
               feynman_locked: false,
-              correct_index:
-                json.data?.unlocked_answer?.correct_index ??
-                existing.correct_index,
+              correct_index: mappedCorrectIndex ?? existing.correct_index,
               explanation:
                 json.data?.unlocked_answer?.explanation ??
                 json.data?.unlocked_answer?.model_answer_markdown ??
@@ -714,7 +873,7 @@ export function CbtExamWorkspace({
       setFeynmanFeedback((prev) => ({
         ...prev,
         [itemId]: {
-          message: "Lỗi kết nối khi gửi giải thích Feynman.",
+          message: "Lỗi kết nối khi gửi giải thích.",
         },
       }));
     } finally {
@@ -761,9 +920,6 @@ export function CbtExamWorkspace({
   }
   const unansweredCount = questions.length - answeredCount;
 
-  const isLowTime = remainingSec !== null && remainingSec <= 120;
-  const isCriticalTime = remainingSec !== null && remainingSec <= 30;
-
   const filteredReviewIndices = questions
     .map((q, idx) => ({ q, idx }))
     .filter(({ q }) => {
@@ -780,11 +936,12 @@ export function CbtExamWorkspace({
   return (
     <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       {/* Sticky Distraction-Free CBT Header */}
-      <header className="sticky top-0 z-30 border-b border-[var(--border-default)] bg-[var(--bg-glass)] px-3 py-2.5 backdrop-blur-md md:px-6">
+      <header className="sticky top-0 z-30 border-b border-[var(--border-default)] bg-[#FFFFFF]/95 px-3 py-2.5 md:px-6">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2.5">
             <Link
               href={mode === "interleaved" ? "/cbt" : "/quiz"}
+              prefetch={false}
               className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-3.5 text-xs font-medium text-[var(--text-secondary)] transition-[background-color,color] duration-150 hover:bg-[var(--bg-surface-muted)] hover:text-[var(--text-primary)]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
@@ -813,29 +970,16 @@ export function CbtExamWorkspace({
           </div>
 
           <div className="flex items-center gap-2">
-            {/* Countdown or Elapsed Timer */}
-            <div
-              className={cn(
-                "flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 font-mono text-sm font-semibold tabular-nums shadow-sm",
-                isCriticalTime && !isCompleted
-                  ? "border-[var(--status-danger)] bg-[var(--status-danger-bg)] text-[var(--status-danger)]"
-                  : isLowTime && !isCompleted
-                    ? "border-[var(--status-warning)] bg-[var(--status-warning-bg)] text-[var(--status-warning)]"
-                    : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-primary)]"
-              )}
-              title={
-                timeLimitSec !== null
-                  ? "Thời gian còn lại"
-                  : "Thời gian đã làm"
-              }
-            >
-              <Clock className="h-4 w-4 shrink-0" />
-              <span>
-                {remainingSec !== null && !isCompleted
-                  ? formatSecondsClock(remainingSec)
-                  : formatSecondsClock(elapsedSec)}
-              </span>
-            </div>
+            {/* Isolated Countdown or Elapsed Timer */}
+            <ExamTimerClock
+              key={hydratedElapsedSec}
+              initialElapsedSec={hydratedElapsedSec}
+              timeLimitSec={timeLimitSec}
+              isPaused={!draftHydrated}
+              isCompleted={isCompleted}
+              onTickElapsed={handleTickElapsed}
+              onExpire={handleTimerExpire}
+            />
 
             <Button
               type="button"
@@ -878,16 +1022,6 @@ export function CbtExamWorkspace({
       </header>
 
       <main className="mx-auto max-w-7xl space-y-4 p-3 md:p-6">
-        {coldStartBanner && (
-          <Alert variant="info">
-            <AlertTitle>Đang kết nối máy chủ Render Free</AlertTitle>
-            <AlertDescription>
-              Đang đánh thức máy chủ (thường mất 30-50 giây ở lần truy cập đầu).
-              Nội dung bài làm của bạn vẫn được giữ an toàn.
-            </AlertDescription>
-          </Alert>
-        )}
-
         {errorMsg && (
           <Alert variant="danger">
             <AlertTitle>Đã xảy ra lỗi</AlertTitle>
@@ -901,8 +1035,12 @@ export function CbtExamWorkspace({
             <CardContent className="flex flex-col gap-4 p-4 md:flex-row md:items-center md:justify-between md:p-6">
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Badge variant="success">Đã nộp bài & Cập nhật FSRS</Badge>
+                  <Badge variant="success">Đã nộp bài &amp; Lưu tiến độ</Badge>
                   <Badge variant="outline">{MODE_LABELS[mode]}</Badge>
+                  <InfoTooltip
+                    title="Tự động cập nhật lịch ôn"
+                    content="Kết quả từng câu được lưu vào mô hình lịch ôn ngắt quãng FSRS để ưu tiên nhắc lại các câu bạn làm sai."
+                  />
                 </div>
                 <h2 className="text-xl font-bold text-[var(--text-primary)]">
                   Kết quả:{" "}
@@ -917,7 +1055,7 @@ export function CbtExamWorkspace({
                   </span>{" "}
                   câu trong{" "}
                   <span className="font-mono font-semibold text-[var(--text-primary)] tabular-nums">
-                    {formatSecondsClock(elapsedSec)}
+                    {formatSecondsClock(finalTimeSpentSec)}
                   </span>
                 </p>
               </div>
@@ -1128,7 +1266,11 @@ export function CbtExamWorkspace({
                         <CardHeader className="pb-2">
                           <CardTitle className="flex items-center gap-2 text-sm text-[var(--status-warning)]">
                             <Lock className="h-4 w-4 shrink-0" />
-                            Cổng Feynman đang khóa đáp án (Thẻ Leech)
+                            <span>Giải thích nhanh để mở đáp án</span>
+                            <InfoTooltip
+                              title="Cổng Feynman cho câu hay sai"
+                              content="Câu này thuộc nhóm hay sai lặp lại (Leech). Tự viết ít nhất 2 câu (tối thiểu 40 ký tự) giải thích lỗi sai giúp bạn hiểu bản chất trước khi xem đáp án."
+                            />
                           </CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-3">
@@ -1156,14 +1298,14 @@ export function CbtExamWorkspace({
                           />
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <span className="font-mono text-xs text-[var(--text-secondary)]">
+                              {(feynmanInputs[currentQuestion.study_item_id] ?? "").trim().length}
+                              /40 ký tự ·{" "}
                               {
-                                (
-                                  feynmanInputs[
-                                    currentQuestion.study_item_id
-                                  ] ?? ""
-                                ).trim().length
-                              }{" "}
-                              / 40 ký tự tối thiểu
+                                validateFeynmanExplanation(
+                                  feynmanInputs[currentQuestion.study_item_id] ?? ""
+                                ).sentenceCount
+                              }
+                              /2 câu
                             </span>
                             <Button
                               type="button"
@@ -1222,7 +1364,7 @@ export function CbtExamWorkspace({
                             )}
                             {feynmanFeedback[currentQuestion.study_item_id] && (
                               <p className="pt-1 text-xs font-medium text-[var(--status-success)]">
-                                Phản hồi Feynman:{" "}
+                                Nhận xét:{" "}
                                 {
                                   feynmanFeedback[currentQuestion.study_item_id]
                                     .message

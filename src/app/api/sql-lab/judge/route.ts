@@ -58,36 +58,35 @@ export async function POST(request: NextRequest) {
       throw new AppError("NOT_FOUND", "Không tìm thấy bài tập SQL.", 404);
     }
 
-    const effectiveSubject = await getEffectiveSubjectForUser(
-      userId,
-      sqlItem.subjectId
-    );
+    const content = sqlItem.contentJson as SqlContent;
+    validateUserSql(parsed.user_sql, content.grading_mode);
+
+    const [effectiveSubject, existingCardRows, judgeResult] = await Promise.all([
+      getEffectiveSubjectForUser(userId, sqlItem.subjectId),
+      appDb
+        .select()
+        .from(fsrsCards)
+        .where(
+          and(
+            eq(fsrsCards.studyItemId, sqlItem.id),
+            eq(fsrsCards.userId, userId)
+          )
+        )
+        .limit(1),
+      judgeSqlSubmission({
+        userSql: parsed.user_sql,
+        content,
+        timeoutMs: 3000,
+        deferCleanup: true,
+      }),
+    ]);
+
     if (!effectiveSubject) {
       throw new AppError("NOT_FOUND", "Không tìm thấy môn học.", 404);
     }
 
-    const content = sqlItem.contentJson as SqlContent;
-    validateUserSql(parsed.user_sql, content.grading_mode);
-
-    const judgeResult = await judgeSqlSubmission({
-      userSql: parsed.user_sql,
-      content,
-      timeoutMs: 3000,
-    });
-
     const now = new Date();
     const daysLeft = calculateDaysLeft(effectiveSubject.examDate, now);
-
-    const existingCardRows = await appDb
-      .select()
-      .from(fsrsCards)
-      .where(
-        and(
-          eq(fsrsCards.studyItemId, sqlItem.id),
-          eq(fsrsCards.userId, userId)
-        )
-      )
-      .limit(1);
 
     const existingCard = existingCardRows[0];
     const cardId = existingCard?.id ?? crypto.randomUUID();
@@ -205,7 +204,8 @@ export async function POST(request: NextRequest) {
         userId,
         sqlItem.subjectId,
         effectiveSubject.examDate,
-        now
+        now,
+        effectiveSubject
       );
     });
 

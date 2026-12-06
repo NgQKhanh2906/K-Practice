@@ -20,11 +20,15 @@ import { appDb } from "@/lib/db";
 import {
   examAttempts,
   fsrsCards,
-  reviewLogs,
   studyItems,
   subjects,
   type McqContent,
 } from "@/lib/db/schema";
+import {
+  applyFeynmanUnlocksToPartialChecked,
+  findFeynmanUnlockedCardIds,
+} from "@/lib/quiz/attempt-loader";
+import { resolveDisplayedCorrectIndex } from "@/lib/quiz/cbt-helpers";
 
 export const dynamic = "force-dynamic";
 
@@ -157,37 +161,25 @@ async function loadSessionData(attemptId: string, userId: string) {
     null) as StoredAnswersPayload | null;
 
   let initialResults: CbtQuestionResult[] | null = null;
+  let initialPartialChecked = answersPayload?.partial_checked ?? null;
+
+  const cardIds = itemRows
+    .map((r) => r.cardId)
+    .filter((cid): cid is string => Boolean(cid));
+
+  const needsFeynmanHydration =
+    Boolean(attempt.completedAt && answersPayload?.items) ||
+    Boolean(!attempt.completedAt && initialPartialChecked);
+
+  const unlockedCardIds = needsFeynmanHydration
+    ? await findFeynmanUnlockedCardIds({
+        userId,
+        cardIds,
+        sinceDate: attempt.startedAt,
+      })
+    : new Set<string>();
 
   if (attempt.completedAt && answersPayload?.items) {
-    const cardIds = itemRows
-      .map((r) => r.cardId)
-      .filter((cid): cid is string => Boolean(cid));
-
-    const unlockedCardIds = new Set<string>();
-    if (cardIds.length > 0) {
-      const logRows = await appDb
-        .select({
-          cardId: reviewLogs.cardId,
-          feynmanExplanation: reviewLogs.feynmanExplanation,
-          reviewedAt: reviewLogs.reviewedAt,
-        })
-        .from(reviewLogs)
-        .where(
-          and(
-            eq(reviewLogs.userId, userId),
-            inArray(reviewLogs.cardId, cardIds)
-          )
-        );
-      for (const log of logRows) {
-        if (
-          log.feynmanExplanation &&
-          log.reviewedAt.getTime() >= attempt.completedAt.getTime()
-        ) {
-          unlockedCardIds.add(log.cardId);
-        }
-      }
-    }
-
     initialResults = answersPayload.items.map((ans) => {
       const row = itemMap.get(ans.study_item_id);
       const content = row?.contentJson as McqContent | undefined;
@@ -199,7 +191,9 @@ async function loadSessionData(attemptId: string, userId: string) {
         : false;
       const stillLocked = ans.feynman_locked && !isUnlockedByFeynman;
       const correctDisplayIdx =
-        content !== undefined ? perm.indexOf(content.correct_answer) : null;
+        content !== undefined
+          ? resolveDisplayedCorrectIndex(content.correct_answer, perm)
+          : null;
 
       return {
         study_item_id: ans.study_item_id,
@@ -210,6 +204,13 @@ async function loadSessionData(attemptId: string, userId: string) {
         explanation: stillLocked ? null : (content?.explanation ?? null),
         feynman_locked: stillLocked,
       };
+    });
+  } else if (!attempt.completedAt && initialPartialChecked) {
+    initialPartialChecked = applyFeynmanUnlocksToPartialChecked({
+      partialChecked: initialPartialChecked,
+      itemMap,
+      permutations,
+      unlockedCardIds,
     });
   }
 
@@ -233,17 +234,19 @@ async function loadSessionData(attemptId: string, userId: string) {
     initialTotalCount: attempt.totalCount,
     initialTimeSpentSec,
     initialResults,
-    initialPartialChecked: answersPayload?.partial_checked ?? null,
+    initialPartialChecked,
   };
 }
 
 export default async function CbtSessionPage({ params }: SessionPageProps) {
-  const session = await getServerSession();
+  const [session, { id: attemptId }] = await Promise.all([
+    getServerSession(),
+    params,
+  ]);
   if (!session) {
     redirect("/login");
   }
   const userId = session.user.id;
-  const { id: attemptId } = await params;
 
   const data = await loadSessionData(attemptId, userId);
   if (!data) {

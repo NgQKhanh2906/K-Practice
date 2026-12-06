@@ -297,7 +297,7 @@ export function ResultDiffTable({
               </Badge>
               {judgeResult.fsrs_update && (
                 <Badge variant={isAccepted ? "success" : "warning"}>
-                  FSRS Rating: {judgeResult.fsrs_update.rating_applied}
+                  Tiến độ ôn: {judgeResult.fsrs_update.rating_applied}
                 </Badge>
               )}
             </div>

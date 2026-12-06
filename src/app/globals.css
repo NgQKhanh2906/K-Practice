@@ -133,10 +133,6 @@ body {
   h3 {
     text-wrap: balance;
   }
-
-  p {
-    text-wrap: pretty;
-  }
 }
 
 code,
@@ -153,6 +149,25 @@ pre,
 }
 
 @layer components {
+  [data-slot="card-content"],
+  [data-slot="card-footer"] {
+    padding: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    [data-slot="card-content"],
+    [data-slot="card-footer"] {
+      padding: 1.5rem;
+    }
+  }
+
+  [data-slot="card-header"] + [data-slot="card-content"],
+  [data-slot="card"]:has(> [data-slot="card-header"]) > [data-slot="card-content"],
+  [data-slot="card-content"] + [data-slot="card-footer"],
+  [data-slot="card"]:has(> [data-slot="card-content"]) > [data-slot="card-footer"] {
+    padding-top: 0;
+  }
+
   .nature-canvas-bg {
     background-color: var(--bg-canvas);
     background-image:
@@ -308,29 +323,24 @@ pre,
 
 .animate-nature-cloud {
   animation: nature-cloud-drift 42s ease-in-out infinite;
-  will-change: transform;
 }
 
 .animate-nature-cloud-slow {
   animation: nature-cloud-drift 56s ease-in-out infinite reverse;
-  will-change: transform;
 }
 
 .animate-nature-leaf {
   transform-origin: top left;
   animation: nature-leaf-sway 9s ease-in-out infinite;
-  will-change: transform;
 }
 
 .animate-nature-leaf-fall {
   animation: nature-leaf-fall var(--leaf-duration, 14s) cubic-bezier(0.37, 0, 0.63, 1) infinite;
   animation-delay: var(--leaf-delay, 0s);
-  will-change: transform, opacity;
 }
 
 .animate-nature-breeze {
   animation: nature-breeze-drift 13s ease-in-out infinite;
-  will-change: transform, opacity;
 }
 
 .animate-route-enter {

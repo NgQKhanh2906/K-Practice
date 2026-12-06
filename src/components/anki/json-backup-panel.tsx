@@ -30,6 +30,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { InfoTooltip } from "@/components/ui/info-tooltip";
 import { useToast } from "@/components/ui/toast";
 
 interface RestoreCounts {
@@ -192,9 +193,14 @@ export function JsonBackupPanel() {
             </span>
             <span>Sao lưu toàn bộ dữ liệu (.json)</span>
           </CardTitle>
-          <CardDescription>
-            Tải xuống bản sao lưu ngoại tuyến gồm môn học, tài liệu Markdown
-            (lược bỏ vector nhúng nặng), câu hỏi, thẻ FSRS và nhật ký thi.
+          <CardDescription className="flex flex-wrap items-center gap-1.5">
+            <span>
+              Tải xuống bản sao lưu ngoại tuyến gồm môn học, tài liệu, câu hỏi,
+              lịch ôn tập và nhật ký thi.
+            </span>
+            <InfoTooltip
+              content="Bản sao lưu .json bỏ qua vector nhúng nặng (tái tạo lại được khi cần) nhưng giữ nguyên nội dung Markdown và toàn bộ trạng thái lịch ôn FSRS."
+            />
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -242,8 +248,8 @@ export function JsonBackupPanel() {
             <span>Khôi phục từ tệp sao lưu (.json)</span>
           </CardTitle>
           <CardDescription>
-            Nạp lại toàn bộ dữ liệu vào tài khoản hiện tại trong giao dịch MySQL
-            an toàn, giữ nguyên trạng thái lịch sử FSRS.
+            Nạp lại toàn bộ dữ liệu vào tài khoản hiện tại một cách an toàn và
+            giữ nguyên lịch ôn tập.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -283,7 +289,7 @@ export function JsonBackupPanel() {
                   {parsedPayload.study_items.length} câu hỏi
                 </Badge>
                 <Badge variant="outline">
-                  {parsedPayload.fsrs_cards.length} thẻ FSRS
+                  {parsedPayload.fsrs_cards.length} thẻ ôn
                 </Badge>
                 <Badge variant="outline">
                   {parsedPayload.review_logs.length} nhật ký
@@ -319,7 +325,7 @@ export function JsonBackupPanel() {
                 Đã nạp {restoreResult.restored_subjects} môn học,{" "}
                 {restoreResult.restored_documents} tài liệu,{" "}
                 {restoreResult.restored_items} câu hỏi,{" "}
-                {restoreResult.restored_cards} thẻ FSRS,{" "}
+                {restoreResult.restored_cards} thẻ ôn,{" "}
                 {restoreResult.restored_logs} nhật ký ôn tập và{" "}
                 {restoreResult.restored_attempts} bài thi.
               </AlertDescription>

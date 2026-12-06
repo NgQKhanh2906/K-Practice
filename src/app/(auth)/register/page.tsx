@@ -27,6 +27,7 @@ import {
 } from "@/components/nature/nature-ambient-layer";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { InfoTooltip } from "@/components/ui/info-tooltip";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/components/ui/toast";
@@ -34,23 +35,23 @@ import { useToast } from "@/components/ui/toast";
 const ACCOUNT_BENEFITS = [
   {
     icon: ShieldCheck,
-    title: "Cô lập dữ liệu và khóa BYOK",
-    detail: "Khóa Gemini Free của bạn được mã hóa AES-256-GCM trước khi lưu trữ.",
+    title: "Bảo mật dữ liệu và khóa AI cá nhân",
+    detail: "Khóa Gemini miễn phí của bạn được mã hóa trước khi lưu trữ an toàn.",
   },
   {
     icon: BookOpen,
     title: "Lưu giáo trình và đề thi riêng tư",
-    detail: "Tất cả môn học, tài liệu và lịch sử chấm bài gắn chặt theo tài khoản.",
+    detail: "Tất cả môn học, tài liệu và lịch sử làm bài gắn chặt theo tài khoản.",
   },
   {
     icon: Layers,
-    title: "Đồng bộ FSRS và xuất Anki .apkg",
-    detail: "Sao lưu toàn bộ tiến độ dưới dạng JSON và xuất thẻ ôn ngoại tuyến.",
+    title: "Đồng bộ tiến độ và xuất thẻ Anki",
+    detail: "Sao lưu dữ liệu dạng tệp JSON và xuất bộ thẻ ôn ngoại tuyến.",
   },
   {
     icon: CheckCircle2,
-    title: "Tích hợp Google Drive Picker",
-    detail: "Chọn trực tiếp đề PDF và ảnh bài tập bằng phạm vi tối thiểu drive.file.",
+    title: "Chọn tài liệu trực tiếp từ Google Drive",
+    detail: "Kết nối an toàn chỉ với quyền đọc đúng tệp PDF hoặc ảnh bạn chọn.",
   },
 ] as const;
 
@@ -212,10 +213,15 @@ export default function RegisterPage() {
                 <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
                   Tạo tài khoản K-Practice
                 </h1>
-                <p className="text-sm text-[var(--text-secondary)]">
-                  Kho học liệu, lịch FSRS và khóa Gemini BYOK của bạn được cô lập
-                  riêng tư.
-                </p>
+                <div className="flex items-center gap-1.5">
+                  <p className="text-sm text-[var(--text-secondary)]">
+                    Kho học liệu, lịch ôn và khóa Gemini của bạn được lưu riêng
+                    tư.
+                  </p>
+                  <InfoTooltip
+                    content="Khóa Gemini BYOK được mã hóa AES-256-GCM trước khi lưu MySQL và không bao giờ trả bản rõ về trình duyệt."
+                  />
+                </div>
               </div>
 
               {errorMsg && (

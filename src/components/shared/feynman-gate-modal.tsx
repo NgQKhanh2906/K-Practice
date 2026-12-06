@@ -22,6 +22,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
+import { InfoTooltip } from "@/components/ui/info-tooltip";
+import { validateFeynmanExplanation } from "@/lib/rag/feynman-validation";
 
 export interface FeynmanUnlockPayload {
   study_item_id: string;
@@ -46,14 +48,6 @@ export interface FeynmanGateModalProps {
   onUnlocked?: (payload: FeynmanUnlockPayload) => void;
 }
 
-function countExplanationSentences(text: string): number {
-  return text
-    .trim()
-    .split(/[.!?\n]+/)
-    .map((part) => part.trim())
-    .filter((part) => part.length >= 3).length;
-}
-
 function FeynmanGateModalBody({
   onOpenChange,
   studyItemId,
@@ -67,17 +61,20 @@ function FeynmanGateModalBody({
   const [unlockResult, setUnlockResult] =
     React.useState<FeynmanUnlockPayload | null>(null);
 
-  const trimmedLength = explanation.trim().length;
-  const sentenceCount = countExplanationSentences(explanation);
-  const meetsCriteria = trimmedLength >= 40 && sentenceCount >= 2;
+  const feynmanCheck = validateFeynmanExplanation(explanation);
+  const trimmedLength = feynmanCheck.trimmed.length;
+  const sentenceCount = feynmanCheck.sentenceCount;
+  const meetsCriteria = feynmanCheck.valid;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const trimmed = explanation.trim();
+    const check = validateFeynmanExplanation(explanation);
+    const trimmed = check.trimmed;
 
-    if (trimmed.length < 40 || countExplanationSentences(trimmed) < 2) {
+    if (!check.valid) {
       setErrorMsg(
-        "Vui lòng nhập giải thích tối thiểu 40 ký tự và ít nhất 2 câu rõ ý (phân tách bằng dấu chấm, chấm hỏi, chấm than hoặc xuống dòng)."
+        check.reason ??
+          "Vui lòng nhập giải thích tối thiểu 40 ký tự và ít nhất 2 câu rõ ý (phân tách bằng dấu chấm, chấm hỏi, chấm than hoặc xuống dòng)."
       );
       return;
     }
@@ -149,11 +146,15 @@ function FeynmanGateModalBody({
               <Lock className="h-4 w-4" />
             </span>
           )}
-          Cổng Tự giải thích kiểu Feynman
+          <span>Giải thích để mở khóa đáp án</span>
+          <InfoTooltip
+            title="Cổng Tự giải thích kiểu Feynman"
+            content="Những câu thuộc nhóm hay sai lặp lại (leech) sẽ khóa đáp án chuẩn cho tới khi bạn diễn giải ngắn lại lỗi sai bằng ngôn từ của mình, giúp khắc phục lỗi nhớ máy móc."
+          />
         </DialogTitle>
         <DialogDescription>
-          Thẻ này đang ở trạng thái hay quên (leech). Hãy tự giải thích bản
-          chất trước khi xem đáp án chuẩn.
+          Câu này từng có nhiều lần sai lặp lại. Hãy viết ngắn gọn bản chất đúng
+          trước khi xem đáp án chuẩn.
         </DialogDescription>
       </DialogHeader>
 
@@ -214,7 +215,7 @@ function FeynmanGateModalBody({
                   </Badge>
                 </div>
                 <span className="text-[var(--text-muted)]">
-                  Nội dung sẽ được lưu vào nhật ký review_logs
+                  Lời giải thích được lưu vào lịch sử ôn tập
                 </span>
               </div>
             </div>
@@ -290,7 +291,7 @@ function FeynmanGateModalBody({
 
             <DialogFooter>
               <Button type="button" onClick={() => onOpenChange(false)}>
-                Tiếp tục đối chiếu & Đánh giá FSRS
+                Tiếp tục đối chiếu &amp; Lưu tiến độ
               </Button>
             </DialogFooter>
           </div>

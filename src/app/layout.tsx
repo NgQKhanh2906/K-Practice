@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
-import "katex/dist/katex.min.css";
 import "./globals.css";
 import { ColdStartBanner } from "@/components/layout/cold-start-banner";
 import { NavigationProvider } from "@/components/layout/navigation-progress";
@@ -8,7 +7,7 @@ import { ToastProvider } from "@/components/ui/toast";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
 });

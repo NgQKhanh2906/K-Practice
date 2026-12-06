@@ -232,7 +232,10 @@ export const subjects = mysqlTable(
       .notNull()
       .default(sql`CURRENT_TIMESTAMP(3)`),
   },
-  (table) => [index("idx_subjects_user_system").on(table.userId, table.isSystem)]
+  (table) => [
+    index("idx_subjects_user_system").on(table.userId, table.isSystem),
+    index("idx_subjects_system").on(table.isSystem),
+  ]
 );
 
 export const userSubjectSettings = mysqlTable(
@@ -428,6 +431,18 @@ export const studyItems = mysqlTable(
       table.itemType,
       table.isVerified
     ),
+    index("idx_items_system_type_verified_created").on(
+      table.isSystem,
+      table.itemType,
+      table.isVerified,
+      table.createdAt
+    ),
+    index("idx_items_user_type_verified_created").on(
+      table.userId,
+      table.itemType,
+      table.isVerified,
+      table.createdAt
+    ),
   ]
 );
 
@@ -469,6 +484,7 @@ export const fsrsCards = mysqlTable(
   (table) => [
     uniqueIndex("uq_fsrs_user_item").on(table.userId, table.studyItemId),
     index("idx_fsrs_user_due").on(table.userId, table.state, table.due),
+    index("idx_fsrs_user_due_at").on(table.userId, table.due),
   ]
 );
 
@@ -506,6 +522,7 @@ export const reviewLogs = mysqlTable(
       table.cardId,
       table.reviewedAt
     ),
+    index("idx_logs_user_reviewed_at").on(table.userId, table.reviewedAt),
   ]
 );
 
@@ -545,6 +562,12 @@ export const examAttempts = mysqlTable(
       table.subjectId,
       table.mode,
       table.completedAt
+    ),
+    index("idx_attempts_user_started").on(table.userId, table.startedAt),
+    index("idx_attempts_user_mode_started").on(
+      table.userId,
+      table.mode,
+      table.startedAt
     ),
   ]
 );

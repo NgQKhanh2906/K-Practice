@@ -2,8 +2,7 @@
 
 import * as React from "react";
 import dynamic from "next/dynamic";
-import type { OnMount } from "@monaco-editor/react";
-import { Check, Code2, RotateCcw, Terminal } from "lucide-react";
+import { Check, Code2, RotateCcw } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -20,11 +19,6 @@ function EditorLoadingSkeleton() {
     </div>
   );
 }
-
-const DynamicMonacoEditor = dynamic(() => import("@monaco-editor/react"), {
-  ssr: false,
-  loading: () => <EditorLoadingSkeleton />,
-});
 
 interface CodeMirrorSqlProps {
   value: string;
@@ -62,7 +56,7 @@ const DynamicCodeMirrorSql = dynamic<CodeMirrorSqlProps>(
       return (
         <ReactCodeMirror
           value={value}
-          height="260px"
+          height="280px"
           theme="light"
           extensions={extensions}
           editable={!readOnly}
@@ -82,63 +76,6 @@ const DynamicCodeMirrorSql = dynamic<CodeMirrorSqlProps>(
     loading: () => <EditorLoadingSkeleton />,
   }
 );
-
-const MYSQL_KEYWORDS = [
-  "SELECT",
-  "DISTINCT",
-  "FROM",
-  "WHERE",
-  "INNER JOIN",
-  "LEFT JOIN",
-  "RIGHT JOIN",
-  "ON",
-  "GROUP BY",
-  "HAVING",
-  "ORDER BY",
-  "ASC",
-  "DESC",
-  "LIMIT",
-  "COALESCE",
-  "CASE",
-  "WHEN",
-  "THEN",
-  "ELSE",
-  "END",
-  "COUNT",
-  "SUM",
-  "AVG",
-  "MIN",
-  "MAX",
-  "EXISTS",
-  "NOT EXISTS",
-  "IN",
-  "BETWEEN",
-  "LIKE",
-  "IS NULL",
-  "IS NOT NULL",
-  "UNION",
-  "UNION ALL",
-  "WITH",
-  "OVER",
-  "PARTITION BY",
-  "ROW_NUMBER",
-  "RANK",
-  "DENSE_RANK",
-  "INSERT INTO",
-  "VALUES",
-  "UPDATE",
-  "SET",
-  "DELETE FROM",
-  "CREATE TABLE",
-  "ALTER TABLE",
-  "PRIMARY KEY",
-  "FOREIGN KEY",
-  "REFERENCES",
-  "NOT NULL",
-  "UNIQUE",
-  "CHECK",
-  "CONSTRAINT",
-];
 
 export interface AdaptiveSqlEditorProps {
   studyItemId: string;
@@ -161,38 +98,21 @@ export function AdaptiveSqlEditor({
 }: AdaptiveSqlEditorProps) {
   const draftKey = `kpractice_sql_draft_${studyItemId}`;
 
-  const [isDesktop, setIsDesktop] = React.useState<boolean | null>(null);
   const [hydratedDraftKey, setHydratedDraftKey] = React.useState<string | null>(
     null
   );
   const [draftSavedAt, setDraftSavedAt] = React.useState<string | null>(null);
   const draftHydrated = hydratedDraftKey === draftKey;
 
-  const tablesRef = React.useRef<ParsedTableSchema[]>(tables);
   const onRunShortcutRef = React.useRef(onRunShortcut);
   const onChangeRef = React.useRef(onChange);
   const valueRef = React.useRef(value);
 
   React.useEffect(() => {
-    tablesRef.current = tables;
     onRunShortcutRef.current = onRunShortcut;
     onChangeRef.current = onChange;
     valueRef.current = value;
-  }, [onChange, onRunShortcut, tables, value]);
-
-  const completionDisposableRef = React.useRef<{ dispose: () => void } | null>(
-    null
-  );
-
-  // Detect viewport width (< 768px -> CodeMirror 6, >= 768px -> Monaco Editor)
-  React.useEffect(() => {
-    const updateViewport = () => {
-      setIsDesktop(window.innerWidth >= 768);
-    };
-    updateViewport();
-    window.addEventListener("resize", updateViewport);
-    return () => window.removeEventListener("resize", updateViewport);
-  }, []);
+  }, [onChange, onRunShortcut, value]);
 
   // Hydrate draft from localStorage once per studyItemId
   React.useEffect(() => {
@@ -235,14 +155,6 @@ export function AdaptiveSqlEditor({
     return () => window.clearTimeout(timer);
   }, [draftHydrated, draftKey, value]);
 
-  // Dispose Monaco completion provider on unmount
-  React.useEffect(() => {
-    return () => {
-      completionDisposableRef.current?.dispose();
-      completionDisposableRef.current = null;
-    };
-  }, []);
-
   const codeMirrorSchema = React.useMemo(() => {
     const map: Record<string, string[]> = {};
     for (const tbl of tables) {
@@ -250,102 +162,6 @@ export function AdaptiveSqlEditor({
     }
     return map;
   }, [tables]);
-
-  const handleMonacoMount: OnMount = React.useCallback((editor, monaco) => {
-    completionDisposableRef.current?.dispose();
-
-    completionDisposableRef.current =
-      monaco.languages.registerCompletionItemProvider("sql", {
-        triggerCharacters: [" ", ".", "\n"],
-        provideCompletionItems(
-          model: {
-            getWordUntilPosition: (pos: {
-              lineNumber: number;
-              column: number;
-            }) => {
-              startColumn: number;
-              endColumn: number;
-            };
-          },
-          position: { lineNumber: number; column: number }
-        ) {
-          const word = model.getWordUntilPosition(position);
-          const range = {
-            startLineNumber: position.lineNumber,
-            endLineNumber: position.lineNumber,
-            startColumn: word.startColumn,
-            endColumn: word.endColumn,
-          };
-
-          const suggestions: Array<{
-            label: string;
-            kind: number;
-            insertText: string;
-            detail: string;
-            range: typeof range;
-          }> = [];
-
-          const seen = new Set<string>();
-
-          for (const tbl of tablesRef.current) {
-            if (!seen.has(`tbl:${tbl.name}`)) {
-              seen.add(`tbl:${tbl.name}`);
-              suggestions.push({
-                label: tbl.name,
-                kind: monaco.languages.CompletionItemKind.Struct,
-                insertText: tbl.name,
-                detail: "Bảng dữ liệu",
-                range,
-              });
-            }
-
-            for (const col of tbl.columns) {
-              if (!seen.has(`col:${col.name}`)) {
-                seen.add(`col:${col.name}`);
-                suggestions.push({
-                  label: col.name,
-                  kind: monaco.languages.CompletionItemKind.Field,
-                  insertText: col.name,
-                  detail: `Cột (${tbl.name}) • ${col.dataType}`,
-                  range,
-                });
-              }
-
-              const qualified = `${tbl.name}.${col.name}`;
-              if (!seen.has(`q:${qualified}`)) {
-                seen.add(`q:${qualified}`);
-                suggestions.push({
-                  label: qualified,
-                  kind: monaco.languages.CompletionItemKind.Property,
-                  insertText: qualified,
-                  detail: `Cột thuộc ${tbl.name} (${col.dataType})`,
-                  range,
-                });
-              }
-            }
-          }
-
-          for (const kw of MYSQL_KEYWORDS) {
-            if (!seen.has(`kw:${kw}`)) {
-              seen.add(`kw:${kw}`);
-              suggestions.push({
-                label: kw,
-                kind: monaco.languages.CompletionItemKind.Keyword,
-                insertText: kw,
-                detail: "Từ khóa MySQL 8.0",
-                range,
-              });
-            }
-          }
-
-          return { suggestions };
-        },
-      });
-
-    editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, () => {
-      onRunShortcutRef.current?.();
-    });
-  }, []);
 
   const handleResetDraft = () => {
     try {
@@ -358,20 +174,20 @@ export function AdaptiveSqlEditor({
   };
 
   return (
-    <div className="overflow-hidden rounded-[20px] border border-[var(--border-default)] bg-[var(--bg-editor)]">
+    <div
+      onKeyDown={(event) => {
+        if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+          event.preventDefault();
+          onRunShortcutRef.current?.();
+        }
+      }}
+      className="overflow-hidden rounded-[20px] border border-[var(--border-default)] bg-[var(--bg-editor)]"
+    >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-default)] bg-[var(--bg-surface-muted)]/70 px-3 py-2">
         <div className="flex items-center gap-2">
-          {isDesktop ? (
-            <Code2 className="h-4 w-4 text-[var(--brand-primary)]" />
-          ) : (
-            <Terminal className="h-4 w-4 text-[var(--brand-secondary)]" />
-          )}
+          <Code2 className="h-4 w-4 text-[var(--brand-primary)]" />
           <span className="text-xs font-medium text-[var(--text-primary)]">
-            {isDesktop === null
-              ? "Đang khởi tạo trình soạn thảo SQL..."
-              : isDesktop
-                ? "Monaco SQL Editor"
-                : "CodeMirror 6 Mobile SQL"}
+            CodeMirror 6 SQL Editor
           </span>
           <Badge variant="outline" className="font-mono text-[10px]">
             MySQL 8.0
@@ -401,40 +217,12 @@ export function AdaptiveSqlEditor({
       </div>
 
       <div className="w-full">
-        {isDesktop === null ? (
-          <EditorLoadingSkeleton />
-        ) : isDesktop ? (
-          <DynamicMonacoEditor
-            height="300px"
-            defaultLanguage="sql"
-            language="sql"
-            theme="light"
-            value={value}
-            onChange={(nextVal) => onChange(nextVal ?? "")}
-            onMount={handleMonacoMount}
-            options={{
-              minimap: { enabled: false },
-              fontSize: 14,
-              fontFamily: "var(--font-mono), ui-monospace, monospace",
-              lineNumbers: "on",
-              wordWrap: "on",
-              scrollBeyondLastLine: false,
-              automaticLayout: true,
-              tabSize: 2,
-              readOnly,
-              suggestOnTriggerCharacters: true,
-              quickSuggestions: true,
-              padding: { top: 12, bottom: 12 },
-            }}
-          />
-        ) : (
-          <DynamicCodeMirrorSql
-            value={value}
-            onChange={onChange}
-            schema={codeMirrorSchema}
-            readOnly={readOnly}
-          />
-        )}
+        <DynamicCodeMirrorSql
+          value={value}
+          onChange={onChange}
+          schema={codeMirrorSchema}
+          readOnly={readOnly}
+        />
       </div>
     </div>
   );

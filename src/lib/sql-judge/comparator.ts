@@ -1,7 +1,9 @@
+import crypto from "node:crypto";
 import type { RowDataPacket } from "mysql2/promise";
 import type { SqlContent } from "@/lib/db/schema";
 import { validateUserSql } from "@/lib/sql-judge/guard";
 import {
+  combineSqlStatements,
   withSandboxSchema,
   type SandboxExecutionResult,
   type SandboxSessionContext,
@@ -711,7 +713,7 @@ function parseTableNamesFromDdl(setupDdlSql: string): string[] {
 async function queryDdlMetadata(
   ctx: SandboxSessionContext
 ): Promise<DdlSchemaMetadata> {
-  const [colRows] = await ctx.conn.query<RowDataPacket[]>(
+  const [rawResultSets] = await ctx.conn.query<RowDataPacket[][]>(
     `SELECT
        TABLE_NAME AS tableName,
        COLUMN_NAME AS columnName,
@@ -722,31 +724,27 @@ async function queryDdlMetadata(
        EXTRA AS extra
      FROM INFORMATION_SCHEMA.COLUMNS
      WHERE TABLE_SCHEMA = ?
-     ORDER BY TABLE_NAME, ORDINAL_POSITION`,
-    [ctx.schemaName]
-  );
-
-  const [constraintRows] = await ctx.conn.query<RowDataPacket[]>(
-    `SELECT
+     ORDER BY TABLE_NAME, ORDINAL_POSITION;
+     SELECT
        CONSTRAINT_NAME AS constraintName,
        TABLE_NAME AS tableName,
        CONSTRAINT_TYPE AS constraintType
      FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS
-     WHERE TABLE_SCHEMA = ?`,
-    [ctx.schemaName]
-  );
-
-  const [keyRows] = await ctx.conn.query<RowDataPacket[]>(
-    `SELECT
+     WHERE TABLE_SCHEMA = ?;
+     SELECT
        CONSTRAINT_NAME AS constraintName,
        TABLE_NAME AS tableName,
        COLUMN_NAME AS columnName,
        REFERENCED_TABLE_NAME AS referencedTableName,
        REFERENCED_COLUMN_NAME AS referencedColumnName
      FROM INFORMATION_SCHEMA.KEY_COLUMN_USAGE
-     WHERE TABLE_SCHEMA = ?`,
-    [ctx.schemaName]
+     WHERE TABLE_SCHEMA = ?;`,
+    [ctx.schemaName, ctx.schemaName, ctx.schemaName]
   );
+
+  const colRows = Array.isArray(rawResultSets[0]) ? rawResultSets[0] : [];
+  const constraintRows = Array.isArray(rawResultSets[1]) ? rawResultSets[1] : [];
+  const keyRows = Array.isArray(rawResultSets[2]) ? rawResultSets[2] : [];
 
   return {
     columns: colRows.map((r) => ({
@@ -818,6 +816,47 @@ export interface JudgeSqlSubmissionParams {
   userSql: string;
   content: SqlContent;
   timeoutMs?: number;
+  deferCleanup?: boolean;
+}
+
+const MAX_REF_CACHE_ENTRIES = 100;
+const globalForSqlRefCache = globalThis as typeof globalThis & {
+  __kpracticeSqlRefCache?: Map<string, unknown>;
+};
+
+function getSqlRefCache(): Map<string, unknown> {
+  if (!globalForSqlRefCache.__kpracticeSqlRefCache) {
+    globalForSqlRefCache.__kpracticeSqlRefCache = new Map();
+  }
+  return globalForSqlRefCache.__kpracticeSqlRefCache;
+}
+
+function buildReferenceCacheKey(content: SqlContent, targetTables: string[]): string {
+  return crypto
+    .createHash("sha256")
+    .update(
+      JSON.stringify({
+        mode: content.grading_mode,
+        setup: content.setup_ddl_sql,
+        seed: content.seed_dml_sql,
+        ref: content.reference_sql,
+        tables: targetTables,
+      })
+    )
+    .digest("hex");
+}
+
+function setBoundedRefCache(key: string, value: unknown): void {
+  const cache = getSqlRefCache();
+  if (cache.has(key)) {
+    cache.delete(key);
+  } else if (cache.size >= MAX_REF_CACHE_ENTRIES) {
+    const oldestKey = cache.keys().next().value;
+    if (oldestKey !== undefined) {
+      cache.delete(oldestKey);
+    }
+  }
+  cache.set(key, value);
 }
 
 /**
@@ -828,34 +867,45 @@ export async function judgeSqlSubmission({
   userSql,
   content,
   timeoutMs = 3000,
+  deferCleanup = false,
 }: JudgeSqlSubmissionParams): Promise<SqlJudgeResult> {
   const mode = content.grading_mode;
   validateUserSql(userSql, mode);
+  const combinedInitSql = combineSqlStatements([
+    content.setup_ddl_sql,
+    content.seed_dml_sql,
+  ]);
+  const sandboxOpts = { deferCleanup };
 
   if (mode === "dql") {
-    const userRes: SandboxExecutionResult = await withSandboxSchema(
-      async ({ conn, runTimedQuery }) => {
-        if (content.setup_ddl_sql.trim()) {
-          await conn.query(content.setup_ddl_sql);
-        }
-        if (content.seed_dml_sql.trim()) {
-          await conn.query(content.seed_dml_sql);
+    const refKey = buildReferenceCacheKey(content, []);
+    const cachedRef = getSqlRefCache().get(refKey) as
+      | SandboxExecutionResult
+      | undefined;
+
+    const runUserDql = () =>
+      withSandboxSchema(async ({ conn, runTimedQuery }) => {
+        if (combinedInitSql) {
+          await conn.query(combinedInitSql);
         }
         return runTimedQuery(userSql, timeoutMs);
-      }
-    );
+      }, sandboxOpts);
 
-    const refRes: SandboxExecutionResult = await withSandboxSchema(
-      async ({ conn, runTimedQuery }) => {
-        if (content.setup_ddl_sql.trim()) {
-          await conn.query(content.setup_ddl_sql);
-        }
-        if (content.seed_dml_sql.trim()) {
-          await conn.query(content.seed_dml_sql);
+    const runRefDql = () =>
+      withSandboxSchema(async ({ conn, runTimedQuery }) => {
+        if (combinedInitSql) {
+          await conn.query(combinedInitSql);
         }
         return runTimedQuery(content.reference_sql, timeoutMs);
-      }
-    );
+      }, sandboxOpts);
+
+    const [userRes, refRes] = cachedRef
+      ? [await runUserDql(), cachedRef]
+      : await Promise.all([runUserDql(), runRefDql()]);
+
+    if (!cachedRef) {
+      setBoundedRefCache(refKey, refRes);
+    }
 
     const compared = compareDqlResults(
       { columns: userRes.columns, rows: userRes.rows },
@@ -882,36 +932,77 @@ export async function judgeSqlSubmission({
 
     const runAndSnapshot = async (querySql: string) =>
       withSandboxSchema(async ({ conn, runTimedQuery }) => {
-        if (content.setup_ddl_sql.trim()) {
-          await conn.query(content.setup_ddl_sql);
-        }
-        if (content.seed_dml_sql.trim()) {
-          await conn.query(content.seed_dml_sql);
+        if (combinedInitSql) {
+          await conn.query(combinedInitSql);
         }
         const execRes = await runTimedQuery(querySql, timeoutMs);
 
         const snapshots: Record<string, TabularResult> = {};
-        for (const table of targetTables) {
+        if (targetTables.length === 1) {
+          const table = targetTables[0];
           const safeTable = table.replace(/`/g, "");
           const snap = await runTimedQuery(
             `SELECT * FROM \`${safeTable}\`;`,
             timeoutMs
           );
           snapshots[table] = { columns: snap.columns, rows: snap.rows };
+        } else if (targetTables.length > 1) {
+          const snapshotSql = targetTables
+            .map((t) => `SELECT * FROM \`${t.replace(/`/g, "")}\`;`)
+            .join("\n");
+          const [rawResults, rawFields] = await conn.query({
+            sql: snapshotSql,
+            rowsAsArray: true,
+          });
+          const resultEntries = Array.isArray(rawResults)
+            ? (rawResults as unknown[])
+            : [];
+          const fieldSets = rawFields as unknown as Array<
+            Array<{ name: string }> | undefined
+          >;
+          targetTables.forEach((table, idx) => {
+            const rowsRaw = Array.isArray(resultEntries[idx])
+              ? resultEntries[idx]
+              : [];
+            const fields = Array.isArray(fieldSets[idx]) ? fieldSets[idx] : [];
+            snapshots[table] = {
+              columns: fields.map((f) => f.name),
+              rows: (rowsRaw as unknown[][]).map((row) =>
+                Array.isArray(row)
+                  ? row.map((cell) =>
+                      Buffer.isBuffer(cell) ? cell.toString("utf8") : cell
+                    )
+                  : [row]
+              ),
+            };
+          });
         }
 
         return {
           executionTimeMs: execRes.execution_time_ms,
           snapshots,
         };
-      });
+      }, sandboxOpts);
 
-    const userRun = await runAndSnapshot(userSql);
-    const refRun = await runAndSnapshot(content.reference_sql);
+    const refKey = buildReferenceCacheKey(content, targetTables);
+    const cachedRefSnapshots = getSqlRefCache().get(refKey) as
+      | Record<string, TabularResult>
+      | undefined;
+
+    const [userRun, refSnapshots] = cachedRefSnapshots
+      ? [await runAndSnapshot(userSql), cachedRefSnapshots]
+      : await (async () => {
+          const [u, r] = await Promise.all([
+            runAndSnapshot(userSql),
+            runAndSnapshot(content.reference_sql),
+          ]);
+          setBoundedRefCache(refKey, r.snapshots);
+          return [u, r.snapshots] as const;
+        })();
 
     const compared = compareDmlSnapshots(
       userRun.snapshots,
-      refRun.snapshots,
+      refSnapshots,
       targetTables
     );
 
@@ -930,21 +1021,36 @@ export async function judgeSqlSubmission({
       ? content.ddl_assertions.expected_tables
       : content.target_tables;
 
-  const userDdlRun = await withSandboxSchema(async (ctx) => {
-    const execRes = await ctx.runTimedQuery(userSql, timeoutMs);
-    const meta = await queryDdlMetadata(ctx);
-    const assertionOutcome = await runDdlConstraintAssertions(ctx, content);
-    return {
-      executionTimeMs: execRes.execution_time_ms,
-      meta,
-      assertionOutcome,
-    };
-  });
+  const refKey = buildReferenceCacheKey(content, expectedTables);
+  const cachedRefMeta = getSqlRefCache().get(refKey) as
+    | DdlSchemaMetadata
+    | undefined;
 
-  const refDdlMeta = await withSandboxSchema(async (ctx) => {
-    await ctx.runTimedQuery(content.reference_sql, timeoutMs);
-    return queryDdlMetadata(ctx);
-  });
+  const runUserDdl = () =>
+    withSandboxSchema(async (ctx) => {
+      const execRes = await ctx.runTimedQuery(userSql, timeoutMs);
+      const meta = await queryDdlMetadata(ctx);
+      const assertionOutcome = await runDdlConstraintAssertions(ctx, content);
+      return {
+        executionTimeMs: execRes.execution_time_ms,
+        meta,
+        assertionOutcome,
+      };
+    }, sandboxOpts);
+
+  const runRefDdl = () =>
+    withSandboxSchema(async (ctx) => {
+      await ctx.runTimedQuery(content.reference_sql, timeoutMs);
+      return queryDdlMetadata(ctx);
+    }, sandboxOpts);
+
+  const [userDdlRun, refDdlMeta] = cachedRefMeta
+    ? [await runUserDdl(), cachedRefMeta]
+    : await Promise.all([runUserDdl(), runRefDdl()]);
+
+  if (!cachedRefMeta) {
+    setBoundedRefCache(refKey, refDdlMeta);
+  }
 
   const compared = compareDdlStructures(
     userDdlRun.meta,

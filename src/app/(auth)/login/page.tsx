@@ -26,6 +26,7 @@ import {
 } from "@/components/nature/nature-ambient-layer";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { InfoTooltip } from "@/components/ui/info-tooltip";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/components/ui/toast";
@@ -33,23 +34,23 @@ import { useToast } from "@/components/ui/toast";
 const STUDIO_HIGHLIGHTS = [
   {
     icon: FileQuestion,
-    title: "Số hóa đề KaTeX và thi CBT",
-    detail: "Đối chiếu ảnh gốc từng câu, phím tắt 1-4 và phòng thi toàn màn hình.",
+    title: "Số hóa đề thi và phòng thi tập trung",
+    detail: "Đối chiếu ảnh gốc từng câu, hỗ trợ phím tắt 1-4 toàn màn hình.",
   },
   {
     icon: Database,
-    title: "SQL Lab Sandbox DBLab PTIT",
-    detail: "Chấm cô lập DQL, DML, DDL trên MySQL 8.0 với đối chiếu Diff từng ô.",
+    title: "Phòng thực hành SQL tách biệt",
+    detail: "Chấm truy vấn tự động và so sánh kết quả chi tiết từng ô.",
   },
   {
     icon: BookOpen,
-    title: "Tự luận RAG và cổng Feynman",
-    detail: "Chấm Analytic Checklist 3 mức kèm liên kết trang giáo trình gốc.",
+    title: "Chấm tự luận từ giáo trình của bạn",
+    detail: "Chấm theo 3 mức độ kèm liên kết thẳng tới số trang tài liệu gốc.",
   },
   {
     icon: CalendarClock,
-    title: "Lịch học FSRS theo ngày thi",
-    detail: "Tự động phân bổ phiên Pomodoro 25 phút và nâng ngưỡng ghi nhớ.",
+    title: "Lịch ôn tập tự động theo ngày thi",
+    detail: "Chia phiên học 25 phút hợp lý và tự điều chỉnh lịch nhắc ôn.",
   },
 ] as const;
 
@@ -166,8 +167,8 @@ export default function LoginPage() {
                 Không gian ôn thi và thực hành SQL tập trung
               </h2>
               <p className="text-sm leading-6 text-white/85">
-                Đăng nhập để tiếp tục lịch ôn tập FSRS, kho câu hỏi đã hậu kiểm
-                và phòng Lab MySQL 8.0 của riêng bạn.
+                Đăng nhập để tiếp tục lịch ôn tập, kho câu hỏi cá nhân và phòng
+                thực hành SQL của riêng bạn.
               </p>
             </div>
 
@@ -199,9 +200,15 @@ export default function LoginPage() {
                 <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
                   Đăng nhập K-Practice
                 </h1>
-                <p className="text-sm text-[var(--text-secondary)]">
-                  Truy cập không gian ôn thi, SQL Lab Sandbox và lịch ôn tập FSRS.
-                </p>
+                <div className="flex items-center gap-1.5">
+                  <p className="text-sm text-[var(--text-secondary)]">
+                    Truy cập không gian ôn thi, thực hành SQL và lịch ôn tập cá
+                    nhân.
+                  </p>
+                  <InfoTooltip
+                    content="Hỗ trợ ôn tập ngắt quãng FSRS, chấm tự luận đối chiếu giáo trình RAG và sandbox MySQL 8.0 cô lập."
+                  />
+                </div>
               </div>
 
               {errorMsg && (

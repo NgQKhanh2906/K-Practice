@@ -2,8 +2,8 @@ import { and, asc, desc, eq, sql } from "drizzle-orm";
 import { handleApiError, ok } from "@/lib/api-response";
 import { requireSession } from "@/lib/auth/session";
 import {
-  ensureUserFsrsCards,
   getEffectiveSubjectsForUser,
+  visibleChunksWhere,
   visibleDocumentsWhere,
   visibleStudyItemsWhere,
 } from "@/lib/catalog/shared-catalog";
@@ -16,8 +16,6 @@ export async function GET() {
     const session = await requireSession();
     const userId = session.user.id;
     const todayStr = getTodayHcmDateString();
-
-    await ensureUserFsrsCards(userId);
 
     const [subjectRows, docRows, chunkCountRows, itemCountRows] =
       await Promise.all([
@@ -44,6 +42,7 @@ export async function GET() {
             cnt: sql<number>`COUNT(*)`,
           })
           .from(documentChunks)
+          .where(visibleChunksWhere(userId))
           .groupBy(documentChunks.documentId),
         appDb
           .select({

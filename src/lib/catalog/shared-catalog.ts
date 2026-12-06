@@ -24,6 +24,21 @@ import {
 export { ensureSharedCatalogReady, SYSTEM_CATALOG_USER_ID };
 
 const inFlightFsrsProvisions = new Map<string, Promise<void>>();
+const FSRS_PROVISION_TTL_MS = 15 * 60 * 1000;
+const globalForProvisionCache = globalThis as unknown as {
+  __kpracticeFsrsProvisionedUsers?: Map<string, number>;
+};
+const provisionedUsers =
+  globalForProvisionCache.__kpracticeFsrsProvisionedUsers ?? new Map<string, number>();
+globalForProvisionCache.__kpracticeFsrsProvisionedUsers = provisionedUsers;
+
+export function invalidateFsrsProvisionCache(userId?: string): void {
+  if (userId) {
+    provisionedUsers.delete(userId);
+    return;
+  }
+  provisionedUsers.clear();
+}
 
 function normalizeDateString(value: Date | string): string {
   if (value instanceof Date) {
@@ -162,13 +177,21 @@ export async function ensureUserFsrsCards(
 
   if (db === appDb) {
     await ensureSharedCatalogReady();
+    const cachedAt = provisionedUsers.get(userId);
+    if (cachedAt && Date.now() - cachedAt < FSRS_PROVISION_TTL_MS) {
+      return;
+    }
     const existingPromise = inFlightFsrsProvisions.get(userId);
     if (existingPromise) {
       return existingPromise;
     }
-    const task = runEnsureUserFsrsCardsSql(userId, db).finally(() => {
-      inFlightFsrsProvisions.delete(userId);
-    });
+    const task = runEnsureUserFsrsCardsSql(userId, db)
+      .then(() => {
+        provisionedUsers.set(userId, Date.now());
+      })
+      .finally(() => {
+        inFlightFsrsProvisions.delete(userId);
+      });
     inFlightFsrsProvisions.set(userId, task);
     return task;
   }
@@ -213,21 +236,29 @@ export async function getEffectiveSubjectsForUser(
   if (db === appDb) {
     await ensureSharedCatalogReady();
   }
-  const [subjectRows, settingRows] = await Promise.all([
-    db
-      .select()
-      .from(subjects)
-      .where(visibleSubjectsWhere(userId))
-      .orderBy(asc(subjects.examDate), asc(subjects.name)),
-    db
-      .select()
-      .from(userSubjectSettings)
-      .where(eq(userSubjectSettings.userId, userId)),
-  ]);
+  const rows = await db
+    .select({
+      subject: subjects,
+      setting: userSubjectSettings,
+    })
+    .from(subjects)
+    .leftJoin(
+      userSubjectSettings,
+      and(
+        eq(userSubjectSettings.subjectId, subjects.id),
+        eq(userSubjectSettings.userId, userId)
+      )
+    )
+    .where(visibleSubjectsWhere(userId))
+    .orderBy(asc(subjects.examDate), asc(subjects.name));
 
-  const settingsMap = new Map(settingRows.map((s) => [s.subjectId, s]));
-  return subjectRows
-    .map((subj) => mergeSubjectWithSettings(subj, settingsMap.get(subj.id)))
+  return rows
+    .map((row) =>
+      mergeSubjectWithSettings(
+        row.subject,
+        row.setting?.id ? row.setting : null
+      )
+    )
     .sort(
       (a, b) =>
         a.examDate.localeCompare(b.examDate) || a.name.localeCompare(b.name, "vi")
@@ -242,29 +273,30 @@ export async function getEffectiveSubjectForUser(
   if (db === appDb) {
     await ensureSharedCatalogReady();
   }
-  const [subjectRows, settingRows] = await Promise.all([
-    db
-      .select()
-      .from(subjects)
-      .where(and(eq(subjects.id, subjectId), visibleSubjectsWhere(userId)))
-      .limit(1),
-    db
-      .select()
-      .from(userSubjectSettings)
-      .where(
-        and(
-          eq(userSubjectSettings.userId, userId),
-          eq(userSubjectSettings.subjectId, subjectId)
-        )
+  const rows = await db
+    .select({
+      subject: subjects,
+      setting: userSubjectSettings,
+    })
+    .from(subjects)
+    .leftJoin(
+      userSubjectSettings,
+      and(
+        eq(userSubjectSettings.subjectId, subjects.id),
+        eq(userSubjectSettings.userId, userId)
       )
-      .limit(1),
-  ]);
+    )
+    .where(and(eq(subjects.id, subjectId), visibleSubjectsWhere(userId)))
+    .limit(1);
 
-  if (!subjectRows[0]) {
+  if (!rows[0]) {
     return null;
   }
 
-  return mergeSubjectWithSettings(subjectRows[0], settingRows[0]);
+  return mergeSubjectWithSettings(
+    rows[0].subject,
+    rows[0].setting?.id ? rows[0].setting : null
+  );
 }
 
 export function calculateMasteryFromCardStates(
@@ -296,16 +328,24 @@ export async function recomputeAndSaveSubjectMastery(
   userId: string,
   subjectId: string,
   fallbackExamDate: string,
-  now: Date
+  now: Date,
+  prefetchedSubject?: SubjectRecord | null
 ): Promise<string> {
-  const [effectiveSubject, subjectItems] = await Promise.all([
-    getEffectiveSubjectForUser(userId, subjectId, db),
+  const [effectiveSubject, aggRows] = await Promise.all([
+    prefetchedSubject !== undefined
+      ? Promise.resolve(prefetchedSubject)
+      : getEffectiveSubjectForUser(userId, subjectId, db),
     db
       .select({
-        itemId: studyItems.id,
-        state: fsrsCards.state,
-        lapses: fsrsCards.lapses,
-        stability: fsrsCards.stability,
+        totalCount: sql<number>`COUNT(*)`,
+        scoreSum: sql<number>`COALESCE(SUM(
+          CASE
+            WHEN ${fsrsCards.state} = 'review' AND (${fsrsCards.lapses} = 0 OR ${fsrsCards.stability} >= 5) THEN 1.0
+            WHEN ${fsrsCards.state} = 'review' THEN 0.85
+            WHEN ${fsrsCards.state} IN ('learning', 'relearning') THEN 0.35
+            ELSE 0
+          END
+        ), 0)`,
       })
       .from(studyItems)
       .leftJoin(
@@ -326,7 +366,10 @@ export async function recomputeAndSaveSubjectMastery(
 
   const effectiveExamDate = effectiveSubject?.examDate ?? fallbackExamDate;
   const daysLeft = calculateDaysLeft(effectiveExamDate, now);
-  const mastery = calculateMasteryFromCardStates(subjectItems);
+  const totalCount = Number(aggRows[0]?.totalCount ?? 0);
+  const scoreSum = Number(aggRows[0]?.scoreSum ?? 0);
+  const mastery =
+    totalCount > 0 ? Math.min(1, Math.max(0, scoreSum / totalCount)) : 0;
   const masteryStr = mastery.toFixed(3);
   const retentionStr = getEffectiveRetention(daysLeft).toFixed(2);
 
@@ -449,13 +492,26 @@ export async function updateSubjectForUser(
           updatedAt: now,
         },
       });
+    return {
+      ...existing,
+      examDate: nextExamDate,
+      bufferDays: nextBufferDays,
+      severityWeight: nextSeverityWeight,
+      dailyUnitMinutes: nextDailyUnitMinutes,
+      targetRetention: nextTargetRetention,
+      color: nextColor,
+      updatedAt: now,
+    };
   } else {
+    const nextName = patch.name ?? existing.name;
+    const nextCode =
+      patch.code !== undefined ? patch.code || null : existing.code;
+
     await db
       .update(subjects)
       .set({
-        name: patch.name ?? existing.name,
-        code:
-          patch.code !== undefined ? patch.code || null : existing.code,
+        name: nextName,
+        code: nextCode,
         examDate: nextExamDate,
         bufferDays: nextBufferDays,
         severityWeight: nextSeverityWeight,
@@ -465,11 +521,18 @@ export async function updateSubjectForUser(
         updatedAt: now,
       })
       .where(and(eq(subjects.id, subjectId), eq(subjects.userId, userId)));
-  }
 
-  const updated = await getEffectiveSubjectForUser(userId, subjectId, db);
-  if (!updated) {
-    throw new AppError("NOT_FOUND", "Không tìm thấy môn học.", 404);
+    return {
+      ...existing,
+      name: nextName,
+      code: nextCode,
+      examDate: nextExamDate,
+      bufferDays: nextBufferDays,
+      severityWeight: nextSeverityWeight,
+      dailyUnitMinutes: nextDailyUnitMinutes,
+      targetRetention: nextTargetRetention,
+      color: nextColor,
+      updatedAt: now,
+    };
   }
-  return updated;
 }

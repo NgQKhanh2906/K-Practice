@@ -19,10 +19,6 @@ import {
   Sparkles,
 } from "lucide-react";
 import {
-  BreezeWisps,
-  FallingLeavesOverlay,
-} from "@/components/nature/nature-ambient-layer";
-import {
   BacklogRecoveryBanner,
   type RecoveryModeValue,
   type RecoveryOptionItem,
@@ -33,6 +29,7 @@ import {
   type PomodoroBlockItem,
 } from "@/components/planner/pomodoro-action-list";
 import { Badge } from "@/components/ui/badge";
+import { InfoTooltip } from "@/components/ui/info-tooltip";
 import { cn } from "@/lib/utils";
 
 export interface DashboardAllocationProp {
@@ -237,12 +234,12 @@ export function BentoDashboardClient({
   const quickLaunchLinks = [
     {
       href: "/quiz",
-      label: "Ôn FSRS",
+      label: "Ôn trắc nghiệm",
       icon: Layers,
     },
     {
       href: "/cbt",
-      label: "Interleaved CBT",
+      label: "Phòng thi Trộn chương",
       icon: Shuffle,
     },
     {
@@ -252,7 +249,7 @@ export function BentoDashboardClient({
     },
     {
       href: "/essay",
-      label: "Tự luận RAG",
+      label: "Luyện Tự luận",
       icon: FileText,
     },
   ] as const;
@@ -285,24 +282,22 @@ export function BentoDashboardClient({
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#13424E]/95 via-[#185260]/80 to-[#13424E]/35"
           />
-          <BreezeWisps />
-          <FallingLeavesOverlay />
 
           <div className="relative z-10 flex flex-wrap items-center justify-between gap-2.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white/14 px-3.5 py-1 font-mono text-xs font-medium text-[#E4F7FA] backdrop-blur-sm tabular-nums">
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white/15 px-3.5 py-1 font-mono text-xs font-medium text-[#E4F7FA] tabular-nums">
                 <CalendarClock className="h-3.5 w-3.5 shrink-0 text-[#88D46B]" />
                 {formatVietnamPlanDateLabel(schedule.planDate)}
               </span>
 
-              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#FEF6D8]/22 px-3.5 py-1 font-mono text-xs font-semibold text-[#FDE68A] backdrop-blur-sm tabular-nums">
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#FEF6D8]/25 px-3.5 py-1 font-mono text-xs font-semibold text-[#FDE68A] tabular-nums">
                 <Flame className="h-3.5 w-3.5 shrink-0 text-[#F4CF47]" />
                 {analytics.study_streak_days} ngày liên tiếp
               </span>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white/14 px-3.5 py-1 font-mono text-xs font-medium text-white backdrop-blur-sm tabular-nums">
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white/15 px-3.5 py-1 font-mono text-xs font-medium text-white tabular-nums">
                 {liveCompletedMins}/{schedule.dailyBudgetMins} phút ({progressPct}
                 %)
               </span>
@@ -317,6 +312,11 @@ export function BentoDashboardClient({
               >
                 Áp lực {schedule.overloadRatio.toFixed(2)}x
               </span>
+              <InfoTooltip
+                title="Chỉ số áp lực ôn tập"
+                content="Tỷ lệ giữa tổng thời lượng cần ôn hôm nay và quỹ thời gian bạn cài đặt. Trên 1.00x nghĩa là đang tồn đọng bài; các phiên học được chia theo thuật toán Largest Remainder."
+                iconClassName="border-white/25 bg-white/15 text-white hover:bg-white/25 hover:text-white"
+              />
             </div>
           </div>
 
@@ -330,7 +330,7 @@ export function BentoDashboardClient({
                 <span className="font-mono font-semibold text-white tabular-nums">
                   {analytics.due_now_count}
                 </span>{" "}
-                thẻ FSRS đến hạn và{" "}
+                câu đến hạn ôn tập và{" "}
                 <span className="font-mono font-semibold text-white tabular-nums">
                   {analytics.reviews_today}
                 </span>{" "}
@@ -352,7 +352,7 @@ export function BentoDashboardClient({
 
           {/* Progress Bar inside Hero */}
           <div className="relative z-10 mt-4 space-y-1.5">
-            <div className="h-2.5 w-full overflow-hidden rounded-full bg-white/18 backdrop-blur-sm">
+            <div className="h-2.5 w-full overflow-hidden rounded-full bg-white/20">
               <div
                 className="h-full rounded-full bg-gradient-to-r from-[#88D46B] to-[#63D2C6] transition-[width] duration-300"
                 style={{ width: `${progressPct}%` }}
@@ -368,7 +368,8 @@ export function BentoDashboardClient({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/14 px-4 py-2 text-xs font-semibold text-white backdrop-blur-sm transition-[background-color,border-color,transform] duration-150 hover:border-white/35 hover:bg-white/24 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#88D46B]"
+                  prefetch={false}
+                  className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/15 px-4 py-2 text-xs font-semibold text-white transition-[background-color,border-color,transform] duration-150 hover:border-white/35 hover:bg-white/25 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#88D46B]"
                 >
                   <Icon className="h-3.5 w-3.5 text-[#A8DF76]" />
                   <span>{item.label}</span>
@@ -406,9 +407,15 @@ export function BentoDashboardClient({
                 <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--bg-surface-muted)] text-[var(--brand-primary)]">
                   <BarChart3 className="h-4 w-4" />
                 </span>
-                <h2 className="text-lg font-semibold tracking-tight text-[var(--text-primary)]">
-                  Nhịp ôn tập 7 ngày &amp; Độ sẵn sàng FSRS
-                </h2>
+                <div className="flex items-center gap-1.5">
+                  <h2 className="text-lg font-semibold tracking-tight text-[var(--text-primary)]">
+                    Nhịp ôn tập 7 ngày &amp; Tiến độ ghi nhớ
+                  </h2>
+                  <InfoTooltip
+                    title="Mô hình trí nhớ ngắt quãng FSRS"
+                    content="Phân loại trạng thái ghi nhớ theo thuật toán FSRS: Mới (chưa ôn), Đang học (còn mới), Ôn tập (đã vào nhịp dài ngày), Học lại (vừa trả lời nhầm)."
+                  />
+                </div>
               </div>
               <p className="text-xs text-[var(--text-secondary)]">
                 Tổng hợp số lượt ôn thẻ trong 7 ngày gần nhất theo múi giờ Việt
@@ -528,7 +535,7 @@ export function BentoDashboardClient({
                   Bộ đếm ngược kỳ thi
                 </h2>
                 <p className="text-[11px] text-[var(--text-secondary)]">
-                  Chạm từng thẻ để xem nhanh chi tiết và mục tiêu FSRS
+                  Chạm từng thẻ để xem nhanh chi tiết và mục tiêu ghi nhớ
                 </p>
               </div>
             </div>
@@ -609,6 +616,7 @@ export function BentoDashboardClient({
                     <Link
                       key={`${topic.subject_id}-${topic.topic_tag}`}
                       href={`/quiz?subject_id=${encodeURIComponent(topic.subject_id)}`}
+                      prefetch={false}
                       className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-[var(--bg-surface-muted)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition-[background-color,transform] duration-150 hover:bg-[var(--border-default)] active:scale-[0.98]"
                     >
                       <span
@@ -637,6 +645,7 @@ export function BentoDashboardClient({
                 </p>
                 <Link
                   href="/sql-lab"
+                  prefetch={false}
                   className="text-xs font-medium text-[var(--brand-primary)] hover:underline"
                 >
                   Mở phòng lab
@@ -647,6 +656,7 @@ export function BentoDashboardClient({
                   <Link
                     key={tax.id}
                     href={`/sql-lab?taxonomy=${encodeURIComponent(tax.id)}`}
+                    prefetch={false}
                     className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-[opacity,transform] duration-150 hover:opacity-85 active:scale-[0.98]"
                     style={{
                       color: `var(--tax-${tax.slug}-text)`,
@@ -683,6 +693,7 @@ export function BentoDashboardClient({
             {/* Fanned Card 1: Verify */}
             <Link
               href="/verify"
+              prefetch={false}
               className="group flex items-center justify-between gap-3 rounded-[20px] bg-[var(--bg-surface-muted)] p-3.5 shadow-sm transition-[background-color,transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-[var(--shadow-bento-card)] sm:-rotate-[1deg]"
             >
               <div className="flex min-w-0 items-center gap-3">
@@ -706,6 +717,7 @@ export function BentoDashboardClient({
             {/* Fanned Card 2: Essay / Leech */}
             <Link
               href="/essay"
+              prefetch={false}
               className="group flex items-center justify-between gap-3 rounded-[20px] bg-[var(--status-warning-bg)]/75 p-3.5 shadow-sm transition-[background-color,transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-[var(--shadow-bento-card)] sm:rotate-[1deg]"
             >
               <div className="flex min-w-0 items-center gap-3">
@@ -714,10 +726,10 @@ export function BentoDashboardClient({
                 </span>
                 <div className="min-w-0">
                   <p className="text-xs font-medium text-[var(--text-secondary)]">
-                    Thẻ Leech &amp; Tự luận RAG
+                    Câu hay sai &amp; Tự luận tài liệu
                   </p>
                   <p className="font-mono text-base font-bold text-[var(--text-primary)] tabular-nums">
-                    {analytics.leech_count} thẻ cần Feynman
+                    {analytics.leech_count} câu cần ôn kỹ
                   </p>
                 </div>
               </div>
@@ -729,6 +741,7 @@ export function BentoDashboardClient({
             {/* Fanned Card 3: Anki */}
             <Link
               href="/anki"
+              prefetch={false}
               className="group flex items-center justify-between gap-3 rounded-[20px] bg-[var(--status-info-bg)]/75 p-3.5 shadow-sm transition-[background-color,transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-[var(--shadow-bento-card)] sm:-rotate-[0.6deg]"
             >
               <div className="flex min-w-0 items-center gap-3">
@@ -768,7 +781,6 @@ export function BentoDashboardClient({
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#FFFFFF] via-transparent to-transparent"
             />
-            <FallingLeavesOverlay />
           </div>
           <div className="space-y-2.5 px-5 pt-2 pb-5">
             <div className="flex items-center justify-between gap-2">
@@ -783,6 +795,7 @@ export function BentoDashboardClient({
             </p>
             <Link
               href="/materials"
+              prefetch={false}
               className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--bg-surface-muted)] px-4 text-xs font-semibold text-[var(--brand-primary)] transition-[background-color,color,transform] duration-150 hover:bg-[var(--brand-primary)] hover:text-white active:scale-[0.98]"
             >
               <span>Mở Kho tài liệu chung</span>
