@@ -214,10 +214,17 @@ export function MaterialsLibraryClient() {
               <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
                 Tài liệu chung &amp; Học liệu có sẵn
               </h1>
-              <Badge variant="secondary" className="font-mono tabular-nums">
-                {totals.subjects} môn · {totals.documents} tài liệu ·{" "}
-                {totals.questions} bài tập
-              </Badge>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <Badge variant="secondary" className="font-mono tabular-nums">
+                  {totals.subjects} môn
+                </Badge>
+                <Badge variant="secondary" className="font-mono tabular-nums">
+                  {totals.documents} tài liệu
+                </Badge>
+                <Badge variant="secondary" className="font-mono tabular-nums">
+                  {totals.questions} bài tập
+                </Badge>
+              </div>
             </div>
             <p className="text-sm text-[var(--text-secondary)]">
               Toàn bộ đề cương, ngân hàng trắc nghiệm, tự luận và bài tập SQL
@@ -397,7 +404,7 @@ export function MaterialsLibraryClient() {
                     <Progress value={masteryPct} />
                   </div>
 
-                  <div className="grid grid-cols-4 gap-2 rounded-[18px] bg-[var(--bg-surface-muted)] p-3 text-center text-xs">
+                  <div className="grid grid-cols-2 gap-2.5 rounded-[18px] bg-[var(--bg-surface-muted)] p-3.5 text-center text-xs sm:grid-cols-4">
                     <div>
                       <p className="text-[11px] text-[var(--text-muted)]">
                         Đoạn RAG
@@ -484,16 +491,16 @@ export function MaterialsLibraryClient() {
                       <>
                         <Link
                           href={`/quiz?subject_id=${encodeURIComponent(subj.id)}`}
-                          className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[var(--brand-primary)] px-3.5 text-xs font-medium text-white transition-[background-color] duration-150 hover:bg-[var(--brand-primary-hover)]"
+                          className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--brand-primary)] px-3.5 text-xs font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[var(--brand-primary-hover)] active:scale-[0.98]"
                         >
-                          <FileQuestion className="h-3.5 w-3.5" />
+                          <FileQuestion className="h-3.5 w-3.5 shrink-0" />
                           <span>Trắc nghiệm</span>
                         </Link>
                         <Link
                           href="/cbt"
-                          className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface-muted)] px-3.5 text-xs font-medium text-[var(--text-primary)] transition-[background-color] duration-150 hover:bg-[var(--bg-surface)]"
+                          className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border-default)] bg-[var(--bg-surface-muted)] px-3.5 text-xs font-medium text-[var(--text-primary)] transition-[background-color,transform] duration-150 hover:bg-[var(--bg-surface)] active:scale-[0.98]"
                         >
-                          <Shuffle className="h-3.5 w-3.5" />
+                          <Shuffle className="h-3.5 w-3.5 shrink-0" />
                           <span>Thi CBT</span>
                         </Link>
                       </>
@@ -501,26 +508,26 @@ export function MaterialsLibraryClient() {
                     {subj.counts.essay > 0 && (
                       <Link
                         href="/essay"
-                        className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface-muted)] px-3.5 text-xs font-medium text-[var(--text-primary)] transition-[background-color] duration-150 hover:bg-[var(--bg-surface)]"
+                        className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border-default)] bg-[var(--bg-surface-muted)] px-3.5 text-xs font-medium text-[var(--text-primary)] transition-[background-color,transform] duration-150 hover:bg-[var(--bg-surface)] active:scale-[0.98]"
                       >
-                        <FileText className="h-3.5 w-3.5" />
+                        <FileText className="h-3.5 w-3.5 shrink-0" />
                         <span>Tự luận</span>
                       </Link>
                     )}
                     {subj.counts.sql > 0 && (
                       <Link
                         href="/sql-lab"
-                        className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface-muted)] px-3.5 text-xs font-medium text-[var(--text-primary)] transition-[background-color] duration-150 hover:bg-[var(--bg-surface)]"
+                        className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border-default)] bg-[var(--bg-surface-muted)] px-3.5 text-xs font-medium text-[var(--text-primary)] transition-[background-color,transform] duration-150 hover:bg-[var(--bg-surface)] active:scale-[0.98]"
                       >
-                        <Database className="h-3.5 w-3.5" />
+                        <Database className="h-3.5 w-3.5 shrink-0" />
                         <span>SQL Lab</span>
                       </Link>
                     )}
                     <Link
                       href="/subjects"
-                      className="ml-auto inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)] hover:text-[var(--text-primary)]"
+                      className="ml-auto inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-medium text-[var(--text-secondary)] transition-[background-color,color] duration-150 hover:bg-[var(--bg-surface-muted)] hover:text-[var(--text-primary)]"
                     >
-                      <Layers className="h-3.5 w-3.5" />
+                      <Layers className="h-3.5 w-3.5 shrink-0" />
                       <span>Chỉnh ngày thi</span>
                     </Link>
                   </div>

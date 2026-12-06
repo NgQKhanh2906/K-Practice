@@ -9,7 +9,6 @@ import {
   Database,
   Layers,
   Lightbulb,
-  Loader2,
   Play,
   Puzzle,
   Send,
@@ -22,6 +21,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useToast } from "@/components/ui/toast";
 import type { SqlContent, SqlTaxonomyTag } from "@/lib/db/schema";
 import { SQL_TAXONOMY_MAP } from "@/lib/sql-judge/taxonomy";
 import { AdaptiveSqlEditor } from "./adaptive-sql-editor";
@@ -84,6 +84,7 @@ export function SqlLabWorkspace({
   sqlContent,
   fsrsCard,
 }: SqlLabWorkspaceProps) {
+  const { toast } = useToast();
   const hasParsons =
     Array.isArray(sqlContent.parsons_blocks) &&
     sqlContent.parsons_blocks.length > 0;
@@ -172,8 +173,11 @@ export function SqlLabWorkspace({
   const handleRunQuery = async () => {
     if (running || judging) return;
     if (!activeSql.trim()) {
+      const msg =
+        "Vui lòng nhập hoặc lắp ghép câu lệnh SQL trước khi chạy.";
       setResultMode("error");
-      setErrorMessage("Vui lòng nhập hoặc lắp ghép câu lệnh SQL trước khi chạy.");
+      setErrorMessage(msg);
+      toast.error("Chưa có truy vấn SQL", msg);
       return;
     }
 
@@ -200,20 +204,22 @@ export function SqlLabWorkspace({
       };
 
       if (!res.ok || !json.data) {
+        const msg =
+          json.error?.message ?? "Không thể chạy thử câu lệnh SQL lúc này.";
         setResultMode("error");
-        setErrorMessage(
-          json.error?.message ?? "Không thể chạy thử câu lệnh SQL lúc này."
-        );
+        setErrorMessage(msg);
+        toast.error("Chạy thử SQL thất bại", msg);
         return;
       }
 
       setRunResult(json.data);
       setResultMode("run");
     } catch {
+      const msg =
+        "Lỗi kết nối máy chủ khi chạy thử SQL. Truy vấn của bạn đã được giữ an toàn.";
       setResultMode("error");
-      setErrorMessage(
-        "Lỗi kết nối máy chủ khi chạy thử SQL. Truy vấn của bạn đã được giữ an toàn."
-      );
+      setErrorMessage(msg);
+      toast.error("Mất kết nối máy chủ", msg);
     } finally {
       window.clearTimeout(coldTimer);
       setColdStartBanner(false);
@@ -224,8 +230,10 @@ export function SqlLabWorkspace({
   const handleSubmitJudge = async () => {
     if (running || judging) return;
     if (!activeSql.trim()) {
+      const msg = "Vui lòng nhập hoặc lắp ghép câu lệnh SQL trước khi nộp.";
       setResultMode("error");
-      setErrorMessage("Vui lòng nhập hoặc lắp ghép câu lệnh SQL trước khi nộp.");
+      setErrorMessage(msg);
+      toast.error("Chưa có truy vấn SQL", msg);
       return;
     }
 
@@ -276,13 +284,19 @@ export function SqlLabWorkspace({
               json.error?.message ?? "Lỗi thực thi truy vấn trên MySQL 8.0.",
           });
           setResultMode("judge");
+          toast.error(
+            errCode === "SQL_EXECUTION_TIMEOUT"
+              ? "Truy vấn vượt quá giới hạn thời gian"
+              : "Lỗi cú pháp SQL"
+          );
           return;
         }
 
+        const msg =
+          json.error?.message ?? "Không thể chấm bài SQL lúc này.";
         setResultMode("error");
-        setErrorMessage(
-          json.error?.message ?? "Không thể chấm bài SQL lúc này."
-        );
+        setErrorMessage(msg);
+        toast.error("Chấm bài chưa thành công", msg);
         return;
       }
 
@@ -293,14 +307,19 @@ export function SqlLabWorkspace({
         setIsAccepted(true);
         setFeynmanLockedFromJudge(false);
         setCardStateLabel("Đã đạt Accepted");
-      } else if (json.data.feynman_locked) {
-        setFeynmanLockedFromJudge(true);
+        toast.success("Accepted! Truy vấn chính xác");
+      } else {
+        if (json.data.feynman_locked) {
+          setFeynmanLockedFromJudge(true);
+        }
+        toast.info(`Kết quả: ${json.data.verdict}`);
       }
     } catch {
+      const msg =
+        "Lỗi kết nối máy chủ khi nộp bài SQL. Truy vấn của bạn đã được giữ an toàn.";
       setResultMode("error");
-      setErrorMessage(
-        "Lỗi kết nối máy chủ khi nộp bài SQL. Truy vấn của bạn đã được giữ an toàn."
-      );
+      setErrorMessage(msg);
+      toast.error("Mất kết nối máy chủ", msg);
     } finally {
       window.clearTimeout(coldTimer);
       setColdStartBanner(false);
@@ -347,7 +366,8 @@ export function SqlLabWorkspace({
 
             {taxonomyMeta && taxonomySlug && (
               <span
-                className="inline-flex items-center rounded-full px-3 py-0.5 text-xs font-medium"
+                title={`${taxonomyMeta.code}. ${taxonomyMeta.name}`}
+                className="inline-flex max-w-full items-center truncate rounded-full px-3 py-1 text-xs font-medium leading-tight"
                 style={{
                   color: `var(--tax-${taxonomySlug}-text)`,
                   backgroundColor: `var(--tax-${taxonomySlug}-bg)`,
@@ -511,39 +531,25 @@ export function SqlLabWorkspace({
               <Button
                 type="button"
                 variant="outline"
-                disabled={running || judging}
+                loading={running}
+                loadingText="Đang chạy thử..."
+                disabled={judging}
                 onClick={() => void handleRunQuery()}
               >
-                {running ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    Đang chạy thử...
-                  </>
-                ) : (
-                  <>
-                    <Play className="h-4 w-4" />
-                    Chạy thử (Run)
-                  </>
-                )}
+                <Play className="h-4 w-4" />
+                <span>Chạy thử (Run)</span>
               </Button>
 
               <Button
                 type="button"
                 variant="default"
-                disabled={running || judging}
+                loading={judging}
+                loadingText="Đang chấm Sandbox..."
+                disabled={running}
                 onClick={() => void handleSubmitJudge()}
               >
-                {judging ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    Đang chấm Sandbox...
-                  </>
-                ) : (
-                  <>
-                    <Send className="h-4 w-4" />
-                    Nộp bài (Submit Judge)
-                  </>
-                )}
+                <Send className="h-4 w-4" />
+                <span>Nộp bài (Submit Judge)</span>
               </Button>
             </div>
 

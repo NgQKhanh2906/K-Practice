@@ -3,6 +3,8 @@ import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 import { ColdStartBanner } from "@/components/layout/cold-start-banner";
+import { NavigationProvider } from "@/components/layout/navigation-progress";
+import { ToastProvider } from "@/components/ui/toast";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin", "vietnamese"],
@@ -59,8 +61,12 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased">
-        <ColdStartBanner />
-        {children}
+        <ToastProvider>
+          <NavigationProvider>
+            <ColdStartBanner />
+            {children}
+          </NavigationProvider>
+        </ToastProvider>
       </body>
     </html>
   );

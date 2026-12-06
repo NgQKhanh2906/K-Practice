@@ -11,6 +11,7 @@ import {
   FileQuestion,
   FileText,
   LayoutDashboard,
+  Loader2,
   LogOut,
   Menu,
   Search,
@@ -19,7 +20,9 @@ import {
 import { signOut } from "@/lib/auth/auth-client";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { useToast } from "@/components/ui/toast";
 import { CommandPalette } from "./command-palette";
+import { useNavigationStatus } from "./navigation-progress";
 import { SIDEBAR_NAV_ITEMS, SidebarNav } from "./sidebar-nav";
 
 export interface AppShellUser {
@@ -69,6 +72,8 @@ function resolvePageTitle(pathname: string | null): string {
 export function AppShell({ user, children }: AppShellProps) {
   const pathname = usePathname();
   const router = useRouter();
+  const { isNavigating, pendingHref, navigate } = useNavigationStatus();
+  const { toast } = useToast();
   const [collapsed, setCollapsed] = React.useState(true);
   const [mobileOpenedPath, setMobileOpenedPath] = React.useState<string | null>(
     null
@@ -106,8 +111,11 @@ export function AppShell({ user, children }: AppShellProps) {
     setSigningOut(true);
     try {
       await signOut();
-      router.push("/login");
+      toast.info("Đã đăng xuất tài khoản");
+      navigate("/login");
       router.refresh();
+    } catch {
+      toast.error("Không thể đăng xuất", "Vui lòng thử lại sau giây lát.");
     } finally {
       setSigningOut(false);
     }
@@ -209,7 +217,7 @@ export function AppShell({ user, children }: AppShellProps) {
                 variant="ghost"
                 size="icon"
                 onClick={handleSignOut}
-                disabled={signingOut}
+                loading={signingOut}
                 aria-label="Đăng xuất"
                 title="Đăng xuất"
                 className="h-9 w-9 rounded-full"
@@ -237,7 +245,7 @@ export function AppShell({ user, children }: AppShellProps) {
                 variant="ghost"
                 size="icon"
                 onClick={handleSignOut}
-                disabled={signingOut}
+                loading={signingOut}
                 aria-label="Đăng xuất"
                 title="Đăng xuất"
                 className="h-8 w-8 shrink-0 rounded-full bg-[var(--bg-surface)]"
@@ -307,7 +315,7 @@ export function AppShell({ user, children }: AppShellProps) {
                   variant="ghost"
                   size="icon"
                   onClick={handleSignOut}
-                  disabled={signingOut}
+                  loading={signingOut}
                   aria-label="Đăng xuất"
                   className="h-8 w-8 shrink-0 rounded-full bg-[var(--bg-surface)]"
                 >
@@ -366,17 +374,26 @@ export function AppShell({ user, children }: AppShellProps) {
               variant="outline"
               size="sm"
               onClick={handleSignOut}
-              disabled={signingOut}
+              loading={signingOut}
+              loadingText="Đang thoát..."
               className="hidden h-9 rounded-full px-3.5 md:inline-flex"
             >
               <LogOut className="h-3.5 w-3.5" />
-              {signingOut ? "Đang thoát..." : "Đăng xuất"}
+              <span>Đăng xuất</span>
             </Button>
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-7xl flex-1 px-3 pt-4 pb-24 md:px-1 md:pt-5 md:pb-6">
-          {children}
+        <main className="mx-auto w-full max-w-7xl flex-1 px-3.5 pt-4 pb-24 md:px-4 md:pt-5 md:pb-8 lg:px-5">
+          <div
+            key={pathname ?? "root"}
+            className={cn(
+              "animate-route-enter min-w-0 transition-opacity duration-150",
+              isNavigating && "opacity-75"
+            )}
+          >
+            {children}
+          </div>
         </main>
       </div>
 
@@ -387,19 +404,28 @@ export function AppShell({ user, children }: AppShellProps) {
       >
         {mobileDockItems.map((item) => {
           const Icon = item.icon;
+          const isPending =
+            pendingHref !== null &&
+            (pendingHref === item.href || pendingHref.startsWith(`${item.href}?`));
           return (
             <Link
               key={item.href}
               href={item.href}
               className={cn(
-                "flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-full py-1.5 text-[11px] font-medium transition-[background-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
+                "flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1.5 text-[11px] font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
                 item.active
                   ? "bg-[var(--brand-primary)] text-white shadow-sm"
-                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  : isPending
+                    ? "bg-[var(--brand-primary)]/12 text-[var(--brand-primary)]"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               )}
             >
-              <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span className="truncate">{item.label}</span>
+              {isPending && !item.active ? (
+                <Loader2 className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" />
+              ) : (
+                <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+              )}
+              <span className="max-w-full truncate">{item.label}</span>
             </Link>
           );
         })}

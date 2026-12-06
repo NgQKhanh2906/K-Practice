@@ -2,9 +2,10 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { AlertTriangle, CheckCircle2, RefreshCw } from "lucide-react";
+import { AlertTriangle, CheckCircle2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { useToast } from "@/components/ui/toast";
 
 export type RecoveryModeValue =
   | "none"
@@ -44,6 +45,7 @@ export function BacklogRecoveryBanner({
   sectionId = "backlog-recovery-banner",
 }: BacklogRecoveryBannerProps) {
   const router = useRouter();
+  const { toast } = useToast();
   const [submittingMode, setSubmittingMode] = React.useState<string | null>(null);
   const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
 
@@ -67,16 +69,20 @@ export function BacklogRecoveryBanner({
       };
 
       if (!response.ok) {
-        setErrorMessage(
-          payload.error?.message || "Không thể áp dụng phương án cứu nguy."
-        );
+        const msg =
+          payload.error?.message || "Không thể áp dụng phương án cứu nguy.";
+        setErrorMessage(msg);
+        toast.error("Không thể cập nhật lịch học", msg);
         return;
       }
 
+      toast.success("Đã cập nhật phương án cân bằng tải");
       onRecovered?.();
       router.refresh();
     } catch {
-      setErrorMessage("Lỗi kết nối máy chủ khi cập nhật lịch học.");
+      const msg = "Lỗi kết nối máy chủ khi cập nhật lịch học.";
+      setErrorMessage(msg);
+      toast.error("Mất kết nối máy chủ", msg);
     } finally {
       setSubmittingMode(null);
     }
@@ -161,13 +167,12 @@ export function BacklogRecoveryBanner({
               type="button"
               variant="outline"
               size="sm"
+              loading={isLoading}
+              loadingText="Đang áp dụng..."
               disabled={submittingMode !== null}
               onClick={() => void handleApplyRecovery(option)}
-              className="h-auto whitespace-normal rounded-full border-[var(--status-danger)]/30 bg-[var(--bg-surface)] px-4 py-2 text-left text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)]"
+              className="h-auto whitespace-normal rounded-[18px] border-[var(--status-danger)]/30 bg-[var(--bg-surface)] px-4 py-2.5 text-left text-xs font-medium leading-snug text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)]"
             >
-              {isLoading && (
-                <RefreshCw className="h-3.5 w-3.5 shrink-0 animate-spin" />
-              )}
               <span>{option.label}</span>
             </Button>
           );
