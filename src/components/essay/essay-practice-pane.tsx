@@ -13,12 +13,12 @@ import {
   Eraser,
   Eye,
   EyeOff,
+  FilePlus2,
   FileText,
   Lightbulb,
   PenLine,
   Search,
   Send,
-  Sparkles,
 } from "lucide-react";
 import {
   ChecklistGraderView,
@@ -696,7 +696,7 @@ export function EssayPracticePane({
           }}
           className="shrink-0"
         >
-          <Sparkles className="h-4 w-4" />
+          <FilePlus2 className="h-4 w-4" />
           Sinh đề từ giáo trình
         </Button>
       </div>
@@ -1409,7 +1409,7 @@ export function EssayPracticePane({
         <DialogContent className="max-w-lg">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-base">
-              <Sparkles className="h-5 w-5 text-[var(--brand-primary)]" />
+              <FilePlus2 className="h-5 w-5 text-[var(--brand-primary)]" />
               Sinh đề tự luận từ tài liệu
             </DialogTitle>
             <DialogDescription>
@@ -1491,7 +1491,7 @@ export function EssayPracticePane({
                 loading={generating}
                 loadingText="Đang truy hồi & Sinh đề..."
               >
-                <Sparkles className="h-4 w-4" />
+                <FilePlus2 className="h-4 w-4" />
                 <span>Sinh đề ngay</span>
               </Button>
             </DialogFooter>
