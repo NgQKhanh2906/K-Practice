@@ -640,23 +640,30 @@ export async function POST(request: Request, context: RouteContext) {
             .where(
               and(eq(documents.id, doc.id), eq(documents.userId, session.user.id))
             );
-        } else {
-          const msg =
-            error instanceof Error
-              ? error.message
-              : "Lỗi không xác định khi trích xuất câu hỏi.";
-          await appDb
-            .update(documents)
-            .set({
-              parseStatus: "failed",
-              errorMessage: msg.slice(0, 1000),
-              updatedAt: new Date(),
-            })
-            .where(
-              and(eq(documents.id, doc.id), eq(documents.userId, session.user.id))
-            );
+          throw error;
         }
-        throw error;
+        const msg =
+          error instanceof Error
+            ? error.message
+            : "Lỗi không xác định khi trích xuất câu hỏi.";
+        await appDb
+          .update(documents)
+          .set({
+            parseStatus: "failed",
+            errorMessage: msg.slice(0, 1000),
+            updatedAt: new Date(),
+          })
+          .where(
+            and(eq(documents.id, doc.id), eq(documents.userId, session.user.id))
+          );
+        if (error instanceof AppError) {
+          throw error;
+        }
+        throw new AppError(
+          "INTERNAL_SERVER_ERROR",
+          `Lỗi xử lý AI: ${msg.slice(0, 400)}`,
+          502
+        );
       }
     }
 

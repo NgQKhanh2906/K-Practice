@@ -597,14 +597,21 @@ export function EssayPracticePane({
         }),
       });
 
-      const json = (await res.json()) as {
+      const rawText = await res.text();
+      let json: {
         data?: EssayGradeResult;
         error?: { message?: string };
-      };
+      } = {};
+      try {
+        json = JSON.parse(rawText) as typeof json;
+      } catch {
+        // Non-JSON response body
+      }
 
       if (!res.ok || !json.data) {
         const msg =
-          json.error?.message ?? "Không thể chấm bài tự luận lúc này.";
+          json.error?.message ??
+          `Không thể chấm bài tự luận lúc này (HTTP ${res.status}).`;
         setGradeError(msg);
         toast.error("Chưa chấm được bài", msg);
         return;

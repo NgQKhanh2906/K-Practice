@@ -184,18 +184,18 @@ describe("key-manager - BYOK Priority, Rotation & Rate-Limit Handling", () => {
     expect(isGeminiRateLimitError({ cause: { message: "RESOURCE_EXHAUSTED" } })).toBe(true);
     expect(isGeminiRateLimitError(new Error("Validation failed"))).toBe(false);
 
-    process.env.GEMINI_MODEL_LITE = "gemini-2.5-flash-lite";
-    process.env.GEMINI_MODEL_STANDARD = "gemini-2.5-flash";
-    process.env.GEMINI_MODEL_EMBEDDING = "text-embedding-004";
+    process.env.GEMINI_MODEL_LITE = "gemini-3.5-flash-lite";
+    process.env.GEMINI_MODEL_STANDARD = "gemini-3.5-flash-lite";
+    process.env.GEMINI_MODEL_EMBEDDING = "gemini-embedding-001";
 
     const models = getGeminiModels("test-api-key");
     expect(models.modelNames).toEqual({
-      lite: "gemini-2.5-flash-lite",
-      standard: "gemini-2.5-flash",
-      embedding: "text-embedding-004",
+      lite: "gemini-3.5-flash-lite",
+      standard: "gemini-3.5-flash-lite",
+      embedding: "gemini-embedding-001",
     });
-    expect(models.lite.modelId).toBe("gemini-2.5-flash-lite");
-    expect(models.standard.modelId).toBe("gemini-2.5-flash");
-    expect(models.embedding.modelId).toBe("text-embedding-004");
+    expect(models.lite.modelId).toBe("gemini-3.5-flash-lite");
+    expect(models.standard.modelId).toBe("gemini-3.5-flash-lite");
+    expect(models.embedding.modelId).toBe("gemini-embedding-001");
   });
 });

@@ -286,10 +286,10 @@ export async function runWithGeminiRotation<T>(
  */
 export function getGeminiModelNames() {
   return {
-    lite: getRuntimeEnvValue("GEMINI_MODEL_LITE") || "gemini-2.5-flash-lite",
-    standard: getRuntimeEnvValue("GEMINI_MODEL_STANDARD") || "gemini-2.5-flash",
+    lite: getRuntimeEnvValue("GEMINI_MODEL_LITE") || "gemini-3.5-flash-lite",
+    standard: getRuntimeEnvValue("GEMINI_MODEL_STANDARD") || "gemini-3.5-flash-lite",
     embedding:
-      getRuntimeEnvValue("GEMINI_MODEL_EMBEDDING") || "text-embedding-004",
+      getRuntimeEnvValue("GEMINI_MODEL_EMBEDDING") || "gemini-embedding-001",
   } as const;
 }
 
