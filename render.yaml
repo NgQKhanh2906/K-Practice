@@ -16,11 +16,11 @@ services:
       - key: NODE_OPTIONS
         value: "--max-old-space-size=384"
       - key: GEMINI_MODEL_LITE
-        value: gemini-2.5-flash-lite
+        value: gemini-3.5-flash-lite
       - key: GEMINI_MODEL_STANDARD
-        value: gemini-2.5-flash
+        value: gemini-3.5-flash-lite
       - key: GEMINI_MODEL_EMBEDDING
-        value: text-embedding-004
+        value: gemini-embedding-001
       - key: GEMINI_BATCH_COOLDOWN_MS
         value: "5000"
       - key: DATABASE_URL
