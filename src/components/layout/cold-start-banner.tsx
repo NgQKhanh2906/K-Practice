@@ -135,7 +135,7 @@ export function ColdStartBanner() {
       aria-live="polite"
       className="pointer-events-none sticky top-2 z-50 flex w-full justify-center px-3"
     >
-      <div className="pointer-events-auto flex max-w-2xl items-center gap-2.5 rounded-full border border-[var(--status-info)]/30 bg-[var(--status-info-bg)]/95 px-4 py-2 text-xs font-medium text-[var(--status-info)] shadow-[var(--shadow-bento-float)] backdrop-blur-md sm:text-sm">
+      <div className="pointer-events-auto flex max-w-2xl items-center gap-2.5 rounded-full border border-[var(--status-info)]/30 bg-[#E0F2FE] px-4 py-2 text-xs font-medium text-[var(--status-info)] shadow-[var(--shadow-bento-float)] sm:text-sm">
         <RefreshCw className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" />
         <span>
           Đang đánh thức máy chủ Render Free (thường mất 30-50 giây ở lần truy

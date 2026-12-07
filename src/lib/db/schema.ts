@@ -50,10 +50,18 @@ export interface RubricChecklistItem {
   source_page: number;
 }
 
+export type EssaySourceOrigin = "pdf" | "word" | "merged";
+
 export interface EssayContent {
   prompt_markdown: string;
   model_answer_markdown: string;
   rubric_checklist: RubricChecklistItem[];
+  point_tier?: 1 | 2 | 3 | 4 | null;
+  question_code?: string | null;
+  source_origin?: EssaySourceOrigin | null;
+  chapter?: string | null;
+  key_takeaways?: string[];
+  source_page?: number | null;
 }
 
 export interface DdlAssertions {
@@ -134,6 +142,9 @@ export const users = mysqlTable("users", {
   dailyBudgetMins: int("daily_budget_mins", { unsigned: true })
     .notNull()
     .default(240),
+  feynmanGateEnabled: boolean("feynman_gate_enabled")
+    .notNull()
+    .default(false),
   encryptedGeminiKeys: text("encrypted_gemini_keys"),
   mcpTokenHash: varchar("mcp_token_hash", { length: 128 }),
   createdAt: datetime("created_at", { fsp: 3 })
@@ -232,7 +243,10 @@ export const subjects = mysqlTable(
       .notNull()
       .default(sql`CURRENT_TIMESTAMP(3)`),
   },
-  (table) => [index("idx_subjects_user_system").on(table.userId, table.isSystem)]
+  (table) => [
+    index("idx_subjects_user_system").on(table.userId, table.isSystem),
+    index("idx_subjects_system").on(table.isSystem),
+  ]
 );
 
 export const userSubjectSettings = mysqlTable(
@@ -428,6 +442,18 @@ export const studyItems = mysqlTable(
       table.itemType,
       table.isVerified
     ),
+    index("idx_items_system_type_verified_created").on(
+      table.isSystem,
+      table.itemType,
+      table.isVerified,
+      table.createdAt
+    ),
+    index("idx_items_user_type_verified_created").on(
+      table.userId,
+      table.itemType,
+      table.isVerified,
+      table.createdAt
+    ),
   ]
 );
 
@@ -469,6 +495,7 @@ export const fsrsCards = mysqlTable(
   (table) => [
     uniqueIndex("uq_fsrs_user_item").on(table.userId, table.studyItemId),
     index("idx_fsrs_user_due").on(table.userId, table.state, table.due),
+    index("idx_fsrs_user_due_at").on(table.userId, table.due),
   ]
 );
 
@@ -506,6 +533,7 @@ export const reviewLogs = mysqlTable(
       table.cardId,
       table.reviewedAt
     ),
+    index("idx_logs_user_reviewed_at").on(table.userId, table.reviewedAt),
   ]
 );
 
@@ -545,6 +573,12 @@ export const examAttempts = mysqlTable(
       table.subjectId,
       table.mode,
       table.completedAt
+    ),
+    index("idx_attempts_user_started").on(table.userId, table.startedAt),
+    index("idx_attempts_user_mode_started").on(
+      table.userId,
+      table.mode,
+      table.startedAt
     ),
   ]
 );

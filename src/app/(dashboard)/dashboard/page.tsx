@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, sql } from "drizzle-orm";
 import { AlertTriangle, BookOpen, RefreshCw } from "lucide-react";
 import {
   BentoDashboardClient,
@@ -78,13 +78,16 @@ async function loadDashboardData(userId: string): Promise<LoadedDashboardData> {
 
   await ensureUserFsrsCards(userId);
 
+  const vnDateExpr = sql<string>`DATE_FORMAT(DATE_ADD(${reviewLogs.reviewedAt}, INTERVAL 7 HOUR), '%Y-%m-%d')`;
+
   const [
     userRows,
     subjectRows,
     allItemRows,
     cardRows,
     existingPlanRows,
-    logRows,
+    logBucketRows,
+    totalReviewCountRows,
     attemptRows,
   ] = await Promise.all([
     appDb
@@ -130,12 +133,16 @@ async function loadDashboardData(userId: string): Promise<LoadedDashboardData> {
       .limit(1),
     appDb
       .select({
-        id: reviewLogs.id,
-        cardId: reviewLogs.cardId,
-        rating: reviewLogs.rating,
-        reviewedAt: reviewLogs.reviewedAt,
-        durationMs: reviewLogs.durationMs,
+        vnDate: vnDateExpr,
+        cnt: sql<number>`COUNT(*)`,
       })
+      .from(reviewLogs)
+      .where(eq(reviewLogs.userId, userId))
+      .groupBy(vnDateExpr)
+      .orderBy(desc(vnDateExpr))
+      .limit(400),
+    appDb
+      .select({ total: sql<number>`COUNT(*)` })
       .from(reviewLogs)
       .where(eq(reviewLogs.userId, userId)),
     appDb
@@ -160,7 +167,12 @@ async function loadDashboardData(userId: string): Promise<LoadedDashboardData> {
     subjects: subjectRows,
     items: allItemRows,
     cards: cardRows,
-    logs: logRows,
+    logs: [],
+    logBuckets: logBucketRows.map((row) => ({
+      vnDate: String(row.vnDate),
+      count: Number(row.cnt),
+    })),
+    totalReviewsCount: Number(totalReviewCountRows[0]?.total ?? 0),
     attempts: attemptRows,
     now,
   });
@@ -248,29 +260,39 @@ async function loadDashboardData(userId: string): Promise<LoadedDashboardData> {
     3
   );
   const planId = existingPlan?.id ?? crypto.randomUUID();
+  const planUnchanged =
+    existingPlan !== undefined &&
+    existingPlan.dailyBudgetMins === schedule.dailyBudgetMins &&
+    existingPlan.overloadRatio === clampedOverloadRatio &&
+    existingPlan.recoveryMode === schedule.recoveryMode &&
+    existingPlan.completedMins === totalCompletedMins &&
+    JSON.stringify(existingPlan.allocationsJson) ===
+      JSON.stringify(schedule.allocations);
 
-  await appDb
-    .insert(studyPlansDaily)
-    .values({
-      id: planId,
-      userId,
-      planDate,
-      dailyBudgetMins: schedule.dailyBudgetMins,
-      overloadRatio: clampedOverloadRatio,
-      recoveryMode: schedule.recoveryMode,
-      allocationsJson: schedule.allocations as AllocationItem[],
-      completedMins: totalCompletedMins,
-    })
-    .onDuplicateKeyUpdate({
-      set: {
+  if (!planUnchanged) {
+    await appDb
+      .insert(studyPlansDaily)
+      .values({
+        id: planId,
+        userId,
+        planDate,
         dailyBudgetMins: schedule.dailyBudgetMins,
         overloadRatio: clampedOverloadRatio,
         recoveryMode: schedule.recoveryMode,
         allocationsJson: schedule.allocations as AllocationItem[],
         completedMins: totalCompletedMins,
-        updatedAt: now,
-      },
-    });
+      })
+      .onDuplicateKeyUpdate({
+        set: {
+          dailyBudgetMins: schedule.dailyBudgetMins,
+          overloadRatio: clampedOverloadRatio,
+          recoveryMode: schedule.recoveryMode,
+          allocationsJson: schedule.allocations as AllocationItem[],
+          completedMins: totalCompletedMins,
+          updatedAt: now,
+        },
+      });
+  }
 
   return {
     hasSubjects: true,
@@ -328,7 +350,7 @@ async function DashboardContent({
     return (
       <EmptyState
         title="Chưa có môn học nào"
-        description="Hãy thêm môn học đầu tiên kèm ngày thi để hệ thống tính toán đếm ngược, phân bổ phiên Pomodoro và tự động nâng ngưỡng ghi nhớ FSRS."
+        description="Hãy thêm môn học đầu tiên kèm ngày thi để hệ thống tính toán đếm ngược, phân bổ phiên học 25 phút và nhắc ôn đúng lúc."
         icon={<BookOpen className="h-6 w-6" />}
         illustrationSrc="/images/nature/empty-subjects-meadow.png"
         illustrationAlt="Linh vật thiên nhiên đồng hành trên đồi cỏ xanh"

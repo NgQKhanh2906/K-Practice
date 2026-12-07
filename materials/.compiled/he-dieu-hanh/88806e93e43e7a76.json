@@ -1,0 +1,562 @@
+{
+  "relative_path": "hdh-4-diem.items.json",
+  "title": "hdh-4-diem.items",
+  "source_type": "docx",
+  "content_hash": "88806e93e43e7a76f0efbba061a78a49af2fb5b281c52388e69771d27bba654e",
+  "total_pages": 1,
+  "raw_markdown": "<!-- PAGE:1 -->\n# Bộ câu hỏi biên soạn: hdh-4-diem.items\n- [Tự luận] a) Trình bày các tiêu chí đánh giá thuật toán điều độ.\nb) Trình bày thuật toán điều độ đến trước phục vụ trước và điều độ có mức ưu tiên.\n- [Tự luận] a) Trình bày thuật toán điều độ ưu tiên tiến trình ngắn nhất, thời gian còn lại ngắn nhất.\nb) Điều độ theo mức ưu tiên có phân phối lại và không phân phối lại khác nhau thế nào?\n- [Tự luận] a) Trình bày về các giải pháp phần cứng (cấm ngắt, sử dụng lệnh máy đặc biệt) cho vấn đề loại trừ tương hỗ và đoạn nguy hiểm.\nb) Sử dụng Test_and_Set để thực hiện loại trừ tương hỗ cho bài toán các triết gia ăn cơm.\nc) Phân tích rõ giải pháp sử dụng Test_and_Set sử dụng ở trên có thể gây bế tắc hoặc đói không.\n- [Tự luận] a) Trình bày phương pháp sử dụng cờ hiệu (semaphore) cho vấn đề loại trừ tương hỗ và đoạn nguy hiểm.\nb) Sử dụng cờ hiệu để thực hiện đồng bộ hóa cho bài toán Người sản xuất, người tiêu dùng với bộ đệm hạn chế.\n- [Tự luận] a) Trình bày giải pháp sử dụng monitor cho vấn đề loại trừ tương hỗ và đoạn nguy hiểm.\nb) Sử dụng monitor để thực hiện loại trừ tương hỗ cho bài toán Người sản xuất, người tiêu dùng với bộ đệm hạn chế.\n- [Tự luận] a) Trình bày khái niệm phân trang bộ nhớ.\nb) Trình bày về ánh xạ địa chỉ khi phân trang bộ nhớ.\n- [Tự luận] Phòng tránh bế tắc là gì? Phân tích ưu điểm của việc phòng tránh bế tắc so với ngăn ngừa bế tắc. Trình bày phương pháp phòng tránh bế tắc sử dụng thuật toán người cho vay (Banker's algorithm), cho ví dụ minh họa cụ thể.\n- [Tự luận] a) Trình bày chiến lược đổi trang ít sử dụng trong thời gian cuối (LRU).\nb) Trình bày chiến lược đổi trang sử dụng thuật toán đồng hồ (Clock).\n- [Tự luận] a) Trình bày kỹ thuật phân chương sử dụng phương pháp kề cận (buddy).\nb) Phân tích rõ các điểm giống/khác nhau và ưu nhược điểm của phương pháp kề cận so với phân chương cố định và phân chương động (lưu ý không cần trình bày lại hai phương pháp sau).\n- [Tự luận] a) Trình bày phương pháp cấp phát không gian cho file sử dụng các khối liên tiếp. Khi nào nên sử dụng phương pháp này cho hệ thống file?\nb) Trình bày các bước cần thiết (trình bày bằng lời, không cần viết mã) để đọc bảng FAT từ thẻ nhớ USB vào bộ nhớ.\nc) Giả sử bảng FAT đã được đọc vào bộ nhớ tại địa chỉ `void *fat`, viết đoạn chương trình trên C/C++ để liệt kê tất cả các cluster trống trong số N cluster đầu tiên. Giả sử một file bắt đầu tại cluster n, viết đoạn chương trình liệt kê các cluster thuộc về file đó.\n- [Tự luận] a) Trình bày phương pháp sử dụng danh sách kết nối trên bảng chỉ số khi cấp phát không gian cho file.\nb) Trình bày các bước cần thiết (trình bày bằng lời, không cần viết mã) để đọc thư mục gốc từ thẻ nhớ USB vào bộ nhớ trong trường hợp hệ thống file của thẻ nhớ là FAT16.\nc) Giả sử thư mục gốc của hệ thống file FAT16 sử dụng tên file độ dài tối đa 8 ký tự đã được đọc vào bộ nhớ tại địa chỉ `void *root`. Viết đoạn chương trình trên C/C++ thực hiện hai việc: in tên và độ dài các file trong thư mục gốc, tìm một file có tên cho trước trong thư mục gốc và số thứ tự cluster đầu tiên của file đó.",
+  "chunks": [
+    {
+      "chunk_index": 0,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: hdh-4-diem.items",
+      "content": "- [Tự luận] a) Trình bày các tiêu chí đánh giá thuật toán điều độ.\nb) Trình bày thuật toán điều độ đến trước phục vụ trước và điều độ có mức ưu tiên.\n- [Tự luận] a) Trình bày thuật toán điều độ ưu tiên tiến trình ngắn nhất, thời gian còn lại ngắn nhất.\nb) Điều độ theo mức ưu tiên có phân phối lại và không phân phối lại khác nhau thế nào?\n- [Tự luận] a) Trình bày về các giải pháp phần cứng (cấm ngắt, sử dụng lệnh máy đặc biệt) cho vấn đề loại trừ tương hỗ và đoạn nguy hiểm.\nb) Sử dụng Test_and_Set để thực hiện loại trừ tương hỗ cho bài toán các triết gia ăn cơm.\nc) Phân tích rõ giải pháp sử dụng Test_and_Set sử dụng ở trên có thể gây bế tắc hoặc đói không.\n- [Tự luận] a) Trình bày phương pháp sử dụng cờ hiệu (semaphore) cho vấn đề loại trừ tương hỗ và đoạn nguy hiểm.",
+      "token_count": 194,
+      "embedding": null
+    },
+    {
+      "chunk_index": 1,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: hdh-4-diem.items",
+      "content": "Trình bày phương pháp sử dụng cờ hiệu (semaphore) cho vấn đề loại trừ tương hỗ và đoạn nguy hiểm.\nb) Sử dụng cờ hiệu để thực hiện đồng bộ hóa cho bài toán Người sản xuất, người tiêu dùng với bộ đệm hạn chế.\n- [Tự luận] a) Trình bày giải pháp sử dụng monitor cho vấn đề loại trừ tương hỗ và đoạn nguy hiểm.\nb) Sử dụng monitor để thực hiện loại trừ tương hỗ cho bài toán Người sản xuất, người tiêu dùng với bộ đệm hạn chế.\n- [Tự luận] a) Trình bày khái niệm phân trang bộ nhớ.\nb) Trình bày về ánh xạ địa chỉ khi phân trang bộ nhớ.\n- [Tự luận] Phòng tránh bế tắc là gì? Phân tích ưu điểm của việc phòng tránh bế tắc so với ngăn ngừa bế tắc. Trình bày phương pháp phòng tránh bế tắc sử dụng thuật toán người cho vay (Banker's algorithm), cho ví dụ minh họa cụ thể.",
+      "token_count": 190,
+      "embedding": null
+    },
+    {
+      "chunk_index": 2,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: hdh-4-diem.items",
+      "content": "tránh bế tắc sử dụng thuật toán người cho vay (Banker's algorithm), cho ví dụ minh họa cụ thể.\n- [Tự luận] a) Trình bày chiến lược đổi trang ít sử dụng trong thời gian cuối (LRU).\nb) Trình bày chiến lược đổi trang sử dụng thuật toán đồng hồ (Clock).\n- [Tự luận] a) Trình bày kỹ thuật phân chương sử dụng phương pháp kề cận (buddy).\nb) Phân tích rõ các điểm giống/khác nhau và ưu nhược điểm của phương pháp kề cận so với phân chương cố định và phân chương động (lưu ý không cần trình bày lại hai phương pháp sau).\n- [Tự luận] a) Trình bày phương pháp cấp phát không gian cho file sử dụng các khối liên tiếp. Khi nào nên sử dụng phương pháp này cho hệ thống file?\nb) Trình bày các bước cần thiết (trình bày bằng lời, không cần viết mã) để đọc bảng FAT từ thẻ nhớ USB vào bộ nhớ.",
+      "token_count": 194,
+      "embedding": null
+    },
+    {
+      "chunk_index": 3,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: hdh-4-diem.items",
+      "content": "bước cần thiết (trình bày bằng lời, không cần viết mã) để đọc bảng FAT từ thẻ nhớ USB vào bộ nhớ.\nc) Giả sử bảng FAT đã được đọc vào bộ nhớ tại địa chỉ `void *fat`, viết đoạn chương trình trên C/C++ để liệt kê tất cả các cluster trống trong số N cluster đầu tiên. Giả sử một file bắt đầu tại cluster n, viết đoạn chương trình liệt kê các cluster thuộc về file đó.\n- [Tự luận] a) Trình bày phương pháp sử dụng danh sách kết nối trên bảng chỉ số khi cấp phát không gian cho file.\nb) Trình bày các bước cần thiết (trình bày bằng lời, không cần viết mã) để đọc thư mục gốc từ thẻ nhớ USB vào bộ nhớ trong trường hợp hệ thống file của thẻ nhớ là FAT16.",
+      "token_count": 162,
+      "embedding": null
+    },
+    {
+      "chunk_index": 4,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: hdh-4-diem.items",
+      "content": "để đọc thư mục gốc từ thẻ nhớ USB vào bộ nhớ trong trường hợp hệ thống file của thẻ nhớ là FAT16.\nc) Giả sử thư mục gốc của hệ thống file FAT16 sử dụng tên file độ dài tối đa 8 ký tự đã được đọc vào bộ nhớ tại địa chỉ `void *root`. Viết đoạn chương trình trên C/C++ thực hiện hai việc: in tên và độ dài các file trong thư mục gốc, tìm một file có tên cho trước trong thư mục gốc và số thứ tự cluster đầu tiên của file đó.",
+      "token_count": 106,
+      "embedding": null
+    }
+  ],
+  "items": [
+    {
+      "external_key": "he-dieu-hanh:hdh-4-diem.items.json:88806e93e43e:essay:0",
+      "item_type": "essay",
+      "topic_tag": "Tiêu chí điều độ, FCFS & Mức ưu tiên",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 42,
+      "content_json": {
+        "prompt_markdown": "a) Trình bày các tiêu chí đánh giá thuật toán điều độ.\nb) Trình bày thuật toán điều độ đến trước phục vụ trước và điều độ có mức ưu tiên.",
+        "model_answer_markdown": "### a) Các tiêu chí đánh giá thuật toán điều độ CPU\n\n| Nhóm | Tiêu chí | Nội dung & Mục tiêu |\n| :--- | :--- | :--- |\n| **Hướng hệ thống** | **1. Lượng tiến trình xong (Throughput)** | Số tiến trình hoàn thành trong 1 đơn vị thời gian $\\rightarrow$ ==Càng lớn càng tốt==. |\n| **Hướng hệ thống** | **2. Hiệu suất sử dụng CPU** | Tỉ lệ thời gian CPU hoạt động (ít nghỉ nhất) $\\rightarrow$ ==Càng cao càng tốt==. |\n| **Hướng người dùng** | **3. Thời gian vòng đời (Turnaround)** | Tổng thời gian từ lúc tạo/vào hệ thống tới khi kết thúc $\\rightarrow$ ==Càng nhỏ càng tốt==. |\n| **Hướng người dùng** | **4. Thời gian chờ đợi (Waiting)** | Tổng thời gian nằm trong hàng đợi sẵn sàng chờ CPU $\\rightarrow$ ==Càng nhỏ càng tốt==. |\n| **Hướng người dùng** | **5. Thời gian đáp ứng (Response)** | Từ lúc gửi yêu cầu tới khi nhận phản hồi đầu tiên $\\rightarrow$ ==Càng nhỏ càng tốt==. |\n| **Ổn định & Công bằng** | **6. Tính dự đoán được** | Vòng đời, chờ đợi, đáp ứng ổn định, ít phụ thuộc tải hệ thống. |\n| **Ổn định & Công bằng** | **7. Tính công bằng** | Các tiến trình có **cùng độ ưu tiên** được đối xử bình đẳng, tránh bỏ đói. |\n\n---\n\n### b) Điều độ Đến trước phục vụ trước (FCFS) và Điều độ có mức ưu tiên\n\n| Thuật toán | Nguyên lý hoạt động | Đặc điểm & Đánh giá |\n| :--- | :--- | :--- |\n| **FCFS (First-Come, First-Served)** | - Tiến trình yêu cầu CPU trước được cấp CPU trước (xếp vào hàng đợi **FIFO**; tiến trình mới vào cuối hàng).<br>- Tiến trình giữ CPU cho tới khi **kết thúc hoặc chờ I/O** (==không phân phối lại==). | - *Ưu:* Đơn giản, dễ cài đặt, công bằng theo thứ tự đến.<br>- *Nhược:* ==Thời gian chờ trung bình lớn== nếu tiến trình dài đứng trước (làm chậm hàng loạt tiến trình ngắn phía sau). |\n| **Điều độ có mức ưu tiên (Priority)** | - Mỗi tiến trình gắn một **mức ưu tiên** (xác định qua tiêu chí nội tại hoặc ngoài: thời gian, bộ nhớ, người dùng...).<br>- Tiến trình có ==mức ưu tiên cao nhất== được cấp CPU trước; các tiến trình cùng mức ưu tiên điều độ theo **FCFS**. | - Có thể triển khai **không phân phối lại** hoặc **có phân phối lại**.<br>- *Nhược:* Dễ gây ==đói tài nguyên (Starvation)== cho tiến trình ưu tiên thấp nếu liên tục có tiến trình ưu tiên cao đến (khắc phục bằng tăng dần độ ưu tiên theo thời gian chờ - *Aging*). |\n\n#### Minh họa nhanh FCFS (`P1=24, P2=3, P3=3`)\n```os-visual\n{\n  \"type\": \"gantt\",\n  \"title\": \"Ví dụ minh họa FCFS (t = 0)\",\n  \"segments\": [\n    { \"label\": \"P1\", \"start\": 0, \"end\": 24 },\n    { \"label\": \"P2\", \"start\": 24, \"end\": 27 },\n    { \"label\": \"P3\", \"start\": 27, \"end\": 30 }\n  ],\n  \"formula\": \"WT trung bình = (0 + 24 + 27) / 3 = 17\"\n}\n```",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Ý a: Trình bày đầy đủ và giải thích đúng 7 tiêu chí đánh giá thuật toán điều độ",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 42
+          },
+          {
+            "id": "c2",
+            "key_concept": "Ý b: Trình bày đúng nguyên lý và đặc điểm của FCFS (FIFO, không phân phối lại, thời gian chờ lớn)",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 42
+          },
+          {
+            "id": "c3",
+            "key_concept": "Ý b: Trình bày đúng nguyên lý Điều độ có mức ưu tiên (cấp theo ưu tiên, cùng mức chạy FCFS, có thể gây đói)",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 42
+          }
+        ],
+        "point_tier": 4,
+        "question_code": "4.1",
+        "source_origin": "merged",
+        "chapter": "Chương 4: Quản lý Tiến trình & Đồng bộ",
+        "key_takeaways": [
+          "**Ý a (7 tiêu chí điều độ):** Thông lượng, Hiệu suất CPU, Thời gian vòng đời (TAT), Thời gian chờ đợi (WT), Thời gian đáp ứng (RT), Tính dự đoán được, Tính công bằng.",
+          "**Ý b (FCFS):** hàng đợi FIFO theo thứ tự xuất hiện, không phân phối lại -> đơn giản nhưng thời gian chờ TB lớn.",
+          "**Ý b (Mức ưu tiên - Priority):** tiến trình ưu tiên cao cấp CPU trước (ưu tiên bằng nhau chạy FCFS); có thể gây ==đói tài nguyên== cho tiến trình ưu tiên thấp (khắc phục bằng kỹ thuật *Aging*)."
+        ],
+        "source_page": 42
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-4-diem.items.json:88806e93e43e:essay:1",
+      "item_type": "essay",
+      "topic_tag": "SJF, SRTF & Mức ưu tiên (Preemptive vs Non-preemptive)",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 43,
+      "content_json": {
+        "prompt_markdown": "a) Trình bày thuật toán điều độ ưu tiên tiến trình ngắn nhất, thời gian còn lại ngắn nhất.\nb) Điều độ theo mức ưu tiên có phân phối lại và không phân phối lại khác nhau thế nào?",
+        "model_answer_markdown": "### a) Thuật toán SJF (SPF) và SRTF\n\n| Thuật toán | Nguyên lý hoạt động | Đặc điểm & Hạn chế |\n| :--- | :--- | :--- |\n| **Ưu tiên tiến trình ngắn nhất (SJF / SPF)** | - Chọn tiến trình trong hàng đợi có **chu kỳ sử dụng CPU tiếp theo ngắn nhất** để cấp CPU (bằng nhau chọn theo FCFS).<br>- Thuộc loại ==không phân phối lại==. | - Cho **thời gian chờ trung bình nhỏ hơn nhiều** so với FCFS (tối ưu về WT trung bình).<br>- ==Khó thực hiện== vì phải biết trước độ dài chu kỳ CPU (đăng ký tối đa ở xử lý theo mẻ hoặc **dự đoán** theo trung bình các chu kỳ trước). |\n| **Thời gian còn lại ngắn nhất (SRTF)** | - Là ==SPF có thêm cơ chế phân phối lại==.<br>- Khi có tiến trình mới xuất hiện, HĐH so sánh **thời gian còn lại** của nó với tiến trình đang chạy; nếu **ngắn hơn** thì ==thu hồi CPU== cấp cho tiến trình mới. | - Thời gian chờ trung bình rất nhỏ.<br>- Phải dự đoán chu kỳ CPU và tốn chi phí chuyển ngữ cảnh, nhưng số lần chuyển đổi ít hơn Round Robin. |\n\n#### Minh họa trực quan SJF (`P3=2, P2=4, P1=10` cùng đến lúc `t=0`)\n```os-visual\n{\n  \"type\": \"gantt\",\n  \"title\": \"Ví dụ SJF (P3=2, P2=4, P1=10 tại t=0)\",\n  \"segments\": [\n    { \"label\": \"P3\", \"start\": 0, \"end\": 2 },\n    { \"label\": \"P2\", \"start\": 2, \"end\": 6 },\n    { \"label\": \"P1\", \"start\": 6, \"end\": 16 }\n  ],\n  \"summary\": [\n    { \"process\": \"P3\", \"arrival\": 0, \"burst\": 2, \"waiting\": 0, \"turnaround\": 2 },\n    { \"process\": \"P2\", \"arrival\": 0, \"burst\": 4, \"waiting\": 2, \"turnaround\": 6 },\n    { \"process\": \"P1\", \"arrival\": 0, \"burst\": 10, \"waiting\": 6, \"turnaround\": 16 }\n  ],\n  \"formula\": \"WT trung bình = (0 + 2 + 6) / 3 = 2,67\"\n}\n```\n\n#### Minh họa trực quan SRTF (`P1(0,7), P2(2,4), P3(4,1), P4(5,4)`)\n```os-visual\n{\n  \"type\": \"gantt\",\n  \"title\": \"Ví dụ SRTF - Có thu hồi CPU khi tiến trình ngắn hơn xuất hiện\",\n  \"segments\": [\n    { \"label\": \"P1\", \"start\": 0, \"end\": 2 },\n    { \"label\": \"P2\", \"start\": 2, \"end\": 4 },\n    { \"label\": \"P3\", \"start\": 4, \"end\": 5 },\n    { \"label\": \"P2\", \"start\": 5, \"end\": 7 },\n    { \"label\": \"P4\", \"start\": 7, \"end\": 11 },\n    { \"label\": \"P1\", \"start\": 11, \"end\": 16 }\n  ],\n  \"summary\": [\n    { \"process\": \"P1\", \"arrival\": 0, \"burst\": 7, \"waiting\": 9, \"turnaround\": 16 },\n    { \"process\": \"P2\", \"arrival\": 2, \"burst\": 4, \"waiting\": 1, \"turnaround\": 5 },\n    { \"process\": \"P3\", \"arrival\": 4, \"burst\": 1, \"waiting\": 0, \"turnaround\": 1 },\n    { \"process\": \"P4\", \"arrival\": 5, \"burst\": 4, \"waiting\": 2, \"turnaround\": 6 }\n  ],\n  \"formula\": \"WT trung bình = (9 + 1 + 0 + 2) / 4 = 3,00\"\n}\n```\n\n---\n\n### b) So sánh Điều độ theo mức ưu tiên: Không phân phối lại vs Có phân phối lại\n\n| Tiêu chí | Mức ưu tiên Không phân phối lại | Mức ưu tiên Có phân phối lại |\n| :--- | :--- | :--- |\n| **Thu hồi CPU** | **Không thu hồi CPU** từ tiến trình đang chạy. | ==Thu hồi ngay CPU== nếu có tiến trình mới vào hàng đợi sẵn sàng mang mức ưu tiên cao hơn. |\n| **Thời điểm chuyển CPU** | Tiến trình đang chạy giữ CPU tới khi **kết thúc** hoặc tự **chuyển sang chờ I/O**. | Có thể bị **ngắt giữa chừng** bất kỳ lúc nào có tiến trình ưu tiên cao hơn xuất hiện. |\n| **Đáp ứng ưu tiên cao** | Tiến trình khẩn cấp vẫn phải chờ tiến trình hiện tại chạy xong chu kỳ. | Tiến trình khẩn cấp được phục vụ gần như **tức thì**. |",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Ý a: Trình bày đúng thuật toán SJF/SPF (nguyên lý, không phân phối lại, dự đoán chu kỳ CPU, ví dụ)",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 43
+          },
+          {
+            "id": "c2",
+            "key_concept": "Ý a: Trình bày đúng thuật toán SRTF (có phân phối lại theo thời gian còn lại ngắn nhất, ví dụ)",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 43
+          },
+          {
+            "id": "c3",
+            "key_concept": "Ý b: Phân biệt rõ mức ưu tiên không phân phối lại vs có phân phối lại về việc thu hồi CPU",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 43
+          }
+        ],
+        "point_tier": 4,
+        "question_code": "4.2",
+        "source_origin": "merged",
+        "chapter": "Chương 4: Quản lý Tiến trình & Đồng bộ",
+        "key_takeaways": [
+          "**SJF / SPF (Shortest Job/Process First):** chọn tiến trình có chu kỳ CPU tiếp theo ==ngắn nhất==, ==không phân phối lại== -> thời gian chờ TB tối ưu nhưng **khó biết trước độ dài chu kỳ CPU** (phải dự đoán từ quá khứ).",
+          "**SRTF (Shortest Remaining Time First):** phiên bản ==có phân phối lại== của SJF — tiến trình mới đến có thời gian còn lại ngắn hơn sẽ thu hồi CPU của tiến trình đang chạy.",
+          "**Mức ưu tiên không phân phối lại vs có phân phối lại:** khác nhau ở việc tiến trình mới có độ ưu tiên cao hơn có **thu hồi ngay CPU** của tiến trình đang chạy hay phải đợi."
+        ],
+        "source_page": 43
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-4-diem.items.json:88806e93e43e:essay:2",
+      "item_type": "essay",
+      "topic_tag": "Giải pháp phần cứng (Cấm ngắt, Test_and_Set) & Triết gia ăn cơm",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 43,
+      "content_json": {
+        "prompt_markdown": "a) Trình bày về các giải pháp phần cứng (cấm ngắt, sử dụng lệnh máy đặc biệt) cho vấn đề loại trừ tương hỗ và đoạn nguy hiểm.\nb) Sử dụng Test_and_Set để thực hiện loại trừ tương hỗ cho bài toán các triết gia ăn cơm.\nc) Phân tích rõ giải pháp sử dụng Test_and_Set sử dụng ở trên có thể gây bế tắc hoặc đói không.",
+        "model_answer_markdown": "### a) Các giải pháp phần cứng cho loại trừ tương hỗ\n\n#### 1. Cấm ngắt (Disable Interrupts)\n* Trong hệ thống **1 CPU**, tại một thời điểm chỉ có 1 tiến trình chạy và việc chuyển tiến trình chỉ xảy ra khi có ngắt hoặc System Call.\n* **Cơ chế:** Trước khi vào đoạn nguy hiểm, tiến trình thực hiện lệnh **cấm ngắt**; sau khi ra khỏi đoạn nguy hiểm thì **mở lại ngắt** $\\rightarrow$ đảm bảo đoạn nguy hiểm chạy trọn vẹn không bị chen ngang.\n* **Hạn chế:** ==Giảm tính mềm dẻo== của HĐH, ảnh hưởng khả năng đáp ứng các sự kiện khẩn cấp, nguy hiểm nếu tiến trình người dùng quên bật lại ngắt, và **không hoạt động trên hệ đa CPU**.\n\n#### 2. Lệnh máy đặc biệt `Test_and_Set`\n* Phần cứng cung cấp lệnh máy thực hiện đồng thời 2 bước **đọc kiểm tra và gán giá trị mới = `true`** thành một ==thao tác nguyên tử (atomic)== không thể bị ngắt xen giữa:\n  * *Ưu điểm:* Đơn giản, trực quan, đồng bộ được nhiều tiến trình và hoạt động được trên **hệ đa xử lý (nhiều CPU chung bộ nhớ)**.\n  * *Nhược điểm:* Gây ==chờ đợi tích cực (busy waiting)== tốn CPU và có thể gây ==đói tài nguyên (starvation)==.\n\n---\n\n### b) Áp dụng `Test_and_Set` cho bài toán 5 Triết gia ăn cơm\n\n```c\nbool Test_and_Set(bool &val) {\n    bool temp = val;\n    val = true;\n    return temp;\n}\n\nconst int n = 5;\nbool lock[5]; // 5 chiếc đũa (false = rảnh, true = đang bị giữ)\n\nvoid P(int i) {\n    for (;;) {\n        while (Test_and_Set(lock[i])) ;           // Lấy đũa bên trái\n        while (Test_and_Set(lock[(i + 1) % 5])) ; // Lấy đũa bên phải\n\n        <Ăn cơm>;\n\n        lock[i] = false;                          // Trả đũa bên trái\n        lock[(i + 1) % 5] = false;                // Trả đũa bên phải\n        <Suy nghĩ>;\n    }\n}\n\nvoid main() {\n    for (int i = 0; i < 5; i++) lock[i] = false;\n    startProcess(P(0));\n    startProcess(P(1));\n    startProcess(P(2));\n    startProcess(P(3));\n    startProcess(P(4));\n}\n```\n\nNhờ `Test_and_Set` là thao tác nguyên tử, tại một thời điểm mỗi chiếc đũa `lock[k]` chỉ có thể bị chiếm bởi đúng 1 triết gia (ai gọi trước nhận `false` và đặt ngay `lock=true`; người đến sau nhận `true` và phải chờ).\n\n---\n\n### c) Phân tích khả năng gây Bế tắc (Deadlock) và Đói (Starvation)\n\n> [!WARNING] Giải pháp trên ĐẢM BẢO loại trừ tương hỗ trên từng chiếc đũa, NHƯNG có thể gây ra CẢ Bế tắc lẫn Đói:\n> * **Có thể gây Bế tắc (Deadlock):** Nếu tại cùng thời điểm, cả 5 triết gia đều chạy qua dòng lấy đũa trái (`lock[i] = true`) rồi cùng chuyển sang chờ đũa phải (`lock[(i+1)%5]` đều đang `true`), khi đó **cả 5 tiến trình tạo thành vòng chờ đợi vô tận** và không ai ăn được để nhả đũa.\n> * **Có thể gây Đói (Starvation):** Ngay cả khi không bế tắc, vì `while(Test_and_Set(...))` không có hàng đợi công bằng, một triết gia có thể liên tục bị hai người hàng xóm nhanh tay chiếm đũa trước khi mình kịp lấy đủ 2 đũa $\\rightarrow$ **chờ đợi vô hạn (bị đói)**.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Ý a: Trình bày đúng giải pháp Cấm ngắt (1 CPU, ưu/nhược) và Test_and_Set (thao tác nguyên tử, ưu/nhược)",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 43
+          },
+          {
+            "id": "c2",
+            "key_concept": "Ý b: Viết đúng chương trình Test_and_Set cho bài toán 5 triết gia ăn cơm với mảng lock[5]",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 44
+          },
+          {
+            "id": "c3",
+            "key_concept": "Ý c: Phân tích chính xác cả 2 nguy cơ: Bế tắc (cả 5 giữ đũa trái chờ đũa phải) và Đói (bị hàng xóm chiếm lượt liên tục)",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 45
+          }
+        ],
+        "point_tier": 4,
+        "question_code": "4.3",
+        "source_origin": "pdf",
+        "chapter": "Chương 4: Quản lý Tiến trình & Đồng bộ",
+        "key_takeaways": [
+          "**Ý a — Cấm ngắt:** chỉ hiệu quả trên **1 CPU**; đơn giản nhưng giảm mềm dẻo và ảnh hưởng đáp ứng ngắt hệ thống. **Lệnh máy `Test_and_Set`:** thao tác ==nguyên tử (atomic)== chạy được cả trên **đa CPU bộ nhớ chung**, nhưng gây ==chờ đợi tích cực== và có thể ==đói tài nguyên==.",
+          "**Ý b — Triết gia ăn cơm với `Test_and_Set`:** dùng mảng `bool lock[5]` cho 5 đũa; mỗi triết gia `P(i)` gọi `while(Test_and_Set(lock[i]));` rồi `while(Test_and_Set(lock[(i+1)%5]));`.",
+          "**Ý c — Phân tích lỗi:** Giải pháp ngây thơ này ==CÓ THỂ gây cả Bế tắc (Deadlock)== nếu cả 5 người cùng cầm đũa trái chờ đũa phải, và ==CÓ THỂ gây Đói (Starvation)== nếu 1 người liên tục bị hàng xóm lấy mất đũa."
+        ],
+        "source_page": 43
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-4-diem.items.json:88806e93e43e:essay:3",
+      "item_type": "essay",
+      "topic_tag": "Cờ hiệu (Semaphore) & Producer-Consumer",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 45,
+      "content_json": {
+        "prompt_markdown": "a) Trình bày phương pháp sử dụng cờ hiệu (semaphore) cho vấn đề loại trừ tương hỗ và đoạn nguy hiểm.\nb) Sử dụng cờ hiệu để thực hiện đồng bộ hóa cho bài toán Người sản xuất, người tiêu dùng với bộ đệm hạn chế.",
+        "model_answer_markdown": "### a) Phương pháp sử dụng Cờ hiệu (Semaphore)\n\n* **Cờ hiệu (Semaphore `S`):** Là một biến nguyên (kèm hàng đợi tiến trình) được khởi tạo bằng **khả năng phục vụ đồng thời** của tài nguyên (với loại trừ tương hỗ dùng cờ nhị phân khởi tạo `S = 1`).\n* Giá trị của `S` chỉ thay đổi qua 2 thao tác nguyên tử **`wait(S)`** và **`signal(S)`** sử dụng cơ chế ==`block()`== và ==`wakeup()`== để **tránh chờ đợi tích cực**:\n  * **`wait(S)`:** Giảm `S.value` đi 1. Nếu `S.value < 0`, tiến trình bị đưa vào hàng đợi `S.queue` và phong tỏa bằng `block()`; ngược lại được chạy tiếp.\n  * **`signal(S)`:** Tăng `S.value` lên 1. Nếu `S.value <= 0` (vẫn có tiến trình đang chờ), lấy 1 tiến trình `P` từ `S.queue` và gọi `wakeup(P)` đưa về trạng thái sẵn sàng.\n* **Áp dụng cho đoạn nguy hiểm:** Gọi `wait(S)` trước khi vào đoạn nguy hiểm và `signal(S)` ngay sau khi ra khỏi đoạn nguy hiểm.\n\n---\n\n### b) Bài toán Người sản xuất - Người tiêu dùng với bộ đệm hạn chế `N`\n\n#### Ba yêu cầu đồng bộ bắt buộc\n1. Người sản xuất và người tiêu dùng **không thao tác trên bộ đệm cùng lúc** $\\rightarrow$ dùng ==`semaphore lock = 1;`==.\n2. Khi **bộ đệm rỗng**, người tiêu dùng phải dừng chờ $\\rightarrow$ dùng ==`semaphore empty = 0;`== (đếm số sản phẩm hiện có trong đệm).\n3. Khi **bộ đệm đầy (`N`)**, người sản xuất phải dừng chờ $\\rightarrow$ dùng ==`semaphore full = N;`== (đếm số ô trống còn lại).\n\n#### Chương trình C / Giả mã chuẩn\n\n```c\nstruct Semaphore {\n    int value;\n    Process *queue;\n};\n\nvoid wait(Semaphore &s) {\n    s.value--;\n    if (s.value < 0) {\n        <Đưa tiến trình hiện tại vào s.queue>;\n        block();\n    }\n}\n\nvoid signal(Semaphore &s) {\n    s.value++;\n    if (s.value <= 0) {\n        <Lấy 1 tiến trình P từ s.queue>;\n        wakeup(P);\n    }\n}\n\nconst int N = 10;          // Kích thước tối đa của bộ đệm\nSemaphore lock = 1;        // Loại trừ tương hỗ truy cập bộ đệm\nSemaphore empty = 0;       // Số ô đã có sản phẩm\nSemaphore full = N;        // Số ô còn trống\n\nvoid producer() {\n    for (;;) {\n        <Sản xuất sản phẩm x>;\n        wait(full);        // Kiểm tra còn chỗ trống (giảm ô trống)\n        wait(lock);        // Xin quyền độc chiếm bộ đệm\n        <Thêm sản phẩm x vào bộ đệm>;\n        signal(lock);      // Trả khóa bộ đệm\n        signal(empty);     // Báo tăng thêm 1 sản phẩm có sẵn\n    }\n}\n\nvoid consumer() {\n    for (;;) {\n        wait(empty);       // Kiểm tra có sản phẩm để lấy\n        wait(lock);        // Xin quyền độc chiếm bộ đệm\n        <Lấy 1 sản phẩm từ bộ đệm>;\n        signal(lock);      // Trả khóa bộ đệm\n        signal(full);      // Báo giải phóng thêm 1 ô trống\n        <Tiêu dùng sản phẩm>;\n    }\n}\n\nvoid main() {\n    startProcess(producer);\n    startProcess(consumer);\n}\n```\n\n> [!WARNING] Lưu ý thứ tự `wait()` cực kỳ quan trọng\n> Luôn gọi `wait(full)` / `wait(empty)` **trước** `wait(lock)`. Nếu đảo ngược gọi `wait(lock)` trước rồi mới `wait(full)` khi bộ đệm đầy, Producer sẽ giữ chặt `lock` và ngủ, khiến Consumer không thể vào lấy hàng để nhả `full` $\\rightarrow$ **Bế tắc ngay lập tức**!",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Ý a: Trình bày đúng định nghĩa Semaphore và 2 thao tác wait/signal dùng block/wakeup tránh chờ đợi tích cực",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 45
+          },
+          {
+            "id": "c2",
+            "key_concept": "Ý b: Nêu đúng 3 yêu cầu đồng bộ và ý nghĩa 3 cờ hiệu (lock=1, empty=0, full=N)",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 46
+          },
+          {
+            "id": "c3",
+            "key_concept": "Ý b: Viết đúng đoạn mã Producer và Consumer với đúng thứ tự wait(full/empty) -> wait(lock) -> signal(lock) -> signal(empty/full)",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 46
+          }
+        ],
+        "point_tier": 4,
+        "question_code": "4.4",
+        "source_origin": "merged",
+        "chapter": "Chương 4: Quản lý Tiến trình & Đồng bộ",
+        "key_takeaways": [
+          "**Cờ hiệu (Semaphore `S`):** biến nguyên khởi tạo bằng khả năng phục vụ đồng thời của tài nguyên; chỉ thay đổi qua 2 thao tác nguyên tử **`wait(S)`** và **`signal(S)`**.",
+          "Tránh chờ đợi tích cực bằng hàng đợi `s.queue` kết hợp ==`block()`== (khi `s.value < 0`) và ==`wakeup(P)`== (khi `s.value <= 0`).",
+          "**Producer-Consumer bộ đệm N phần tử:** dùng 3 semaphore: ==`lock = 1`== (loại trừ tương hỗ), ==`empty = 0`== (đếm chỗ có dữ liệu), ==`full = N`== (đếm chỗ trống còn lại). Luôn gọi `wait(full)`/`wait(empty)` **trước** `wait(lock)`!"
+        ],
+        "source_page": 45
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-4-diem.items.json:88806e93e43e:essay:4",
+      "item_type": "essay",
+      "topic_tag": "Monitor & Producer-Consumer",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 47,
+      "content_json": {
+        "prompt_markdown": "a) Trình bày giải pháp sử dụng monitor cho vấn đề loại trừ tương hỗ và đoạn nguy hiểm.\nb) Sử dụng monitor để thực hiện loại trừ tương hỗ cho bài toán Người sản xuất, người tiêu dùng với bộ đệm hạn chế.",
+        "model_answer_markdown": "### a) Giải pháp sử dụng Monitor\n\n* **Khái niệm:** **Monitor** được định nghĩa như một kiểu dữ liệu trừu tượng bậc cao (tương tự class/module đồng bộ) bao gồm: **dữ liệu dùng chung riêng**, **hàm khởi tạo** và **các phương thức** truy cập dữ liệu đó.\n* **Đảm bảo loại trừ tương hỗ:** Tiến trình chỉ được truy cập tài nguyên nguy hiểm thông qua các phương thức của Monitor. Trình biên dịch/HĐH đảm bảo tại mỗi thời điểm ==chỉ có duy nhất 1 tiến trình được thực thi bên trong Monitor==; các tiến trình khác gọi vào sẽ bị xếp vào hàng đợi cổng của Monitor.\n* **Đồng bộ bằng Biến điều kiện (`condition`):** Khi tiến trình đang ở trong Monitor nhưng chưa đủ điều kiện chạy tiếp, nó sử dụng 2 thao tác:\n  * ==`x.cwait()`==: Tiến trình bị phong tỏa, xếp vào hàng đợi của biến điều kiện `x` và **nhả quyền giữ Monitor** cho tiến trình khác vào.\n  * ==`x.csignal()`==: Thông báo điều kiện `x` đã thỏa mãn; nếu có tiến trình đang chờ trong hàng đợi của `x` thì **giải phóng 1 tiến trình**; nếu không có tiến trình nào chờ thì `csignal()` **không có tác dụng gì** (khác với `signal` của Semaphore).\n* **Ưu điểm:** Tự động đảm bảo cả 3 yêu cầu (**Loại trừ tương hỗ**, **Điều kiện tiến triển**, **Chờ đợi có giới hạn**) và ít lỗi lập trình hơn Semaphore.\n\n---\n\n### b) Monitor cho bài toán Người sản xuất - Người tiêu dùng (bộ đệm hạn chế `N`)\n\n```c\nmonitor BoundedBuffer {\n    product buffer[N];           // Bộ đệm chứa tối đa N sản phẩm\n    int count;                   // Số sản phẩm hiện có trong đệm\n    condition notFull, notEmpty; // Hai biến điều kiện\n\npublic:\n    BoundedBuffer() {\n        count = 0;\n    }\n\n    void append(product x) {\n        if (count == N) {\n            notFull.cwait();     // Đệm đầy -> chờ và nhả Monitor\n        }\n        <Thêm sản phẩm x vào buffer>;\n        count++;\n        notEmpty.csignal();      // Báo đệm đã có dữ liệu\n    }\n\n    product take() {\n        if (count == 0) {\n            notEmpty.cwait();    // Đệm rỗng -> chờ và nhả Monitor\n        }\n        product x = <Lấy một sản phẩm từ buffer>;\n        count--;\n        notFull.csignal();       // Báo đệm đã có chỗ trống\n        return x;\n    }\n};\n\nvoid producer() {\n    for (;;) {\n        <Sản xuất sản phẩm x>;\n        BoundedBuffer.append(x);\n    }\n}\n\nvoid consumer() {\n    for (;;) {\n        product x = BoundedBuffer.take();\n        <Tiêu dùng sản phẩm x>;\n    }\n}\n\nvoid main() {\n    // Thực hiện song song producer() và consumer()\n}\n```",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Ý a: Trình bày đúng cấu trúc Monitor và cơ chế chỉ 1 tiến trình được vào Monitor tại 1 thời điểm",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 47
+          },
+          {
+            "id": "c2",
+            "key_concept": "Ý a: Giải thích chính xác vai trò và hành vi của x.cwait() và x.csignal()",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 47
+          },
+          {
+            "id": "c3",
+            "key_concept": "Ý b: Viết đúng Monitor BoundedBuffer (buffer[N], count, notFull, notEmpty, append, take) và 2 tiến trình producer/consumer",
+            "point_weight": 0.5,
+            "source_chunk_id": "curated",
+            "source_page": 48
+          }
+        ],
+        "point_tier": 4,
+        "question_code": "4.5",
+        "source_origin": "merged",
+        "chapter": "Chương 4: Quản lý Tiến trình & Đồng bộ",
+        "key_takeaways": [
+          "**Monitor** là một kiểu dữ liệu trừu tượng của ngôn ngữ bậc cao gồm dữ liệu riêng, hàm khởi tạo và các phương thức truy cập.",
+          "**Loại trừ tương hỗ tự động:** tại một thời điểm ==chỉ có 1 tiến trình== được hoạt động bên trong Monitor.",
+          "Dùng **biến điều kiện (`condition`)** với 2 phép toán: **`x.cwait()`** (phong tỏa vào hàng đợi biến `x` và nhả Monitor) và **`x.csignal()`** (đánh thức 1 tiến trình đang chờ `x`, không làm gì nếu hàng đợi rỗng).",
+          "**Producer-Consumer:** Monitor `BoundedBuffer` dùng biến đếm `count` và 2 biến điều kiện ==`notFull`, `notEmpty`==."
+        ],
+        "source_page": 47
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-4-diem.items.json:88806e93e43e:essay:5",
+      "item_type": "essay",
+      "topic_tag": "Phân trang bộ nhớ & Ánh xạ địa chỉ",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 49,
+      "content_json": {
+        "prompt_markdown": "a) Trình bày khái niệm phân trang bộ nhớ.\nb) Trình bày về ánh xạ địa chỉ khi phân trang bộ nhớ.",
+        "model_answer_markdown": "### a) Khái niệm phân trang bộ nhớ (Paging)\n\n* **Khung trang vật lý (Page Frame):** Bộ nhớ vật lý (RAM) được chia thành các khối cố định, vị trí cố định và kích thước bằng nhau gọi là **khung trang**, đánh số `0, 1, 2, ...` làm đơn vị cấp phát bộ nhớ.\n* **Trang (Page):** Không gian địa chỉ logic của tiến trình được chia thành các khối có kích thước **đúng bằng kích thước khung trang**, gọi là **trang**.\n* **Cấp phát rải rác & Bảng trang:** Khi chạy, các trang của một tiến trình được nạp vào các khung còn trống (có thể **nằm rải rác** không cần liên tiếp). Mỗi tiến trình có một **Bảng trang (Page Table)** riêng, mỗi khoản mục ứng với 1 trang và lưu số hiệu khung vật lý chứa trang đó (đồng thời HĐH giữ danh sách các khung trống).\n* **Đánh giá:** ==Tránh hoàn toàn phân mảnh ngoài==, quản lý đơn giản; nhưng vẫn còn ==phân mảnh trong== (ở trang cuối cùng nếu kích thước tiến trình không chia hết kích thước trang).\n\n---\n\n### b) Cơ chế ánh xạ địa chỉ khi phân trang\n\nGiả sử kích thước mỗi trang (và khung) là $2^n$ byte, địa chỉ logic có độ dài $(m + n)$ bit:\n* **$m$ bit cao:** Biểu diễn ==số thứ tự trang (`p`)==.\n* **$n$ bit thấp:** Biểu diễn ==độ dịch (`o` - offset)== của byte so với đầu trang.\n\n```os-visual\n{\n  \"type\": \"address_translation\",\n  \"title\": \"Cơ chế ánh xạ địa chỉ Phân trang (Paging)\",\n  \"mode\": \"Page Table Lookup\",\n  \"logicalFields\": [\n    { \"name\": \"p (m bit cao)\", \"detail\": \"Số thứ tự trang\" },\n    { \"name\": \"o (n bit thấp)\", \"detail\": \"Độ dịch trong trang\" }\n  ],\n  \"steps\": [\n    { \"title\": \"Tách p (m bit cao) và o (n bit thấp)\", \"subtitle\": \"Kích thước trang = 2^n\" },\n    { \"title\": \"Tra chỉ số p trong Bảng trang\", \"subtitle\": \"Đọc số thứ tự khung vật lý k\", \"highlight\": true },\n    { \"title\": \"Tính địa chỉ vật lý = k * 2^n + o\", \"subtitle\": \"Ghép trực tiếp bit khung k với n bit độ dịch o\" }\n  ],\n  \"physicalFields\": [\n    { \"name\": \"k\", \"detail\": \"Số khung vật lý\" },\n    { \"name\": \"o\", \"detail\": \"Độ dịch giữ nguyên\" }\n  ]\n}\n```\n\n**Các bước chuyển đổi cụ thể:**\n1. Lấy $m$ bit cao của địa chỉ logic để xác định **số thứ tự trang $p$**.\n2. Dùng $p$ tra vào **bảng trang** của tiến trình để tìm **số thứ tự khung vật lý $k$**.\n3. Địa chỉ vật lý bắt đầu của khung là $k \\times 2^n$.\n4. ==Địa chỉ vật lý của byte cần truy cập = $k \\times 2^n + o$== (hoặc đơn giản là ghép chuỗi bit của $k$ nối với $n$ bit của $o$).",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Ý a: Trình bày đúng khung trang vật lý, trang logic, cấp phát rải rác, bảng trang riêng và ưu/nhược điểm (tránh phân mảnh ngoài, có phân mảnh trong)",
+            "point_weight": 0.45,
+            "source_chunk_id": "curated",
+            "source_page": 49
+          },
+          {
+            "id": "c2",
+            "key_concept": "Ý b: Giải thích đúng địa chỉ logic (m+n) bit gồm p (m bit cao) và o (n bit thấp) với kích thước trang 2^n",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 49
+          },
+          {
+            "id": "c3",
+            "key_concept": "Ý b: Trình bày chính xác các bước tra bảng trang ra khung k và tính địa chỉ vật lý k * 2^n + o",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 49
+          }
+        ],
+        "point_tier": 4,
+        "question_code": "4.6a",
+        "source_origin": "merged",
+        "chapter": "Chương 3: Quản lý Bộ nhớ & Bộ nhớ ảo",
+        "key_takeaways": [
+          "**Phân trang (Paging):** Bộ nhớ vật lý chia thành các **khung trang (frame)** bằng nhau; bộ nhớ logic của tiến trình chia thành các **trang (page)** có kích thước đúng bằng khung trang.",
+          "Các trang của 1 tiến trình có thể nằm **rải rác** trong RAM; HĐH quản lý qua **Bảng trang (Page Table)** riêng cho mỗi tiến trình.",
+          "**Ánh xạ địa chỉ $(m+n)$ bit** (kích thước trang $2^n$): $m$ bit cao là **số trang `p`**, $n$ bit thấp là **độ dịch `o`** -> tra `p` lấy khung `k` -> ==Địa chỉ vật lý = $k \\times 2^n + o$==.",
+          "Ưu: ==không có phân mảnh ngoài==; Nhược: tồn tại ==phân mảnh trong== ở trang cuối."
+        ],
+        "source_page": 49
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-4-diem.items.json:88806e93e43e:essay:6",
+      "item_type": "essay",
+      "topic_tag": "Phòng tránh bế tắc & Thuật toán Banker",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 49,
+      "content_json": {
+        "prompt_markdown": "Phòng tránh bế tắc là gì? Phân tích ưu điểm của việc phòng tránh bế tắc so với ngăn ngừa bế tắc. Trình bày phương pháp phòng tránh bế tắc sử dụng thuật toán người cho vay (Banker's algorithm), cho ví dụ minh họa cụ thể.",
+        "model_answer_markdown": "### 1. Phòng tránh bế tắc & So sánh với Ngăn ngừa bế tắc\n\n* **Khái niệm:** **Phòng tránh bế tắc (Deadlock Avoidance)** cho phép ba điều kiện đầu của bế tắc xảy ra, nhưng hệ điều hành yêu cầu mỗi tiến trình khai báo trước **nhu cầu tài nguyên tối đa (`Max`)** và ==kiểm tra động từng yêu cầu cấp phát== để đảm bảo hệ thống **không bao giờ đi vào trạng thái không an toàn (nguy cơ bế tắc)**.\n\n| Tiêu chí | Phòng tránh bế tắc (Avoidance) | Ngăn ngừa bế tắc (Prevention) |\n| :--- | :--- | :--- |\n| **Cách tiếp cận** | Kiểm tra động tại mỗi lần xin tài nguyên dựa trên trạng thái hiện tại. | Đặt quy tắc/ràng buộc tĩnh phá vỡ 1 trong 4 điều kiện Coffman. |\n| **Ưu điểm & Hiệu quả** | ==Linh hoạt và sử dụng tài nguyên hiệu quả hơn rất nhiều== (cho phép tận dụng tối đa tài nguyên miễn chưa mất an toàn). | Đảm bảo tuyệt đối không cần tính toán động phức tạp. |\n| **Nhược điểm** | Yêu cầu biết trước nhu cầu tối đa (`Max`) và **tính toán kiểm tra an toàn tốn chi phí**. | ==Hiệu quả sử dụng tài nguyên kém==, ràng buộc cứng làm giảm hiệu năng tiến trình. |\n\n---\n\n### 2. Thuật toán Người cho vay (Banker's Algorithm)\n\nGiả sử hệ thống có $n$ tiến trình và $m$ loại tài nguyên:\n* `Available[m]`: Số lượng tài nguyên rảnh hiện có.\n* `Max[n][m]`: Nhu cầu tối đa mỗi tiến trình cần.\n* `Allocation[n][m]`: Số tài nguyên đã cấp cho mỗi tiến trình.\n* ==`Need[n][m] = Max[n][m] - Allocation[n][m]`==: Tài nguyên tối đa còn cần thêm để hoàn thành.\n\n#### Các bước xử lý khi tiến trình $P_i$ gửi yêu cầu `Request_i`\n1. Nếu `Request_i <= Need_i` sang bước 2; ngược lại báo lỗi vượt quá khai báo tối đa.\n2. Nếu `Request_i <= Available` sang bước 3; ngược lại $P_i$ phải chờ.\n3. **Giả lập cấp phát thử:**\n   * `Available = Available - Request_i`\n   * `Allocation_i = Allocation_i + Request_i`\n   * `Need_i = Need_i - Request_i`\n4. **Kiểm tra trạng thái an toàn (Safety Algorithm):** Dùng `Work = Available`, `Finish[i] = false`. Lặp tìm tiến trình $P_i$ có `Finish[i] == false` và `Need_i <= Work`, cộng `Work = Work + Allocation_i`, đánh dấu `Finish[i] = true`. Nếu **tất cả `Finish[i] == true`** $\\rightarrow$ tồn tại ==chuỗi an toàn== $\\rightarrow$ **chấp nhận cấp phát**; ngược lại khôi phục trạng thái cũ và cho $P_i$ chờ.\n\n---\n\n### 3. Ví dụ minh họa cụ thể (5 tiến trình `P0..P4`, 3 tài nguyên `A, B, C`)\n\nCho tổng tài nguyên `A=10, B=5, C=7`; hiện đang còn `Available = (3, 3, 2)`:\n\n| Tiến trình | Allocation `(A B C)` | Max `(A B C)` | **Need = Max - Alloc** `(A B C)` |\n| :---: | :---: | :---: | :---: |\n| **$P_0$** | `0 1 0` | `7 5 3` | **`7 4 3`** |\n| **$P_1$** | `2 0 0` | `3 2 2` | **`1 2 2`** |\n| **$P_2$** | `3 0 2` | `9 0 2` | **`6 0 0`** |\n| **$P_3$** | `2 1 1` | `2 2 2` | **`0 1 1`** |\n| **$P_4$** | `0 0 2` | `4 3 3` | **`4 3 1`** |\n\n* **Kiểm tra trạng thái an toàn ban đầu** (`Work = (3, 3, 2)`):\n  1. Chọn **$P_1$** vì `Need(1,2,2) <= (3,3,2)` $\\rightarrow$ chạy xong trả lại `Allocation(2,0,0)` $\\rightarrow$ `Work = (5, 3, 2)`.\n  2. Chọn **$P_3$** vì `Need(0,1,1) <= (5,3,2)` $\\rightarrow$ `Work = (5,3,2) + (2,1,1) = (7, 4, 3)`.\n  3. Chọn **$P_4$** vì `Need(4,3,1) <= (7,4,3)` $\\rightarrow$ `Work = (7,4,3) + (0,0,2) = (7, 4, 5)`.\n  4. Chọn **$P_0$** vì `Need(7,4,3) <= (7,4,5)` $\\rightarrow$ `Work = (7,4,5) + (0,1,0) = (7, 5, 5)`.\n  5. Chọn **$P_2$** vì `Need(6,0,0) <= (7,5,5)` $\\rightarrow$ `Work = (7,5,5) + (3,0,2) = (10, 5, 7)`.\n* **Kết luận:** Hệ thống đang ở **trạng thái an toàn** với chuỗi an toàn ==`<P1, P3, P4, P0, P2>`==. *(Ví dụ nếu $P_1$ xin thêm `Request_1 = (1, 0, 2)`: sau cấp thử `Available = (2,3,0)` vẫn tìm được chuỗi `<P1, P3, P4, P0, P2>` nên **chấp nhận cấp ngay**!).*",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Định nghĩa đúng phòng tránh bế tắc và phân tích ưu điểm so với ngăn ngừa (linh hoạt, hiệu quả tài nguyên cao hơn)",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 49
+          },
+          {
+            "id": "c2",
+            "key_concept": "Trình bày đầy đủ các cấu trúc dữ liệu (Available, Max, Allocation, Need) và thuật toán Banker (cấp thử + kiểm tra chuỗi an toàn)",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 50
+          },
+          {
+            "id": "c3",
+            "key_concept": "Trình bày ví dụ minh họa số liệu cụ thể (bảng Allocation, Max, Need, Available) và tìm được chuỗi an toàn hợp lệ",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 50
+          }
+        ],
+        "point_tier": 4,
+        "question_code": "4.6b",
+        "source_origin": "pdf",
+        "chapter": "Chương 4: Quản lý Tiến trình & Đồng bộ",
+        "key_takeaways": [
+          "**Phòng tránh bế tắc (Deadlock Avoidance):** cho phép 3 điều kiện đầu xảy ra, nhưng ==xem xét động từng yêu cầu cấp tài nguyên== dựa trên thông tin nhu cầu tối đa để đảm bảo hệ thống luôn ở **trạng thái an toàn**.",
+          "So với **Ngăn ngừa**: Phòng tránh ==linh hoạt và hiệu quả khai thác tài nguyên cao hơn== (không ép ràng buộc cứng), nhưng đòi hỏi tiến trình khai báo trước `Max` và tốn chi phí tính toán kiểm tra.",
+          "**Thuật toán Banker:** kiểm tra `Request <= Need` và `Request <= Available` -> cấp thử -> chạy thuật toán an toàn (`Work`, `Finish`) tìm ==chuỗi an toàn==; nếu tìm được mới cấp thật, nếu không thì thu hồi cấp thử và cho tiến trình chờ."
+        ],
+        "source_page": 49
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-4-diem.items.json:88806e93e43e:essay:7",
+      "item_type": "essay",
+      "topic_tag": "Đổi trang LRU (Biến đếm & Ngăn xếp) & Thuật toán Đồng hồ",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 50,
+      "content_json": {
+        "prompt_markdown": "a) Trình bày chiến lược đổi trang ít sử dụng trong thời gian cuối (LRU).\nb) Trình bày chiến lược đổi trang sử dụng thuật toán đồng hồ (Clock).",
+        "model_answer_markdown": "### a) Chiến lược đổi trang ít sử dụng nhất trong thời gian cuối (LRU)\n\n* **Nguyên tắc:** Chọn trang có ==khoảng thời gian từ lần truy cập cuối cùng đến thời điểm hiện tại là lâu nhất== để đổi.\n* **Cơ sở lý thuyết:** Theo nguyên lý cục bộ về thời gian, trang lâu không được dùng nhất là trang ít có khả năng xuất hiện lại trong tương lai gần nhất. Thực tế, LRU cho kết quả **tốt gần bằng đổi trang tối ưu (OPT)**.\n\n#### Hai phương pháp cài đặt tìm trang LRU\n| Phương pháp | Cơ chế thực hiện | Đặc điểm |\n| :--- | :--- | :--- |\n| **1. Sử dụng biến đếm (Counter)** | CPU có bộ đếm thời gian logic tăng sau mỗi lần truy cập bộ nhớ; mỗi ô bảng trang có thêm trường thời gian ghi lại giá trị bộ đếm lúc truy cập trang đó. Khi cần đổi, chọn trang có ==giá trị thời gian nhỏ nhất==. | Phải quét tìm cực tiểu trong bảng trang; cần phần cứng hỗ trợ ghi bộ đếm. |\n| **2. Sử dụng ngăn xếp (Stack)** | Dùng ngăn xếp chứa số hiệu các trang. Mỗi lần truy cập 1 trang, số trang đó được ==đẩy lên đỉnh ngăn xếp==. Khi cần đổi, lấy trực tiếp trang ở ==đáy ngăn xếp==. | Tránh tìm kiếm trong bảng trang; **thích hợp cài đặt bằng phần mềm**. |\n\n#### Minh họa trực quan LRU (3 khung trang, chuỗi `7, 0, 1, 2, 0, 3, 0, 4`)\n```os-visual\n{\n  \"type\": \"page_replacement\",\n  \"title\": \"Mô phỏng Đổi trang LRU - 3 khung trang\",\n  \"algorithm\": \"LRU\",\n  \"framesCount\": 3,\n  \"referenceString\": [\"7\", \"0\", \"1\", \"2\", \"0\", \"3\", \"0\", \"4\"],\n  \"steps\": [\n    { \"ref\": \"7\", \"frames\": [\"7\", null, null], \"fault\": true },\n    { \"ref\": \"0\", \"frames\": [\"7\", \"0\", null], \"fault\": true },\n    { \"ref\": \"1\", \"frames\": [\"7\", \"0\", \"1\"], \"fault\": true },\n    { \"ref\": \"2\", \"frames\": [\"2\", \"0\", \"1\"], \"fault\": true, \"replaced\": \"7\" },\n    { \"ref\": \"0\", \"frames\": [\"2\", \"0\", \"1\"], \"fault\": false },\n    { \"ref\": \"3\", \"frames\": [\"2\", \"0\", \"3\"], \"fault\": true, \"replaced\": \"1\" },\n    { \"ref\": \"0\", \"frames\": [\"2\", \"0\", \"3\"], \"fault\": false },\n    { \"ref\": \"4\", \"frames\": [\"4\", \"0\", \"3\"], \"fault\": true, \"replaced\": \"2\" }\n  ],\n  \"totalFaults\": 6,\n  \"note\": \"Ở bước nạp trang 3: trong {2, 0, 1}, trang 0 vừa dùng ở bước 5, trang 2 ở bước 4, trang 1 lâu nhất ở bước 3 -> đổi trang 1. Tổng 6 lỗi trang bằng OPT!\"\n}\n```\n\n---\n\n### b) Chiến lược đổi trang sử dụng Thuật toán Đồng hồ (Clock)\n\n* **Mục đích:** Cải tiến thuật toán FIFO nhằm tránh đổi nhầm các trang nạp vào lâu nhưng **vẫn đang được sử dụng thường xuyên**.\n* **Cơ chế tổ chức:**\n  * Mỗi khung/trang gắn thêm ==1 bit sử dụng `U`== (Use bit):\n    * Ngay khi trang được nạp vào RAM: đặt **`U = 1`**.\n    * Mỗi khi trang được truy cập đọc/ghi: phần cứng đặt **`U = 1`**.\n  * Các khung có thể bị đổi được liên kết thành **một danh sách vòng** kèm một con trỏ (kim đồng hồ).\n* **Quy trình khi cần đổi trang:**\n  1. Kiểm tra trang đang bị kim trỏ tới:\n     * Nếu ==`U == 0`==: **đổi ngay trang này** (nạp trang mới vào với `U = 1`, dịch kim sang trang kế tiếp).\n     * Nếu ==`U == 1`==: cho trang \"cơ hội thứ hai\" bằng cách **đặt lại `U = 0`**, dịch kim sang trang tiếp theo và lặp lại kiểm tra.\n  2. *Trường hợp đặc biệt:* Nếu tất cả các trang đều có `U = 1`, kim đồng hồ sẽ quay **đúng 1 vòng**, chuyển toàn bộ bit về `0`, rồi đổi chính trang đầu tiên mà kim quay về.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Ý a: Nêu đúng nguyên tắc LRU (trang truy cập lâu nhất chưa dùng lại) và ưu điểm gần tối ưu",
+            "point_weight": 0.2,
+            "source_chunk_id": "curated",
+            "source_page": 50
+          },
+          {
+            "id": "c2",
+            "key_concept": "Ý a: Trình bày đầy đủ cả 2 cách cài đặt LRU (biến đếm thời gian logic nhỏ nhất và ngăn xếp lấy ở đáy)",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 50
+          },
+          {
+            "id": "c3",
+            "key_concept": "Ý b: Trình bày đúng thuật toán Đồng hồ (danh sách vòng, bit U=1 khi nạp/truy cập, kiểm tra U=0 đổi ngay vs U=1 đặt về 0 và dịch kim)",
+            "point_weight": 0.45,
+            "source_chunk_id": "curated",
+            "source_page": 51
+          }
+        ],
+        "point_tier": 4,
+        "question_code": "4.7",
+        "source_origin": "merged",
+        "chapter": "Chương 3: Quản lý Bộ nhớ & Bộ nhớ ảo",
+        "key_takeaways": [
+          "**Ý a — LRU (Least Recently Used):** đổi trang có thời gian từ ==lần truy cập cuối đến hiện tại lâu nhất== (gần tối ưu OPT nhờ nguyên tắc cục bộ thời gian).",
+          "**2 cách cài đặt LRU:** dùng **Biến đếm thời gian logic** (tìm trang có giá trị thời gian nhỏ nhất) hoặc dùng **Ngăn xếp** (trang vừa truy cập đưa lên đỉnh; trang ở ==đáy ngăn xếp== là trang bị đổi).",
+          "**Ý b — Thuật toán Đồng hồ (Clock):** cải tiến FIFO dùng ==bit sử dụng `U`== và danh sách vòng. Khi đổi: gặp `U=0` thì đổi ngay; gặp `U=1` thì đặt lại `U=0` rồi nhích kim tới trang kế tiếp."
+        ],
+        "source_page": 50
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-4-diem.items.json:88806e93e43e:essay:8",
+      "item_type": "essay",
+      "topic_tag": "Phương pháp kề cận (Buddy System) & So sánh Phân chương",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 51,
+      "content_json": {
+        "prompt_markdown": "a) Trình bày kỹ thuật phân chương sử dụng phương pháp kề cận (buddy).\nb) Phân tích rõ các điểm giống/khác nhau và ưu nhược điểm của phương pháp kề cận so với phân chương cố định và phân chương động (lưu ý không cần trình bày lại hai phương pháp sau).",
+        "model_answer_markdown": "### a) Kỹ thuật phân chương theo phương pháp kề cận (Buddy System)\n\n* **Nguyên tắc kích thước:** Các khối nhớ trống và chương đều có kích thước là lũy thừa của 2: $2^k$ với $L \\le k \\le H$ (trong đó $2^L$ là kích thước khối nhỏ nhất, $2^H$ là tổng dung lượng không gian nhớ).\n* **Quy tắc cấp phát cho yêu cầu kích thước $S$:**\n  * Nếu $2^{H-1} < S \\le 2^H$: cấp toàn bộ khối $2^H$.\n  * Nếu $S \\le 2^{H-1}$: **chia đôi** khối thành 2 khối bằng nhau kích thước $2^{H-1}$ (gọi là hai khối kề cận - *buddies*). Tiếp tục chia đôi đệ quy cho tới khi tìm được khối thỏa mãn ==$2^{k-1} < S \\le 2^k$== để cấp phát.\n* **Quản lý danh sách & Hợp nhất (Coalescing):**\n  * HĐH duy trì các danh sách kết nối phân theo từng bậc kích thước $2^k$.\n  * Khi một khối được giải phóng, nếu **khối kề cận (buddy) cùng kích thước** với nó cũng đang trống $\\rightarrow$ ==gộp ngay hai khối thành 1 khối lớn hơn kích thước $2^{k+1}$==.\n\n```os-visual\n{\n  \"type\": \"memory_layout\",\n  \"title\": \"Ví dụ Cây tách khối Buddy System (RAM 512 KB, xin A = 70 KB và B = 35 KB)\",\n  \"layout\": \"buddy\",\n  \"totalSizeLabel\": \"Tổng 512 KB\",\n  \"buddyLevels\": [\n    [ { \"label\": \"Khối gốc\", \"sizeLabel\": \"512 KB\", \"status\": \"split\" } ],\n    [ { \"label\": \"Chia đôi 1\", \"sizeLabel\": \"256 KB\", \"status\": \"split\" }, { \"label\": \"Trống\", \"sizeLabel\": \"256 KB\", \"status\": \"free\" } ],\n    [ { \"label\": \"Chia đôi 2\", \"sizeLabel\": \"128 KB\", \"status\": \"split\" }, { \"label\": \"Cấp cho A (70KB)\", \"sizeLabel\": \"128 KB\", \"status\": \"allocated\", \"process\": \"A\" } ],\n    [ { \"label\": \"Cấp cho B (35KB)\", \"sizeLabel\": \"64 KB\", \"status\": \"allocated\", \"process\": \"B\" }, { \"label\": \"Trống\", \"sizeLabel\": \"64 KB\", \"status\": \"free\" } ]\n  ],\n  \"note\": \"A cần 70 KB (64 < 70 <= 128) -> nhận khối 128 KB. B cần 35 KB (32 < 35 <= 64) -> tách tiếp 128 KB thành hai khối 64 KB và cấp 1 khối cho B.\"\n}\n```\n\n---\n\n### b) So sánh Phương pháp kề cận với Phân chương cố định & Phân chương động\n\n* **Điểm giống nhau:**\n  * Đều là kỹ thuật phân chương bộ nhớ liên tục (mỗi tiến trình nạp trọn vẹn vào một vùng nhớ liên tiếp).\n  * Đều đơn giản, ít xử lý phần cứng phức tạp và đều phát sinh hiện tượng phân mảnh bộ nhớ.\n\n* **Điểm khác nhau & Ưu nhược điểm:**\n\n| Tiêu chí | Phương pháp kề cận (Buddy) | Phân chương cố định | Phân chương động |\n| :--- | :--- | :--- | :--- |\n| **Kích thước khối** | Luôn là lũy thừa $2^k$, chia đôi hoặc gộp từ cặp buddy. | Chia sẵn cố định từ đầu, không tự gộp. | Thay đổi tùy ý đúng bằng kích thước tiến trình yêu cầu. |\n| **Phân mảnh** | ==Phân mảnh trong ít hơn cố định==, nhưng vẫn nhiều hơn phân chương động. | ==Phân mảnh trong lớn==. | Không phân mảnh trong, nhưng ==gây phân mảnh ngoài==. |\n| **Quản lý & Tốc độ** | ==Dễ quản lý/chọn khối hơn phân chương động== (chỉ tra danh sách $2^k$); nhưng **phức tạp và tốn công chia/gộp hơn phân chương cố định**. | Đơn giản nhất, cấp phát rất nhanh. | Linh hoạt nhất nhưng tốn thời gian tìm vùng trống phù hợp và chống phân mảnh. |",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Ý a: Trình bày đúng nguyên tắc khối 2^k, quy trình chia đôi liên tiếp 2^(k-1) < S <= 2^k và gộp 2 khối kề cận",
+            "point_weight": 0.45,
+            "source_chunk_id": "curated",
+            "source_page": 51
+          },
+          {
+            "id": "c2",
+            "key_concept": "Ý b: Nêu đúng các điểm giống nhau (cấp phát liên tục, có phân mảnh) và khác nhau giữa 3 phương pháp",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 52
+          },
+          {
+            "id": "c3",
+            "key_concept": "Ý b: Phân tích đúng ưu/nhược điểm (phân mảnh trong ít hơn cố định nhưng nhiều hơn động; quản lý dễ hơn động nhưng phức tạp hơn cố định)",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 52
+          }
+        ],
+        "point_tier": 4,
+        "question_code": "4.8",
+        "source_origin": "merged",
+        "chapter": "Chương 3: Quản lý Bộ nhớ & Bộ nhớ ảo",
+        "key_takeaways": [
+          "**Phương pháp kề cận (Buddy System):** mọi khối nhớ đều có kích thước lũy thừa của 2 ($2^k$, với $L \\le k \\le H$).",
+          "**Cơ chế tách & gộp:** khi xin kích thước $S$, tìm/chia đôi liên tiếp tới khi thỏa ==$2^{k-1} < S \\le 2^k$==. Khi giải phóng, nếu **2 khối kề cận (buddies)** cùng kích thước đều trống thì ==gộp lại== thành khối $2^{k+1}$.",
+          "**So sánh:** Phân mảnh trong **ít hơn cố định** nhưng nhiều hơn động; quản lý vùng trống **nhanh và dễ hơn phân chương động**, nhưng cơ chế chia/gộp phức tạp hơn phân chương cố định."
+        ],
+        "source_page": 51
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-4-diem.items.json:88806e93e43e:essay:9",
+      "item_type": "essay",
+      "topic_tag": "Cấp phát liên tiếp, Đọc bảng FAT USB & Lập trình FAT C/C++",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 52,
+      "content_json": {
+        "prompt_markdown": "a) Trình bày phương pháp cấp phát không gian cho file sử dụng các khối liên tiếp. Khi nào nên sử dụng phương pháp này cho hệ thống file?\nb) Trình bày các bước cần thiết (trình bày bằng lời, không cần viết mã) để đọc bảng FAT từ thẻ nhớ USB vào bộ nhớ.\nc) Giả sử bảng FAT đã được đọc vào bộ nhớ tại địa chỉ `void *fat`, viết đoạn chương trình trên C/C++ để liệt kê tất cả các cluster trống trong số N cluster đầu tiên. Giả sử một file bắt đầu tại cluster n, viết đoạn chương trình liệt kê các cluster thuộc về file đó.",
+        "model_answer_markdown": "### a) Cấp phát khối liên tiếp & Khi nào nên sử dụng\n\n* **Nguyên tắc:** Mỗi file được cấp các khối nằm liên tiếp nhau trên đĩa; bảng cấp phát chỉ cần lưu **vị trí khối đầu** và **độ dài (số khối)**.\n* **Ưu điểm:** Hỗ trợ cả truy cập trực tiếp và tuần tự, đơn giản, tốc độ cao (giảm di chuyển đầu từ).\n* **Nhược điểm:** Phải biết trước kích thước file, khó tìm vùng trống lớn, gây phân mảnh ngoài.\n* **Khi nào nên sử dụng:**\n  * Khi ==kích thước file đã biết trước== và ==kích thước ổn định== ít thay đổi (VD: lưu dữ liệu trên CD/DVD, ROM, file đa phương tiện ghi 1 lần).\n  * Khi cần tốc độ đọc/ghi rất cao và không gian đĩa ít bị phân mảnh.\n\n---\n\n### b) Các bước đọc bảng FAT từ thẻ nhớ USB vào bộ nhớ\n\n1. **Bước 1 — Khai báo cấu trúc Boot Sector:** Xây dựng kiểu dữ liệu `Boot` khớp với cấu trúc sector khởi động (chứa `bytes_per_sector`, `reserved`, `FAT_size`, `FAT_cnt`, `Root_size`...).\n2. **Bước 2 — Đọc Boot Sector:** Đọc `1` sector tại vị trí logic `0` của ổ USB vào biến `boot` bằng hàm đọc vật lý `absread(drive, 1, 0, &boot)` (với `drive` là chỉ số ổ đĩa USB, VD `4` hoặc `5`).\n3. **Bước 3 — Tính tham số và đọc bảng FAT:**\n   * Cấp phát vùng nhớ `fat` kích thước: ==`boot.FAT_size * boot.bytes_per_sector`== bytes.\n   * Số sector cần đọc: ==`n_sectors = boot.FAT_size`==.\n   * Vị trí sector bắt đầu của bảng FAT: ==`l_sector = boot.reserved`== (ngay sau các sector dự trữ).\n   * Gọi hàm đọc sector: `absread(drive, n_sectors, l_sector, fat)` để nạp toàn bộ bảng FAT vào RAM.\n\n---\n\n### c) Đoạn chương trình C/C++ thao tác trên bảng FAT16 (`void *fat`)\n\n```c\n#include <stdio.h>\n#include <stdint.h>\n\n// 1. Liệt kê tất cả các cluster trống trong N cluster đầu tiên\nvoid listFreeClusters(void *fat, int N) {\n    uint16_t *fat16 = (uint16_t *)fat;\n    printf(\"Cac cluster trong: \");\n    for (int i = 2; i < N; i++) { // Cluster dữ liệu trong FAT16 bắt đầu từ 2 (hoặc duyệt từ 0)\n        if (fat16[i] == 0x0000) {\n            printf(\"%d \", i);\n        }\n    }\n    printf(\"\\n\");\n}\n\n// 2. Liệt kê các cluster thuộc về file bắt đầu tại cluster n\nvoid listFileClusters(void *fat, int n) {\n    uint16_t *fat16 = (uint16_t *)fat;\n    int cur = n;\n    printf(\"Chuoi cluster cua file: \");\n    while (cur >= 2 && cur < 0xFFF8) { // 0xFFF8..0xFFFF đánh dấu kết thúc file (EOF)\n        printf(\"-> %d \", cur);\n        cur = fat16[cur];\n    }\n    printf(\"-> EOF\\n\");\n}\n```",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Ý a: Trình bày đúng cấp phát khối liên tiếp, ưu nhược điểm và các điều kiện sử dụng phù hợp (biết trước kích thước, file ổn định)",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 53
+          },
+          {
+            "id": "c2",
+            "key_concept": "Ý b: Nêu đủ 3 bước đọc Boot Sector và tính đúng kích thước, n_sectors, l_sector = boot.reserved để đọc FAT qua absread",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 53
+          },
+          {
+            "id": "c3",
+            "key_concept": "Ý c: Viết đúng logic C/C++ kiểm tra fat[i] == 0 cho cluster trống và vòng lặp while (cur < 0xFFF8) { cur = fat[cur]; } liệt kê cluster của file",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 53
+          }
+        ],
+        "point_tier": 4,
+        "question_code": "4.9",
+        "source_origin": "pdf",
+        "chapter": "Chương 2: Hệ thống Quản lý File & Thư mục",
+        "key_takeaways": [
+          "**Ý a:** Cấp phát khối liên tiếp lưu `(start, length)`, nên dùng khi ==biết trước kích thước file, kích thước ổn định==, ít phân mảnh và cần **tốc độ đọc/ghi cao**.",
+          "**Ý b (Đọc FAT từ USB):** 1. Xây dựng cấu trúc `Boot` -> 2. Đọc Boot Sector bằng `absread(drive, 1, 0, &boot)` -> 3. Tính kích thước vùng nhớ `fat`, số sector `n_sectors = boot.FAT_size`, vị trí bắt đầu `l_sector = boot.reserved` -> gọi `absread(drive, n_sectors, l_sector, fat)`.",
+          "**Ý c (Code C/C++ FAT16):** cluster trống có `fat[i] == 0`; duyệt chuỗi cluster của file bắt đầu tại `n` dùng vòng lặp `while (cur < 0xFFF8) { printf(...); cur = fat[cur]; }`."
+        ],
+        "source_page": 52
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-4-diem.items.json:88806e93e43e:essay:10",
+      "item_type": "essay",
+      "topic_tag": "Bảng chỉ số FAT, Đọc thư mục gốc FAT16 & Lập trình C/C++",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 54,
+      "content_json": {
+        "prompt_markdown": "a) Trình bày phương pháp sử dụng danh sách kết nối trên bảng chỉ số khi cấp phát không gian cho file.\nb) Trình bày các bước cần thiết (trình bày bằng lời, không cần viết mã) để đọc thư mục gốc từ thẻ nhớ USB vào bộ nhớ trong trường hợp hệ thống file của thẻ nhớ là FAT16.\nc) Giả sử thư mục gốc của hệ thống file FAT16 sử dụng tên file độ dài tối đa 8 ký tự đã được đọc vào bộ nhớ tại địa chỉ `void *root`. Viết đoạn chương trình trên C/C++ thực hiện hai việc: in tên và độ dài các file trong thư mục gốc, tìm một file có tên cho trước trong thư mục gốc và số thứ tự cluster đầu tiên của file đó.",
+        "model_answer_markdown": "### a) Phương pháp Danh sách kết nối trên Bảng chỉ số (FAT)\n\n* **Nguyên tắc:** Toàn bộ con trỏ nối giữa các khối dữ liệu được tách ra khỏi khối và tập trung vào **Bảng chỉ số (`FAT`)** lưu ở đầu đĩa logic ngay sau Boot Sector.\n* Mỗi ô trong bảng FAT tương ứng với 1 khối (cluster) trên đĩa và chứa số hiệu khối kế tiếp của file.\n* Kích thước mỗi ô quy định số khối tối đa quản lý được: **`FAT12`** ($2^{12}$), **`FAT16`** ($2^{16}$), **`FAT32`** ($2^{32}$).\n* Cho phép **truy cập trực tiếp nhanh** khi nạp bảng FAT vào RAM; nhưng tốn bộ nhớ với bảng lớn và nếu bảng FAT hỏng sẽ hỏng toàn đĩa logic.\n\n---\n\n### b) Các bước đọc Thư mục gốc (ROOT) của hệ thống file FAT16 từ USB\n\n1. **Bước 1 — Khai báo cấu trúc:** Xây dựng cấu trúc `Boot` (Boot Sector) và cấu trúc khoản mục `ROOT` (32 bytes/entry).\n2. **Bước 2 — Đọc Boot Sector:** Gọi `absread(drive, 1, 0, &boot)` để đọc sector `0` của ổ USB.\n3. **Bước 3 — Tính tham số và đọc bảng ROOT:**\n   * Cấp phát vùng nhớ `root` có kích thước: ==`boot.Root_size * 32`== bytes (mỗi khoản mục thư mục dài `32` byte).\n   * Số lượng sector của ROOT: ==`n_sectors = (boot.Root_size * 32) / boot.bytes_per_sector`==.\n   * Vị trí sector bắt đầu của ROOT (nằm ngay sau vùng dự trữ và toàn bộ các bản sao bảng FAT): ==`l_sector = boot.reserved + boot.FAT_size * boot.FAT_cnt`==.\n   * Gọi `absread(drive, n_sectors, l_sector, root)` để nạp toàn bộ thư mục gốc vào bộ nhớ.\n\n---\n\n### c) Chương trình C/C++ duyệt thư mục gốc FAT16 (`void *root`)\n\n```c\n#include <stdio.h>\n#include <stdint.h>\n#include <string.h>\n\n#pragma pack(push, 1)\ntypedef struct {\n    unsigned char name[8];       // Tên file tối đa 8 ký tự (đệm khoảng trắng)\n    unsigned char ext[3];        // Phần mở rộng 3 ký tự\n    unsigned char attr;          // Thuộc tính (0x08: Volume Label, 0x10: Subdir)\n    unsigned char reserved[10];  // Dự trữ / thời gian tạo\n    uint16_t time;\n    uint16_t date;\n    uint16_t firstCluster;       // Số thứ tự cluster đầu tiên\n    uint32_t fileSize;           // Độ dài file (byte)\n} Fat16DirEntry;\n#pragma pack(pop)\n\n// 1. In tên và độ dài các file trong thư mục gốc\nvoid printRootFiles(void *root, int rootEntriesCount) {\n    Fat16DirEntry *entries = (Fat16DirEntry *)root;\n    for (int i = 0; i < rootEntriesCount; i++) {\n        unsigned char firstChar = entries[i].name[0];\n        if (firstChar == 0x00) break;        // Hết danh sách khoản mục\n        if (firstChar == 0xE5) continue;     // Khoản mục đã bị xóa\n        if (entries[i].attr & 0x18) continue;// Bỏ qua Volume Label (0x08) & Thư mục con (0x10)\n\n        printf(\"File: %.8s.%.3s | Do dai: %u bytes\\n\",\n               entries[i].name, entries[i].ext, entries[i].fileSize);\n    }\n}\n\n// 2. Tìm file theo tên (tối đa 8 ký tự) và trả về cluster đầu tiên (-1 nếu không thấy)\nint findFirstCluster(void *root, int rootEntriesCount, const char *targetName) {\n    Fat16DirEntry *entries = (Fat16DirEntry *)root;\n    char padded[8];\n    memset(padded, ' ', 8);\n    int len = (int)strlen(targetName);\n    for (int j = 0; j < len && j < 8; j++) padded[j] = targetName[j];\n\n    for (int i = 0; i < rootEntriesCount; i++) {\n        unsigned char firstChar = entries[i].name[0];\n        if (firstChar == 0x00) break;\n        if (firstChar == 0xE5) continue;\n        if (entries[i].attr & 0x18) continue;\n\n        if (memcmp(entries[i].name, padded, 8) == 0) {\n            return (int)entries[i].firstCluster;\n        }\n    }\n    return -1;\n}\n```",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Ý a: Trình bày đúng nguyên tắc bảng chỉ số FAT, FAT12/16/32 và ưu nhược điểm",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 54
+          },
+          {
+            "id": "c2",
+            "key_concept": "Ý b: Nêu đủ 3 bước đọc Boot Sector và tính chính xác vùng nhớ (Root_size * 32), n_sectors và l_sector = reserved + FAT_size * FAT_cnt",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 54
+          },
+          {
+            "id": "c3",
+            "key_concept": "Ý c: Khai báo đúng cấu trúc entry 32 byte của FAT16, lọc 0x00/0xE5/thuộc tính, in tên + độ dài và tìm trả về firstCluster",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 54
+          }
+        ],
+        "point_tier": 4,
+        "question_code": "4.10",
+        "source_origin": "pdf",
+        "chapter": "Chương 2: Hệ thống Quản lý File & Thư mục",
+        "key_takeaways": [
+          "**Ý a (FAT):** Mỗi ô bảng chỉ số ứng 1 cluster trên đĩa; **`FAT12`**, **`FAT16`**, **`FAT32`** quản lý tối đa $2^{12}, 2^{16}, 2^{32}$ cluster.",
+          "**Ý b (Đọc ROOT FAT16):** Cấp phát `boot.Root_size * 32` bytes; `n_sectors = (boot.Root_size * 32) / boot.bytes_per_sector`; vị trí bắt đầu ==`l_sector = boot.reserved + boot.FAT_size * boot.FAT_cnt`==.",
+          "**Ý c (Code C/C++ duyệt ROOT 32 byte/entry):** Kiểm tra byte đầu `name[0] != 0x00` (hết bảng) và `name[0] != 0xE5` (đã xóa) và `(attr & 0x18) == 0` (bỏ nhãn đĩa & thư mục con) -> in `name`, `fileSize` và so sánh tìm `firstCluster`."
+        ],
+        "source_page": 54
+      }
+    }
+  ],
+  "compiled_at": "2026-12-07T04:02:42.177Z",
+  "used_ai": false
+}

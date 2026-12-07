@@ -197,7 +197,7 @@ export function AnkiExportPanel() {
 
       setProgressPct(35);
       setStatusMessage(
-        `Đang đóng gói ${json.data.total_cards} thẻ bằng SQLite WASM trên trình duyệt...`
+        `Đang đóng gói ${json.data.total_cards} thẻ trên trình duyệt...`
       );
 
       const blob = await buildAnkiApkgBlob(
@@ -307,6 +307,7 @@ export function AnkiExportPanel() {
           </p>
           <Link
             href="/subjects"
+            prefetch={false}
             className="mt-5 inline-flex h-10 items-center justify-center rounded-full bg-[var(--brand-primary)] px-5 text-sm font-semibold text-white shadow-[var(--shadow-brand-pill)] transition-[background-color,transform] duration-150 hover:bg-[var(--brand-primary-hover)] active:scale-[0.98]"
           >
             Tạo môn học ngay
@@ -328,9 +329,8 @@ export function AnkiExportPanel() {
           <span>Xuất gói thẻ Anki (.apkg) trên trình duyệt</span>
         </CardTitle>
         <CardDescription>
-          Đóng gói câu hỏi trắc nghiệm, tự luận Checklist và bài tập SQL thành
-          tệp .apkg tương thích Anki Desktop &amp; AnkiDroid (giữ công thức
-          MathJax).
+          Đóng gói câu hỏi trắc nghiệm, tự luận và bài tập SQL thành tệp .apkg
+          tương thích Anki Desktop &amp; AnkiDroid (giữ nguyên công thức toán).
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-5">
@@ -446,7 +446,7 @@ export function AnkiExportPanel() {
                 gồm <strong>{successInfo.totalCards}</strong> thẻ cho bộ bài{" "}
                 <strong>{successInfo.deckName}</strong>.
               </span>
-              <Badge variant="success">MathJax Ready</Badge>
+              <Badge variant="success">Giữ nguyên công thức</Badge>
             </AlertDescription>
           </Alert>
         )}

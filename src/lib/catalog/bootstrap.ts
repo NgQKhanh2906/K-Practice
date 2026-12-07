@@ -51,63 +51,6 @@ function isDuplicateSchemaError(error: unknown): boolean {
   );
 }
 
-async function ensureColumnExists(
-  pool: mysql.Pool,
-  tableName: string,
-  columnName: string,
-  columnDefinitionSql: string
-): Promise<void> {
-  const [rows] = await pool.query<RowDataPacket[]>(
-    `SELECT COUNT(*) AS cnt
-     FROM INFORMATION_SCHEMA.COLUMNS
-     WHERE TABLE_SCHEMA = DATABASE()
-       AND TABLE_NAME = ?
-       AND COLUMN_NAME = ?`,
-    [tableName, columnName]
-  );
-  if (Number(rows[0]?.cnt ?? 0) > 0) return;
-
-  try {
-    await pool.query(
-      `ALTER TABLE \`${tableName}\` ADD COLUMN \`${columnName}\` ${columnDefinitionSql}`
-    );
-  } catch (error) {
-    if (!isDuplicateSchemaError(error)) {
-      throw error;
-    }
-  }
-}
-
-async function ensureIndexExists(
-  pool: mysql.Pool,
-  tableName: string,
-  indexName: string,
-  createSql: string,
-  ignoreErrors = false
-): Promise<void> {
-  const [rows] = await pool.query<RowDataPacket[]>(
-    `SELECT COUNT(*) AS cnt
-     FROM INFORMATION_SCHEMA.STATISTICS
-     WHERE TABLE_SCHEMA = DATABASE()
-       AND TABLE_NAME = ?
-       AND INDEX_NAME = ?`,
-    [tableName, indexName]
-  );
-  if (Number(rows[0]?.cnt ?? 0) > 0) return;
-
-  try {
-    await pool.query(createSql);
-  } catch (error) {
-    if (isDuplicateSchemaError(error)) return;
-    if (ignoreErrors) {
-      const msg = error instanceof Error ? error.message : String(error);
-      console.warn(`[CATALOG_SCHEMA_WARN] Bo qua chi muc ${indexName}: ${msg}`);
-      return;
-    }
-    throw error;
-  }
-}
-
 /**
  * Đảm bảo các cột `is_system`, chỉ mục dùng chung và bảng `user_subject_settings`
  * tồn tại trên cả MySQL 8.0 Local và TiDB Cloud trước khi truy vấn Shared Catalog.
@@ -115,30 +58,66 @@ async function ensureIndexExists(
 export async function ensureSharedCatalogSchema(
   pool: mysql.Pool = appPool
 ): Promise<void> {
-  await ensureColumnExists(
-    pool,
+  const [columnRowsResult, indexRowsResult] = await Promise.all([
+    pool.query<RowDataPacket[]>(
+      `SELECT TABLE_NAME, COLUMN_NAME
+       FROM INFORMATION_SCHEMA.COLUMNS
+       WHERE TABLE_SCHEMA = DATABASE()
+         AND (
+           (TABLE_NAME IN ('subjects', 'documents', 'document_chunks', 'study_items') AND COLUMN_NAME = 'is_system')
+           OR (TABLE_NAME = 'users' AND COLUMN_NAME = 'feynman_gate_enabled')
+         )`
+    ),
+    pool.query<RowDataPacket[]>(
+      `SELECT TABLE_NAME, INDEX_NAME
+       FROM INFORMATION_SCHEMA.STATISTICS
+       WHERE TABLE_SCHEMA = DATABASE()
+         AND (
+           (TABLE_NAME = 'subjects' AND INDEX_NAME IN ('idx_subjects_user_system', 'idx_subjects_system'))
+           OR (TABLE_NAME = 'documents' AND INDEX_NAME = 'idx_docs_system_subject')
+           OR (TABLE_NAME = 'document_chunks' AND INDEX_NAME IN ('idx_chunks_system_subject', 'idx_chunks_content_ft'))
+           OR (TABLE_NAME = 'study_items' AND INDEX_NAME IN ('idx_items_system_subject_type', 'idx_items_system_type_verified_created', 'idx_items_user_type_verified_created'))
+           OR (TABLE_NAME = 'fsrs_cards' AND INDEX_NAME = 'idx_fsrs_user_due_at')
+           OR (TABLE_NAME = 'review_logs' AND INDEX_NAME = 'idx_logs_user_reviewed_at')
+           OR (TABLE_NAME = 'exam_attempts' AND INDEX_NAME IN ('idx_attempts_user_started', 'idx_attempts_user_mode_started'))
+         )`
+    ),
+  ]);
+
+  const existingColumns = new Set(
+    columnRowsResult[0].map(
+      (row) => `${String(row.TABLE_NAME)}:${String(row.COLUMN_NAME)}`
+    )
+  );
+  for (const tableName of [
     "subjects",
-    "is_system",
-    "tinyint(1) NOT NULL DEFAULT 0"
-  );
-  await ensureColumnExists(
-    pool,
     "documents",
-    "is_system",
-    "tinyint(1) NOT NULL DEFAULT 0"
-  );
-  await ensureColumnExists(
-    pool,
     "document_chunks",
-    "is_system",
-    "tinyint(1) NOT NULL DEFAULT 0"
-  );
-  await ensureColumnExists(
-    pool,
     "study_items",
-    "is_system",
-    "tinyint(1) NOT NULL DEFAULT 0"
-  );
+  ] as const) {
+    if (existingColumns.has(`${tableName}:is_system`)) continue;
+    try {
+      await pool.query(
+        `ALTER TABLE \`${tableName}\` ADD COLUMN \`is_system\` tinyint(1) NOT NULL DEFAULT 0`
+      );
+    } catch (error) {
+      if (!isDuplicateSchemaError(error)) {
+        throw error;
+      }
+    }
+  }
+
+  if (!existingColumns.has("users:feynman_gate_enabled")) {
+    try {
+      await pool.query(
+        "ALTER TABLE `users` ADD COLUMN `feynman_gate_enabled` tinyint(1) NOT NULL DEFAULT 0"
+      );
+    } catch (error) {
+      if (!isDuplicateSchemaError(error)) {
+        throw error;
+      }
+    }
+  }
 
   await pool.query(`
     CREATE TABLE IF NOT EXISTS \`user_subject_settings\` (
@@ -161,37 +140,93 @@ export async function ensureSharedCatalogSchema(
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
   `);
 
-  await ensureIndexExists(
-    pool,
-    "subjects",
-    "idx_subjects_user_system",
-    "CREATE INDEX `idx_subjects_user_system` ON `subjects` (`user_id`, `is_system`)"
+  const existingIndexSet = new Set(
+    indexRowsResult[0].map(
+      (row) => `${String(row.TABLE_NAME)}:${String(row.INDEX_NAME)}`
+    )
   );
-  await ensureIndexExists(
-    pool,
-    "documents",
-    "idx_docs_system_subject",
-    "CREATE INDEX `idx_docs_system_subject` ON `documents` (`is_system`, `subject_id`)"
-  );
-  await ensureIndexExists(
-    pool,
-    "document_chunks",
-    "idx_chunks_system_subject",
-    "CREATE INDEX `idx_chunks_system_subject` ON `document_chunks` (`is_system`, `subject_id`)"
-  );
-  await ensureIndexExists(
-    pool,
-    "study_items",
-    "idx_items_system_subject_type",
-    "CREATE INDEX `idx_items_system_subject_type` ON `study_items` (`is_system`, `subject_id`, `item_type`, `is_verified`)"
-  );
-  await ensureIndexExists(
-    pool,
-    "document_chunks",
-    "idx_chunks_content_ft",
-    "ALTER TABLE `document_chunks` ADD FULLTEXT INDEX `idx_chunks_content_ft` (`content`)",
-    true
-  );
+  const indexDefinitions: Array<{
+    table: string;
+    name: string;
+    sql: string;
+    ignoreErrors?: boolean;
+  }> = [
+    {
+      table: "subjects",
+      name: "idx_subjects_user_system",
+      sql: "CREATE INDEX `idx_subjects_user_system` ON `subjects` (`user_id`, `is_system`)",
+    },
+    {
+      table: "subjects",
+      name: "idx_subjects_system",
+      sql: "CREATE INDEX `idx_subjects_system` ON `subjects` (`is_system`)",
+    },
+    {
+      table: "documents",
+      name: "idx_docs_system_subject",
+      sql: "CREATE INDEX `idx_docs_system_subject` ON `documents` (`is_system`, `subject_id`)",
+    },
+    {
+      table: "document_chunks",
+      name: "idx_chunks_system_subject",
+      sql: "CREATE INDEX `idx_chunks_system_subject` ON `document_chunks` (`is_system`, `subject_id`)",
+    },
+    {
+      table: "study_items",
+      name: "idx_items_system_subject_type",
+      sql: "CREATE INDEX `idx_items_system_subject_type` ON `study_items` (`is_system`, `subject_id`, `item_type`, `is_verified`)",
+    },
+    {
+      table: "study_items",
+      name: "idx_items_system_type_verified_created",
+      sql: "CREATE INDEX `idx_items_system_type_verified_created` ON `study_items` (`is_system`, `item_type`, `is_verified`, `created_at`)",
+    },
+    {
+      table: "study_items",
+      name: "idx_items_user_type_verified_created",
+      sql: "CREATE INDEX `idx_items_user_type_verified_created` ON `study_items` (`user_id`, `item_type`, `is_verified`, `created_at`)",
+    },
+    {
+      table: "fsrs_cards",
+      name: "idx_fsrs_user_due_at",
+      sql: "CREATE INDEX `idx_fsrs_user_due_at` ON `fsrs_cards` (`user_id`, `due`)",
+    },
+    {
+      table: "review_logs",
+      name: "idx_logs_user_reviewed_at",
+      sql: "CREATE INDEX `idx_logs_user_reviewed_at` ON `review_logs` (`user_id`, `reviewed_at`)",
+    },
+    {
+      table: "exam_attempts",
+      name: "idx_attempts_user_started",
+      sql: "CREATE INDEX `idx_attempts_user_started` ON `exam_attempts` (`user_id`, `started_at`)",
+    },
+    {
+      table: "exam_attempts",
+      name: "idx_attempts_user_mode_started",
+      sql: "CREATE INDEX `idx_attempts_user_mode_started` ON `exam_attempts` (`user_id`, `mode`, `started_at`)",
+    },
+    {
+      table: "document_chunks",
+      name: "idx_chunks_content_ft",
+      sql: "ALTER TABLE `document_chunks` ADD FULLTEXT INDEX `idx_chunks_content_ft` (`content`)",
+      ignoreErrors: true,
+    },
+  ];
+  for (const idx of indexDefinitions) {
+    if (existingIndexSet.has(`${idx.table}:${idx.name}`)) continue;
+    try {
+      await pool.query(idx.sql);
+    } catch (error) {
+      if (isDuplicateSchemaError(error)) continue;
+      if (idx.ignoreErrors) {
+        const msg = error instanceof Error ? error.message : String(error);
+        console.warn(`[CATALOG_SCHEMA_WARN] Bo qua chi muc ${idx.name}: ${msg}`);
+        continue;
+      }
+      throw error;
+    }
+  }
 }
 
 export async function ensureSystemCatalogOwnerUser(): Promise<void> {
@@ -570,6 +605,12 @@ export async function upsertCompiledCatalogFromDisk(
     }
   }
 
+  (
+    globalThis as {
+      __kpracticeFsrsProvisionedUsers?: Map<string, number>;
+    }
+  ).__kpracticeFsrsProvisionedUsers?.clear();
+
   return {
     subjectsUpserted,
     docsUpserted,
@@ -605,21 +646,22 @@ export async function ensureSharedCatalogReady(): Promise<void> {
         return;
       }
 
-      const existingRows = await appDb
-        .select({ id: subjects.id })
-        .from(subjects)
-        .where(eq(subjects.isSystem, true));
+      const [existingRows, existingDocRows] = await Promise.all([
+        appDb
+          .select({ id: subjects.id })
+          .from(subjects)
+          .where(eq(subjects.isSystem, true)),
+        appDb
+          .select({ id: documents.id, contentHash: documents.contentHash })
+          .from(documents)
+          .where(eq(documents.isSystem, true)),
+      ]);
       const existingIds = new Set(existingRows.map((row) => row.id));
 
       const hasMissingSubject = manifests.some(
         ({ manifest }) =>
           !existingIds.has(deterministicUuid(`subject:${manifest.subject_slug}`))
       );
-
-      const existingDocRows = await appDb
-        .select({ id: documents.id, contentHash: documents.contentHash })
-        .from(documents)
-        .where(eq(documents.isSystem, true));
       const existingDocHashes = new Map(
         existingDocRows.map((row) => [row.id, row.contentHash])
       );

@@ -59,7 +59,7 @@ function getUserInitials(name: string): string {
 
 function resolvePageTitle(pathname: string | null): string {
   if (!pathname) return "K-Practice Studio";
-  if (pathname.startsWith("/cbt")) return "Phòng thi Interleaved CBT";
+  if (pathname.startsWith("/cbt")) return "Phòng thi Trộn chương";
   const matched = SIDEBAR_NAV_ITEMS.find((item) => {
     const prefixes = item.matchPrefixes ?? [item.href];
     return prefixes.some(
@@ -192,6 +192,7 @@ export function AppShell({ user, children }: AppShellProps) {
         >
           <Link
             href="/dashboard"
+            prefetch={false}
             className="flex items-center gap-2.5 rounded-full font-semibold tracking-tight text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]"
           >
             <BrandMark />
@@ -266,13 +267,14 @@ export function AppShell({ user, children }: AppShellProps) {
           aria-label="Menu điều hướng"
         >
           <div
-            className="fixed inset-0 bg-[#0F2938]/35 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#0F2938]/40"
             onClick={() => setMobileOpen(false)}
           />
           <aside className="relative z-10 m-3 flex w-72 max-w-[82vw] flex-col rounded-[30px] border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-[var(--shadow-bento-float)]">
             <div className="flex h-16 items-center justify-between px-4">
               <Link
                 href="/dashboard"
+                prefetch={false}
                 onClick={() => setMobileOpen(false)}
                 className="flex items-center gap-2.5 font-semibold text-[var(--text-primary)]"
               >
@@ -329,10 +331,11 @@ export function AppShell({ user, children }: AppShellProps) {
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-2 z-30 mx-3 mt-3 flex h-14 items-center justify-between gap-2 rounded-full border border-[var(--border-default)] bg-[var(--bg-glass)] px-3 shadow-[var(--shadow-bento-card)] backdrop-blur-md md:top-4 md:mx-0 md:mt-0 md:px-5">
+        <header className="sticky top-2 z-30 mx-3 mt-3 flex h-14 items-center justify-between gap-2 rounded-full border border-[var(--border-default)] bg-[#FFFFFF]/95 px-3 shadow-[var(--shadow-bento-card)] md:top-4 md:mx-0 md:mt-0 md:px-5">
           <div className="flex min-w-0 items-center gap-2.5">
             <Link
               href="/?view=landing"
+              prefetch={false}
               className="flex shrink-0 items-center gap-2 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]"
               aria-label="Về trang Landing K-Practice"
               title="Về trang chủ K-Practice"
@@ -386,10 +389,9 @@ export function AppShell({ user, children }: AppShellProps) {
 
         <main className="mx-auto w-full max-w-7xl flex-1 px-3.5 pt-4 pb-24 md:px-4 md:pt-5 md:pb-8 lg:px-5">
           <div
-            key={pathname ?? "root"}
             className={cn(
-              "animate-route-enter min-w-0 transition-opacity duration-150",
-              isNavigating && "opacity-75"
+              "min-w-0 transition-opacity duration-150",
+              isNavigating && "opacity-80"
             )}
           >
             {children}
@@ -400,7 +402,7 @@ export function AppShell({ user, children }: AppShellProps) {
       {/* Mobile Floating Bottom Pill Dock */}
       <nav
         aria-label="Thanh truy cập nhanh di động"
-        className="fixed inset-x-3 bottom-3 z-40 flex items-center justify-around rounded-full border border-[var(--border-default)] bg-[var(--bg-glass)] px-2 py-1.5 shadow-[var(--shadow-bento-float)] backdrop-blur-md md:hidden"
+        className="fixed inset-x-3 bottom-3 z-40 flex items-center justify-around rounded-full border border-[var(--border-default)] bg-[#FFFFFF]/95 px-2 py-1.5 shadow-[var(--shadow-bento-float)] md:hidden"
       >
         {mobileDockItems.map((item) => {
           const Icon = item.icon;
@@ -411,6 +413,7 @@ export function AppShell({ user, children }: AppShellProps) {
             <Link
               key={item.href}
               href={item.href}
+              prefetch={false}
               className={cn(
                 "flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1.5 text-[11px] font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
                 item.active

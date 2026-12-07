@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { AlertTriangle, CheckCircle2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { InfoTooltip } from "@/components/ui/info-tooltip";
 import { useToast } from "@/components/ui/toast";
 
 export type RecoveryModeValue =
@@ -138,8 +139,12 @@ export function BacklogRecoveryBanner({
               Cảnh báo quá tải lịch học
             </h3>
             <Badge variant="danger" className="font-mono tabular-nums">
-              Overload {overloadRatio.toFixed(2)}x
+              Quá tải {overloadRatio.toFixed(2)}x
             </Badge>
+            <InfoTooltip
+              title="Cách tính quá tải (Overload Ratio)"
+              content="Nếu thời lượng ước tính cho các thẻ đến hạn vượt quỹ học mỗi ngày (tỷ lệ > 1.00x), bạn có thể tăng quỹ phút, nén ngày đệm hoặc chỉ lọc 80% kiến thức trọng tâm."
+            />
           </div>
           <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
             Khối lượng bài tồn đọng đang vượt quá quỹ{" "}

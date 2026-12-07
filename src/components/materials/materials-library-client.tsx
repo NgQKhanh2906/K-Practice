@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -17,7 +18,6 @@ import {
   Shuffle,
 } from "lucide-react";
 import { EmptyState } from "@/components/shared/empty-state";
-import { KatexRenderer } from "@/components/shared/katex-renderer";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -39,6 +39,16 @@ import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
+
+const KatexRenderer = dynamic(
+  () => import("@/components/shared/katex-renderer").then((m) => m.KatexRenderer),
+  {
+    ssr: false,
+    loading: () => <Skeleton className="h-16 w-full rounded-[14px]" />,
+  }
+);
+
+const CHUNKS_PAGE_SIZE = 25;
 
 interface MaterialDocumentDTO {
   id: string;
@@ -91,6 +101,9 @@ export function MaterialsLibraryClient() {
     doc: MaterialDocumentDTO;
   } | null>(null);
   const [chunks, setChunks] = React.useState<DocumentChunkDTO[]>([]);
+  const [chunksPage, setChunksPage] = React.useState(1);
+  const [chunksTotal, setChunksTotal] = React.useState(0);
+  const [chunksTotalPages, setChunksTotalPages] = React.useState(1);
   const [chunksLoading, setChunksLoading] = React.useState(false);
   const [chunksError, setChunksError] = React.useState<string | null>(null);
 
@@ -146,35 +159,52 @@ export function MaterialsLibraryClient() {
     };
   }, [loadMaterialsRequest]);
 
+  const loadDocumentChunksPage = React.useCallback(
+    async (docId: string, targetPage: number) => {
+      setChunks([]);
+      setChunksError(null);
+      setChunksLoading(true);
+      try {
+        const res = await fetch(
+          `/api/documents/${docId}/chunks?page=${targetPage}&limit=${CHUNKS_PAGE_SIZE}`,
+          { cache: "no-store" }
+        );
+        const payload = (await res.json()) as {
+          data?: DocumentChunkDTO[];
+          meta?: { total?: number; total_pages?: number };
+          error?: { message?: string };
+        };
+        if (!res.ok || !Array.isArray(payload.data)) {
+          throw new Error(
+            payload.error?.message || "Không tải được nội dung tài liệu."
+          );
+        }
+        setChunks(payload.data);
+        setChunksPage(targetPage);
+        setChunksTotal(Number(payload.meta?.total ?? payload.data.length));
+        setChunksTotalPages(Math.max(1, Number(payload.meta?.total_pages ?? 1)));
+      } catch (err) {
+        setChunksError(
+          err instanceof Error ? err.message : "Lỗi đọc nội dung tài liệu."
+        );
+      } finally {
+        setChunksLoading(false);
+      }
+    },
+    []
+  );
+
   const openDocumentReader = async (
     subjectName: string,
     doc: MaterialDocumentDTO
   ) => {
     setActiveDoc({ subjectName, doc });
-    setChunks([]);
-    setChunksError(null);
-    setChunksLoading(true);
-    try {
-      const res = await fetch(`/api/documents/${doc.id}/chunks`, {
-        cache: "no-store",
-      });
-      const payload = (await res.json()) as {
-        data?: DocumentChunkDTO[];
-        error?: { message?: string };
-      };
-      if (!res.ok || !Array.isArray(payload.data)) {
-        throw new Error(
-          payload.error?.message || "Không tải được nội dung tài liệu."
-        );
-      }
-      setChunks(payload.data);
-    } catch (err) {
-      setChunksError(
-        err instanceof Error ? err.message : "Lỗi đọc nội dung tài liệu."
-      );
-    } finally {
-      setChunksLoading(false);
-    }
+    setChunksPage(1);
+    setChunksTotal(doc.chunks_count);
+    setChunksTotalPages(
+      Math.max(1, Math.ceil(doc.chunks_count / CHUNKS_PAGE_SIZE))
+    );
+    await loadDocumentChunksPage(doc.id, 1);
   };
 
   const filteredSubjects = React.useMemo(() => {
@@ -491,6 +521,7 @@ export function MaterialsLibraryClient() {
                       <>
                         <Link
                           href={`/quiz?subject_id=${encodeURIComponent(subj.id)}`}
+                          prefetch={false}
                           className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--brand-primary)] px-3.5 text-xs font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[var(--brand-primary-hover)] active:scale-[0.98]"
                         >
                           <FileQuestion className="h-3.5 w-3.5 shrink-0" />
@@ -498,6 +529,7 @@ export function MaterialsLibraryClient() {
                         </Link>
                         <Link
                           href="/cbt"
+                          prefetch={false}
                           className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border-default)] bg-[var(--bg-surface-muted)] px-3.5 text-xs font-medium text-[var(--text-primary)] transition-[background-color,transform] duration-150 hover:bg-[var(--bg-surface)] active:scale-[0.98]"
                         >
                           <Shuffle className="h-3.5 w-3.5 shrink-0" />
@@ -508,6 +540,7 @@ export function MaterialsLibraryClient() {
                     {subj.counts.essay > 0 && (
                       <Link
                         href="/essay"
+                        prefetch={false}
                         className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border-default)] bg-[var(--bg-surface-muted)] px-3.5 text-xs font-medium text-[var(--text-primary)] transition-[background-color,transform] duration-150 hover:bg-[var(--bg-surface)] active:scale-[0.98]"
                       >
                         <FileText className="h-3.5 w-3.5 shrink-0" />
@@ -517,6 +550,7 @@ export function MaterialsLibraryClient() {
                     {subj.counts.sql > 0 && (
                       <Link
                         href="/sql-lab"
+                        prefetch={false}
                         className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border-default)] bg-[var(--bg-surface-muted)] px-3.5 text-xs font-medium text-[var(--text-primary)] transition-[background-color,transform] duration-150 hover:bg-[var(--bg-surface)] active:scale-[0.98]"
                       >
                         <Database className="h-3.5 w-3.5 shrink-0" />
@@ -525,6 +559,7 @@ export function MaterialsLibraryClient() {
                     )}
                     <Link
                       href="/subjects"
+                      prefetch={false}
                       className="ml-auto inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-medium text-[var(--text-secondary)] transition-[background-color,color] duration-150 hover:bg-[var(--bg-surface-muted)] hover:text-[var(--text-primary)]"
                     >
                       <Layers className="h-3.5 w-3.5 shrink-0" />
@@ -552,7 +587,7 @@ export function MaterialsLibraryClient() {
             </DialogTitle>
             <DialogDescription>
               Môn học: {activeDoc?.subjectName} · {activeDoc?.doc.total_pages}{" "}
-              trang · {chunks.length} đoạn tri thức
+              trang · {chunksTotal} đoạn tri thức
             </DialogDescription>
           </DialogHeader>
 
@@ -589,6 +624,38 @@ export function MaterialsLibraryClient() {
               ))
             )}
           </div>
+
+          {activeDoc && chunksTotalPages > 1 && (
+            <div className="flex items-center justify-between gap-2 border-t border-[var(--border-default)] pt-3">
+              <span className="font-mono text-xs text-[var(--text-secondary)] tabular-nums">
+                Trang {chunksPage} / {chunksTotalPages}
+              </span>
+              <div className="flex items-center gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  disabled={chunksLoading || chunksPage <= 1}
+                  onClick={() =>
+                    void loadDocumentChunksPage(activeDoc.doc.id, chunksPage - 1)
+                  }
+                >
+                  Trước
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  disabled={chunksLoading || chunksPage >= chunksTotalPages}
+                  onClick={() =>
+                    void loadDocumentChunksPage(activeDoc.doc.id, chunksPage + 1)
+                  }
+                >
+                  Sau
+                </Button>
+              </div>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
     </div>

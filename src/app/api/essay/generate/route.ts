@@ -239,32 +239,44 @@ export async function POST(request: NextRequest) {
     let rawQuestions: GeneratedEssayQuestion[];
 
     if (keyChain.length > 0) {
-      const systemPrompt = buildEssayGenerationSystemPrompt({
-        subjectName: subject.name,
-        topicQuery: parsed.topic_query,
-        count: parsed.count,
-        chunks: chunks.map((chunk) => ({
-          id: chunk.chunk_id,
-          pageNumber: chunk.page_number,
-          headingPath: chunk.heading_path,
-          content: chunk.content,
-        })),
-      });
+      try {
+        const systemPrompt = buildEssayGenerationSystemPrompt({
+          subjectName: subject.name,
+          topicQuery: parsed.topic_query,
+          count: parsed.count,
+          chunks: chunks.map((chunk) => ({
+            id: chunk.chunk_id,
+            pageNumber: chunk.page_number,
+            headingPath: chunk.heading_path,
+            content: chunk.content,
+          })),
+        });
 
-      const aiResponse = await runWithGeminiRotation(
-        keyChain,
-        async (apiKey) => {
-          const models = getGeminiModels(apiKey);
-          return generateObject({
-            model: models.standard,
-            schema: essayGenerationResponseSchema,
-            system: systemPrompt,
-            prompt: `Hãy sinh đúng ${parsed.count} câu hỏi tự luận tiếng Việt cho chủ đề "${parsed.topic_query}" dựa trên các CHUNK giáo trình ở trên.`,
-          });
-        }
-      );
+        const aiResponse = await runWithGeminiRotation(
+          keyChain,
+          async (apiKey) => {
+            const models = getGeminiModels(apiKey);
+            return generateObject({
+              model: models.standard,
+              schema: essayGenerationResponseSchema,
+              system: systemPrompt,
+              prompt: `Hãy sinh đúng ${parsed.count} câu hỏi tự luận tiếng Việt cho chủ đề "${parsed.topic_query}" dựa trên các CHUNK giáo trình ở trên.`,
+            });
+          }
+        );
 
-      rawQuestions = aiResponse.object.questions;
+        rawQuestions = aiResponse.object.questions;
+      } catch (aiError) {
+        console.warn(
+          "[essay/generate] Gemini unavailable, using deterministic fallback:",
+          aiError instanceof Error ? aiError.message : aiError
+        );
+        rawQuestions = buildDeterministicOfflineQuestions(
+          chunks,
+          parsed.topic_query,
+          parsed.count
+        );
+      }
     } else {
       rawQuestions = buildDeterministicOfflineQuestions(
         chunks,
@@ -329,6 +341,7 @@ export async function POST(request: NextRequest) {
         await tx.insert(studyItems).values({
           id: studyItemId,
           userId,
+          isSystem: false,
           subjectId: subject.id,
           documentId: primaryDocumentId,
           itemType: "essay",

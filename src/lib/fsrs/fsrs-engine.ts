@@ -179,6 +179,17 @@ export function isLeechCard(lapses: number, consecutiveAgain: number): boolean {
 }
 
 /**
+ * Determines whether Feynman Gate answer-locking is active for a card
+ * based on the user's `feynman_gate_enabled` preference.
+ */
+export function isFeynmanLockActive(
+  isLeech: boolean,
+  feynmanGateEnabled: boolean
+): boolean {
+  return feynmanGateEnabled && isLeech;
+}
+
+/**
  * Schedules a single review using ts-fsrs with exam-proximity retention, max interval cap,
  * sleep-window shifting, leech tracking, and immutable review_log payload generation.
  */

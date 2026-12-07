@@ -10,6 +10,7 @@ import {
 import { buildSocraticHintSystemPrompt } from "@/lib/ai/prompts";
 import { socraticHintSchema } from "@/lib/ai/schemas";
 import { requireSession } from "@/lib/auth/session";
+import { ensureSharedCatalogReady } from "@/lib/catalog/bootstrap";
 import { visibleStudyItemsWhere } from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
 import {
@@ -19,7 +20,7 @@ import {
   type SqlContent,
   type SqlTaxonomyTag,
 } from "@/lib/db/schema";
-import { isLeechCard } from "@/lib/fsrs/fsrs-engine";
+import { isFeynmanLockActive, isLeechCard } from "@/lib/fsrs/fsrs-engine";
 
 const hintRequestSchema = z.object({
   study_item_id: z.string().trim().min(1, "Thiếu mã bài tập study_item_id."),
@@ -302,6 +303,7 @@ function containsVerbatimReferenceSql(hintText: string, referenceSql: string): b
 
 export async function POST(request: Request) {
   try {
+    await ensureSharedCatalogReady();
     const session = await requireSession();
     const rawBody: unknown = await request.json();
     const parsed = hintRequestSchema.parse(rawBody);
@@ -319,7 +321,10 @@ export async function POST(request: Request) {
         )
         .limit(1),
       appDb
-        .select({ encryptedGeminiKeys: users.encryptedGeminiKeys })
+        .select({
+          encryptedGeminiKeys: users.encryptedGeminiKeys,
+          feynmanGateEnabled: users.feynmanGateEnabled,
+        })
         .from(users)
         .where(eq(users.id, session.user.id))
         .limit(1),
@@ -401,8 +406,10 @@ export async function POST(request: Request) {
 
     const card = cardRows[0];
     const isLeech = card ? isLeechCard(card.lapses, card.consecutiveAgain) : false;
+    const feynmanGateEnabled = Boolean(userRows[0]?.feynmanGateEnabled);
     const solutionUnlocked = parsed.hint_level >= 3;
-    const feynmanLocked = solutionUnlocked && isLeech;
+    const feynmanLocked =
+      solutionUnlocked && isFeynmanLockActive(isLeech, feynmanGateEnabled);
 
     return ok({
       hint_level: parsed.hint_level,

@@ -1,0 +1,789 @@
+{
+  "relative_path": "ÔN TẬP HỆ ĐIỀU HÀNH.docx",
+  "title": "ÔN TẬP HỆ ĐIỀU HÀNH",
+  "source_type": "docx",
+  "content_hash": "9c189313289e8d451f7529c17d4aa5648ac7c7749a44e47f912fe077021ee3d8",
+  "total_pages": 20,
+  "raw_markdown": "<!-- PAGE:1 -->\n**ÔN TẬP HỆ ĐIỀU HÀNH**\n\n- **CHƯƠNG 1**\n\n**Câu 1: Trình bày giao diện lập trình HĐH?**\n\n\\- Để chương trình sử dụng được các dịch vụ, HĐH cung cấp các lời gọi hệ thống\n\n\\- Lời gọi hệ thống: là các lệnh đặc biệt mà CTUD gọi khi yêu cầu HĐH làm việc gì đó\n\n\\- Lời gọi hệ thống đc thực hiện thông qua các thư viện hàm, gọi là thư viện hệ thống\n\n**Câu 2: Trình bày kỹ thuật xử lý theo mẻ và ưu điểm của kỹ thuật này? Hệ thống xử lý theo mẻ có cần HĐH ko?**\n\n\\* Xử lý theo mẻ:\n\n\\- Chương trình đc chia thành các mẻ: bao gồm các chương trình có yêu cầu giống nhau\n\n\\- Toàn bộ các mẻ đc nạp vào băng từ, tải vào máy và thực hiện lần lượt\n\n\\* chương trình giám sát: tự động nạp chương trình mới vào máy và cho phép nó chạy\n\n\\--> giảm đáng kể thời gian chuyển đổi giữa các chương trình trong 1 mẻ\n\n\\--> đây là dạng đơn giản nhất của HĐH\n\n\\* Hệ thống xử lí theo mẻ không cần HĐH, vì không có HDH thì quá trình nạp chương trình mới sẽ được nạp thủ công thay vì nạp tự động.\n\n**Câu 3: Đa chương trình là gì? lý do sử dụng đa chương trình trong máy tính? yêu cầu đối với phần cứng khi sử dụng đa chương trình?**\n\n\\- Đa chương trình là hệ thống chứa nhiều chương trình trong bộ nhớ\n\n\\- Lý do sử dụng đa chương trình: Hiệu suất CPU sẽ thấp do CPU phải dừng xử lý dữ liệu khi có yêu cầu vào/ra. Đa chương trình sẽ khắc phục bằng cách, khi CPU dừng lại để thực hiện quá trình vào ra, HĐH sẽ chuyển CPU sang thực hiện chương trình khác\n\n\\--> giảm thời gian chạy ko tải của CPU\n\n\\- yêu cầu đối với phần cứng: khả năng vào ra bằng ngắt và cơ chế DMA\n\n**Câu 4: Trình bày về thành phần hệ thống máy tính và vai trò của HĐH trong đó**\n\nThành phần của hệ thống máy tính:\n\n\\- Phần cứng: cung cấp các tài nguyên cần thiết\n\n\\- phần mềm: các chương trình cụ thể\n\n\\- HĐH: đóng vai trò trung gian, làm cho vc sử dụng hệ thống máy tính đc tiện lợi và hiệu quả (quản lý tài nguyên và quản lý vc thực hiện các chương trình)\n\n**Câu 5: Trình bày về HĐH chia sẻ thời gian**\n\n\\- HĐH chia sẻ thời gian có thể coi là đa chương trình cải tiến\n\n\\- CPU thực hiện lần lượt các công việc trong một thời gian ngắn gọi là lượng tử thời gian\n\n\\- Việc thực hiện chuyển đổi giữa các công việc diễn ra với tần suất cao và tốc độ CPU lớn\n\n\\--> người dùng cảm giác như máy tính chỉ thực hiện chương trình của mình\n\n\\--> CPU đc chia sẻ với những người dùng khác nhau tương tác trực tiếp với hệ thống\n\n**Câu 6: Trình bày ngắn gọn về các thành phần cơ bản của HĐH**\n\n\\- Quản lý tiến trình:\n\n\\+ tạo và xóa tiến trình\n\n\\+ tạm treo và khôi phục tiến trình bị treo\n\n\\+ đồng bộ hóa các tiền trình\n\n\\+ giải quyết bế tắc\n\n\\+ tạo cơ chế liên lạc giữa các tiền trình\n\n\\- Quản lý bộ nhớ:\n\n\\+ Quản lý và phân phối bộ nhớ cho các tiến trình\n\n\\+ Tạo bộ nhớ ảo và ánh xạ bộ nhớ ảo vào bộ nhớ thực\n\n\\+ Cung cấp và giải phóng bộ nhớ theo yêu cầu của tiến trình\n\n\\+ Quản lý không gian nhớ đã cung cấp và ko gian còn trống\n\n\\- Quản lý vào ra:\n\n\\+ quản lý thông qua các chương trình điều khiển\n\n<!-- PAGE:2 -->\n\\+ đơn giản hóa và tăng hiệu quả quá trình trao đổi thông tin giữa các tiến trình và thiết bị vào ra\n\n\\- Quản lý tệp và thư mục:\n\n\\+ tạo, xóa tệp và thư mục\n\n\\+ đọc ghi tệp\n\n\\+ ánh xạ tệp và thư mục vào bộ nhớ ngoài\n\n\\- Hỗ trợ mạng và xử lý phân tán: quản lý các thiết bị mạng, hộ trợ các giao thức truyền thông, quản lý truyền thông, cân bằng tải thông qua các thành phần điều khiển, giao tiếp mạng\n\n\\- Giao diện người dùng:\n\n\\+ là hệ thống dịch lệnh\n\n\\+ giúp máy tính hiểu, xử lí các chỉ thị, lệnh của người dùng\n\n\\+ VD: bash của linux, command của window\n\n\\- các chương trình tiện ích và ứng dụng: hệ điều hành thường chứa sẵn các chương trình tiện ích và ứng dụng. Đây là thành phần ko bắt buộc của HĐH\n\n**Câu 7: Trình bày về nhân của HĐH. Thế nào là chế độ nhân và chế độ người dùng?**\n\n\\- Nhân của HĐH:\n\n\\+ nhân là thành phần cốt lõi, thực hiện những chức năng cơ bản nhất, quan trọng nhất của HĐH, thường xuyên đc lưu trữ trong bộ nhớ\n\n\\- Chế độ nhân và chế độ người dùng:\n\nchế độ nhân:\n\n\\+ Nhân chạy trong chế độ đặc quyền - chế độ nhân\n\n\\+ là chế độ mà chương trình thực hiện trong đó có đầy đủ quyền truy cập và điều khiển phần cứng của hệ thống máy tính, VD như thay đổi thanh ghi của CPU, ghi vào bộ nhớ vật lý,...\n\nchế độ người dùng:\n\n\\+ các chương trình bình thường chạy trong chế độ người dùng\n\n\\+ chương trình chạy trong chế độ này bị hạn chế rất nhiều về quyền truy cập và điều khiển phần cứng hệ thống máy tính\n\n\\+ Việc phân biệt chế độ nhân và chế độ người dùng nhằm mục đích ngăn chặn CTUD thực hiện những thao tác ảnh hưởng đến hệ thống.\n\n**Câu 8: Trình bày về cấu trúc nguyên khối, cấu trúc phân lớp và cấu trúc vi nhân, nêu ưu nhược điểm, so sánh ưu nhược điểm 3 cấu trúc này**\n\n\\- Cấu trúc nguyên khối:\n\n\\+ Toàn bộ chương trình và dữ liệu của HĐH có cùng chung 1 ko gian nhớ\n\n\\+ HĐH trở thành tập hợp các thủ tục hay các chương trình con\n\n\\+ Ưu điểm: **nhanh**, ko mất thời gian giữa các ko gian nhớ\n\n\\+ Khuyết điểm: **ko an toàn** \\- khi 1 thành phần của hệ thống gặp lỗi, toàn bộ hệ thống đều\n\nko hoạt động đc, **ko mềm dẻo** - khó sửa lỗi, thêm bất kì thành phần nào vào sẽ ảnh hưởng\n\ntới toàn bộ hệ thống, khi gặp lỗi thì khó phát hiện thành phần nào gặp lỗi\n\n\\- Cấu trúc phân lớp:\n\n\\+ Các hệ thống đc chia thành các lớp xếp chống lên nhau\n\n\\+ Mỗi lớp chỉ có thể liên lạc với lớp kề bên trên và kề bên dưới\n\n\\+ Mỗi lớp chỉ có thể sử dụng dịch vụ do lớp ngay bên dưới cung cấp\n\n\\+ Ưu điểm: dễ sửa lỗi, dễ sử dụng\n\n\\+ Khuyết điểm: tốc độ chậm hơn so với cấu trúc nguyên khối, khó thiết kế\n\n\\- Cấu trúc vi nhân:\n\n\\+ Nhân có kích thước nhỏ, chứa các thành phần quan trọng trọng nhất\n\n\\+ Các chương trình khác đc chia thành các modul riêng: chạy trong chế độ đặc quyền\n\nhoặc chế độ người dùng, nhân chủ yếu đóng vai trò trung gian liên lạc\n\n\\+ Ưu điểm: mềm dẻo, an toàn\n\n\\+ Khuyết điểm: tộc độ chậm hơn so với cấu trúc nguyên khối\n\n\\- So sánh:\n\n<!-- PAGE:3 -->\n|  | Cấu trúc nguyên khối | Cấu trúc phân lớp | Cấu trúc vi nhân |\n| --- | --- | --- | --- |\n| Ưu điểm | Nhanh, không mất thời gian giữa các không gian nhớ | Dễ sửa lỗi, dễ sử dụng | Mềm dẻo, an toàn |\n| Nhược điểm | \\- không an toàn: khi 1 thành phần của hệ thống gặp lỗi, toàn bộ hệ thống sẽ dừng hoạt động  \\- không mềm dẻo: khó sửa lỗi, khi thêm bất kì 1 thành phần nào sẽ ảnh hưởng tới toàn hệ thống, khi gặp lỗi, khó xác đĩnh lỗi nằm ở thành phần nào | Tốc độ chậm hơn so với cấu trúc nguyên khối, khó thiết kế | Tốc độ chậm hơn so với cấu trúc nguyên khối |\n\n**Câu 9: Trình bày khái niệm HĐH. Phân tích rõ 2 chức năng cơ bản của HĐH**\n\n\\- HĐH là hệ thống phần mềm trung gian giữa người dùng và phần cứng máy tính nhằm tạo MT giúp thực hiện chương trình một cách thuận tiện. Ngoài ra, HĐH còn quản lý và đảm bảo việc sử dụng phần cứng máy tính một cách hiệu quả.\n\n\\- Chức năng quản lý tài nguyên:\n\n\\+ Đảm bảo các tài nguyên hệ thống được sử dụng một cách có ích và hiệu quả nhất\n\\+ Các tài nguyên: Bộ xử lý (CPU), bộ nhớ trong, bộ nhớ ngoài, thiết bị vào ra\n\\+ Phân phối tài nguyên cho các ứng dụng hiệu quả:\n\\- Yêu cầu tài nguyên được HĐH tiếp thu và đáp ứng bằng cách cung cấp tài nguyên tương ứng\n\\- HĐH lưu trữ tình trạng tài nguyên\n\\+ Đảm bảo không xâm phạm tài nguyên đã cung cấp cho chương trình khác\n\n\\- Chức năng quản lý việc thực hiện các chương trình:\n\\+ Nhiệm vụ quan trọng nhất của máy tính là thực hiện các chương trình, một chương trình đang trong quá trình chạy gọi là tiến trình\n\\+ HĐH giúp việc thực hiện các chương trình dễ dàng hơn, người dùng không cần phải thực hiện nhiều thao tác\n\\+ Để tạo MT thuận lợi cho chương trình, HĐH tạo ra các máy ảo:\n\\- là máy logic với các tài nguyên ảo\n\\- tài nguyên ảo: mô phỏng tài nguyên thực bằng các phần mềm\n\\- cung cấp các dịch vụ cơ bản như tài nguyên thực\n\\- dễ sử dụng hơn, số lượng tài nguyên ảo có thể lớn hơn tài nguyên thực\n\n**Câu 10: HĐH là gì? Trình bày những dịch vụ điển hình mà HĐH cung cấp. Làm rõ quá trình tải và chạy HĐH khi mới khởi động.**\n\n\\- Dịch vụ HĐH là công việc mà HĐH thực hiện giúp người dùng hoặc CTUD\n\\- Những dịch vụ điển hình mà HĐH cung cấp:\n\\+ Tải và chạy chương trình:\n\\- Để thực hiện, chương trình được tải từ đĩa vào bộ nhớ, sau đó được trao quyền thực hiện các lệnh\n\\- thực hiện xong, cần giải phóng bộ nhớ và tài nguyên\n🡪 do HĐH thực hiện\n\\- HĐH tự tải mình vào bộ nhớ\n\n\\+ Giao diện với người dùng: dưới dạng dòng lệnh hoặc giao diện đồ họa, cho phép giao tiếp người dùng với HĐH\n\\+ thực hiện thao tác vào/ra dữ liệu\n\\+ Làm việc với hệ thống file: tạo, ghi, sửa, xóa, chép file; làm việc với thư mục, quản lý quyền truy cập và sao lưu\n\\+ Phát hiện và xử lý lỗi: phát hiện và xử lí kịp thời những lỗi của phần cứng và phần mềm, đảm bảo hệ thống hoạt động ổn định, an toàn\n\\+ Truyền thông: cung cấp dịch vụ cho phép thiết lập liên lạc và truyền thông\n\\+ Cấp phát tài nguyên\n\\+ Dịch vụ an ninh và bảo mật\n\n<!-- PAGE:4 -->\n**Câu 11:** Trình bày về hệ điều hành đa chương trình. Lấy ví dụ minh họa để phân tích hiệu suất sử dụng CPU của hệ điều hành đa chương trình cao hơn so với hệ điều hành đơn chương trình.\n\nVí dụ minh hoạ vẽ như sau là đc:\n\n![Image](data:image/png...)\n\n- **CHƯƠNG 2**\n\n**Câu 1: Việc định nghĩa và sử dụng khái niệm file mang lại những ưu điểm gì? Khi đặt tên file cần quan tâm tới những quy định gì?**\n\n- File là tập hợp các thông tin liên quan đến nhau được đặt tên và lưu trữ trên bộ nhớ ngoài, file có thể chứa chương trình hoặc dữ liệu, dữ liệu trong file có thể dạng số, dạng kí tự hay dạng nhị phân, có thể có cấu trúc, có thể không. Nói một cách chung nhất, file là tập hợp các bit, byte, các dòng văn bản hay bản ghi.\n- Việc sử dụng khái niệm file là cần thiết và hợp lý. Nhờ khái niệm file, người dùng có thể xác định ý nghĩa, cấu trúc, cách sử dụng thông tin trong file và đặt tên cho tập thông tin này. Người dùng có thể không quan tâm tới việc file được lưu trữ ở đâu hay ra sao.\n- Một số quy định khi đặt tên file: độ dài tối đa, phân biệt chữ hoa chữ thường, sử dụng dấu cách, kí tự cấm.\n\n**Câu 3: HĐH có cần trợ các kiểu cấu trúc file hay không? Tại sao?**\n\n- Nếu HĐH hỗ trợ các kiểu cấu trúc file ta có các nhược điểm:\n\n\\+ Kích thước HĐH tăng lên nhanh chóng\n\n\\+ Tính mềm dẻo của HĐH bị hạn chế (giới hạn kiểu cấu trúc file hỗ trợ)\n\n- Do đó, đa số HDH không hỗ trợ và quản lí kiểu cấu trúc file do nhược điểm. HĐH coi file là tập hợp các byte không có cấu trúc.\n\n**Câu 5: Trình bày cách kiểm soát truy cập file sử dụng mật khẩu và sử dụng danh sách quản lý truy cập**\n\n- Kiểm soát truy cập file sử dụng mật khẩu:\n\n\\+ Người dùng phải nhớ nhiều mật khẩu\n\n\\+ Mỗi khi thao tác với tài nguyên phải gõ lại mk\n\n- Sử dụng danh sách quản lý truy cập ACL:\n\n\\+ Mỗi file được gán một danh sách chứa thông tin định danh người dùng và quyền người đó thực hiện với file\n\n\\+ ACL thường được lưu trữ như thuộc tính của file/thư mục\n\n\\+ Thường được sử dụng cùng với cơ chế đăng nhập\n\n\\+ Các quyền truy cập cơ bản: quyền đọc; quyền ghi, thay đổi; quyền xóa; quyền thay đổi chủ file\n\n**Câu 6: Trình bày các thao tác cơ bản với file. Phân tích rõ một hệ thống file có nhất thiết phải có thao tác mở file hay không?**\n\n- Các thao tác cơ bản với file:\n\n\\+ Tạo file: tạo một file trống chưa có dữ liệu, dành 1 vị trí cho file trong thư mục\n\n\\+ Xóa file: Giải phòng không gian mà dữ liệu trong file chiếm, giải phóng vị trí của file trong t hư mục\n\n\\+ Mở file:\n\n\\- Thực hiện trước khi đọc ghi file\n\\- Các thuộc tính của file được đọc vào bộ nhớ để tăng tốc độ\n\n\\+ Đóng file: Xóa các thông tin của file khỏi bảng trong bộ nhớ\n\n\\+ Đọc file: thông tin ở vị trí hiện thời sẽ được đọc\n\n\\+ Ghi file: ghi vào file tại vị trí được cung cấp\n\n\\+ Định vị: Xác định vị trí hiện thời của file\n\n\\+ Đọc thuộc tính của file: Một số chương trình trong quá trình làm việc đọc thuộc tính của file\n\n\\+ Thay đổi thuộc tính: thay đổi giá trị một số thuộc tính của file\n\n\\+ Cắt bỏ ND của file\n\n\\+ Khóa file\n\n<!-- PAGE:5 -->\n- Hệ thống file không nhất thiết phải có thao tác mở file, vì khi đọc/ghi file nếu file chưa được mở thì HĐH sẽ tự động tìm kiếm file trong thư mục, đọc các thuộc tính của file, và XD vị trí của file.\n\n**Câu 2: Trình bày khái niệm thư mục? Thông tin trong các khoản mục có nhất thiết phải lưu trữ gần nhau không?**\n\n- Không gian trên đĩa được chia thành các phần gọi là các đĩa logic. Để quản lý file, thông tin trong file (các thuộc tính của file) được lưu trữ tập trung trong thư mục. Như vậy thư mục là tập hợp các khoản mục, mỗi khoản mục chứa thông tin về 1 file.\n- Thông tin trong các khoản mục của file không nhất thiết phải lưu trữ gần nhau **,**hệ điều hành chịu trách nhiệm liên kết chúng lại để sử dụng như một thể thống nhất.\n- \\=> lý do cho ý này chưa chắc chắn\n\n**Câu 4: Trình bày CTDL dùng cho tổ chức bên trong của thư mục**\n\n- Danh sách:\n\n\\+ thư mục được tổ chức dưới dạng danh sách các khoản mục\n\n\\+ tìm kiếm bằng cách duyệt tuần tự\n\n\\+ thêm khoản mục mới:\n\\- duyệt toàn bộ thư mục kiểm tra xem có tồn tại khoản mục với tên file như vậy hay không\n\\- thêm khoản mục mới vào cuối danh sách hoặc 1 ô trong bảng\n\n\\+ Tạo file, xóa file\n\n\\+ tốc độ tìm kiếm chậm\n\n\\+ lưu trữ các thư mục trong bộ nhớ\n\n- Cây nhị phân:\n\n\\+ Tăng tốc độ tìm kiếm nhờ CTDL hỗ trợ sắp xếp\n\n\\+ Hệ thống file NTFS của Window NT là VD điển hình cho CTDL này\n\n- Bảng băm:\n\n\\+ Hàm băm tìm kiếm trong thư mục các khoản mục theo tên file\n\n\\+ Tốc độ tìm kiếm nhanh\n\n\\+ Hàm băm phụ thuộc vào kích thước bảng băm và kích thước bảng băm cố định\n\n**Câu 7: Trình bày về cấu trúc thư mục 1 mức và 2 mức**\n\n- Cấu trúc thư mục 1 mức:\n\n\\+ Đơn giản nhất\n\n\\+ Chỉ có 1 thư mục duy nhất chứa tất cả các file\n\n\\+ Khó đặt tên file\n\n\\+ Tìm kiếm file khó\n\n- Cấu trúc thư mục 2 mức:\n\n\\+ Mỗi người dùng được phân cho 1 thư mục riêng\n\n\\+ Mỗi khi người dùng truy cập file, file sẽ được tìm kiếm trong thư mục ứng với tên người dùng\n\n\\+ Các người dùng khác nhau có thể đặt tên file trùng nhau\n\n\\+ Cô lập về người dùng: Những file được nhiều người truy cập sẽ phải chép vào thư mục của từng người 🡪 lãng phí\n\n**Câu 10: Trình bày cấu trúc thư mục dạng cây và dạng đồ thị không có chu trình. Cấu trúc thư mục dạng không chu trình có ưu điểm gì so với dạng cây? Thế nào là đường dẫn tuyệt đối và đường dẫn tương đối?**\n\n- Cấu trúc thu mục dạng cây:\n\n\\+ Thư mục con có thể chứa các thư mục con khác và các file\n\n\\+ Hệ thống thư mục được biểu diễn như 1 cây: cành là thư mục, lá là file\n\n\\+ Phân biệt khoản mục của file và khoản mục của thư mục con: thêm các bit đặc biệt vào các khoản mục:\n\n\\- 1: khoản mục thư mục con\n\n\\- 0: khoản mục file\n\n\\+ Tại mỗi thời điểm, người dùng thao tác với thư mục hiện thời\n\n- Cấu trúc thư mục dạng đồ thị không có chu trình:\n\n\\+ chia sẻ file và thư mục để có thể xuất hiện ở thư mục riêng khác\n\n\\+ mở rộng cấu trúc cây: lá và cành có thể đồng thời thuộc những cành khác nhau\n\n\\+ Triển khai:\n\n\\- Sử dụng liên kết: con trỏ trỏ tới thư mục hoặc file\n\n<!-- PAGE:6 -->\n\\- tạo bản sao của file hoặc thư mục cần chia sẻ và chứa vào thư mục khác 🡪 cần đảm bảo tính đồng bộ và nhất quán\n\n\\+ mềm dẻo nhưng phức tạp\n\n- Cấu trúc thư mục dạng không có chu trình có ưu điểm là mềm dẻo hơn so với dạng cây, nhưng cũng khó quản lý hơn, cụ thể là khi duyệt liên kết; bên cạnh đó khi xóa file cũng cần xóa tất cả những liên kết với file\n- Đường dẫn tuyệt đối: bắt đầu từ thư mục gốc, thông qua các thư mục trung gian, dẫn tới file\n- Đường dẫn tương đối:\n\n\\+ Bắt đầu từ thư mục hiện thời\n\n\\+ Thêm 2 khoản thư mục đặc biệt trong thư mục: “.” – thư mục hiện thời, “..” – thư mục mức trên\n\n**Câu 8: Trình bày phương pháp cấp phát không gian cho file bằng các khối liên tiếp. Ưu nhược điểm của phương pháp này là gì? Khi nào thì cần sử dụng phương pháp này?**\n\n- Phương pháp cấp phát không gian cho file bằng các khối liên tiếp:\n\n\\+ Nguyên tắc: file được cấp phát các khối liên tiếp bằng nhau trên đĩa\n\n\\+ HĐH cung cấp vùng trống có đủ số lượng khối cho file\n\n\\+ Xác định vị trí file bởi vị trí khối đầu tiên và độ dài (số khối) mà file đó chiếm\n\n\\+ HĐH cấp phát trước và biết kích thướng của file\n\n\\+ Bảng cấp phát file chỉ cần 1 khoản mục cho 1 file, chỉ ra khối bắt đầu, và độ dài của file tính = khối\n\n- Ưu điểm:\n\n\\+ Cho phép truy cập trực tiếp và tuần tự\n\n\\+ Đơn giản và có tốc độ cao\n\n- Khuyết điểm:\n\n\\+ Cần biết trước kích thước file\n\n\\+ khó tìm chỗ cho file\n\n\\+ Gây phân mảnh ngoài.\n\n- Sử dụng phương pháp này khi cần tốc độ cao, cần truy cập được cả 2 cách là tuần tự và trực tiếp, khi biết trước kích thước file.\n\n**Câu 11: Trình bày phương pháp cấp phát không gian cho file sử dụng danh sách kết nối, khối chỉ số và danh sách kết nối trên bảng chỉ số và ưu nhược điểm của từng phương pháp.**\n\n- **Phương pháp sử dụng danh sách kết nối**:\n\n\\+ File được phân phối các khối liên kết với nhau thành danh sách kết nối, phần đầu mỗi khối chứa con trỏ tới khối tiếp theo\n\n\\+ Khoản mục trong thư mục chứa con trỏ tới khối đầu tiên trong file\n\n\\+ Khi file cấp phát một khối mới, khối đó được đưa vào cuối danh sách\n\n\\+ HĐH đọc lần lượt từng khối và sử dụng con trỏ để xác định khối tiếp theo\n\n- Ưu điểm:\n\n\\+ Không bị phân mảnh ngoài\n\n\\+ Không yêu cầu biết trước kích thước file khi tạo\n\n\\+ Dễ tìm vị trí cho file, khoản mục đơn giản\n\n- Nhược điểm:\n\n\\+ Không hỗ trợ truy cập trực tiếp\n\n\\+ Tốc độ truy cập không cao\n\n\\+ Giảm độ tin cậy và tính toàn vẹn của hệ thống file\n\n- **Phương pháp sử dụng khối chỉ số ( khối chỉ mục):**\n\n\\+ Mỗi file có 1 khối chỉ mục chính chứa DS các khối dữ liệu của file\n\n\\+ Tất cả con trỏ của các khối thuộc về 1 file đều được tập trung 1 chỗ, trong một khối gọi là khối chỉ mục\n\n\\+ Mảng chứa các thuộc tính của file và vị trí các khối của file trên đĩa\n\n\\+ Ô thứ i của mảng tương ứng với khối thứ i của file\n\n\\+ Khoản mục của file trong thư mục chứa con trỏ tới khối chỉ mục này\n\n- Ưu điểm:\n\n\\+ Cho phép truy cập trực tiếp\n\n\\+ Các khối thuộc 1 file không cần nằm liên tiếp nhau\n\n- Nhược điểm:\n\n\\+ Tốc độ truy cập file chậm\n\n<!-- PAGE:7 -->\n- **Phương pháp danh sách kết nối trên bảng chỉ số:**\n\n\\+ Bảng chỉ số là bảng mà mỗi ô tương ứng với 1 khối trên đĩa\n\n\\+ Con trỏ tới các khối tiếp theo của file được chứa trong ô tương ứng của bảng\n\n\\+ Kích thước mỗi ô phụ thuộc vào số lượng các khối trên đĩa\n\n\\+ Việc sử dụng bảng chỉ số cho phép tiến hành truy cập file trực tiếp\n\n- Ưu diểm:\n\n\\+ Cho phép truy cập trực tiếp\n\n\\- Nhược điểm:\n\n\\+ Số lượng ô trong bảng chỉ số bằng số lượng khối trong file => nhiều ô thì tốn bộ nhớ\n\n\\+ Bảng chỉ số hỏng thì hỏng cả đĩa logic\n\n**Câu 9: Trình bày về các phương pháp quản lý không gian trống trên đĩa**\n\n- Bảng bit:\n\n\\+ Vector bit là mảng 1 chiều\n\n\\+ Mỗi ô có kích thước 1 bit tương ứng với một khối trên đĩa\n\n\\+ Khối được cấp phát có bit tương ứng là 0, khối trống là 1 hoặc ngược lại\n\n\\+ Dễ tìm 1 hoặc nhóm các khối trống liên tiếp\n\n\\+ Với đĩa có kích thước lớn, việc tải vector bit vào bộ nhớ đòi hỏi khá lớn không gian nhớ\n\n- Danh sách kết nối:\n\n\\+ Các khối trống được liên kết với nhau thành 1 danh sách\n\n\\+ Mỗi khối trống chứa 1 con trỏ trỏ tới khối trống tiếp theo\n\n\\+ Địa chỉ khối trống đầu tiên được lưu trữ tại vị trí đặc biệt trong đĩa và được HĐH giữ trong bộ nhớ khi cần làm việc với file\n\n\\+ Đòi hỏi truy cập lần lượt khi cần duyệt danh sách này\n\n\\+ HĐH có thể cấp phát ngay các khối ở đầu danh sách\n\n- Danh sách vùng trống:\n\n\\+ Các khối nằm liền nhau thường được cấp phát và giải phóng đồng thời\n\n\\+ Lưu vị trí khối trống đầu tiên của vùng các khối trống liên tiếp và số lượng các khối trống nằm liền sau đó\n\n\\+ Thông tin trên được lưu vào danh sách riêng\n\n- **Chương 3**\n\n**Câu 1: Thế nào là địa chỉ logic và địa chỉ vật lý?**\n\n- Địa chỉ logic:\n\n\\+ Là địa chỉ được gán cho các lệnh và dữ liệu không phụ thuộc vào vị trí của tiến trình trong bộ nhớ\n\n\\+ CTUD chỉ nhìn thầy và đọc địa chỉ logic\n\n\\+ Là đĩa chỉ tương đối, tức là mỗi phần tử của chương trình được gán một địa chỉ tương đối với một vị trí nào đó\n\n- Địa chỉ vật lý:\n\n\\+ Là địa chỉ chính xác trong bộ nhớ máy tính\n\n\\+ Mạch nhớ sử dụng để truy cập tới chương trình và dữ liệu\n\n**Câu 2: Trình bày kĩ thuật phân chương cố định**\n\n- Bộ nhớ được chia thành các phần khác nhau, mỗi phần là 1 chương, có vị trí cố định có kích thước bằng nhau hoặc khác nhau.\n- Các chương có kích thước bằng nhau:\n\n\\+ đơn giản\n\n\\+ kích thước chương trình > kích thước chương 🡪 không thể cấp phát\n\n\\+ gây phân mảnh trong\n\n- Các chương có kích thước khác nhau: có 2 cách chọn chương,\n\n\\+ Mỗi chương có 1 hàng đợi riêng: tiến trình có kích thước phù hợp với chương nhất sẽ được đưa vào hàng đợi chương đó\n\n\\+ 1 hàng đợi chung cho tất cả các chương: Mỗi khi có chương trống, tiến trình ở gần đầu hàng đợi nhất và có kích thước phù hợp với chương nhất sẽ được tải và thực hiện\n\n- Nhận xét về phân chương cố định:\n\nƯu điểm: Đơn giản, ít xử lí, thời gian tìm kiếm nhanh\n\nKđ:\n\n\\+ Gây phân mảnh trong\n\n\\+ Số lượng chương xác định tại thời điểm tạo hạn chế số lượng tiến trình hoạt động\n\n<!-- PAGE:8 -->\n**Câu 12: Trình bày kĩ thuật phân chương động bộ nhớ. Phân tích ưu nhược điểm của phương pháp này so với phân chương cố định. Khi di chuyển chương sang vị trí khác cần thay đổi thông tin gì trong khối ánh xạ địa chỉ**\n\n- Phân chương động:\n\n\\+ kích thước, số lượng và vị trí của chương không cố định\n\n\\+ khi tiến trình yêu cầu bộ nhớ: HĐH cấp cho tiến trình 1 chương nhớ có kích thước bằng tiến trình yêu cầu\n\n\\+ Khi tiến trình hoàn thành sẽ tạo ra vùng trống trong bộ nhớ. Các vùng trống cạnh nhau có thể gộp thành vùng trống lớn hơn. Các vùng trống cũng có thể liên kết với nhau thành danh sách.\n\n\\+ Các chiến lược cấp chương:\n\\- First fit: Lựa chọn vùng nhớ đầu tiên có thể chứa tiến trình để cấp phát\n\\- Best fit: Lựa chọn vùng nhớ nhỏ nhất có thể chứa tiến trình để cấp phát\n\\- Worst fit: Lựa chọn vùng nhớ lớn nhất có thể chứa tiến trình để cấp phát\n\n- Khi di chuyển chương thì nội dung của thanh ghi cơ sở sẽ thay đổi, chứa địa chỉ vị trí mới\n\n**Câu 3: Trình bày phương pháp kề cận trong kĩ thuật phân chương bộ nhớ và ưu nhược điểm của pp này.**\n\n- Các chương và khối trống có kích thước là 2^k ( L <= k <= H) trong đó:\n\n2^L: kích thước nhỏ nhất của chương\n\n2^H: kích thước mem\n\n- Khi cấp phát, toàn bộ không gian nhớ là 2^H, giả sử cần cấp phát cho vùng nhớ S\n\nNếu 2^(H-1) < S <= 2^H => cấp toàn bộ 2^H cho S\n\nNếu không thoả mãn thì chia thành 2 không gian 2^(H-1)\n\nNếu 2^(H-2) < S <= 2^(H-1) thì cấp toàn bộ 2^(H-1) cho S\n\nNếu không thoả mãn thì tiếp tục chia 2 dần đến lúc nào tìm được vùng thoả mãn 2^(k-1) < S <= 2^k\n\n- Tạo các vùng trống có kích thước 2^k\n- Hai vùng trống cạnh nhau và có kích thước bằng nhau thì được gộp thành 1\n- Khi cấp không gian nhớ thì chọn vùng trống kích thước phù hợp nhất, nếu không thì chọn vùng kích thước lớn hơn và thực hiện chia nhỏ để tìm kiếm vùng trống thoả mãn\n\nƯu và nhược điểm của phương pháp kề cận:\n\nƯu điểm:\n\n• Phân mảnh trong ít hơn so với phân chương cố định\n\n• Dễ dàng quản lý và lựa chọn vùng trống so với phân chương động\n\nNhược điểm:\n\n• Cơ chế phân chia bộ nhớ phức tạp hơn so với phân chương cố định\n\n• Gây phân mảnh trong nhiều hơn so với phân chương động\n\n**Câu 3: Trình bày kĩ thuật ánh xạ địa chỉ khi phân chương bộ nhớ?**\n\n- Khi tiến trình được tải vào bộ nhớ, CPU sẽ dành 2 thanh ghi\n\n\\+ thanh ghi cơ sở: lưu đị chỉ bắt đầu của tiến trình\n\n\\+ thanh ghi giới hạn: lưu độ dài chương\n\n- Địa chỉ logic được so sánh với nội dung thanh ghi giới hạn:\n\n\\+ nếu lớn hơn: truy cập bị lỗi\n\n\\+ nếu nhỏ hơn: được đưa tới bộ cộng với thanh ghi cơ sở để tạo thành địa chỉ vật lí\n\n- Khi tiến trình di chuyển nội dung thì thanh ghi cơ sở thay đổi chứa vị trí địa chỉ mới\n\n**Câu 4: a) Phân tích rõ các điểm giống, khác nhau và ưu nhược điểm của phương pháp kề cận so với phân chương cố định và phân chương động (không trình bày lại hai phương pháp trên).**\n\nGiống nhau:\n\n\\+ Đều là các phương pháp phân chương bộ nhớ;\n\n\\+ Khi tiến trình cần kích thước bộ nhớ là bao nhiêu thì hệ điều hành sẽ cung cấp một khối nhớ liên tục chứa tiến trình đó.\n\n<!-- PAGE:9 -->\n\\+ Các phương pháp này đều là các phương pháp đơn giản và ít xử lý.\n\n\\+ Đều gây ra hiện tượng phân mảnh\n\nKhác nhau:\n\nHệ điều hành không cấp phát một không gian bằng với kích thước của tiến trình yêu cầu như phương pháp phân chương động và cũng không phân chia bộ nhớ trước khi cấp phát như phương pháp phân chương cố đinh.\n\nƯu và nhược điểm của phương pháp kề cận:\n\nƯu điểm:\n\n• Phân mảnh trong ít hơn so với phân chương cố định\n\n• Dễ dàng quản lý và lựa chọn vùng trống so với phân chương động\n\nNhược điểm:\n\n• Cơ chế phân chia bộ nhớ phức tạp hơn so với phân chương cố định\n\n• Gây phân mảnh trong nhiều hơn so với phân chương động\n\n**Câu 4: Trình bày khái niệm phân đoạn bộ nhớ và ưu nhược điểm của phương pháp này.**\n\n- Phân đoạn bộ nhớ là 1 cách tổ chức khác, cho phép chia chương trình thành các đoạn theo cấu trúc logic, tùy theo ý nghĩa của từng đoạn (VD: đoạn chương trình, đoạn dữ liệu, đoạn ngăn xếp)\n- Mỗi đoạn được cấp 1 vùng nhớ, kích thước không bằng nhau\n- Mỗi đoạn tương ứng với không gian địa chỉ riêng, được xác định bởi tên (STT) và độ dài của mình.\n- Đối tượng, phần tử của đoạn có thể được xác định nhờ vị trí tương đối so với đầu đoạn\n- Các vùng nhớ khác nhau thuộc đoạn khác nhau có thể nằm rải rác vị trí khác nhau.\n- Ưu điểm:\n\n\\+ Tránh phân mảnh trong, dễ sắp xếp bộ nhớ\n\n\\+ Dễ dàng chia sẽ đoạn giữa các tiến trình với nhau\n\n\\+ Mỗi đoạn có thể thay đổi kích thước mà không ảnh hưởng tới đoạn khác\n\n- Nhược điểm: gây phân mảnh ngoài\n\n**Câu 5: Trình bày về cơ chế ánh xạ địa chỉ khi sử dụng kĩ thuật phân đoạn bộ nhớ**\n\n- Mỗi tiến trình có một bảng đoạn, mỗi ô trong bảng tương ứng với 1 đoạn chứa:\n\n\\+ địa chỉ cơ sở: địa chỉ bắt đầu của đoạn trong bộ nhớ\n\n\\+ địa chỉ giới hạn: độ dài đoạn, sử dụng để chống truy cập trái phép ra ngoài đoạn\n\n- Địa chỉ logic gồm:\n\n\\+ S: số thứ tự / tên đoạn\n\n\\+ O: độ dịch trong đoạn\n\n- Cơ chế ánh xạ địa chỉ:\n\n\\+ Từ chỉ số đoạn S, vào bảng đoạn, tìm địa chỉ vật lí bắt đầu của đoạn\n\n\\+ So sánh độ dịch O với độ dài đoạn, nếu lớn hơn 🡪 địa chỉ lỗi\n\n\\+ địa chỉ vật lí mong muốn là tổng địa chỉ bắt đầu và địa chỉ lệch\n\n- So sánh với phân trang:\n\n\\+ Phân trang và phân đoạn đều có những ưu điểm: Phân trang thì đơn gian hơn do các trang có kích thước bằng nhau, phân đoạn cho phép tiến tới cấu trúc của tiến trình\n\n\\+ Phân đoạn khắc phục được nhược điểm của phân trang là phân mảnh trong, nhưng cũng có nhược điểm là gây phân mảnh ngoài\n\n**Câu 6: Trình bày về khái niệm phân trang bộ nhớ và ưu nhược điểm của phương pháp này**\n\n<!-- PAGE:10 -->\n- HĐH chia bộ nhớ thành các phần nhỏ có vị trí cố định, kích thước cố định và bằng nhau gọi là các khung\n- Không gian địa chỉ logic của tiến trình được chia thành các khối có kích thước bằng kích thước khung gọi là các trang\n- HĐH cấp phát các khung cho tiến trình để chứa các trang của mình. Các trang thuộc một tiến trình có thể nằm rải rác trong bộ nhớ\n- HĐH quản lí cấp phát khung cho tiến trình bằng bảng trang. Mỗi ô là một trang kèm với số khung cấp phát cho trang đó\n- Mỗi tiến trình có một bảng trang riêng\n- Duy trì danh sách các khung trống trong MEM\n\n**Ưu điểm:** không có phân mảnh ngoài\n\nNhược điểm: có phân mảnh trong\n\n**Trình bày về ánh xạ địa chỉ trong phân trang:**\n\n- Khung có kích thước là luỹ thừa của 2\n- Địa chỉ logic gồm 2 phần:\n\n\\+ Số thứ tự trang (p)\n\n\\+ Độ dịch của địa chỉ so với đầu trang (o)\n\n- Nếu kích thước trang là 2^n. Thì biểu diễn địab chỉ logic dưới dạng bit có độ dài (m+n) bit\n\n\\+ m bit cao: số thứ tự trang\n\n\\+ n bit thấp: độ dịch của địa chỉ so với đầu trang\n\n- Cơ chế ánh xạ từ địa chỉ logic sang địa chỉ vật lý:\n\n\\+ lấy m bit cao => được số thứ tự trang\n\n\\+ dựa vào bảng trang => số thứ tự khung (k)\n\n\\+ địa chỉ vật lí bắt đầu của khung k \\* 2^(n)\n\n\\+ địa chỉ vật lý của byte bằng địa chỉ vật lí bắt đầu của khung cộng với độ dịch\n\n**Câu 9: Trình bày phương pháp kết hợp phân trang với phân đoạn. Vẽ sơ đồ cơ chế ánh xạ địa chỉ**\n\n- Để kết hợp ưu điểm của 2 phương pháp, các hệ thống tính toán hiện đại đã kết hợp cả 2 phương pháp phân trang và phân đoạn. Tiến trình sẽ được chia thành nhiều đoạn, mỗi đoạn lại được chia thành nhiều trang. Như vậy mỗi tiến trình có một bảng chia đoạn, mỗi đoạn lại có 1 bảng chia trang\n- Địa chỉ gồm 3 thành phần (s,p,o):\n\n\\+ s: stt trang, xác định khoản mục của đoạn trong bảng phân đoạn, khoản mục chứa con trỏ tới bảng chia trang tương ứng\n\n\\+ p: stt trang, xác định khung trang tương ứng\n\n\\+ o: độ dịch, cộng với địa chỉ khung để được địa chỉ vật lý\n\n**Câu 6: Trình bày khái niệm bộ nhớ ảo.**\n\nBộ nhớ ảo là kĩ thuật dùng bộ nhớ phụ lưu trữ tiến trình, các phần của tiến trình được chuyển vào ra giữa bộ nhớ chính và bộ nhớ phụ để cho phép thực thi một tiến trình mà không cần nạp toàn bộ vào bộ nhớ vật lí.\n\nBộ nhớ ảo có thể lớn hơn bộ nhớ thực rất nhiều và bao gồm cả không gian trên đĩa\n\n**Câu 6: Trình bày lý do phải đổi trang và các bước tiến hành đổi trang**\n\n- Khi xảy ra tình trạng thiếu trang, HĐH lựa chọn khung trống từ bộ nhớ để đọc trang thiết vào. Nếu bộ nhớ ảo lớn hơn bộ nhớ thực, đến 1 lúc nào đó sẽ không còn khung trống để nạp vào trang mới. Khi đó, ta cần đổi trang\n- Các bước tiến hành đổi trang:\n\nB1: Xác định trang cần nạp trên đĩa\n\nB2: Nếu còn khung trống trên MEM, chuyển sang B4\n\nB3:\n\n\\+ Lựa chọn 1 khung để giải phóng, theo 1 thuật toán nào đó\n\n\\+ Ghi ND bị đổi ra đĩa (nếu cần), cập nhật bảng trang và bảng khung\n\nB4: Đọc trang cần nạp vào khung vừa giải phóng, cập nhật bảng khung và bảng trang\n\nB5: thực hiện tiếp tiến trình từ điểm bị dừng trước khi đổi trang\n\n<!-- PAGE:11 -->\n**Câu 7: Trình bày kỹ thuật đổi trang tối ưu và đổi trang vào trước ra trước.**\n\n- Đổi trang tối ưu:\n\n\\+ Lựa chọn trang có lần sử dụng tiếp theo xa nhất để đổi\n\n\\+ Giảm thiểu tối đa sự kiện thiếu trang và tối ưu theo tiêu chuẩn này\n\n\\+ HĐH không đoán trước được nhu cầu sử dụng trang trong tương lai 🡪 không áp dụng trong thực tế, chỉ sử dụng để so sánh với các kỹ thuật khác\n\n- Đổi trang vào trước ra trước:\n\n\\+ Trang nào được nạp trước thì đổi ra trước\n\n\\+ là phương pháp đơn giản nhất\n\n\\+ lựa chọn trang nằm lâu nhất trong bộ nhớ để đổi\n\n**Trình bày kĩ thuật đổi trang ít sử dụng nhất trong thời gian cuối (LRU)**\n\n\\+ Trang bị đổi là trang mà thời gian từ lần truy cập cuối cùng đến thời điểm hiện tại là lâu nhất\n\n\\+ Theo nguyên tắc cục bộ về thời gian, thì trang đó là trang ít có khả năng xuất hiện lại trong tương lai nhất\n\n\\+ Thực tế đổi trang theo phương pháp LRU cho kết quả tốt gần như phương pháp đổi trang tối ưu (OPT)\n\n**Trình bày kĩ thuật đổi trang bằng Clock( Đồng hồ)**\n\n\\+ Là kĩ thuật cải tiến của FIFO nhằm tránh trường hợp trang được nạp từ lâu rồi nhưng vẫn có khả năng sử dụng\n\n\\+ Mỗi trang được gắn thêm 1 bit sử dụng U:\n\n\\+ Khi đọc/ ghi trang : U = 1\n\n\\+ Ngay thi đọc trang vào MEM U = 1\n\n\\+ Các khung có thể bị đổi được liên kết với nhau thành 1 danh sách vòng\n\n\\+ Khi một trang bị đổi, con trỏ trỏ tới trang tiếp theo\n\n\\+ Khi có nhu cầu đổi trang, HĐH kiểm tra trang đang được trỏ tới:\n\n\\+ Nếu U = 0 : trang được đổi ngay\n\n\\+ Nếu U = 1 : đổi U = 0, con trỏ trỏ tới trang tiếp theo và lặp lại quá trình\n\n\\+ Khi toàn bộ các trang trong bộ nhớ đều có U = 1, thì con trỏ quay đúng 1 vòng, đặt tất cả các trang thành U = 0, trang hiện tại đang bị con trỏ trỏ tới sẽ bị đổi\n\n**Câu 8: Trình bày về tình trạng trì trệ**\n\n- Tình trạng trì trệ là tình trạng đổi trang liên tục do thiếu bộ nhớ\n- Thời gian thực hiện đổi trang lớn hơn thời gian thực hiện tiến trình\n- Xảy ra khi:\n\n\\+ kích thước bộ nhớ bị hạn chế\n\n\\+ tiến trình đòi hỏi truy đồng thời nhiều trang nhớ\n\n\\+ hệ thống có tính đa chương trình cao\n\n- Khi tiến trình rơi vào tình trạng trì trệ, tần suất thiếu trang tăng lên đáng kể 🡪 sử\n\ndụng để phát hiện và giải quyết trì trệ\n\n- Kiểm soát tần suất thiếu trang:\n\n\\+ theo dõi và ghi lại tần suất thiếu trang\n\n\\+ có thể đặt tra giới hạn trên và giới hạn dưới cho tần suất thiếu trang:\n\n\\+ Nếu vượt giới hạn trên:\n\\- Cấp thêm khung mới cho tiến trình\n\\- Nếu không cấp thêm khung mới, tiến trình có thể bị treo hoặc bị kết thúc\n\n\\+ Nếu thấp hơn giới hạn dưới: thu hồi một số khung của tiến trình.\n\n**Câu 10: Trình bày về kỹ thuật sử dụng đệm trang. Sử dụng đệm trang đem lại những ưu điểm gì?**\n\n<!-- PAGE:12 -->\n- HĐH dành ra 1 số trang trống được kết nối với nhau thành danh sách liên kết, được gọi là trang đệm\n- Trang vẫn bị đổi như bình thường, nhưng không bị xóa ngay khỏi bộ nhớ\n- Khung chứa trang được đánh dấu là khung trống, được thêm vào cuối danh sách đệm trang\n- Trang mới được đưa vào khung đứng đầu của danh sách đệm trang\n- Đến một thời điểm thích hợp nào đó, nội dung các trang trong danh sách đệm sẽ được ghi vào đĩa\n- Sử dụng đệm trang có 2 ưu điểm:\n\n\\+ Nếu trang bị đổi có ND cần ghi ra đĩa, HĐH vẫn có thể nạp trang mới vào ngay\n\\- Việc ghi ra đĩa được lui lại 1 thời điểm sau\n\\- thao tác ghi ra đĩa có thể thực hiện đồng thời với nhiều trang\n\n\\+ Trang bị đổi vẫn nằm trong đệm trang thêm 1 thời gian nữa. Nếu có yêu cầu truy\n\ncập trong thời gian này, trang sẽ được lấy ra từ danh sách đệm và sử dụng ngay mà\n\nkhông cần nạp lại từ đĩa => đệm trang đóng vai trò như 1 bộ nhớ cache\n\n**Câu 11: Trình bày kĩ thuật tải trong quá trình thực hiện. Trình bày kỹ thuật liên kết động và thư viện dùng chung. Phân tích rõ ưu điểm mà từng phương pháp đem lại.**\n\n- Kĩ thuật tải trong quá trình thực hiện:\n\n\\+ Hàm chưa được sử dụng thì chưa được gọi\n\n\\+ Chương trình chính được tải vào bộ nhớ và chạy\n\n\\+ Khi có lời gọi hàm:\n\\- Chương trình sẽ kiểm tra xem chương trình đó được tải vào chưa\n\\- Nếu chưa, chương trình sẽ tải và sau đó ánh xạ địa chỉ hàm vào không gian chung của chương trình và thay đổi để ghi lại các ánh xạ đó\n\n\\+ Người lập trình đảm nhiệm tải hàm và kiểm tra, HĐH ung cấp các hàm thư viện cho tải động\n\n\\+ Ưu điểm: tiết kiệm không gian bộ nhớ, giảm thời gian tải chương trình ban đầu\n\n- Kĩ thuật liên kết động và thư viện dùng chung:\n\n\\+ Trong giai đoạn liên kết, không kết nối các hàm thư viện vào chương trình mà chỉ chèn các thông tin của hàm thư viện\n\n\\+ Các module thư viện được liên kết trong quá trình thực hiện:\n\\- không tải các module thư viện vào chương trình mà chỉ tải các stub chứa thông tin của module thư viện\n\\- khi stub được gọi, nó sẽ kiểm tra xem module thư viện có trong bộ nhớ chưa, nếu chưa thì tải phần còn lại và dùng\n\\- lần tiếp theo cần sử dụng, module thư viện sẽ được chạy trực tiếp\n\\- module thư viện chỉ có 1 bản sao duy nhất trong bộ nhớ\n\\- cần HĐH hỗ trợ\n\n\\+ Ưu điểm:\n\\- Tiết kiệm bộ nhớ, cập nhật và sửa lỗi dễ dàng\n\\- khi có sự thay đổi trong thư viện, người lập trình không cần biên dịch và liên kết lại toàn bộ chương trình.\n\n**Câu 13: Trình bày kĩ thuật nạp trang theo nhu cầu dùng cho bộ ảo. Nạp trang hoàn toàn theo nhu cầu khác nạp trang trước như thế nào? Phân tích rõ cùng 1 lệnh có thể xảy ra nhiều sự kiện lỗi trang hay không?**\n\n- Kỹ thuật nạp trang:\n\n\\+ Tiến trình được phân trang và lưu trên các đĩa\n\n\\+ Khi thực hiện, tiến trình được nạp vào bộ nhớ: chỉ nạp những trang cần dùng đến\n\n\\+ Tiến trình gồm các trang trên đĩa và trong bộ nhớ: thêm bit P vào khoản mục của bảng trang để đánh dấu (P = 1 – đã được tải vào trong bộ nhớ)\n\n<!-- PAGE:13 -->\n\\+ Quá trình kiểm tra và nạp trang:\n\\- Tiến trình truy cập tới trang, kiểm tra bit P. P=1 trang đã được nạp vào bộ nhớ, P=0 xảy ra sự kiện thiếu trang\n\\- Ngắt xử lí thiếu trang:\n\n\\+ HĐH tìm 1 khung trống trong bộ nhớ\n\n\\+ Đọc trang bị thiếu vào khung vừa tìm được\n\n\\+ Sửa lại khoản mục tương ứng trong bảng trang: đổi bit P = 1 và số khung đã cấp cho trang\n\n\\+ Khôi phục lại tiến trình và thực hiện tiếp lệnh bị ngắt\n\n- Nạp trang hoàn toàn theo nhu cầu:\n\n\\+ Bắt đầu một tiến trình mới mà không nạp bất kì trang nào vào bộ nhớ\n\n\\+ Khi con trỏ lệnh được HĐH chuyển tới lệnh đầu tiên của tiến trình để thực hiện, sự kiện thiếu trang sẽ diễn ra và trang tương ứng được nạp vào\n\n\\+ Tiến trình sau đó thực hiện bình thường cho tới lần thiếu trang tiếp theo\n\n- Nạp trang trước: các trang chưa cần đến cũng được nạp vào bộ nhớ 🡪 không hiệu quả\n- 1 lệnh có thể xảy ra sự kiện lỗi trang: Khi tiến trình truy cập bộ nhớ để thực hiện lệnh sẽ diễn ra 2 tình huống:\n\n\\+ Nếu trang truy cập đã ở trong bộ nhớ (P=1) truy cập diễn ra bình thường\n\n\\+ Nếu trang truy cập chưa trong bộ nhớ (P=0) xảy ra sự kiện lỗi trang hoặc thiếu trang, hệ thống sẽ sinh ra bộ ngắt và chuyển cho HĐH xử lí.\n\n- **CHƯƠNG 4**\n\n**Câu 1: Trình bày khái niệm tiến trình và chỉ rõ điểm khác nhau giữa tiến trình với chương trình. Nêu tên ít nhất 4 thao tác liên quan tới quản lý tiến trình.**\n\n- Tiến trình là chương trình đang trong quá trình thực hiện\n- Điểm khác nhau giữa tiến trình và chương trình:\n\n| Chương trình | Tiến trình |\n| --- | --- |\n| - Là thực thể tĩnh - Không sở hữu tài nguyên cụ thể | - Là thực thể động - Được cấp phát 1 số tài nguyên để chứa tiến trình và thực hiện lệnh |\n\n- 4 thao tác liên quan tới quản lý tiến trình:\n\n\\+ Tạo mới tiến trình\n\n\\+ Kết thúc tiến trình\n\n\\+ Điều độ tiến trình\n\n\\+ Đồng bộ tiến trình\n\n\\+ Chuyển đổi giữa các tiến trình\n\n**Câu 2: Trình bày về thao tác tạo mới tiến trình. Tiến trình có thể bị kết thúc trong những trường hợp nào?**\n\n- Thao tác tạo mới tiến trình:\n\n\\+ Gán số định danh cho tiến trình tạo mưới và tạo ô trong bảng tiến trình\n\n\\+ Cung cấp vùng nhớ cho tiến trình và PCB\n\n\\+ Khởi tạo PCB\n\n\\+ Kết nối PCB của tiến trình với các danh sách quản lý\n\n- Trường hợp kết thúc tiến trình:\n\n\\+ Do tiến trình cha kết thúc\n\n\\+ Do gặp lỗi\n\n\\+ Do yêu cầu bộ nhớ lớn hơn số lượng mà hệ thống có thể cung cấp\n\n\\+ Có thời gian thực hiện lâu hơn thời gian giới hạn\n\n\\+ Do quản trị hệ thống hoặc HĐH kết thúc.\n\n**Câu 14: Trình bày về thao tác và quá trình chuyển đổi giữa các tiến trình**\n\n\\*Chuyển đổi giữa các tiến trình:\n\n- Thông tin của tiến trình hiện thời được gọi là ngữ cảnh\n- Việc chuyển giữa tiến trình gọi là chuyển ngữ cảnh\n- Xảy ra khi:\n\n\\+ Có ngắt: ngắt đồng hồ, ngắt vào/ra\n\n\\+ tiến trình gọi lời gọi hệ thống\n\n- Trước khi chuyển sang tiến trình mới, ngữ cảnh được lưu vào PCB\n- Khi được cấp phát CPU để thực hiện trở lại, ngữ cảnh được khôi phục từ PCB vào các thanh ghi và bảng tương ứng\n\n\\*Thông tin được lưu vào PCB khi chuyển đổi giữa các tiến trình\n\n<!-- PAGE:14 -->\n- TH đơn giản: Hệ thống chuyển sang thực hiện vào/ra sau đó quay lại thực hiện tiếp tiến trình:\n\n\\+ Ngữ cảnh gồm thông tin bị thay đổi bởi hàm xử lí ngắt\n\n\\+ ND thanh ghi, trạng thái CPU\n\n- TH phức tạp: Hệ thống chuyển sang thực hiện tiến trình khác:\n\n\\+ Thay đổi trạng thái tiến trình\n\n\\+ Cập nhật thông tin thống kê trong PCB\n\n\\+ Chuyển PCB của tiến trình vào danh sách ứng với trạng thái mới\n\n\\+ Cập nhật PCB của tiến trình mới được chọn\n\n\\+ Cập nhật nội dung thanh ghi và trạng thái CPU\n\n**Câu 3: Trình bày khái niệm luồng (thread) thực hiện. Thế nào là luồng mức người dùng và mức nhân?**\n\n- Một đơn vị thực hiện lệnh của tiến trình, tức là một chuỗi lệnh được cấp phát CPU để thực hiện độc lập, được gọi là một luồng thực hiện\n- Luống mức người dùng: luồng được tạo ra và quản lý không có sự hỗ trợ của HĐH\n- Luồng mức nhân: luồng được tạo ra và quản lý bởi HĐH\n\n**Câu 5: Các thông tin được lưu trong khối quản lý tiến trình PCB**\n\nCác thông tin được lưu trong PCB:\n\n- Số định danh của tiến trình (PID)\n- Trạng thái tiến trình\n- Nội dung một số thanh ghi:\n\n\\+ Thanh ghi con trỏ lệnh: trỏ tới lệnh tiếp theo\n\n\\+ Thanh ghi con trỏ ngăn xếp\n\n\\+ Các thanh ghi điều kiện và trạng thái\n\n\\+ Các thành ghi đa năng\n\n- Thông tin về bộ nhớ của tiến trình\n- Thông tin thống kê phục vụ quản lí\n- Thông tin phục vụ điều độ tiến trình\n- Danh sách các tài nguyên khác\n\n**Câu 6: Khái niệm điều độ tiến trình?**\n\nĐiều độ tiến trình là việc quyết định tiến trình nào được sử dụng tài nguyên phần cứng nào, trong thời gian bao lâu.\n\n**Câu 6: Trình bày các tiêu chí đánh giá thuật toán điều độ tiến trình**\n\n- Lượng tiến trình được thực hiện xong: Số lượng tiến trình thực hiện xong trong 1 đơn vị thời gian\n- Hiệu suất sử dụng CPU: Cố gắng để CPU càng ít phải nghỉ càng tốt\n- Thời gian vòng đời trung bình của tiến trình: Từ lúc có yêu cầu tạo tiến trình đến khi kết thúc\n- Thời gian chờ đợi: Tổng thời gian tiến trình nằm trong trạng thái sẵn sàng và chờ cấp CPU\n- Thời gian đáp ứng\n- Tính dự đoán được: Vòng đời, thời gian chờ đợi, thời gian đáp ứng phải ổn định, không phụ thuộc vào tải của hệ thống.\n- Tính công bằng: Các tiến trình cùng độ ưu tiên phải được đối xử như nhau\n\n**Câu 7: Trình bày về điều độ đến trước phục vụ trước (FCFS). Cho VD minh họa**\n\n- Tiến trình có quyền sử dụng CPU theo trình tự xuất hiện\n- Tiến trình có quyền sở hữu CPU cho đến khi kết thúc hoặc chờ đợi vào ra\n- Tiến trình mới được xếp vào cuối hàng đợi\n- Đơn giản, đảm bảo tính công bằng\n- Thời gian chờ đợi TB lớn 🡪 ảnh hưởng tới hiệu suất chung của toàn hệ thống.\n- Là điều độ không phân phối lại: Tiến trình được cấp CPU thì sẽ sử dụng CPU đến khi tiến trình kết thúc hoặc dừng lại để thực hiện vào ra.\n- VD\n\n![Image](data:image/png...)\n\nThời gian chờ đợi của P1, P2 và P3: 0, 24, 27\n\nThời gian chờ đợi trung bình: (P1+P2+P3)/3 = 17\n\n**Câu 4: Trình bày về điều độ tiến trình quay vòng. Cho VD minh họa về tính thời gian chờ đợi TB theo điều độ này**\n\n<!-- PAGE:15 -->\n- Sửa đổi FCFS dùng cho các hệ chia sẻ thời gian\n- Là điều độ có phân phối lại do sử dụng cơ chế ngắt đồng hồ\n- Hệ thống xác định các khoảng thời gian nhỏ gọi là lượng tử thời gian t\n- Khi CPU được giải phóng, HĐH đặt thời gian của đồng hồ bằng độ dài lượng tử, lấy tiến trình ở đầu hàng đợi và cấp CPU cho nó.\n- Tiến trình kết thúc trước khi hết thời gian t: trả quyền điều khiển cho HDH\n- Hết lượng tử thời gian t mà tiến trình chưa kết thúc:\n\n\\+ Đồng hồ sinh ngắt\n\n\\+ Chuyển quyền điều khiển về cho hàm xử lí ngắt của HĐH\n\n\\+ Tiến trình hiện tại bị dừng lại và chuyển về cuối hàng đợi\n\n\\+ HĐH lấy tiến trình ở đầu hàng đợi và tiếp tục cấp CPU cho nó\n\n- Có tốc độ trung bình nhanh hơn FCFS, nhưng nhìn chung tốc độ trung bình vẫn thấp\n\nVD:\n\n![Image](data:image/png...)\n\nThời gian chờ đợi của P1, P2, P3 là: 6, 6, 4\n\nThời gian chờ đợi TB: (6+6+4)/3 = 5.33\n\n**Câu 8:**\n\na) **Trình bày thuật toán điều độ ưu tiên tiến trình ngắn nhất và thời gian còn lại**\n\n**ngắn nhấ**t và minh hoạ\n\n\\* **Ưu tiên tiến trình ngắn nhất:**\n\n\\- Chọn trong hàng đợi tiến trình có chu kì sử dụng CPU tiếp theo ngắn nhất để cấp CPU\n\n\\- Nếu có nhiều tiến trình có chu kì CPU bằng nhau, chọn tiến trình đứng trước\n\n\\- Thời gian chờ trung bình nhỏ hơn nhiều so với FCFS\n\n\\- Không phân phối lại\n\n\\- Minh hoạ\n\n![Image](data:image/png...)\n\n\\* **Thời gian còn lại ngắn nhất**\n\n\\- Là thuật toán điều độ có phân phối lại\n\n\\- Khi một tiến trình mới xuất hiện, HĐH so sánh thời gian còn lại của tiến trình mới và thời gian còn lại của tiến trình đang chạy. Nếu tiến trình mới xuất hiện có thời gian còn lại ngắn hơn, thì HĐH thu hồi CPU của tiến trình đang chạy và cấp CPU cho tiến trình mới xuất hiện\n\n\\- Thời gian chờ đợi trung bình nhỏ\n\n\\- HĐH phải dự đoán độ dài chu kì CPU của tiến trình\n\n\\- Việc chuyển đổi tiến trình ít hơn so với điều độ quay vòng\n\n\\- Minh hoạ:\n\n![Image](data:image/png...)\n\n**c) Trình bày thuật toán điều độ có mức ưu tiên**\n\n\\- Mỗi tiến trình có một mức ưu tiên\n\n\\- Tiến trình có mức ưu tiên cao hơn sẽ được cấp CPU trước\n\n\\- Các tiến trình có mức ưu tiên bằng nhau được điều độ theo FCFS\n\n\\- Mức ưu tiên được xác định theo nhiều tiêu chí khác nhau\n\n\\- Minh hoạ: Tự lấy 1 ví dụ dễ dễ nào đó 😊)\n\n**Câu 8: Trình bày khái niệm luồng (thread) và mô hình đa luống. Vấn đề sở hữu tài nguyên của tiến trình và luồng. Phân tích ưu điểm của mô hình đa luồng**\n\n- Luồng: Mỗi đơn vị thực hiện lệnh của tiến trình, tức là một chuỗi lệnh được cấp phát CPU để thực hiện độc lập gọi là một luồng thực hiện\n- Mô hình đa luồng:\n\n\\+ Mỗi luồng cần có khả năng quản lý con trỏ lệnh, nội dung thanh ghi\n\n\\+ Luồng cũng có trạng thái riêng lưu trong khối quản lý luồng\n\n\\+ Luồng cũng cần có ngăn xếp\n\n\\+ Tất cả các luồng trong một tiến trình cùng chia sẻ 1 không gian nhớ với các tài nguyên\n\n\\+ Các luông cùng không gian địa chỉ có thể truy cập đến dữ liệu của tiến trình\n\n- Vấn đề sở hữu tài nguyên của tiến trình và luồng:\n\n\\+ Tiến trình vẫn là 1 đơn vị để HĐH cấp phát tài nguyên\n\n<!-- PAGE:16 -->\n\\+ Mỗi tiến trình sở hữu chung 1 số tài nguyên: không gian nhớ của tiến trình và một số tài nguyên khác: các file mở, thiết bị và cổng vào ra,…\n\n- Ưu điểm của mô hình đa luồng:\n\n\\+ Tăng hiệu năng và tiết kiệm thời gian: thời gian tạo mới, kết thúc và chuyển đổi ngữ cảnh giữa các luồng giảm đáng kể\n\n\\+ Dễ chia sẻ thông tin và tài nguyên: do toàn bộ tiến trình có chung không gian nhớ với các tài nguyên khác nên các luồng có thể trao đổi thông tin với nhau 1 cách dễ dàng thông qua biến toàn cục\n\n\\+ Tăng tính đáp ứng: Khi 1 tiến trình bị phong tỏa, các tiến trình khác vẫn xử lý yêu cầu người dùng bình thường\n\n\\+ Tận dụng kiến trúc nhiều CPU: Mỗi luồng được cấp 1 CPU riêng để thực hiện, như vậy tăng tốc độ của tiến trình\n\n\\+ Thuận lợi cho việc tổ chức chương trình: một số chương trình có thể tổ chức dễ dàng dưới dạng nhiều luồng thực hiện các công việc song song với nhau\n\n**Câu 9: Phân tích các vấn đề cần quan tâm trong sử dụng và quản lý tiến tình đồng thời đối với 3 dạng tiến trình: tiến trình độc lập có cạnh tranh tài nguyên, tiến trình hợp tác nhờ chia sẻ tài nguyên và tiến trình hợp tác nhờ trao đổi thông điệp**\n\n- Tiến trình độc lập có cạnh tranh tài nguyên:\n\n\\+ Đảm bảo loại trừ tương hỗ:\n\\- Loại trừ tương hỗ là đảm bảo tiến trình này đang truy cập tài nguyên thì tiến trình khác không truy cập vào.\n\\- Tài nguyên đó gọi là tài nguyên nguy hiểm, đoạn chương trình yêu cầu sử dụng tài nguyên đó là đoạn nguy hiểm\n\\- Một thời điểm chỉ được có 1 tiến trình đang trong đoạn nguy hiểm của mình\n\n\\+ Tình trạng bế tắc: là tình trạng 2 hay nhiều tiến trình không hoạt động do phải chờ đợi nhau\n\n\\+ Tình trạng đói: tình trạng thời gian chờ đợi quá lâu mà không đến lượt sử dụng tài nguyên\n\n- Tiến trình hợp tác nhờ chia sẻ tài nguyên:\n\n\\+ Có thể chia sẻ thông tin nhờ chia sẻ vùng nhớ dùng chung\n\n\\+ Đòi hỏi đảm bảo loại trừ tương hỗ\n\n\\+ Xuất hiện tình trạng bế tắc và đói\n\n\\+ Yều cầu đảm bảo tính nhất quán dữ liệu\n\n\\+ Điều kiện chạy đua: tình huống mà một luồng/tiến trình đọc ghi dữ liệu dùng chung mà kết quả phụ thuộc vào thứ tự thao tác đọc/ghi\n\n- Đặt thao tác truy cập và cập nhật dữ liệu vào đoạn nguy hiểm\n- Sử dụng loại trừ tương hỗ để ngăn chặn thao tác này bị chen ngang\n- Tiến trình hợp tác nhờ trao đổi thông điệp:\n\n\\+ Có thể trao đổi thông tin trực tiếp với nhau bằng cách gửi thông điệp\n\n\\+ Cơ chế liên lạc được hỗ trợ bởi thư viện của ngôn ngữ lập trình hoặc HĐH\n\n\\+ không có yêu cầu loại trừ tương hỗ\n\n\\+ Có thể xuất hiện tình trạng bế tắc và đói.\n\n**Câu 10: Trình bày về 5 trạng thái của tiến trình**\n\n- 5 trạng thái của tiến trình:\n\n\\+ Khởi tạo mới: tiến trình đang được khởi tạo\n\n\\+ sẵn sàng: tiến trình đang chờ được cấp phát CPU để thực hiện lệnh\n\n\\+ Chạy: lệnh của tiến trình đang được CPU chạy\n\n\\+ Chờ đợi: tiến trình chờ 1 sự kiện nào đó diễn ra\n\n\\+ Kết thúc: tiến trình thực hiện xong công việc nhưng chưa bị xóa khỏi bộ nhớ\n\n**![Image](data:image/png...)**\n\n- Ý nghĩa chuyển đổi trạng thái:\n\n<!-- PAGE:17 -->\n\\+ mới khởi tạo 🡪 sẵn sàng: tiến trình đã được khởi tạo xong và chuyển sang trạng thái sẵn sàng, chờ được nạp CPU để thực hiện lệnh\n\n\\+ Sẵn sàng 🡪 chạy: tiến trình được cấp phát CPU và chuyển sang trạng thái chạy\n\n\\+ Chạy 🡪 sẵn sàng: do điều độ hoặc do ngắt, tiến trình được chuyển sang trạng thái sẵn sàng, chờ được cấp phát CPU để thực hiện tiếp\n\n\\+ Chạy 🡪 chờ đợi: Tiến trình chỉ có thể được thực hiện khi 1 sự kiện nào đó xảy ra\n\n\\+ Chờ đợi 🡪 sẵn sàng: sự kiện chờ đợi được diễn ra, tiến trình chuyển sang trạng thái sẵn sàng và chờ được cấp phát CPU để thực hiện\n\n\\+ Chạy 🡪 kết thúc: Tiến trình được chạy xong và chuyển sang trạng thái kết thúc\n\n**Câu 11: Điều độ tiến trình là gì? Điều độ luồng khác điều độ tiến tình không? Trình bày về điều độ có phân phối lại và không phân phối lại?**\n\n- Khái niệm:\n\n\\+ Điều độ hay lập lịch là quyệt định xem tiến trình nào được sử dụng tài nguyên phần cứng khi nào, trong thời gian bao lâu\n\n\\+ Tập trung vào vấn đề điều độ CPU 🡪 quyết định thứ tự, thời gian sử dụng CPU\n\n- Điều độ luồng và điều độ tiến trình:\n\n\\+ hệ thống trước kia: tiến trình là đơn vị thực hiện chính 🡪 điều độ làm việc với tiến trình\n\n\\+ hệ thống hỗ trợ luồng: luồng mức nhân là đơn vị HĐH cấp cho CPU mà không phải tiến trình 🡪 thuật ngữ điều độ tiến trình sử dụng phổ biến tương đương điều độ luồng\n\n- **Điều độ có phân phối lại và không phân phối lại:**\n\n\\+ Điều độ có phân phối lại: HĐH sử dụng cơ chế ngắt để thu hồi CPU từ tiến trình đang trong trạng thái chạy\n\n\\+ Điều độ không phân phối lại:\n\\- Tiến trình đang trong trạng thái chạy sẽ được sử dụng CPU cho đến khi xảy ra 1 trong những tình huồng sau:\n\n\\+ Tiến trình kết thúc\n\n\\+ Tiến trình chuyển sang trạng thái chờ khi thực hiện vào/ra\n\\- Điều độ hợp tác: chỉ thực hiện khi tiến trình hợp tác và nhường CPU. Nếu tiến trình không hợp tác, dùng CPU vô hạn 🡪 tiến trình khác sẽ không được cấp CPU\n\n**Câu 12: trình bày 1 giải pháp giúp không xảy ra bế tắc khi sử dụng cờ hiệu cho bài toán triết gia ăn cơm**\n\n- Đặt 2 thao tác lấy đũa của mỗi triết gia vào đoạn nguy hiểm nhằm đảm bảo mỗi triết gia đều được lấy 2 chiếc đũa 1 lúc\n- Thực hiện quy ước bất đối xứng: người ngồi vị trí chẵn lấy đũa trái trước phải sau, người ngồi vị trí lẻ lấy đũa phải trước trái sau\n- Tại mỗi thời điểm chỉ có tối đa 4 người ngồi vào bàn\n\n**Câu 13: Trình bày về dòng mức nhân và dòng mức người dùng. Nêu ưu nhược điểm**\n\n**\\***Dòng mức nhân:\n\n- Do HĐH tạo ra và quản lý\n- HĐH cung cấp giao diện lập trình: gồm các lời gọi hệ thống giúp trình ứng dụng có thể yêu cầu nhằm tạo/xóa luồng, thay đổi các tham số liên quan đến quản lý luồng\n- Ưu điểm: tăng tính đáp ứng và khả năng thực hiện đồng thời của các luồng trong một tiến trình\n- Nhược điểm: việc tạo và chuyển đổi luồng thực hiện trong mức nhân 🡪 tốc độ chậm\n\n\\*Dòng mức người dùng:\n\n- Do trình ứng dụng tự tạo ra và quản lý\n- HĐH coi tiến trình là một đơn vị duy nhất, có 1 trạng thái duy nhất\n- Việc phân phối CPU được thực hiện trên cả tiến trình\n- Ưu điểm:\n\n<!-- PAGE:18 -->\n\\+ Việc chuyển đổi luồng giữa các tiến trình không cần chuyển sang mức nhân 🡪 tiết kiệm thời gian\n\n\\+ Trình ứng dụng có thể điều độ theo đặc điểm riêng của mình, không phụ thuộc vào cách điều độ của HĐH\n\n\\+ Có thể sử dụng trên cả những HĐH không hỗ trợ đa luồng\n\n- Nhược điểm:\n\n\\+ Khi một luồng gọi lời gọi hệ thống và bị phong tỏa, toàn bộ tiến trình sẽ dừng lại 🡪 không tận dụng được ưu điểm về tính đáp ứng của mô hình đa luồng\n\n\\+ không cho phép tận dụng kiến trúc nhiều CPU\n\n**Câu 15: Trình bày về giải pháp sử dụng lệnh máy Test\\_and\\_set cho vấn đề loại trừ tương hỗ và đoạn nguy hiểm. Nêu ưu nhược điểm**\n\n\\*Trình bày giải pháp Test\\_and\\_set:\n\n| **bool** **test\\_and\\_set**(**bool** &val) {  **bool** tmp = val;  val = true;  **return** tmp;  }  **bool** lock;  **const** **int** n;  **void** **P**(**int** i) {  **for**(;;) {  **while**(test\\_and\\_set(lock)) {  <đoạn nguy hiểm>  lock = false;  <phần tiến trình còn lại>  }  }  }  **void** **main**() {  lock = false;  // thực hiện đồng thời n tiến trình  startProcess(P(**0**));  startProcess(P(**1**));  ...  startProcess(P(n));  } |\n| --- |\n\n\\*Ưu điểm:\n\n- Việc sử dụng tương đối đơn giản và trực quan\n- Có thể sử dụng để đồng bộ nhiều tiến trình\n- Có thể sử dụng trong trường hợp đa xử lý với nhiều CPU nhưng có bộ nhớ chung\n\n\\*Nhược điểm:\n\n- Chờ đợi tích cực\n- Có thể gây đói tài nguyên\n\n**Câu 16: Trình bày giải thuật Peterson cho vấn đề loại trừ tương hỗ và đoạn nguy hiểm. Nêu ưu nhược điểm.**\n\n\\*Trình bày giải thuật Peterson:\n\n| **bool** flag\\[**2**\\];  **int** turn;  **void** **P0**() {  **for**(;;) {  flag\\[**0**\\] = true;  turn = **1**;  **while**(flag\\[**1**\\] == true && turn == **1**);  <đoạn nguy hiểm>  flag\\[**0**\\] = false;  <phần còn lại của tiến trình>  }  }  **void** **P1**() {  **for**(;;) {  flag\\[**1**\\] = true;  turn = **0**;  **while**(flag\\[**0**\\] == true && turn == **0**);  <đoạn nguy hiểm>  flag\\[**1**\\] = true;  <phần còn lại của tiến trình>  }  }  **void** **main**() {  flag\\[**0**\\] = flag\\[**1**\\] = turn = **0**;  startProcess(P0());  startProcess(P1());  } |\n| --- |\n\n\\*Ưu điểm:\n\n- Điều kiện loại trừ tương hỗ\n- Điều kiện tiến triển:\n- P0 sẽ được P1 ngăn chặn vào đoạn nguy hiểm nếu flag\\[1\\] = 1 và turn=1 luôn đúng\n- Có 2 khả năng P1 ở ngoài đoạn nguy hiểm:\n- P1 chưa sẵn sàng vào đoạn nguy hiểm, flag\\[1\\] = false, lúc này P0 vào ngay đoạn nguy hiểm\n- P1 đã đặt flag\\[1\\] = true và đang ở trong vòng lặp while 🡪 turn = 0 hoặc = 1:\n  - turn = 0: P0 được đưa vào đoạn nguy hiểm ngay\n  - turn = 1: P1 được đưa vào đoạn nguy hiểm, đặt flag\\[1\\] = false, trở lại khả năng 1\n- Chờ đợi có giới hạn\n\n\\*Khuyết điểm:\n\n- Sử dụng trên thực tế tương đối phức tạp\n- Đòi hỏi tiến trình yêu cầu vào đoạn nguy hiểm đang ở trạng thái chờ đợi tích cực\n- Tiến trình vẫn phải sử dụng CPU để kiểm tra xem có thể vào đoạn nguy hiểm không\n- Gây lãng phí CPU\n\n<!-- PAGE:19 -->\n**Câu 17: Trình bày giải pháp sử dụng Monitor cho vấn đề loại trừ tương hỗ và đoạn nguy hiểm. Nêu ưu nhược điểm. Sử dụng Monitor cho bài toán Người sản xuất, người tiêu dùng với bộ đệm hạn chế.**\n\n\\*Trình bày giải pháp sử dụng Monitor:\n\n- Monitor được định nghĩa dưới dạng một kiểu dữ liệu trừu tượng của ngôn ngữ bậc cao\n- Gồm một dữ liệu riêng, hàm khởi tạo, một số phương thức hoặc hàm truy cập dữ liệu\n- Tiến trình/ dòng chỉ có thể truy cập monitor thông qua hàm khởi tạo monitor\n- Mỗi thời điểm chỉ có 1 tiến trình truy cập monitor, các tiến trình khác gọi monitor sẽ bị phong toả, xếp vào hàng đợi của monitor để chờ monitor giải phóng\n- Đặt tài nguyên nguy hiểm vào trong monitor => loại trừ tương hỗ\n- Sử dụng các biến điều kiện csignal() và cwait(). Trong đó:\n  - x.cwait(): tiến trình ở trong monitor và bị phong toả, chờ điều kiện x xảy ra, tiến trình được xếp vào hàng đợi của biến x\n  - x.csignal(): báo hiệu điều kiện x đã xảy ra, nếu có tiến trình nào đang bị phong toả khi gọi x.cwait() thì sẽ được giải phóng\n\n\\*Ưu điểm:\n\n- Loại trừ tương hỗ\n- Điều kiện tiến triển\n- Chờ đợi có giới hạn\n\n\\*Bài toán người sản xuất, người tiêu dùng sử dụng Monitor\n\n| Monitor BoundedBuffer {  Product Buffer\\[N\\];  **int** count;  condition notFull, notEmpty;  BoundedBuffer() {  count = **0**;  }  **void** append(Product x) {  **if**(count == N) {  notFull.cwait();  }  <thêm sản phẩm x vào bộ đệm>  count++;  notEmpty.csignal();  }  **void** take(Product x) {  **if**(count == **0**) {  notEmpty.cwait();  }  <lấy sản phẩm x ra khỏi bộ đệm>  count--;  notFull.csignal();  }  }  **void** Producer() {  **for**(;;) {  <sản xuất sản phẩm x>  BoundedBuffer.append(x);  }  }  **void** Consumer() {  **for**(;;) {  BoundedBuffer.take(x);  <tiêu dùng sản phẩm x>  }  }  **void** main() {  // thực hiện song song Producer() và Consumer()  } |\n| --- |\n\n**Câu 18: Trình bày giải pháp sử dụng Cờ hiệu cho vấn đề loại trừ tương hỗ và đoạn nguy hiểm. Nêu ưu nhược điểm. Sử dụng Cờ hiệu cho bài toán Người sản xuất, người tiêu dùng với bộ đệm hạn chế. Sử dụng Cờ hiệu cho bài toán Triết gia ăn cơm.**\n\n\\*Trình bày giải pháp Cờ hiệu:\n\n| **struct** **Semaphore** {  **int** value;  Process \\*queue;  }  **void** wait(Semaphore &s) {  s.value--;  **if**(s.value < **0**) {  <cho tiến trình gọi wait(s) vào s.queue>  block();  }  }  **void** signal(Semaphore &s) {  s.value++;  **if**(s.value <= **0**) {  <lấy **1** tiến trình P từ s.queue>  wakeup(P);  }  }  Semaphore s = **1**;  **const** **int** n;  **void** **P**(**int** i) {  **for**(;;) {  wait(s);  <đoạn nguy hiểm>  signal(s);  <phần còn lại của tiến trình>  }  }  **void** **main**() {  // thực hiện đồng thời n tiến trình  startProcess(P(**0**));  startProcess(P(**1**));  ...  startProcess(P(n));  } |\n| --- |\n\n\\*Ưu điểm:\n\nKhông chờ đợi tích cực\n\nLoại trừ tương hỗ\n\nĐiều kiện tiến triển\n\nChờ đợi có giới hạn\n\n\\*Bài toán người sản xuất, người tiêu dùng sử dụng Cờ hiệu\n\n<!-- PAGE:20 -->\n| **struct** **Semaphore** {  **int** value;  Process \\*queue;  }  **void** wait(Semaphore &s) {  s.value--;  **if**(s.value < **0**) {  <cho tiến trình gọi wait(s) vào s.queue>  block();  }  }  **void** signal(Semaphore &s) {  s.value++;  **if**(s.value <= **0**) {  <lấy **1** tiến trình P từ s.queue>  wakeup(P);  }  }  Semaphore lock = **1**;  Semaphore full = n;  Semaphore empty = **0**;  **const** **int** n;  **void** **Producer**() {  **for**(;;) {  <sản xuất sản phẩm x>  wait(lock);  wait(full);  <thêm sản phẩm x vào bộ đệm>  signal(lock);  signal(empty);  }  }  **void** **Consumer**() {  **for**(;;) {  wait(lock);  wait(empty);  <lấy **1** sản phẩm x từ bộ đệm>  signal(lock);  signal(full);  <tiêu dùng sản phẩm x>  }  }  **void** **main**() {  // thực hiện đồng thời Producer() và Consumer()  } |\n| --- |\n\n\\*Bài toán triết gia ăn cơm sử dụng Cờ hiệu\n\n| **struct** **Semaphore** {  **int** value;  Process \\*queue;  }  **void** wait(Semaphore &s) {  s.value--;  **if**(s.value < **0**) {  <cho tiến trình gọi wait(s) vào s.queue>  block();  }  }  **void** signal(Semaphore &s) {  s.value++;  **if**(s.value <= **0**) {  <lấy **1** tiến trình P từ s.queue>  wakeup(P);  }  }  Semaphore chopsticks\\[**5**\\] = {**1**, **1**, **1**, **1**, **1**};  **void** **Philosopher**(**int** i) {  **for**(;;) {  wait(chopticks\\[i\\]);  wait(chopticks\\[(i + **1**) % **5**\\]);  <ăn cơm>  signal(chopticks\\[i\\]);  signal(chopticks\\[(i + **1**) % **5**\\]);  <suy nghĩ>  }  }  **void** **main**() {  startProcess(**Philosopher**(1));  startProcess(**Philosopher**(2));  startProcess(**Philosopher**(3));  startProcess(**Philosopher**(4));  startProcess(**Philosopher**(5));  } |\n| --- |\n\n\\*Ngăn ngừa bế tắc cho bài toán Triết gia ăn cơm\n\n| **struct** **Semaphore** {  **int** value;  Process \\*queue;  }  **void** wait(Semaphore &s) {  s.value--;  **if**(s.value < **0**) {  <cho tiến trình gọi wait(s) vào s.queue>  block();  }  }  **void** signal(Semaphore &s) {  s.value++;  **if**(s.value <= **0**) {  <lấy **1** tiến trình P từ s.queue>  wakeup(P);  }  }  Semaphore chopsticks\\[**5**\\] = {**1**, **1**, **1**, **1**, **1**};  Semaphore table = 4;  **void** **Philosopher**(**int** i) {  **for**(;;) {  wait(table);  wait(chopticks\\[i\\]);  wait(chopticks\\[(i + **1**) % **5**\\]);  <ăn cơm>  signal(chopticks\\[i\\]);  signal(chopticks\\[(i + **1**) % **5**\\]);  signal(table);  <suy nghĩ>  }  }  **void** **main**() {  startProcess(**Philosopher**(1));  startProcess(**Philosopher**(2));  startProcess(**Philosopher**(3));  startProcess(**Philosopher**(4));  startProcess(**Philosopher**(5));  } |\n| --- |",
+  "chunks": [
+    {
+      "chunk_index": 0,
+      "page_number": 1,
+      "heading_path": null,
+      "content": "**ÔN TẬP HỆ ĐIỀU HÀNH**\n\n- **CHƯƠNG 1**\n\n**Câu 1: Trình bày giao diện lập trình HĐH?**\n\n\\- Để chương trình sử dụng được các dịch vụ, HĐH cung cấp các lời gọi hệ thống\n\n\\- Lời gọi hệ thống: là các lệnh đặc biệt mà CTUD gọi khi yêu cầu HĐH làm việc gì đó\n\n\\- Lời gọi hệ thống đc thực hiện thông qua các thư viện hàm, gọi là thư viện hệ thống\n\n**Câu 2: Trình bày kỹ thuật xử lý theo mẻ và ưu điểm của kỹ thuật này? Hệ thống xử lý theo mẻ có cần HĐH ko?**\n\n\\* Xử lý theo mẻ:\n\n\\- Chương trình đc chia thành các mẻ: bao gồm các chương trình có yêu cầu giống nhau\n\n\\- Toàn bộ các mẻ đc nạp vào băng từ, tải vào máy và thực hiện lần lượt\n\n\\* chương trình giám sát: tự động nạp chương trình mới vào máy và cho phép nó chạy\n\n\\--> giảm đáng kể thời gian chuyển đổi giữa các chương trình trong 1 mẻ",
+      "token_count": 197,
+      "embedding": null
+    },
+    {
+      "chunk_index": 1,
+      "page_number": 1,
+      "heading_path": null,
+      "content": "máy và cho phép nó chạy\n\n\\--> giảm đáng kể thời gian chuyển đổi giữa các chương trình trong 1 mẻ\n\n\\--> đây là dạng đơn giản nhất của HĐH\n\n\\* Hệ thống xử lí theo mẻ không cần HĐH, vì không có HDH thì quá trình nạp chương trình mới sẽ được nạp thủ công thay vì nạp tự động.\n\n**Câu 3: Đa chương trình là gì? lý do sử dụng đa chương trình trong máy tính? yêu cầu đối với phần cứng khi sử dụng đa chương trình?**\n\n\\- Đa chương trình là hệ thống chứa nhiều chương trình trong bộ nhớ\n\n\\- Lý do sử dụng đa chương trình: Hiệu suất CPU sẽ thấp do CPU phải dừng xử lý dữ liệu khi có yêu cầu vào/ra. Đa chương trình sẽ khắc phục bằng cách, khi CPU dừng lại để thực hiện quá trình vào ra, HĐH sẽ chuyển CPU sang thực hiện chương trình khác\n\n\\--> giảm thời gian chạy ko tải của CPU",
+      "token_count": 192,
+      "embedding": null
+    },
+    {
+      "chunk_index": 2,
+      "page_number": 1,
+      "heading_path": null,
+      "content": "vào ra, HĐH sẽ chuyển CPU sang thực hiện chương trình khác\n\n\\--> giảm thời gian chạy ko tải của CPU\n\n\\- yêu cầu đối với phần cứng: khả năng vào ra bằng ngắt và cơ chế DMA\n\n**Câu 4: Trình bày về thành phần hệ thống máy tính và vai trò của HĐH trong đó**\n\nThành phần của hệ thống máy tính:\n\n\\- Phần cứng: cung cấp các tài nguyên cần thiết\n\n\\- phần mềm: các chương trình cụ thể\n\n\\- HĐH: đóng vai trò trung gian, làm cho vc sử dụng hệ thống máy tính đc tiện lợi và hiệu quả (quản lý tài nguyên và quản lý vc thực hiện các chương trình)\n\n**Câu 5: Trình bày về HĐH chia sẻ thời gian**\n\n\\- HĐH chia sẻ thời gian có thể coi là đa chương trình cải tiến\n\n\\- CPU thực hiện lần lượt các công việc trong một thời gian ngắn gọi là lượng tử thời gian",
+      "token_count": 184,
+      "embedding": null
+    },
+    {
+      "chunk_index": 3,
+      "page_number": 1,
+      "heading_path": null,
+      "content": "tiến\n\n\\- CPU thực hiện lần lượt các công việc trong một thời gian ngắn gọi là lượng tử thời gian\n\n\\- Việc thực hiện chuyển đổi giữa các công việc diễn ra với tần suất cao và tốc độ CPU lớn\n\n\\--> người dùng cảm giác như máy tính chỉ thực hiện chương trình của mình\n\n\\--> CPU đc chia sẻ với những người dùng khác nhau tương tác trực tiếp với hệ thống\n\n**Câu 6: Trình bày ngắn gọn về các thành phần cơ bản của HĐH**\n\n\\- Quản lý tiến trình:\n\n\\+ tạo và xóa tiến trình\n\n\\+ tạm treo và khôi phục tiến trình bị treo\n\n\\+ đồng bộ hóa các tiền trình\n\n\\+ giải quyết bế tắc\n\n\\+ tạo cơ chế liên lạc giữa các tiền trình\n\n\\- Quản lý bộ nhớ:\n\n\\+ Quản lý và phân phối bộ nhớ cho các tiến trình\n\n\\+ Tạo bộ nhớ ảo và ánh xạ bộ nhớ ảo vào bộ nhớ thực\n\n\\+ Cung cấp và giải phóng bộ nhớ theo yêu cầu của tiến trình",
+      "token_count": 198,
+      "embedding": null
+    },
+    {
+      "chunk_index": 4,
+      "page_number": 1,
+      "heading_path": null,
+      "content": "và ánh xạ bộ nhớ ảo vào bộ nhớ thực\n\n\\+ Cung cấp và giải phóng bộ nhớ theo yêu cầu của tiến trình\n\n\\+ Quản lý không gian nhớ đã cung cấp và ko gian còn trống\n\n\\- Quản lý vào ra:\n\n\\+ quản lý thông qua các chương trình điều khiển",
+      "token_count": 57,
+      "embedding": null
+    },
+    {
+      "chunk_index": 5,
+      "page_number": 2,
+      "heading_path": null,
+      "content": "\\+ đơn giản hóa và tăng hiệu quả quá trình trao đổi thông tin giữa các tiến trình và thiết bị vào ra\n\n\\- Quản lý tệp và thư mục:\n\n\\+ tạo, xóa tệp và thư mục\n\n\\+ đọc ghi tệp\n\n\\+ ánh xạ tệp và thư mục vào bộ nhớ ngoài\n\n\\- Hỗ trợ mạng và xử lý phân tán: quản lý các thiết bị mạng, hộ trợ các giao thức truyền thông, quản lý truyền thông, cân bằng tải thông qua các thành phần điều khiển, giao tiếp mạng\n\n\\- Giao diện người dùng:\n\n\\+ là hệ thống dịch lệnh\n\n\\+ giúp máy tính hiểu, xử lí các chỉ thị, lệnh của người dùng\n\n\\+ VD: bash của linux, command của window\n\n\\- các chương trình tiện ích và ứng dụng: hệ điều hành thường chứa sẵn các chương trình tiện ích và ứng dụng. Đây là thành phần ko bắt buộc của HĐH\n\n**Câu 7: Trình bày về nhân của HĐH. Thế nào là chế độ nhân và chế độ người dùng?**",
+      "token_count": 198,
+      "embedding": null
+    },
+    {
+      "chunk_index": 6,
+      "page_number": 2,
+      "heading_path": null,
+      "content": "buộc của HĐH\n\n**Câu 7: Trình bày về nhân của HĐH. Thế nào là chế độ nhân và chế độ người dùng?**\n\n\\- Nhân của HĐH:\n\n\\+ nhân là thành phần cốt lõi, thực hiện những chức năng cơ bản nhất, quan trọng nhất của HĐH, thường xuyên đc lưu trữ trong bộ nhớ\n\n\\- Chế độ nhân và chế độ người dùng:\n\nchế độ nhân:\n\n\\+ Nhân chạy trong chế độ đặc quyền - chế độ nhân\n\n\\+ là chế độ mà chương trình thực hiện trong đó có đầy đủ quyền truy cập và điều khiển phần cứng của hệ thống máy tính, VD như thay đổi thanh ghi của CPU, ghi vào bộ nhớ vật lý,...\n\nchế độ người dùng:\n\n\\+ các chương trình bình thường chạy trong chế độ người dùng\n\n\\+ chương trình chạy trong chế độ này bị hạn chế rất nhiều về quyền truy cập và điều khiển phần cứng hệ thống máy tính",
+      "token_count": 184,
+      "embedding": null
+    },
+    {
+      "chunk_index": 7,
+      "page_number": 2,
+      "heading_path": null,
+      "content": "trong chế độ này bị hạn chế rất nhiều về quyền truy cập và điều khiển phần cứng hệ thống máy tính\n\n\\+ Việc phân biệt chế độ nhân và chế độ người dùng nhằm mục đích ngăn chặn CTUD thực hiện những thao tác ảnh hưởng đến hệ thống.\n\n**Câu 8: Trình bày về cấu trúc nguyên khối, cấu trúc phân lớp và cấu trúc vi nhân, nêu ưu nhược điểm, so sánh ưu nhược điểm 3 cấu trúc này**\n\n\\- Cấu trúc nguyên khối:\n\n\\+ Toàn bộ chương trình và dữ liệu của HĐH có cùng chung 1 ko gian nhớ\n\n\\+ HĐH trở thành tập hợp các thủ tục hay các chương trình con\n\n\\+ Ưu điểm: **nhanh**, ko mất thời gian giữa các ko gian nhớ\n\n\\+ Khuyết điểm: **ko an toàn** \\- khi 1 thành phần của hệ thống gặp lỗi, toàn bộ hệ thống đều\n\nko hoạt động đc, **ko mềm dẻo** - khó sửa lỗi, thêm bất kì thành phần nào vào sẽ ảnh hưởng",
+      "token_count": 195,
+      "embedding": null
+    },
+    {
+      "chunk_index": 8,
+      "page_number": 2,
+      "heading_path": null,
+      "content": "đều\n\nko hoạt động đc, **ko mềm dẻo** - khó sửa lỗi, thêm bất kì thành phần nào vào sẽ ảnh hưởng\n\ntới toàn bộ hệ thống, khi gặp lỗi thì khó phát hiện thành phần nào gặp lỗi\n\n\\- Cấu trúc phân lớp:\n\n\\+ Các hệ thống đc chia thành các lớp xếp chống lên nhau\n\n\\+ Mỗi lớp chỉ có thể liên lạc với lớp kề bên trên và kề bên dưới\n\n\\+ Mỗi lớp chỉ có thể sử dụng dịch vụ do lớp ngay bên dưới cung cấp\n\n\\+ Ưu điểm: dễ sửa lỗi, dễ sử dụng\n\n\\+ Khuyết điểm: tốc độ chậm hơn so với cấu trúc nguyên khối, khó thiết kế\n\n\\- Cấu trúc vi nhân:\n\n\\+ Nhân có kích thước nhỏ, chứa các thành phần quan trọng trọng nhất\n\n\\+ Các chương trình khác đc chia thành các modul riêng: chạy trong chế độ đặc quyền\n\nhoặc chế độ người dùng, nhân chủ yếu đóng vai trò trung gian liên lạc\n\n\\+ Ưu điểm: mềm dẻo, an toàn",
+      "token_count": 195,
+      "embedding": null
+    },
+    {
+      "chunk_index": 9,
+      "page_number": 2,
+      "heading_path": null,
+      "content": "chế độ người dùng, nhân chủ yếu đóng vai trò trung gian liên lạc\n\n\\+ Ưu điểm: mềm dẻo, an toàn\n\n\\+ Khuyết điểm: tộc độ chậm hơn so với cấu trúc nguyên khối\n\n\\- So sánh:",
+      "token_count": 42,
+      "embedding": null
+    },
+    {
+      "chunk_index": 10,
+      "page_number": 3,
+      "heading_path": null,
+      "content": "|  | Cấu trúc nguyên khối | Cấu trúc phân lớp | Cấu trúc vi nhân |\n| --- | --- | --- | --- |\n| Ưu điểm | Nhanh, không mất thời gian giữa các không gian nhớ | Dễ sửa lỗi, dễ sử dụng | Mềm dẻo, an toàn |\n| Nhược điểm | \\- không an toàn: khi 1 thành phần của hệ thống gặp lỗi, toàn bộ hệ thống sẽ dừng hoạt động  \\- không mềm dẻo: khó sửa lỗi, khi thêm bất kì 1 thành phần nào sẽ ảnh hưởng tới toàn hệ thống, khi gặp lỗi, khó xác đĩnh lỗi nằm ở thành phần nào | Tốc độ chậm hơn so với cấu trúc nguyên khối, khó thiết kế | Tốc độ chậm hơn so với cấu trúc nguyên khối |\n\n**Câu 9: Trình bày khái niệm HĐH. Phân tích rõ 2 chức năng cơ bản của HĐH**",
+      "token_count": 161,
+      "embedding": null
+    },
+    {
+      "chunk_index": 11,
+      "page_number": 3,
+      "heading_path": null,
+      "content": "cấu trúc nguyên khối |\n\n**Câu 9: Trình bày khái niệm HĐH. Phân tích rõ 2 chức năng cơ bản của HĐH**\n\n\\- HĐH là hệ thống phần mềm trung gian giữa người dùng và phần cứng máy tính nhằm tạo MT giúp thực hiện chương trình một cách thuận tiện. Ngoài ra, HĐH còn quản lý và đảm bảo việc sử dụng phần cứng máy tính một cách hiệu quả.\n\n\\- Chức năng quản lý tài nguyên:\n\n\\+ Đảm bảo các tài nguyên hệ thống được sử dụng một cách có ích và hiệu quả nhất\n\\+ Các tài nguyên: Bộ xử lý (CPU), bộ nhớ trong, bộ nhớ ngoài, thiết bị vào ra\n\\+ Phân phối tài nguyên cho các ứng dụng hiệu quả:\n\\- Yêu cầu tài nguyên được HĐH tiếp thu và đáp ứng bằng cách cung cấp tài nguyên tương ứng\n\\- HĐH lưu trữ tình trạng tài nguyên\n\\+ Đảm bảo không xâm phạm tài nguyên đã cung cấp cho chương trình khác",
+      "token_count": 193,
+      "embedding": null
+    },
+    {
+      "chunk_index": 12,
+      "page_number": 3,
+      "heading_path": null,
+      "content": "trữ tình trạng tài nguyên\n\\+ Đảm bảo không xâm phạm tài nguyên đã cung cấp cho chương trình khác\n\n\\- Chức năng quản lý việc thực hiện các chương trình:\n\\+ Nhiệm vụ quan trọng nhất của máy tính là thực hiện các chương trình, một chương trình đang trong quá trình chạy gọi là tiến trình\n\\+ HĐH giúp việc thực hiện các chương trình dễ dàng hơn, người dùng không cần phải thực hiện nhiều thao tác\n\\+ Để tạo MT thuận lợi cho chương trình, HĐH tạo ra các máy ảo:\n\\- là máy logic với các tài nguyên ảo\n\\- tài nguyên ảo: mô phỏng tài nguyên thực bằng các phần mềm\n\\- cung cấp các dịch vụ cơ bản như tài nguyên thực\n\\- dễ sử dụng hơn, số lượng tài nguyên ảo có thể lớn hơn tài nguyên thực",
+      "token_count": 170,
+      "embedding": null
+    },
+    {
+      "chunk_index": 13,
+      "page_number": 3,
+      "heading_path": null,
+      "content": "cơ bản như tài nguyên thực\n\\- dễ sử dụng hơn, số lượng tài nguyên ảo có thể lớn hơn tài nguyên thực\n\n**Câu 10: HĐH là gì? Trình bày những dịch vụ điển hình mà HĐH cung cấp. Làm rõ quá trình tải và chạy HĐH khi mới khởi động.**\n\n\\- Dịch vụ HĐH là công việc mà HĐH thực hiện giúp người dùng hoặc CTUD\n\\- Những dịch vụ điển hình mà HĐH cung cấp:\n\\+ Tải và chạy chương trình:\n\\- Để thực hiện, chương trình được tải từ đĩa vào bộ nhớ, sau đó được trao quyền thực hiện các lệnh\n\\- thực hiện xong, cần giải phóng bộ nhớ và tài nguyên\n🡪 do HĐH thực hiện\n\\- HĐH tự tải mình vào bộ nhớ",
+      "token_count": 144,
+      "embedding": null
+    },
+    {
+      "chunk_index": 14,
+      "page_number": 3,
+      "heading_path": null,
+      "content": "hiện xong, cần giải phóng bộ nhớ và tài nguyên\n🡪 do HĐH thực hiện\n\\- HĐH tự tải mình vào bộ nhớ\n\n\\+ Giao diện với người dùng: dưới dạng dòng lệnh hoặc giao diện đồ họa, cho phép giao tiếp người dùng với HĐH\n\\+ thực hiện thao tác vào/ra dữ liệu\n\\+ Làm việc với hệ thống file: tạo, ghi, sửa, xóa, chép file; làm việc với thư mục, quản lý quyền truy cập và sao lưu\n\\+ Phát hiện và xử lý lỗi: phát hiện và xử lí kịp thời những lỗi của phần cứng và phần mềm, đảm bảo hệ thống hoạt động ổn định, an toàn\n\\+ Truyền thông: cung cấp dịch vụ cho phép thiết lập liên lạc và truyền thông\n\\+ Cấp phát tài nguyên\n\\+ Dịch vụ an ninh và bảo mật",
+      "token_count": 158,
+      "embedding": null
+    },
+    {
+      "chunk_index": 15,
+      "page_number": 4,
+      "heading_path": null,
+      "content": "**Câu 11:** Trình bày về hệ điều hành đa chương trình. Lấy ví dụ minh họa để phân tích hiệu suất sử dụng CPU của hệ điều hành đa chương trình cao hơn so với hệ điều hành đơn chương trình.\n\nVí dụ minh hoạ vẽ như sau là đc:\n\n![Image](data:image/png...)\n\n- **CHƯƠNG 2**\n\n**Câu 1: Việc định nghĩa và sử dụng khái niệm file mang lại những ưu điểm gì? Khi đặt tên file cần quan tâm tới những quy định gì?**\n\n- File là tập hợp các thông tin liên quan đến nhau được đặt tên và lưu trữ trên bộ nhớ ngoài, file có thể chứa chương trình hoặc dữ liệu, dữ liệu trong file có thể dạng số, dạng kí tự hay dạng nhị phân, có thể có cấu trúc, có thể không. Nói một cách chung nhất, file là tập hợp các bit, byte, các dòng văn bản hay bản ghi.",
+      "token_count": 181,
+      "embedding": null
+    },
+    {
+      "chunk_index": 16,
+      "page_number": 4,
+      "heading_path": null,
+      "content": "có thể không. Nói một cách chung nhất, file là tập hợp các bit, byte, các dòng văn bản hay bản ghi.\n- Việc sử dụng khái niệm file là cần thiết và hợp lý. Nhờ khái niệm file, người dùng có thể xác định ý nghĩa, cấu trúc, cách sử dụng thông tin trong file và đặt tên cho tập thông tin này. Người dùng có thể không quan tâm tới việc file được lưu trữ ở đâu hay ra sao.\n- Một số quy định khi đặt tên file: độ dài tối đa, phân biệt chữ hoa chữ thường, sử dụng dấu cách, kí tự cấm.\n\n**Câu 3: HĐH có cần trợ các kiểu cấu trúc file hay không? Tại sao?**\n\n- Nếu HĐH hỗ trợ các kiểu cấu trúc file ta có các nhược điểm:\n\n\\+ Kích thước HĐH tăng lên nhanh chóng\n\n\\+ Tính mềm dẻo của HĐH bị hạn chế (giới hạn kiểu cấu trúc file hỗ trợ)",
+      "token_count": 181,
+      "embedding": null
+    },
+    {
+      "chunk_index": 17,
+      "page_number": 4,
+      "heading_path": null,
+      "content": "HĐH tăng lên nhanh chóng\n\n\\+ Tính mềm dẻo của HĐH bị hạn chế (giới hạn kiểu cấu trúc file hỗ trợ)\n\n- Do đó, đa số HDH không hỗ trợ và quản lí kiểu cấu trúc file do nhược điểm. HĐH coi file là tập hợp các byte không có cấu trúc.\n\n**Câu 5: Trình bày cách kiểm soát truy cập file sử dụng mật khẩu và sử dụng danh sách quản lý truy cập**\n\n- Kiểm soát truy cập file sử dụng mật khẩu:\n\n\\+ Người dùng phải nhớ nhiều mật khẩu\n\n\\+ Mỗi khi thao tác với tài nguyên phải gõ lại mk\n\n- Sử dụng danh sách quản lý truy cập ACL:\n\n\\+ Mỗi file được gán một danh sách chứa thông tin định danh người dùng và quyền người đó thực hiện với file\n\n\\+ ACL thường được lưu trữ như thuộc tính của file/thư mục\n\n\\+ Thường được sử dụng cùng với cơ chế đăng nhập",
+      "token_count": 183,
+      "embedding": null
+    },
+    {
+      "chunk_index": 18,
+      "page_number": 4,
+      "heading_path": null,
+      "content": "được lưu trữ như thuộc tính của file/thư mục\n\n\\+ Thường được sử dụng cùng với cơ chế đăng nhập\n\n\\+ Các quyền truy cập cơ bản: quyền đọc; quyền ghi, thay đổi; quyền xóa; quyền thay đổi chủ file\n\n**Câu 6: Trình bày các thao tác cơ bản với file. Phân tích rõ một hệ thống file có nhất thiết phải có thao tác mở file hay không?**\n\n- Các thao tác cơ bản với file:\n\n\\+ Tạo file: tạo một file trống chưa có dữ liệu, dành 1 vị trí cho file trong thư mục\n\n\\+ Xóa file: Giải phòng không gian mà dữ liệu trong file chiếm, giải phóng vị trí của file trong t hư mục\n\n\\+ Mở file:\n\n\\- Thực hiện trước khi đọc ghi file\n\\- Các thuộc tính của file được đọc vào bộ nhớ để tăng tốc độ\n\n\\+ Đóng file: Xóa các thông tin của file khỏi bảng trong bộ nhớ\n\n\\+ Đọc file: thông tin ở vị trí hiện thời sẽ được đọc",
+      "token_count": 196,
+      "embedding": null
+    },
+    {
+      "chunk_index": 19,
+      "page_number": 4,
+      "heading_path": null,
+      "content": "thông tin của file khỏi bảng trong bộ nhớ\n\n\\+ Đọc file: thông tin ở vị trí hiện thời sẽ được đọc\n\n\\+ Ghi file: ghi vào file tại vị trí được cung cấp\n\n\\+ Định vị: Xác định vị trí hiện thời của file\n\n\\+ Đọc thuộc tính của file: Một số chương trình trong quá trình làm việc đọc thuộc tính của file\n\n\\+ Thay đổi thuộc tính: thay đổi giá trị một số thuộc tính của file\n\n\\+ Cắt bỏ ND của file\n\n\\+ Khóa file",
+      "token_count": 100,
+      "embedding": null
+    },
+    {
+      "chunk_index": 20,
+      "page_number": 5,
+      "heading_path": null,
+      "content": "- Hệ thống file không nhất thiết phải có thao tác mở file, vì khi đọc/ghi file nếu file chưa được mở thì HĐH sẽ tự động tìm kiếm file trong thư mục, đọc các thuộc tính của file, và XD vị trí của file.\n\n**Câu 2: Trình bày khái niệm thư mục? Thông tin trong các khoản mục có nhất thiết phải lưu trữ gần nhau không?**\n\n- Không gian trên đĩa được chia thành các phần gọi là các đĩa logic. Để quản lý file, thông tin trong file (các thuộc tính của file) được lưu trữ tập trung trong thư mục. Như vậy thư mục là tập hợp các khoản mục, mỗi khoản mục chứa thông tin về 1 file.\n- Thông tin trong các khoản mục của file không nhất thiết phải lưu trữ gần nhau **,**hệ điều hành chịu trách nhiệm liên kết chúng lại để sử dụng như một thể thống nhất.\n- \\=> lý do cho ý này chưa chắc chắn",
+      "token_count": 194,
+      "embedding": null
+    },
+    {
+      "chunk_index": 21,
+      "page_number": 5,
+      "heading_path": null,
+      "content": "nhiệm liên kết chúng lại để sử dụng như một thể thống nhất.\n- \\=> lý do cho ý này chưa chắc chắn\n\n**Câu 4: Trình bày CTDL dùng cho tổ chức bên trong của thư mục**\n\n- Danh sách:\n\n\\+ thư mục được tổ chức dưới dạng danh sách các khoản mục\n\n\\+ tìm kiếm bằng cách duyệt tuần tự\n\n\\+ thêm khoản mục mới:\n\\- duyệt toàn bộ thư mục kiểm tra xem có tồn tại khoản mục với tên file như vậy hay không\n\\- thêm khoản mục mới vào cuối danh sách hoặc 1 ô trong bảng\n\n\\+ Tạo file, xóa file\n\n\\+ tốc độ tìm kiếm chậm\n\n\\+ lưu trữ các thư mục trong bộ nhớ\n\n- Cây nhị phân:\n\n\\+ Tăng tốc độ tìm kiếm nhờ CTDL hỗ trợ sắp xếp\n\n\\+ Hệ thống file NTFS của Window NT là VD điển hình cho CTDL này\n\n- Bảng băm:\n\n\\+ Hàm băm tìm kiếm trong thư mục các khoản mục theo tên file\n\n\\+ Tốc độ tìm kiếm nhanh",
+      "token_count": 192,
+      "embedding": null
+    },
+    {
+      "chunk_index": 22,
+      "page_number": 5,
+      "heading_path": null,
+      "content": "Bảng băm:\n\n\\+ Hàm băm tìm kiếm trong thư mục các khoản mục theo tên file\n\n\\+ Tốc độ tìm kiếm nhanh\n\n\\+ Hàm băm phụ thuộc vào kích thước bảng băm và kích thước bảng băm cố định\n\n**Câu 7: Trình bày về cấu trúc thư mục 1 mức và 2 mức**\n\n- Cấu trúc thư mục 1 mức:\n\n\\+ Đơn giản nhất\n\n\\+ Chỉ có 1 thư mục duy nhất chứa tất cả các file\n\n\\+ Khó đặt tên file\n\n\\+ Tìm kiếm file khó\n\n- Cấu trúc thư mục 2 mức:\n\n\\+ Mỗi người dùng được phân cho 1 thư mục riêng\n\n\\+ Mỗi khi người dùng truy cập file, file sẽ được tìm kiếm trong thư mục ứng với tên người dùng\n\n\\+ Các người dùng khác nhau có thể đặt tên file trùng nhau\n\n\\+ Cô lập về người dùng: Những file được nhiều người truy cập sẽ phải chép vào thư mục của từng người 🡪 lãng phí",
+      "token_count": 180,
+      "embedding": null
+    },
+    {
+      "chunk_index": 23,
+      "page_number": 5,
+      "heading_path": null,
+      "content": "dùng: Những file được nhiều người truy cập sẽ phải chép vào thư mục của từng người 🡪 lãng phí\n\n**Câu 10: Trình bày cấu trúc thư mục dạng cây và dạng đồ thị không có chu trình. Cấu trúc thư mục dạng không chu trình có ưu điểm gì so với dạng cây? Thế nào là đường dẫn tuyệt đối và đường dẫn tương đối?**\n\n- Cấu trúc thu mục dạng cây:\n\n\\+ Thư mục con có thể chứa các thư mục con khác và các file\n\n\\+ Hệ thống thư mục được biểu diễn như 1 cây: cành là thư mục, lá là file\n\n\\+ Phân biệt khoản mục của file và khoản mục của thư mục con: thêm các bit đặc biệt vào các khoản mục:\n\n\\- 1: khoản mục thư mục con\n\n\\- 0: khoản mục file\n\n\\+ Tại mỗi thời điểm, người dùng thao tác với thư mục hiện thời\n\n- Cấu trúc thư mục dạng đồ thị không có chu trình:",
+      "token_count": 185,
+      "embedding": null
+    },
+    {
+      "chunk_index": 24,
+      "page_number": 5,
+      "heading_path": null,
+      "content": "điểm, người dùng thao tác với thư mục hiện thời\n\n- Cấu trúc thư mục dạng đồ thị không có chu trình:\n\n\\+ chia sẻ file và thư mục để có thể xuất hiện ở thư mục riêng khác\n\n\\+ mở rộng cấu trúc cây: lá và cành có thể đồng thời thuộc những cành khác nhau\n\n\\+ Triển khai:\n\n\\- Sử dụng liên kết: con trỏ trỏ tới thư mục hoặc file",
+      "token_count": 81,
+      "embedding": null
+    },
+    {
+      "chunk_index": 25,
+      "page_number": 6,
+      "heading_path": null,
+      "content": "\\- tạo bản sao của file hoặc thư mục cần chia sẻ và chứa vào thư mục khác 🡪 cần đảm bảo tính đồng bộ và nhất quán\n\n\\+ mềm dẻo nhưng phức tạp\n\n- Cấu trúc thư mục dạng không có chu trình có ưu điểm là mềm dẻo hơn so với dạng cây, nhưng cũng khó quản lý hơn, cụ thể là khi duyệt liên kết; bên cạnh đó khi xóa file cũng cần xóa tất cả những liên kết với file\n- Đường dẫn tuyệt đối: bắt đầu từ thư mục gốc, thông qua các thư mục trung gian, dẫn tới file\n- Đường dẫn tương đối:\n\n\\+ Bắt đầu từ thư mục hiện thời\n\n\\+ Thêm 2 khoản thư mục đặc biệt trong thư mục: “.” – thư mục hiện thời, “..” – thư mục mức trên\n\n**Câu 8: Trình bày phương pháp cấp phát không gian cho file bằng các khối liên tiếp. Ưu nhược điểm của phương pháp này là gì? Khi nào thì cần sử dụng phương pháp này?**",
+      "token_count": 194,
+      "embedding": null
+    },
+    {
+      "chunk_index": 26,
+      "page_number": 6,
+      "heading_path": null,
+      "content": "khối liên tiếp. Ưu nhược điểm của phương pháp này là gì? Khi nào thì cần sử dụng phương pháp này?**\n\n- Phương pháp cấp phát không gian cho file bằng các khối liên tiếp:\n\n\\+ Nguyên tắc: file được cấp phát các khối liên tiếp bằng nhau trên đĩa\n\n\\+ HĐH cung cấp vùng trống có đủ số lượng khối cho file\n\n\\+ Xác định vị trí file bởi vị trí khối đầu tiên và độ dài (số khối) mà file đó chiếm\n\n\\+ HĐH cấp phát trước và biết kích thướng của file\n\n\\+ Bảng cấp phát file chỉ cần 1 khoản mục cho 1 file, chỉ ra khối bắt đầu, và độ dài của file tính = khối\n\n- Ưu điểm:\n\n\\+ Cho phép truy cập trực tiếp và tuần tự\n\n\\+ Đơn giản và có tốc độ cao\n\n- Khuyết điểm:\n\n\\+ Cần biết trước kích thước file\n\n\\+ khó tìm chỗ cho file\n\n\\+ Gây phân mảnh ngoài.",
+      "token_count": 183,
+      "embedding": null
+    },
+    {
+      "chunk_index": 27,
+      "page_number": 6,
+      "heading_path": null,
+      "content": "Khuyết điểm:\n\n\\+ Cần biết trước kích thước file\n\n\\+ khó tìm chỗ cho file\n\n\\+ Gây phân mảnh ngoài.\n\n- Sử dụng phương pháp này khi cần tốc độ cao, cần truy cập được cả 2 cách là tuần tự và trực tiếp, khi biết trước kích thước file.\n\n**Câu 11: Trình bày phương pháp cấp phát không gian cho file sử dụng danh sách kết nối, khối chỉ số và danh sách kết nối trên bảng chỉ số và ưu nhược điểm của từng phương pháp.**\n\n- **Phương pháp sử dụng danh sách kết nối**:\n\n\\+ File được phân phối các khối liên kết với nhau thành danh sách kết nối, phần đầu mỗi khối chứa con trỏ tới khối tiếp theo\n\n\\+ Khoản mục trong thư mục chứa con trỏ tới khối đầu tiên trong file\n\n\\+ Khi file cấp phát một khối mới, khối đó được đưa vào cuối danh sách\n\n\\+ HĐH đọc lần lượt từng khối và sử dụng con trỏ để xác định khối tiếp theo",
+      "token_count": 200,
+      "embedding": null
+    },
+    {
+      "chunk_index": 28,
+      "page_number": 6,
+      "heading_path": null,
+      "content": "đưa vào cuối danh sách\n\n\\+ HĐH đọc lần lượt từng khối và sử dụng con trỏ để xác định khối tiếp theo\n\n- Ưu điểm:\n\n\\+ Không bị phân mảnh ngoài\n\n\\+ Không yêu cầu biết trước kích thước file khi tạo\n\n\\+ Dễ tìm vị trí cho file, khoản mục đơn giản\n\n- Nhược điểm:\n\n\\+ Không hỗ trợ truy cập trực tiếp\n\n\\+ Tốc độ truy cập không cao\n\n\\+ Giảm độ tin cậy và tính toàn vẹn của hệ thống file\n\n- **Phương pháp sử dụng khối chỉ số ( khối chỉ mục):**\n\n\\+ Mỗi file có 1 khối chỉ mục chính chứa DS các khối dữ liệu của file\n\n\\+ Tất cả con trỏ của các khối thuộc về 1 file đều được tập trung 1 chỗ, trong một khối gọi là khối chỉ mục\n\n\\+ Mảng chứa các thuộc tính của file và vị trí các khối của file trên đĩa\n\n\\+ Ô thứ i của mảng tương ứng với khối thứ i của file",
+      "token_count": 186,
+      "embedding": null
+    },
+    {
+      "chunk_index": 29,
+      "page_number": 6,
+      "heading_path": null,
+      "content": "file và vị trí các khối của file trên đĩa\n\n\\+ Ô thứ i của mảng tương ứng với khối thứ i của file\n\n\\+ Khoản mục của file trong thư mục chứa con trỏ tới khối chỉ mục này\n\n- Ưu điểm:\n\n\\+ Cho phép truy cập trực tiếp\n\n\\+ Các khối thuộc 1 file không cần nằm liên tiếp nhau\n\n- Nhược điểm:\n\n\\+ Tốc độ truy cập file chậm",
+      "token_count": 78,
+      "embedding": null
+    },
+    {
+      "chunk_index": 30,
+      "page_number": 7,
+      "heading_path": null,
+      "content": "- **Phương pháp danh sách kết nối trên bảng chỉ số:**\n\n\\+ Bảng chỉ số là bảng mà mỗi ô tương ứng với 1 khối trên đĩa\n\n\\+ Con trỏ tới các khối tiếp theo của file được chứa trong ô tương ứng của bảng\n\n\\+ Kích thước mỗi ô phụ thuộc vào số lượng các khối trên đĩa\n\n\\+ Việc sử dụng bảng chỉ số cho phép tiến hành truy cập file trực tiếp\n\n- Ưu diểm:\n\n\\+ Cho phép truy cập trực tiếp\n\n\\- Nhược điểm:\n\n\\+ Số lượng ô trong bảng chỉ số bằng số lượng khối trong file => nhiều ô thì tốn bộ nhớ\n\n\\+ Bảng chỉ số hỏng thì hỏng cả đĩa logic\n\n**Câu 9: Trình bày về các phương pháp quản lý không gian trống trên đĩa**\n\n- Bảng bit:\n\n\\+ Vector bit là mảng 1 chiều\n\n\\+ Mỗi ô có kích thước 1 bit tương ứng với một khối trên đĩa\n\n\\+ Khối được cấp phát có bit tương ứng là 0, khối trống là 1 hoặc ngược lại",
+      "token_count": 196,
+      "embedding": null
+    },
+    {
+      "chunk_index": 31,
+      "page_number": 7,
+      "heading_path": null,
+      "content": "với một khối trên đĩa\n\n\\+ Khối được cấp phát có bit tương ứng là 0, khối trống là 1 hoặc ngược lại\n\n\\+ Dễ tìm 1 hoặc nhóm các khối trống liên tiếp\n\n\\+ Với đĩa có kích thước lớn, việc tải vector bit vào bộ nhớ đòi hỏi khá lớn không gian nhớ\n\n- Danh sách kết nối:\n\n\\+ Các khối trống được liên kết với nhau thành 1 danh sách\n\n\\+ Mỗi khối trống chứa 1 con trỏ trỏ tới khối trống tiếp theo\n\n\\+ Địa chỉ khối trống đầu tiên được lưu trữ tại vị trí đặc biệt trong đĩa và được HĐH giữ trong bộ nhớ khi cần làm việc với file\n\n\\+ Đòi hỏi truy cập lần lượt khi cần duyệt danh sách này\n\n\\+ HĐH có thể cấp phát ngay các khối ở đầu danh sách\n\n- Danh sách vùng trống:\n\n\\+ Các khối nằm liền nhau thường được cấp phát và giải phóng đồng thời",
+      "token_count": 181,
+      "embedding": null
+    },
+    {
+      "chunk_index": 32,
+      "page_number": 7,
+      "heading_path": null,
+      "content": "Danh sách vùng trống:\n\n\\+ Các khối nằm liền nhau thường được cấp phát và giải phóng đồng thời\n\n\\+ Lưu vị trí khối trống đầu tiên của vùng các khối trống liên tiếp và số lượng các khối trống nằm liền sau đó\n\n\\+ Thông tin trên được lưu vào danh sách riêng\n\n- **Chương 3**\n\n**Câu 1: Thế nào là địa chỉ logic và địa chỉ vật lý?**\n\n- Địa chỉ logic:\n\n\\+ Là địa chỉ được gán cho các lệnh và dữ liệu không phụ thuộc vào vị trí của tiến trình trong bộ nhớ\n\n\\+ CTUD chỉ nhìn thầy và đọc địa chỉ logic\n\n\\+ Là đĩa chỉ tương đối, tức là mỗi phần tử của chương trình được gán một địa chỉ tương đối với một vị trí nào đó\n\n- Địa chỉ vật lý:\n\n\\+ Là địa chỉ chính xác trong bộ nhớ máy tính\n\n\\+ Mạch nhớ sử dụng để truy cập tới chương trình và dữ liệu\n\n**Câu 2: Trình bày kĩ thuật phân chương cố định**",
+      "token_count": 196,
+      "embedding": null
+    },
+    {
+      "chunk_index": 33,
+      "page_number": 7,
+      "heading_path": null,
+      "content": "sử dụng để truy cập tới chương trình và dữ liệu\n\n**Câu 2: Trình bày kĩ thuật phân chương cố định**\n\n- Bộ nhớ được chia thành các phần khác nhau, mỗi phần là 1 chương, có vị trí cố định có kích thước bằng nhau hoặc khác nhau.\n- Các chương có kích thước bằng nhau:\n\n\\+ đơn giản\n\n\\+ kích thước chương trình > kích thước chương 🡪 không thể cấp phát\n\n\\+ gây phân mảnh trong\n\n- Các chương có kích thước khác nhau: có 2 cách chọn chương,\n\n\\+ Mỗi chương có 1 hàng đợi riêng: tiến trình có kích thước phù hợp với chương nhất sẽ được đưa vào hàng đợi chương đó\n\n\\+ 1 hàng đợi chung cho tất cả các chương: Mỗi khi có chương trống, tiến trình ở gần đầu hàng đợi nhất và có kích thước phù hợp với chương nhất sẽ được tải và thực hiện\n\n- Nhận xét về phân chương cố định:",
+      "token_count": 190,
+      "embedding": null
+    },
+    {
+      "chunk_index": 34,
+      "page_number": 7,
+      "heading_path": null,
+      "content": "có kích thước phù hợp với chương nhất sẽ được tải và thực hiện\n\n- Nhận xét về phân chương cố định:\n\nƯu điểm: Đơn giản, ít xử lí, thời gian tìm kiếm nhanh\n\nKđ:\n\n\\+ Gây phân mảnh trong\n\n\\+ Số lượng chương xác định tại thời điểm tạo hạn chế số lượng tiến trình hoạt động",
+      "token_count": 67,
+      "embedding": null
+    },
+    {
+      "chunk_index": 35,
+      "page_number": 8,
+      "heading_path": null,
+      "content": "**Câu 12: Trình bày kĩ thuật phân chương động bộ nhớ. Phân tích ưu nhược điểm của phương pháp này so với phân chương cố định. Khi di chuyển chương sang vị trí khác cần thay đổi thông tin gì trong khối ánh xạ địa chỉ**\n\n- Phân chương động:\n\n\\+ kích thước, số lượng và vị trí của chương không cố định\n\n\\+ khi tiến trình yêu cầu bộ nhớ: HĐH cấp cho tiến trình 1 chương nhớ có kích thước bằng tiến trình yêu cầu\n\n\\+ Khi tiến trình hoàn thành sẽ tạo ra vùng trống trong bộ nhớ. Các vùng trống cạnh nhau có thể gộp thành vùng trống lớn hơn. Các vùng trống cũng có thể liên kết với nhau thành danh sách.",
+      "token_count": 149,
+      "embedding": null
+    },
+    {
+      "chunk_index": 36,
+      "page_number": 8,
+      "heading_path": null,
+      "content": "có thể gộp thành vùng trống lớn hơn. Các vùng trống cũng có thể liên kết với nhau thành danh sách.\n\n\\+ Các chiến lược cấp chương:\n\\- First fit: Lựa chọn vùng nhớ đầu tiên có thể chứa tiến trình để cấp phát\n\\- Best fit: Lựa chọn vùng nhớ nhỏ nhất có thể chứa tiến trình để cấp phát\n\\- Worst fit: Lựa chọn vùng nhớ lớn nhất có thể chứa tiến trình để cấp phát\n\n- Khi di chuyển chương thì nội dung của thanh ghi cơ sở sẽ thay đổi, chứa địa chỉ vị trí mới\n\n**Câu 3: Trình bày phương pháp kề cận trong kĩ thuật phân chương bộ nhớ và ưu nhược điểm của pp này.**\n\n- Các chương và khối trống có kích thước là 2^k ( L <= k <= H) trong đó:\n\n2^L: kích thước nhỏ nhất của chương\n\n2^H: kích thước mem\n\n- Khi cấp phát, toàn bộ không gian nhớ là 2^H, giả sử cần cấp phát cho vùng nhớ S",
+      "token_count": 193,
+      "embedding": null
+    },
+    {
+      "chunk_index": 37,
+      "page_number": 8,
+      "heading_path": null,
+      "content": "kích thước mem\n\n- Khi cấp phát, toàn bộ không gian nhớ là 2^H, giả sử cần cấp phát cho vùng nhớ S\n\nNếu 2^(H-1) < S <= 2^H => cấp toàn bộ 2^H cho S\n\nNếu không thoả mãn thì chia thành 2 không gian 2^(H-1)\n\nNếu 2^(H-2) < S <= 2^(H-1) thì cấp toàn bộ 2^(H-1) cho S\n\nNếu không thoả mãn thì tiếp tục chia 2 dần đến lúc nào tìm được vùng thoả mãn 2^(k-1) < S <= 2^k\n\n- Tạo các vùng trống có kích thước 2^k\n- Hai vùng trống cạnh nhau và có kích thước bằng nhau thì được gộp thành 1\n- Khi cấp không gian nhớ thì chọn vùng trống kích thước phù hợp nhất, nếu không thì chọn vùng kích thước lớn hơn và thực hiện chia nhỏ để tìm kiếm vùng trống thoả mãn\n\nƯu và nhược điểm của phương pháp kề cận:\n\nƯu điểm:\n\n• Phân mảnh trong ít hơn so với phân chương cố định",
+      "token_count": 187,
+      "embedding": null
+    },
+    {
+      "chunk_index": 38,
+      "page_number": 8,
+      "heading_path": null,
+      "content": "nhược điểm của phương pháp kề cận:\n\nƯu điểm:\n\n• Phân mảnh trong ít hơn so với phân chương cố định\n\n• Dễ dàng quản lý và lựa chọn vùng trống so với phân chương động\n\nNhược điểm:\n\n• Cơ chế phân chia bộ nhớ phức tạp hơn so với phân chương cố định\n\n• Gây phân mảnh trong nhiều hơn so với phân chương động\n\n**Câu 3: Trình bày kĩ thuật ánh xạ địa chỉ khi phân chương bộ nhớ?**\n\n- Khi tiến trình được tải vào bộ nhớ, CPU sẽ dành 2 thanh ghi\n\n\\+ thanh ghi cơ sở: lưu đị chỉ bắt đầu của tiến trình\n\n\\+ thanh ghi giới hạn: lưu độ dài chương\n\n- Địa chỉ logic được so sánh với nội dung thanh ghi giới hạn:\n\n\\+ nếu lớn hơn: truy cập bị lỗi\n\n\\+ nếu nhỏ hơn: được đưa tới bộ cộng với thanh ghi cơ sở để tạo thành địa chỉ vật lí",
+      "token_count": 178,
+      "embedding": null
+    },
+    {
+      "chunk_index": 39,
+      "page_number": 8,
+      "heading_path": null,
+      "content": "cập bị lỗi\n\n\\+ nếu nhỏ hơn: được đưa tới bộ cộng với thanh ghi cơ sở để tạo thành địa chỉ vật lí\n\n- Khi tiến trình di chuyển nội dung thì thanh ghi cơ sở thay đổi chứa vị trí địa chỉ mới\n\n**Câu 4: a) Phân tích rõ các điểm giống, khác nhau và ưu nhược điểm của phương pháp kề cận so với phân chương cố định và phân chương động (không trình bày lại hai phương pháp trên).**\n\nGiống nhau:\n\n\\+ Đều là các phương pháp phân chương bộ nhớ;\n\n\\+ Khi tiến trình cần kích thước bộ nhớ là bao nhiêu thì hệ điều hành sẽ cung cấp một khối nhớ liên tục chứa tiến trình đó.",
+      "token_count": 139,
+      "embedding": null
+    },
+    {
+      "chunk_index": 40,
+      "page_number": 9,
+      "heading_path": null,
+      "content": "\\+ Các phương pháp này đều là các phương pháp đơn giản và ít xử lý.\n\n\\+ Đều gây ra hiện tượng phân mảnh\n\nKhác nhau:\n\nHệ điều hành không cấp phát một không gian bằng với kích thước của tiến trình yêu cầu như phương pháp phân chương động và cũng không phân chia bộ nhớ trước khi cấp phát như phương pháp phân chương cố đinh.\n\nƯu và nhược điểm của phương pháp kề cận:\n\nƯu điểm:\n\n• Phân mảnh trong ít hơn so với phân chương cố định\n\n• Dễ dàng quản lý và lựa chọn vùng trống so với phân chương động\n\nNhược điểm:\n\n• Cơ chế phân chia bộ nhớ phức tạp hơn so với phân chương cố định\n\n• Gây phân mảnh trong nhiều hơn so với phân chương động\n\n**Câu 4: Trình bày khái niệm phân đoạn bộ nhớ và ưu nhược điểm của phương pháp này.**",
+      "token_count": 180,
+      "embedding": null
+    },
+    {
+      "chunk_index": 41,
+      "page_number": 9,
+      "heading_path": null,
+      "content": "chương động\n\n**Câu 4: Trình bày khái niệm phân đoạn bộ nhớ và ưu nhược điểm của phương pháp này.**\n\n- Phân đoạn bộ nhớ là 1 cách tổ chức khác, cho phép chia chương trình thành các đoạn theo cấu trúc logic, tùy theo ý nghĩa của từng đoạn (VD: đoạn chương trình, đoạn dữ liệu, đoạn ngăn xếp)\n- Mỗi đoạn được cấp 1 vùng nhớ, kích thước không bằng nhau\n- Mỗi đoạn tương ứng với không gian địa chỉ riêng, được xác định bởi tên (STT) và độ dài của mình.\n- Đối tượng, phần tử của đoạn có thể được xác định nhờ vị trí tương đối so với đầu đoạn\n- Các vùng nhớ khác nhau thuộc đoạn khác nhau có thể nằm rải rác vị trí khác nhau.\n- Ưu điểm:\n\n\\+ Tránh phân mảnh trong, dễ sắp xếp bộ nhớ\n\n\\+ Dễ dàng chia sẽ đoạn giữa các tiến trình với nhau",
+      "token_count": 182,
+      "embedding": null
+    },
+    {
+      "chunk_index": 42,
+      "page_number": 9,
+      "heading_path": null,
+      "content": "Tránh phân mảnh trong, dễ sắp xếp bộ nhớ\n\n\\+ Dễ dàng chia sẽ đoạn giữa các tiến trình với nhau\n\n\\+ Mỗi đoạn có thể thay đổi kích thước mà không ảnh hưởng tới đoạn khác\n\n- Nhược điểm: gây phân mảnh ngoài\n\n**Câu 5: Trình bày về cơ chế ánh xạ địa chỉ khi sử dụng kĩ thuật phân đoạn bộ nhớ**\n\n- Mỗi tiến trình có một bảng đoạn, mỗi ô trong bảng tương ứng với 1 đoạn chứa:\n\n\\+ địa chỉ cơ sở: địa chỉ bắt đầu của đoạn trong bộ nhớ\n\n\\+ địa chỉ giới hạn: độ dài đoạn, sử dụng để chống truy cập trái phép ra ngoài đoạn\n\n- Địa chỉ logic gồm:\n\n\\+ S: số thứ tự / tên đoạn\n\n\\+ O: độ dịch trong đoạn\n\n- Cơ chế ánh xạ địa chỉ:\n\n\\+ Từ chỉ số đoạn S, vào bảng đoạn, tìm địa chỉ vật lí bắt đầu của đoạn\n\n\\+ So sánh độ dịch O với độ dài đoạn, nếu lớn hơn 🡪 địa chỉ lỗi",
+      "token_count": 188,
+      "embedding": null
+    },
+    {
+      "chunk_index": 43,
+      "page_number": 9,
+      "heading_path": null,
+      "content": "địa chỉ vật lí bắt đầu của đoạn\n\n\\+ So sánh độ dịch O với độ dài đoạn, nếu lớn hơn 🡪 địa chỉ lỗi\n\n\\+ địa chỉ vật lí mong muốn là tổng địa chỉ bắt đầu và địa chỉ lệch\n\n- So sánh với phân trang:\n\n\\+ Phân trang và phân đoạn đều có những ưu điểm: Phân trang thì đơn gian hơn do các trang có kích thước bằng nhau, phân đoạn cho phép tiến tới cấu trúc của tiến trình\n\n\\+ Phân đoạn khắc phục được nhược điểm của phân trang là phân mảnh trong, nhưng cũng có nhược điểm là gây phân mảnh ngoài\n\n**Câu 6: Trình bày về khái niệm phân trang bộ nhớ và ưu nhược điểm của phương pháp này**",
+      "token_count": 144,
+      "embedding": null
+    },
+    {
+      "chunk_index": 44,
+      "page_number": 10,
+      "heading_path": null,
+      "content": "- HĐH chia bộ nhớ thành các phần nhỏ có vị trí cố định, kích thước cố định và bằng nhau gọi là các khung\n- Không gian địa chỉ logic của tiến trình được chia thành các khối có kích thước bằng kích thước khung gọi là các trang\n- HĐH cấp phát các khung cho tiến trình để chứa các trang của mình. Các trang thuộc một tiến trình có thể nằm rải rác trong bộ nhớ\n- HĐH quản lí cấp phát khung cho tiến trình bằng bảng trang. Mỗi ô là một trang kèm với số khung cấp phát cho trang đó\n- Mỗi tiến trình có một bảng trang riêng\n- Duy trì danh sách các khung trống trong MEM\n\n**Ưu điểm:** không có phân mảnh ngoài\n\nNhược điểm: có phân mảnh trong\n\n**Trình bày về ánh xạ địa chỉ trong phân trang:**\n\n- Khung có kích thước là luỹ thừa của 2\n- Địa chỉ logic gồm 2 phần:\n\n\\+ Số thứ tự trang (p)",
+      "token_count": 194,
+      "embedding": null
+    },
+    {
+      "chunk_index": 45,
+      "page_number": 10,
+      "heading_path": null,
+      "content": "Khung có kích thước là luỹ thừa của 2\n- Địa chỉ logic gồm 2 phần:\n\n\\+ Số thứ tự trang (p)\n\n\\+ Độ dịch của địa chỉ so với đầu trang (o)\n\n- Nếu kích thước trang là 2^n. Thì biểu diễn địab chỉ logic dưới dạng bit có độ dài (m+n) bit\n\n\\+ m bit cao: số thứ tự trang\n\n\\+ n bit thấp: độ dịch của địa chỉ so với đầu trang\n\n- Cơ chế ánh xạ từ địa chỉ logic sang địa chỉ vật lý:\n\n\\+ lấy m bit cao => được số thứ tự trang\n\n\\+ dựa vào bảng trang => số thứ tự khung (k)\n\n\\+ địa chỉ vật lí bắt đầu của khung k \\* 2^(n)\n\n\\+ địa chỉ vật lý của byte bằng địa chỉ vật lí bắt đầu của khung cộng với độ dịch\n\n**Câu 9: Trình bày phương pháp kết hợp phân trang với phân đoạn. Vẽ sơ đồ cơ chế ánh xạ địa chỉ**",
+      "token_count": 172,
+      "embedding": null
+    },
+    {
+      "chunk_index": 46,
+      "page_number": 10,
+      "heading_path": null,
+      "content": "9: Trình bày phương pháp kết hợp phân trang với phân đoạn. Vẽ sơ đồ cơ chế ánh xạ địa chỉ**\n\n- Để kết hợp ưu điểm của 2 phương pháp, các hệ thống tính toán hiện đại đã kết hợp cả 2 phương pháp phân trang và phân đoạn. Tiến trình sẽ được chia thành nhiều đoạn, mỗi đoạn lại được chia thành nhiều trang. Như vậy mỗi tiến trình có một bảng chia đoạn, mỗi đoạn lại có 1 bảng chia trang\n- Địa chỉ gồm 3 thành phần (s,p,o):\n\n\\+ s: stt trang, xác định khoản mục của đoạn trong bảng phân đoạn, khoản mục chứa con trỏ tới bảng chia trang tương ứng\n\n\\+ p: stt trang, xác định khung trang tương ứng\n\n\\+ o: độ dịch, cộng với địa chỉ khung để được địa chỉ vật lý\n\n**Câu 6: Trình bày khái niệm bộ nhớ ảo.**",
+      "token_count": 173,
+      "embedding": null
+    },
+    {
+      "chunk_index": 47,
+      "page_number": 10,
+      "heading_path": null,
+      "content": "độ dịch, cộng với địa chỉ khung để được địa chỉ vật lý\n\n**Câu 6: Trình bày khái niệm bộ nhớ ảo.**\n\nBộ nhớ ảo là kĩ thuật dùng bộ nhớ phụ lưu trữ tiến trình, các phần của tiến trình được chuyển vào ra giữa bộ nhớ chính và bộ nhớ phụ để cho phép thực thi một tiến trình mà không cần nạp toàn bộ vào bộ nhớ vật lí.\n\nBộ nhớ ảo có thể lớn hơn bộ nhớ thực rất nhiều và bao gồm cả không gian trên đĩa\n\n**Câu 6: Trình bày lý do phải đổi trang và các bước tiến hành đổi trang**\n\n- Khi xảy ra tình trạng thiếu trang, HĐH lựa chọn khung trống từ bộ nhớ để đọc trang thiết vào. Nếu bộ nhớ ảo lớn hơn bộ nhớ thực, đến 1 lúc nào đó sẽ không còn khung trống để nạp vào trang mới. Khi đó, ta cần đổi trang\n- Các bước tiến hành đổi trang:\n\nB1: Xác định trang cần nạp trên đĩa",
+      "token_count": 190,
+      "embedding": null
+    },
+    {
+      "chunk_index": 48,
+      "page_number": 10,
+      "heading_path": null,
+      "content": "mới. Khi đó, ta cần đổi trang\n- Các bước tiến hành đổi trang:\n\nB1: Xác định trang cần nạp trên đĩa\n\nB2: Nếu còn khung trống trên MEM, chuyển sang B4\n\nB3:\n\n\\+ Lựa chọn 1 khung để giải phóng, theo 1 thuật toán nào đó\n\n\\+ Ghi ND bị đổi ra đĩa (nếu cần), cập nhật bảng trang và bảng khung\n\nB4: Đọc trang cần nạp vào khung vừa giải phóng, cập nhật bảng khung và bảng trang\n\nB5: thực hiện tiếp tiến trình từ điểm bị dừng trước khi đổi trang",
+      "token_count": 109,
+      "embedding": null
+    },
+    {
+      "chunk_index": 49,
+      "page_number": 11,
+      "heading_path": null,
+      "content": "**Câu 7: Trình bày kỹ thuật đổi trang tối ưu và đổi trang vào trước ra trước.**\n\n- Đổi trang tối ưu:\n\n\\+ Lựa chọn trang có lần sử dụng tiếp theo xa nhất để đổi\n\n\\+ Giảm thiểu tối đa sự kiện thiếu trang và tối ưu theo tiêu chuẩn này\n\n\\+ HĐH không đoán trước được nhu cầu sử dụng trang trong tương lai 🡪 không áp dụng trong thực tế, chỉ sử dụng để so sánh với các kỹ thuật khác\n\n- Đổi trang vào trước ra trước:\n\n\\+ Trang nào được nạp trước thì đổi ra trước\n\n\\+ là phương pháp đơn giản nhất\n\n\\+ lựa chọn trang nằm lâu nhất trong bộ nhớ để đổi\n\n**Trình bày kĩ thuật đổi trang ít sử dụng nhất trong thời gian cuối (LRU)**\n\n\\+ Trang bị đổi là trang mà thời gian từ lần truy cập cuối cùng đến thời điểm hiện tại là lâu nhất",
+      "token_count": 180,
+      "embedding": null
+    },
+    {
+      "chunk_index": 50,
+      "page_number": 11,
+      "heading_path": null,
+      "content": "Trang bị đổi là trang mà thời gian từ lần truy cập cuối cùng đến thời điểm hiện tại là lâu nhất\n\n\\+ Theo nguyên tắc cục bộ về thời gian, thì trang đó là trang ít có khả năng xuất hiện lại trong tương lai nhất\n\n\\+ Thực tế đổi trang theo phương pháp LRU cho kết quả tốt gần như phương pháp đổi trang tối ưu (OPT)\n\n**Trình bày kĩ thuật đổi trang bằng Clock( Đồng hồ)**\n\n\\+ Là kĩ thuật cải tiến của FIFO nhằm tránh trường hợp trang được nạp từ lâu rồi nhưng vẫn có khả năng sử dụng\n\n\\+ Mỗi trang được gắn thêm 1 bit sử dụng U:\n\n\\+ Khi đọc/ ghi trang : U = 1\n\n\\+ Ngay thi đọc trang vào MEM U = 1\n\n\\+ Các khung có thể bị đổi được liên kết với nhau thành 1 danh sách vòng\n\n\\+ Khi một trang bị đổi, con trỏ trỏ tới trang tiếp theo\n\n\\+ Khi có nhu cầu đổi trang, HĐH kiểm tra trang đang được trỏ tới:",
+      "token_count": 198,
+      "embedding": null
+    },
+    {
+      "chunk_index": 51,
+      "page_number": 11,
+      "heading_path": null,
+      "content": "con trỏ trỏ tới trang tiếp theo\n\n\\+ Khi có nhu cầu đổi trang, HĐH kiểm tra trang đang được trỏ tới:\n\n\\+ Nếu U = 0 : trang được đổi ngay\n\n\\+ Nếu U = 1 : đổi U = 0, con trỏ trỏ tới trang tiếp theo và lặp lại quá trình\n\n\\+ Khi toàn bộ các trang trong bộ nhớ đều có U = 1, thì con trỏ quay đúng 1 vòng, đặt tất cả các trang thành U = 0, trang hiện tại đang bị con trỏ trỏ tới sẽ bị đổi\n\n**Câu 8: Trình bày về tình trạng trì trệ**\n\n- Tình trạng trì trệ là tình trạng đổi trang liên tục do thiếu bộ nhớ\n- Thời gian thực hiện đổi trang lớn hơn thời gian thực hiện tiến trình\n- Xảy ra khi:\n\n\\+ kích thước bộ nhớ bị hạn chế\n\n\\+ tiến trình đòi hỏi truy đồng thời nhiều trang nhớ\n\n\\+ hệ thống có tính đa chương trình cao\n\n- Khi tiến trình rơi vào tình trạng trì trệ, tần suất thiếu trang tăng lên đáng kể 🡪 sử",
+      "token_count": 200,
+      "embedding": null
+    },
+    {
+      "chunk_index": 52,
+      "page_number": 11,
+      "heading_path": null,
+      "content": "trình cao\n\n- Khi tiến trình rơi vào tình trạng trì trệ, tần suất thiếu trang tăng lên đáng kể 🡪 sử\n\ndụng để phát hiện và giải quyết trì trệ\n\n- Kiểm soát tần suất thiếu trang:\n\n\\+ theo dõi và ghi lại tần suất thiếu trang\n\n\\+ có thể đặt tra giới hạn trên và giới hạn dưới cho tần suất thiếu trang:\n\n\\+ Nếu vượt giới hạn trên:\n\\- Cấp thêm khung mới cho tiến trình\n\\- Nếu không cấp thêm khung mới, tiến trình có thể bị treo hoặc bị kết thúc\n\n\\+ Nếu thấp hơn giới hạn dưới: thu hồi một số khung của tiến trình.\n\n**Câu 10: Trình bày về kỹ thuật sử dụng đệm trang. Sử dụng đệm trang đem lại những ưu điểm gì?**",
+      "token_count": 151,
+      "embedding": null
+    },
+    {
+      "chunk_index": 53,
+      "page_number": 12,
+      "heading_path": null,
+      "content": "- HĐH dành ra 1 số trang trống được kết nối với nhau thành danh sách liên kết, được gọi là trang đệm\n- Trang vẫn bị đổi như bình thường, nhưng không bị xóa ngay khỏi bộ nhớ\n- Khung chứa trang được đánh dấu là khung trống, được thêm vào cuối danh sách đệm trang\n- Trang mới được đưa vào khung đứng đầu của danh sách đệm trang\n- Đến một thời điểm thích hợp nào đó, nội dung các trang trong danh sách đệm sẽ được ghi vào đĩa\n- Sử dụng đệm trang có 2 ưu điểm:\n\n\\+ Nếu trang bị đổi có ND cần ghi ra đĩa, HĐH vẫn có thể nạp trang mới vào ngay\n\\- Việc ghi ra đĩa được lui lại 1 thời điểm sau\n\\- thao tác ghi ra đĩa có thể thực hiện đồng thời với nhiều trang\n\n\\+ Trang bị đổi vẫn nằm trong đệm trang thêm 1 thời gian nữa. Nếu có yêu cầu truy",
+      "token_count": 184,
+      "embedding": null
+    },
+    {
+      "chunk_index": 54,
+      "page_number": 12,
+      "heading_path": null,
+      "content": "với nhiều trang\n\n\\+ Trang bị đổi vẫn nằm trong đệm trang thêm 1 thời gian nữa. Nếu có yêu cầu truy\n\ncập trong thời gian này, trang sẽ được lấy ra từ danh sách đệm và sử dụng ngay mà\n\nkhông cần nạp lại từ đĩa => đệm trang đóng vai trò như 1 bộ nhớ cache\n\n**Câu 11: Trình bày kĩ thuật tải trong quá trình thực hiện. Trình bày kỹ thuật liên kết động và thư viện dùng chung. Phân tích rõ ưu điểm mà từng phương pháp đem lại.**\n\n- Kĩ thuật tải trong quá trình thực hiện:\n\n\\+ Hàm chưa được sử dụng thì chưa được gọi\n\n\\+ Chương trình chính được tải vào bộ nhớ và chạy\n\n\\+ Khi có lời gọi hàm:\n\\- Chương trình sẽ kiểm tra xem chương trình đó được tải vào chưa\n\\- Nếu chưa, chương trình sẽ tải và sau đó ánh xạ địa chỉ hàm vào không gian chung của chương trình và thay đổi để ghi lại các ánh xạ đó",
+      "token_count": 197,
+      "embedding": null
+    },
+    {
+      "chunk_index": 55,
+      "page_number": 12,
+      "heading_path": null,
+      "content": "đó ánh xạ địa chỉ hàm vào không gian chung của chương trình và thay đổi để ghi lại các ánh xạ đó\n\n\\+ Người lập trình đảm nhiệm tải hàm và kiểm tra, HĐH ung cấp các hàm thư viện cho tải động\n\n\\+ Ưu điểm: tiết kiệm không gian bộ nhớ, giảm thời gian tải chương trình ban đầu\n\n- Kĩ thuật liên kết động và thư viện dùng chung:\n\n\\+ Trong giai đoạn liên kết, không kết nối các hàm thư viện vào chương trình mà chỉ chèn các thông tin của hàm thư viện\n\n\\+ Các module thư viện được liên kết trong quá trình thực hiện:\n\\- không tải các module thư viện vào chương trình mà chỉ tải các stub chứa thông tin của module thư viện\n\\- khi stub được gọi, nó sẽ kiểm tra xem module thư viện có trong bộ nhớ chưa, nếu chưa thì tải phần còn lại và dùng\n\\- lần tiếp theo cần sử dụng, module thư viện sẽ được chạy trực tiếp",
+      "token_count": 200,
+      "embedding": null
+    },
+    {
+      "chunk_index": 56,
+      "page_number": 12,
+      "heading_path": null,
+      "content": "thì tải phần còn lại và dùng\n\\- lần tiếp theo cần sử dụng, module thư viện sẽ được chạy trực tiếp\n\\- module thư viện chỉ có 1 bản sao duy nhất trong bộ nhớ\n\\- cần HĐH hỗ trợ\n\n\\+ Ưu điểm:\n\\- Tiết kiệm bộ nhớ, cập nhật và sửa lỗi dễ dàng\n\\- khi có sự thay đổi trong thư viện, người lập trình không cần biên dịch và liên kết lại toàn bộ chương trình.\n\n**Câu 13: Trình bày kĩ thuật nạp trang theo nhu cầu dùng cho bộ ảo. Nạp trang hoàn toàn theo nhu cầu khác nạp trang trước như thế nào? Phân tích rõ cùng 1 lệnh có thể xảy ra nhiều sự kiện lỗi trang hay không?**\n\n- Kỹ thuật nạp trang:\n\n\\+ Tiến trình được phân trang và lưu trên các đĩa\n\n\\+ Khi thực hiện, tiến trình được nạp vào bộ nhớ: chỉ nạp những trang cần dùng đến",
+      "token_count": 180,
+      "embedding": null
+    },
+    {
+      "chunk_index": 57,
+      "page_number": 12,
+      "heading_path": null,
+      "content": "trên các đĩa\n\n\\+ Khi thực hiện, tiến trình được nạp vào bộ nhớ: chỉ nạp những trang cần dùng đến\n\n\\+ Tiến trình gồm các trang trên đĩa và trong bộ nhớ: thêm bit P vào khoản mục của bảng trang để đánh dấu (P = 1 – đã được tải vào trong bộ nhớ)",
+      "token_count": 61,
+      "embedding": null
+    },
+    {
+      "chunk_index": 58,
+      "page_number": 13,
+      "heading_path": null,
+      "content": "\\+ Quá trình kiểm tra và nạp trang:\n\\- Tiến trình truy cập tới trang, kiểm tra bit P. P=1 trang đã được nạp vào bộ nhớ, P=0 xảy ra sự kiện thiếu trang\n\\- Ngắt xử lí thiếu trang:\n\n\\+ HĐH tìm 1 khung trống trong bộ nhớ\n\n\\+ Đọc trang bị thiếu vào khung vừa tìm được\n\n\\+ Sửa lại khoản mục tương ứng trong bảng trang: đổi bit P = 1 và số khung đã cấp cho trang\n\n\\+ Khôi phục lại tiến trình và thực hiện tiếp lệnh bị ngắt\n\n- Nạp trang hoàn toàn theo nhu cầu:\n\n\\+ Bắt đầu một tiến trình mới mà không nạp bất kì trang nào vào bộ nhớ\n\n\\+ Khi con trỏ lệnh được HĐH chuyển tới lệnh đầu tiên của tiến trình để thực hiện, sự kiện thiếu trang sẽ diễn ra và trang tương ứng được nạp vào\n\n\\+ Tiến trình sau đó thực hiện bình thường cho tới lần thiếu trang tiếp theo",
+      "token_count": 188,
+      "embedding": null
+    },
+    {
+      "chunk_index": 59,
+      "page_number": 13,
+      "heading_path": null,
+      "content": "ứng được nạp vào\n\n\\+ Tiến trình sau đó thực hiện bình thường cho tới lần thiếu trang tiếp theo\n\n- Nạp trang trước: các trang chưa cần đến cũng được nạp vào bộ nhớ 🡪 không hiệu quả\n- 1 lệnh có thể xảy ra sự kiện lỗi trang: Khi tiến trình truy cập bộ nhớ để thực hiện lệnh sẽ diễn ra 2 tình huống:\n\n\\+ Nếu trang truy cập đã ở trong bộ nhớ (P=1) truy cập diễn ra bình thường\n\n\\+ Nếu trang truy cập chưa trong bộ nhớ (P=0) xảy ra sự kiện lỗi trang hoặc thiếu trang, hệ thống sẽ sinh ra bộ ngắt và chuyển cho HĐH xử lí.\n\n- **CHƯƠNG 4**\n\n**Câu 1: Trình bày khái niệm tiến trình và chỉ rõ điểm khác nhau giữa tiến trình với chương trình. Nêu tên ít nhất 4 thao tác liên quan tới quản lý tiến trình.**",
+      "token_count": 174,
+      "embedding": null
+    },
+    {
+      "chunk_index": 60,
+      "page_number": 13,
+      "heading_path": null,
+      "content": "giữa tiến trình với chương trình. Nêu tên ít nhất 4 thao tác liên quan tới quản lý tiến trình.**\n\n- Tiến trình là chương trình đang trong quá trình thực hiện\n- Điểm khác nhau giữa tiến trình và chương trình:\n\n| Chương trình | Tiến trình |\n| --- | --- |\n| - Là thực thể tĩnh - Không sở hữu tài nguyên cụ thể | - Là thực thể động - Được cấp phát 1 số tài nguyên để chứa tiến trình và thực hiện lệnh |\n\n- 4 thao tác liên quan tới quản lý tiến trình:\n\n\\+ Tạo mới tiến trình\n\n\\+ Kết thúc tiến trình\n\n\\+ Điều độ tiến trình\n\n\\+ Đồng bộ tiến trình\n\n\\+ Chuyển đổi giữa các tiến trình\n\n**Câu 2: Trình bày về thao tác tạo mới tiến trình. Tiến trình có thể bị kết thúc trong những trường hợp nào?**\n\n- Thao tác tạo mới tiến trình:\n\n\\+ Gán số định danh cho tiến trình tạo mưới và tạo ô trong bảng tiến trình",
+      "token_count": 199,
+      "embedding": null
+    },
+    {
+      "chunk_index": 61,
+      "page_number": 13,
+      "heading_path": null,
+      "content": "tác tạo mới tiến trình:\n\n\\+ Gán số định danh cho tiến trình tạo mưới và tạo ô trong bảng tiến trình\n\n\\+ Cung cấp vùng nhớ cho tiến trình và PCB\n\n\\+ Khởi tạo PCB\n\n\\+ Kết nối PCB của tiến trình với các danh sách quản lý\n\n- Trường hợp kết thúc tiến trình:\n\n\\+ Do tiến trình cha kết thúc\n\n\\+ Do gặp lỗi\n\n\\+ Do yêu cầu bộ nhớ lớn hơn số lượng mà hệ thống có thể cung cấp\n\n\\+ Có thời gian thực hiện lâu hơn thời gian giới hạn\n\n\\+ Do quản trị hệ thống hoặc HĐH kết thúc.\n\n**Câu 14: Trình bày về thao tác và quá trình chuyển đổi giữa các tiến trình**\n\n\\*Chuyển đổi giữa các tiến trình:\n\n- Thông tin của tiến trình hiện thời được gọi là ngữ cảnh\n- Việc chuyển giữa tiến trình gọi là chuyển ngữ cảnh\n- Xảy ra khi:\n\n\\+ Có ngắt: ngắt đồng hồ, ngắt vào/ra\n\n\\+ tiến trình gọi lời gọi hệ thống",
+      "token_count": 195,
+      "embedding": null
+    },
+    {
+      "chunk_index": 62,
+      "page_number": 13,
+      "heading_path": null,
+      "content": "ngữ cảnh\n- Xảy ra khi:\n\n\\+ Có ngắt: ngắt đồng hồ, ngắt vào/ra\n\n\\+ tiến trình gọi lời gọi hệ thống\n\n- Trước khi chuyển sang tiến trình mới, ngữ cảnh được lưu vào PCB\n- Khi được cấp phát CPU để thực hiện trở lại, ngữ cảnh được khôi phục từ PCB vào các thanh ghi và bảng tương ứng\n\n\\*Thông tin được lưu vào PCB khi chuyển đổi giữa các tiến trình",
+      "token_count": 86,
+      "embedding": null
+    },
+    {
+      "chunk_index": 63,
+      "page_number": 14,
+      "heading_path": null,
+      "content": "- TH đơn giản: Hệ thống chuyển sang thực hiện vào/ra sau đó quay lại thực hiện tiếp tiến trình:\n\n\\+ Ngữ cảnh gồm thông tin bị thay đổi bởi hàm xử lí ngắt\n\n\\+ ND thanh ghi, trạng thái CPU\n\n- TH phức tạp: Hệ thống chuyển sang thực hiện tiến trình khác:\n\n\\+ Thay đổi trạng thái tiến trình\n\n\\+ Cập nhật thông tin thống kê trong PCB\n\n\\+ Chuyển PCB của tiến trình vào danh sách ứng với trạng thái mới\n\n\\+ Cập nhật PCB của tiến trình mới được chọn\n\n\\+ Cập nhật nội dung thanh ghi và trạng thái CPU\n\n**Câu 3: Trình bày khái niệm luồng (thread) thực hiện. Thế nào là luồng mức người dùng và mức nhân?**",
+      "token_count": 149,
+      "embedding": null
+    },
+    {
+      "chunk_index": 64,
+      "page_number": 14,
+      "heading_path": null,
+      "content": "3: Trình bày khái niệm luồng (thread) thực hiện. Thế nào là luồng mức người dùng và mức nhân?**\n\n- Một đơn vị thực hiện lệnh của tiến trình, tức là một chuỗi lệnh được cấp phát CPU để thực hiện độc lập, được gọi là một luồng thực hiện\n- Luống mức người dùng: luồng được tạo ra và quản lý không có sự hỗ trợ của HĐH\n- Luồng mức nhân: luồng được tạo ra và quản lý bởi HĐH\n\n**Câu 5: Các thông tin được lưu trong khối quản lý tiến trình PCB**\n\nCác thông tin được lưu trong PCB:\n\n- Số định danh của tiến trình (PID)\n- Trạng thái tiến trình\n- Nội dung một số thanh ghi:\n\n\\+ Thanh ghi con trỏ lệnh: trỏ tới lệnh tiếp theo\n\n\\+ Thanh ghi con trỏ ngăn xếp\n\n\\+ Các thanh ghi điều kiện và trạng thái\n\n\\+ Các thành ghi đa năng",
+      "token_count": 179,
+      "embedding": null
+    },
+    {
+      "chunk_index": 65,
+      "page_number": 14,
+      "heading_path": null,
+      "content": "Thanh ghi con trỏ ngăn xếp\n\n\\+ Các thanh ghi điều kiện và trạng thái\n\n\\+ Các thành ghi đa năng\n\n- Thông tin về bộ nhớ của tiến trình\n- Thông tin thống kê phục vụ quản lí\n- Thông tin phục vụ điều độ tiến trình\n- Danh sách các tài nguyên khác\n\n**Câu 6: Khái niệm điều độ tiến trình?**\n\nĐiều độ tiến trình là việc quyết định tiến trình nào được sử dụng tài nguyên phần cứng nào, trong thời gian bao lâu.\n\n**Câu 6: Trình bày các tiêu chí đánh giá thuật toán điều độ tiến trình**\n\n- Lượng tiến trình được thực hiện xong: Số lượng tiến trình thực hiện xong trong 1 đơn vị thời gian\n- Hiệu suất sử dụng CPU: Cố gắng để CPU càng ít phải nghỉ càng tốt\n- Thời gian vòng đời trung bình của tiến trình: Từ lúc có yêu cầu tạo tiến trình đến khi kết thúc",
+      "token_count": 185,
+      "embedding": null
+    },
+    {
+      "chunk_index": 66,
+      "page_number": 14,
+      "heading_path": null,
+      "content": "Thời gian vòng đời trung bình của tiến trình: Từ lúc có yêu cầu tạo tiến trình đến khi kết thúc\n- Thời gian chờ đợi: Tổng thời gian tiến trình nằm trong trạng thái sẵn sàng và chờ cấp CPU\n- Thời gian đáp ứng\n- Tính dự đoán được: Vòng đời, thời gian chờ đợi, thời gian đáp ứng phải ổn định, không phụ thuộc vào tải của hệ thống.\n- Tính công bằng: Các tiến trình cùng độ ưu tiên phải được đối xử như nhau\n\n**Câu 7: Trình bày về điều độ đến trước phục vụ trước (FCFS). Cho VD minh họa**\n\n- Tiến trình có quyền sử dụng CPU theo trình tự xuất hiện\n- Tiến trình có quyền sở hữu CPU cho đến khi kết thúc hoặc chờ đợi vào ra\n- Tiến trình mới được xếp vào cuối hàng đợi\n- Đơn giản, đảm bảo tính công bằng\n- Thời gian chờ đợi TB lớn 🡪 ảnh hưởng tới hiệu suất chung của toàn hệ thống.",
+      "token_count": 194,
+      "embedding": null
+    },
+    {
+      "chunk_index": 67,
+      "page_number": 14,
+      "heading_path": null,
+      "content": "bảo tính công bằng\n- Thời gian chờ đợi TB lớn 🡪 ảnh hưởng tới hiệu suất chung của toàn hệ thống.\n- Là điều độ không phân phối lại: Tiến trình được cấp CPU thì sẽ sử dụng CPU đến khi tiến trình kết thúc hoặc dừng lại để thực hiện vào ra.\n- VD\n\n![Image](data:image/png...)\n\nThời gian chờ đợi của P1, P2 và P3: 0, 24, 27\n\nThời gian chờ đợi trung bình: (P1+P2+P3)/3 = 17\n\n**Câu 4: Trình bày về điều độ tiến trình quay vòng. Cho VD minh họa về tính thời gian chờ đợi TB theo điều độ này**",
+      "token_count": 121,
+      "embedding": null
+    },
+    {
+      "chunk_index": 68,
+      "page_number": 15,
+      "heading_path": null,
+      "content": "- Sửa đổi FCFS dùng cho các hệ chia sẻ thời gian\n- Là điều độ có phân phối lại do sử dụng cơ chế ngắt đồng hồ\n- Hệ thống xác định các khoảng thời gian nhỏ gọi là lượng tử thời gian t\n- Khi CPU được giải phóng, HĐH đặt thời gian của đồng hồ bằng độ dài lượng tử, lấy tiến trình ở đầu hàng đợi và cấp CPU cho nó.\n- Tiến trình kết thúc trước khi hết thời gian t: trả quyền điều khiển cho HDH\n- Hết lượng tử thời gian t mà tiến trình chưa kết thúc:\n\n\\+ Đồng hồ sinh ngắt\n\n\\+ Chuyển quyền điều khiển về cho hàm xử lí ngắt của HĐH\n\n\\+ Tiến trình hiện tại bị dừng lại và chuyển về cuối hàng đợi\n\n\\+ HĐH lấy tiến trình ở đầu hàng đợi và tiếp tục cấp CPU cho nó\n\n- Có tốc độ trung bình nhanh hơn FCFS, nhưng nhìn chung tốc độ trung bình vẫn thấp\n\nVD:\n\n![Image](data:image/png...)",
+      "token_count": 193,
+      "embedding": null
+    },
+    {
+      "chunk_index": 69,
+      "page_number": 15,
+      "heading_path": null,
+      "content": "bình nhanh hơn FCFS, nhưng nhìn chung tốc độ trung bình vẫn thấp\n\nVD:\n\n![Image](data:image/png...)\n\nThời gian chờ đợi của P1, P2, P3 là: 6, 6, 4\n\nThời gian chờ đợi TB: (6+6+4)/3 = 5.33\n\n**Câu 8:**\n\na) **Trình bày thuật toán điều độ ưu tiên tiến trình ngắn nhất và thời gian còn lại**\n\n**ngắn nhấ**t và minh hoạ\n\n\\* **Ưu tiên tiến trình ngắn nhất:**\n\n\\- Chọn trong hàng đợi tiến trình có chu kì sử dụng CPU tiếp theo ngắn nhất để cấp CPU\n\n\\- Nếu có nhiều tiến trình có chu kì CPU bằng nhau, chọn tiến trình đứng trước\n\n\\- Thời gian chờ trung bình nhỏ hơn nhiều so với FCFS\n\n\\- Không phân phối lại\n\n\\- Minh hoạ\n\n![Image](data:image/png...)\n\n\\* **Thời gian còn lại ngắn nhất**\n\n\\- Là thuật toán điều độ có phân phối lại",
+      "token_count": 179,
+      "embedding": null
+    },
+    {
+      "chunk_index": 70,
+      "page_number": 15,
+      "heading_path": null,
+      "content": "**Thời gian còn lại ngắn nhất**\n\n\\- Là thuật toán điều độ có phân phối lại\n\n\\- Khi một tiến trình mới xuất hiện, HĐH so sánh thời gian còn lại của tiến trình mới và thời gian còn lại của tiến trình đang chạy. Nếu tiến trình mới xuất hiện có thời gian còn lại ngắn hơn, thì HĐH thu hồi CPU của tiến trình đang chạy và cấp CPU cho tiến trình mới xuất hiện\n\n\\- Thời gian chờ đợi trung bình nhỏ\n\n\\- HĐH phải dự đoán độ dài chu kì CPU của tiến trình\n\n\\- Việc chuyển đổi tiến trình ít hơn so với điều độ quay vòng\n\n\\- Minh hoạ:\n\n![Image](data:image/png...)\n\n**c) Trình bày thuật toán điều độ có mức ưu tiên**\n\n\\- Mỗi tiến trình có một mức ưu tiên\n\n\\- Tiến trình có mức ưu tiên cao hơn sẽ được cấp CPU trước\n\n\\- Các tiến trình có mức ưu tiên bằng nhau được điều độ theo FCFS",
+      "token_count": 192,
+      "embedding": null
+    },
+    {
+      "chunk_index": 71,
+      "page_number": 15,
+      "heading_path": null,
+      "content": "cao hơn sẽ được cấp CPU trước\n\n\\- Các tiến trình có mức ưu tiên bằng nhau được điều độ theo FCFS\n\n\\- Mức ưu tiên được xác định theo nhiều tiêu chí khác nhau\n\n\\- Minh hoạ: Tự lấy 1 ví dụ dễ dễ nào đó 😊)\n\n**Câu 8: Trình bày khái niệm luồng (thread) và mô hình đa luống. Vấn đề sở hữu tài nguyên của tiến trình và luồng. Phân tích ưu điểm của mô hình đa luồng**\n\n- Luồng: Mỗi đơn vị thực hiện lệnh của tiến trình, tức là một chuỗi lệnh được cấp phát CPU để thực hiện độc lập gọi là một luồng thực hiện\n- Mô hình đa luồng:\n\n\\+ Mỗi luồng cần có khả năng quản lý con trỏ lệnh, nội dung thanh ghi\n\n\\+ Luồng cũng có trạng thái riêng lưu trong khối quản lý luồng\n\n\\+ Luồng cũng cần có ngăn xếp\n\n\\+ Tất cả các luồng trong một tiến trình cùng chia sẻ 1 không gian nhớ với các tài nguyên",
+      "token_count": 194,
+      "embedding": null
+    },
+    {
+      "chunk_index": 72,
+      "page_number": 15,
+      "heading_path": null,
+      "content": "ngăn xếp\n\n\\+ Tất cả các luồng trong một tiến trình cùng chia sẻ 1 không gian nhớ với các tài nguyên\n\n\\+ Các luông cùng không gian địa chỉ có thể truy cập đến dữ liệu của tiến trình\n\n- Vấn đề sở hữu tài nguyên của tiến trình và luồng:\n\n\\+ Tiến trình vẫn là 1 đơn vị để HĐH cấp phát tài nguyên",
+      "token_count": 73,
+      "embedding": null
+    },
+    {
+      "chunk_index": 73,
+      "page_number": 16,
+      "heading_path": null,
+      "content": "\\+ Mỗi tiến trình sở hữu chung 1 số tài nguyên: không gian nhớ của tiến trình và một số tài nguyên khác: các file mở, thiết bị và cổng vào ra,…\n\n- Ưu điểm của mô hình đa luồng:\n\n\\+ Tăng hiệu năng và tiết kiệm thời gian: thời gian tạo mới, kết thúc và chuyển đổi ngữ cảnh giữa các luồng giảm đáng kể\n\n\\+ Dễ chia sẻ thông tin và tài nguyên: do toàn bộ tiến trình có chung không gian nhớ với các tài nguyên khác nên các luồng có thể trao đổi thông tin với nhau 1 cách dễ dàng thông qua biến toàn cục\n\n\\+ Tăng tính đáp ứng: Khi 1 tiến trình bị phong tỏa, các tiến trình khác vẫn xử lý yêu cầu người dùng bình thường\n\n\\+ Tận dụng kiến trúc nhiều CPU: Mỗi luồng được cấp 1 CPU riêng để thực hiện, như vậy tăng tốc độ của tiến trình",
+      "token_count": 182,
+      "embedding": null
+    },
+    {
+      "chunk_index": 74,
+      "page_number": 16,
+      "heading_path": null,
+      "content": "trúc nhiều CPU: Mỗi luồng được cấp 1 CPU riêng để thực hiện, như vậy tăng tốc độ của tiến trình\n\n\\+ Thuận lợi cho việc tổ chức chương trình: một số chương trình có thể tổ chức dễ dàng dưới dạng nhiều luồng thực hiện các công việc song song với nhau\n\n**Câu 9: Phân tích các vấn đề cần quan tâm trong sử dụng và quản lý tiến tình đồng thời đối với 3 dạng tiến trình: tiến trình độc lập có cạnh tranh tài nguyên, tiến trình hợp tác nhờ chia sẻ tài nguyên và tiến trình hợp tác nhờ trao đổi thông điệp**\n\n- Tiến trình độc lập có cạnh tranh tài nguyên:",
+      "token_count": 137,
+      "embedding": null
+    },
+    {
+      "chunk_index": 75,
+      "page_number": 16,
+      "heading_path": null,
+      "content": "và tiến trình hợp tác nhờ trao đổi thông điệp**\n\n- Tiến trình độc lập có cạnh tranh tài nguyên:\n\n\\+ Đảm bảo loại trừ tương hỗ:\n\\- Loại trừ tương hỗ là đảm bảo tiến trình này đang truy cập tài nguyên thì tiến trình khác không truy cập vào.\n\\- Tài nguyên đó gọi là tài nguyên nguy hiểm, đoạn chương trình yêu cầu sử dụng tài nguyên đó là đoạn nguy hiểm\n\\- Một thời điểm chỉ được có 1 tiến trình đang trong đoạn nguy hiểm của mình\n\n\\+ Tình trạng bế tắc: là tình trạng 2 hay nhiều tiến trình không hoạt động do phải chờ đợi nhau\n\n\\+ Tình trạng đói: tình trạng thời gian chờ đợi quá lâu mà không đến lượt sử dụng tài nguyên\n\n- Tiến trình hợp tác nhờ chia sẻ tài nguyên:\n\n\\+ Có thể chia sẻ thông tin nhờ chia sẻ vùng nhớ dùng chung\n\n\\+ Đòi hỏi đảm bảo loại trừ tương hỗ",
+      "token_count": 191,
+      "embedding": null
+    },
+    {
+      "chunk_index": 76,
+      "page_number": 16,
+      "heading_path": null,
+      "content": "Có thể chia sẻ thông tin nhờ chia sẻ vùng nhớ dùng chung\n\n\\+ Đòi hỏi đảm bảo loại trừ tương hỗ\n\n\\+ Xuất hiện tình trạng bế tắc và đói\n\n\\+ Yều cầu đảm bảo tính nhất quán dữ liệu\n\n\\+ Điều kiện chạy đua: tình huống mà một luồng/tiến trình đọc ghi dữ liệu dùng chung mà kết quả phụ thuộc vào thứ tự thao tác đọc/ghi\n\n- Đặt thao tác truy cập và cập nhật dữ liệu vào đoạn nguy hiểm\n- Sử dụng loại trừ tương hỗ để ngăn chặn thao tác này bị chen ngang\n- Tiến trình hợp tác nhờ trao đổi thông điệp:\n\n\\+ Có thể trao đổi thông tin trực tiếp với nhau bằng cách gửi thông điệp\n\n\\+ Cơ chế liên lạc được hỗ trợ bởi thư viện của ngôn ngữ lập trình hoặc HĐH\n\n\\+ không có yêu cầu loại trừ tương hỗ\n\n\\+ Có thể xuất hiện tình trạng bế tắc và đói.\n\n**Câu 10: Trình bày về 5 trạng thái của tiến trình**",
+      "token_count": 195,
+      "embedding": null
+    },
+    {
+      "chunk_index": 77,
+      "page_number": 16,
+      "heading_path": null,
+      "content": "Có thể xuất hiện tình trạng bế tắc và đói.\n\n**Câu 10: Trình bày về 5 trạng thái của tiến trình**\n\n- 5 trạng thái của tiến trình:\n\n\\+ Khởi tạo mới: tiến trình đang được khởi tạo\n\n\\+ sẵn sàng: tiến trình đang chờ được cấp phát CPU để thực hiện lệnh\n\n\\+ Chạy: lệnh của tiến trình đang được CPU chạy\n\n\\+ Chờ đợi: tiến trình chờ 1 sự kiện nào đó diễn ra\n\n\\+ Kết thúc: tiến trình thực hiện xong công việc nhưng chưa bị xóa khỏi bộ nhớ\n\n**![Image](data:image/png...)**\n\n- Ý nghĩa chuyển đổi trạng thái:",
+      "token_count": 124,
+      "embedding": null
+    },
+    {
+      "chunk_index": 78,
+      "page_number": 17,
+      "heading_path": null,
+      "content": "\\+ mới khởi tạo 🡪 sẵn sàng: tiến trình đã được khởi tạo xong và chuyển sang trạng thái sẵn sàng, chờ được nạp CPU để thực hiện lệnh\n\n\\+ Sẵn sàng 🡪 chạy: tiến trình được cấp phát CPU và chuyển sang trạng thái chạy\n\n\\+ Chạy 🡪 sẵn sàng: do điều độ hoặc do ngắt, tiến trình được chuyển sang trạng thái sẵn sàng, chờ được cấp phát CPU để thực hiện tiếp\n\n\\+ Chạy 🡪 chờ đợi: Tiến trình chỉ có thể được thực hiện khi 1 sự kiện nào đó xảy ra\n\n\\+ Chờ đợi 🡪 sẵn sàng: sự kiện chờ đợi được diễn ra, tiến trình chuyển sang trạng thái sẵn sàng và chờ được cấp phát CPU để thực hiện\n\n\\+ Chạy 🡪 kết thúc: Tiến trình được chạy xong và chuyển sang trạng thái kết thúc\n\n**Câu 11: Điều độ tiến trình là gì? Điều độ luồng khác điều độ tiến tình không? Trình bày về điều độ có phân phối lại và không phân phối lại?**",
+      "token_count": 200,
+      "embedding": null
+    },
+    {
+      "chunk_index": 79,
+      "page_number": 17,
+      "heading_path": null,
+      "content": "luồng khác điều độ tiến tình không? Trình bày về điều độ có phân phối lại và không phân phối lại?**\n\n- Khái niệm:\n\n\\+ Điều độ hay lập lịch là quyệt định xem tiến trình nào được sử dụng tài nguyên phần cứng khi nào, trong thời gian bao lâu\n\n\\+ Tập trung vào vấn đề điều độ CPU 🡪 quyết định thứ tự, thời gian sử dụng CPU\n\n- Điều độ luồng và điều độ tiến trình:\n\n\\+ hệ thống trước kia: tiến trình là đơn vị thực hiện chính 🡪 điều độ làm việc với tiến trình\n\n\\+ hệ thống hỗ trợ luồng: luồng mức nhân là đơn vị HĐH cấp cho CPU mà không phải tiến trình 🡪 thuật ngữ điều độ tiến trình sử dụng phổ biến tương đương điều độ luồng\n\n- **Điều độ có phân phối lại và không phân phối lại:**\n\n\\+ Điều độ có phân phối lại: HĐH sử dụng cơ chế ngắt để thu hồi CPU từ tiến trình đang trong trạng thái chạy",
+      "token_count": 198,
+      "embedding": null
+    },
+    {
+      "chunk_index": 80,
+      "page_number": 17,
+      "heading_path": null,
+      "content": "có phân phối lại: HĐH sử dụng cơ chế ngắt để thu hồi CPU từ tiến trình đang trong trạng thái chạy\n\n\\+ Điều độ không phân phối lại:\n\\- Tiến trình đang trong trạng thái chạy sẽ được sử dụng CPU cho đến khi xảy ra 1 trong những tình huồng sau:\n\n\\+ Tiến trình kết thúc\n\n\\+ Tiến trình chuyển sang trạng thái chờ khi thực hiện vào/ra\n\\- Điều độ hợp tác: chỉ thực hiện khi tiến trình hợp tác và nhường CPU. Nếu tiến trình không hợp tác, dùng CPU vô hạn 🡪 tiến trình khác sẽ không được cấp CPU\n\n**Câu 12: trình bày 1 giải pháp giúp không xảy ra bế tắc khi sử dụng cờ hiệu cho bài toán triết gia ăn cơm**",
+      "token_count": 149,
+      "embedding": null
+    },
+    {
+      "chunk_index": 81,
+      "page_number": 17,
+      "heading_path": null,
+      "content": "trình bày 1 giải pháp giúp không xảy ra bế tắc khi sử dụng cờ hiệu cho bài toán triết gia ăn cơm**\n\n- Đặt 2 thao tác lấy đũa của mỗi triết gia vào đoạn nguy hiểm nhằm đảm bảo mỗi triết gia đều được lấy 2 chiếc đũa 1 lúc\n- Thực hiện quy ước bất đối xứng: người ngồi vị trí chẵn lấy đũa trái trước phải sau, người ngồi vị trí lẻ lấy đũa phải trước trái sau\n- Tại mỗi thời điểm chỉ có tối đa 4 người ngồi vào bàn\n\n**Câu 13: Trình bày về dòng mức nhân và dòng mức người dùng. Nêu ưu nhược điểm**\n\n**\\***Dòng mức nhân:",
+      "token_count": 129,
+      "embedding": null
+    },
+    {
+      "chunk_index": 82,
+      "page_number": 17,
+      "heading_path": null,
+      "content": "13: Trình bày về dòng mức nhân và dòng mức người dùng. Nêu ưu nhược điểm**\n\n**\\***Dòng mức nhân:\n\n- Do HĐH tạo ra và quản lý\n- HĐH cung cấp giao diện lập trình: gồm các lời gọi hệ thống giúp trình ứng dụng có thể yêu cầu nhằm tạo/xóa luồng, thay đổi các tham số liên quan đến quản lý luồng\n- Ưu điểm: tăng tính đáp ứng và khả năng thực hiện đồng thời của các luồng trong một tiến trình\n- Nhược điểm: việc tạo và chuyển đổi luồng thực hiện trong mức nhân 🡪 tốc độ chậm\n\n\\*Dòng mức người dùng:\n\n- Do trình ứng dụng tự tạo ra và quản lý\n- HĐH coi tiến trình là một đơn vị duy nhất, có 1 trạng thái duy nhất\n- Việc phân phối CPU được thực hiện trên cả tiến trình\n- Ưu điểm:",
+      "token_count": 168,
+      "embedding": null
+    },
+    {
+      "chunk_index": 83,
+      "page_number": 18,
+      "heading_path": null,
+      "content": "\\+ Việc chuyển đổi luồng giữa các tiến trình không cần chuyển sang mức nhân 🡪 tiết kiệm thời gian\n\n\\+ Trình ứng dụng có thể điều độ theo đặc điểm riêng của mình, không phụ thuộc vào cách điều độ của HĐH\n\n\\+ Có thể sử dụng trên cả những HĐH không hỗ trợ đa luồng\n\n- Nhược điểm:\n\n\\+ Khi một luồng gọi lời gọi hệ thống và bị phong tỏa, toàn bộ tiến trình sẽ dừng lại 🡪 không tận dụng được ưu điểm về tính đáp ứng của mô hình đa luồng\n\n\\+ không cho phép tận dụng kiến trúc nhiều CPU\n\n**Câu 15: Trình bày về giải pháp sử dụng lệnh máy Test\\_and\\_set cho vấn đề loại trừ tương hỗ và đoạn nguy hiểm. Nêu ưu nhược điểm**\n\n\\*Trình bày giải pháp Test\\_and\\_set:",
+      "token_count": 164,
+      "embedding": null
+    },
+    {
+      "chunk_index": 84,
+      "page_number": 18,
+      "heading_path": null,
+      "content": "đề loại trừ tương hỗ và đoạn nguy hiểm. Nêu ưu nhược điểm**\n\n\\*Trình bày giải pháp Test\\_and\\_set:\n\n| **bool** **test\\_and\\_set**(**bool** &val) {  **bool** tmp = val;  val = true;  **return** tmp;  }  **bool** lock;  **const** **int** n;  **void** **P**(**int** i) {  **for**(;;) {  **while**(test\\_and\\_set(lock)) {  <đoạn nguy hiểm>  lock = false;  <phần tiến trình còn lại>  }  }  }  **void** **main**() {  lock = false;  // thực hiện đồng thời n tiến trình  startProcess(P(**0**));  startProcess(P(**1**));  ...  startProcess(P(n));  } |\n| --- |\n\n\\*Ưu điểm:\n\n- Việc sử dụng tương đối đơn giản và trực quan\n- Có thể sử dụng để đồng bộ nhiều tiến trình\n- Có thể sử dụng trong trường hợp đa xử lý với nhiều CPU nhưng có bộ nhớ chung\n\n\\*Nhược điểm:\n\n- Chờ đợi tích cực\n- Có thể gây đói tài nguyên",
+      "token_count": 200,
+      "embedding": null
+    },
+    {
+      "chunk_index": 85,
+      "page_number": 18,
+      "heading_path": null,
+      "content": "với nhiều CPU nhưng có bộ nhớ chung\n\n\\*Nhược điểm:\n\n- Chờ đợi tích cực\n- Có thể gây đói tài nguyên\n\n**Câu 16: Trình bày giải thuật Peterson cho vấn đề loại trừ tương hỗ và đoạn nguy hiểm. Nêu ưu nhược điểm.**\n\n\\*Trình bày giải thuật Peterson:\n\n| **bool** flag\\[**2**\\];  **int** turn;  **void** **P0**() {  **for**(;;) {  flag\\[**0**\\] = true;  turn = **1**;  **while**(flag\\[**1**\\] == true && turn == **1**);  <đoạn nguy hiểm>  flag\\[**0**\\] = false;  <phần còn lại của tiến trình>  }  }  **void** **P1**() {  **for**(;;) {  flag\\[**1**\\] = true;  turn = **0**;  **while**(flag\\[**0**\\] == true && turn == **0**);  <đoạn nguy hiểm>  flag\\[**1**\\] = true;  <phần còn lại của tiến trình>  }  }  **void** **main**() {  flag\\[**0**\\] = flag\\[**1**\\] = turn = **0**;  startProcess(P0());",
+      "token_count": 196,
+      "embedding": null
+    },
+    {
+      "chunk_index": 86,
+      "page_number": 18,
+      "heading_path": null,
+      "content": "}  }  **void** **main**() {  flag\\[**0**\\] = flag\\[**1**\\] = turn = **0**;  startProcess(P0());  startProcess(P1());  } |\n| --- |\n\n\\*Ưu điểm:\n\n- Điều kiện loại trừ tương hỗ\n- Điều kiện tiến triển:\n- P0 sẽ được P1 ngăn chặn vào đoạn nguy hiểm nếu flag\\[1\\] = 1 và turn=1 luôn đúng\n- Có 2 khả năng P1 ở ngoài đoạn nguy hiểm:\n- P1 chưa sẵn sàng vào đoạn nguy hiểm, flag\\[1\\] = false, lúc này P0 vào ngay đoạn nguy hiểm\n- P1 đã đặt flag\\[1\\] = true và đang ở trong vòng lặp while 🡪 turn = 0 hoặc = 1:\n  - turn = 0: P0 được đưa vào đoạn nguy hiểm ngay\n  - turn = 1: P1 được đưa vào đoạn nguy hiểm, đặt flag\\[1\\] = false, trở lại khả năng 1\n- Chờ đợi có giới hạn\n\n\\*Khuyết điểm:",
+      "token_count": 169,
+      "embedding": null
+    },
+    {
+      "chunk_index": 87,
+      "page_number": 18,
+      "heading_path": null,
+      "content": "vào đoạn nguy hiểm, đặt flag\\[1\\] = false, trở lại khả năng 1\n- Chờ đợi có giới hạn\n\n\\*Khuyết điểm:\n\n- Sử dụng trên thực tế tương đối phức tạp\n- Đòi hỏi tiến trình yêu cầu vào đoạn nguy hiểm đang ở trạng thái chờ đợi tích cực\n- Tiến trình vẫn phải sử dụng CPU để kiểm tra xem có thể vào đoạn nguy hiểm không\n- Gây lãng phí CPU",
+      "token_count": 82,
+      "embedding": null
+    },
+    {
+      "chunk_index": 88,
+      "page_number": 19,
+      "heading_path": null,
+      "content": "**Câu 17: Trình bày giải pháp sử dụng Monitor cho vấn đề loại trừ tương hỗ và đoạn nguy hiểm. Nêu ưu nhược điểm. Sử dụng Monitor cho bài toán Người sản xuất, người tiêu dùng với bộ đệm hạn chế.**\n\n\\*Trình bày giải pháp sử dụng Monitor:\n\n- Monitor được định nghĩa dưới dạng một kiểu dữ liệu trừu tượng của ngôn ngữ bậc cao\n- Gồm một dữ liệu riêng, hàm khởi tạo, một số phương thức hoặc hàm truy cập dữ liệu\n- Tiến trình/ dòng chỉ có thể truy cập monitor thông qua hàm khởi tạo monitor\n- Mỗi thời điểm chỉ có 1 tiến trình truy cập monitor, các tiến trình khác gọi monitor sẽ bị phong toả, xếp vào hàng đợi của monitor để chờ monitor giải phóng\n- Đặt tài nguyên nguy hiểm vào trong monitor => loại trừ tương hỗ\n- Sử dụng các biến điều kiện csignal() và cwait(). Trong đó:",
+      "token_count": 192,
+      "embedding": null
+    },
+    {
+      "chunk_index": 89,
+      "page_number": 19,
+      "heading_path": null,
+      "content": "vào trong monitor => loại trừ tương hỗ\n- Sử dụng các biến điều kiện csignal() và cwait(). Trong đó:\n  - x.cwait(): tiến trình ở trong monitor và bị phong toả, chờ điều kiện x xảy ra, tiến trình được xếp vào hàng đợi của biến x\n  - x.csignal(): báo hiệu điều kiện x đã xảy ra, nếu có tiến trình nào đang bị phong toả khi gọi x.cwait() thì sẽ được giải phóng\n\n\\*Ưu điểm:\n\n- Loại trừ tương hỗ\n- Điều kiện tiến triển\n- Chờ đợi có giới hạn\n\n\\*Bài toán người sản xuất, người tiêu dùng sử dụng Monitor\n\n| Monitor BoundedBuffer {  Product Buffer\\[N\\];  **int** count;  condition notFull, notEmpty;  BoundedBuffer() {  count = **0**;  }  **void** append(Product x) {  **if**(count == N) {  notFull.cwait();  }  <thêm sản phẩm x vào bộ đệm>  count++;  notEmpty.csignal();  }  **void** take(Product x) {",
+      "token_count": 198,
+      "embedding": null
+    },
+    {
+      "chunk_index": 90,
+      "page_number": 19,
+      "heading_path": null,
+      "content": "}  <thêm sản phẩm x vào bộ đệm>  count++;  notEmpty.csignal();  }  **void** take(Product x) {  **if**(count == **0**) {  notEmpty.cwait();  }  <lấy sản phẩm x ra khỏi bộ đệm>  count--;  notFull.csignal();  }  }  **void** Producer() {  **for**(;;) {  <sản xuất sản phẩm x>  BoundedBuffer.append(x);  }  }  **void** Consumer() {  **for**(;;) {  BoundedBuffer.take(x);  <tiêu dùng sản phẩm x>  }  }  **void** main() {  // thực hiện song song Producer() và Consumer()  } |\n| --- |\n\n**Câu 18: Trình bày giải pháp sử dụng Cờ hiệu cho vấn đề loại trừ tương hỗ và đoạn nguy hiểm. Nêu ưu nhược điểm. Sử dụng Cờ hiệu cho bài toán Người sản xuất, người tiêu dùng với bộ đệm hạn chế. Sử dụng Cờ hiệu cho bài toán Triết gia ăn cơm.**\n\n\\*Trình bày giải pháp Cờ hiệu:",
+      "token_count": 188,
+      "embedding": null
+    },
+    {
+      "chunk_index": 91,
+      "page_number": 19,
+      "heading_path": null,
+      "content": "bộ đệm hạn chế. Sử dụng Cờ hiệu cho bài toán Triết gia ăn cơm.**\n\n\\*Trình bày giải pháp Cờ hiệu:\n\n| **struct** **Semaphore** {  **int** value;  Process \\*queue;  }  **void** wait(Semaphore &s) {  s.value--;  **if**(s.value < **0**) {  <cho tiến trình gọi wait(s) vào s.queue>  block();  }  }  **void** signal(Semaphore &s) {  s.value++;  **if**(s.value <= **0**) {  <lấy **1** tiến trình P từ s.queue>  wakeup(P);  }  }  Semaphore s = **1**;  **const** **int** n;  **void** **P**(**int** i) {  **for**(;;) {  wait(s);  <đoạn nguy hiểm>  signal(s);  <phần còn lại của tiến trình>  }  }  **void** **main**() {  // thực hiện đồng thời n tiến trình  startProcess(P(**0**));  startProcess(P(**1**));  ...  startProcess(P(n));  } |\n| --- |\n\n\\*Ưu điểm:\n\nKhông chờ đợi tích cực\n\nLoại trừ tương hỗ",
+      "token_count": 197,
+      "embedding": null
+    },
+    {
+      "chunk_index": 92,
+      "page_number": 19,
+      "heading_path": null,
+      "content": "...  startProcess(P(n));  } |\n| --- |\n\n\\*Ưu điểm:\n\nKhông chờ đợi tích cực\n\nLoại trừ tương hỗ\n\nĐiều kiện tiến triển\n\nChờ đợi có giới hạn\n\n\\*Bài toán người sản xuất, người tiêu dùng sử dụng Cờ hiệu",
+      "token_count": 49,
+      "embedding": null
+    },
+    {
+      "chunk_index": 93,
+      "page_number": 20,
+      "heading_path": null,
+      "content": "| **struct** **Semaphore** {  **int** value;  Process \\*queue;  }  **void** wait(Semaphore &s) {  s.value--;  **if**(s.value < **0**) {  <cho tiến trình gọi wait(s) vào s.queue>  block();  }  }  **void** signal(Semaphore &s) {  s.value++;  **if**(s.value <= **0**) {  <lấy **1** tiến trình P từ s.queue>  wakeup(P);  }  }  Semaphore lock = **1**;  Semaphore full = n;  Semaphore empty = **0**;  **const** **int** n;  **void** **Producer**() {  **for**(;;) {  <sản xuất sản phẩm x>  wait(lock);  wait(full);  <thêm sản phẩm x vào bộ đệm>  signal(lock);  signal(empty);  }  }  **void** **Consumer**() {  **for**(;;) {  wait(lock);  wait(empty);  <lấy **1** sản phẩm x từ bộ đệm>  signal(lock);  signal(full);  <tiêu dùng sản phẩm x>  }  }  **void** **main**() {  // thực hiện đồng thời Producer() và",
+      "token_count": 200,
+      "embedding": null
+    },
+    {
+      "chunk_index": 94,
+      "page_number": 20,
+      "heading_path": null,
+      "content": "<tiêu dùng sản phẩm x>  }  }  **void** **main**() {  // thực hiện đồng thời Producer() và Consumer()  } |\n| --- |\n\n\\*Bài toán triết gia ăn cơm sử dụng Cờ hiệu\n\n| **struct** **Semaphore** {  **int** value;  Process \\*queue;  }  **void** wait(Semaphore &s) {  s.value--;  **if**(s.value < **0**) {  <cho tiến trình gọi wait(s) vào s.queue>  block();  }  }  **void** signal(Semaphore &s) {  s.value++;  **if**(s.value <= **0**) {  <lấy **1** tiến trình P từ s.queue>  wakeup(P);  }  }  Semaphore chopsticks\\[**5**\\] = {**1**, **1**, **1**, **1**, **1**};  **void** **Philosopher**(**int** i) {  **for**(;;) {  wait(chopticks\\[i\\]);  wait(chopticks\\[(i + **1**) % **5**\\]);  <ăn cơm>  signal(chopticks\\[i\\]);  signal(chopticks\\[(i + **1**) % **5**\\]);  <suy nghĩ>  }  }  **void** **main**() {",
+      "token_count": 197,
+      "embedding": null
+    },
+    {
+      "chunk_index": 95,
+      "page_number": 20,
+      "heading_path": null,
+      "content": "signal(chopticks\\[(i + **1**) % **5**\\]);  <suy nghĩ>  }  }  **void** **main**() {  startProcess(**Philosopher**(1));  startProcess(**Philosopher**(2));  startProcess(**Philosopher**(3));  startProcess(**Philosopher**(4));  startProcess(**Philosopher**(5));  } |\n| --- |\n\n\\*Ngăn ngừa bế tắc cho bài toán Triết gia ăn cơm\n\n| **struct** **Semaphore** {  **int** value;  Process \\*queue;  }  **void** wait(Semaphore &s) {  s.value--;  **if**(s.value < **0**) {  <cho tiến trình gọi wait(s) vào s.queue>  block();  }  }  **void** signal(Semaphore &s) {  s.value++;  **if**(s.value <= **0**) {  <lấy **1** tiến trình P từ s.queue>  wakeup(P);  }  }  Semaphore chopsticks\\[**5**\\] = {**1**, **1**, **1**, **1**, **1**};  Semaphore table = 4;  **void** **Philosopher**(**int** i) {  **for**(;;) {",
+      "token_count": 198,
+      "embedding": null
+    },
+    {
+      "chunk_index": 96,
+      "page_number": 20,
+      "heading_path": null,
+      "content": "**1**, **1**, **1**};  Semaphore table = 4;  **void** **Philosopher**(**int** i) {  **for**(;;) {  wait(table);  wait(chopticks\\[i\\]);  wait(chopticks\\[(i + **1**) % **5**\\]);  <ăn cơm>  signal(chopticks\\[i\\]);  signal(chopticks\\[(i + **1**) % **5**\\]);  signal(table);  <suy nghĩ>  }  }  **void** **main**() {  startProcess(**Philosopher**(1));  startProcess(**Philosopher**(2));  startProcess(**Philosopher**(3));  startProcess(**Philosopher**(4));  startProcess(**Philosopher**(5));  } |\n| --- |",
+      "token_count": 125,
+      "embedding": null
+    }
+  ],
+  "items": [],
+  "compiled_at": "2026-12-07T04:02:44.424Z",
+  "used_ai": false
+}

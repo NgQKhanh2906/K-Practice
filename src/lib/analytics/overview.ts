@@ -44,6 +44,11 @@ export interface AnalyticsLogInput {
   durationMs?: number;
 }
 
+export interface AnalyticsLogBucketInput {
+  vnDate: string;
+  count: number;
+}
+
 export interface AnalyticsAttemptInput {
   id: string;
   subjectId: string;
@@ -219,15 +224,59 @@ export function computeAnalyticsSummary(params: {
   items: ReadonlyArray<AnalyticsItemInput>;
   cards: ReadonlyArray<AnalyticsCardInput>;
   logs: ReadonlyArray<AnalyticsLogInput>;
+  logBuckets?: ReadonlyArray<AnalyticsLogBucketInput>;
+  totalReviewsCount?: number;
   attempts: ReadonlyArray<AnalyticsAttemptInput>;
   now?: Date;
 }): AnalyticsOverviewSummary {
   const now = params.now ?? new Date();
   const nowMs = now.getTime();
-  const reviewedDates = params.logs.map((log) => log.reviewedAt);
 
-  const studyStreakDays = computeStudyStreak(reviewedDates, now);
-  const reviewsLast7Days = buildLast7DaysActivity(reviewedDates, now);
+  let studyStreakDays = 0;
+  let reviewsLast7Days: DailyActivityPoint[];
+
+  if (params.logBuckets) {
+    const todayStr = toVietnamCalendarDate(now);
+    const countsByDate = new Map<string, number>();
+    const activeDays = new Set<string>();
+    for (const bucket of params.logBuckets) {
+      if (bucket.count > 0 && bucket.vnDate) {
+        countsByDate.set(bucket.vnDate, bucket.count);
+        if (todayStr && bucket.vnDate <= todayStr) {
+          activeDays.add(bucket.vnDate);
+        }
+      }
+    }
+    if (todayStr && activeDays.size > 0) {
+      const yesterdayStr = shiftCalendarDate(todayStr, -1);
+      let cursor: string | null = activeDays.has(todayStr)
+        ? todayStr
+        : activeDays.has(yesterdayStr)
+          ? yesterdayStr
+          : null;
+      while (cursor && activeDays.has(cursor)) {
+        studyStreakDays += 1;
+        cursor = shiftCalendarDate(cursor, -1);
+      }
+    }
+    reviewsLast7Days = [];
+    if (todayStr) {
+      for (let offset = -6; offset <= 0; offset += 1) {
+        const dateStr = shiftCalendarDate(todayStr, offset);
+        const [, mm, dd] = dateStr.split("-");
+        reviewsLast7Days.push({
+          date: dateStr,
+          label: `${dd}/${mm}`,
+          count: countsByDate.get(dateStr) ?? 0,
+        });
+      }
+    }
+  } else {
+    const reviewedDates = params.logs.map((log) => log.reviewedAt);
+    studyStreakDays = computeStudyStreak(reviewedDates, now);
+    reviewsLast7Days = buildLast7DaysActivity(reviewedDates, now);
+  }
+
   const reviewsToday =
     reviewsLast7Days.length > 0
       ? reviewsLast7Days[reviewsLast7Days.length - 1].count
@@ -405,7 +454,7 @@ export function computeAnalyticsSummary(params: {
       essay_items: essayItemsCount,
       sql_items: sqlItemsCount,
       fsrs_cards: activeCardsCount,
-      total_reviews: params.logs.length,
+      total_reviews: params.totalReviewsCount ?? params.logs.length,
       completed_exams: completedExamsCount,
     },
   };

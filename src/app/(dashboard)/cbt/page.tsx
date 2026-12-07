@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, sql } from "drizzle-orm";
 import { ArrowLeft, Brain, Clock, Play, Shuffle } from "lucide-react";
 import {
   ExamBuilderForm,
@@ -9,6 +9,7 @@ import {
 import { EmptyState } from "@/components/shared/empty-state";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { InfoTooltip } from "@/components/ui/info-tooltip";
 import { getServerSession } from "@/lib/auth/session";
 import {
   ensureUserFsrsCards,
@@ -28,15 +29,14 @@ export default async function CbtLauncherPage() {
   const userId = session.user.id;
   await ensureUserFsrsCards(userId);
 
-  const [subjectRows, mcqRows, recentInterleaved] = await Promise.all([
+  const [subjectRows, mcqTopicStats, recentInterleaved] = await Promise.all([
     getEffectiveSubjectsForUser(userId),
     appDb
       .select({
-        id: studyItems.id,
         subjectId: studyItems.subjectId,
         topicTag: studyItems.topicTag,
-        cardLapses: fsrsCards.lapses,
-        cardConsecutiveAgain: fsrsCards.consecutiveAgain,
+        verifiedCount: sql<number>`COUNT(*)`,
+        weakCount: sql<number>`SUM(CASE WHEN COALESCE(${fsrsCards.lapses}, 0) >= 1 OR COALESCE(${fsrsCards.consecutiveAgain}, 0) >= 1 THEN 1 ELSE 0 END)`,
       })
       .from(studyItems)
       .leftJoin(
@@ -52,7 +52,8 @@ export default async function CbtLauncherPage() {
           eq(studyItems.itemType, "mcq"),
           eq(studyItems.isVerified, true)
         )
-      ),
+      )
+      .groupBy(studyItems.subjectId, studyItems.topicTag),
     appDb
       .select({
         id: examAttempts.id,
@@ -80,21 +81,16 @@ export default async function CbtLauncherPage() {
     Map<string, { verifiedCount: number; weakCount: number }>
   >();
 
-  for (const row of mcqRows) {
+  for (const row of mcqTopicStats) {
     let subjTopics = topicStatsBySubject.get(row.subjectId);
     if (!subjTopics) {
       subjTopics = new Map();
       topicStatsBySubject.set(row.subjectId, subjTopics);
     }
-    const cur = subjTopics.get(row.topicTag) ?? {
-      verifiedCount: 0,
-      weakCount: 0,
-    };
-    cur.verifiedCount += 1;
-    if ((row.cardLapses ?? 0) >= 1 || (row.cardConsecutiveAgain ?? 0) >= 1) {
-      cur.weakCount += 1;
-    }
-    subjTopics.set(row.topicTag, cur);
+    subjTopics.set(row.topicTag, {
+      verifiedCount: Number(row.verifiedCount ?? 0),
+      weakCount: Number(row.weakCount ?? 0),
+    });
   }
 
   const builderSubjects: BuilderSubjectOption[] = subjectRows.map((subj) => {
@@ -134,59 +130,81 @@ export default async function CbtLauncherPage() {
               Quay lại Trắc nghiệm
             </Link>
           </div>
-          <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-[var(--text-primary)]">
-            <Shuffle className="h-6 w-6 text-[var(--brand-primary)]" />
-            Phòng thi Interleaved CBT
-          </h1>
+          <div className="flex items-center gap-2">
+            <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+              <Shuffle className="h-6 w-6 text-[var(--brand-primary)]" />
+              Phòng thi Trộn chương
+            </h1>
+            <InfoTooltip
+              title="Phòng thi Interleaved CBT"
+              content="Chế độ thi toàn màn hình bắt buộc trộn ít nhất 2 chủ đề khác nhau và tráo thứ tự phương án, giúp bạn rèn phản xạ nhận diện dạng bài thay vì làm theo thói quen vị trí chương."
+            />
+          </div>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">
-            Giao diện toàn màn hình không xao nhãng, bắt buộc trộn câu hỏi từ
-            tối thiểu 2 chủ đề khác nhau để rèn phản xạ phân biệt dạng bài.
+            Giao diện làm bài tập trung không xao nhãng, kết hợp câu hỏi từ tối
+            thiểu 2 chủ đề khác nhau.
           </p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <Card>
-          <CardContent className="flex items-start gap-3.5 p-5">
+          <CardContent className="flex items-start gap-3.5 p-5 md:p-5">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand-primary)]/12 text-[var(--brand-primary)]">
               <Shuffle className="h-5 w-5" />
             </span>
-            <div>
-              <h2 className="text-sm font-semibold text-[var(--text-primary)]">
-                Trộn tối thiểu 2 chương
-              </h2>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-1.5">
+                <h2 className="text-sm font-semibold text-[var(--text-primary)]">
+                  Trộn tối thiểu 2 chương
+                </h2>
+                <InfoTooltip
+                  content="Thay vì làm từng chương tách rời dễ đoán công thức, đề trộn nhiều chủ đề buộc bạn tự xác định đúng phương pháp giải cho từng câu."
+                />
+              </div>
               <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
-                Ngăn não bộ đoán công thức theo quán tính vị trí chương học.
+                Rèn phản xạ nhận diện dạng bài thay vì đoán theo vị trí chương học.
               </p>
             </div>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="flex items-start gap-3.5 p-5">
+          <CardContent className="flex items-start gap-3.5 p-5 md:p-5">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand-secondary)]/12 text-[var(--brand-secondary)]">
               <Clock className="h-5 w-5" />
             </span>
-            <div>
-              <h2 className="text-sm font-semibold text-[var(--text-primary)]">
-                Toàn màn hình & Bấm giờ
-              </h2>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-1.5">
+                <h2 className="text-sm font-semibold text-[var(--text-primary)]">
+                  Toàn màn hình &amp; Bấm giờ
+                </h2>
+                <InfoTooltip
+                  content="Ẩn thanh điều hướng phụ trong lúc làm bài; hỗ trợ phím 1-4 chọn phương án và mũi tên trái/phải để chuyển câu nhanh."
+                />
+              </div>
               <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
-                Ẩn thanh điều hướng chính, hỗ trợ phím tắt 1-4 và mũi tên trái/phải.
+                Không gian làm bài gọn gàng, hỗ trợ phím tắt 1-4 và chuyển câu nhanh.
               </p>
             </div>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="flex items-start gap-3.5 p-5">
+          <CardContent className="flex items-start gap-3.5 p-5 md:p-5">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--status-warning-bg)] text-[var(--status-warning)]">
               <Brain className="h-5 w-5" />
             </span>
-            <div>
-              <h2 className="text-sm font-semibold text-[var(--text-primary)]">
-                Cập nhật FSRS & Cổng Feynman
-              </h2>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-1.5">
+                <h2 className="text-sm font-semibold text-[var(--text-primary)]">
+                  Ôn kỹ câu hay sai
+                </h2>
+                <InfoTooltip
+                  title="Cơ chế ghi nhớ & Câu hay sai"
+                  content="Kết quả làm bài tự động cập nhật lịch ôn tập ngắt quãng FSRS. Mặc định đáp án đúng luôn hiển thị ngay kèm nhãn Câu hay sai; bạn có thể bật Cổng Feynman trong Cài đặt (/settings) nếu muốn yêu cầu giải thích 2 câu trước khi mở đáp án."
+                />
+              </div>
               <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
-                Câu sai lặp lại từ 2 lần trở lên tự động kích hoạt Cổng Feynman.
+                Tự động lưu tiến độ ôn, đánh dấu câu hay sai và tùy chọn Cổng Feynman trong Cài đặt.
               </p>
             </div>
           </CardContent>

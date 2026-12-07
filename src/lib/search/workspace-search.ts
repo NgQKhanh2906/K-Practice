@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { z } from "zod";
 import { appDb } from "@/lib/db";
 import {
@@ -11,9 +11,6 @@ import {
   documents,
   studyItems,
   subjects,
-  type EssayContent,
-  type McqContent,
-  type SqlContent,
   type SqlTaxonomyTag,
 } from "@/lib/db/schema";
 import { SQL_TAXONOMY_MAP } from "@/lib/sql-judge/taxonomy";
@@ -208,43 +205,43 @@ export function rankSearchResults(
   return scored.slice(0, limit).map((entry) => entry.result);
 }
 
-function buildStudyItemCandidate(row: {
+function buildStudyItemCandidateFromProjected(row: {
   id: string;
   itemType: "mcq" | "essay" | "sql";
   topicTag: string;
   taxonomyTag: SqlTaxonomyTag | null;
   isVerified: boolean;
-  contentJson: McqContent | EssayContent | SqlContent;
   subjectName: string | null;
+  sqlTitle: string | null;
+  promptPreview: string | null;
+  questionPreview: string | null;
 }): WorkspaceSearchCandidate {
   const subjectName = row.subjectName ?? null;
   const verifySuffix = row.isVerified ? "" : " (Chờ hậu kiểm)";
 
   if (row.itemType === "sql") {
-    const sqlContent = row.contentJson as SqlContent;
     const taxName = row.taxonomyTag
       ? (SQL_TAXONOMY_MAP[row.taxonomyTag]?.name ?? row.taxonomyTag)
       : null;
     return {
       id: row.id,
       kind: "sql",
-      title: truncateText(sqlContent.title || row.topicTag),
+      title: truncateText(row.sqlTitle || row.topicTag),
       subtitle: taxName
         ? `${row.topicTag} · ${taxName}${verifySuffix}`
         : `${row.topicTag}${verifySuffix}`,
       href: `/sql-lab/${row.id}`,
       badge: row.taxonomyTag ?? "SQL Lab",
       subject_name: subjectName,
-      searchable_extra: `${sqlContent.prompt_markdown ?? ""} ${taxName ?? ""}`,
+      searchable_extra: `${row.promptPreview ?? ""} ${taxName ?? ""}`,
     };
   }
 
   if (row.itemType === "essay") {
-    const essayContent = row.contentJson as EssayContent;
     return {
       id: row.id,
       kind: "essay",
-      title: truncateText(essayContent.prompt_markdown || row.topicTag),
+      title: truncateText(row.promptPreview || row.topicTag),
       subtitle: `${row.topicTag}${verifySuffix}`,
       href: row.isVerified ? "/essay" : "/verify",
       badge: "Tự luận",
@@ -253,17 +250,32 @@ function buildStudyItemCandidate(row: {
     };
   }
 
-  const mcqContent = row.contentJson as McqContent;
   return {
     id: row.id,
     kind: "mcq",
-    title: truncateText(mcqContent.question_markdown || row.topicTag),
+    title: truncateText(row.questionPreview || row.topicTag),
     subtitle: `${row.topicTag}${verifySuffix}`,
     href: row.isVerified ? "/quiz" : "/verify",
     badge: "Trắc nghiệm",
     subject_name: subjectName,
     searchable_extra: row.topicTag,
   };
+}
+
+const SEARCH_CANDIDATES_TTL_MS = 45_000;
+const MAX_SEARCH_CACHE_USERS = 20;
+const globalForSearchCache = globalThis as typeof globalThis & {
+  __kpracticeSearchCandidatesCache?: Map<
+    string,
+    { expiresAt: number; candidates: WorkspaceSearchCandidate[] }
+  >;
+};
+
+function getSearchCandidatesCache() {
+  if (!globalForSearchCache.__kpracticeSearchCandidatesCache) {
+    globalForSearchCache.__kpracticeSearchCandidatesCache = new Map();
+  }
+  return globalForSearchCache.__kpracticeSearchCandidatesCache;
 }
 
 /**
@@ -284,6 +296,23 @@ export async function searchWorkspace(params: {
       query: "",
       total: 0,
       results: [],
+    };
+  }
+
+  const cacheKey = `${params.userId}:${searchType}`;
+  const nowMs = Date.now();
+  const cache = getSearchCandidatesCache();
+  const cached = cache.get(cacheKey);
+  if (cached && cached.expiresAt > nowMs) {
+    const allMatches = rankSearchResults(
+      trimmedQuery,
+      cached.candidates,
+      cached.candidates.length
+    );
+    return {
+      query: trimmedQuery,
+      total: allMatches.length,
+      results: allMatches.slice(0, limit),
     };
   }
 
@@ -329,8 +358,10 @@ export async function searchWorkspace(params: {
             topicTag: studyItems.topicTag,
             taxonomyTag: studyItems.taxonomyTag,
             isVerified: studyItems.isVerified,
-            contentJson: studyItems.contentJson,
             subjectName: subjects.name,
+            sqlTitle: sql<string | null>`JSON_UNQUOTE(JSON_EXTRACT(${studyItems.contentJson}, '$.title'))`,
+            promptPreview: sql<string | null>`LEFT(JSON_UNQUOTE(JSON_EXTRACT(${studyItems.contentJson}, '$.prompt_markdown')), 300)`,
+            questionPreview: sql<string | null>`LEFT(JSON_UNQUOTE(JSON_EXTRACT(${studyItems.contentJson}, '$.question_markdown')), 300)`,
           })
           .from(studyItems)
           .leftJoin(subjects, eq(studyItems.subjectId, subjects.id))
@@ -368,8 +399,19 @@ export async function searchWorkspace(params: {
   }
 
   for (const item of itemRows) {
-    candidates.push(buildStudyItemCandidate(item));
+    candidates.push(buildStudyItemCandidateFromProjected(item));
   }
+
+  if (cache.size >= MAX_SEARCH_CACHE_USERS) {
+    const oldestKey = cache.keys().next().value;
+    if (oldestKey !== undefined) {
+      cache.delete(oldestKey);
+    }
+  }
+  cache.set(cacheKey, {
+    expiresAt: nowMs + SEARCH_CANDIDATES_TTL_MS,
+    candidates,
+  });
 
   const allMatches = rankSearchResults(
     trimmedQuery,

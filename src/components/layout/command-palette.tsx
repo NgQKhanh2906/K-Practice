@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { useRouter } from "next/navigation";
 import {
   ArrowRight,
   BookOpen,
@@ -21,6 +20,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useNavigationStatus } from "./navigation-progress";
 
 export interface CommandPaletteProps {
   open: boolean;
@@ -105,7 +105,7 @@ const ROUTE_SHORTCUTS: RouteShortcut[] = [
   },
   {
     id: "route-cbt",
-    title: "Phòng thi Interleaved CBT",
+    title: "Phòng thi Trộn chương",
     subtitle: "Thi trộn đa chương toàn màn hình không xao nhãng",
     href: "/cbt",
     keywords: "cbt phong thi interleaved tron chuong",
@@ -114,8 +114,8 @@ const ROUTE_SHORTCUTS: RouteShortcut[] = [
   },
   {
     id: "route-essay",
-    title: "Tự luận RAG",
-    subtitle: "Chấm Analytic Checklist 3 mức và cổng Feynman",
+    title: "Luyện Tự luận",
+    subtitle: "Sinh và chấm câu hỏi tự luận đối chiếu giáo trình gốc",
     href: "/essay",
     keywords: "tu luan essay rag feynman checklist",
     icon: FileText,
@@ -124,7 +124,7 @@ const ROUTE_SHORTCUTS: RouteShortcut[] = [
   {
     id: "route-sql",
     title: "SQL Lab",
-    subtitle: "Thực hành DQL, DML, DDL trên MySQL 8.0 Sandbox",
+    subtitle: "Thực hành truy vấn và kiểm tra tự động MySQL 8.0",
     href: "/sql-lab",
     keywords: "sql lab mysql sandbox dql dml ddl",
     icon: Database,
@@ -195,7 +195,7 @@ function getKindLabel(kind: SearchApiResult["kind"]): string {
 }
 
 function CommandPaletteDialog({ onClose }: { onClose: () => void }) {
-  const router = useRouter();
+  const { navigate } = useNavigationStatus();
   const inputRef = React.useRef<HTMLInputElement | null>(null);
   const [query, setQuery] = React.useState("");
   const [remoteResults, setRemoteResults] = React.useState<SearchApiResult[]>([]);
@@ -320,9 +320,9 @@ function CommandPaletteDialog({ onClose }: { onClose: () => void }) {
   const navigateTo = React.useCallback(
     (href: string) => {
       onClose();
-      router.push(href);
+      navigate(href);
     },
-    [onClose, router]
+    [navigate, onClose]
   );
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -352,7 +352,7 @@ function CommandPaletteDialog({ onClose }: { onClose: () => void }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/45 px-3 pt-16 backdrop-blur-sm sm:pt-24"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/45 px-3 pt-16 sm:pt-24"
       role="dialog"
       aria-modal="true"
       aria-label="Tìm kiếm nhanh không gian học tập"

@@ -1,0 +1,228 @@
+{
+  "relative_path": "hdh-bo-sung-word.items.json",
+  "title": "hdh-bo-sung-word.items",
+  "source_type": "docx",
+  "content_hash": "35c744bd92f31338d88fb99c7b7f9efbff9d65f458be4f852ae64b4defba9f95",
+  "total_pages": 1,
+  "raw_markdown": "<!-- PAGE:1 -->\n# Bộ câu hỏi biên soạn: hdh-bo-sung-word.items\n- [Tự luận] Trình bày khái niệm bộ nhớ ảo.\n- [Tự luận] Khái niệm điều độ tiến trình?\n- [Tự luận] Trình bày thuật toán điều độ có mức ưu tiên và cho ví dụ minh họa.\n- [Tự luận] Sử dụng Cờ hiệu (Semaphore) cho bài toán Triết gia ăn cơm (trình bày giải pháp cơ bản, chỉ ra nguy cơ bế tắc và các cách khắc phục triệt để).\n- [Tự luận] Phân biệt chi tiết hiện tượng Phân mảnh trong và Phân mảnh ngoài trong quản lý bộ nhớ của hệ điều hành.",
+  "chunks": [
+    {
+      "chunk_index": 0,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: hdh-bo-sung-word.items",
+      "content": "- [Tự luận] Trình bày khái niệm bộ nhớ ảo.\n- [Tự luận] Khái niệm điều độ tiến trình?\n- [Tự luận] Trình bày thuật toán điều độ có mức ưu tiên và cho ví dụ minh họa.\n- [Tự luận] Sử dụng Cờ hiệu (Semaphore) cho bài toán Triết gia ăn cơm (trình bày giải pháp cơ bản, chỉ ra nguy cơ bế tắc và các cách khắc phục triệt để).\n- [Tự luận] Phân biệt chi tiết hiện tượng Phân mảnh trong và Phân mảnh ngoài trong quản lý bộ nhớ của hệ điều hành.",
+      "token_count": 109,
+      "embedding": null
+    }
+  ],
+  "items": [
+    {
+      "external_key": "he-dieu-hanh:hdh-bo-sung-word.items.json:35c744bd92f3:essay:0",
+      "item_type": "essay",
+      "topic_tag": "Khái niệm Bộ nhớ ảo (Virtual Memory)",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 10,
+      "content_json": {
+        "prompt_markdown": "Trình bày khái niệm bộ nhớ ảo.",
+        "model_answer_markdown": "### Khái niệm Bộ nhớ ảo (Virtual Memory)\n\n* **Bộ nhớ ảo** là kỹ thuật sử dụng **bộ nhớ phụ (đĩa cứng/SSD)** làm phần mở rộng hỗ trợ lưu trữ tiến trình.\n* Các phần (trang) của tiến trình sẽ được chuyển qua lại giữa **bộ nhớ chính (RAM)** và **bộ nhớ phụ** theo nhu cầu thực thi.\n* Nhờ cơ chế này, hệ điều hành cho phép ==thực thi một tiến trình có kích thước lớn mà không cần nạp toàn bộ tiến trình vào bộ nhớ vật lý== cùng một lúc.\n* **Ý nghĩa:** Dung lượng ==bộ nhớ ảo có thể lớn hơn bộ nhớ vật lý (RAM) rất nhiều==, giúp chạy được nhiều chương trình lớn đồng thời với mức đa chương trình cao hơn.\n\n> [!TIP] Mối liên hệ với các câu khác\n> Kỹ thuật phổ biến nhất để hiện thực hóa bộ nhớ ảo là ==Phân trang kết hợp Nạp trang theo nhu cầu (Demand Paging)== và các thuật toán đổi trang (OPT, FIFO, LRU, Clock).",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu đúng bộ nhớ ảo là kỹ thuật dùng bộ nhớ phụ để lưu trữ và trao đổi từng phần tiến trình với bộ nhớ chính",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 10
+          },
+          {
+            "id": "c2",
+            "key_concept": "Nhấn mạnh cho phép thực thi tiến trình mà không cần nạp toàn bộ vào bộ nhớ vật lý",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 10
+          },
+          {
+            "id": "c3",
+            "key_concept": "Chỉ ra bộ nhớ ảo có thể lớn hơn bộ nhớ thực rất nhiều (bao gồm không gian trên đĩa)",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 10
+          }
+        ],
+        "point_tier": 2,
+        "question_code": "BS-1",
+        "source_origin": "word",
+        "chapter": "Chương 3: Quản lý Bộ nhớ & Bộ nhớ ảo",
+        "key_takeaways": [
+          "**Bộ nhớ ảo (Virtual Memory)** là kỹ thuật dùng **bộ nhớ phụ (đĩa)** kết hợp bộ nhớ chính (RAM) để lưu trữ và hoán đổi từng phần của tiến trình.",
+          "Cho phép ==thực thi tiến trình mà không cần nạp toàn bộ vào RAM==.",
+          "Dung lượng ==bộ nhớ ảo có thể lớn hơn bộ nhớ thực rất nhiều== (bao gồm không gian trên đĩa)."
+        ],
+        "source_page": 10
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-bo-sung-word.items.json:35c744bd92f3:essay:1",
+      "item_type": "essay",
+      "topic_tag": "Khái niệm điều độ tiến trình",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 14,
+      "content_json": {
+        "prompt_markdown": "Khái niệm điều độ tiến trình?",
+        "model_answer_markdown": "### Khái niệm Điều độ tiến trình (Process Scheduling)\n\n* ==Điều độ tiến trình là việc hệ điều hành quyết định tiến trình nào được sử dụng tài nguyên phần cứng nào, vào thời điểm nào và trong thời gian bao lâu==.\n* Trong hệ thống đa chương trình và chia sẻ thời gian, nhiều tiến trình cùng cạnh tranh tài nguyên (đặc biệt là CPU). Trọng tâm của điều độ là **điều độ CPU**: lựa chọn tiến trình hợp lý từ hàng đợi sẵn sàng để tối ưu hiệu suất CPU, thông lượng và thời gian chờ đợi.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Định nghĩa chính xác 3 yếu tố: tiến trình nào, sử dụng tài nguyên phần cứng nào, trong thời gian bao lâu",
+            "point_weight": 0.7,
+            "source_chunk_id": "curated",
+            "source_page": 14
+          },
+          {
+            "id": "c2",
+            "key_concept": "Nêu được vai trò trọng tâm trong điều độ CPU ở hệ thống nhiều tiến trình",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 14
+          }
+        ],
+        "point_tier": 1,
+        "question_code": "BS-2",
+        "source_origin": "word",
+        "chapter": "Chương 4: Quản lý Tiến trình & Đồng bộ",
+        "key_takeaways": [
+          "**Điều độ tiến trình (Process Scheduling)** là việc hệ điều hành quyết định ==tiến trình nào được sử dụng tài nguyên phần cứng nào, vào lúc nào và trong thời gian bao lâu==.",
+          "Trọng tâm chính là **điều độ CPU** (chọn tiến trình từ hàng đợi sẵn sàng để cấp CPU)."
+        ],
+        "source_page": 14
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-bo-sung-word.items.json:35c744bd92f3:essay:2",
+      "item_type": "essay",
+      "topic_tag": "Điều độ có mức ưu tiên (Priority) & Ví dụ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 15,
+      "content_json": {
+        "prompt_markdown": "Trình bày thuật toán điều độ có mức ưu tiên và cho ví dụ minh họa.",
+        "model_answer_markdown": "### 1. Thuật toán điều độ có mức ưu tiên (Priority Scheduling)\n\n* **Nguyên tắc:** Mỗi tiến trình được gán một ==mức độ ưu tiên== (dựa trên tiêu chí nội tại như bộ nhớ, thời gian hoặc tiêu chí ngoài như độ quan trọng người dùng).\n* Tiến trình có **mức ưu tiên cao hơn** sẽ được chọn cấp CPU trước.\n* Nếu có nhiều tiến trình **cùng mức ưu tiên**, chúng được xếp hàng và điều độ theo nguyên tắc ==FCFS==.\n* Có thể chạy theo cơ chế **không phân phối lại** hoặc **có phân phối lại** (thu hồi CPU nếu có tiến trình mới ưu tiên cao hơn xuất hiện).\n* *Nhược điểm cần lưu ý:* Tiến trình ưu tiên thấp có thể bị **đói (Starvation)** nếu liên tục có tiến trình ưu tiên cao hơn xuất hiện (khắc phục bằng *Aging* — tăng dần độ ưu tiên theo thời gian chờ).\n\n### 2. Ví dụ minh họa (quy ước số ưu tiên nhỏ hơn = mức ưu tiên cao hơn)\n\nCho 5 tiến trình cùng đến tại $t = 0$: `P1(BT=10, Pri=3)`, `P2(BT=1, Pri=1)`, `P3(BT=2, Pri=4)`, `P4(BT=1, Pri=5)`, `P5(BT=5, Pri=2)`.\n\n```os-visual\n{\n  \"type\": \"gantt\",\n  \"title\": \"Biểu đồ Gantt - Điều độ theo Mức ưu tiên (Priority)\",\n  \"subtitle\": \"Số ưu tiên nhỏ hơn = cao hơn: P2(1) -> P5(2) -> P1(3) -> P3(4) -> P4(5)\",\n  \"segments\": [\n    { \"label\": \"P2\", \"start\": 0, \"end\": 1 },\n    { \"label\": \"P5\", \"start\": 1, \"end\": 6 },\n    { \"label\": \"P1\", \"start\": 6, \"end\": 16 },\n    { \"label\": \"P3\", \"start\": 16, \"end\": 18 },\n    { \"label\": \"P4\", \"start\": 18, \"end\": 19 }\n  ],\n  \"summary\": [\n    { \"process\": \"P2 (Pri 1)\", \"arrival\": 0, \"burst\": 1, \"waiting\": 0, \"turnaround\": 1 },\n    { \"process\": \"P5 (Pri 2)\", \"arrival\": 0, \"burst\": 5, \"waiting\": 1, \"turnaround\": 6 },\n    { \"process\": \"P1 (Pri 3)\", \"arrival\": 0, \"burst\": 10, \"waiting\": 6, \"turnaround\": 16 },\n    { \"process\": \"P3 (Pri 4)\", \"arrival\": 0, \"burst\": 2, \"waiting\": 16, \"turnaround\": 18 },\n    { \"process\": \"P4 (Pri 5)\", \"arrival\": 0, \"burst\": 1, \"waiting\": 18, \"turnaround\": 19 }\n  ],\n  \"formula\": \"WT trung bình = (0 + 1 + 6 + 16 + 18) / 5 = 41 / 5 = 8,2\"\n}\n```",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày đúng nguyên tắc gán mức ưu tiên, ưu tiên cao chạy trước, cùng mức chạy theo FCFS",
+            "point_weight": 0.45,
+            "source_chunk_id": "curated",
+            "source_page": 15
+          },
+          {
+            "id": "c2",
+            "key_concept": "Cho ví dụ minh họa có đủ tham số chu kỳ CPU, mức ưu tiên, vẽ Gantt và tính đúng thời gian chờ trung bình",
+            "point_weight": 0.55,
+            "source_chunk_id": "curated",
+            "source_page": 15
+          }
+        ],
+        "point_tier": 2,
+        "question_code": "BS-3",
+        "source_origin": "word",
+        "chapter": "Chương 4: Quản lý Tiến trình & Đồng bộ",
+        "key_takeaways": [
+          "Mỗi tiến trình được gán một **mức độ ưu tiên**; tiến trình có ==mức ưu tiên cao hơn được cấp CPU trước==.",
+          "Các tiến trình **cùng mức ưu tiên** sẽ được điều độ theo thứ tự **FCFS**.",
+          "Ví dụ chuẩn: `P1(BT=10, Pri=3)`, `P2(BT=1, Pri=1)`, `P3(BT=2, Pri=4)`, `P4(BT=1, Pri=5)`, `P5(BT=5, Pri=2)` (số nhỏ ưu tiên cao hơn) -> thứ tự chạy `P2 -> P5 -> P1 -> P3 -> P4`."
+        ],
+        "source_page": 15
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-bo-sung-word.items.json:35c744bd92f3:essay:3",
+      "item_type": "essay",
+      "topic_tag": "Bài toán Triết gia ăn cơm bằng Cờ hiệu (Gốc & 3 cách sửa)",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 20,
+      "content_json": {
+        "prompt_markdown": "Sử dụng Cờ hiệu (Semaphore) cho bài toán Triết gia ăn cơm (trình bày giải pháp cơ bản, chỉ ra nguy cơ bế tắc và các cách khắc phục triệt để).",
+        "model_answer_markdown": "### 1. Giải pháp Cờ hiệu cơ bản (chưa chống bế tắc)\n\nMỗi chiếc đũa biểu diễn bằng một cờ hiệu nhị phân khởi tạo bằng `1` (`chopsticks[5]`):\n\n```c\nsemaphore chopsticks[5] = {1, 1, 1, 1, 1};\n\nvoid Philosopher(int i) {\n    for (;;) {\n        <Suy nghĩ>;\n        wait(chopsticks[i]);             // Lấy đũa trái\n        wait(chopsticks[(i + 1) % 5]);   // Lấy đũa phải\n        <Ăn cơm>;\n        signal(chopsticks[i]);           // Trả đũa trái\n        signal(chopsticks[(i + 1) % 5]); // Trả đũa phải\n    }\n}\n```\n\n> [!WARNING] Nguy cơ Bế tắc của giải pháp cơ bản\n> Nếu cả 5 triết gia cùng đói và **cùng thực hiện xong `wait(chopsticks[i])`** (mỗi người cầm 1 đũa bên trái), tất cả 5 cờ hiệu đều về `0`. Khi cùng gọi `wait(chopsticks[(i+1)%5])`, cả 5 người đều bị phong tỏa chờ nhau vô hạn $\\rightarrow$ **Bế tắc (Deadlock)**!\n\n### 2. Ba cách khắc phục triệt để để không xảy ra bế tắc\n\n1. **Giới hạn tối đa 4 người ngồi vào bàn:** Dùng thêm `semaphore table = 4;` bao ngoài hai lệnh `wait` lấy đũa (chắc chắn luôn có ít nhất 1 người đủ 2 đũa).\n2. **Quy ước bất đối xứng (phá điều kiện chờ đợi vòng tròn):** Triết gia ngồi ở **vị trí chẵn** lấy đũa **trái trước, phải sau**; triết gia ngồi ở **vị trí lẻ** lấy đũa **phải trước, trái sau**.\n3. **Đặt thao tác lấy 2 đũa vào đoạn nguy hiểm:** Dùng một cờ hiệu `mutex = 1` để đảm bảo triết gia chỉ nhặt đũa khi kiểm tra thấy **cả 2 đũa đều sẵn sàng** (lấy cả 2 đũa cùng lúc).",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Viết đúng giải pháp cơ bản dùng mảng semaphore chopsticks[5] = {1,1,1,1,1}",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 20
+          },
+          {
+            "id": "c2",
+            "key_concept": "Chỉ rõ tình huống dẫn tới bế tắc khi cả 5 triết gia cùng cầm 1 đũa bên trái",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 20
+          },
+          {
+            "id": "c3",
+            "key_concept": "Trình bày đúng 3 giải pháp tránh bế tắc (lấy 2 đũa trong đoạn nguy hiểm, bất đối xứng chẵn/lẻ, tối đa 4 người ngồi bàn)",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 17
+          }
+        ],
+        "point_tier": 3,
+        "question_code": "BS-4",
+        "source_origin": "word",
+        "chapter": "Chương 4: Quản lý Tiến trình & Đồng bộ",
+        "key_takeaways": [
+          "**Cài đặt cơ bản:** dùng `semaphore chopsticks[5] = {1,1,1,1,1}`; mỗi triết gia gọi `wait(chopsticks[i])` rồi `wait(chopsticks[(i+1)%5])` -> ==vẫn có nguy cơ bế tắc== nếu cả 5 người cùng cầm đũa trái.",
+          "**3 giải pháp ngăn ngừa bế tắc triệt để:** (1) Chỉ cho ==tối đa 4 người== ngồi bàn (`semaphore table = 4`); (2) ==Quy ước bất đối xứng== (chẵn lấy trái trước, lẻ lấy phải trước); (3) ==Đặt thao tác lấy cả 2 đũa vào đoạn nguy hiểm==."
+        ],
+        "source_page": 20
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-bo-sung-word.items.json:35c744bd92f3:essay:4",
+      "item_type": "essay",
+      "topic_tag": "Phân biệt Phân mảnh trong và Phân mảnh ngoài",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 8,
+      "content_json": {
+        "prompt_markdown": "Phân biệt chi tiết hiện tượng Phân mảnh trong và Phân mảnh ngoài trong quản lý bộ nhớ của hệ điều hành.",
+        "model_answer_markdown": "### 1. Minh họa trực quan hai dạng phân mảnh\n\n```os-visual\n{\n  \"type\": \"memory_layout\",\n  \"title\": \"So sánh trực quan Phân mảnh trong vs Phân mảnh ngoài\",\n  \"layout\": \"partitions\",\n  \"totalSizeLabel\": \"RAM 64 MB\",\n  \"blocks\": [\n    { \"label\": \"HĐH\", \"size\": 8, \"sizeLabel\": \"8 MB\", \"kind\": \"os\" },\n    { \"label\": \"P1\", \"size\": 10, \"sizeLabel\": \"10 MB\", \"kind\": \"process\" },\n    { \"label\": \"PM Trong\", \"size\": 6, \"sizeLabel\": \"Dư 6MB trong ô 16MB\", \"kind\": \"internal_frag\" },\n    { \"label\": \"PM Ngoài (1)\", \"size\": 12, \"sizeLabel\": \"Khe trống 12 MB\", \"kind\": \"external_frag\" },\n    { \"label\": \"P2\", \"size\": 16, \"sizeLabel\": \"16 MB\", \"kind\": \"process\" },\n    { \"label\": \"PM Ngoài (2)\", \"size\": 12, \"sizeLabel\": \"Khe trống 12 MB\", \"kind\": \"external_frag\" }\n  ],\n  \"note\": \"Phân mảnh trong (vàng): 6MB nằm trong chương đã cấp cho P1 nên tiến trình khác không dùng được. Phân mảnh ngoài (đỏ): tổng trống 12+12 = 24MB nhưng không nạp được P3 cần 20MB liên tiếp.\"\n}\n```\n\n### 2. Bảng đối chiếu chi tiết\n\n| Tiêu chí | Phân mảnh trong (Internal Fragmentation) | Phân mảnh ngoài (External Fragmentation) |\n| :--- | :--- | :--- |\n| **Vị trí vùng lãng phí** | Nằm ==bên trong== khối nhớ đã cấp phát cho tiến trình (cấp dư hơn nhu cầu thực). | Nằm ==bên ngoài== các khối đã cấp (là các khe trống nhỏ nằm rải rác giữa các tiến trình). |\n| **Nguyên nhân** | Hệ thống bắt buộc cấp theo **đơn vị cố định** (kích thước chương, khối $2^k$, hoặc kích thước trang). | Tiến trình kích thước khác nhau vào/ra liên tục để lại các khe trống không liên tiếp. |\n| **Kỹ thuật gặp phải** | **Phân chương cố định**, **Phương pháp kề cận (Buddy)**, **Phân trang** (ở trang cuối). | **Phân chương động**, **Phân đoạn**, **Cấp phát file khối liên tiếp**. |\n| **Cách khắc phục** | Giảm kích thước trang/khối hợp lý hoặc chuyển sang phân chương động/phân đoạn. | Dồn bộ nhớ (**Compaction** - tốn thời gian di chuyển) hoặc dùng **Phân trang** (cho phép cấp khung rải rác). |",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Định nghĩa đúng Phân mảnh trong (phần dư bên trong khối đã cấp) và liệt kê đúng kỹ thuật gặp phải (phân chương cố định, buddy, phân trang)",
+            "point_weight": 0.5,
+            "source_chunk_id": "curated",
+            "source_page": 8
+          },
+          {
+            "id": "c2",
+            "key_concept": "Định nghĩa đúng Phân mảnh ngoài (tổng trống đủ nhưng rời rạc bên ngoài) và liệt kê đúng kỹ thuật gặp phải (phân chương động, phân đoạn)",
+            "point_weight": 0.5,
+            "source_chunk_id": "curated",
+            "source_page": 8
+          }
+        ],
+        "point_tier": 2,
+        "question_code": "BS-5",
+        "source_origin": "word",
+        "chapter": "Chương 3: Quản lý Bộ nhớ & Bộ nhớ ảo",
+        "key_takeaways": [
+          "**Phân mảnh trong (Internal Fragmentation):** phần bộ nhớ dư thừa ==nằm BÊN TRONG vùng đã cấp== cho tiến trình nhưng tiến trình không dùng tới (xảy ra ở **Phân chương cố định, Buddy, Phân trang**).",
+          "**Phân mảnh ngoài (External Fragmentation):** tổng bộ nhớ trống còn đủ, nhưng ==bị xé lẻ thành nhiều khe nhỏ nằm BÊN NGOÀI== không liền nhau nên không cấp được cho tiến trình mới (xảy ra ở **Phân chương động, Phân đoạn, Cấp phát file liên tiếp**)."
+        ],
+        "source_page": 8
+      }
+    }
+  ],
+  "compiled_at": "2026-12-07T04:02:42.183Z",
+  "used_ai": false
+}

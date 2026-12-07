@@ -25,6 +25,12 @@ export const auth = betterAuth({
     enabled: true,
     autoSignIn: true,
   },
+  session: {
+    cookieCache: {
+      enabled: true,
+      maxAge: 5 * 60,
+    },
+  },
   socialProviders: hasGoogleOAuth
     ? {
         google: {
@@ -48,6 +54,12 @@ export const auth = betterAuth({
         type: "number",
         required: false,
         defaultValue: 240,
+        input: false,
+      },
+      feynmanGateEnabled: {
+        type: "boolean",
+        required: false,
+        defaultValue: false,
         input: false,
       },
     },

@@ -120,6 +120,7 @@ export function CountdownCard({
 
           <Link
             href={quizHref}
+            prefetch={false}
             onClick={(e) => e.stopPropagation()}
             aria-label={`Ôn tập ${subject.subject_name}`}
             title={`Ôn tập ${subject.subject_name}`}
@@ -186,6 +187,7 @@ export function CountdownCard({
             </span>
             <Link
               href={quizHref}
+              prefetch={false}
               className="font-medium text-[var(--brand-primary)] hover:underline"
             >
               {subject.due_cards_count ?? 0} thẻ đến hạn

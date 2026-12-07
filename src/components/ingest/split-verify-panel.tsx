@@ -140,6 +140,10 @@ export function SplitVerifyPanel({
     )
   );
 
+  const deferredQuestionText = React.useDeferredValue(questionText);
+  const deferredOptions = React.useDeferredValue(options);
+  const deferredExplanationText = React.useDeferredValue(explanationText);
+
   const [zoomedImage, setZoomedImage] = React.useState(false);
   const [chunks, setChunks] = React.useState<SourceChunkItem[]>([]);
   const [loadingChunks, setLoadingChunks] = React.useState(
@@ -193,11 +197,11 @@ export function SplitVerifyPanel({
 
   const latexErrors = React.useMemo(() => {
     const errors: string[] = [];
-    const qCheck = validateLatexSyntax(questionText);
+    const qCheck = validateLatexSyntax(deferredQuestionText);
     if (!qCheck.valid) errors.push(`Đề bài: ${qCheck.errors[0]}`);
 
     if (isMcq) {
-      options.forEach((opt, idx) => {
+      deferredOptions.forEach((opt, idx) => {
         const optCheck = validateLatexSyntax(opt);
         if (!optCheck.valid) {
           errors.push(
@@ -207,11 +211,11 @@ export function SplitVerifyPanel({
       });
     }
 
-    const expCheck = validateLatexSyntax(explanationText);
+    const expCheck = validateLatexSyntax(deferredExplanationText);
     if (!expCheck.valid) errors.push(`Lời giải: ${expCheck.errors[0]}`);
 
     return errors;
-  }, [explanationText, isMcq, options, questionText]);
+  }, [deferredExplanationText, isMcq, deferredOptions, deferredQuestionText]);
 
   const buildNextContentJson = React.useCallback((): Record<
     string,
@@ -625,13 +629,14 @@ export function SplitVerifyPanel({
             </p>
             <div className="min-w-0 overflow-x-auto rounded-[14px] border border-[var(--border-default)] bg-[var(--bg-surface)] p-3.5">
               <KatexRenderer
-                content={questionText || "_Chưa có nội dung câu hỏi_"}
+                preValidate
+                content={deferredQuestionText || "_Chưa có nội dung câu hỏi_"}
               />
             </div>
 
             {isMcq && (
               <div className="space-y-1.5">
-                {options.map((opt, idx) => {
+                {deferredOptions.map((opt, idx) => {
                   const letter = String.fromCharCode(65 + idx);
                   const isCorrect = correctAnswer === idx;
                   return (
@@ -648,7 +653,7 @@ export function SplitVerifyPanel({
                         {letter}.
                       </span>
                       <div className="min-w-0 flex-1 overflow-x-auto">
-                        <KatexRenderer content={opt || "..."} />
+                        <KatexRenderer preValidate content={opt || "..."} />
                       </div>
                     </div>
                   );
@@ -656,12 +661,12 @@ export function SplitVerifyPanel({
               </div>
             )}
 
-            {explanationText.trim() && (
+            {deferredExplanationText.trim() && (
               <div className="min-w-0 overflow-x-auto rounded-[14px] border border-[var(--border-default)] bg-[var(--bg-surface)] p-3.5">
                 <p className="mb-1 text-xs font-medium text-[var(--text-secondary)]">
                   {isMcq ? "Giải thích:" : "Đáp án mẫu:"}
                 </p>
-                <KatexRenderer content={explanationText} />
+                <KatexRenderer preValidate content={deferredExplanationText} />
               </div>
             )}
           </div>

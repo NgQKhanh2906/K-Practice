@@ -219,28 +219,42 @@ export async function POST(request: NextRequest) {
     let missingLink: string | null;
 
     if (keyChain.length > 0) {
-      const systemPrompt = buildFeynmanFeedbackSystemPrompt({
-        itemType: item.itemType,
-        questionContext,
-        referenceSummary,
-      });
+      try {
+        const systemPrompt = buildFeynmanFeedbackSystemPrompt({
+          itemType: item.itemType,
+          questionContext,
+          referenceSummary,
+        });
 
-      const aiResponse = await runWithGeminiRotation(
-        keyChain,
-        async (apiKey) => {
-          const models = getGeminiModels(apiKey);
-          return generateObject({
-            model: models.lite,
-            schema: feynmanFeedbackSchema,
-            system: systemPrompt,
-            prompt: `LỜI TỰ GIẢI THÍCH KIỂU FEYNMAN CỦA SINH VIÊN:\n${validation.trimmed}`,
-          });
-        }
-      );
+        const aiResponse = await runWithGeminiRotation(
+          keyChain,
+          async (apiKey) => {
+            const models = getGeminiModels(apiKey);
+            return generateObject({
+              model: models.lite,
+              schema: feynmanFeedbackSchema,
+              system: systemPrompt,
+              prompt: `LỜI TỰ GIẢI THÍCH KIỂU FEYNMAN CỦA SINH VIÊN:\n${validation.trimmed}`,
+            });
+          }
+        );
 
-      aiFeedback = aiResponse.object.feedback_markdown.trim();
-      isSound = aiResponse.object.is_sound;
-      missingLink = aiResponse.object.missing_link;
+        aiFeedback = aiResponse.object.feedback_markdown.trim();
+        isSound = aiResponse.object.is_sound;
+        missingLink = aiResponse.object.missing_link;
+      } catch (aiError) {
+        console.warn(
+          "[feynman] Gemini unavailable, using offline feedback fallback:",
+          aiError instanceof Error ? aiError.message : aiError
+        );
+        const offline = buildOfflineFeynmanFeedback(
+          validation.trimmed,
+          referenceSummary
+        );
+        aiFeedback = offline.feedback_markdown;
+        isSound = offline.is_sound;
+        missingLink = offline.missing_link;
+      }
     } else {
       const offline = buildOfflineFeynmanFeedback(
         validation.trimmed,

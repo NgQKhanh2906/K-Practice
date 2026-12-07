@@ -91,6 +91,7 @@ export const subjectConfigSchema = z.object({
   severity_weight: z.number().min(0.8).max(1.5).optional(),
   daily_unit_minutes: z.number().int().min(1).max(60).optional(),
   color: z.enum(SUBJECT_COLOR_PRESETS).optional(),
+  skip_auto_extract_items: z.boolean().optional(),
 });
 
 export type SubjectFolderConfig = z.infer<typeof subjectConfigSchema>;
@@ -126,6 +127,12 @@ const curatedEssayItemSchema = z.object({
   prompt_markdown: z.string().trim().min(1),
   model_answer_markdown: z.string().trim().min(1),
   rubric_checklist: z.array(rubricChecklistItemSchema).optional().default([]),
+  point_tier: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]).nullable().optional(),
+  question_code: z.string().trim().max(32).nullable().optional(),
+  source_origin: z.enum(["pdf", "word", "merged"]).nullable().optional(),
+  chapter: z.string().trim().max(120).nullable().optional(),
+  key_takeaways: z.array(z.string().trim().min(1)).optional(),
+  source_page: z.number().int().min(1).nullable().optional(),
 });
 
 const curatedSqlItemSchema = z.object({
@@ -166,6 +173,7 @@ export interface DiscoveredSubjectFolder {
   slug: string;
   dirPath: string;
   config: SubjectCompiledManifest["config"];
+  skipAutoExtractItems: boolean;
   files: Array<{
     absolutePath: string;
     relativePath: string;
@@ -362,6 +370,7 @@ export async function discoverSubjectFolders(
       slug,
       dirPath,
       config,
+      skipAutoExtractItems: rawConfig.skip_auto_extract_items ?? false,
       files,
     });
   }
@@ -939,6 +948,31 @@ async function compileSingleFile(params: {
         ) {
           throw new Error(`Lỗi cú pháp LaTeX trong câu Tự luận #${idx + 1}.`);
         }
+        const sourcePage = entry.source_page ?? 1;
+        const contentJson: EssayContent = {
+          prompt_markdown: entry.prompt_markdown,
+          model_answer_markdown: entry.model_answer_markdown,
+          rubric_checklist: entry.rubric_checklist,
+        };
+        if (entry.point_tier !== undefined) {
+          contentJson.point_tier = entry.point_tier;
+        }
+        if (entry.question_code !== undefined) {
+          contentJson.question_code = entry.question_code;
+        }
+        if (entry.source_origin !== undefined) {
+          contentJson.source_origin = entry.source_origin;
+        }
+        if (entry.chapter !== undefined) {
+          contentJson.chapter = entry.chapter;
+        }
+        if (entry.key_takeaways !== undefined && entry.key_takeaways.length > 0) {
+          contentJson.key_takeaways = entry.key_takeaways;
+        }
+        if (entry.source_page !== undefined) {
+          contentJson.source_page = entry.source_page;
+        }
+
         items.push({
           external_key: `${keyPrefix}:essay:${idx}`,
           item_type: "essay",
@@ -946,12 +980,8 @@ async function compileSingleFile(params: {
           taxonomy_tag: null,
           difficulty_level: entry.difficulty_level,
           confidence_score: 1.0,
-          source_page: 1,
-          content_json: {
-            prompt_markdown: entry.prompt_markdown,
-            model_answer_markdown: entry.model_answer_markdown,
-            rubric_checklist: entry.rubric_checklist,
-          },
+          source_page: sourcePage,
+          content_json: contentJson,
         });
         mdLines.push(`- [Tự luận] ${entry.prompt_markdown}`);
       } else {
@@ -1112,7 +1142,7 @@ export async function compileMaterialsDirectory(
         absolutePath: fileInfo.absolutePath,
         ext: fileInfo.ext,
         keyChain,
-        useAi,
+        useAi: folder.skipAutoExtractItems ? false : useAi,
         verifySqlSandbox,
         cooldownMs,
         warnings: summary.warnings,

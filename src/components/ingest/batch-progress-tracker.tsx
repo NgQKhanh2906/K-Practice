@@ -380,6 +380,7 @@ export function BatchProgressTracker({
                       {doc.parse_status === "completed" && (
                         <Link
                           href={`/verify?subject_id=${encodeURIComponent(doc.subject_id)}`}
+                          prefetch={false}
                           className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-3.5 text-xs font-medium text-[var(--text-primary)] transition-[background-color] duration-150 hover:bg-[var(--bg-surface-muted)]"
                         >
                           <Eye className="h-3.5 w-3.5 text-[var(--brand-primary)]" />
@@ -442,6 +443,7 @@ export function BatchProgressTracker({
                       {stats.itemsNeedingVerification > 0 && (
                         <Link
                           href={`/verify?subject_id=${encodeURIComponent(doc.subject_id)}`}
+                          prefetch={false}
                           className="font-medium text-[var(--status-warning)] underline-offset-2 hover:underline"
                         >
                           Cần hậu kiểm: {stats.itemsNeedingVerification} câu

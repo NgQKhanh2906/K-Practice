@@ -17,8 +17,10 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { InfoTooltip } from "@/components/ui/info-tooltip";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
+import { validateFeynmanExplanation } from "@/lib/rag/feynman-validation";
 
 interface HintItem {
   hint_level: 1 | 2 | 3;
@@ -31,6 +33,7 @@ export interface SocraticHintDrawerProps {
   isAccepted: boolean;
   initialIsLeech: boolean;
   feynmanLockedFromJudge: boolean;
+  feynmanGateEnabled?: boolean;
   referenceSql: string;
   explanation: string;
 }
@@ -63,6 +66,7 @@ export function SocraticHintDrawer({
   isAccepted,
   initialIsLeech,
   feynmanLockedFromJudge,
+  feynmanGateEnabled = false,
   referenceSql,
   explanation,
 }: SocraticHintDrawerProps) {
@@ -94,6 +98,7 @@ export function SocraticHintDrawer({
 
   const isSolutionUnlocked = highestLevel >= 3 || isAccepted;
   const isFeynmanGateActive =
+    Boolean(feynmanGateEnabled) &&
     !feynmanUnlocked &&
     !isAccepted &&
     (initialIsLeech || feynmanLockedFromJudge || serverFeynmanLocked);
@@ -154,20 +159,22 @@ export function SocraticHintDrawer({
         setUnlockedExplanation(json.data.explanation);
       }
     } catch {
-      setErrorMsg("Lỗi kết nối máy chủ khi gọi Gia sư Socratic.");
+      setErrorMsg("Lỗi kết nối máy chủ khi tải gợi ý.");
     } finally {
       setLoadingLevel(null);
     }
   };
 
   const handleSubmitFeynman = async () => {
-    const trimmed = feynmanText.trim();
-    if (trimmed.length < 40) {
+    const check = validateFeynmanExplanation(feynmanText);
+    if (!check.valid) {
       setFeynmanError(
-        "Vui lòng nhập giải thích tối thiểu 40 ký tự (ít nhất 2 câu nêu rõ nguyên nhân sai và cách sửa)."
+        check.reason ??
+          "Vui lòng nhập giải thích tối thiểu 40 ký tự (ít nhất 2 câu nêu rõ nguyên nhân sai và cách sửa)."
       );
       return;
     }
+    const trimmed = check.trimmed;
 
     setFeynmanError(null);
     setFeynmanSubmitting(true);
@@ -183,9 +190,9 @@ export function SocraticHintDrawer({
       });
 
       if (res.status === 404) {
-        setFeynmanFeedback(
-          "Giải thích của bạn đã được ghi nhận. Cổng Feynman (/api/essay/feynman) tạm thời mở khóa lời giải cục bộ."
-        );
+          setFeynmanFeedback(
+            "Không thể xác nhận giải thích lúc này. Giải thích của bạn đã được ghi nhận tạm thời trên trình duyệt."
+          );
         setFeynmanUnlocked(true);
         setShowSolution(true);
         return;
@@ -205,7 +212,7 @@ export function SocraticHintDrawer({
 
       if (!res.ok || !json.data) {
         setFeynmanError(
-          json.error?.message ?? "Không thể xác nhận Cổng Feynman lúc này."
+          json.error?.message ?? "Không thể xác nhận giải thích lúc này."
         );
         return;
       }
@@ -227,7 +234,7 @@ export function SocraticHintDrawer({
         );
       }
     } catch {
-      setFeynmanError("Lỗi kết nối khi gửi giải thích Feynman.");
+      setFeynmanError("Lỗi kết nối khi gửi giải thích.");
     } finally {
       setFeynmanSubmitting(false);
     }
@@ -250,7 +257,11 @@ export function SocraticHintDrawer({
         <CardTitle className="flex items-center justify-between gap-2 text-sm font-semibold">
           <span className="flex items-center gap-2">
             <Lightbulb className="h-4 w-4 text-[var(--status-warning)]" />
-            Gia sư Socratic 3 nấc
+            <span>Gợi ý từng bước (3 mức)</span>
+            <InfoTooltip
+              title="Gia sư Socratic 3 nấc"
+              content="Hệ thống phân tích lỗi truy vấn theo 3 cấp tăng dần: Nấc 1 định hướng tư duy, Nấc 2 nêu bảng/mệnh đề cần kiểm tra, Nấc 3 chỉ rõ điểm sai và khung lệnh."
+            />
           </span>
           <Badge variant="info" className="font-mono text-[11px]">
             {highestLevel}/3 nấc
@@ -373,7 +384,7 @@ export function SocraticHintDrawer({
                     <Brain className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-warning)]" />
                     <div className="space-y-1">
                       <p className="text-xs font-semibold text-[var(--text-primary)]">
-                        Cổng Tự giải thích kiểu Feynman (Thẻ hay quên)
+                        Giải thích ngắn lỗi sai để mở lời giải
                       </p>
                       <p className="text-[11px] leading-relaxed text-[var(--text-secondary)]">
                         Bài tập này có nhiều lần sai lặp lại. Hãy viết tối thiểu
@@ -396,7 +407,8 @@ export function SocraticHintDrawer({
 
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-[11px] text-[var(--text-muted)]">
-                      {feynmanText.trim().length}/40 ký tự
+                      {feynmanText.trim().length}/40 ký tự ·{" "}
+                      {validateFeynmanExplanation(feynmanText).sentenceCount}/2 câu
                     </span>
                     <Button
                       type="button"
@@ -429,7 +441,7 @@ export function SocraticHintDrawer({
                   {feynmanFeedback && (
                     <Alert variant="info">
                       <AlertTitle className="text-xs">
-                        Nhận xét Cổng Feynman
+                        Nhận xét phần giải thích
                       </AlertTitle>
                       <AlertDescription className="text-xs">
                         {feynmanFeedback}

@@ -11,6 +11,7 @@ import {
   FileText,
 } from "lucide-react";
 import { SusunPillRail } from "@/components/nature/susun-card";
+import { InfoTooltip } from "@/components/ui/info-tooltip";
 import { cn } from "@/lib/utils";
 
 type PreviewTabId = "fsrs" | "sql" | "cbt" | "rag";
@@ -22,6 +23,7 @@ interface StudioPanelConfig {
   statusLabel: string;
   title: string;
   description: string;
+  techInfo: string;
   actionLabel: string;
   actionHref: string;
   illustrationSrc: string;
@@ -31,12 +33,14 @@ interface StudioPanelConfig {
 const STUDIO_PANELS: StudioPanelConfig[] = [
   {
     id: "fsrs",
-    label: "Lịch FSRS",
+    label: "Lịch ôn tập",
     icon: CalendarClock,
-    statusLabel: "Kho môn học đang trống",
+    statusLabel: "Sẵn sàng lập lịch học",
     title: "Tạo môn học và ngày thi thực tế của bạn",
     description:
-      "Hệ thống chưa có môn học nào. Hãy thêm môn học và ngày thi để lập lịch phân bổ Pomodoro và ngưỡng ghi nhớ FSRS tự động.",
+      "Thêm môn học và ngày thi để hệ thống chia thời lượng phiên học hằng ngày và tự động lên lịch nhắc ôn đúng lúc.",
+    techInfo:
+      "Sử dụng mô hình trí nhớ ngắt quãng FSRS và thuật toán Largest Remainder để chia phiên Pomodoro 25 phút.",
     actionLabel: "Thêm môn học đầu tiên",
     actionHref: "/subjects",
     illustrationSrc: "/images/nature/empty-subjects-meadow.png",
@@ -44,12 +48,14 @@ const STUDIO_PANELS: StudioPanelConfig[] = [
   },
   {
     id: "sql",
-    label: "SQL Lab",
+    label: "Thực hành SQL",
     icon: Database,
-    statusLabel: "Kho bài SQL đang trống",
-    title: "Nhập đề bài SQL hoặc tệp .html DBLab của bạn",
+    statusLabel: "Môi trường chạy cô lập",
+    title: "Luyện truy vấn SQL và đối chiếu kết quả từng ô",
     description:
-      "Phòng Lab MySQL 8.0 tách biệt hoàn toàn dữ liệu cá nhân. Tải tệp đề bài lên để chấm tự động theo 3 chế độ DQL, DML và DDL.",
+      "Thực hành viết câu lệnh trên cơ sở dữ liệu tách biệt an toàn, xem khác biệt từng ô kết quả và nhận gợi ý từng bước.",
+    techInfo:
+      "Chạy trên Sandbox MySQL 8.0 riêng cho chế độ DQL, DML, DDL kèm phân tích Diff, ghép khối Parsons và gia sư Socratic 3 nấc.",
     actionLabel: "Mở phòng SQL Lab",
     actionHref: "/sql-lab",
     illustrationSrc: "/images/nature/empty-sql-pond.png",
@@ -57,12 +63,14 @@ const STUDIO_PANELS: StudioPanelConfig[] = [
   },
   {
     id: "cbt",
-    label: "Trắc nghiệm CBT",
+    label: "Trắc nghiệm",
     icon: FileQuestion,
-    statusLabel: "Kho đề thi đang trống",
-    title: "Số hóa đề cương PDF, DOCX hoặc ảnh chụp bài giảng",
+    statusLabel: "Số hóa đề nhanh chóng",
+    title: "Tải lên đề cương PDF, Word hoặc ảnh chụp bài giảng",
     description:
-      "Chưa có câu hỏi nào trong ngân hàng. Tải tài liệu của bạn lên để bóc tách công thức KaTeX, hậu kiểm và tạo đề thi CBT.",
+      "Tài liệu của bạn được bóc tách thành câu hỏi giữ nguyên công thức toán học, rà soát lại trước khi tạo đề luyện tập.",
+    techInfo:
+      "Chuyển đổi công thức sang KaTeX (OMML & OCR), hậu kiểm đối chiếu tài liệu gốc và phòng thi Interleaved CBT.",
     actionLabel: "Nhập tài liệu bài giảng",
     actionHref: "/ingest",
     illustrationSrc: "/images/nature/empty-verify-sprout.png",
@@ -70,12 +78,14 @@ const STUDIO_PANELS: StudioPanelConfig[] = [
   },
   {
     id: "rag",
-    label: "Tự luận RAG",
+    label: "Tự luận",
     icon: FileText,
-    statusLabel: "Kho giáo trình RAG đang trống",
+    statusLabel: "Chấm có dẫn chứng",
     title: "Nạp giáo trình để chấm tự luận trích dẫn trang gốc",
     description:
-      "Khi bạn tải giáo trình lên, hệ thống chỉ trích xuất và đối chiếu trực tiếp trên đúng tài liệu của bạn, không dùng nội dung mẫu bịa sẵn.",
+      "Khi bạn tải giáo trình lên, hệ thống trích xuất và chấm điểm bám sát đúng tài liệu của bạn kèm số trang đối chiếu.",
+    techInfo:
+      "Tìm kiếm ngữ nghĩa Hybrid Search (FTS + Vector RRF) và chấm Analytic Checklist 3 mức độ có kiểm chứng trích dẫn.",
     actionLabel: "Mở không gian Tự luận",
     actionHref: "/essay",
     illustrationSrc: "/images/nature/empty-subjects-meadow.png",
@@ -89,7 +99,7 @@ export function BentoHeroShowcase() {
     STUDIO_PANELS.find((panel) => panel.id === activeTab) ?? STUDIO_PANELS[0];
 
   return (
-    <div className="rounded-[30px] border border-white/80 bg-[var(--bg-glass)] p-3.5 shadow-[var(--shadow-bento-float)] backdrop-blur-md sm:p-5">
+    <div className="rounded-[30px] border border-white/80 bg-[#FFFFFF]/92 p-3.5 shadow-[var(--shadow-bento-float)] sm:p-5">
       <SusunPillRail
         role="tablist"
         aria-label="Không gian học tập K-Practice"
@@ -132,9 +142,15 @@ export function BentoHeroShowcase() {
           </div>
 
           <div className="space-y-3 text-left md:col-span-8">
-            <span className="inline-flex items-center rounded-full bg-[var(--bg-surface-muted)] px-3 py-1 text-xs font-semibold text-[var(--text-secondary)]">
-              {activePanel.statusLabel}
-            </span>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="inline-flex items-center rounded-full bg-[var(--bg-surface-muted)] px-3 py-1 text-xs font-semibold text-[var(--text-secondary)]">
+                {activePanel.statusLabel}
+              </span>
+              <InfoTooltip
+                title="Chi tiết kỹ thuật"
+                content={activePanel.techInfo}
+              />
+            </div>
             <h2 className="text-lg font-bold tracking-tight text-[var(--text-primary)] sm:text-xl">
               {activePanel.title}
             </h2>
