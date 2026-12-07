@@ -45,8 +45,8 @@ const ACCOUNT_BENEFITS = [
   },
   {
     icon: Layers,
-    title: "Đồng bộ tiến độ và xuất thẻ Anki",
-    detail: "Sao lưu dữ liệu dạng tệp JSON và xuất bộ thẻ ôn ngoại tuyến.",
+    title: "Đồng bộ tiến độ và sao lưu dữ liệu",
+    detail: "Sao lưu và khôi phục toàn bộ môn học, câu hỏi, lịch FSRS dạng tệp JSON.",
   },
   {
     icon: CheckCircle2,

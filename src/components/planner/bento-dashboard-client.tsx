@@ -738,7 +738,7 @@ export function BentoDashboardClient({
               </span>
             </Link>
 
-            {/* Fanned Card 3: Anki */}
+            {/* Fanned Card 3: Backup */}
             <Link
               href="/anki"
               prefetch={false}
@@ -750,7 +750,7 @@ export function BentoDashboardClient({
                 </span>
                 <div className="min-w-0">
                   <p className="text-xs font-medium text-[var(--text-secondary)]">
-                    Xuất Anki &amp; Sao lưu JSON
+                    Sao lưu &amp; Khôi phục JSON
                   </p>
                   <p className="font-mono text-base font-bold text-[var(--text-primary)] tabular-nums">
                     {analytics.totals.verified_items} thẻ sẵn sàng

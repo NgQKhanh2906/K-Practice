@@ -132,10 +132,10 @@ const ROUTE_SHORTCUTS: RouteShortcut[] = [
   },
   {
     id: "route-anki",
-    title: "Xuất Anki",
-    subtitle: "Đóng gói thẻ .apkg và sao lưu dữ liệu JSON",
+    title: "Sao lưu JSON",
+    subtitle: "Sao lưu và khôi phục dữ liệu học tập dạng JSON",
     href: "/anki",
-    keywords: "anki apkg backup restore sao luu",
+    keywords: "backup restore sao luu khoi phuc json",
     icon: Layers,
     badge: "Điều hướng",
   },

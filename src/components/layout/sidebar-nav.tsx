@@ -70,7 +70,7 @@ export const SIDEBAR_NAV_ITEMS: NavItem[] = [
     icon: Database,
   },
   {
-    label: "Xuất Anki",
+    label: "Sao lưu JSON",
     href: "/anki",
     icon: Layers,
   },
