@@ -1,8 +1,7 @@
-import { AnkiExportPanel } from "@/components/anki/anki-export-panel";
 import { JsonBackupPanel } from "@/components/anki/json-backup-panel";
 import { InfoTooltip } from "@/components/ui/info-tooltip";
 
-export default function AnkiPage() {
+export default function BackupPage() {
   return (
     <div className="space-y-5 md:space-y-6">
       <section className="rounded-[24px] border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-bento-card)] md:p-6">
@@ -10,23 +9,22 @@ export default function AnkiPage() {
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
-                Xuất Anki &amp; Sao lưu Ngoại tuyến
+                Sao lưu &amp; Khôi phục Dữ liệu (JSON)
               </h1>
               <InfoTooltip
-                title="Đóng gói trực tiếp trên trình duyệt"
-                content="Tệp .apkg được tạo cục bộ ngay trên trình duyệt bằng SQLite WASM và định dạng công thức tương thích MathJax (Anki Desktop/Mobile), hoàn toàn không tốn tải máy chủ."
+                title="Sao lưu dữ liệu học tập theo tài khoản"
+                content="Tải xuống toàn bộ môn học, tài liệu, câu hỏi và lịch ôn FSRS dưới dạng tệp JSON để sao lưu hoặc khôi phục lại khi cần."
               />
             </div>
             <p className="text-sm text-[var(--text-secondary)]">
-              Đóng gói bộ thẻ <code className="font-mono text-xs">.apkg</code>{" "}
-              trực tiếp trên trình duyệt hoặc tải xuống bản sao lưu dữ liệu học
-              tập dạng <code className="font-mono text-xs">.json</code>.
+              Tải xuống hoặc khôi phục bản sao lưu dữ liệu học tập dạng{" "}
+              <code className="font-mono text-xs">.json</code> gắn theo tài
+              khoản của bạn.
             </p>
           </div>
         </div>
       </section>
 
-      <AnkiExportPanel />
       <JsonBackupPanel />
     </div>
   );

@@ -1,18 +1,6 @@
 import { z } from "zod";
 import { SQL_TAXONOMY_TAGS } from "@/lib/ai/schemas";
 
-export const ankiExportRequestSchema = z.object({
-  subject_id: z.string().trim().min(1).optional(),
-  item_types: z
-    .array(z.enum(["mcq", "essay", "sql"]))
-    .min(1, "Chọn ít nhất 1 loại thẻ để xuất.")
-    .optional(),
-  taxonomy_tag: z.enum(SQL_TAXONOMY_TAGS).optional(),
-  only_weak: z.boolean().optional().default(false),
-});
-
-export type AnkiExportRequest = z.infer<typeof ankiExportRequestSchema>;
-
 const dateLikeSchema = z.union([z.string().min(1), z.date()]);
 const decimalLikeSchema = z.union([z.number(), z.string()]);
 

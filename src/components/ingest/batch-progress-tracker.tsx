@@ -47,6 +47,8 @@ export interface TrackedDocumentItem {
     | "failed";
   total_pages: number;
   processed_pages: number;
+  extracted_items_count?: number;
+  unverified_items_count?: number;
   error_message?: string | null;
   created_at?: string;
 }
@@ -377,16 +379,54 @@ export function BatchProgressTracker({
                         </Button>
                       )}
 
-                      {doc.parse_status === "completed" && (
-                        <Link
-                          href={`/verify?subject_id=${encodeURIComponent(doc.subject_id)}`}
-                          prefetch={false}
-                          className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-3.5 text-xs font-medium text-[var(--text-primary)] transition-[background-color] duration-150 hover:bg-[var(--bg-surface-muted)]"
-                        >
-                          <Eye className="h-3.5 w-3.5 text-[var(--brand-primary)]" />
-                          <span>Mở Hậu kiểm</span>
-                        </Link>
-                      )}
+                      {doc.parse_status === "completed" && (() => {
+                        const extractedCount =
+                          stats?.itemsExtracted ?? doc.extracted_items_count ?? 0;
+                        const unverifiedCount =
+                          stats?.itemsNeedingVerification ??
+                          doc.unverified_items_count ??
+                          0;
+
+                        if (unverifiedCount > 0) {
+                          return (
+                            <Link
+                              href={`/verify?subject_id=${encodeURIComponent(doc.subject_id)}`}
+                              prefetch={false}
+                              className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--status-warning)]/45 bg-[var(--status-warning-bg)]/50 px-3.5 text-xs font-medium text-[var(--text-primary)] transition-[background-color] duration-150 hover:bg-[var(--status-warning-bg)]"
+                            >
+                              <Eye className="h-3.5 w-3.5 text-[var(--status-warning)]" />
+                              <span>Cần hậu kiểm ({unverifiedCount})</span>
+                            </Link>
+                          );
+                        }
+
+                        return (
+                          <>
+                            {extractedCount > 0 && (
+                              <Link
+                                href="/quiz"
+                                prefetch={false}
+                                className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[var(--brand-primary)] px-3.5 text-xs font-medium text-white transition-[background-color] duration-150 hover:bg-[var(--brand-primary-hover)]"
+                              >
+                                <Play className="h-3.5 w-3.5" />
+                                <span>Vào học ngay</span>
+                              </Link>
+                            )}
+                            <Link
+                              href={`/verify?subject_id=${encodeURIComponent(doc.subject_id)}&status=all`}
+                              prefetch={false}
+                              className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-3.5 text-xs font-medium text-[var(--text-primary)] transition-[background-color] duration-150 hover:bg-[var(--bg-surface-muted)]"
+                            >
+                              <Eye className="h-3.5 w-3.5 text-[var(--brand-primary)]" />
+                              <span>
+                                {extractedCount > 0
+                                  ? `Xem lại (${extractedCount} câu)`
+                                  : "Mở Hậu kiểm"}
+                              </span>
+                            </Link>
+                          </>
+                        );
+                      })()}
 
                       <Button
                         type="button"
@@ -425,29 +465,46 @@ export function BatchProgressTracker({
                     </div>
                   )}
 
-                  {stats && (
+                  {(stats ||
+                    (doc.parse_status === "completed" &&
+                      (doc.extracted_items_count ?? 0) > 0)) && (
                     <div className="mt-2.5 flex flex-wrap items-center gap-3 text-xs text-[var(--text-secondary)]">
-                      <span className="inline-flex items-center gap-1">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-[var(--status-success)]" />
-                        Chunks RAG:{" "}
-                        <strong className="font-mono tabular-nums">
-                          {stats.chunksCreated}
-                        </strong>
-                      </span>
+                      {stats && (
+                        <span className="inline-flex items-center gap-1">
+                          <CheckCircle2 className="h-3.5 w-3.5 text-[var(--status-success)]" />
+                          Chunks RAG:{" "}
+                          <strong className="font-mono tabular-nums">
+                            {stats.chunksCreated}
+                          </strong>
+                        </span>
+                      )}
                       <span>
                         Câu đã trích:{" "}
                         <strong className="font-mono tabular-nums">
-                          {stats.itemsExtracted}
+                          {stats?.itemsExtracted ?? doc.extracted_items_count ?? 0}
                         </strong>
                       </span>
-                      {stats.itemsNeedingVerification > 0 && (
+                      {(stats?.itemsNeedingVerification ??
+                        doc.unverified_items_count ??
+                        0) > 0 ? (
                         <Link
                           href={`/verify?subject_id=${encodeURIComponent(doc.subject_id)}`}
                           prefetch={false}
                           className="font-medium text-[var(--status-warning)] underline-offset-2 hover:underline"
                         >
-                          Cần hậu kiểm: {stats.itemsNeedingVerification} câu
+                          Cần hậu kiểm:{" "}
+                          {stats?.itemsNeedingVerification ??
+                            doc.unverified_items_count}{" "}
+                          câu
                         </Link>
+                      ) : (
+                        (stats?.itemsExtracted ??
+                          doc.extracted_items_count ??
+                          0) > 0 && (
+                          <span className="font-medium text-[var(--status-success)]">
+                            Đã tự động duyệt vào kho ôn tập
+                          </span>
+                        )
                       )}
                     </div>
                   )}

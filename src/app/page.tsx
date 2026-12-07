@@ -60,13 +60,13 @@ const EDITORIAL_FEATURES = [
     icon: Database,
   },
   {
-    tabLabel: "Lịch ôn & Anki",
-    title: "Phân bổ giờ học & Xuất thẻ Anki",
+    tabLabel: "Lịch ôn & Sao lưu",
+    title: "Phân bổ giờ học & Sao lưu JSON",
     description:
-      "Tự động chia thời lượng ôn tập theo ngày thi, cảnh báo khi bài tồn đọng quá tải và đóng gói bộ thẻ ôn ngoại tuyến.",
+      "Tự động chia thời lượng ôn tập theo ngày thi, cảnh báo khi bài tồn đọng quá tải và sao lưu dữ liệu học tập an toàn.",
     highlight: "Sao lưu, phục hồi dữ liệu an toàn theo từng tài khoản",
     techInfo:
-      "Lập lịch ghi nhớ bằng thuật toán FSRS, chia phiên Pomodoro 25 phút theo Largest Remainder và đóng gói .apkg ngay trên trình duyệt bằng SQLite WASM.",
+      "Lập lịch ghi nhớ bằng thuật toán FSRS, chia phiên Pomodoro 25 phút theo Largest Remainder và sao lưu toàn bộ tiến độ dạng JSON.",
     href: "/login",
     icon: CalendarClock,
   },

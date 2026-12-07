@@ -29,25 +29,34 @@ interface SubjectOption {
   code: string | null;
 }
 
+type VerifyStatusFilter = "pending" | "verified" | "all";
+
 export default function VerifyPage() {
   const [items, setItems] = React.useState<VerifyStudyItem[]>([]);
   const [subjects, setSubjects] = React.useState<SubjectOption[]>([]);
   const [selectedSubjectId, setSelectedSubjectId] = React.useState("");
+  const [statusFilter, setStatusFilter] =
+    React.useState<VerifyStatusFilter>("pending");
   const [activeIndex, setActiveIndex] = React.useState(0);
   const [loading, setLoading] = React.useState(true);
   const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
   const [bannerNotice, setBannerNotice] = React.useState<string | null>(null);
 
-  const fetchQueueData = React.useCallback(async (subjectFilter: string) => {
-    const params = new URLSearchParams({
-      is_verified: "false",
-      scope: "personal",
-      limit: "50",
-      page: "1",
-    });
-    if (subjectFilter) {
-      params.set("subject_id", subjectFilter);
-    }
+  const fetchQueueData = React.useCallback(
+    async (subjectFilter: string, nextStatus: VerifyStatusFilter) => {
+      const params = new URLSearchParams({
+        scope: "personal",
+        limit: "50",
+        page: "1",
+      });
+      if (nextStatus === "pending") {
+        params.set("is_verified", "false");
+      } else if (nextStatus === "verified") {
+        params.set("is_verified", "true");
+      }
+      if (subjectFilter) {
+        params.set("subject_id", subjectFilter);
+      }
 
     const [itemsRes, subjRes] = await Promise.all([
       fetch(`/api/study-items?${params.toString()}`, { cache: "no-store" }),
@@ -75,11 +84,11 @@ export default function VerifyPage() {
   }, []);
 
   const loadQueue = React.useCallback(
-    async (subjectFilter: string) => {
+    async (subjectFilter: string, nextStatus: VerifyStatusFilter) => {
       setLoading(true);
       setErrorMsg(null);
       try {
-        const result = await fetchQueueData(subjectFilter);
+        const result = await fetchQueueData(subjectFilter, nextStatus);
         setItems(result.items);
         setSubjects(result.subjects);
         setActiveIndex(0);
@@ -98,11 +107,15 @@ export default function VerifyPage() {
     let ignore = false;
     const urlParams = new URLSearchParams(window.location.search);
     const initialSubject = urlParams.get("subject_id") ?? "";
+    const rawStatus = urlParams.get("status");
+    const initialStatus: VerifyStatusFilter =
+      rawStatus === "all" || rawStatus === "verified" ? rawStatus : "pending";
 
-    fetchQueueData(initialSubject)
+    fetchQueueData(initialSubject, initialStatus)
       .then((result) => {
         if (ignore) return;
         setSelectedSubjectId(initialSubject);
+        setStatusFilter(initialStatus);
         setItems(result.items);
         setSubjects(result.subjects);
         setActiveIndex(0);
@@ -110,6 +123,7 @@ export default function VerifyPage() {
       .catch((err) => {
         if (ignore) return;
         setSelectedSubjectId(initialSubject);
+        setStatusFilter(initialStatus);
         setErrorMsg(
           err instanceof Error ? err.message : "Lỗi tải hàng đợi hậu kiểm."
         );
@@ -125,7 +139,12 @@ export default function VerifyPage() {
 
   const handleFilterChange = (nextSubjectId: string) => {
     setSelectedSubjectId(nextSubjectId);
-    void loadQueue(nextSubjectId);
+    void loadQueue(nextSubjectId, statusFilter);
+  };
+
+  const handleStatusFilterChange = (nextStatus: VerifyStatusFilter) => {
+    setStatusFilter(nextStatus);
+    void loadQueue(selectedSubjectId, nextStatus);
   };
 
   const removeItemFromQueue = (itemId: string, notice: string) => {
@@ -151,8 +170,19 @@ export default function VerifyPage() {
               title="Kiểm tra trước khi đưa vào ôn tập"
               content="Các câu hỏi trích xuất cần rà soát lại công thức toán học hoặc đáp án sẽ xuất hiện tại đây. Sau khi bạn bấm Duyệt, câu hỏi sẽ vào kho cá nhân và tự tạo lịch nhắc ôn."
             />
-            <Badge variant={items.length > 0 ? "warning" : "success"}>
-              {items.length} câu chờ duyệt
+            <Badge
+              variant={
+                statusFilter === "pending" && items.length > 0
+                  ? "warning"
+                  : "success"
+              }
+            >
+              {items.length}{" "}
+              {statusFilter === "pending"
+                ? "câu chờ duyệt"
+                : statusFilter === "verified"
+                  ? "câu đã duyệt"
+                  : "câu cá nhân"}
             </Badge>
           </div>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">
@@ -162,6 +192,20 @@ export default function VerifyPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <div className="w-full sm:w-44">
+            <Select
+              aria-label="Lọc trạng thái duyệt"
+              value={statusFilter}
+              onChange={(e) =>
+                handleStatusFilterChange(e.target.value as VerifyStatusFilter)
+              }
+            >
+              <option value="pending">Chờ duyệt</option>
+              <option value="verified">Đã tự duyệt</option>
+              <option value="all">Tất cả câu cá nhân</option>
+            </Select>
+          </div>
+
           <div className="w-full sm:w-56">
             <Select
               aria-label="Lọc theo môn học"
@@ -182,7 +226,7 @@ export default function VerifyPage() {
             type="button"
             variant="outline"
             size="sm"
-            onClick={() => void loadQueue(selectedSubjectId)}
+            onClick={() => void loadQueue(selectedSubjectId, statusFilter)}
             disabled={loading}
           >
             <RefreshCw className="h-3.5 w-3.5" />
@@ -236,7 +280,7 @@ export default function VerifyPage() {
               type="button"
               variant="outline"
               size="sm"
-              onClick={() => void loadQueue(selectedSubjectId)}
+              onClick={() => void loadQueue(selectedSubjectId, statusFilter)}
             >
               <RefreshCw className="h-3.5 w-3.5" />
               <span>Thử lại</span>
@@ -245,13 +289,30 @@ export default function VerifyPage() {
         </Alert>
       ) : !currentItem ? (
         <EmptyState
-          title="Hàng đợi hậu kiểm đang trống"
-          description="Tất cả câu hỏi cá nhân của bạn đã được duyệt vào kho ôn tập. Bạn có thể tải thêm tài liệu mới hoặc bắt đầu làm bài ngay."
+          title={
+            statusFilter === "pending"
+              ? "Hàng đợi hậu kiểm đang trống"
+              : "Chưa có câu hỏi cá nhân phù hợp"
+          }
+          description={
+            statusFilter === "pending"
+              ? "Không có câu hỏi nào cần duyệt thủ công. Các câu đạt độ tin cậy cao đã tự động duyệt vào kho ôn tập; bạn có thể chuyển sang 'Tất cả câu cá nhân' để xem lại hoặc nạp thêm tài liệu."
+              : "Chưa có câu hỏi cá nhân nào ở bộ lọc hiện tại. Hãy tải lên tài liệu mới tại mục Nạp tài liệu."
+          }
           icon={<CheckCircle2 className="h-6 w-6 text-[var(--status-success)]" />}
           illustrationSrc="/images/nature/empty-verify-sprout.png"
           illustrationAlt="Linh vật chồi non soi giọt sương bên bờ suối xanh"
-          actionLabel="Nạp thêm tài liệu"
-          actionHref="/ingest"
+          actionLabel={
+            statusFilter === "pending"
+              ? "Xem tất cả câu cá nhân"
+              : "Nạp thêm tài liệu"
+          }
+          onAction={
+            statusFilter === "pending"
+              ? () => handleStatusFilterChange("all")
+              : undefined
+          }
+          actionHref={statusFilter === "pending" ? undefined : "/ingest"}
         />
       ) : (
         <div className="space-y-4">
@@ -320,12 +381,21 @@ export default function VerifyPage() {
           <SplitVerifyPanel
             key={currentItem.id}
             item={currentItem}
-            onApproved={(id) =>
-              removeItemFromQueue(
-                id,
-                "Đã duyệt câu hỏi vào kho ôn tập cá nhân."
-              )
-            }
+            onApproved={(id) => {
+              if (statusFilter === "pending") {
+                removeItemFromQueue(
+                  id,
+                  "Đã duyệt câu hỏi vào kho ôn tập cá nhân."
+                );
+              } else {
+                setItems((prev) =>
+                  prev.map((it) =>
+                    it.id === id ? { ...it, is_verified: true } : it
+                  )
+                );
+                setBannerNotice("Đã cập nhật và duyệt câu hỏi.");
+              }
+            }}
             onUpdated={(updated) => {
               setItems((prev) =>
                 prev.map((it) => (it.id === updated.id ? updated : it))

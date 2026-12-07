@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import { z } from "zod";
 import { AppError, handleApiError, ok } from "@/lib/api-response";
 import { getValidGoogleAccessToken } from "@/lib/auth/google-token";
@@ -9,7 +9,7 @@ import {
   visibleSubjectsWhere,
 } from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
-import { documents, subjects } from "@/lib/db/schema";
+import { documents, studyItems, subjects } from "@/lib/db/schema";
 import { parseDocxBuffer } from "@/lib/parsers/docx-parser";
 import { parsePdfBuffer } from "@/lib/parsers/pdf-parser";
 import {
@@ -309,23 +309,61 @@ export async function GET(request: Request) {
       .where(and(...conditions))
       .orderBy(desc(documents.createdAt));
 
+    const docIds = rows.map((row) => row.id);
+    const itemStatsMap = new Map<
+      string,
+      { extractedCount: number; unverifiedCount: number }
+    >();
+
+    if (docIds.length > 0) {
+      const statsRows = await appDb
+        .select({
+          documentId: studyItems.documentId,
+          extractedCount: sql<number>`COUNT(*)`,
+          unverifiedCount: sql<number>`SUM(CASE WHEN ${studyItems.isVerified} = 0 THEN 1 ELSE 0 END)`,
+        })
+        .from(studyItems)
+        .where(
+          and(
+            eq(studyItems.userId, session.user.id),
+            eq(studyItems.isSystem, false),
+            inArray(studyItems.documentId, docIds)
+          )
+        )
+        .groupBy(studyItems.documentId);
+
+      for (const s of statsRows) {
+        if (s.documentId) {
+          itemStatsMap.set(s.documentId, {
+            extractedCount: Number(s.extractedCount ?? 0),
+            unverifiedCount: Number(s.unverifiedCount ?? 0),
+          });
+        }
+      }
+    }
+
     return ok(
-      rows.map((row) => ({
-        id: row.id,
-        subject_id: row.subjectId,
-        is_system: row.isSystem,
-        subject_name: row.subjectName ?? "Môn học",
-        title: row.title,
-        source_type: row.sourceType,
-        storage_key: row.storageKey,
-        external_id: row.externalId,
-        parse_status: row.parseStatus,
-        total_pages: row.totalPages,
-        processed_pages: row.processedPages,
-        error_message: row.errorMessage,
-        created_at: row.createdAt.toISOString(),
-        updated_at: row.updatedAt.toISOString(),
-      }))
+      rows.map((row) => {
+        const stats = itemStatsMap.get(row.id);
+        return {
+          id: row.id,
+          subject_id: row.subjectId,
+          is_system: row.isSystem,
+          subject_name: row.subjectName ?? "Môn học",
+          title: row.title,
+          source_type: row.sourceType,
+          storage_key: row.storageKey,
+          external_id: row.externalId,
+          parse_status: row.parseStatus,
+          total_pages: row.totalPages,
+          processed_pages: row.processedPages,
+          extracted_items_count: stats?.extractedCount ?? 0,
+          unverified_items_count: stats?.unverifiedCount ?? 0,
+          error_message: row.errorMessage,
+          created_at: row.createdAt.toISOString(),
+          updated_at: row.updatedAt.toISOString(),
+        };
+      })
     );
   } catch (error) {
     return handleApiError(error);
