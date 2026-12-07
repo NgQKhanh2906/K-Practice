@@ -44,6 +44,7 @@ export default async function EssayPage() {
         isVerified: studyItems.isVerified,
         contentJson: studyItems.contentJson,
         createdAt: studyItems.createdAt,
+        cardId: fsrsCards.id,
         cardState: fsrsCards.state,
         cardLapses: fsrsCards.lapses,
         cardConsecutiveAgain: fsrsCards.consecutiveAgain,
@@ -140,6 +141,15 @@ export default async function EssayPage() {
       prompt_markdown: content.prompt_markdown ?? "",
       model_answer_markdown: content.model_answer_markdown ?? "",
       rubric_checklist: checklist,
+      point_tier: content.point_tier ?? null,
+      question_code: content.question_code ?? null,
+      source_origin: content.source_origin ?? null,
+      chapter: content.chapter ?? null,
+      key_takeaways: Array.isArray(content.key_takeaways)
+        ? content.key_takeaways
+        : [],
+      source_page: content.source_page ?? null,
+      card_id: row.cardId ?? null,
       fsrs_state: row.cardState ?? "new",
       fsrs_lapses: row.cardLapses ?? 0,
       fsrs_consecutive_again: row.cardConsecutiveAgain ?? 0,

@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { SqlLabWorkspace } from "@/components/sql-lab/sql-lab-workspace";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { getServerSession } from "@/lib/auth/session";
+import { ensureSharedCatalogReady } from "@/lib/catalog/bootstrap";
 import {
   ensureUserFsrsCards,
   visibleStudyItemsWhere,
@@ -14,6 +15,7 @@ import {
   fsrsCards,
   studyItems,
   subjects,
+  users,
   type SqlContent,
 } from "@/lib/db/schema";
 
@@ -32,9 +34,10 @@ export default async function SqlLabDetailPage({
   }
 
   const userId = session.user.id;
+  await ensureSharedCatalogReady();
   await ensureUserFsrsCards(userId);
 
-  const [itemRows, cardRows] = await Promise.all([
+  const [itemRows, cardRows, userRows] = await Promise.all([
     appDb
       .select({
         item: studyItems,
@@ -60,6 +63,11 @@ export default async function SqlLabDetailPage({
           eq(fsrsCards.userId, userId)
         )
       )
+      .limit(1),
+    appDb
+      .select({ feynmanGateEnabled: users.feynmanGateEnabled })
+      .from(users)
+      .where(eq(users.id, userId))
       .limit(1),
   ]);
 
@@ -108,6 +116,7 @@ export default async function SqlLabDetailPage({
             }
           : null
       }
+      feynmanGateEnabled={Boolean(userRows[0]?.feynmanGateEnabled)}
     />
   );
 }

@@ -22,6 +22,7 @@ import {
   fsrsCards,
   studyItems,
   subjects,
+  users,
   type McqContent,
 } from "@/lib/db/schema";
 import {
@@ -99,9 +100,9 @@ async function loadSessionData(attemptId: string, userId: string) {
   const config = (attempt.configJson ?? {}) as QuizConfigPayload;
   const permutations = config.permutations ?? {};
 
-  const itemRows =
+  const [itemRows, userRows] = await Promise.all([
     itemIds.length > 0
-      ? await appDb
+      ? appDb
           .select({
             id: studyItems.id,
             topicTag: studyItems.topicTag,
@@ -125,7 +126,15 @@ async function loadSessionData(attemptId: string, userId: string) {
               inArray(studyItems.id, itemIds)
             )
           )
-      : [];
+      : Promise.resolve([]),
+    appDb
+      .select({ feynmanGateEnabled: users.feynmanGateEnabled })
+      .from(users)
+      .where(eq(users.id, userId))
+      .limit(1),
+  ]);
+
+  const feynmanGateEnabled = Boolean(userRows[0]?.feynmanGateEnabled);
 
   const itemMap = new Map(itemRows.map((r) => [r.id, r]));
 
@@ -168,8 +177,9 @@ async function loadSessionData(attemptId: string, userId: string) {
     .filter((cid): cid is string => Boolean(cid));
 
   const needsFeynmanHydration =
-    Boolean(attempt.completedAt && answersPayload?.items) ||
-    Boolean(!attempt.completedAt && initialPartialChecked);
+    feynmanGateEnabled &&
+    (Boolean(attempt.completedAt && answersPayload?.items) ||
+      Boolean(!attempt.completedAt && initialPartialChecked));
 
   const unlockedCardIds = needsFeynmanHydration
     ? await findFeynmanUnlockedCardIds({
@@ -189,7 +199,8 @@ async function loadSessionData(attemptId: string, userId: string) {
       const isUnlockedByFeynman = row?.cardId
         ? unlockedCardIds.has(row.cardId)
         : false;
-      const stillLocked = ans.feynman_locked && !isUnlockedByFeynman;
+      const stillLocked =
+        feynmanGateEnabled && ans.feynman_locked && !isUnlockedByFeynman;
       const correctDisplayIdx =
         content !== undefined
           ? resolveDisplayedCorrectIndex(content.correct_answer, perm)
@@ -211,6 +222,7 @@ async function loadSessionData(attemptId: string, userId: string) {
       itemMap,
       permutations,
       unlockedCardIds,
+      unlockAll: !feynmanGateEnabled,
     });
   }
 
@@ -235,6 +247,7 @@ async function loadSessionData(attemptId: string, userId: string) {
     initialTimeSpentSec,
     initialResults,
     initialPartialChecked,
+    feynmanGateEnabled,
   };
 }
 
@@ -286,6 +299,7 @@ export default async function CbtSessionPage({ params }: SessionPageProps) {
       initialTimeSpentSec={data.initialTimeSpentSec}
       initialResults={data.initialResults}
       initialPartialChecked={data.initialPartialChecked}
+      feynmanGateEnabled={data.feynmanGateEnabled}
     />
   );
 }

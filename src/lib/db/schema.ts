@@ -50,10 +50,18 @@ export interface RubricChecklistItem {
   source_page: number;
 }
 
+export type EssaySourceOrigin = "pdf" | "word" | "merged";
+
 export interface EssayContent {
   prompt_markdown: string;
   model_answer_markdown: string;
   rubric_checklist: RubricChecklistItem[];
+  point_tier?: 1 | 2 | 3 | 4 | null;
+  question_code?: string | null;
+  source_origin?: EssaySourceOrigin | null;
+  chapter?: string | null;
+  key_takeaways?: string[];
+  source_page?: number | null;
 }
 
 export interface DdlAssertions {
@@ -134,6 +142,9 @@ export const users = mysqlTable("users", {
   dailyBudgetMins: int("daily_budget_mins", { unsigned: true })
     .notNull()
     .default(240),
+  feynmanGateEnabled: boolean("feynman_gate_enabled")
+    .notNull()
+    .default(false),
   encryptedGeminiKeys: text("encrypted_gemini_keys"),
   mcpTokenHash: varchar("mcp_token_hash", { length: 128 }),
   createdAt: datetime("created_at", { fsp: 3 })

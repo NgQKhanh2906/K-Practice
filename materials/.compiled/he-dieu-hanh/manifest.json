@@ -1,0 +1,71 @@
+{
+  "subject_name": "Hệ điều hành",
+  "subject_slug": "he-dieu-hanh",
+  "config": {
+    "code": "INT1319",
+    "exam_date": "2027-01-15",
+    "buffer_days": 2,
+    "severity_weight": 1.2,
+    "daily_unit_minutes": 5,
+    "color": "#D97706"
+  },
+  "files": {
+    "hdh-1-diem.items.json": {
+      "sha256": "ed064df6fac6f9f85b83a7219e865d449f3b3242147bb4089d339eabfdf5032a",
+      "artifact_file": "ed064df6fac6f9f8.json",
+      "source_type": "docx",
+      "chunks_count": 4,
+      "items_count": 21,
+      "compiled_at": "2026-12-07T04:02:42.148Z"
+    },
+    "hdh-2-diem.items.json": {
+      "sha256": "8595d572d1c63bad1c06492668f44d8a64ab7d1a762319a585915d6fff197460",
+      "artifact_file": "8595d572d1c63bad.json",
+      "source_type": "docx",
+      "chunks_count": 4,
+      "items_count": 25,
+      "compiled_at": "2026-12-07T04:02:42.157Z"
+    },
+    "hdh-3-diem.items.json": {
+      "sha256": "c6f156c47b8926bf064a4c5f3c70ebcfb5eec21cf2d58b9ab70c3af72ea33b44",
+      "artifact_file": "c6f156c47b8926bf.json",
+      "source_type": "docx",
+      "chunks_count": 5,
+      "items_count": 15,
+      "compiled_at": "2026-12-07T04:02:42.167Z"
+    },
+    "hdh-4-diem.items.json": {
+      "sha256": "88806e93e43e7a76f0efbba061a78a49af2fb5b281c52388e69771d27bba654e",
+      "artifact_file": "88806e93e43e7a76.json",
+      "source_type": "docx",
+      "chunks_count": 5,
+      "items_count": 11,
+      "compiled_at": "2026-12-07T04:02:42.177Z"
+    },
+    "hdh-bo-sung-word.items.json": {
+      "sha256": "35c744bd92f31338d88fb99c7b7f9efbff9d65f458be4f852ae64b4defba9f95",
+      "artifact_file": "35c744bd92f31338.json",
+      "source_type": "docx",
+      "chunks_count": 1,
+      "items_count": 5,
+      "compiled_at": "2026-12-07T04:02:42.183Z"
+    },
+    "Ngân hàng Hệ Điều Hành PTIT_ Câu Hỏi và Giải Đáp Chi Tiết - Studocu.pdf": {
+      "sha256": "9635910352da5dbd171afdb46453579ed83939b1c033df6ddd0006dbcf221007",
+      "artifact_file": "9635910352da5dbd.json",
+      "source_type": "pdf",
+      "chunks_count": 151,
+      "items_count": 0,
+      "compiled_at": "2026-12-07T04:02:43.999Z"
+    },
+    "ÔN TẬP HỆ ĐIỀU HÀNH.docx": {
+      "sha256": "9c189313289e8d451f7529c17d4aa5648ac7c7749a44e47f912fe077021ee3d8",
+      "artifact_file": "9c189313289e8d45.json",
+      "source_type": "docx",
+      "chunks_count": 97,
+      "items_count": 0,
+      "compiled_at": "2026-12-07T04:02:44.424Z"
+    }
+  },
+  "updated_at": "2026-12-07T04:02:44.427Z"
+}

@@ -94,6 +94,7 @@ export interface CbtExamWorkspaceProps {
   initialTimeSpentSec: number;
   initialResults: CbtQuestionResult[] | null;
   initialPartialChecked: Record<string, CbtPartialCheckedEntry> | null;
+  feynmanGateEnabled?: boolean;
 }
 
 interface CbtDraftStorage {
@@ -263,6 +264,7 @@ export function CbtExamWorkspace({
   initialTimeSpentSec,
   initialResults,
   initialPartialChecked,
+  feynmanGateEnabled = false,
 }: CbtExamWorkspaceProps) {
   const { toast } = useToast();
   const draftKey = `kpractice_cbt_${attemptId}`;
@@ -1128,9 +1130,16 @@ export function CbtExamWorkspace({
                       {currentQuestion.topic_tag}
                     </Badge>
                     {currentQuestion.requires_feynman_on_wrong && !isCompleted && (
-                      <Badge variant="warning">
+                      <Badge
+                        variant={feynmanGateEnabled ? "warning" : "secondary"}
+                        title={
+                          feynmanGateEnabled
+                            ? "Câu này từng sai nhiều lần. Cổng Feynman đang bật trong Cài đặt."
+                            : "Câu này từng sai nhiều lần trước đó. Đáp án đúng vẫn hiển thị ngay sau khi bạn chọn."
+                        }
+                      >
                         <Brain className="mr-1 h-3 w-3" />
-                        Cảnh báo Leech
+                        Câu hay sai
                       </Badge>
                     )}
                   </div>
@@ -1350,10 +1359,17 @@ export function CbtExamWorkspace({
                         <div className="flex items-start gap-2.5">
                           <XCircle className="mt-0.5 h-4 w-4 shrink-0" />
                           <div className="min-w-0 flex-1 space-y-1.5">
-                            <AlertTitle>
-                              Chưa chính xác
-                              {currentResult.correct_index !== null &&
-                                `: Đáp án đúng là ${OPTION_LETTERS[currentResult.correct_index] ?? currentResult.correct_index + 1}`}
+                            <AlertTitle className="flex flex-wrap items-center gap-2">
+                              <span>
+                                Chưa chính xác
+                                {currentResult.correct_index !== null &&
+                                  `: Đáp án đúng là ${OPTION_LETTERS[currentResult.correct_index] ?? currentResult.correct_index + 1}`}
+                              </span>
+                              {currentQuestion.requires_feynman_on_wrong && (
+                                <Badge variant="secondary" className="text-[10px]">
+                                  Câu hay sai
+                                </Badge>
+                              )}
                             </AlertTitle>
                             {currentResult.explanation && (
                               <div className="min-w-0 overflow-x-auto text-sm">

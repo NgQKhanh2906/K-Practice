@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { AppError, handleApiError, ok } from "@/lib/api-response";
 import { requireSession } from "@/lib/auth/session";
+import { ensureSharedCatalogReady } from "@/lib/catalog/bootstrap";
 import {
   decryptSecret,
   encryptSecret,
@@ -35,6 +36,7 @@ const updateSettingsSchema = z.object({
     })
     .optional(),
   regenerate_mcp_token: z.boolean().optional(),
+  feynman_gate_enabled: z.boolean().optional(),
 });
 
 function parseStoredGeminiKeys(encrypted: string | null): StoredGeminiKeys {
@@ -62,11 +64,13 @@ function formatMaskedKeys(keys: StoredGeminiKeys) {
 
 export async function GET() {
   try {
+    await ensureSharedCatalogReady();
     const session = await requireSession();
     const rows = await appDb
       .select({
         id: users.id,
         dailyBudgetMins: users.dailyBudgetMins,
+        feynmanGateEnabled: users.feynmanGateEnabled,
         encryptedGeminiKeys: users.encryptedGeminiKeys,
         mcpTokenHash: users.mcpTokenHash,
       })
@@ -83,6 +87,7 @@ export async function GET() {
 
     return ok({
       daily_budget_mins: user.dailyBudgetMins,
+      feynman_gate_enabled: Boolean(user.feynmanGateEnabled),
       gemini_keys_masked: formatMaskedKeys(keys),
       has_mcp_token: Boolean(user.mcpTokenHash),
     });
@@ -93,6 +98,7 @@ export async function GET() {
 
 export async function PUT(request: Request) {
   try {
+    await ensureSharedCatalogReady();
     const session = await requireSession();
     const rawBody: unknown = await request.json();
     const parsed = updateSettingsSchema.parse(rawBody);
@@ -101,6 +107,7 @@ export async function PUT(request: Request) {
       .select({
         id: users.id,
         dailyBudgetMins: users.dailyBudgetMins,
+        feynmanGateEnabled: users.feynmanGateEnabled,
         encryptedGeminiKeys: users.encryptedGeminiKeys,
         mcpTokenHash: users.mcpTokenHash,
       })
@@ -138,6 +145,8 @@ export async function PUT(request: Request) {
 
     const nextDailyBudget =
       parsed.daily_budget_mins ?? user.dailyBudgetMins;
+    const nextFeynmanGateEnabled =
+      parsed.feynman_gate_enabled ?? user.feynmanGateEnabled;
 
     let plainMcpToken: string | undefined;
     let nextMcpTokenHash = user.mcpTokenHash;
@@ -151,6 +160,7 @@ export async function PUT(request: Request) {
       .update(users)
       .set({
         dailyBudgetMins: nextDailyBudget,
+        feynmanGateEnabled: nextFeynmanGateEnabled,
         encryptedGeminiKeys: nextEncryptedKeys,
         mcpTokenHash: nextMcpTokenHash,
         updatedAt: new Date(),
@@ -159,6 +169,7 @@ export async function PUT(request: Request) {
 
     return ok({
       daily_budget_mins: nextDailyBudget,
+      feynman_gate_enabled: Boolean(nextFeynmanGateEnabled),
       gemini_keys_masked: formatMaskedKeys(mergedKeys),
       has_mcp_token: Boolean(nextMcpTokenHash),
       ...(plainMcpToken ? { plain_mcp_token: plainMcpToken } : {}),

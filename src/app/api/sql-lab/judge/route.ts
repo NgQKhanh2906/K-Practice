@@ -4,6 +4,7 @@ import type { NextRequest } from "next/server";
 import { z } from "zod";
 import { AppError, handleApiError, ok } from "@/lib/api-response";
 import { requireSession } from "@/lib/auth/session";
+import { ensureSharedCatalogReady } from "@/lib/catalog/bootstrap";
 import {
   getEffectiveSubjectForUser,
   recomputeAndSaveSubjectMastery,
@@ -14,10 +15,12 @@ import {
   fsrsCards,
   reviewLogs,
   studyItems,
+  users,
   type AiFeedbackJson,
   type SqlContent,
 } from "@/lib/db/schema";
 import {
+  isFeynmanLockActive,
   scheduleCardReview,
   type FsrsCardRecord,
 } from "@/lib/fsrs/fsrs-engine";
@@ -37,6 +40,7 @@ const judgeSqlSchema = z.object({
 
 export async function POST(request: NextRequest) {
   try {
+    await ensureSharedCatalogReady();
     const session = await requireSession();
     const userId = session.user.id;
     const rawBody: unknown = await request.json();
@@ -61,25 +65,31 @@ export async function POST(request: NextRequest) {
     const content = sqlItem.contentJson as SqlContent;
     validateUserSql(parsed.user_sql, content.grading_mode);
 
-    const [effectiveSubject, existingCardRows, judgeResult] = await Promise.all([
-      getEffectiveSubjectForUser(userId, sqlItem.subjectId),
-      appDb
-        .select()
-        .from(fsrsCards)
-        .where(
-          and(
-            eq(fsrsCards.studyItemId, sqlItem.id),
-            eq(fsrsCards.userId, userId)
+    const [effectiveSubject, existingCardRows, userRows, judgeResult] =
+      await Promise.all([
+        getEffectiveSubjectForUser(userId, sqlItem.subjectId),
+        appDb
+          .select()
+          .from(fsrsCards)
+          .where(
+            and(
+              eq(fsrsCards.studyItemId, sqlItem.id),
+              eq(fsrsCards.userId, userId)
+            )
           )
-        )
-        .limit(1),
-      judgeSqlSubmission({
-        userSql: parsed.user_sql,
-        content,
-        timeoutMs: 3000,
-        deferCleanup: true,
-      }),
-    ]);
+          .limit(1),
+        appDb
+          .select({ feynmanGateEnabled: users.feynmanGateEnabled })
+          .from(users)
+          .where(eq(users.id, userId))
+          .limit(1),
+        judgeSqlSubmission({
+          userSql: parsed.user_sql,
+          content,
+          timeoutMs: 3000,
+          deferCleanup: true,
+        }),
+      ]);
 
     if (!effectiveSubject) {
       throw new AppError("NOT_FOUND", "Không tìm thấy môn học.", 404);
@@ -141,8 +151,10 @@ export async function POST(request: NextRequest) {
       aiFeedbackJson,
     });
 
+    const feynmanGateEnabled = Boolean(userRows[0]?.feynmanGateEnabled);
     const feynmanLocked =
-      judgeResult.verdict === "Wrong Answer" && scheduleResult.isLeech;
+      judgeResult.verdict === "Wrong Answer" &&
+      isFeynmanLockActive(scheduleResult.isLeech, feynmanGateEnabled);
 
     await appDb.transaction(async (tx) => {
       if (!existingCard) {

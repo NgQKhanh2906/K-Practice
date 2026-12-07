@@ -1,0 +1,748 @@
+{
+  "relative_path": "hdh-3-diem.items.json",
+  "title": "hdh-3-diem.items",
+  "source_type": "docx",
+  "content_hash": "c6f156c47b8926bf064a4c5f3c70ebcfb5eec21cf2d58b9ab70c3af72ea33b44",
+  "total_pages": 1,
+  "raw_markdown": "<!-- PAGE:1 -->\n# Bộ câu hỏi biên soạn: hdh-3-diem.items\n- [Tự luận] Trình bày khái niệm hệ điều hành. Phân tích rõ hai chức năng cơ bản của hệ điều hành.\n- [Tự luận] Dịch vụ của hệ điều hành là gì? Trình bày những dịch vụ điển hình mà hệ điều hành cung cấp. Làm rõ về quá trình tải và chạy hệ điều hành khi mới khởi động.\n- [Tự luận] Trình bày chi tiết về các thành phần của hệ điều hành.\n- [Tự luận] Trình bày khái niệm dòng (thread) và mô hình đa dòng. Vấn đề sở hữu tài nguyên của tiến trình và dòng. Phân tích ưu điểm của mô hình đa dòng.\n- [Tự luận] Phân tích các vấn đề cần quan tâm trong sử dụng và quản lý tiến trình đồng thời (concurrent processes) đối với ba dạng tiến trình: tiến trình độc lập có cạnh tranh tài nguyên, tiến trình hợp tác nhờ chia sẻ tài nguyên, và tiến trình hợp tác nhờ trao đổi thông điệp.\n- [Tự luận] Trình bày giải thuật Peterson cho đoạn nguy hiểm. Phân tích ưu nhược điểm của phương pháp này.\n- [Tự luận] Trình bày phương pháp phát hiện và xử lý bế tắc bằng cách sử dụng đồ thị. Phân tích ưu điểm của phương pháp này so với phương pháp ngăn ngừa bế tắc.\n- [Tự luận] Trình bày kỹ thuật tải trong quá trình thực hiện. Trình bày kỹ thuật liên kết động và thư viện dùng chung. Phân tích rõ ưu điểm mà từng phương pháp đem lại.\n- [Tự luận] Trình bày kỹ thuật phân chương động bộ nhớ. Phân tích ưu nhược điểm của phương pháp này so với phân chương cố định. Lấy ví dụ minh họa cho các chiến lược cấp chương động mà hệ điều hành thường sử dụng: first fit, best fit, worst fit. Khi di chuyển chương sang vị trí khác cần thay đổi thông tin gì trong khối ánh xạ địa chỉ.\n- [Tự luận] Trình bày kỹ thuật phân đoạn bộ nhớ bao gồm cả cấu trúc và cách ánh xạ địa chỉ. Phân tích so sánh ưu nhược điểm của phân đoạn với phân trang.\n- [Tự luận] Trình bày kỹ thuật nạp trang theo nhu cầu dùng cho bộ nhớ ảo. Nạp trang hoàn toàn theo nhu cầu khác với nạp trang trước như thế nào? Phân tích rõ cùng một lệnh có thể xảy ra nhiều sự kiện lỗi trang không.\n- [Tự luận] Trình bày cấu trúc thư mục dạng cây và dạng đồ thị không có chu trình. Cấu trúc thư mục dạng không chu trình có ưu điểm gì so với dạng cây? Thế nào là đường dẫn tuyệt đối và đường dẫn tương đối.\n- [Tự luận] Trình bày phương pháp cấp phát không gian cho file sử dụng danh sách kết nối và sử dụng khối chỉ số (I-node) (có ví dụ minh họa). Hai phương pháp này có điểm gì giống và khác nhau.\n- [Tự luận] Trình bày về yêu cầu phải đảm bảo tính toàn vẹn của hệ thống file và các phương pháp đảm bảo tính toàn vẹn.\n- [Tự luận] Trình bày phương pháp cấp phát không gian cho file sử dụng danh sách kết nối và sử dụng danh sách kết nối trên bảng chỉ số (có ví dụ minh họa). So sánh sự giống nhau và khác nhau của hai phương pháp này.",
+  "chunks": [
+    {
+      "chunk_index": 0,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: hdh-3-diem.items",
+      "content": "- [Tự luận] Trình bày khái niệm hệ điều hành. Phân tích rõ hai chức năng cơ bản của hệ điều hành.\n- [Tự luận] Dịch vụ của hệ điều hành là gì? Trình bày những dịch vụ điển hình mà hệ điều hành cung cấp. Làm rõ về quá trình tải và chạy hệ điều hành khi mới khởi động.\n- [Tự luận] Trình bày chi tiết về các thành phần của hệ điều hành.\n- [Tự luận] Trình bày khái niệm dòng (thread) và mô hình đa dòng. Vấn đề sở hữu tài nguyên của tiến trình và dòng. Phân tích ưu điểm của mô hình đa dòng.\n- [Tự luận] Phân tích các vấn đề cần quan tâm trong sử dụng và quản lý tiến trình đồng thời (concurrent processes) đối với ba dạng tiến trình: tiến trình độc lập có cạnh tranh tài nguyên, tiến trình hợp tác nhờ chia sẻ tài nguyên, và tiến trình hợp tác nhờ trao đổi thông điệp.",
+      "token_count": 191,
+      "embedding": null
+    },
+    {
+      "chunk_index": 1,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: hdh-3-diem.items",
+      "content": "nguyên, tiến trình hợp tác nhờ chia sẻ tài nguyên, và tiến trình hợp tác nhờ trao đổi thông điệp.\n- [Tự luận] Trình bày giải thuật Peterson cho đoạn nguy hiểm. Phân tích ưu nhược điểm của phương pháp này.\n- [Tự luận] Trình bày phương pháp phát hiện và xử lý bế tắc bằng cách sử dụng đồ thị. Phân tích ưu điểm của phương pháp này so với phương pháp ngăn ngừa bế tắc.\n- [Tự luận] Trình bày kỹ thuật tải trong quá trình thực hiện. Trình bày kỹ thuật liên kết động và thư viện dùng chung. Phân tích rõ ưu điểm mà từng phương pháp đem lại.",
+      "token_count": 134,
+      "embedding": null
+    },
+    {
+      "chunk_index": 2,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: hdh-3-diem.items",
+      "content": "kỹ thuật liên kết động và thư viện dùng chung. Phân tích rõ ưu điểm mà từng phương pháp đem lại.\n- [Tự luận] Trình bày kỹ thuật phân chương động bộ nhớ. Phân tích ưu nhược điểm của phương pháp này so với phân chương cố định. Lấy ví dụ minh họa cho các chiến lược cấp chương động mà hệ điều hành thường sử dụng: first fit, best fit, worst fit. Khi di chuyển chương sang vị trí khác cần thay đổi thông tin gì trong khối ánh xạ địa chỉ.\n- [Tự luận] Trình bày kỹ thuật phân đoạn bộ nhớ bao gồm cả cấu trúc và cách ánh xạ địa chỉ. Phân tích so sánh ưu nhược điểm của phân đoạn với phân trang.",
+      "token_count": 147,
+      "embedding": null
+    },
+    {
+      "chunk_index": 3,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: hdh-3-diem.items",
+      "content": "cả cấu trúc và cách ánh xạ địa chỉ. Phân tích so sánh ưu nhược điểm của phân đoạn với phân trang.\n- [Tự luận] Trình bày kỹ thuật nạp trang theo nhu cầu dùng cho bộ nhớ ảo. Nạp trang hoàn toàn theo nhu cầu khác với nạp trang trước như thế nào? Phân tích rõ cùng một lệnh có thể xảy ra nhiều sự kiện lỗi trang không.\n- [Tự luận] Trình bày cấu trúc thư mục dạng cây và dạng đồ thị không có chu trình. Cấu trúc thư mục dạng không chu trình có ưu điểm gì so với dạng cây? Thế nào là đường dẫn tuyệt đối và đường dẫn tương đối.\n- [Tự luận] Trình bày phương pháp cấp phát không gian cho file sử dụng danh sách kết nối và sử dụng khối chỉ số (I-node) (có ví dụ minh họa). Hai phương pháp này có điểm gì giống và khác nhau.",
+      "token_count": 179,
+      "embedding": null
+    },
+    {
+      "chunk_index": 4,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: hdh-3-diem.items",
+      "content": "dụng khối chỉ số (I-node) (có ví dụ minh họa). Hai phương pháp này có điểm gì giống và khác nhau.\n- [Tự luận] Trình bày về yêu cầu phải đảm bảo tính toàn vẹn của hệ thống file và các phương pháp đảm bảo tính toàn vẹn.\n- [Tự luận] Trình bày phương pháp cấp phát không gian cho file sử dụng danh sách kết nối và sử dụng danh sách kết nối trên bảng chỉ số (có ví dụ minh họa). So sánh sự giống nhau và khác nhau của hai phương pháp này.",
+      "token_count": 109,
+      "embedding": null
+    }
+  ],
+  "items": [
+    {
+      "external_key": "he-dieu-hanh:hdh-3-diem.items.json:c6f156c47b89:essay:0",
+      "item_type": "essay",
+      "topic_tag": "Khái niệm & 2 chức năng cơ bản của HĐH",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 25,
+      "content_json": {
+        "prompt_markdown": "Trình bày khái niệm hệ điều hành. Phân tích rõ hai chức năng cơ bản của hệ điều hành.",
+        "model_answer_markdown": "### 1. Khái niệm Hệ điều hành\n\n**Hệ điều hành (Operating System)** là hệ thống phần mềm cơ bản, quan trọng và không thể thiếu trong hệ thống máy tính, đóng vai trò ==trung gian giữa người sử dụng và phần cứng máy tính== nhằm tạo ra môi trường giúp thực hiện các chương trình một cách **thuận tiện**, đồng thời quản lý và đảm bảo việc khai thác phần cứng một cách **hiệu quả**.\n\n### 2. Phân tích hai chức năng cơ bản của Hệ điều hành\n\n#### a) Chức năng Quản lý tài nguyên\n* **Mục tiêu:** Đảm bảo các tài nguyên hệ thống được khai thác có ích và đạt hiệu suất cao nhất.\n* **Các tài nguyên quản lý:** Bộ xử lý (**CPU**), **bộ nhớ chính** (RAM), **bộ nhớ ngoài** (đĩa cứng/SSD), và **các thiết bị vào/ra (I/O)**.\n* **Nhiệm vụ cụ thể:**\n  * Tiếp nhận yêu cầu từ ứng dụng và cấp phát tài nguyên tương ứng.\n  * ==Lưu trữ và theo dõi tình trạng tài nguyên== (vùng nào đã cấp, vùng nào còn trống).\n  * ==Bảo vệ, chống xâm phạm:== đảm bảo tiến trình này không ghi đè hoặc chiếm dụng trái phép tài nguyên đã cấp cho chương trình khác.\n  * *Ví dụ:* Khi lưu dữ liệu lên đĩa, HĐH phải theo dõi các khối trống để ghi vào và sắp xếp vị trí sao cho tốc độ đọc lại nhanh nhất.\n\n#### b) Chức năng Quản lý việc thực hiện các chương trình\n* Chương trình đang chạy gọi là **tiến trình (process)**; HĐH điều phối toàn bộ vòng đời để chương trình chạy thuận lợi, hạn chế lỗi mà người dùng không cần can thiệp thủ công.\n* **Xây dựng máy ảo (Virtual Machine) và tài nguyên ảo:**\n  * HĐH che giấu chi tiết phần cứng thô bằng cách tạo ra các ==máy logic với tập tài nguyên ảo== (mô phỏng tài nguyên thực bằng phần mềm).\n  * Tài nguyên ảo cung cấp đầy đủ dịch vụ cơ bản như tài nguyên thực, nhưng **dễ sử dụng hơn** và ==số lượng tài nguyên ảo có thể lớn hơn số lượng tài nguyên thực== (VD: nhiều cửa sổ terminal ảo, dung lượng bộ nhớ ảo lớn hơn RAM thực).",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu chính xác khái niệm HĐH là phần mềm trung gian giữa người dùng và phần cứng (môi trường thuận tiện + quản lý hiệu quả)",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 25
+          },
+          {
+            "id": "c2",
+            "key_concept": "Phân tích đầy đủ chức năng Quản lý tài nguyên (CPU, RAM, đĩa, I/O; lưu trạng thái; chống xâm phạm; ví dụ)",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 25
+          },
+          {
+            "id": "c3",
+            "key_concept": "Phân tích đầy đủ chức năng Quản lý thực hiện chương trình và cơ chế tạo máy ảo / tài nguyên ảo",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 26
+          }
+        ],
+        "point_tier": 3,
+        "question_code": "3.1",
+        "source_origin": "merged",
+        "chapter": "Chương 1: Tổng quan Hệ điều hành",
+        "key_takeaways": [
+          "**HĐH** là hệ thống phần mềm ==trung gian== giữa người dùng và phần cứng, vừa tạo môi trường thuận tiện vừa quản lý phần cứng hiệu quả.",
+          "**Chức năng 1 — Quản lý tài nguyên:** phân phối CPU, bộ nhớ chính, bộ nhớ ngoài, I/O hiệu quả; lưu trữ tình trạng tài nguyên và ==chống xâm phạm chéo==.",
+          "**Chức năng 2 — Quản lý việc thực hiện các chương trình:** điều phối tiến trình và xây dựng ==máy ảo (tài nguyên ảo)== dễ dùng hơn, số lượng lớn hơn tài nguyên thực."
+        ],
+        "source_page": 25
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-3-diem.items.json:c6f156c47b89:essay:1",
+      "item_type": "essay",
+      "topic_tag": "Dịch vụ HĐH & Quá trình khởi động (Booting)",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 26,
+      "content_json": {
+        "prompt_markdown": "Dịch vụ của hệ điều hành là gì? Trình bày những dịch vụ điển hình mà hệ điều hành cung cấp. Làm rõ về quá trình tải và chạy hệ điều hành khi mới khởi động.",
+        "model_answer_markdown": "### 1. Khái niệm & 8 dịch vụ điển hình của Hệ điều hành\n\n**Dịch vụ của hệ điều hành** là các chức năng và tiện ích mà HĐH cung cấp cho người dùng và chương trình ứng dụng, giúp đơn giản hóa việc sử dụng và quản lý máy tính.\n\n1. **Tải và chạy chương trình:** Nạp chương trình từ đĩa vào RAM, trao quyền thực thi và giải phóng tài nguyên khi kết thúc.\n2. **Giao diện người dùng:** Cung cấp môi trường giao tiếp dạng ==dòng lệnh (CLI)== hoặc ==đồ họa (GUI)==.\n3. **Thực hiện thao tác vào/ra (I/O):** Che giấu chi tiết điều khiển thiết bị ngoại vi phức tạp.\n4. **Làm việc với hệ thống file:** Tạo, xóa, đọc, ghi, sao chép file, tổ chức thư mục, quản lý quyền và sao lưu.\n5. **Phát hiện và xử lý lỗi:** Giám sát và xử lý kịp thời lỗi phần cứng (lỗi bộ nhớ, đĩa) và phần mềm (chia cho 0, truy cập trái phép).\n6. **Truyền thông:** Cho phép các tiến trình trao đổi thông tin cục bộ hoặc qua mạng.\n7. **Cấp phát tài nguyên:** Phân phối CPU, RAM, I/O công bằng và tối ưu giữa nhiều tiến trình.\n8. **Dịch vụ an ninh và bảo mật:** Xác thực người dùng, kiểm soát quyền truy cập tài nguyên.\n\n### 2. Quá trình tải và chạy Hệ điều hành khi mới khởi động (Booting)\n\nDo HĐH ban đầu nằm trên bộ nhớ ngoài (ổ cứng/SSD) nên cần một chương trình nhỏ trung gian gọi là ==chương trình tải (Bootloader)== để đưa HĐH vào RAM:\n\n```mermaid\nflowchart LR\n  S1[\"1. Bật nguồn -> CPU chạy BIOS/UEFI trong ROM\"] --> S2[\"2. BIOS đọc Bootloader từ sector đầu đĩa (MBR/ESP)\"]\n  S2 --> S3[\"3. Bootloader nạp nhân HĐH từ đĩa vào RAM\"]\n  S3 --> S4[\"4. Chuyển quyền điều khiển hoàn toàn cho HĐH\"]\n```\n\n1. **Lưu trữ chương trình tải:** Chương trình tải (`bootloader`) được đặt ở vị trí cố định trên bộ nhớ ngoài (VD: sector đầu tiên của ổ đĩa).\n2. **BIOS kích hoạt chương trình tải:** Khi bật máy, `BIOS` (lưu trong ROM) kiểm tra phần cứng rồi đọc và thực thi `bootloader` tại vị trí xác định.\n3. **Bootloader nạp hệ điều hành:** `Bootloader` định vị nhân HĐH trên đĩa và nạp các thành phần cốt lõi của HĐH vào bộ nhớ trong (RAM).\n4. **Chuyển quyền điều khiển:** Sau khi nạp xong, `bootloader` trao quyền điều khiển hệ thống cho HĐH vận hành.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Định nghĩa đúng dịch vụ của HĐH là các chức năng tiện ích phục vụ người dùng và CTƯD",
+            "point_weight": 0.15,
+            "source_chunk_id": "curated",
+            "source_page": 26
+          },
+          {
+            "id": "c2",
+            "key_concept": "Trình bày đầy đủ 8 nhóm dịch vụ điển hình của HĐH",
+            "point_weight": 0.45,
+            "source_chunk_id": "curated",
+            "source_page": 26
+          },
+          {
+            "id": "c3",
+            "key_concept": "Làm rõ 4 bước tải và chạy HĐH khi khởi động qua BIOS và chương trình tải (bootloader)",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 27
+          }
+        ],
+        "point_tier": 3,
+        "question_code": "3.2",
+        "source_origin": "merged",
+        "chapter": "Chương 1: Tổng quan Hệ điều hành",
+        "key_takeaways": [
+          "**Dịch vụ HĐH** gồm 8 nhóm điển hình: ==Tải & chạy chương trình==, ==Giao diện người dùng (CLI/GUI)==, ==Thao tác I/O==, ==Làm việc với hệ thống file==, ==Phát hiện & xử lý lỗi==, **Truyền thông**, **Cấp phát tài nguyên**, **An ninh & bảo mật**.",
+          "**Quá trình khởi động (Booting):** ROM BIOS đọc thực thi ==chương trình tải (Bootloader)== ở sector đầu của đĩa -> Bootloader nạp nhân HĐH từ đĩa vào RAM -> Chuyển quyền điều khiển cho HĐH."
+        ],
+        "source_page": 26
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-3-diem.items.json:c6f156c47b89:essay:2",
+      "item_type": "essay",
+      "topic_tag": "Chi tiết các thành phần của HĐH",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 27,
+      "content_json": {
+        "prompt_markdown": "Trình bày chi tiết về các thành phần của hệ điều hành.",
+        "model_answer_markdown": "Hệ điều hành gồm **7 thành phần chức năng chi tiết** sau:\n\n1. **Quản lý tiến trình:**\n   * Tạo và xóa cả tiến trình người dùng lẫn tiến trình hệ thống.\n   * Tạm treo và khôi phục các tiến trình bị treo.\n   * ==Đồng bộ hóa và lập lịch== cho các tiến trình.\n   * Tạo cơ chế **liên lạc (IPC)** giữa các tiến trình.\n   * ==Giải quyết bế tắc== (khi các tiến trình tranh chấp và chờ đợi tài nguyên lẫn nhau).\n2. **Quản lý bộ nhớ:**\n   * Cấp phát và giải phóng vùng nhớ theo yêu cầu của tiến trình.\n   * Theo dõi phần bộ nhớ đã cấp và phần còn trống.\n   * Phân phối bộ nhớ hợp lý để đảm bảo chạy song song nhiều chương trình.\n   * ==Tạo bộ nhớ ảo và ánh xạ địa chỉ bộ nhớ ảo vào bộ nhớ thực==.\n3. **Quản lý vào/ra (I/O):**\n   * Điều khiển thiết bị thông qua các **chương trình điều khiển (device driver)**.\n   * Đơn giản hóa và tăng hiệu quả trao đổi dữ liệu giữa tiến trình và thiết bị ngoại vi (bộ đệm, spooling, xử lý ngắt).\n4. **Quản lý file và thư mục:**\n   * Tạo, xóa file và thư mục.\n   * Cung cấp thao tác đọc, ghi, sửa đổi file.\n   * ==Ánh xạ file và thư mục lên bộ nhớ ngoài== (đĩa cứng, SSD, USB).\n5. **Hỗ trợ mạng và xử lý phân tán:**\n   * Quản lý thiết bị mạng, hỗ trợ các giao thức truyền thông (TCP/IP...), quản lý truyền thông và cân bằng tải giữa các nút.\n6. **Giao diện với người dùng:**\n   * Hệ thống **thông dịch lệnh** giúp máy tính hiểu và thực hiện chỉ thị từ người dùng (VD: `bash` trên Linux, `Command Prompt` trên Windows) hoặc giao diện đồ họa.\n7. **Các chương trình tiện ích và ứng dụng:**\n   * Tập công cụ tích hợp sẵn (quản lý đĩa, nén dữ liệu, soạn thảo...). *Lưu ý: đây là thành phần không bắt buộc của cốt lõi HĐH.*",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày chi tiết Quản lý tiến trình (5 nhiệm vụ) và Quản lý bộ nhớ (4 nhiệm vụ gồm bộ nhớ ảo)",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 27
+          },
+          {
+            "id": "c2",
+            "key_concept": "Trình bày chi tiết Quản lý vào/ra và Quản lý file & thư mục",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 27
+          },
+          {
+            "id": "c3",
+            "key_concept": "Trình bày chi tiết Hỗ trợ mạng/phân tán, Giao diện người dùng (ví dụ bash/cmd) và Chương trình tiện ích",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 28
+          }
+        ],
+        "point_tier": 3,
+        "question_code": "3.3",
+        "source_origin": "merged",
+        "chapter": "Chương 1: Tổng quan Hệ điều hành",
+        "key_takeaways": [
+          "Phân tích sâu **7 thành phần** của HĐH: **Quản lý tiến trình** (tạo/xóa, treo/khôi phục, đồng bộ, liên lạc, giải quyết bế tắc), **Quản lý bộ nhớ** (cấp/giải phóng, theo dõi trống, đa chương trình, bộ nhớ ảo), **Quản lý vào/ra**, **Quản lý file & thư mục**, **Hỗ trợ mạng & phân tán**, **Giao diện người dùng (CLI)**, **Chương trình tiện ích** (không bắt buộc)."
+        ],
+        "source_page": 27
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-3-diem.items.json:c6f156c47b89:essay:3",
+      "item_type": "essay",
+      "topic_tag": "Mô hình đa luồng & Sở hữu tài nguyên",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 28,
+      "content_json": {
+        "prompt_markdown": "Trình bày khái niệm dòng (thread) và mô hình đa dòng. Vấn đề sở hữu tài nguyên của tiến trình và dòng. Phân tích ưu điểm của mô hình đa dòng.",
+        "model_answer_markdown": "### 1. Khái niệm Dòng (Thread) và Mô hình đa dòng (Multithreading)\n\n* **Dòng (Luồng - Thread):** Là một đơn vị thực hiện lệnh của tiến trình, tức là ==một chuỗi lệnh được cấp phát CPU để thực thi độc lập==.\n* **Mô hình đa dòng:** Cho phép **một tiến trình có nhiều luồng thực thi đồng thời** (nhiều chuỗi lệnh cùng tiến hành nhiều công việc song song bên trong cùng một tiến trình).\n\n### 2. Vấn đề sở hữu tài nguyên giữa Tiến trình và Dòng\n\n| Thành phần | Tài nguyên sở hữu / chia sẻ |\n| :--- | :--- |\n| **Tiến trình (Sở hữu chung)** | Là ==đơn vị sở hữu tài nguyên cơ bản== của HĐH: sở hữu chung **không gian địa chỉ bộ nhớ** (mã lệnh, dữ liệu toàn cục), **các file đang mở**, **thiết bị và cổng vào/ra**. |\n| **Mỗi dòng / luồng (Sở hữu riêng)** | Dùng chung không gian nhớ và tài nguyên của tiến trình cha, nhưng mỗi luồng có riêng: ==Con trỏ lệnh (PC)==, ==bộ thanh ghi==, ==ngăn xếp (Stack)== và ==trạng thái riêng== (lưu trong khối quản lý luồng TCB). |\n\n### 3. Năm ưu điểm của mô hình đa dòng\n\n1. **Tăng hiệu năng và tiết kiệm thời gian:** Thời gian tạo mới, kết thúc và ==chuyển đổi ngữ cảnh giữa các luồng nhỏ hơn rất nhiều== so với giữa các tiến trình (vì không phải đổi không gian địa chỉ).\n2. **Dễ dàng chia sẻ thông tin và tài nguyên:** Các luồng trong cùng tiến trình dùng chung vùng nhớ và biến toàn cục nên trao đổi dữ liệu trực tiếp rất nhanh.\n3. **Tăng tính đáp ứng (Responsiveness):** Khi một luồng bị phong tỏa (VD: chờ đọc file/mạng), các luồng khác trong tiến trình vẫn tiếp tục chạy phục vụ người dùng.\n4. **Tận dụng kiến trúc nhiều CPU (Đa nhân):** Các luồng của cùng một tiến trình có thể được cấp phát chạy song song trên nhiều CPU/lõi khác nhau.\n5. **Thuận lợi tổ chức chương trình:** Nhiều bài toán tự nhiên chia thành các tác vụ song song (VD: Web server vừa nhận kết nối vừa xử lý request, trình soạn thảo vừa gõ vừa kiểm tra chính tả).",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Định nghĩa đúng luồng và mô hình đa luồng",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 28
+          },
+          {
+            "id": "c2",
+            "key_concept": "Phân định rõ tài nguyên sở hữu chung của tiến trình (không gian địa chỉ, file, I/O) và phần riêng của từng luồng (PC, thanh ghi, stack, trạng thái)",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 28
+          },
+          {
+            "id": "c3",
+            "key_concept": "Phân tích đủ 5 ưu điểm của mô hình đa dòng",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 28
+          }
+        ],
+        "point_tier": 3,
+        "question_code": "3.4",
+        "source_origin": "merged",
+        "chapter": "Chương 4: Quản lý Tiến trình & Đồng bộ",
+        "key_takeaways": [
+          "**Luồng (Thread)** là một đơn vị thực hiện lệnh độc lập (chuỗi lệnh được cấp CPU) bên trong tiến trình.",
+          "**Sở hữu tài nguyên:** ==Tiến trình== là đơn vị sở hữu tài nguyên (không gian nhớ logic, file mở, I/O) dùng chung cho mọi luồng; mỗi ==luồng== chỉ có riêng **con trỏ lệnh, tập thanh ghi, trạng thái (TCB) và ngăn xếp (Stack)**.",
+          "5 ưu điểm đa luồng: **Tăng hiệu năng & tiết kiệm thời gian**, **Dễ chia sẻ thông tin/tài nguyên**, **Tăng tính đáp ứng**, **Tận dụng đa CPU**, **Thuận lợi tổ chức chương trình**."
+        ],
+        "source_page": 28
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-3-diem.items.json:c6f156c47b89:essay:4",
+      "item_type": "essay",
+      "topic_tag": "Quản lý tiến trình đồng thời (3 dạng tiến trình)",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 28,
+      "content_json": {
+        "prompt_markdown": "Phân tích các vấn đề cần quan tâm trong sử dụng và quản lý tiến trình đồng thời (concurrent processes) đối với ba dạng tiến trình: tiến trình độc lập có cạnh tranh tài nguyên, tiến trình hợp tác nhờ chia sẻ tài nguyên, và tiến trình hợp tác nhờ trao đổi thông điệp.",
+        "model_answer_markdown": "| Dạng tiến trình đồng thời | Đặc điểm tương tác | Các vấn đề phải quan tâm kiểm soát |\n| :--- | :--- | :--- |\n| **1. Độc lập có cạnh tranh tài nguyên** | Không trao đổi dữ liệu trực tiếp với nhau, nhưng cùng tranh giành tài nguyên dùng chung (máy in, đĩa, CPU...). | 1. ==Loại trừ tương hỗ (Mutual Exclusion):== Tại 1 thời điểm chỉ 1 tiến trình được vào **đoạn nguy hiểm (Critical Section)** dùng tài nguyên nguy hiểm.<br>2. **Tránh bế tắc (Deadlock):** Không để các tiến trình giữ tài nguyên và chờ nhau vô hạn.<br>3. **Tránh đói tài nguyên (Starvation):** Không để tiến trình chờ quá lâu mà không tới lượt. |\n| **2. Hợp tác qua chia sẻ tài nguyên** | Cùng đọc/ghi một **vùng nhớ dùng chung** (biến toàn cục) hoặc file dùng chung để phối hợp. | Bao gồm toàn bộ 3 vấn đề trên (**loại trừ tương hỗ, bế tắc, đói**), đồng thời phát sinh thêm:<br>4. ==Tính nhất quán dữ liệu & Điều kiện chạy đua (Race Condition):== Kết quả đọc/ghi phụ thuộc thứ tự thực thi đan xen. Cần đưa thao tác đọc/cập nhật dữ liệu chung vào đoạn nguy hiểm để không bị chen ngang. |\n| **3. Hợp tác qua trao đổi thông điệp** | Liên lạc trực tiếp qua cơ chế gửi/nhận thông điệp (`send`/`receive`) do HĐH hoặc thư viện cung cấp. | 1. ==Không có yêu cầu loại trừ tương hỗ== (vì không dùng chung vùng nhớ/tài nguyên trực tiếp).<br>2. **Vẫn có thể xảy ra bế tắc và đói:** VD hai tiến trình cùng chặn chờ nhận thông điệp từ nhau trước khi gửi. |",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Phân tích đúng dạng tiến trình độc lập cạnh tranh tài nguyên (Loại trừ tương hỗ, Đoạn nguy hiểm, Deadlock, Starvation)",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 28
+          },
+          {
+            "id": "c2",
+            "key_concept": "Phân tích đúng dạng tiến trình hợp tác chia sẻ tài nguyên (nhấn mạnh thêm tính nhất quán dữ liệu và Race Condition)",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 29
+          },
+          {
+            "id": "c3",
+            "key_concept": "Phân tích đúng dạng tiến trình hợp tác trao đổi thông điệp (không cần loại trừ tương hỗ, nhưng vẫn có thể bế tắc và đói)",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 29
+          }
+        ],
+        "point_tier": 3,
+        "question_code": "3.5",
+        "source_origin": "merged",
+        "chapter": "Chương 4: Quản lý Tiến trình & Đồng bộ",
+        "key_takeaways": [
+          "**Dạng 1 — Độc lập cạnh tranh tài nguyên:** Cần đảm bảo ==Loại trừ tương hỗ (Mutual Exclusion)== trên đoạn nguy hiểm, tránh ==Bế tắc (Deadlock)== và ==Đói tài nguyên (Starvation)==.",
+          "**Dạng 2 — Hợp tác chia sẻ tài nguyên (vùng nhớ/biến chung):** Ngoài loại trừ tương hỗ, bế tắc, đói, phải đặc biệt bảo vệ ==tính nhất quán dữ liệu== và chống ==điều kiện chạy đua (Race Condition)==.",
+          "**Dạng 3 — Hợp tác trao đổi thông điệp:** ==Không cần loại trừ tương hỗ== vì gửi/nhận trực tiếp qua thư viện/HĐH, nhưng vẫn có thể xảy ra **bế tắc và đói**."
+        ],
+        "source_page": 28
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-3-diem.items.json:c6f156c47b89:essay:5",
+      "item_type": "essay",
+      "topic_tag": "Giải thuật Peterson cho đoạn nguy hiểm",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 29,
+      "content_json": {
+        "prompt_markdown": "Trình bày giải thuật Peterson cho đoạn nguy hiểm. Phân tích ưu nhược điểm của phương pháp này.",
+        "model_answer_markdown": "### 1. Ý tưởng và cấu trúc biến dùng chung\n\nGiải thuật Peterson đồng bộ **hai tiến trình $P_0$ và $P_1$** cùng chia sẻ một đoạn nguy hiểm mà không cần lệnh máy đặc biệt, sử dụng 2 biến chung:\n* ==`bool flag[2]`==: `flag[i] = true` biểu thị tiến trình $P_i$ sẵn sàng muốn vào đoạn nguy hiểm.\n* ==`int turn`==: xác định đến lượt tiến trình nào được ưu tiên vào đoạn nguy hiểm (mỗi tiến trình chủ động nhường `turn` cho bên kia).\n\n### 2. Mã giả giải thuật Peterson (C / Giả mã)\n\n```c\nbool flag[2];\nint turn;\n\nvoid P0() {\n    for (;;) {\n        flag[0] = true;                  // P0 muốn vào\n        turn = 1;                        // Nhường lượt cho P1\n        while (flag[1] && turn == 1) ;   // Chờ nếu P1 cũng muốn vào và tới lượt P1\n\n        <Đoạn nguy hiểm>;\n\n        flag[0] = false;                 // P0 rời đoạn nguy hiểm\n        <Phần còn lại của tiến trình>;\n    }\n}\n\nvoid P1() {\n    for (;;) {\n        flag[1] = true;                  // P1 muốn vào\n        turn = 0;                        // Nhường lượt cho P0\n        while (flag[0] && turn == 0) ;   // Chờ nếu P0 cũng muốn vào và tới lượt P0\n\n        <Đoạn nguy hiểm>;\n\n        flag[1] = false;                 // P1 rời đoạn nguy hiểm\n        <Phần còn lại của tiến trình>;\n    }\n}\n\nvoid main() {\n    flag[0] = flag[1] = false;\n    turn = 0;\n    startProcess(P0);\n    startProcess(P1);\n}\n```\n\n### 3. Phân tích Ưu điểm và Nhược điểm\n\n* **Ưu điểm:** Thỏa mãn trọn vẹn cả **3 yêu cầu đồng bộ**:\n  1. ==Loại trừ tương hỗ:== Tại một thời điểm `turn` chỉ nhận một giá trị `0` hoặc `1`, nên không thể cả hai `P0` và `P1` cùng thoát vòng lặp `while` vào đoạn nguy hiểm.\n  2. ==Điều kiện tiến triển (Progress):== Nếu `P1` chưa muốn vào (`flag[1] = false`), `P0` vào ngay. Nếu cả hai cùng muốn vào, giá trị `turn` cuối cùng bị ghi đè sẽ quyết định chính xác 1 tiến trình được vào ngay.\n  3. ==Chờ đợi có giới hạn (Bounded Waiting):== Khi `P1` ra khỏi đoạn nguy hiểm sẽ đặt `flag[1] = false` (hoặc nếu quay lại ngay sẽ gán `turn = 0`), đảm bảo `P0` chỉ phải chờ tối đa 1 lượt của `P1`.\n* **Nhược điểm:**\n  * ==Chờ đợi tích cực (Busy Waiting):== Tiến trình phải chạy vòng lặp `while` liên tục để kiểm tra điều kiện $\\rightarrow$ chiếm dụng và **lãng phí CPU**.\n  * Cài đặt trong thực tế tương đối phức tạp (nhạy cảm với tối ưu trình biên dịch/tái sắp xếp lệnh CPU hiện đại).",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày đúng 2 biến chung flag[2] và turn và viết chính xác giải thuật Peterson cho P0, P1",
+            "point_weight": 0.45,
+            "source_chunk_id": "curated",
+            "source_page": 30
+          },
+          {
+            "id": "c2",
+            "key_concept": "Phân tích đúng ưu điểm thỏa mãn 3 điều kiện: Loại trừ tương hỗ, Tiến triển (xét 2 trường hợp của P1), Chờ đợi có giới hạn",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 31
+          },
+          {
+            "id": "c3",
+            "key_concept": "Nêu đúng nhược điểm: Chờ đợi tích cực gây lãng phí CPU và phức tạp trên thực tế",
+            "point_weight": 0.2,
+            "source_chunk_id": "curated",
+            "source_page": 31
+          }
+        ],
+        "point_tier": 3,
+        "question_code": "3.6a",
+        "source_origin": "merged",
+        "chapter": "Chương 4: Quản lý Tiến trình & Đồng bộ",
+        "key_takeaways": [
+          "**Giải thuật Peterson** giải quyết bài toán đoạn nguy hiểm hoàn toàn bằng phần mềm cho ==2 tiến trình `P0` và `P1`==.",
+          "Dùng 2 biến chia sẻ: ==`bool flag[2]`== (ý muốn vào đoạn nguy hiểm) và ==`int turn`== (nhường lượt cho đối phương).",
+          "Ưu điểm: thỏa mãn đủ 3 tiêu chí (**Loại trừ tương hỗ**, **Tiến triển**, **Chờ đợi có giới hạn**). Nhược điểm: ==Chờ đợi tích cực (Busy Waiting)== gây lãng phí CPU và phức tạp khi mở rộng nhiều tiến trình."
+        ],
+        "source_page": 29
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-3-diem.items.json:c6f156c47b89:essay:6",
+      "item_type": "essay",
+      "topic_tag": "Phát hiện & Xử lý bế tắc bằng đồ thị",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 31,
+      "content_json": {
+        "prompt_markdown": "Trình bày phương pháp phát hiện và xử lý bế tắc bằng cách sử dụng đồ thị. Phân tích ưu điểm của phương pháp này so với phương pháp ngăn ngừa bế tắc.",
+        "model_answer_markdown": "### 1. Phát hiện bế tắc bằng Đồ thị (Trường hợp mỗi dạng có 1 tài nguyên)\n\n* **Đồ thị cấp phát tài nguyên (RAG):**\n  * Tập đỉnh gồm **Tiến trình ($P_i$)** và **Tài nguyên ($R_j$)**.\n  * Cung $R_j \\rightarrow P_i$: tài nguyên $R_j$ đang được cấp cho tiến trình $P_i$.\n  * Cung $P_i \\rightarrow R_j$: tiến trình $P_i$ đang yêu cầu chờ tài nguyên $R_j$.\n* **Đồ thị chờ đợi (Wait-for Graph):**\n  * Rút gọn từ RAG bằng cách ==loại bỏ các nút tài nguyên== và nối trực tiếp cung $P_i \\rightarrow P_j$ nếu $P_i \\rightarrow R \\rightarrow P_j$.\n  * Khi mỗi loại tài nguyên chỉ có 1 thực thể, ==đồ thị có chu trình là điều kiện cần và đủ để kết luận xảy ra bế tắc== $\\rightarrow$ dùng thuật toán tìm chu trình trên đồ thị có hướng để phát hiện.\n\n```mermaid\nflowchart LR\n  subgraph RAG[\"Đồ thị cấp phát tài nguyên (RAG)\"]\n    P1((\"P1\")) -->|\"xin\"| R2[\"R2\"]\n    R2 -->|\"cấp\"| P2((\"P2\"))\n    P2 -->|\"xin\"| R1[\"R1\"]\n    R1 -->|\"cấp\"| P1\n  end\n  subgraph WFG[\"Đồ thị chờ đợi (Chu trình -> Bế tắc)\"]\n    W1((\"P1\")) -->|\"chờ\"| W2((\"P2\"))\n    W2 -->|\"chờ\"| W1\n  end\n```\n\n### 2. Các biện pháp xử lý khi phát hiện bế tắc\n\n1. **Kết thúc tất cả tiến trình** đang bị bế tắc (mạnh tay, mất toàn bộ kết quả dở dang).\n2. **Kết thúc lần lượt từng tiến trình** đang bế tắc dựa theo tiêu chí ưu tiên/chi phí, chạy lại thuật toán phát hiện sau mỗi lần kết thúc cho đến khi hết chu trình.\n3. **Khôi phục tiến trình (Rollback):** Lưu trạng thái tại các điểm kiểm tra (checkpoint) và quay lui về thời điểm trước khi bế tắc để chạy lại *(nhược điểm: có thể lặp lại bế tắc)*.\n4. **Thu hồi lần lượt tài nguyên** từ một số tiến trình bế tắc và cấp cho tiến trình khác tới khi phá vỡ chu trình.\n\n### 3. So sánh với phương pháp Ngăn ngừa bế tắc\n\n| Tiêu chí | Phát hiện & Xử lý bằng Đồ thị | Ngăn ngừa bế tắc (Prevention) |\n| :--- | :--- | :--- |\n| **Linh hoạt cấp phát** | ==Cao:== Không ràng buộc cứng thứ tự xin tài nguyên. | Thấp: Bắt buộc tuân thủ quy tắc nghiêm ngặt (dễ lãng phí tài nguyên). |\n| **Hiệu suất bình thường** | ==Cao:== Không mất chi phí kiểm tra quy tắc ngăn ngừa ở mọi lệnh xin. | Thấp hơn do ràng buộc cứng khi cấp phát. |\n| **Khả năng phục hồi** | Linh hoạt xử lý/thu hồi khi chu trình thực sự xuất hiện. | Không cần xử lý vì chặn trước, nhưng phải đánh đổi hiệu suất thường xuyên. |",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày đúng cấu trúc Đồ thị cấp phát tài nguyên, cách chuyển sang Đồ thị chờ đợi và phát hiện chu trình",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 32
+          },
+          {
+            "id": "c2",
+            "key_concept": "Nêu đủ các cách xử lý khi bế tắc (kết thúc tất cả, kết thúc lần lượt, rollback, thu hồi tài nguyên)",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 32
+          },
+          {
+            "id": "c3",
+            "key_concept": "Phân tích đúng ưu điểm so với ngăn ngừa bế tắc (linh hoạt cấp phát, hiệu suất hệ thống cao hơn khi hoạt động bình thường)",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 32
+          }
+        ],
+        "point_tier": 3,
+        "question_code": "3.6b",
+        "source_origin": "pdf",
+        "chapter": "Chương 4: Quản lý Tiến trình & Đồng bộ",
+        "key_takeaways": [
+          "**Đồ thị cấp phát tài nguyên (RAG):** nút gồm Tiến trình và Tài nguyên; cung $R \\rightarrow P$ (đã cấp), $P \\rightarrow R$ (đang xin).",
+          "**Đồ thị chờ đợi (Wait-for Graph):** rút gọn từ RAG khi mỗi loại chỉ có 1 tài nguyên (bỏ nút $R$, nối $P_i \\rightarrow P_j$). Phát hiện bế tắc bằng thuật toán ==tìm chu trình trên đồ thị có hướng==.",
+          "**4 cách xử lý bế tắc:** Kết thúc tất cả; Kết thúc lần lượt từng tiến trình; Quay lui về điểm kiểm tra (rollback); Thu hồi lần lượt tài nguyên."
+        ],
+        "source_page": 31
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-3-diem.items.json:c6f156c47b89:essay:7",
+      "item_type": "essay",
+      "topic_tag": "Tải động & Liên kết động / Thư viện dùng chung",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 33,
+      "content_json": {
+        "prompt_markdown": "Trình bày kỹ thuật tải trong quá trình thực hiện. Trình bày kỹ thuật liên kết động và thư viện dùng chung. Phân tích rõ ưu điểm mà từng phương pháp đem lại.",
+        "model_answer_markdown": "### 1. Kỹ thuật tải trong quá trình thực hiện (Dynamic Loading)\n\n* **Nguyên tắc:** Một hàm/module chưa được gọi thì ==chưa tải vào bộ nhớ==. Ban đầu chỉ chương trình chính được nạp vào RAM và chạy.\n* **Cơ chế:** Khi phát sinh lời gọi hàm:\n  1. Chương trình kiểm tra xem hàm đó đã được nạp vào RAM chưa.\n  2. Nếu chưa có, chương trình tiến hành tải từ đĩa vào RAM, ánh xạ địa chỉ hàm vào không gian nhớ chung và cập nhật bảng ánh xạ.\n* **Trách nhiệm:** ==Người lập trình tự đảm nhiệm== việc kiểm tra và tải hàm; HĐH chỉ cung cấp các hàm tiện ích hỗ trợ.\n\n### 2. Kỹ thuật liên kết động và Thư viện dùng chung (Dynamic Linking & Shared Libraries)\n\n* **Giai đoạn liên kết (biên dịch):** Thay vì sao chép toàn bộ mã thư viện vào file thực thi (như liên kết tĩnh), trình liên kết chỉ chèn một đoạn mã nhỏ gọi là ==stub== chứa thông tin định danh module thư viện.\n* **Khi thực thi:**\n  1. Khi `stub` được gọi lần đầu, nó kiểm tra xem module thư viện đã có trong RAM chưa.\n  2. Nếu chưa, HĐH tải module thư viện vào RAM; sau đó thay thế địa chỉ thực của module vào vị trí `stub` để các lần gọi sau **chạy trực tiếp không cần tải lại**.\n* **Thư viện dùng chung:** Toàn bộ hệ thống chỉ giữ ==1 bản sao mã chương trình duy nhất của thư viện trong RAM== (và trên đĩa), cho phép nhiều tiến trình cùng chia sẻ (**cần sự hỗ trợ trực tiếp từ HĐH**).\n\n### 3. Bảng so sánh ưu điểm từng phương pháp\n\n| Kỹ thuật | Ưu điểm nổi bật |\n| :--- | :--- |\n| **Tải trong quá trình thực hiện** | - ==Tiết kiệm bộ nhớ== (những hàm xử lý lỗi hiếm gặp không bao giờ chiếm RAM nếu không chạy).<br>- **Giảm thời gian khởi động** ban đầu của chương trình. |\n| **Liên kết động & Thư viện dùng chung** | - ==Tiết kiệm RAM và dung lượng đĩa== tối đa nhờ nhiều chương trình dùng chung 1 bản sao thư viện.<br>- ==Dễ cập nhật, vá lỗi thư viện:== Khi sửa lỗi/nâng cấp thư viện, **không cần biên dịch và liên kết lại toàn bộ các chương trình** đã dùng nó. |",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày đúng cơ chế Tải trong quá trình thực hiện (chưa gọi chưa tải, lập trình viên tự kiểm tra và nạp)",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 33
+          },
+          {
+            "id": "c2",
+            "key_concept": "Trình bày đúng Liên kết động (stub, thay thế địa chỉ khi chạy) và Thư viện dùng chung (1 bản sao cho nhiều tiến trình, HĐH hỗ trợ)",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 33
+          },
+          {
+            "id": "c3",
+            "key_concept": "Phân tích rõ ưu điểm từng phương pháp (tiết kiệm RAM/khởi động nhanh; tiết kiệm đĩa/RAM, cập nhật không cần biên dịch lại)",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 33
+          }
+        ],
+        "point_tier": 3,
+        "question_code": "3.7",
+        "source_origin": "merged",
+        "chapter": "Chương 3: Quản lý Bộ nhớ & Bộ nhớ ảo",
+        "key_takeaways": [
+          "**Tải trong quá trình thực hiện (Dynamic Loading):** hàm chưa gọi thì chưa nạp vào RAM; ==lập trình viên tự kiểm tra và tải== bằng hàm thư viện của HĐH -> tiết kiệm RAM, giảm thời gian khởi động.",
+          "**Liên kết động & Thư viện dùng chung (Dynamic Linking & Shared Libraries):** lúc biên dịch chỉ chèn ==stub (đoạn mã nhỏ)== thay vì nhúng cả thư viện; khi chạy mới nạp và ==nhiều tiến trình dùng chung 1 bản sao duy nhất== trong RAM (cần **HĐH hỗ trợ**).",
+          "Ưu điểm lớn của liên kết động: **tiết kiệm RAM & đĩa**, **cập nhật/sửa lỗi thư viện không cần biên dịch lại chương trình**."
+        ],
+        "source_page": 33
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-3-diem.items.json:c6f156c47b89:essay:8",
+      "item_type": "essay",
+      "topic_tag": "Phân chương động & Chiến lược First/Best/Worst Fit",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 34,
+      "content_json": {
+        "prompt_markdown": "Trình bày kỹ thuật phân chương động bộ nhớ. Phân tích ưu nhược điểm của phương pháp này so với phân chương cố định. Lấy ví dụ minh họa cho các chiến lược cấp chương động mà hệ điều hành thường sử dụng: first fit, best fit, worst fit. Khi di chuyển chương sang vị trí khác cần thay đổi thông tin gì trong khối ánh xạ địa chỉ.",
+        "model_answer_markdown": "### 1. Kỹ thuật phân chương động (Dynamic Partitioning)\n\n* Kích thước, số lượng và vị trí các chương **không cố định trước**; các vùng trống được liên kết quản lý qua danh sách vùng trống.\n* Khi tiến trình yêu cầu kích thước $S$: HĐH tìm một vùng trống $\\ge S$, tách phần vừa đủ $S$ cấp cho tiến trình, phần dư còn lại trả về danh sách trống (nếu không tìm thấy thì tiến trình chờ).\n* Khi tiến trình kết thúc, vùng nhớ trả về và **các vùng trống nằm cạnh nhau sẽ được gộp lại** thành vùng trống lớn hơn.\n\n### 2. So sánh với Phân chương cố định\n\n| Tiêu chí | Phân chương động | Phân chương cố định |\n| :--- | :--- | :--- |\n| **Tính linh hoạt** | ==Cao:== Cấp đúng kích thước tiến trình cần, không giới hạn cứng số chương. | Thấp: Kích thước và số lượng chương cố định sẵn. |\n| **Phân mảnh** | ==Tránh phân mảnh trong==, nhưng ==gây phân mảnh ngoài== (nhiều khe trống nhỏ rời rạc). | Tránh phân mảnh ngoài, nhưng ==gây phân mảnh trong== lớn. |\n| **Chi phí quản lý** | Phức tạp hơn (phải tìm, tách, gộp vùng trống). | Đơn giản, tìm kiếm nhanh. |\n\n### 3. Ba chiến lược cấp phát & Ví dụ minh họa\n\nGiả sử bộ nhớ có 4 vùng trống theo thứ tự: **`3 MB`, `8 MB`, `7 MB`, `10 MB`**. Có yêu cầu cấp phát cho tiến trình kích thước **`6 MB`**:\n\n* **First Fit** (chọn vùng trống **đầu tiên** đủ chứa): Chọn khối ==`8 MB`== (dư `2 MB`).\n* **Best Fit** (chọn vùng trống **nhỏ nhất** nhưng đủ chứa): Chọn khối ==`7 MB`== (dư `1 MB`).\n* **Worst Fit** (chọn vùng trống **lớn nhất** để phần dư còn lại lớn dễ dùng tiếp): Chọn khối ==`10 MB`== (dư `4 MB`).\n\n```os-visual\n{\n  \"type\": \"memory_layout\",\n  \"title\": \"Kết quả chọn khối cho tiến trình 6 MB (trong 4 vùng 3MB, 8MB, 7MB, 10MB)\",\n  \"layout\": \"partitions\",\n  \"totalSizeLabel\": \"4 vùng trống khả dụng\",\n  \"blocks\": [\n    { \"label\": \"3 MB\", \"size\": 3, \"sizeLabel\": \"Không đủ\", \"kind\": \"free\" },\n    { \"label\": \"First Fit (8MB)\", \"size\": 8, \"sizeLabel\": \"Cấp 6MB + dư 2MB\", \"kind\": \"process\" },\n    { \"label\": \"Best Fit (7MB)\", \"size\": 7, \"sizeLabel\": \"Cấp 6MB + dư 1MB\", \"kind\": \"internal_frag\" },\n    { \"label\": \"Worst Fit (10MB)\", \"size\": 10, \"sizeLabel\": \"Cấp 6MB + dư 4MB\", \"kind\": \"os\" }\n  ],\n  \"note\": \"First Fit chọn 8MB (đầu tiên >= 6MB); Best Fit chọn 7MB (dư ít nhất); Worst Fit chọn 10MB (dư nhiều nhất).\"\n}\n```\n\n### 4. Thay đổi khi di chuyển chương sang vị trí khác\n\n* Khi di chuyển chương sang vị trí mới trong RAM, chỉ cần ==cập nhật lại nội dung Thanh ghi cơ sở (Base Register)== thành địa chỉ vật lý bắt đầu mới của chương (thanh ghi giới hạn và mọi địa chỉ logic giữ nguyên).",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày đúng cơ chế phân chương động (tách vùng trống khi cấp, gộp vùng trống liền kề khi thu hồi)",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 34
+          },
+          {
+            "id": "c2",
+            "key_concept": "So sánh đúng ưu nhược điểm với phân chương cố định (tránh phân mảnh trong, gây phân mảnh ngoài, linh hoạt hơn)",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 34
+          },
+          {
+            "id": "c3",
+            "key_concept": "Lấy đúng ví dụ minh họa phân biệt rõ First Fit, Best Fit và Worst Fit",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 34
+          },
+          {
+            "id": "c4",
+            "key_concept": "Chỉ rõ cần cập nhật lại thanh ghi cơ sở khi di chuyển chương",
+            "point_weight": 0.15,
+            "source_chunk_id": "curated",
+            "source_page": 34
+          }
+        ],
+        "point_tier": 3,
+        "question_code": "3.8",
+        "source_origin": "merged",
+        "chapter": "Chương 3: Quản lý Bộ nhớ & Bộ nhớ ảo",
+        "key_takeaways": [
+          "**Phân chương động:** kích thước, số lượng và vị trí chương **thay đổi linh hoạt** đúng bằng yêu cầu của tiến trình; các vùng trống liền kề được gộp lại khi giải phóng.",
+          "So với phân chương cố định: ==tránh phân mảnh trong==, tận dụng RAM tốt hơn, nhưng ==gây phân mảnh ngoài==.",
+          "Ví dụ 4 vùng trống `3MB, 8MB, 7MB, 10MB` với yêu cầu `6MB`: **First Fit** -> `8MB`; **Best Fit** -> `7MB`; **Worst Fit** -> `10MB`. Khi di chuyển chương thì cập nhật ==Thanh ghi cơ sở==."
+        ],
+        "source_page": 34
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-3-diem.items.json:c6f156c47b89:essay:9",
+      "item_type": "essay",
+      "topic_tag": "Phân đoạn bộ nhớ: Cấu trúc, Ánh xạ & So sánh Phân trang",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 34,
+      "content_json": {
+        "prompt_markdown": "Trình bày kỹ thuật phân đoạn bộ nhớ bao gồm cả cấu trúc và cách ánh xạ địa chỉ. Phân tích so sánh ưu nhược điểm của phân đoạn với phân trang.",
+        "model_answer_markdown": "### 1. Cấu trúc kỹ thuật phân đoạn bộ nhớ\n\n* Chia chương trình thành nhiều đoạn theo ==cấu trúc logic==: **Đoạn chương trình** (mã lệnh, hàm), **Đoạn dữ liệu** (biến toàn cục, mảng), **Đoạn ngăn xếp** (stack).\n* Mỗi đoạn được cấp một vùng nhớ riêng có **kích thước khác nhau** và có thể nằm **rải rác** trong RAM; được phân biệt bằng tên/STT đoạn và độ dài.\n\n### 2. Cơ chế ánh xạ địa chỉ `<s, o>`\n\n* Mỗi tiến trình có **Bảng đoạn**; mỗi ô chứa **Địa chỉ cơ sở (Base)** và **Giới hạn độ dài (Limit)**.\n* Từ địa chỉ logic $(s, o)$: dùng $s$ tra ô thứ $s$ trong bảng đoạn; nếu $o \\ge \\text{Limit}$ thì báo ==lỗi truy cập ngoài phạm vi==; nếu $o < \\text{Limit}$ thì ==Địa chỉ vật lý = Base + $o$==.\n\n```os-visual\n{\n  \"type\": \"address_translation\",\n  \"title\": \"Sơ đồ ánh xạ địa chỉ Phân đoạn <s, o>\",\n  \"mode\": \"Segmentation\",\n  \"logicalFields\": [\n    { \"name\": \"s\", \"detail\": \"Số hiệu đoạn\" },\n    { \"name\": \"o\", \"detail\": \"Độ dịch\" }\n  ],\n  \"steps\": [\n    { \"title\": \"Tra ô thứ s trong Bảng đoạn\", \"subtitle\": \"Lấy (Limit, Base)\" },\n    { \"title\": \"So sánh o < Limit\", \"subtitle\": \"Kiểm tra ranh giới đoạn\", \"highlight\": true },\n    { \"title\": \"Tính Base + o\", \"subtitle\": \"Địa chỉ vật lý trên RAM\" }\n  ],\n  \"physicalFields\": [\n    { \"name\": \"Base + o\", \"detail\": \"Địa chỉ RAM\" }\n  ],\n  \"trapCondition\": \"Nếu o >= Limit -> Ngắt lỗi vượt giới hạn đoạn.\"\n}\n```\n\n### 3. So sánh ưu nhược điểm Phân đoạn với Phân trang\n\n| Tiêu chí | Phân đoạn bộ nhớ | Phân trang bộ nhớ |\n| :--- | :--- | :--- |\n| **Cách chia** | Theo ==cấu trúc logic== (dễ bảo vệ & chia sẻ từng hàm/dữ liệu). | Chia đều cơ học theo kích thước cố định, **không quan tâm logic**. |\n| **Phân mảnh trong** | ==Không gây phân mảnh trong== (cấp vừa khít kích thước đoạn). | **Tồn tại phân mảnh trong** (ở trang cuối của tiến trình). |\n| **Phân mảnh ngoài** | **Gây phân mảnh ngoài** (do kích thước đoạn thay đổi). | ==Không có phân mảnh ngoài== (mọi khung đều bằng nhau). |\n| **Quản lý cấp phát** | Phức tạp hơn (phải tìm vùng trống vừa đoạn). | Đơn giản hơn với các khung cố định đều nhau. |",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày đúng cấu trúc phân đoạn theo logic (chương trình, dữ liệu, ngăn xếp) và kích thước khác nhau",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 35
+          },
+          {
+            "id": "c2",
+            "key_concept": "Trình bày đúng bảng đoạn (Base, Limit), địa chỉ <s, o>, kiểm tra o < Limit và cộng Base + o",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 35
+          },
+          {
+            "id": "c3",
+            "key_concept": "So sánh đầy đủ ưu và nhược điểm giữa phân đoạn và phân trang (cấu trúc logic, phân mảnh trong/ngoài, độ phức tạp)",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 36
+          }
+        ],
+        "point_tier": 3,
+        "question_code": "3.9",
+        "source_origin": "pdf",
+        "chapter": "Chương 3: Quản lý Bộ nhớ & Bộ nhớ ảo",
+        "key_takeaways": [
+          "**Phân đoạn:** chia chương trình theo ==cấu trúc logic== (Code, Data, Stack) thành các đoạn kích thước khác nhau, nằm rải rác.",
+          "**Ánh xạ `<s, o>`:** tra chỉ số đoạn `s` trong **Bảng đoạn** lấy `(Base, Limit)`; kiểm tra `o < Limit` (vi phạm -> lỗi); hợp lệ -> `Vật lý = Base + o`.",
+          "**So với Phân trang:** Phân đoạn theo logic người lập trình và ==không phân mảnh trong==, nhưng ==gây phân mảnh ngoài== và quản lý vùng nhớ phức tạp hơn trang cố định."
+        ],
+        "source_page": 34
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-3-diem.items.json:c6f156c47b89:essay:10",
+      "item_type": "essay",
+      "topic_tag": "Nạp trang theo nhu cầu (Demand Paging)",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 36,
+      "content_json": {
+        "prompt_markdown": "Trình bày kỹ thuật nạp trang theo nhu cầu dùng cho bộ nhớ ảo. Nạp trang hoàn toàn theo nhu cầu khác với nạp trang trước như thế nào? Phân tích rõ cùng một lệnh có thể xảy ra nhiều sự kiện lỗi trang không.",
+        "model_answer_markdown": "### 1. Kỹ thuật nạp trang theo nhu cầu (Demand Paging)\n\n* Tiến trình được chia thành các trang lưu trên đĩa. Khi chạy, HĐH ==chỉ nạp những trang thực sự cần dùng== vào RAM.\n* Mỗi khoản mục trong bảng trang có thêm **bit hiện diện `P`**: `P = 1` nghĩa là trang đã có trong RAM; `P = 0` nghĩa là trang đang nằm trên đĩa.\n* **Quy trình xử lý khi truy cập trang có `P = 0` (Ngắt thiếu trang - Page Fault):**\n\n```mermaid\nflowchart LR\n  A[\"Truy cập trang (bit P = 0)\"] --> B[\"Sinh ngắt thiếu trang gửi HĐH\"]\n  B --> C[\"1. Tìm khung trống trên RAM (hoặc đổi trang)\"]\n  C --> D[\"2. Đọc trang thiếu từ đĩa vào khung\"]\n  D --> E[\"3. Cập nhật bảng trang: P = 1, số khung\"]\n  E --> F[\"4. Chạy lại đúng lệnh vừa bị ngắt\"]\n```\n\n### 2. So sánh Nạp trang hoàn toàn theo nhu cầu và Nạp trang trước\n\n| Tiêu chí | Nạp trang hoàn toàn theo nhu cầu (Pure Demand Paging) | Nạp trang trước (Prepaging) |\n| :--- | :--- | :--- |\n| **Cách khởi đầu** | Bắt đầu tiến trình mà ==không nạp bất kỳ trang nào== vào RAM. Khi chạy lệnh đầu tiên mới phát sinh thiếu trang để nạp trang đầu. | Dự đoán và nạp sẵn nhiều trang **chưa cần dùng tới ngay** vào RAM cùng lúc. |\n| **Hiệu quả** | Chỉ tốn RAM và I/O cho đúng các trang thật sự chạy. | Thường **không hiệu quả** vì nhiều trang nạp sẵn có thể không bao giờ được dùng tới, gây lãng phí RAM và thời gian đĩa. |\n\n### 3. Cùng một lệnh có thể xảy ra nhiều sự kiện lỗi trang không?\n\n* **Câu trả lời:** ==Có thể xảy ra==.\n* **Phân tích:** Một lệnh máy có thể liên quan đến nhiều lần truy cập bộ nhớ (VD: bản thân mã lệnh nằm vắt qua ranh giới 2 trang, cộng thêm truy cập 1–2 toán hạng dữ liệu ở các trang khác nhau). Nếu tất cả các trang này đều đang có `P = 0`, thực hiện xong 1 lệnh đó sẽ phát sinh **nhiều sự kiện lỗi trang liên tiếp**.\n* **Thực tế:** Tình huống này ít xảy ra thường xuyên nhờ ==nguyên lý tính cục bộ (Locality of Reference)== của chương trình (lệnh và dữ liệu thường tập trung gần nhau).",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày đúng kỹ thuật nạp trang theo nhu cầu (bit P=1/0 trong bảng trang và 4 bước xử lý ngắt thiếu trang)",
+            "point_weight": 0.45,
+            "source_chunk_id": "curated",
+            "source_page": 36
+          },
+          {
+            "id": "c2",
+            "key_concept": "Phân biệt rõ nạp trang hoàn toàn theo nhu cầu (0 trang ban đầu) và nạp trang trước (nạp cả trang chưa cần -> kém hiệu quả)",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 36
+          },
+          {
+            "id": "c3",
+            "key_concept": "Phân tích đúng cùng 1 lệnh có thể gây nhiều lỗi trang nhưng ít xảy ra do tính cục bộ",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 37
+          }
+        ],
+        "point_tier": 3,
+        "question_code": "3.10",
+        "source_origin": "merged",
+        "chapter": "Chương 3: Quản lý Bộ nhớ & Bộ nhớ ảo",
+        "key_takeaways": [
+          "**Nạp trang theo nhu cầu:** dựa trên phân trang + trao đổi bộ nhớ-đĩa, chỉ nạp trang khi được truy cập; bảng trang dùng thêm ==bit P (Present)== (`1` = trong RAM, `0` = sinh ngắt thiếu trang).",
+          "**Hoàn toàn theo nhu cầu vs Nạp trang trước:** Hoàn toàn theo nhu cầu bắt đầu với **0 trang trong RAM** (tải dần khi thiếu trang); Nạp trang trước tải cả trang chưa dùng đến -> **kém hiệu quả**.",
+          "**1 lệnh có thể gây nhiều lỗi trang không?** ==Có thể== (nếu 1 lệnh nằm vắt qua 2 trang và toán hạng lại nằm ở trang khác đều chưa nạp), nhưng thực tế ít xảy ra nhờ **tính cục bộ**."
+        ],
+        "source_page": 36
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-3-diem.items.json:c6f156c47b89:essay:11",
+      "item_type": "essay",
+      "topic_tag": "Thư mục dạng Cây, DAG & Đường dẫn",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 37,
+      "content_json": {
+        "prompt_markdown": "Trình bày cấu trúc thư mục dạng cây và dạng đồ thị không có chu trình. Cấu trúc thư mục dạng không chu trình có ưu điểm gì so với dạng cây? Thế nào là đường dẫn tuyệt đối và đường dẫn tương đối.",
+        "model_answer_markdown": "### 1. Sơ đồ so sánh Cây và Đồ thị không chu trình (DAG)\n\n```mermaid\nflowchart TB\n  R[\"/ (Root)\"] --> D1[\"userA/\"]\n  R --> D2[\"userB/\"]\n  D1 --> F1[\"report.pdf\"]\n  D1 --> S[\"shared_lib/\"]\n  D2 -.->|\"Liên kết chia sẻ (DAG)\"| S\n  S --> F2[\"core.c\"]\n```\n\n### 2. Cấu trúc dạng Cây và dạng Đồ thị không chu trình (DAG)\n\n* **Cấu trúc thư mục dạng cây (Tree):**\n  * Tổ chức phân cấp nhiều tầng: thư mục con chứa các thư mục con khác và file (**cành** là thư mục, **lá** là file). Dùng bit đặc biệt phân biệt khoản mục (`1` = thư mục con, `0` = file).\n  * Hệ thống FAT/DOS xây mỗi đĩa logic một cây (tạo thành rừng cây); Linux tổ chức toàn hệ thống thành **một cây thư mục duy nhất** bắt đầu từ `/`.\n* **Cấu trúc đồ thị không chu trình (DAG - Acyclic Graph):**\n  * Là phần mở rộng của cấu trúc cây, cho phép một file hoặc thư mục con ==xuất hiện đồng thời trong nhiều thư mục cha khác nhau== để **chia sẻ tài nguyên**.\n  * Hai cách triển khai: dùng **liên kết (con trỏ/shortcut)** trỏ tới file gốc, hoặc tạo bản sao có đồng bộ nhất quán.\n* **Ưu điểm của DAG so với dạng cây:**\n  * ==Linh hoạt, mềm dẻo hơn trong chia sẻ file/thư mục== giữa nhiều người dùng/nhóm dự án.\n  * **Tiết kiệm không gian đĩa** (không phải nhân bản nhiều bản sao rời rạc). *(Nhược điểm: quản lý phức tạp hơn khi duyệt cây tránh lặp và khi xóa file phải xử lý hết các liên kết).*\n\n### 3. Đường dẫn tuyệt đối và Đường dẫn tương đối\n\n* **Đường dẫn tuyệt đối (Absolute Path):** Bắt đầu từ **thư mục gốc (`/` hoặc `C:\\`)**, đi qua lần lượt các thư mục trung gian cho tới file đích (VD: `/home/sv/baitap.c`).\n* **Đường dẫn tương đối (Relative Path):** Tính bắt đầu từ **thư mục hiện thời (working directory)**; sử dụng 2 khoản mục đặc biệt là ==`.`== (thư mục hiện tại) và ==`..`== (thư mục cha mức trên) (VD: `../tailieu/de.pdf`).",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày đúng cấu trúc dạng cây (bit 1/0 phân biệt thư mục/file, FAT vs Linux)",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 37
+          },
+          {
+            "id": "c2",
+            "key_concept": "Trình bày đúng cấu trúc DAG (chia sẻ lá/cành, liên kết/bản sao) và ưu điểm linh hoạt/tiết kiệm so với cây",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 38
+          },
+          {
+            "id": "c3",
+            "key_concept": "Định nghĩa đúng đường dẫn tuyệt đối (từ gốc) và đường dẫn tương đối (từ thư mục hiện thời, dùng . và ..)",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 38
+          }
+        ],
+        "point_tier": 3,
+        "question_code": "3.11",
+        "source_origin": "merged",
+        "chapter": "Chương 2: Hệ thống Quản lý File & Thư mục",
+        "key_takeaways": [
+          "**Thư mục dạng cây:** phân cấp nhiều tầng (cành = thư mục con dùng bit `1`, lá = file dùng bit `0`); Windows/FAT dùng rừng cây theo ổ đĩa, Linux dùng 1 cây duy nhất.",
+          "**Đồ thị không có chu trình (DAG):** mở rộng cây cho phép ==chia sẻ cùng 1 file hoặc thư mục ở nhiều thư mục khác nhau== (triển khai bằng liên kết con trỏ hoặc bản sao đồng bộ) -> ưu điểm ==mềm dẻo, tiết kiệm dung lượng== nhưng phức tạp khi duyệt/xóa.",
+          "**Đường dẫn tuyệt đối:** tính từ gốc (`/`). **Đường dẫn tương đối:** tính từ thư mục hiện thời (dùng `.` hiện thời, `..` thư mục cha)."
+        ],
+        "source_page": 37
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-3-diem.items.json:c6f156c47b89:essay:12",
+      "item_type": "essay",
+      "topic_tag": "Cấp phát file: Danh sách kết nối vs I-node",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 38,
+      "content_json": {
+        "prompt_markdown": "Trình bày phương pháp cấp phát không gian cho file sử dụng danh sách kết nối và sử dụng khối chỉ số (I-node) (có ví dụ minh họa). Hai phương pháp này có điểm gì giống và khác nhau.",
+        "model_answer_markdown": "### 1. Cấp phát dùng Danh sách kết nối (Linked Allocation)\n\n* Các khối của file nằm rải rác trên đĩa và nối với nhau bằng **con trỏ đặt ngay ở phần đầu mỗi khối** (khối cuối chứa `-1` / `EOF`). Bảng thư mục chỉ lưu con trỏ tới khối đầu tiên.\n* *Ví dụ:* File bắt đầu tại khối `1` $\\rightarrow$ `3` $\\rightarrow$ `8` $\\rightarrow$ `6` $\\rightarrow$ `-1` (kết thúc).\n* *Ưu:* Không phân mảnh ngoài, không cần biết trước kích thước file. *Nhược:* ==Không hỗ trợ truy cập trực tiếp==, tốc độ chậm, độ tin cậy thấp nếu hỏng con trỏ.\n\n### 2. Cấp phát dùng Khối chỉ số (Indexed / I-node)\n\n* Toàn bộ con trỏ tới các khối dữ liệu của file được **tập trung vào một khối riêng gọi là khối chỉ số (`I-node`)**, cùng thuộc tính của file. Ô thứ $i$ của mảng trỏ tới khối thứ $i$ của file.\n* Với file kích thước lớn vượt số ô cơ bản, dùng giải pháp kết nối nhiều I-node hoặc **I-node cấu trúc nhiều mức** (con trỏ gián tiếp bậc 1, bậc 2, bậc 3).\n\n```os-visual\n{\n  \"type\": \"file_allocation\",\n  \"title\": \"Ví dụ: So sánh Danh sách kết nối (1->3->8->6) và I-node (#2 trỏ [1,3,8,6])\",\n  \"method\": \"indexed\",\n  \"directoryEntries\": [\n    { \"name\": \"DS kết nối (file_a)\", \"detail\": \"Start = #1 (1 -> 3 -> 8 -> 6 -> EOF)\" },\n    { \"name\": \"Khối chỉ số I-node (file_b)\", \"detail\": \"I-node = #2 chứa mảng [1, 3, 8, 6]\" }\n  ],\n  \"blocks\": [\n    { \"id\": 0, \"state\": \"free\" },\n    { \"id\": 1, \"state\": \"file_a\", \"label\": \"D0\", \"next\": 3 },\n    { \"id\": 2, \"state\": \"index\", \"label\": \"I-node\", \"pointers\": [1, 3, 8, 6] },\n    { \"id\": 3, \"state\": \"file_a\", \"label\": \"D1\", \"next\": 8 },\n    { \"id\": 4, \"state\": \"free\" },\n    { \"id\": 5, \"state\": \"free\" },\n    { \"id\": 6, \"state\": \"file_a\", \"label\": \"D3\", \"next\": null },\n    { \"id\": 7, \"state\": \"free\" },\n    { \"id\": 8, \"state\": \"file_a\", \"label\": \"D2\", \"next\": 6 }\n  ]\n}\n```\n\n### 3. So sánh Giống và Khác nhau\n\n| Tiêu chí | Danh sách kết nối | Khối chỉ số (I-node) |\n| :--- | :--- | :--- |\n| **Giống nhau** | Đều quản lý cấp phát không gian đĩa cho file mà **không cần các khối nằm liên tiếp**, đều **dùng con trỏ** để định vị khối và tránh phân mảnh ngoài. | |\n| **Nơi lưu con trỏ** | Con trỏ nằm **rải rác bên trong từng khối dữ liệu**. | Con trỏ tập trung tại **1 khối chỉ số (I-node)** duy nhất. |\n| **Truy cập trực tiếp** | ==Không hỗ trợ== (phải duyệt tuần tự từ khối đầu $\\rightarrow$ chậm). | ==Hỗ trợ tốt== (đọc thẳng ô thứ $i$ trong I-node $\\rightarrow$ tốc độ cao). |",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày đúng nguyên tắc, ưu nhược điểm và ví dụ của Danh sách kết nối",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 38
+          },
+          {
+            "id": "c2",
+            "key_concept": "Trình bày đúng nguyên tắc, cách xử lý kích thước I-node (nhiều mức) và ví dụ minh họa I-node",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 39
+          },
+          {
+            "id": "c3",
+            "key_concept": "So sánh chính xác điểm giống nhau và khác nhau giữa 2 phương pháp",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          }
+        ],
+        "point_tier": 3,
+        "question_code": "3.12",
+        "source_origin": "merged",
+        "chapter": "Chương 2: Hệ thống Quản lý File & Thư mục",
+        "key_takeaways": [
+          "**Danh sách kết nối:** mỗi khối dữ liệu chứa con trỏ tới khối sau (`-1` là kết thúc). Không phân mảnh ngoài nhưng ==không truy cập trực tiếp được==, dễ hỏng toàn chuỗi nếu mất 1 con trỏ.",
+          "**Khối chỉ số (I-node):** gom toàn bộ con trỏ của 1 file vào ==1 khối chỉ mục tập trung (I-node)== (có thể mở rộng thành **I-node nhiều mức** cho file lớn). Cho phép ==truy cập trực tiếp nhanh==.",
+          "**Giống:** đều cấp các khối không cần liên tiếp và dùng con trỏ. **Khác:** vị trí đặt con trỏ (rải trong từng khối vs tập trung tại I-node) và khả năng truy cập trực tiếp."
+        ],
+        "source_page": 38
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-3-diem.items.json:c6f156c47b89:essay:13",
+      "item_type": "essay",
+      "topic_tag": "Tính toàn vẹn hệ thống file & Giao tác (Log)",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 40,
+      "content_json": {
+        "prompt_markdown": "Trình bày về yêu cầu phải đảm bảo tính toàn vẹn của hệ thống file và các phương pháp đảm bảo tính toàn vẹn.",
+        "model_answer_markdown": "### 1. Yêu cầu phải đảm bảo tính toàn vẹn của hệ thống file\n\nHệ thống file chứa rất nhiều cấu trúc dữ liệu liên kết chặt chẽ với nhau (thư mục, bảng FAT/I-node, danh sách khối trống). Khi xảy ra mất điện đột ngột hoặc lỗi hệ thống đang lúc ghi dữ liệu, các liên kết bị cập nhật dở dang dẫn đến hỏng tính toàn vẹn:\n\n* **Đứt đoạn liên kết:** Thông tin con trỏ bị hỏng khiến hệ thống không biết các khối tiếp theo của file nằm ở đâu.\n* **Khối bị thất lạc (Missing block):** Một khối không có mặt trong bất kỳ file nào, nhưng cũng không có mặt trong danh sách khối trống.\n* **Khối bị cấp trùng:** Một khối vừa thuộc về một file nào đó, vừa đồng thời nằm trong danh sách khối trống (gây ghi đè dữ liệu nguy hiểm).\n\n### 2. Các phương pháp đảm bảo tính toàn vẹn\n\n#### a) Chương trình kiểm tra tính nhất quán khi khởi động\n* HĐH tích hợp sẵn công cụ kiểm tra toàn vẹn hệ thống file (như `fsck` trên Linux, `chkdsk` trên Windows), tự động chạy khi khởi động đặc biệt sau sự cố tắt máy đột ngột để rà soát và sửa lại bảng khối trống/liên kết.\n\n#### b) Đảm bảo tính toàn vẹn bằng Giao tác (Transaction / Journaling)\n* **Giao tác (Transaction):** Là một tập hợp các thao tác thay đổi liên kết có liên quan chặt chẽ (VD: tách khối từ danh sách trống + gán vào I-node + cập nhật kích thước file) bắt buộc phải ==thực hiện trọn vẹn cùng nhau== (hoặc tất cả thành công, hoặc không thao tác nào có hiệu lực).\n* **Cơ chế ghi nhật ký (`File Log`):**\n  1. Trước khi thay đổi cấu trúc đĩa thật, toàn bộ các thao tác của giao tác được **ghi vào file log**.\n  2. Khi hệ thống thực hiện giao tác, nếu hoàn tất trọn vẹn thì đánh dấu đã xong.\n  3. Nếu gặp sự cố giữa chừng, khi khởi động lại HĐH **đọc thông tin từ file log** để thực hiện tiếp hoặc ==khôi phục hệ thống file về trạng thái không lỗi== trước giao tác.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Phân tích đúng 3 lỗi mất toàn vẹn khi liên kết bị hư hại (đứt liên kết, khối mất tích ngoài file & free list, khối nằm cả trong file và free list)",
+            "point_weight": 0.45,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          },
+          {
+            "id": "c2",
+            "key_concept": "Nêu được chương trình kiểm tra tính nhất quán khi khởi động sau sự cố",
+            "point_weight": 0.15,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          },
+          {
+            "id": "c3",
+            "key_concept": "Trình bày đầy đủ phương pháp Giao tác (Transaction) và ghi File Log để kiểm tra/khôi phục khi lỗi",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 40
+          }
+        ],
+        "point_tier": 3,
+        "question_code": "3.13",
+        "source_origin": "pdf",
+        "chapter": "Chương 2: Hệ thống Quản lý File & Thư mục",
+        "key_takeaways": [
+          "Hệ thống file gồm nhiều cấu trúc dữ liệu liên kết nhau; nếu mất điện/sự cố giữa chừng dễ gây ==mất khối== (không nằm trong file nào lẫn danh sách trống) hoặc ==trùng khối== (vừa thuộc file vừa trong danh sách trống).",
+          "Giải pháp 1: Chương trình kiểm tra tính nhất quán (`fsck`/`chkdsk`) chạy khi khởi động lại sau sự cố.",
+          "Giải pháp 2 (chủ động): Dùng **giao tác (Transaction)** + **nhật ký (File Log / Journaling)** để đảm bảo mọi thao tác cập nhật liên kết thực hiện trọn vẹn hoặc **khôi phục (rollback)** về trạng thái an toàn trước lỗi."
+        ],
+        "source_page": 40
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-3-diem.items.json:c6f156c47b89:essay:14",
+      "item_type": "essay",
+      "topic_tag": "Cấp phát file: Danh sách kết nối vs Bảng chỉ số (FAT)",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 41,
+      "content_json": {
+        "prompt_markdown": "Trình bày phương pháp cấp phát không gian cho file sử dụng danh sách kết nối và sử dụng danh sách kết nối trên bảng chỉ số (có ví dụ minh họa). So sánh sự giống nhau và khác nhau của hai phương pháp này.",
+        "model_answer_markdown": "### 1. Phương pháp Danh sách kết nối (Linked Allocation)\n\n* Các khối của file liên kết với nhau bằng con trỏ đặt ở phần đầu mỗi khối (`-1` đánh dấu cuối file). Khoản mục thư mục lưu con trỏ tới khối đầu.\n* *Ví dụ:* File bắt đầu tại khối `1`: `1 -> 3 -> 8 -> 6 -> -1`.\n* *Ưu:* Không phân mảnh ngoài, không cần biết trước kích thước. *Nhược:* Không hỗ trợ truy cập trực tiếp, chậm, dễ mất toàn vẹn.\n\n### 2. Phương pháp Danh sách kết nối trên Bảng chỉ số (FAT)\n\n* **Nguyên tắc:** Tách toàn bộ con trỏ ra khỏi các khối dữ liệu và đưa vào một bảng tập trung gọi là **Bảng chỉ số (`FAT - File Allocation Table`)** đặt ở đầu đĩa logic sau Boot Sector.\n* **Cấu trúc:** Mỗi ô thứ $i$ trong bảng FAT tương ứng với khối đĩa thứ $i$, chứa số hiệu khối kế tiếp của file (hoặc `EOF`/`0` nếu trống). Kích thước mỗi ô quyết định số khối tối đa quản lý được: **`FAT12`** ($2^{12}$ khối), **`FAT16`** ($2^{16}$ khối), **`FAT32`** ($2^{32}$ khối).\n* **Ví dụ bảng FAT (File bắt đầu từ cluster 1: `1 -> 3 -> 8 -> 6 -> EOF`):**\n\n| Chỉ số khối (Cluster) | `0` | `1` | `2` | `3` | `4` | `5` | `6` | `7` | `8` |\n| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n| **Giá trị trong bảng FAT** | `EOF` | **`3`** | `0` | **`8`** | `0` | `0` | **`EOF`** | `0` | **`6`** |\n\n* *Ưu:* Nạp bảng FAT vào RAM giúp **duyệt chuỗi con trỏ để truy cập trực tiếp rất nhanh**, khối dữ liệu giữ nguyên toàn vẹn kích thước $2^k$ không bị cắt chỗ cho con trỏ.\n* *Nhược:* Bảng FAT lớn sẽ chiếm nhiều RAM; nếu bảng FAT bị hỏng thì hỏng toàn bộ đĩa logic.\n\n### 3. So sánh Giống và Khác nhau\n\n| Tiêu chí | Danh sách kết nối | Danh sách kết nối trên bảng chỉ số (FAT) |\n| :--- | :--- | :--- |\n| **Giống nhau** | Đều quản lý cấp phát không gian đĩa cho file dạng rời rạc (không phân mảnh ngoài) và đều dùng chuỗi con trỏ để nối các khối của file. | |\n| **Vị trí con trỏ** | Nằm ngay **trong từng khối dữ liệu**. | Nằm tập trung **trong các ô của bảng chỉ số (FAT)** ở đầu đĩa. |\n| **Truy cập trực tiếp** | ==Không hỗ trợ== (phải đọc nhiều lần trên đĩa). | ==Hỗ trợ nhanh== (lần theo chuỗi con trỏ ngay trên bảng FAT trong RAM). |",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày đúng phương pháp Danh sách kết nối kèm ví dụ và ưu nhược điểm",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c2",
+            "key_concept": "Trình bày đúng Danh sách kết nối trên bảng chỉ số (FAT12/16/32), ví dụ minh họa bảng FAT và ưu nhược điểm",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 41
+          },
+          {
+            "id": "c3",
+            "key_concept": "So sánh chính xác điểm giống và khác nhau giữa hai phương pháp",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 42
+          }
+        ],
+        "point_tier": 3,
+        "question_code": "3.14",
+        "source_origin": "merged",
+        "chapter": "Chương 2: Hệ thống Quản lý File & Thư mục",
+        "key_takeaways": [
+          "**Danh sách kết nối:** con trỏ đặt ngay trong từng khối dữ liệu -> không truy cập trực tiếp được.",
+          "**Danh sách kết nối trên bảng chỉ số (FAT):** gom tất cả con trỏ ra **1 bảng riêng (`FAT`)** đặt đầu đĩa (sau Boot Sector), mỗi ô ứng với 1 khối đĩa (`FAT12`, `FAT16`, `FAT32` quản lý tối đa $2^{12}, 2^{16}, 2^{32}$ khối).",
+          "Ưu điểm lớn của FAT: nạp bảng vào RAM giúp ==truy cập trực tiếp rất nhanh==; nhược điểm: bảng lớn tốn RAM và ==hỏng bảng FAT là hỏng toàn đĩa logic==."
+        ],
+        "source_page": 41
+      }
+    }
+  ],
+  "compiled_at": "2026-12-07T04:02:42.167Z",
+  "used_ai": false
+}

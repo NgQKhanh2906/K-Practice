@@ -33,6 +33,7 @@ export interface SocraticHintDrawerProps {
   isAccepted: boolean;
   initialIsLeech: boolean;
   feynmanLockedFromJudge: boolean;
+  feynmanGateEnabled?: boolean;
   referenceSql: string;
   explanation: string;
 }
@@ -65,6 +66,7 @@ export function SocraticHintDrawer({
   isAccepted,
   initialIsLeech,
   feynmanLockedFromJudge,
+  feynmanGateEnabled = false,
   referenceSql,
   explanation,
 }: SocraticHintDrawerProps) {
@@ -96,6 +98,7 @@ export function SocraticHintDrawer({
 
   const isSolutionUnlocked = highestLevel >= 3 || isAccepted;
   const isFeynmanGateActive =
+    Boolean(feynmanGateEnabled) &&
     !feynmanUnlocked &&
     !isAccepted &&
     (initialIsLeech || feynmanLockedFromJudge || serverFeynmanLocked);

@@ -3,6 +3,7 @@
 import * as React from "react";
 import {
   AlertTriangle,
+  Brain,
   Check,
   Clock,
   Copy,
@@ -32,6 +33,7 @@ import { parseNumericDraft } from "@/lib/numeric-input";
 
 interface SettingsData {
   daily_budget_mins: number;
+  feynman_gate_enabled: boolean;
   gemini_keys_masked: {
     primary: string | null;
     sql: string | null;
@@ -50,6 +52,8 @@ export default function SettingsPage() {
 
   const [dailyBudget, setDailyBudget] = React.useState("240");
   const [budgetError, setBudgetError] = React.useState<string | null>(null);
+  const [feynmanGateEnabled, setFeynmanGateEnabled] = React.useState(false);
+  const [togglingFeynman, setTogglingFeynman] = React.useState(false);
   const [primaryKey, setPrimaryKey] = React.useState("");
   const [sqlKey, setSqlKey] = React.useState("");
   const [backupKey, setBackupKey] = React.useState("");
@@ -84,6 +88,7 @@ export default function SettingsPage() {
       const loaded = await fetchSettingsRequest();
       setData(loaded);
       setDailyBudget(String(loaded.daily_budget_mins));
+      setFeynmanGateEnabled(Boolean(loaded.feynman_gate_enabled));
     } catch (err) {
       setErrorMsg(
         err instanceof Error
@@ -102,6 +107,7 @@ export default function SettingsPage() {
         if (!active) return;
         setData(loaded);
         setDailyBudget(String(loaded.daily_budget_mins));
+        setFeynmanGateEnabled(Boolean(loaded.feynman_gate_enabled));
         setErrorMsg(null);
       })
       .catch((err: unknown) => {
@@ -158,6 +164,7 @@ export default function SettingsPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           daily_budget_mins: budgetNum,
+          feynman_gate_enabled: feynmanGateEnabled,
           ...(Object.keys(geminiKeysPayload).length > 0
             ? { gemini_keys: geminiKeysPayload }
             : {}),
@@ -233,6 +240,53 @@ export default function SettingsPage() {
     } finally {
       setClearingSlot(null);
       setSaving(false);
+    }
+  };
+
+  const handleToggleFeynmanGate = async () => {
+    if (togglingFeynman || saving) return;
+    const nextValue = !feynmanGateEnabled;
+    setErrorMsg(null);
+    setSuccessMsg(null);
+    setTogglingFeynman(true);
+    try {
+      const res = await fetch("/api/settings/keys", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ feynman_gate_enabled: nextValue }),
+      });
+
+      const payload = (await res.json()) as {
+        data?: SettingsData;
+        error?: { message?: string };
+      };
+
+      if (!res.ok || !payload.data) {
+        const msg =
+          payload.error?.message || "Không thể cập nhật chế độ Cổng Feynman.";
+        setErrorMsg(msg);
+        toast.error("Không thể cập nhật chế độ", msg);
+        return;
+      }
+
+      setData(payload.data);
+      const updatedFlag = Boolean(payload.data.feynman_gate_enabled);
+      setFeynmanGateEnabled(updatedFlag);
+      const okMsg = updatedFlag
+        ? "Đã bật Cổng Feynman: câu hay sai sẽ yêu cầu giải thích 2 câu trước khi mở đáp án."
+        : "Đã tắt Cổng Feynman: đáp án đúng và lời giải sẽ luôn hiển thị ngay.";
+      setSuccessMsg(okMsg);
+      toast.success(
+        updatedFlag
+          ? "Đã bật Cổng Feynman"
+          : "Đã tắt Cổng Feynman — đáp án sẽ luôn hiển thị"
+      );
+    } catch {
+      const msg = "Lỗi kết nối máy chủ khi cập nhật chế độ Cổng Feynman.";
+      setErrorMsg(msg);
+      toast.error("Mất kết nối máy chủ", msg);
+    } finally {
+      setTogglingFeynman(false);
     }
   };
 
@@ -457,6 +511,70 @@ export default function SettingsPage() {
                       {budgetError}
                     </p>
                   )}
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="rounded-[24px]">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2.5">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--bg-surface-muted)] text-[var(--brand-primary)]">
+                    <Brain className="h-4 w-4" />
+                  </span>
+                  <span>Chế độ ôn câu hay sai (Cổng Feynman)</span>
+                  <InfoTooltip
+                    title="Tùy chọn khóa đáp án cho câu hay sai"
+                    content="Mặc định hệ thống tắt Cổng Feynman để bạn luôn xem được đáp án đúng ngay lập tức (chỉ gắn nhãn nhắc nhẹ Câu hay sai). Khi bật, câu sai lặp lại từ 2 lần trở lên sẽ yêu cầu viết giải thích 2 câu (tối thiểu 40 ký tự) trước khi mở đáp án."
+                  />
+                </CardTitle>
+                <CardDescription>
+                  Mặc định tắt để bạn xem đáp án đúng và giải thích ngay sau mỗi
+                  lượt làm bài trên Trắc nghiệm, Tự luận và SQL Lab.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="flex flex-wrap items-center justify-between gap-4 rounded-[18px] bg-[var(--bg-surface-muted)] p-4">
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-sm font-semibold text-[var(--text-primary)]">
+                        Khóa đáp án bằng Cổng Feynman
+                      </span>
+                      <Badge
+                        variant={feynmanGateEnabled ? "warning" : "success"}
+                      >
+                        {feynmanGateEnabled
+                          ? "Đang bật — Khóa đáp án câu hay sai"
+                          : "Đang tắt — Luôn hiện đáp án"}
+                      </Badge>
+                    </div>
+                    <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+                      {feynmanGateEnabled
+                        ? "Các câu hay sai (lapses >= 2 hoặc sai 2 lần liên tiếp) sẽ tạm ẩn đáp án chuẩn cho đến khi bạn tự giải thích ngắn 2 câu."
+                        : "Hệ thống vẫn theo dõi tiến độ FSRS và gắn nhãn nhắc nhẹ Câu hay sai, nhưng không chặn hiển thị đáp án đúng."}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={feynmanGateEnabled}
+                    aria-label="Bật hoặc tắt khóa đáp án bằng Cổng Feynman"
+                    disabled={togglingFeynman || saving}
+                    onClick={() => void handleToggleFeynmanGate()}
+                    className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] disabled:cursor-not-allowed disabled:opacity-60 ${
+                      feynmanGateEnabled
+                        ? "border-[var(--brand-primary)] bg-[var(--brand-primary)]"
+                        : "border-[var(--border-default)] bg-[var(--bg-surface)]"
+                    }`}
+                  >
+                    <span
+                      className={`inline-block h-5 w-5 transform rounded-full bg-white shadow-sm transition-transform duration-150 ${
+                        feynmanGateEnabled
+                          ? "translate-x-6"
+                          : "translate-x-1 bg-[var(--text-muted)]"
+                      }`}
+                    />
+                  </button>
                 </div>
               </CardContent>
             </Card>

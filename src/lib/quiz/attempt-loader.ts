@@ -75,6 +75,7 @@ export function applyFeynmanUnlocksToPartialChecked<
   itemMap: ReadonlyMap<string, AttemptItemMeta>;
   permutations: Record<string, number[]>;
   unlockedCardIds: ReadonlySet<string>;
+  unlockAll?: boolean;
 }): Record<string, T> | null {
   if (!params.partialChecked) return null;
   const next: Record<string, T> = {};
@@ -87,7 +88,7 @@ export function applyFeynmanUnlocksToPartialChecked<
       Array.from({ length: content?.options?.length ?? 4 }, (_, idx) => idx);
     const unlocked = row?.cardId ? params.unlockedCardIds.has(row.cardId) : false;
 
-    if (entry.feynman_locked && unlocked) {
+    if (entry.feynman_locked && (params.unlockAll || unlocked)) {
       next[studyItemId] = {
         ...entry,
         feynman_locked: false,

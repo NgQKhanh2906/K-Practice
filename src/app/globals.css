@@ -148,6 +148,17 @@ pre,
   overflow-y: hidden;
 }
 
+.os-key-highlight {
+  display: inline;
+  border-radius: 6px;
+  border: 1px solid rgba(184, 125, 4, 0.28);
+  background-color: var(--bg-surface-sun);
+  padding: 0.06rem 0.35rem;
+  font-weight: 600;
+  color: #0F2938;
+  box-decoration-break: clone;
+}
+
 @layer components {
   [data-slot="card-content"],
   [data-slot="card-footer"] {

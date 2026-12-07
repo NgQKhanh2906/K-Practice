@@ -4,6 +4,7 @@ import type { NextRequest } from "next/server";
 import { z } from "zod";
 import { AppError, handleApiError, ok } from "@/lib/api-response";
 import { requireSession } from "@/lib/auth/session";
+import { ensureSharedCatalogReady } from "@/lib/catalog/bootstrap";
 import {
   getEffectiveSubjectForUser,
   recomputeAndSaveSubjectMastery,
@@ -15,9 +16,11 @@ import {
   fsrsCards,
   reviewLogs,
   studyItems,
+  users,
   type McqContent,
 } from "@/lib/db/schema";
 import {
+  isFeynmanLockActive,
   isLeechCard,
   scheduleCardReview,
 } from "@/lib/fsrs/fsrs-engine";
@@ -68,6 +71,7 @@ interface StoredAnswersPayload {
 
 export async function POST(request: NextRequest) {
   try {
+    await ensureSharedCatalogReady();
     const session = await requireSession();
     const userId = session.user.id;
     const rawBody: unknown = await request.json();
@@ -125,7 +129,7 @@ export async function POST(request: NextRequest) {
     const config = (attempt.configJson ?? {}) as QuizConfigPayload;
     const permutations = config.permutations ?? {};
 
-    const [itemRows, cardRows] = await Promise.all([
+    const [itemRows, cardRows, userRows] = await Promise.all([
       appDb
         .select({
           id: studyItems.id,
@@ -144,10 +148,18 @@ export async function POST(request: NextRequest) {
             inArray(fsrsCards.studyItemId, itemIds)
           )
         ),
+      appDb
+        .select({
+          feynmanGateEnabled: users.feynmanGateEnabled,
+        })
+        .from(users)
+        .where(eq(users.id, userId))
+        .limit(1),
     ]);
 
     const itemMap = new Map(itemRows.map((r) => [r.id, r]));
     const cardMap = new Map(cardRows.map((c) => [c.studyItemId, c]));
+    const feynmanGateEnabled = Boolean(userRows[0]?.feynmanGateEnabled);
     const submittedMap = new Map(
       parsed.answers.map((a) => [a.study_item_id, a])
     );
@@ -195,7 +207,8 @@ export async function POST(request: NextRequest) {
               existingCard.consecutiveAgain + 1
             )
           : false;
-        const feynmanLocked = !isCorrect && projectedLeech;
+        const feynmanLocked =
+          !isCorrect && isFeynmanLockActive(projectedLeech, feynmanGateEnabled);
 
         const resultEntry = {
           study_item_id: item.id,
@@ -330,7 +343,9 @@ export async function POST(request: NextRequest) {
         durationMs,
       });
 
-      const feynmanLocked = !isCorrect && scheduleResult.isLeech;
+      const feynmanLocked =
+        !isCorrect &&
+        isFeynmanLockActive(scheduleResult.isLeech, feynmanGateEnabled);
 
       fsrsOps.push({
         isNewCard: !existingCard,

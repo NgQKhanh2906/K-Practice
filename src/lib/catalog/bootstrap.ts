@@ -63,8 +63,10 @@ export async function ensureSharedCatalogSchema(
       `SELECT TABLE_NAME, COLUMN_NAME
        FROM INFORMATION_SCHEMA.COLUMNS
        WHERE TABLE_SCHEMA = DATABASE()
-         AND TABLE_NAME IN ('subjects', 'documents', 'document_chunks', 'study_items')
-         AND COLUMN_NAME = 'is_system'`
+         AND (
+           (TABLE_NAME IN ('subjects', 'documents', 'document_chunks', 'study_items') AND COLUMN_NAME = 'is_system')
+           OR (TABLE_NAME = 'users' AND COLUMN_NAME = 'feynman_gate_enabled')
+         )`
     ),
     pool.query<RowDataPacket[]>(
       `SELECT TABLE_NAME, INDEX_NAME
@@ -82,8 +84,10 @@ export async function ensureSharedCatalogSchema(
     ),
   ]);
 
-  const existingIsSystemTables = new Set(
-    columnRowsResult[0].map((row) => String(row.TABLE_NAME))
+  const existingColumns = new Set(
+    columnRowsResult[0].map(
+      (row) => `${String(row.TABLE_NAME)}:${String(row.COLUMN_NAME)}`
+    )
   );
   for (const tableName of [
     "subjects",
@@ -91,10 +95,22 @@ export async function ensureSharedCatalogSchema(
     "document_chunks",
     "study_items",
   ] as const) {
-    if (existingIsSystemTables.has(tableName)) continue;
+    if (existingColumns.has(`${tableName}:is_system`)) continue;
     try {
       await pool.query(
         `ALTER TABLE \`${tableName}\` ADD COLUMN \`is_system\` tinyint(1) NOT NULL DEFAULT 0`
+      );
+    } catch (error) {
+      if (!isDuplicateSchemaError(error)) {
+        throw error;
+      }
+    }
+  }
+
+  if (!existingColumns.has("users:feynman_gate_enabled")) {
+    try {
+      await pool.query(
+        "ALTER TABLE `users` ADD COLUMN `feynman_gate_enabled` tinyint(1) NOT NULL DEFAULT 0"
       );
     } catch (error) {
       if (!isDuplicateSchemaError(error)) {
