@@ -3,11 +3,14 @@
 import * as React from "react";
 import {
   Bot,
+  Calculator,
   ChevronDown,
   ChevronUp,
+  Code2,
+  HelpCircle,
+  Lightbulb,
   RotateCcw,
   Send,
-  Sparkles,
   User,
 } from "lucide-react";
 import { KatexRenderer } from "@/components/shared/katex-renderer";
@@ -29,24 +32,32 @@ interface TutorSessionState {
   messages: TutorMessage[];
 }
 
-const QUICK_PROMPTS: Array<{ label: string; prompt: string }> = [
+const QUICK_PROMPTS: Array<{
+  label: string;
+  prompt: string;
+  icon: React.ComponentType<{ className?: string }>;
+}> = [
   {
     label: "Ví dụ số từng bước",
+    icon: Calculator,
     prompt:
       "Hãy cho một ví dụ bài tập bằng số cụ thể cho câu hỏi này và giải từng bước rõ ràng kèm bảng kết quả để tôi dễ hiểu bản chất.",
   },
   {
     label: "Giải thích sơ đồ / code",
+    icon: Code2,
     prompt:
       "Hãy giải thích trực quan từng bước hoạt động của sơ đồ, công thức hoặc đoạn mã trong đáp án này, chỉ rõ các chỗ dễ nhầm khi đi thi.",
   },
   {
     label: "Mẹo nhớ 30 giây",
+    icon: Lightbulb,
     prompt:
       "Tóm tắt câu trả lời này thành 3-5 từ khóa xương sống và mẹo nhớ nhanh trong 30 giây để không mất ý khi viết tự luận.",
   },
   {
     label: "Hỏi xoáy kiểm tra",
+    icon: HelpCircle,
     prompt:
       "Hãy đặt 2 câu hỏi vấn đáp ngắn (kèm đáp án ẩn hoặc gợi ý trả lời bên dưới) để kiểm tra xem tôi có thực sự hiểu câu này chưa.",
   },
@@ -246,18 +257,21 @@ export function EssayTutorPanel({
       {expanded && (
         <CardContent className="space-y-3 pt-0">
           <div className="flex flex-wrap gap-2">
-            {QUICK_PROMPTS.map((item) => (
-              <button
-                key={item.label}
-                type="button"
-                disabled={loading}
-                onClick={() => void sendMessage(item.prompt)}
-                className="inline-flex items-center gap-1.5 rounded-[14px] border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/60 px-3 py-1.5 text-left text-xs font-medium text-[var(--text-primary)] transition-[background-color,border-color] hover:border-[var(--brand-primary)]/50 hover:bg-[var(--bg-surface-muted)] disabled:opacity-50"
-              >
-                <Sparkles className="h-3 w-3 shrink-0 text-[var(--brand-primary)]" />
-                <span>{item.label}</span>
-              </button>
-            ))}
+            {QUICK_PROMPTS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.label}
+                  type="button"
+                  disabled={loading}
+                  onClick={() => void sendMessage(item.prompt)}
+                  className="inline-flex items-center gap-1.5 rounded-[14px] border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/60 px-3 py-1.5 text-left text-xs font-medium text-[var(--text-primary)] transition-[background-color,border-color] hover:border-[var(--brand-primary)]/50 hover:bg-[var(--bg-surface-muted)] disabled:opacity-50"
+                >
+                  <Icon className="h-3.5 w-3.5 shrink-0 text-[var(--brand-primary)]" />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
           </div>
 
           {currentSession.messages.length > 0 && (

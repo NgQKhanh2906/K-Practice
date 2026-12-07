@@ -10,13 +10,13 @@ import {
   BookOpen,
   CalendarClock,
   CheckCircle2,
+  Clock,
   Database,
   FileText,
   Flame,
   Layers,
   ShieldAlert,
   Shuffle,
-  Sparkles,
 } from "lucide-react";
 import {
   BacklogRecoveryBanner,
@@ -427,7 +427,7 @@ export function BentoDashboardClient({
               href="/quiz"
               className="inline-flex items-center gap-2 rounded-full bg-[var(--brand-primary)] px-4 py-2 text-xs font-semibold text-white shadow-[var(--shadow-brand-pill)] transition-[background-color,transform] duration-150 hover:bg-[var(--brand-primary-hover)] active:scale-[0.98]"
             >
-              <Sparkles className="h-3.5 w-3.5" />
+              <Clock className="h-3.5 w-3.5" />
               <span className="font-mono tabular-nums">
                 {analytics.due_now_count} thẻ đến hạn ngay
               </span>

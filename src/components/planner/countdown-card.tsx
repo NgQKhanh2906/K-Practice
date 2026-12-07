@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, CalendarClock, Flame, Sparkles } from "lucide-react";
+import { ArrowUpRight, CalendarClock, Flame, Target } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
@@ -135,7 +135,7 @@ export function CountdownCard({
         <div className="space-y-3.5 px-4 pb-4 md:px-5 md:pb-5">
           {subject.is_core_80_20 && (
             <Badge variant="warning" className="gap-1">
-              <Sparkles className="h-3 w-3" />
+              <Target className="h-3 w-3" />
               Chế độ cốt lõi 80/20
             </Badge>
           )}
