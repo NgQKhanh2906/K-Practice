@@ -56,6 +56,12 @@ export const auth = betterAuth({
         defaultValue: 240,
         input: false,
       },
+      feynmanGateEnabled: {
+        type: "boolean",
+        required: false,
+        defaultValue: false,
+        input: false,
+      },
     },
   },
   advanced: {

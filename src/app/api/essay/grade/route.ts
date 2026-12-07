@@ -15,6 +15,7 @@ import {
   type EssayChecklistGradeItem,
 } from "@/lib/ai/schemas";
 import { requireSession } from "@/lib/auth/session";
+import { ensureSharedCatalogReady } from "@/lib/catalog/bootstrap";
 import {
   visibleChunksWhere,
   visibleStudyItemsWhere,
@@ -31,7 +32,7 @@ import {
   type EssayContent,
   type RubricChecklistItem,
 } from "@/lib/db/schema";
-import { isLeechCard } from "@/lib/fsrs/fsrs-engine";
+import { isFeynmanLockActive, isLeechCard } from "@/lib/fsrs/fsrs-engine";
 import {
   buildFallbackRubricChecklist,
   computeKeywordOverlapScore,
@@ -118,6 +119,7 @@ function buildDeterministicOfflineGrading(
 
 export async function POST(request: NextRequest) {
   try {
+    await ensureSharedCatalogReady();
     const session = await requireSession();
     const userId = session.user.id;
     const rawBody: unknown = await request.json();
@@ -137,6 +139,7 @@ export async function POST(request: NextRequest) {
       appDb
         .select({
           encryptedGeminiKeys: users.encryptedGeminiKeys,
+          feynmanGateEnabled: users.feynmanGateEnabled,
         })
         .from(users)
         .where(eq(users.id, userId))
@@ -295,7 +298,9 @@ export async function POST(request: NextRequest) {
       verifiedResults.some((row) => row.status === "partial");
 
     const isLeech = isLeechCard(card.lapses, card.consecutiveAgain);
-    const feynmanLocked = totalScorePct < 70 && isLeech;
+    const feynmanGateEnabled = Boolean(userRows[0]?.feynmanGateEnabled);
+    const feynmanLocked =
+      totalScorePct < 70 && isFeynmanLockActive(isLeech, feynmanGateEnabled);
 
     const chunkIds = Array.from(
       new Set(

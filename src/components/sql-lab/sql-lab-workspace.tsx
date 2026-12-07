@@ -54,6 +54,7 @@ export interface SqlLabWorkspaceProps {
   difficultyLevel: number;
   sqlContent: SqlContent;
   fsrsCard: SqlWorkspaceFsrsCard | null;
+  feynmanGateEnabled?: boolean;
 }
 
 const FSRS_STATE_LABELS: Record<SqlWorkspaceFsrsCard["state"], string> = {
@@ -81,6 +82,7 @@ export function SqlLabWorkspace({
   difficultyLevel,
   sqlContent,
   fsrsCard,
+  feynmanGateEnabled = false,
 }: SqlLabWorkspaceProps) {
   const { toast } = useToast();
   const hasParsons =
@@ -539,6 +541,7 @@ export function SqlLabWorkspace({
                 isAccepted={isAccepted}
                 initialIsLeech={initialIsLeech}
                 feynmanLockedFromJudge={feynmanLockedFromJudge}
+                feynmanGateEnabled={feynmanGateEnabled}
                 referenceSql={sqlContent.reference_sql}
                 explanation={sqlContent.explanation}
               />
@@ -563,6 +566,7 @@ export function SqlLabWorkspace({
               isAccepted={isAccepted}
               initialIsLeech={initialIsLeech}
               feynmanLockedFromJudge={feynmanLockedFromJudge}
+              feynmanGateEnabled={feynmanGateEnabled}
               referenceSql={sqlContent.reference_sql}
               explanation={sqlContent.explanation}
             />

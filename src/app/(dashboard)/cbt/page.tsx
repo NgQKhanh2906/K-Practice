@@ -199,12 +199,12 @@ export default async function CbtLauncherPage() {
                   Ôn kỹ câu hay sai
                 </h2>
                 <InfoTooltip
-                  title="Cơ chế ghi nhớ & Cổng Feynman"
-                  content="Kết quả làm bài tự động cập nhật lịch ôn tập ngắt quãng FSRS. Các câu đã sai lặp lại từ 2 lần trở lên sẽ yêu cầu viết giải thích ngắn 2 câu (Cổng Feynman) trước khi mở đáp án."
+                  title="Cơ chế ghi nhớ & Câu hay sai"
+                  content="Kết quả làm bài tự động cập nhật lịch ôn tập ngắt quãng FSRS. Mặc định đáp án đúng luôn hiển thị ngay kèm nhãn Câu hay sai; bạn có thể bật Cổng Feynman trong Cài đặt (/settings) nếu muốn yêu cầu giải thích 2 câu trước khi mở đáp án."
                 />
               </div>
               <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
-                Tự động lưu tiến độ ôn và yêu cầu giải thích lại khi lặp lỗi cũ.
+                Tự động lưu tiến độ ôn, đánh dấu câu hay sai và tùy chọn Cổng Feynman trong Cài đặt.
               </p>
             </div>
           </CardContent>

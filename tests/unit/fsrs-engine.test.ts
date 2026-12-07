@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   getEffectiveRetention,
   getMaxInterval,
+  isFeynmanLockActive,
   partitionDueQueues,
   scheduleCardReview,
   shiftOutOfSleepWindow,
@@ -216,5 +217,12 @@ describe("fsrs-engine - Retention, Sleep Window, Leech & Queues", () => {
       "c_review_earlier",
       "c_relearning",
     ]);
+  });
+
+  it("gates Feynman answer locking behind feynmanGateEnabled preference", () => {
+    expect(isFeynmanLockActive(true, false)).toBe(false);
+    expect(isFeynmanLockActive(false, false)).toBe(false);
+    expect(isFeynmanLockActive(false, true)).toBe(false);
+    expect(isFeynmanLockActive(true, true)).toBe(true);
   });
 });

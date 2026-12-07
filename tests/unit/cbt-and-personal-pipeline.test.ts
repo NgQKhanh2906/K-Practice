@@ -156,6 +156,28 @@ describe("CBT Keyboard Rapid Press Lock & Permutation Mapping", () => {
     expect(hydrated?.["mcq-still-locked"].feynman_locked).toBe(true);
     expect(hydrated?.["mcq-still-locked"].correct_index).toBeNull();
     expect(hydrated?.["mcq-still-locked"].explanation).toBeNull();
+
+    const unlockedAll = applyFeynmanUnlocksToPartialChecked({
+      partialChecked: {
+        "mcq-still-locked": {
+          selected_index: 0,
+          flagged: false,
+          is_correct: false,
+          correct_index: null,
+          explanation: null,
+          feynman_locked: true,
+        },
+      },
+      itemMap,
+      permutations: {
+        "mcq-still-locked": [0, 1, 2, 3],
+      },
+      unlockedCardIds: new Set(),
+      unlockAll: true,
+    });
+    expect(unlockedAll?.["mcq-still-locked"].feynman_locked).toBe(false);
+    expect(unlockedAll?.["mcq-still-locked"].correct_index).toBe(2);
+    expect(unlockedAll?.["mcq-still-locked"].explanation).toBe("Giải thích câu 2");
   });
 });
 

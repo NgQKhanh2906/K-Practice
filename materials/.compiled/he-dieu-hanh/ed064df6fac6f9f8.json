@@ -1,0 +1,966 @@
+{
+  "relative_path": "hdh-1-diem.items.json",
+  "title": "hdh-1-diem.items",
+  "source_type": "docx",
+  "content_hash": "ed064df6fac6f9f85b83a7219e865d449f3b3242147bb4089d339eabfdf5032a",
+  "total_pages": 1,
+  "raw_markdown": "<!-- PAGE:1 -->\n# Bộ câu hỏi biên soạn: hdh-1-diem.items\n- [Tự luận] Trình bày về giao diện lập trình của hệ điều hành?\n- [Tự luận] Trình bày kỹ thuật xử lý theo mẻ (lô) và ưu điểm của kỹ thuật này. Hệ thống xử lý theo mẻ có cần hệ điều hành không?\n- [Tự luận] Đa chương trình là gì? Lý do sử dụng đa chương trình trong máy tính? Yêu cầu đối với phần cứng khi sử dụng đa chương trình?\n- [Tự luận] Trình bày về các thành phần của hệ thống máy tính và vai trò của hệ điều hành trong đó.\n- [Tự luận] Trình bày về hệ điều hành chia sẻ thời gian.\n- [Tự luận] Trình bày khái niệm tiến trình và chỉ rõ điểm khác nhau giữa tiến trình với chương trình. Nêu tên ít nhất bốn thao tác liên quan tới quản lý tiến trình (chỉ cần nêu tên, không cần trình bày chi tiết).\n- [Tự luận] Trình bày về thao tác tạo mới tiến trình. Tiến trình có thể bị kết thúc trong những trường hợp nào?\n- [Tự luận] Thế nào là dòng (thread) mức người dùng và mức nhân. Nêu ưu nhược điểm của mỗi loại.\n- [Tự luận] Trình bày về điều độ quay vòng. Cho ví dụ minh họa về tính thời gian chờ đợi trung bình khi điều độ theo kiểu này.\n- [Tự luận] Các thông tin nào được lưu trữ trong khối quản lý tiến trình PCB?\n- [Tự luận] Trình bày về các tiêu chí đánh giá thuật toán điều độ tiến trình.\n- [Tự luận] Thế nào là bế tắc? Điều kiện xảy ra bế tắc là gì?\n- [Tự luận] Trình bày về điều độ đến trước phục vụ trước FCFS. Cho ví dụ minh họa về tính thời gian chờ đợi trung bình khi điều độ theo kiểu này.\n- [Tự luận] Thế nào là địa chỉ logic và địa chỉ vật lý?\n- [Tự luận] Trình bày kỹ thuật phân chương cố định bộ nhớ.\n- [Tự luận] Trình bày cơ chế ánh xạ địa chỉ khi sử dụng kỹ thuật phân chương bộ nhớ.\n- [Tự luận] Trình bày về khái niệm phân đoạn bộ nhớ và ưu nhược điểm của phương pháp này.\n- [Tự luận] Trình bày về cơ chế ánh xạ địa chỉ khi sử dụng kỹ thuật phân đoạn bộ nhớ.\n- [Tự luận] Việc định nghĩa và sử dụng khái niệm file đem lại những ưu điểm gì? Khi đặt tên cho file cần quan tâm tới những quy định gì?\n- [Tự luận] Trình bày khái niệm thư mục? Thông tin trong các khoản mục có nhất thiết phải lưu trữ gần nhau không?\n- [Tự luận] Hệ điều hành có cần biết và hỗ trợ các kiểu cấu trúc file hay không? Vì sao?",
+  "chunks": [
+    {
+      "chunk_index": 0,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: hdh-1-diem.items",
+      "content": "- [Tự luận] Trình bày về giao diện lập trình của hệ điều hành?\n- [Tự luận] Trình bày kỹ thuật xử lý theo mẻ (lô) và ưu điểm của kỹ thuật này. Hệ thống xử lý theo mẻ có cần hệ điều hành không?\n- [Tự luận] Đa chương trình là gì? Lý do sử dụng đa chương trình trong máy tính? Yêu cầu đối với phần cứng khi sử dụng đa chương trình?\n- [Tự luận] Trình bày về các thành phần của hệ thống máy tính và vai trò của hệ điều hành trong đó.\n- [Tự luận] Trình bày về hệ điều hành chia sẻ thời gian.\n- [Tự luận] Trình bày khái niệm tiến trình và chỉ rõ điểm khác nhau giữa tiến trình với chương trình. Nêu tên ít nhất bốn thao tác liên quan tới quản lý tiến trình (chỉ cần nêu tên, không cần trình bày chi tiết).",
+      "token_count": 175,
+      "embedding": null
+    },
+    {
+      "chunk_index": 1,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: hdh-1-diem.items",
+      "content": "nhất bốn thao tác liên quan tới quản lý tiến trình (chỉ cần nêu tên, không cần trình bày chi tiết).\n- [Tự luận] Trình bày về thao tác tạo mới tiến trình. Tiến trình có thể bị kết thúc trong những trường hợp nào?\n- [Tự luận] Thế nào là dòng (thread) mức người dùng và mức nhân. Nêu ưu nhược điểm của mỗi loại.\n- [Tự luận] Trình bày về điều độ quay vòng. Cho ví dụ minh họa về tính thời gian chờ đợi trung bình khi điều độ theo kiểu này.\n- [Tự luận] Các thông tin nào được lưu trữ trong khối quản lý tiến trình PCB?\n- [Tự luận] Trình bày về các tiêu chí đánh giá thuật toán điều độ tiến trình.\n- [Tự luận] Thế nào là bế tắc? Điều kiện xảy ra bế tắc là gì?\n- [Tự luận] Trình bày về điều độ đến trước phục vụ trước FCFS. Cho ví dụ minh họa về tính thời gian chờ đợi trung bình khi điều độ theo kiểu này.",
+      "token_count": 200,
+      "embedding": null
+    },
+    {
+      "chunk_index": 2,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: hdh-1-diem.items",
+      "content": "vụ trước FCFS. Cho ví dụ minh họa về tính thời gian chờ đợi trung bình khi điều độ theo kiểu này.\n- [Tự luận] Thế nào là địa chỉ logic và địa chỉ vật lý?\n- [Tự luận] Trình bày kỹ thuật phân chương cố định bộ nhớ.\n- [Tự luận] Trình bày cơ chế ánh xạ địa chỉ khi sử dụng kỹ thuật phân chương bộ nhớ.\n- [Tự luận] Trình bày về khái niệm phân đoạn bộ nhớ và ưu nhược điểm của phương pháp này.\n- [Tự luận] Trình bày về cơ chế ánh xạ địa chỉ khi sử dụng kỹ thuật phân đoạn bộ nhớ.\n- [Tự luận] Việc định nghĩa và sử dụng khái niệm file đem lại những ưu điểm gì? Khi đặt tên cho file cần quan tâm tới những quy định gì?\n- [Tự luận] Trình bày khái niệm thư mục? Thông tin trong các khoản mục có nhất thiết phải lưu trữ gần nhau không?",
+      "token_count": 181,
+      "embedding": null
+    },
+    {
+      "chunk_index": 3,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: hdh-1-diem.items",
+      "content": "bày khái niệm thư mục? Thông tin trong các khoản mục có nhất thiết phải lưu trữ gần nhau không?\n- [Tự luận] Hệ điều hành có cần biết và hỗ trợ các kiểu cấu trúc file hay không? Vì sao?",
+      "token_count": 46,
+      "embedding": null
+    }
+  ],
+  "items": [
+    {
+      "external_key": "he-dieu-hanh:hdh-1-diem.items.json:ed064df6fac6:essay:0",
+      "item_type": "essay",
+      "topic_tag": "Giao diện lập trình HĐH & System Call",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày về giao diện lập trình của hệ điều hành?",
+        "model_answer_markdown": "Để các chương trình ứng dụng (CTƯD) có thể khai thác tài nguyên và sử dụng các dịch vụ cốt lõi, hệ điều hành cung cấp ==giao diện lập trình (Programming Interface)==.\n\n### Cơ chế hoạt động\n\n* **Lời gọi hệ thống (System Call):** Là các ==lệnh đặc biệt== mà chương trình ứng dụng gọi khi cần yêu cầu hệ điều hành thực hiện một tác vụ liên quan đến phần cứng hoặc tài nguyên hệ thống (mà chế độ người dùng không được phép tự ý thực hiện).\n* **Thư viện hệ thống (System Libraries):** Lời gọi hệ thống thường không được gọi trực tiếp bằng mã hợp ngữ, mà được thực hiện thông qua ==các thư viện hàm== gọi là **thư viện hệ thống** (ví dụ: thư viện chuẩn C `libc` trên Linux/UNIX hay Win32 API trên Windows).\n* Các hàm trong thư viện này sẽ **đóng gói tham số**, chuyển đổi ngữ cảnh sang chế độ nhân và **gọi lời gọi hệ thống tương ứng** của hệ điều hành.\n\n```mermaid\nflowchart LR\n  A[\"Chương trình ứng dụng (User Mode)\"] -->|\"Gọi hàm API\"| B[\"Thư viện hệ thống (libc / Win32)\"]\n  B -->|\"Kích hoạt System Call (Trap)\"| C[\"Nhân Hệ điều hành (Kernel Mode)\"]\n  C -->|\"Trả kết quả\"| A\n```",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu được hệ điều hành cung cấp giao diện lập trình gồm các lời gọi hệ thống (System Call) để sử dụng dịch vụ",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 1
+          },
+          {
+            "id": "c2",
+            "key_concept": "Định nghĩa đúng lời gọi hệ thống là các lệnh đặc biệt mà CTƯD gọi khi yêu cầu HĐH thực hiện công việc",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 1
+          },
+          {
+            "id": "c3",
+            "key_concept": "Giải thích lời gọi hệ thống được thực hiện qua thư viện hàm gọi là thư viện hệ thống",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 1
+          }
+        ],
+        "point_tier": 1,
+        "question_code": "1.1",
+        "source_origin": "merged",
+        "chapter": "Chương 1: Tổng quan Hệ điều hành",
+        "key_takeaways": [
+          "HĐH cung cấp ==giao diện lập trình (API)== thông qua các ==lời gọi hệ thống (System Call)==.",
+          "**Lời gọi hệ thống** là lệnh đặc biệt do chương trình ứng dụng gọi để nhờ HĐH thực hiện dịch vụ đặc quyền.",
+          "Lập trình viên gọi gián tiếp qua **thư viện hệ thống** (VD: `read()`, `write()`, `fork()`)."
+        ],
+        "source_page": 1
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-1-diem.items.json:ed064df6fac6:essay:1",
+      "item_type": "essay",
+      "topic_tag": "Kỹ thuật xử lý theo mẻ (Batch)",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Trình bày kỹ thuật xử lý theo mẻ (lô) và ưu điểm của kỹ thuật này. Hệ thống xử lý theo mẻ có cần hệ điều hành không?",
+        "model_answer_markdown": "### 1. Kỹ thuật xử lý theo mẻ (Batch Processing)\n\n* **Gom nhóm theo mẻ:** Các chương trình được phân loại và gom thành ==từng mẻ (lô)== gồm những chương trình có **yêu cầu tài nguyên và môi trường giống nhau** (ví dụ cùng dùng trình biên dịch Fortran).\n* **Thực hiện lần lượt:** Toàn bộ các mẻ được nạp vào băng từ rồi tải vào máy tính để thực hiện tuần tự từng chương trình.\n* **Chương trình giám sát (Monitor):** Để tự động hóa, một chương trình nhỏ gọi là ==Monitor== được giữ thường xuyên trong bộ nhớ. Mỗi khi một chương trình trong mẻ kết thúc, Monitor **tự động nạp chương trình tiếp theo** và trao quyền chạy.\n\n### 2. Ưu điểm của xử lý theo mẻ\n\n* ==Giảm đáng kể thời gian chuyển đổi== giữa hai chương trình trong cùng một mẻ (loại bỏ thao tác cài đặt, lắp băng từ thủ công liên tục của người vận hành).\n* Nhờ giảm thời gian chết, **tăng hiệu suất sử dụng CPU**.\n\n### 3. Hệ thống xử lý theo mẻ có cần hệ điều hành không?\n\n> [!IMPORTANT] Lưu ý cách trả lời trọn ý từ cả đề thi và giáo trình:\n> * Nếu **nạp thủ công** từng mẻ: hệ thống xử lý theo mẻ **không nhất thiết cần HĐH** (người vận hành tự nạp tay).\n> * Tuy nhiên, để **tự động hóa xử lý theo mẻ**, hệ thống vẫn cần ==chương trình giám sát (Monitor)== — và **Monitor chính là dạng đơn giản nhất của hệ điều hành**, nằm thường trực trong bộ nhớ để điều phối việc chạy các chương trình trong mẻ.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày đúng cách gom chương trình có yêu cầu giống nhau thành mẻ, nạp băng từ và dùng chương trình giám sát (Monitor) tự động nạp",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 1
+          },
+          {
+            "id": "c2",
+            "key_concept": "Nêu đúng ưu điểm: giảm thời gian chuyển đổi giữa các chương trình trong mẻ, tăng hiệu suất sử dụng CPU",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 1
+          },
+          {
+            "id": "c3",
+            "key_concept": "Trả lời rõ vấn đề có cần HĐH không (không cần nếu nạp thủ công, nhưng tự động hóa dùng Monitor chính là dạng HĐH đơn giản nhất)",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 1
+          }
+        ],
+        "point_tier": 1,
+        "question_code": "1.2",
+        "source_origin": "merged",
+        "chapter": "Chương 1: Tổng quan Hệ điều hành",
+        "key_takeaways": [
+          "Chương trình có yêu cầu giống nhau được gom thành **mẻ (batch)**, nạp vào băng từ và chạy tuần tự.",
+          "**Chương trình giám sát (Monitor)** nằm thường trực trong bộ nhớ để tự động nạp chương trình kế tiếp — đây là ==dạng đơn giản nhất của HĐH==.",
+          "Ưu điểm: ==giảm thời gian chuyển đổi== giữa các chương trình, tăng hiệu suất CPU; hệ thống xử lý theo mẻ **có thể không cần HĐH** nếu nạp thủ công, nhưng để tự động hóa thì cần Monitor (dạng sơ khai của HĐH)."
+        ],
+        "source_page": 1
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-1-diem.items.json:ed064df6fac6:essay:2",
+      "item_type": "essay",
+      "topic_tag": "Hệ điều hành đa chương trình",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "prompt_markdown": "Đa chương trình là gì? Lý do sử dụng đa chương trình trong máy tính? Yêu cầu đối với phần cứng khi sử dụng đa chương trình?",
+        "model_answer_markdown": "### 1. Khái niệm đa chương trình (Multiprogramming)\n\n* Hệ thống ==chứa đồng thời nhiều chương trình trong bộ nhớ chính==.\n* Khi một chương trình đang chạy phải dừng lại để chờ thực hiện thao tác **vào/ra (I/O)**, hệ điều hành sẽ lập tức **chuyển CPU sang thực hiện một chương trình khác** đã sẵn sàng.\n\n### 2. Lý do sử dụng đa chương trình\n\n* Trong hệ đơn chương trình, tốc độ thiết bị I/O rất chậm so với CPU nên CPU thường xuyên phải dừng chờ.\n* Đa chương trình giúp ==giảm tối đa thời gian chạy không tải (nhàn rỗi) của CPU==, từ đó **nâng cao hiệu suất sử dụng CPU và toàn hệ thống**.\n\n### 3. Yêu cầu đối với phần cứng\n\nĐể đa chương trình hoạt động hiệu quả, phần cứng bắt buộc phải hỗ trợ:\n1. **Cơ chế vào/ra bằng ngắt (Interrupt-driven I/O):** Thông báo cho CPU khi thiết bị I/O hoàn tất công việc.\n2. **Cơ chế DMA (Direct Memory Access):** Cho phép thiết bị ngoại vi trao đổi dữ liệu trực tiếp với bộ nhớ mà ==CPU không phải trực tiếp điều khiển từng byte== (giải phóng CPU để chạy chương trình khác).",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Định nghĩa đúng đa chương trình: chứa đồng thời nhiều chương trình trong bộ nhớ và chuyển CPU khi một chương trình chờ I/O",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 1
+          },
+          {
+            "id": "c2",
+            "key_concept": "Nêu đúng lý do: giảm thời gian chạy không tải của CPU, tăng hiệu suất sử dụng CPU",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 1
+          },
+          {
+            "id": "c3",
+            "key_concept": "Chỉ rõ yêu cầu phần cứng: vào/ra bằng ngắt và cơ chế DMA",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 1
+          }
+        ],
+        "point_tier": 1,
+        "question_code": "1.3",
+        "source_origin": "merged",
+        "chapter": "Chương 1: Tổng quan Hệ điều hành",
+        "key_takeaways": [
+          "**Đa chương trình** là chứa đồng thời ==nhiều chương trình trong bộ nhớ==.",
+          "Lý do: Khi 1 chương trình dừng chờ ==vào/ra (I/O)==, HĐH chuyển CPU cho chương trình khác -> ==giảm thời gian chạy không tải của CPU==.",
+          "Yêu cầu phần cứng bắt buộc: **Vào/ra bằng ngắt (Interrupt)** và **cơ chế DMA (Direct Memory Access)**."
+        ],
+        "source_page": 1
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-1-diem.items.json:ed064df6fac6:essay:3",
+      "item_type": "essay",
+      "topic_tag": "Thành phần hệ thống máy tính",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 2,
+      "content_json": {
+        "prompt_markdown": "Trình bày về các thành phần của hệ thống máy tính và vai trò của hệ điều hành trong đó.",
+        "model_answer_markdown": "### 1. Các thành phần của hệ thống máy tính\n\n| Thành phần | Vai trò cốt lõi |\n| :--- | :--- |\n| **Phần cứng (Hardware)** | Cung cấp các ==tài nguyên tính toán vật lý== cần thiết: CPU, bộ nhớ chính (RAM), bộ nhớ ngoài (đĩa), thiết bị vào/ra. |\n| **Phần mềm (Software)** | Các chương trình cụ thể giải quyết bài toán của người dùng và hệ thống, gồm **phần mềm hệ thống** và **phần mềm ứng dụng**. |\n| **Hệ điều hành (OS)** | Lớp phần mềm nền tảng nằm giữa phần cứng và các chương trình ứng dụng. |\n\n### 2. Vai trò của Hệ điều hành\n\n* Đóng vai trò ==phần mềm trung gian== giữa phần cứng với người sử dụng và chương trình ứng dụng.\n* Giúp việc khai thác hệ thống máy tính trở nên **tiện lợi** (che giấu sự phức tạp của phần cứng) và **hiệu quả** (==quản lý tài nguyên== và ==quản lý việc thực hiện các chương trình== hợp lý).",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu đủ 3 thành phần: Phần cứng (cung cấp tài nguyên), Phần mềm (hệ thống và ứng dụng), Hệ điều hành",
+            "point_weight": 0.5,
+            "source_chunk_id": "curated",
+            "source_page": 2
+          },
+          {
+            "id": "c2",
+            "key_concept": "Nêu đúng vai trò trung gian của HĐH giúp sử dụng máy tính tiện lợi, hiệu quả thông qua quản lý tài nguyên và tiến trình",
+            "point_weight": 0.5,
+            "source_chunk_id": "curated",
+            "source_page": 2
+          }
+        ],
+        "point_tier": 1,
+        "question_code": "1.4",
+        "source_origin": "merged",
+        "chapter": "Chương 1: Tổng quan Hệ điều hành",
+        "key_takeaways": [
+          "Hệ thống máy tính gồm 3 thành phần chính: **Phần cứng**, **Phần mềm** (hệ thống + ứng dụng) và **Hệ điều hành** (hoặc thêm Người sử dụng).",
+          "**HĐH** đóng vai trò ==trung gian== giữa phần cứng và người dùng/CTƯD.",
+          "Mục tiêu: giúp dùng máy tính **tiện lợi** (giao diện thân thiện) và **hiệu quả** (quản lý tài nguyên tối ưu)."
+        ],
+        "source_page": 2
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-1-diem.items.json:ed064df6fac6:essay:4",
+      "item_type": "essay",
+      "topic_tag": "Hệ điều hành chia sẻ thời gian",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 2,
+      "content_json": {
+        "prompt_markdown": "Trình bày về hệ điều hành chia sẻ thời gian.",
+        "model_answer_markdown": "Hệ điều hành **chia sẻ thời gian (Time-sharing / Đa nhiệm)** là mô hình mở rộng và cải tiến của hệ điều hành đa chương trình:\n\n* **Cơ chế phân chia CPU:** CPU lần lượt thực hiện các công việc (tiến trình) khác nhau trong những khoảng thời gian rất ngắn gọi là ==lượng tử thời gian (time quantum / time slice)==.\n* **Tần suất chuyển đổi cao:** Nhờ tốc độ CPU lớn và chuyển đổi ngữ cảnh diễn ra với tần số cao, ==tất cả người dùng đều có cảm giác máy tính chỉ đang thực hiện chương trình của riêng mình==.\n* **Tính tương tác trực tiếp:** CPU được chia sẻ công bằng giữa nhiều người dùng hoặc nhiều tác vụ đang **tương tác trực tiếp** với hệ thống cùng lúc (thời gian đáp ứng nhanh).",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu được chia sẻ thời gian là đa chương trình cải tiến",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 2
+          },
+          {
+            "id": "c2",
+            "key_concept": "Giải thích CPU chạy lần lượt từng công việc theo lượng tử thời gian ngắn và chuyển đổi tần số cao",
+            "point_weight": 0.45,
+            "source_chunk_id": "curated",
+            "source_page": 2
+          },
+          {
+            "id": "c3",
+            "key_concept": "Nêu được kết quả: tạo cảm giác độc chiếm máy cho nhiều người dùng tương tác trực tiếp",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 2
+          }
+        ],
+        "point_tier": 1,
+        "question_code": "1.5",
+        "source_origin": "merged",
+        "chapter": "Chương 1: Tổng quan Hệ điều hành",
+        "key_takeaways": [
+          "Hệ điều hành **chia sẻ thời gian (đa nhiệm)** là bước phát triển cải tiến từ ==đa chương trình==.",
+          "CPU lần lượt chạy mỗi công việc trong ==lượng tử thời gian (time quantum)== rất ngắn.",
+          "Tần số chuyển đổi cao tạo cảm giác mỗi người dùng đều có ==máy tính riêng== và **tương tác trực tiếp**."
+        ],
+        "source_page": 2
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-1-diem.items.json:ed064df6fac6:essay:5",
+      "item_type": "essay",
+      "topic_tag": "Khái niệm tiến trình & Quản lý tiến trình",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 2,
+      "content_json": {
+        "prompt_markdown": "Trình bày khái niệm tiến trình và chỉ rõ điểm khác nhau giữa tiến trình với chương trình. Nêu tên ít nhất bốn thao tác liên quan tới quản lý tiến trình (chỉ cần nêu tên, không cần trình bày chi tiết).",
+        "model_answer_markdown": "### 1. Khái niệm tiến trình (Process)\n\n==Tiến trình là một chương trình đang trong quá trình thực hiện==.\n\n### 2. So sánh Chương trình và Tiến trình\n\n| Tiêu chí | Chương trình (Program) | Tiến trình (Process) |\n| :--- | :--- | :--- |\n| **Bản chất** | Là ==thực thể tĩnh== (tệp mã lệnh nằm trên đĩa). | Là ==thực thể động== (đang nạp và chạy, trạng thái thay đổi liên tục). |\n| **Tài nguyên** | **Không sở hữu** tài nguyên cụ thể khi chưa chạy. | **Được cấp phát tài nguyên** (không gian nhớ, thanh ghi, file mở, CPU) để thực hiện lệnh. |\n\n### 3. Các thao tác quản lý tiến trình (nêu ít nhất 4)\n\n1. **Tạo mới tiến trình** (Process creation)\n2. **Kết thúc tiến trình** (Process termination)\n3. **Chuyển đổi giữa các tiến trình** (Context switch)\n4. **Điều độ tiến trình** (Process scheduling)\n5. *(Bổ sung)* **Đồng bộ hóa tiến trình** (Process synchronization)",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu đúng khái niệm tiến trình là một chương trình đang trong quá trình thực hiện",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 2
+          },
+          {
+            "id": "c2",
+            "key_concept": "Phân biệt rõ Chương trình (thực thể tĩnh, không sở hữu tài nguyên) và Tiến trình (thực thể động, được cấp phát tài nguyên)",
+            "point_weight": 0.45,
+            "source_chunk_id": "curated",
+            "source_page": 2
+          },
+          {
+            "id": "c3",
+            "key_concept": "Liệt kê đúng ít nhất 4 thao tác quản lý tiến trình (tạo mới, kết thúc, chuyển đổi, điều độ, đồng bộ)",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 2
+          }
+        ],
+        "point_tier": 1,
+        "question_code": "1.6",
+        "source_origin": "merged",
+        "chapter": "Chương 4: Quản lý Tiến trình & Đồng bộ",
+        "key_takeaways": [
+          "**Tiến trình** là ==chương trình đang trong quá trình thực hiện==.",
+          "Khác biệt cốt lõi: **Chương trình** là ==thực thể tĩnh== (không sở hữu tài nguyên), **Tiến trình** là ==thực thể động== (được cấp tài nguyên, có trạng thái thay đổi).",
+          "4 thao tác quản lý tiến trình: **Tạo mới**, **Kết thúc**, **Chuyển đổi**, **Điều độ** (hoặc Đồng bộ)."
+        ],
+        "source_page": 2
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-1-diem.items.json:ed064df6fac6:essay:6",
+      "item_type": "essay",
+      "topic_tag": "Tạo mới và kết thúc tiến trình",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 2,
+      "content_json": {
+        "prompt_markdown": "Trình bày về thao tác tạo mới tiến trình. Tiến trình có thể bị kết thúc trong những trường hợp nào?",
+        "model_answer_markdown": "### 1. Các bước thao tác tạo mới tiến trình\n\nKhi có yêu cầu tạo mới một tiến trình, hệ điều hành thực hiện tuần tự 4 bước:\n\n1. **Định danh & đăng ký:** ==Gán số định danh (PID)== cho tiến trình mới và tạo một ô tương ứng trong bảng tiến trình.\n2. **Cấp phát bộ nhớ:** ==Cung cấp vùng nhớ== chứa mã lệnh/dữ liệu của tiến trình và vùng nhớ cho khối quản lý tiến trình (**PCB**).\n3. **Khởi tạo PCB:** Hệ điều hành gán các giá trị khởi đầu cho các thành phần trong PCB (trạng thái, bộ đếm chương trình, ưu tiên...).\n4. **Đưa vào hàng đợi quản lý:** ==Liên kết PCB== của tiến trình mới vào các danh sách quản lý của hệ thống (ví dụ danh sách tiến trình sẵn sàng).\n\n### 2. Các trường hợp tiến trình bị kết thúc\n\nBên cạnh việc hoàn thành bình thường, tiến trình có thể bị kết thúc trong các trường hợp:\n* **Bị tiến trình cha kết thúc** (hoặc khi tiến trình cha kết thúc kéo theo tiến trình con).\n* **Do gặp các lỗi** trong quá trình thực hiện (lỗi chia cho 0, truy cập bộ nhớ trái phép...).\n* **Yêu cầu nhiều bộ nhớ hơn** mức hệ thống có thể cung cấp.\n* **Thực hiện lâu hơn thời gian giới hạn** được phép.\n* **Do quản trị hệ thống hoặc hệ điều hành** chủ động kết thúc (kill).",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày đủ 4 bước tạo mới tiến trình: gán PID/bảng tiến trình, cấp vùng nhớ & PCB, khởi tạo PCB, liên kết PCB vào danh sách quản lý",
+            "point_weight": 0.5,
+            "source_chunk_id": "curated",
+            "source_page": 2
+          },
+          {
+            "id": "c2",
+            "key_concept": "Nêu được các trường hợp kết thúc: do tiến trình cha, lỗi thực thi, thiếu/vượt bộ nhớ, vượt quá thời gian giới hạn, do quản trị/HĐH kết thúc",
+            "point_weight": 0.5,
+            "source_chunk_id": "curated",
+            "source_page": 3
+          }
+        ],
+        "point_tier": 1,
+        "question_code": "1.7",
+        "source_origin": "merged",
+        "chapter": "Chương 4: Quản lý Tiến trình & Đồng bộ",
+        "key_takeaways": [
+          "Tạo mới tiến trình gồm 4 bước: ==Gán PID & tạo ô bảng tiến trình== -> ==Cấp vùng nhớ cho tiến trình & PCB== -> ==Khởi tạo PCB== -> ==Liên kết PCB vào danh sách quản lý==.",
+          "Kết thúc tiến trình ngoài hoàn thành bình thường còn xảy ra khi: **tiến trình cha kết thúc**, **gặp lỗi**, **vượt bộ nhớ**, **vượt thời gian giới hạn**, hoặc **quản trị/HĐH ép dừng**."
+        ],
+        "source_page": 2
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-1-diem.items.json:ed064df6fac6:essay:7",
+      "item_type": "essay",
+      "topic_tag": "Luồng mức người dùng & Luồng mức nhân",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 3,
+      "content_json": {
+        "prompt_markdown": "Thế nào là dòng (thread) mức người dùng và mức nhân. Nêu ưu nhược điểm của mỗi loại.",
+        "model_answer_markdown": "| Tiêu chí | Luồng mức người dùng (User-level Thread) | Luồng mức nhân (Kernel-level Thread) |\n| :--- | :--- | :--- |\n| **Khái niệm & Quản lý** | Do ==trình ứng dụng tự tạo ra và quản lý== (qua thư viện mức người dùng). HĐH vẫn coi cả tiến trình là **một đơn vị duy nhất** và phân phối CPU cho cả tiến trình. | Do ==hệ điều hành (HĐH) tạo ra và quản lý== trực tiếp. HĐH cung cấp **giao diện lập trình (lời gọi hệ thống)** để ứng dụng tạo, xóa và thay đổi tham số luồng. |\n| **Ưu điểm** | - **Tiết kiệm thời gian:** Chuyển đổi luồng ==không cần chuyển sang chế độ nhân==.<br>- **Linh hoạt:** Ứng dụng có thể tự điều độ theo đặc thù riêng.<br>- Dùng được ngay cả trên HĐH không hỗ trợ đa luồng. | - **Tính đáp ứng cao:** Khi 1 luồng bị phong tỏa (I/O), HĐH vẫn cấp CPU cho luồng khác trong cùng tiến trình.<br>- **Tận dụng đa CPU:** Có thể phân phối nhiều luồng của cùng tiến trình chạy song song trên nhiều CPU (Windows, Linux hỗ trợ). |\n| **Nhược điểm** | - **Dễ bị tắc nghẽn toàn bộ:** Nếu 1 luồng gọi lời gọi hệ thống bị phong tỏa, ==toàn bộ tiến trình sẽ dừng lại==.<br>- ==Không tận dụng được kiến trúc nhiều CPU==. | - **Tốc độ chậm hơn:** Việc tạo, xóa và chuyển đổi ngữ cảnh giữa các luồng phải thực hiện trong ==chế độ nhân== nên tốn chi phí thời gian. |",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Định nghĩa đúng luồng mức người dùng (ứng dụng quản lý, HĐH không biết) và luồng mức nhân (HĐH quản lý qua System Call)",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 3
+          },
+          {
+            "id": "c2",
+            "key_concept": "Nêu đủ ưu nhược điểm luồng mức người dùng (chuyển đổi nhanh, tự điều độ vs 1 luồng block dừng cả tiến trình, không tận dụng đa CPU)",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 3
+          },
+          {
+            "id": "c3",
+            "key_concept": "Nêu đủ ưu nhược điểm luồng mức nhân (tính đáp ứng cao, chạy đa CPU vs chuyển đổi chậm trong chế độ nhân)",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 3
+          }
+        ],
+        "point_tier": 1,
+        "question_code": "1.8",
+        "source_origin": "merged",
+        "chapter": "Chương 4: Quản lý Tiến trình & Đồng bộ",
+        "key_takeaways": [
+          "**Luồng mức người dùng (User-level):** do ==trình ứng dụng== tạo/quản lý -> chuyển đổi nhanh, tự điều độ, dùng được khi HĐH không hỗ trợ đa luồng; nhưng ==1 luồng block kéo cả tiến trình dừng== và ==không tận dụng được nhiều CPU==.",
+          "**Luồng mức nhân (Kernel-level):** do ==HĐH== tạo/quản lý qua lời gọi hệ thống -> ==tăng tính đáp ứng, chạy song song đa CPU==; nhưng ==tốc độ tạo/chuyển đổi chậm== do phải vào chế độ nhân."
+        ],
+        "source_page": 3
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-1-diem.items.json:ed064df6fac6:essay:8",
+      "item_type": "essay",
+      "topic_tag": "Điều độ quay vòng (Round Robin)",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 3,
+      "content_json": {
+        "prompt_markdown": "Trình bày về điều độ quay vòng. Cho ví dụ minh họa về tính thời gian chờ đợi trung bình khi điều độ theo kiểu này.",
+        "model_answer_markdown": "### 1. Nguyên lý điều độ quay vòng (Round Robin - RR)\n\n* **Bản chất:** Là biến thể cải tiến của FCFS dành cho hệ thống **chia sẻ thời gian**, thuộc nhóm điều độ ==có phân phối lại (preemptive)== bằng cơ chế ngắt đồng hồ.\n* **Lượng tử thời gian ($t$ hoặc $q$):** Hệ thống định nghĩa một lát cắt thời gian nhỏ (lượng tử). Các tiến trình sẵn sàng được xếp vào hàng đợi FIFO.\n* **Quy trình cấp CPU:**\n  1. Khi CPU rỗi, HĐH đặt bộ định thời bằng độ dài lượng tử $q$ và cấp CPU cho tiến trình ở **đầu hàng đợi**.\n  2. Nếu tiến trình kết thúc **trước khi hết $q$**: tự trả quyền điều khiển cho HĐH.\n  3. Nếu **hết lượng tử $q$** mà chưa xong: đồng hồ phát ==ngắt==, tiến trình đang chạy bị dừng lại và ==chuyển về cuối hàng đợi==; HĐH lấy tiến trình tiếp theo ở đầu hàng đợi để chạy.\n* **Nhận xét:** Cải thiện rõ rệt **thời gian đáp ứng** so với FCFS, nhưng thời gian chờ đợi trung bình vẫn tương đối cao nếu chọn $q$ chưa hợp lý.\n\n### 2. Ví dụ minh họa (lượng tử $q = 2$)\n\nGiả sử 3 tiến trình cùng xuất hiện tại thời điểm $t = 0$ theo thứ tự $P_1, P_2, P_3$ với chu kỳ CPU: $P_1 = 10$, $P_2 = 4$, $P_3 = 2$.\n\n```os-visual\n{\n  \"type\": \"gantt\",\n  \"title\": \"Biểu đồ Gantt - Điều độ Round Robin (q = 2)\",\n  \"subtitle\": \"P1=10, P2=4, P3=2 | Xuất hiện t=0\",\n  \"segments\": [\n    { \"label\": \"P1\", \"start\": 0, \"end\": 2 },\n    { \"label\": \"P2\", \"start\": 2, \"end\": 4 },\n    { \"label\": \"P3\", \"start\": 4, \"end\": 6 },\n    { \"label\": \"P1\", \"start\": 6, \"end\": 8 },\n    { \"label\": \"P2\", \"start\": 8, \"end\": 10 },\n    { \"label\": \"P1\", \"start\": 10, \"end\": 12 },\n    { \"label\": \"P1\", \"start\": 12, \"end\": 14 },\n    { \"label\": \"P1\", \"start\": 14, \"end\": 16 }\n  ],\n  \"summary\": [\n    { \"process\": \"P1\", \"arrival\": 0, \"burst\": 10, \"waiting\": 6, \"turnaround\": 16 },\n    { \"process\": \"P2\", \"arrival\": 0, \"burst\": 4, \"waiting\": 6, \"turnaround\": 10 },\n    { \"process\": \"P3\", \"arrival\": 0, \"burst\": 2, \"waiting\": 4, \"turnaround\": 6 }\n  ],\n  \"formula\": \"Thời gian chờ TB = (6 + 6 + 4) / 3 = 16 / 3 = 5,33\"\n}\n```\n\n* **Cách tính thời gian chờ:**\n  * $WT(P_1) = 16 - 10 = 6$ (hoặc $0 + (6-2) + (10-8) = 6$)\n  * $WT(P_2) = 10 - 4 = 6$ (chờ đoạn $0..2$ và $4..8$)\n  * $WT(P_3) = 4 - 0 = 4$\n  * **Trung bình:** $\\frac{6 + 6 + 4}{3} = 5{,}33$",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu đúng bản chất Round Robin là điều độ có phân phối lại dùng ngắt đồng hồ và lượng tử thời gian q",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 3
+          },
+          {
+            "id": "c2",
+            "key_concept": "Trình bày đúng 2 tình huống khi chạy hết/chưa hết lượng tử và đẩy tiến trình về cuối hàng đợi",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 4
+          },
+          {
+            "id": "c3",
+            "key_concept": "Vẽ đúng biểu đồ Gantt ví dụ minh họa và tính chính xác thời gian chờ đợi trung bình",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 4
+          }
+        ],
+        "point_tier": 1,
+        "question_code": "1.9",
+        "source_origin": "merged",
+        "chapter": "Chương 4: Quản lý Tiến trình & Đồng bộ",
+        "key_takeaways": [
+          "**Round Robin (RR)** là cải tiến của FCFS cho hệ ==chia sẻ thời gian==, thuộc loại ==có phân phối lại== nhờ ngắt đồng hồ.",
+          "Mỗi tiến trình được cấp CPU tối đa 1 ==lượng tử thời gian $q$==; hết $q$ chưa xong thì **về cuối hàng đợi**.",
+          "Ví dụ chuẩn tài liệu (`P1=10, P2=4, P3=2`, $q = 2$): thời gian chờ lần lượt `6, 6, 4`, trung bình ==5,33==."
+        ],
+        "source_page": 3
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-1-diem.items.json:ed064df6fac6:essay:9",
+      "item_type": "essay",
+      "topic_tag": "Khối quản lý tiến trình PCB",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 4,
+      "content_json": {
+        "prompt_markdown": "Các thông tin nào được lưu trữ trong khối quản lý tiến trình PCB?",
+        "model_answer_markdown": "**Khối quản lý tiến trình (PCB - Process Control Block)** là cấu trúc dữ liệu đại diện cho mỗi tiến trình trong HĐH, lưu giữ toàn bộ ==ngữ cảnh (context)== và trạng thái hoạt động của tiến trình đó.\n\n### 1. Các nhóm thông tin lưu trữ trong PCB\n\n1. **Số định danh tiến trình (PID):** Mã định danh duy nhất phân biệt tiến trình này với tiến trình khác.\n2. **Trạng thái tiến trình:** Mới khởi tạo, Sẵn sàng, Đang chạy, Chờ đợi hoặc Kết thúc.\n3. **Nội dung các thanh ghi CPU:**\n   * ==Thanh ghi con trỏ lệnh (PC / IP)==: lưu địa chỉ lệnh kế tiếp sẽ thực thi.\n   * ==Thanh ghi con trỏ ngăn xếp (SP)==.\n   * Các **thanh ghi điều kiện và trạng thái CPU** (PSW / Flags).\n   * Các **thanh ghi đa năng** (chứa giá trị biến trung gian).\n4. **Thông tin quản lý bộ nhớ:** Giá trị thanh ghi cơ sở/giới hạn, con trỏ tới bảng phân trang hoặc bảng phân đoạn.\n5. **Thông tin phục vụ điều độ:** Mức độ ưu tiên, con trỏ tới hàng đợi điều độ.\n6. **Thông tin thống kê quản lý:** Thời gian đã dùng CPU, thời gian giới hạn.\n7. **Danh sách các tài nguyên khác:** Các file đang mở, thiết bị vào/ra được cấp phát.\n\n### 2. Ngữ cảnh lưu trong PCB theo tình huống ngắt\n\n* **Tình huống đơn giản** (chuyển sang xử lý I/O rồi quay lại chính tiến trình cũ): Ngữ cảnh cần lưu gồm nội dung các thanh ghi bị hàm xử lý ngắt thay đổi và trạng thái CPU.\n* **Tình huống phức tạp** (sau ngắt chuyển sang chạy tiến trình khác): Cập nhật trạng thái và thống kê trong PCB tiến trình cũ, đưa vào hàng đợi tương ứng, sau đó nạp lại ngữ cảnh từ PCB của tiến trình mới được chọn.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu được PID, trạng thái tiến trình và các thanh ghi CPU (con trỏ lệnh, con trỏ ngăn xếp, trạng thái, đa năng)",
+            "point_weight": 0.45,
+            "source_chunk_id": "curated",
+            "source_page": 4
+          },
+          {
+            "id": "c2",
+            "key_concept": "Nêu được thông tin bộ nhớ, điều độ, thống kê quản lý và danh sách tài nguyên (file, thiết bị I/O)",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 4
+          },
+          {
+            "id": "c3",
+            "key_concept": "Giải thích được vai trò lưu/khôi phục ngữ cảnh (context) trong trường hợp ngắt đơn giản và chuyển tiến trình",
+            "point_weight": 0.2,
+            "source_chunk_id": "curated",
+            "source_page": 4
+          }
+        ],
+        "point_tier": 1,
+        "question_code": "1.10",
+        "source_origin": "merged",
+        "chapter": "Chương 4: Quản lý Tiến trình & Đồng bộ",
+        "key_takeaways": [
+          "**PCB (Process Control Block)** lưu toàn bộ ==ngữ cảnh (context)== và hồ sơ của tiến trình.",
+          "Các nhóm thông tin chính: **PID**, **Trạng thái**, **Các thanh ghi CPU** (PC, SP, trạng thái, đa năng), **Thông tin bộ nhớ**, **Thống kê & Điều độ**, **Danh sách tài nguyên (file, I/O)**.",
+          "Khi chuyển đổi ngữ cảnh (đơn giản I/O vs phức tạp đổi tiến trình), HĐH cập nhật và lưu/khôi phục trực tiếp từ PCB."
+        ],
+        "source_page": 4
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-1-diem.items.json:ed064df6fac6:essay:10",
+      "item_type": "essay",
+      "topic_tag": "Tiêu chí đánh giá thuật toán điều độ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 4,
+      "content_json": {
+        "prompt_markdown": "Trình bày về các tiêu chí đánh giá thuật toán điều độ tiến trình.",
+        "model_answer_markdown": "Để đánh giá chất lượng một thuật toán điều độ tiến trình, hệ điều hành sử dụng **7 tiêu chí** sau:\n\n| Tiêu chí | Định nghĩa | Mục tiêu tối ưu |\n| :--- | :--- | :--- |\n| **1. Lượng tiến trình xong (Throughput)** | Số lượng tiến trình hoàn thành trong 1 đơn vị thời gian. | ==Càng lớn càng tốt== |\n| **2. Hiệu suất sử dụng CPU** | Tỉ lệ thời gian CPU bận xử lý so với tổng thời gian (ít nghỉ nhất). | ==Càng cao càng tốt== |\n| **3. Thời gian vòng đời (Turnaround Time)** | Tổng thời gian từ lúc tạo/xuất hiện tiến trình đến khi kết thúc hoàn toàn. | ==Càng nhỏ càng tốt== |\n| **4. Thời gian chờ đợi (Waiting Time)** | Tổng thời gian tiến trình nằm ở trạng thái **sẵn sàng chờ cấp CPU** (chịu ảnh hưởng trực tiếp của thuật toán điều độ). | ==Càng nhỏ càng tốt== |\n| **5. Thời gian đáp ứng (Response Time)** | Thời gian từ khi có yêu cầu đến khi có phản hồi đầu tiên (quan trọng với hệ tương tác). | ==Càng nhỏ càng tốt== |\n| **6. Tính dự đoán được** | Vòng đời, thời gian chờ và đáp ứng phải ổn định, không dao động bất thường theo tải hệ thống. | **Ổn định** |\n| **7. Tính công bằng** | Các tiến trình có **cùng độ ưu tiên** phải được đối xử như nhau, tránh đói tài nguyên. | **Đảm bảo** |",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu đúng các tiêu chí hướng hiệu năng hệ thống: lượng tiến trình xong (throughput) và hiệu suất sử dụng CPU",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 4
+          },
+          {
+            "id": "c2",
+            "key_concept": "Nêu đúng các tiêu chí thời gian: vòng đời trung bình, thời gian chờ đợi và thời gian đáp ứng",
+            "point_weight": 0.45,
+            "source_chunk_id": "curated",
+            "source_page": 5
+          },
+          {
+            "id": "c3",
+            "key_concept": "Nêu đúng 2 tiêu chí chất lượng: tính dự đoán được và tính công bằng",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 5
+          }
+        ],
+        "point_tier": 1,
+        "question_code": "1.11a",
+        "source_origin": "merged",
+        "chapter": "Chương 4: Quản lý Tiến trình & Đồng bộ",
+        "key_takeaways": [
+          "Gồm **7 tiêu chí** chuẩn đánh giá điều độ CPU.",
+          "Nhóm **hướng hệ thống** (cần TỐI ĐA): ==Thông lượng== (lượng tiến trình xong), ==Hiệu suất CPU==.",
+          "Nhóm **hướng người dùng** (cần TỐI THIỂU): ==Thời gian vòng đời (Turnaround)==, ==Thời gian chờ đợi==, ==Thời gian đáp ứng==; cùng 2 tiêu chí ổn định: **Tính dự đoán được** và **Tính công bằng**."
+        ],
+        "source_page": 4
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-1-diem.items.json:ed064df6fac6:essay:11",
+      "item_type": "essay",
+      "topic_tag": "Khái niệm & 4 điều kiện bế tắc",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 5,
+      "content_json": {
+        "prompt_markdown": "Thế nào là bế tắc? Điều kiện xảy ra bế tắc là gì?",
+        "model_answer_markdown": "### 1. Khái niệm bế tắc (Deadlock)\n\n==Bế tắc là tình trạng một nhóm tiến trình== (có cạnh tranh tài nguyên hoặc hợp tác) ==phải dừng vô hạn== do mỗi tiến trình phải chờ đợi một sự kiện/tài nguyên chỉ có thể được giải phóng bởi một tiến trình khác **cũng đang trong trạng thái chờ đợi**.\n\n### 2. Bốn điều kiện xảy ra bế tắc\n\nTình trạng bế tắc chỉ xảy ra khi **cả 4 điều kiện sau ĐỒNG THỜI thỏa mãn**:\n\n1. **Loại trừ tương hỗ (Mutual Exclusion):** Tồn tại tài nguyên nguy hiểm mà tại một thời điểm ==chỉ duy nhất 1 tiến trình== được sử dụng; tiến trình khác yêu cầu phải dừng chờ.\n2. **Giữ và chờ (Hold and Wait):** Tiến trình đang **giữ ít nhất một tài nguyên** đồng thời **chờ đợi** được cấp thêm tài nguyên khác đang bị tiến trình khác giữ.\n3. **Không có phân phối lại (No Preemption):** Tài nguyên đã cấp cho tiến trình ==không thể bị cưỡng bức thu hồi==, chỉ được giải phóng khi tiến trình đang giữ tự nguyện trả lại.\n4. **Chờ đợi vòng tròn (Circular Wait):** Tồn tại một chu trình tiến trình $\\{P_1, P_2, \\dots, P_n\\}$ sao cho $P_1$ chờ tài nguyên của $P_2$, $P_2$ chờ $P_3$, ..., và $P_n$ chờ tài nguyên do $P_1$ đang giữ.\n\n> [!TIP] Mẹo nhớ nhanh 4 điều kiện Coffman\n> **\"Độc chiếm (1) + Ôm giữ đi xin (2) + Không cướp được (3) + Vòng tròn khép kín (4)\"**. Chỉ cần phá vỡ **1 trong 4** điều kiện này là ngăn ngừa được bế tắc.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Định nghĩa đúng bế tắc là trạng thái nhóm tiến trình dừng vô hạn vì chờ đợi tài nguyên/sự kiện lẫn nhau",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 5
+          },
+          {
+            "id": "c2",
+            "key_concept": "Nhấn mạnh cả 4 điều kiện phải đồng thời xảy ra và nêu đúng Loại trừ tương hỗ, Giữ và chờ",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 5
+          },
+          {
+            "id": "c3",
+            "key_concept": "Nêu đúng điều kiện Không có phân phối lại và Chờ đợi vòng tròn",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 5
+          }
+        ],
+        "point_tier": 1,
+        "question_code": "1.11b",
+        "source_origin": "pdf",
+        "chapter": "Chương 4: Quản lý Tiến trình & Đồng bộ",
+        "key_takeaways": [
+          "**Bế tắc (Deadlock)** là tình trạng nhóm tiến trình ==dừng vô hạn== vì chờ đợi sự kiện/tài nguyên do tiến trình khác cũng đang chờ nắm giữ.",
+          "4 điều kiện Coffman phải ==ĐỒNG THỜI thỏa mãn==: **Loại trừ tương hỗ**, **Giữ và chờ**, **Không phân phối lại**, **Chờ đợi vòng tròn**."
+        ],
+        "source_page": 5
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-1-diem.items.json:ed064df6fac6:essay:12",
+      "item_type": "essay",
+      "topic_tag": "Điều độ đến trước phục vụ trước (FCFS)",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 5,
+      "content_json": {
+        "prompt_markdown": "Trình bày về điều độ đến trước phục vụ trước FCFS. Cho ví dụ minh họa về tính thời gian chờ đợi trung bình khi điều độ theo kiểu này.",
+        "model_answer_markdown": "### 1. Nguyên lý điều độ FCFS (First-Come, First-Served)\n\n* Tiến trình yêu cầu CPU trước sẽ được cấp CPU trước (HĐH xếp tiến trình sẵn sàng vào **hàng đợi FIFO**, tiến trình mới xếp vào cuối hàng đợi).\n* Là thuật toán ==điều độ không phân phối lại (non-preemptive)==: tiến trình đã có CPU sẽ giữ CPU cho đến khi **kết thúc** hoặc tự chuyển sang chờ **vào/ra (I/O)**.\n* **Đặc điểm:**\n  * *Ưu điểm:* Rất đơn giản, dễ cài đặt, đảm bảo công bằng theo thứ tự đến.\n  * *Nhược điểm:* ==Thời gian chờ đợi trung bình thường lớn== (nếu tiến trình có chu kỳ CPU lớn đến trước sẽ làm các tiến trình ngắn phía sau phải chờ rất lâu), ảnh hưởng hiệu suất chung.\n\n### 2. Ví dụ minh họa\n\nCho 3 tiến trình đến tại $t = 0$ theo thứ tự $P_1, P_2, P_3$ với độ dài chu kỳ CPU: $P_1 = 24$, $P_2 = 3$, $P_3 = 3$.\n\n```os-visual\n{\n  \"type\": \"gantt\",\n  \"title\": \"Biểu đồ Gantt - Điều độ FCFS\",\n  \"subtitle\": \"P1=24, P2=3, P3=3 | Đến theo thứ tự P1 -> P2 -> P3\",\n  \"segments\": [\n    { \"label\": \"P1\", \"start\": 0, \"end\": 24 },\n    { \"label\": \"P2\", \"start\": 24, \"end\": 27 },\n    { \"label\": \"P3\", \"start\": 27, \"end\": 30 }\n  ],\n  \"summary\": [\n    { \"process\": \"P1\", \"arrival\": 0, \"burst\": 24, \"waiting\": 0, \"turnaround\": 24 },\n    { \"process\": \"P2\", \"arrival\": 0, \"burst\": 3, \"waiting\": 24, \"turnaround\": 27 },\n    { \"process\": \"P3\", \"arrival\": 0, \"burst\": 3, \"waiting\": 27, \"turnaround\": 30 }\n  ],\n  \"formula\": \"Thời gian chờ TB = (0 + 24 + 27) / 3 = 51 / 3 = 17\"\n}\n```\n\n* **Thời gian chờ của từng tiến trình:** $P_1 = 0$, $P_2 = 24$, $P_3 = 27$.\n* **Thời gian chờ trung bình:** $\\frac{0 + 24 + 27}{3} = 17$",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày đúng nguyên lý hàng đợi FIFO, không phân phối lại (chạy đến khi kết thúc hoặc I/O)",
+            "point_weight": 0.35,
+            "source_chunk_id": "curated",
+            "source_page": 5
+          },
+          {
+            "id": "c2",
+            "key_concept": "Nêu đúng ưu điểm (đơn giản, công bằng) và nhược điểm (thời gian chờ trung bình lớn)",
+            "point_weight": 0.25,
+            "source_chunk_id": "curated",
+            "source_page": 5
+          },
+          {
+            "id": "c3",
+            "key_concept": "Cho ví dụ minh họa, vẽ biểu đồ Gantt và tính đúng thời gian chờ đợi trung bình",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 5
+          }
+        ],
+        "point_tier": 1,
+        "question_code": "1.12",
+        "source_origin": "merged",
+        "chapter": "Chương 4: Quản lý Tiến trình & Đồng bộ",
+        "key_takeaways": [
+          "**FCFS** cấp CPU theo ==thứ tự xuất hiện== trong hàng đợi **FIFO**, thuộc loại ==không phân phối lại==.",
+          "Ưu: đơn giản, công bằng; Nhược: ==thời gian chờ trung bình lớn== nếu tiến trình dài đứng đầu (hiệu ứng hộ tống).",
+          "Ví dụ chuẩn tài liệu (`P1=24, P2=3, P3=3`): thời gian chờ lần lượt `0, 24, 27`, trung bình ==17==."
+        ],
+        "source_page": 5
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-1-diem.items.json:ed064df6fac6:essay:13",
+      "item_type": "essay",
+      "topic_tag": "Địa chỉ logic & Địa chỉ vật lý",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 6,
+      "content_json": {
+        "prompt_markdown": "Thế nào là địa chỉ logic và địa chỉ vật lý?",
+        "model_answer_markdown": "| Tiêu chí | Địa chỉ logic (Logical Address) | Địa chỉ vật lý (Physical Address) |\n| :--- | :--- | :--- |\n| **Bản chất** | Địa chỉ ==gán cho lệnh và dữ liệu không phụ thuộc vị trí cụ thể== của tiến trình trong bộ nhớ; là **địa chỉ tương đối**. | Địa chỉ ==chính xác (tuyệt đối) trong bộ nhớ vật lý (RAM)== của máy tính. |\n| **Bên sử dụng** | Do **CPU / tiến trình sinh ra**; ==chương trình ứng dụng chỉ nhìn thấy và dùng địa chỉ logic==. | Các **mạch nhớ (RAM)** trực tiếp sử dụng để truy nhập tới lệnh và dữ liệu. |\n\n* **Cơ chế chuyển đổi:** Địa chỉ logic được ánh xạ thành địa chỉ vật lý tại thời điểm chạy nhờ khối phần cứng ==MMU (Memory Management Unit / Memory Mapping Unit)==.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu đúng khái niệm địa chỉ logic (tương đối, không phụ thuộc vị trí trong bộ nhớ, do CPU sinh ra, CTƯD sử dụng)",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 6
+          },
+          {
+            "id": "c2",
+            "key_concept": "Nêu đúng khái niệm địa chỉ vật lý (địa chỉ chính xác trong bộ nhớ, mạch nhớ sử dụng)",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 6
+          },
+          {
+            "id": "c3",
+            "key_concept": "Chỉ rõ khối ánh xạ địa chỉ MMU thực hiện chuyển đổi từ logic sang vật lý",
+            "point_weight": 0.2,
+            "source_chunk_id": "curated",
+            "source_page": 6
+          }
+        ],
+        "point_tier": 1,
+        "question_code": "1.13",
+        "source_origin": "merged",
+        "chapter": "Chương 3: Quản lý Bộ nhớ & Bộ nhớ ảo",
+        "key_takeaways": [
+          "**Địa chỉ logic:** do ==CPU/tiến trình sinh ra==, là địa chỉ tương đối độc lập với vị trí thực trong RAM; CTƯD chỉ làm việc với địa chỉ này.",
+          "**Địa chỉ vật lý:** là ==địa chỉ thực tế== trên mạch nhớ RAM để truy nhập lệnh/dữ liệu.",
+          "Chuyển đổi từ địa chỉ logic sang vật lý do khối phần cứng ==MMU (Memory Management Unit)== đảm nhiệm."
+        ],
+        "source_page": 6
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-1-diem.items.json:ed064df6fac6:essay:14",
+      "item_type": "essay",
+      "topic_tag": "Phân chương cố định bộ nhớ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 6,
+      "content_json": {
+        "prompt_markdown": "Trình bày kỹ thuật phân chương cố định bộ nhớ.",
+        "model_answer_markdown": "### 1. Nguyên tắc phân chương cố định (Fixed Partitioning)\n\n* Bộ nhớ vật lý được chia sẵn thành $n$ phần, mỗi phần gọi là **một chương (partition)** nằm ở ==vị trí cố định==.\n* Mỗi chương hoạt động như một vùng nhớ độc lập và **chỉ chứa đúng 1 tiến trình** tại một thời điểm.\n* Khi tiến trình kết thúc, HĐH giải phóng chương đó để cấp cho tiến trình mới.\n\n```os-visual\n{\n  \"type\": \"memory_layout\",\n  \"title\": \"Minh họa Phân chương cố định (kích thước khác nhau)\",\n  \"layout\": \"partitions\",\n  \"totalSizeLabel\": \"RAM 64 MB\",\n  \"blocks\": [\n    { \"label\": \"HĐH\", \"size\": 8, \"sizeLabel\": \"8 MB\", \"kind\": \"os\" },\n    { \"label\": \"P1 (6MB)\", \"size\": 6, \"sizeLabel\": \"6 MB\", \"kind\": \"process\" },\n    { \"label\": \"Thừa\", \"size\": 2, \"sizeLabel\": \"2 MB\", \"kind\": \"internal_frag\" },\n    { \"label\": \"Chương 16MB\", \"size\": 16, \"sizeLabel\": \"Trống 16 MB\", \"kind\": \"free\" },\n    { \"label\": \"P2 (24MB)\", \"size\": 24, \"sizeLabel\": \"24 MB\", \"kind\": \"process\" },\n    { \"label\": \"Thừa\", \"size\": 8, \"sizeLabel\": \"8 MB\", \"kind\": \"internal_frag\" }\n  ],\n  \"note\": \"Tiến trình P1 (6MB) nạp vào chương 8MB tạo phân mảnh trong 2MB; P2 (24MB) nạp vào chương 32MB tạo phân mảnh trong 8MB.\"\n}\n```\n\n### 2. Hai cách chia kích thước chương\n\n* **Các chương kích thước bằng nhau:**\n  * *Ưu điểm:* Rất đơn giản.\n  * *Nhược điểm:* Chương trình lớn hơn kích thước chương không nạp được; chương trình nhỏ gây ==phân mảnh trong== lớn.\n* **Các chương kích thước khác nhau** (chọn chương nhỏ nhất phù hợp với tiến trình):\n  * *Mỗi chương 1 hàng đợi riêng:* Giảm phân mảnh trong nhưng **không tối ưu** (hàng đợi chương lớn có thể rỗng trong khi hàng đợi chương nhỏ ùn ứ).\n  * *Một hàng đợi chung cho tất cả chương:* Khi có chương trống, lấy tiến trình gần đầu hàng đợi nhất phù hợp với chương -> **tiết kiệm bộ nhớ và tối ưu hệ thống**.\n\n### 3. Đánh giá ưu nhược điểm\n\n* **Ưu điểm:** Đơn giản, ít xử lý, thời gian tìm kiếm nhanh.\n* **Nhược điểm:** Gây ==phân mảnh trong==; mức độ đa chương trình không vượt quá số chương $n$; chương trình lớn hơn chương lớn nhất không thể chạy dù tổng bộ nhớ tự do còn dư.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu đúng nguyên tắc chia bộ nhớ thành n chương cố định, mỗi chương chứa đúng 1 tiến trình",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 6
+          },
+          {
+            "id": "c2",
+            "key_concept": "Phân tích 2 trường hợp: chương bằng nhau và chương khác nhau (hàng đợi riêng vs 1 hàng đợi chung)",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 6
+          },
+          {
+            "id": "c3",
+            "key_concept": "Nêu đủ ưu điểm (đơn giản, nhanh) và nhược điểm (phân mảnh trong, giới hạn số chương, giới hạn kích thước tiến trình)",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 7
+          }
+        ],
+        "point_tier": 1,
+        "question_code": "1.14",
+        "source_origin": "merged",
+        "chapter": "Chương 3: Quản lý Bộ nhớ & Bộ nhớ ảo",
+        "key_takeaways": [
+          "Chia bộ nhớ thành $n$ **chương (partition)** ở ==vị trí và kích thước cố định== (bằng nhau hoặc khác nhau), mỗi chương chứa tối đa ==1 tiến trình==.",
+          "Chương **khác nhau** có 2 cách chọn: **nhiều hàng đợi riêng** hoặc **1 hàng đợi chung** (1 hàng đợi chung tối ưu hơn).",
+          "Ưu: đơn giản, nhanh; Nhược: gây ==phân mảnh trong==, giới hạn số tiến trình $\\le n$, không nạp được chương trình lớn hơn chương lớn nhất."
+        ],
+        "source_page": 6
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-1-diem.items.json:ed064df6fac6:essay:15",
+      "item_type": "essay",
+      "topic_tag": "Ánh xạ địa chỉ khi phân chương bộ nhớ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 7,
+      "content_json": {
+        "prompt_markdown": "Trình bày cơ chế ánh xạ địa chỉ khi sử dụng kỹ thuật phân chương bộ nhớ.",
+        "model_answer_markdown": "Do vị trí chương được cấp cho tiến trình không biết trước khi biên dịch và có thể bị di chuyển khi chạy, **phần cứng (MMU)** thực hiện ánh xạ địa chỉ logic thành địa chỉ vật lý bằng ==2 thanh ghi chuyên dụng==:\n\n* **Thanh ghi cơ sở (Base Register):** Lưu địa chỉ vật lý bắt đầu của tiến trình.\n* **Thanh ghi giới hạn (Limit Register):** Lưu độ dài (kích thước) của chương chứa tiến trình.\n\n```os-visual\n{\n  \"type\": \"address_translation\",\n  \"title\": \"Cơ chế ánh xạ địa chỉ trong Phân chương (Base + Limit)\",\n  \"mode\": \"Dynamic Relocation\",\n  \"logicalFields\": [\n    { \"name\": \"Địa chỉ logic (L)\", \"detail\": \"0 .. Size-1\" }\n  ],\n  \"steps\": [\n    { \"title\": \"So sánh với Thanh ghi giới hạn (Limit)\", \"subtitle\": \"Kiểm tra L < Limit để bảo vệ vùng nhớ\", \"highlight\": true },\n    { \"title\": \"Cộng với Thanh ghi cơ sở (Base)\", \"subtitle\": \"Nếu hợp lệ: Physical = Base + L\" }\n  ],\n  \"physicalFields\": [\n    { \"name\": \"Địa chỉ vật lý\", \"detail\": \"Base + L\" }\n  ],\n  \"trapCondition\": \"Nếu L >= Limit (hoặc L < 0) -> Sinh ngắt lỗi truy cập bộ nhớ trái phép!\"\n}\n```\n\n### Quy trình chuyển đổi\n\n1. Địa chỉ logic được đem **so sánh với nội dung thanh ghi giới hạn**:\n   * Nếu **lớn hơn hoặc bằng** giá trị giới hạn: báo ==lỗi truy cập ngoài vùng nhớ==.\n   * Nếu **nhỏ hơn** giá trị giới hạn: chuyển sang bộ cộng với giá trị trong ==thanh ghi cơ sở== để tạo thành **địa chỉ vật lý**.\n2. Nếu tiến trình bị di chuyển sang vị trí mới trong bộ nhớ, HĐH chỉ cần **cập nhật lại thanh ghi cơ sở** chứa địa chỉ đầu mới.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu đúng 2 thanh ghi: thanh ghi cơ sở (địa chỉ bắt đầu) và thanh ghi giới hạn (độ dài chương)",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 7
+          },
+          {
+            "id": "c2",
+            "key_concept": "Mô tả đúng phép so sánh giới hạn (chống truy cập trái phép) và phép cộng với thanh ghi cơ sở ra địa chỉ vật lý",
+            "point_weight": 0.45,
+            "source_chunk_id": "curated",
+            "source_page": 7
+          },
+          {
+            "id": "c3",
+            "key_concept": "Nêu được khi di chuyển chương thì cập nhật lại thanh ghi cơ sở",
+            "point_weight": 0.15,
+            "source_chunk_id": "curated",
+            "source_page": 7
+          }
+        ],
+        "point_tier": 1,
+        "question_code": "1.15",
+        "source_origin": "merged",
+        "chapter": "Chương 3: Quản lý Bộ nhớ & Bộ nhớ ảo",
+        "key_takeaways": [
+          "Dùng 2 thanh ghi phần cứng: **Thanh ghi cơ sở (Base)** lưu địa chỉ bắt đầu, **Thanh ghi giới hạn (Limit)** lưu độ dài chương.",
+          "Kiểm tra: nếu `logic < Limit` -> hợp lệ, `vật lý = Base + logic`; nếu `logic >= Limit` -> ==lỗi truy cập bộ nhớ (Trap)==.",
+          "Khi di chuyển chương sang vị trí khác, chỉ cần cập nhật ==Thanh ghi cơ sở== bằng địa chỉ bắt đầu mới."
+        ],
+        "source_page": 7
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-1-diem.items.json:ed064df6fac6:essay:16",
+      "item_type": "essay",
+      "topic_tag": "Khái niệm phân đoạn bộ nhớ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 7,
+      "content_json": {
+        "prompt_markdown": "Trình bày về khái niệm phân đoạn bộ nhớ và ưu nhược điểm của phương pháp này.",
+        "model_answer_markdown": "### 1. Khái niệm phân đoạn bộ nhớ (Segmentation)\n\n* **Phân đoạn bộ nhớ** là kỹ thuật chia chương trình thành nhiều đoạn theo ==cấu trúc logic== và ý nghĩa tự nhiên của chương trình:\n  * **Đoạn chương trình (Code):** chứa mã lệnh, các hàm và thủ tục.\n  * **Đoạn dữ liệu (Data):** chứa biến toàn cục, mảng dữ liệu.\n  * **Đoạn ngăn xếp (Stack):** chứa ngăn xếp phục vụ gọi hàm của tiến trình.\n* Mỗi đoạn được cấp một vùng nhớ riêng với ==kích thước không bằng nhau==, tương ứng một không gian địa chỉ riêng phân biệt bởi **tên/STT đoạn** và **độ dài**.\n* Các đoạn thuộc cùng một tiến trình có thể nằm **rải rác** ở các vị trí khác nhau trong bộ nhớ.\n\n### 2. Ưu điểm và nhược điểm\n\n* **Ưu điểm:**\n  * ==Tránh hiện tượng phân mảnh trong==, dễ sắp xếp theo cấu trúc logic.\n  * **Dễ chia sẻ** từng đoạn (ví dụ đoạn mã hoặc đoạn dữ liệu dùng chung) giữa các tiến trình.\n  * Kích thước mỗi đoạn có thể **thay đổi độc lập** mà không ảnh hưởng tới đoạn khác.\n* **Nhược điểm:**\n  * ==Gây hiện tượng phân mảnh ngoài== (do các đoạn có kích thước thay đổi tùy ý nên khi cấp phát/thu hồi dễ để lại các khe trống nhỏ rời rạc).",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Trình bày đúng khái niệm chia chương trình theo cấu trúc logic thành các đoạn (chương trình, dữ liệu, ngăn xếp) có kích thước khác nhau và nằm rải rác",
+            "point_weight": 0.5,
+            "source_chunk_id": "curated",
+            "source_page": 8
+          },
+          {
+            "id": "c2",
+            "key_concept": "Nêu đúng ưu điểm: tránh phân mảnh trong, dễ chia sẻ đoạn, dễ thay đổi kích thước độc lập",
+            "point_weight": 0.3,
+            "source_chunk_id": "curated",
+            "source_page": 8
+          },
+          {
+            "id": "c3",
+            "key_concept": "Nêu đúng nhược điểm: gây phân mảnh ngoài",
+            "point_weight": 0.2,
+            "source_chunk_id": "curated",
+            "source_page": 8
+          }
+        ],
+        "point_tier": 1,
+        "question_code": "1.16",
+        "source_origin": "merged",
+        "chapter": "Chương 3: Quản lý Bộ nhớ & Bộ nhớ ảo",
+        "key_takeaways": [
+          "**Phân đoạn (Segmentation)** chia chương trình theo ==cấu trúc logic== (đoạn mã lệnh, đoạn dữ liệu, đoạn ngăn xếp).",
+          "Mỗi đoạn có **kích thước khác nhau**, địa chỉ riêng `(s, o)` và có thể nằm rải rác trong RAM.",
+          "Ưu: ==tránh phân mảnh trong==, dễ chia sẻ & thay đổi kích thước từng đoạn; Nhược: ==gây phân mảnh ngoài==."
+        ],
+        "source_page": 7
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-1-diem.items.json:ed064df6fac6:essay:17",
+      "item_type": "essay",
+      "topic_tag": "Ánh xạ địa chỉ phân đoạn bộ nhớ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 8,
+      "content_json": {
+        "prompt_markdown": "Trình bày về cơ chế ánh xạ địa chỉ khi sử dụng kỹ thuật phân đoạn bộ nhớ.",
+        "model_answer_markdown": "### 1. Cấu trúc hỗ trợ ánh xạ\n\n* **Địa chỉ logic:** gồm 2 thành phần ==$<s, o>$==:\n  * $s$: **số thứ tự đoạn** (segment number).\n  * $o$: **độ dịch (offset)** tính từ đầu đoạn.\n* **Bảng đoạn (Segment Table):** Mỗi tiến trình có một bảng đoạn riêng; mỗi khoản mục tương ứng với 1 đoạn chứa:\n  * **Địa chỉ cơ sở (Base):** Vị trí vật lý bắt đầu của đoạn trong bộ nhớ.\n  * **Địa chỉ giới hạn (Limit):** Độ dài của đoạn, dùng để chống truy cập vượt ra ngoài đoạn.\n\n```os-visual\n{\n  \"type\": \"address_translation\",\n  \"title\": \"Ánh xạ địa chỉ Phân đoạn (Segmentation)\",\n  \"mode\": \"Segment Table Lookup\",\n  \"logicalFields\": [\n    { \"name\": \"s\", \"detail\": \"Số thứ tự đoạn\" },\n    { \"name\": \"o\", \"detail\": \"Độ dịch trong đoạn\" }\n  ],\n  \"steps\": [\n    { \"title\": \"Tra ô thứ s trong Bảng đoạn\", \"subtitle\": \"Lấy cặp giá trị (Limit, Base)\" },\n    { \"title\": \"Kiểm tra hợp lệ: o < Limit\", \"subtitle\": \"Chống truy cập vượt ranh giới đoạn\", \"highlight\": true },\n    { \"title\": \"Cộng độ dịch: Base + o\", \"subtitle\": \"Ra địa chỉ vật lý trên RAM\" }\n  ],\n  \"physicalFields\": [\n    { \"name\": \"Base + o\", \"detail\": \"Địa chỉ vật lý\" }\n  ],\n  \"trapCondition\": \"Nếu o >= Limit -> Ngắt lỗi truy cập trái phép (Segmentation Fault).\"\n}\n```\n\n### 2. Các bước ánh xạ\n\n1. Dùng chỉ số $s$ tìm tới **ô thứ $s$ trong bảng đoạn** để đọc cặp `(Limit, Base)`.\n2. So sánh độ dịch $o$ với `Limit`: nếu $o \\ge \\text{Limit}$ thì địa chỉ vượt phạm vi đoạn $\\rightarrow$ ==báo lỗi truy cập==.\n3. Nếu $o < \\text{Limit}$ (hợp lệ): ==Địa chỉ vật lý = Base + $o$==.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu đúng cấu trúc bảng đoạn (cơ sở, giới hạn) và cấu trúc địa chỉ logic <s, o>",
+            "point_weight": 0.4,
+            "source_chunk_id": "curated",
+            "source_page": 8
+          },
+          {
+            "id": "c2",
+            "key_concept": "Trình bày đúng bước tra ô s, kiểm tra điều kiện o < giới hạn (lỗi nếu o >= giới hạn) và cộng o với cơ sở",
+            "point_weight": 0.6,
+            "source_chunk_id": "curated",
+            "source_page": 8
+          }
+        ],
+        "point_tier": 1,
+        "question_code": "1.17",
+        "source_origin": "merged",
+        "chapter": "Chương 3: Quản lý Bộ nhớ & Bộ nhớ ảo",
+        "key_takeaways": [
+          "Mỗi tiến trình có một **Bảng đoạn (Segment Table)**; mỗi ô chứa ==địa chỉ cơ sở (Base)== và ==độ dài giới hạn (Limit)==.",
+          "Địa chỉ logic là cặp ==`(s, o)`== với `s` = số thứ tự đoạn, `o` = độ dịch trong đoạn.",
+          "Nếu `o < Limit` -> `địa chỉ vật lý = Base + o`; nếu `o >= Limit` -> ==lỗi truy cập trái phép==."
+        ],
+        "source_page": 8
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-1-diem.items.json:ed064df6fac6:essay:18",
+      "item_type": "essay",
+      "topic_tag": "Khái niệm file & Quy định đặt tên file",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 9,
+      "content_json": {
+        "prompt_markdown": "Việc định nghĩa và sử dụng khái niệm file đem lại những ưu điểm gì? Khi đặt tên cho file cần quan tâm tới những quy định gì?",
+        "model_answer_markdown": "### 1. Ưu điểm của việc định nghĩa và sử dụng khái niệm file\n\n**File** là tập hợp các thông tin liên quan đến nhau được đặt tên và lưu trữ trên bộ nhớ ngoài.\n\n* **Trừu tượng hóa phần cứng:** Người dùng thao tác với dữ liệu đơn giản bằng tên gọi mà ==không cần quan tâm file được lưu ở vị trí vật lý nào trên đĩa== (sector/track nào).\n* **Tổ chức thông tin:** Cho phép phân loại, đặt tên, xác định ý nghĩa và quản lý dữ liệu có cấu trúc.\n* **Linh hoạt:** Lưu trữ được nhiều kiểu thông tin (văn bản, chương trình, hình ảnh, nhị phân...).\n* **Dễ sử dụng:** HĐH cung cấp sẵn tập thao tác chuẩn (tạo, xóa, đọc, ghi, sao chép).\n\n### 2. Quy định cần quan tâm khi đặt tên file\n\n| Quy định | Chi tiết và ví dụ theo hệ điều hành |\n| :--- | :--- |\n| **Độ dài tối đa** | MS-DOS giới hạn chuẩn `8.3` (8 ký tự tên + 3 ký tự mở rộng); Windows NTFS và Linux hỗ trợ tới ==255 ký tự==. |\n| **Ký tự hợp lệ / bị cấm** | Một số ký tự điều khiển hoặc dấu cách bị hạn chế; Windows cấm `/ \\ * ? | < > : \"`; Linux cấm `/` và ký tự null. |\n| **Phân biệt chữ hoa / thường** | Linux **phân biệt** (`File.txt` khác `file.txt`); Windows **không phân biệt** khi truy cập. |\n| **Phần mở rộng (Extension)** | Xác định loại file và ứng dụng xử lý tương ứng (ví dụ `.txt`, `.exe`, `.pdf`). |",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu đúng các ưu điểm của khái niệm file (trừu tượng hóa lưu trữ vật lý trên đĩa, tổ chức/đặt tên thông tin, linh hoạt, dễ sử dụng)",
+            "point_weight": 0.5,
+            "source_chunk_id": "curated",
+            "source_page": 9
+          },
+          {
+            "id": "c2",
+            "key_concept": "Nêu đủ 4 quy định đặt tên file: độ dài tối đa, ký tự hợp lệ/bị cấm, phân biệt chữ hoa/thường, phần mở rộng",
+            "point_weight": 0.5,
+            "source_chunk_id": "curated",
+            "source_page": 9
+          }
+        ],
+        "point_tier": 1,
+        "question_code": "1.18",
+        "source_origin": "merged",
+        "chapter": "Chương 2: Hệ thống Quản lý File & Thư mục",
+        "key_takeaways": [
+          "Ưu điểm của khái niệm file: ==Trừu tượng hóa lưu trữ vật lý== (không cần biết vị trí trên đĩa), ==Tổ chức thông tin==, **Linh hoạt**, **Dễ sử dụng**.",
+          "4 quy định đặt tên file cần quan tâm: **Độ dài tối đa**, **Ký tự cấm/hợp lệ**, **Phân biệt hoa/thường**, và **Phần mở rộng (extension)**."
+        ],
+        "source_page": 9
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-1-diem.items.json:ed064df6fac6:essay:19",
+      "item_type": "essay",
+      "topic_tag": "Khái niệm thư mục & Khoản mục",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 9,
+      "content_json": {
+        "prompt_markdown": "Trình bày khái niệm thư mục? Thông tin trong các khoản mục có nhất thiết phải lưu trữ gần nhau không?",
+        "model_answer_markdown": "### 1. Khái niệm thư mục (Directory / Folder)\n\n* Không gian trên đĩa được chia thành các phần gọi là đĩa logic. Để quản lý file, các thuộc tính và thông tin định vị file được lưu tập trung trong **thư mục**.\n* **Thư mục** là ==tập hợp các khoản mục (directory entries)==, mỗi khoản mục đại diện cho một file (chứa tên file, kích thước, kiểu file, thời gian tạo... và vị trí hoặc con trỏ tới nơi lưu dữ liệu/I-node).\n\n### 2. Thông tin trong các khoản mục có nhất thiết phải lưu trữ gần nhau không?\n\n* **Câu trả lời:** ==Không nhất thiết==.\n* **Giải thích:** Hệ thống file không bắt buộc các thông tin thuộc tính hay các khối dữ liệu mà khoản mục trỏ tới phải nằm liên tiếp/gần nhau trên đĩa. Hệ điều hành sẽ dùng các **con trỏ / cấu trúc liên kết** để nối chúng lại thành một thể thống nhất, nhờ đó ==tận dụng tối đa không gian trống phân tán trên đĩa== và tránh lãng phí.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Nêu đúng khái niệm thư mục là tập hợp các khoản mục, mỗi khoản mục chứa thông tin thuộc tính/con trỏ của một file",
+            "point_weight": 0.5,
+            "source_chunk_id": "curated",
+            "source_page": 9
+          },
+          {
+            "id": "c2",
+            "key_concept": "Khẳng định không nhất thiết phải lưu gần nhau và giải thích HĐH liên kết chúng để tận dụng không gian trống trên đĩa",
+            "point_weight": 0.5,
+            "source_chunk_id": "curated",
+            "source_page": 9
+          }
+        ],
+        "point_tier": 1,
+        "question_code": "1.19",
+        "source_origin": "merged",
+        "chapter": "Chương 2: Hệ thống Quản lý File & Thư mục",
+        "key_takeaways": [
+          "**Thư mục** là cấu trúc quản lý file trên đĩa logic, gồm tập hợp các ==khoản mục (entry)== (mỗi khoản mục đại diện cho 1 file).",
+          "Thông tin trong các khoản mục **KHÔNG nhất thiết phải lưu trữ gần nhau**.",
+          "HĐH chịu trách nhiệm liên kết các phần rời rạc lại, giúp ==tận dụng hiệu quả không gian trống== trên đĩa."
+        ],
+        "source_page": 9
+      }
+    },
+    {
+      "external_key": "he-dieu-hanh:hdh-1-diem.items.json:ed064df6fac6:essay:20",
+      "item_type": "essay",
+      "topic_tag": "Hỗ trợ kiểu cấu trúc file trong HĐH",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 9,
+      "content_json": {
+        "prompt_markdown": "Hệ điều hành có cần biết và hỗ trợ các kiểu cấu trúc file hay không? Vì sao?",
+        "model_answer_markdown": "### 1. Kết luận\n\n==Đa số các hệ điều hành không cần biết và không hỗ trợ quản lý các kiểu cấu trúc bên trong của file== (như UNIX, Linux, DOS, Windows).\n\n* Với HĐH, mỗi file chỉ đơn giản là một ==tập hợp các byte (unstructured sequence of bytes)==.\n* Việc định nghĩa và đọc/ghi theo cấu trúc riêng (bản ghi, ảnh nén, bảng dữ liệu...) do **chương trình ứng dụng và người dùng tự quản lý**.\n\n### 2. Lý do (Vì sao không hỗ trợ?)\n\nNếu hệ điều hành cố gắng nhận biết và hỗ trợ mọi kiểu cấu trúc file thì sẽ nảy sinh 2 nhược điểm lớn:\n1. **Kích thước hệ điều hành tăng nhanh (phình to):** Phải nhúng rất nhiều mã xử lý cho hàng trăm định dạng file vào nhân/hệ thống.\n2. **Hạn chế tính mềm dẻo:** Các chương trình ứng dụng mới muốn tạo ra định dạng dữ liệu đặc thù sẽ bị giới hạn bởi những kiểu cấu trúc mà HĐH đã định nghĩa sẵn.",
+        "rubric_checklist": [
+          {
+            "id": "c1",
+            "key_concept": "Khẳng định đa số HĐH không hỗ trợ quản lý cấu trúc file mà coi file là tập hợp các byte không cấu trúc",
+            "point_weight": 0.45,
+            "source_chunk_id": "curated",
+            "source_page": 9
+          },
+          {
+            "id": "c2",
+            "key_concept": "Giải thích đúng 2 lý do: tránh làm kích thước HĐH tăng nhanh và tránh hạn chế tính mềm dẻo cho ứng dụng",
+            "point_weight": 0.55,
+            "source_chunk_id": "curated",
+            "source_page": 10
+          }
+        ],
+        "point_tier": 1,
+        "question_code": "1.20",
+        "source_origin": "merged",
+        "chapter": "Chương 2: Hệ thống Quản lý File & Thư mục",
+        "key_takeaways": [
+          "Đa số HĐH hiện đại (UNIX, Linux, DOS, Windows) **KHÔNG cần biết và KHÔNG hỗ trợ** cấu trúc bên trong file.",
+          "HĐH chỉ coi file là ==tập hợp các byte không có cấu trúc==; cấu trúc do **CTƯD tự định nghĩa và quản lý**.",
+          "Lý do: nếu HĐH hỗ trợ mọi kiểu cấu trúc sẽ làm ==kích thước HĐH phình to== và ==hạn chế tính mềm dẻo==."
+        ],
+        "source_page": 9
+      }
+    }
+  ],
+  "compiled_at": "2026-12-07T04:02:42.148Z",
+  "used_ai": false
+}
