@@ -26,12 +26,61 @@ const gdriveCreateSchema = z.object({
   external_id: z.string().trim().min(1, "Thiếu external_id của Google Drive."),
 });
 
-const multipartSourceSchema = z.enum(["pdf", "image", "docx"]);
+const multipartSourceSchema = z.enum(["pdf", "image", "docx", "text"]);
+
+const MAX_TEXT_CHARS_PER_PAGE = 3000;
+
+function splitPlainTextIntoPagedMarkdown(rawText: string): {
+  pagedMarkdown: string;
+  totalPages: number;
+} {
+  const normalized = rawText.replace(/\r\n/g, "\n").trim();
+  if (!normalized) {
+    throw new AppError(
+      "VALIDATION_ERROR",
+      "Tệp văn bản không có nội dung hợp lệ.",
+      400
+    );
+  }
+
+  if (normalized.length <= MAX_TEXT_CHARS_PER_PAGE) {
+    return {
+      pagedMarkdown: `<!-- PAGE:1 -->\n${normalized}`,
+      totalPages: 1,
+    };
+  }
+
+  const paragraphs = normalized.split(/\n{2,}/);
+  const pages: string[] = [];
+  let buffer = "";
+
+  for (const para of paragraphs) {
+    const piece = para.trim();
+    if (!piece) continue;
+    if (buffer && buffer.length + piece.length + 2 > MAX_TEXT_CHARS_PER_PAGE) {
+      pages.push(buffer);
+      buffer = piece;
+    } else {
+      buffer = buffer ? `${buffer}\n\n${piece}` : piece;
+    }
+  }
+  if (buffer) {
+    pages.push(buffer);
+  }
+
+  const safePages = pages.length > 0 ? pages : [normalized];
+  return {
+    pagedMarkdown: safePages
+      .map((content, idx) => `<!-- PAGE:${idx + 1} -->\n${content}`)
+      .join("\n\n"),
+    totalPages: safePages.length,
+  };
+}
 
 function inferSourceTypeFromFile(
   filename: string,
   mimeType: string
-): "pdf" | "image" | "docx" {
+): "pdf" | "image" | "docx" | "text" {
   const lowerName = filename.toLowerCase();
   const lowerMime = mimeType.toLowerCase();
 
@@ -44,13 +93,20 @@ function inferSourceTypeFromFile(
   ) {
     return "docx";
   }
+  if (
+    lowerMime === "text/plain" ||
+    lowerMime === "text/markdown" ||
+    /\.(txt|md|markdown)$/i.test(lowerName)
+  ) {
+    return "text";
+  }
   if (lowerMime.startsWith("image/") || /\.(png|jpe?g|webp)$/i.test(lowerName)) {
     return "image";
   }
 
   throw new AppError(
     "VALIDATION_ERROR",
-    "Định dạng tệp không được hỗ trợ. Chỉ chấp nhận PDF, DOCX hoặc PNG/JPG/WebP.",
+    "Định dạng tệp không được hỗ trợ. Chỉ chấp nhận PDF, DOCX, TXT/MD hoặc PNG/JPG/WebP.",
     400
   );
 }
@@ -110,7 +166,7 @@ async function downloadGoogleDriveFile(
   buffer: Buffer;
   filename: string;
   mimeType: string;
-  effectiveType: "pdf" | "image" | "docx";
+  effectiveType: "pdf" | "image" | "docx" | "text";
 }> {
   const { accessToken } = await getValidGoogleAccessToken(userId);
 
@@ -194,7 +250,7 @@ async function prepareDocumentContent(params: {
   filename: string;
   mimeType: string;
   contentHash: string;
-  effectiveType: "pdf" | "image" | "docx";
+  effectiveType: "pdf" | "image" | "docx" | "text";
   storedSourceType: DocumentSourceType;
 }) {
   let rawMarkdown: string | null = null;
@@ -202,7 +258,12 @@ async function prepareDocumentContent(params: {
   let totalPages = 1;
   let preParsedMode = "raw";
 
-  if (params.effectiveType === "docx") {
+  if (params.effectiveType === "text") {
+    const split = splitPlainTextIntoPagedMarkdown(params.buffer.toString("utf8"));
+    rawMarkdown = split.pagedMarkdown;
+    totalPages = split.totalPages;
+    preParsedMode = "plain_text";
+  } else if (params.effectiveType === "docx") {
     const parsed = await parseDocxBuffer(params.buffer, {
       filename: params.filename,
     });
@@ -379,7 +440,7 @@ export async function POST(request: Request) {
     let title = "";
     let sourceType: DocumentSourceType = "pdf";
     let externalId: string | null = null;
-    let effectiveType: "pdf" | "image" | "docx" = "pdf";
+    let effectiveType: "pdf" | "image" | "docx" | "text" = "pdf";
     let buffer: Buffer;
     let filename = "document";
     let mimeType = "application/octet-stream";
@@ -409,15 +470,17 @@ export async function POST(request: Request) {
       } else {
         effectiveType = inferSourceTypeFromFile(filename, mimeType);
       }
-      sourceType = effectiveType;
+      sourceType = effectiveType === "text" ? "docx" : effectiveType;
       title =
         typeof rawTitle === "string" && rawTitle.trim()
           ? rawTitle.trim().slice(0, 255)
           : filename.slice(0, 255);
 
-      validateUploadSize(rawFile.size, sourceType);
+      const uploadLimitType: DocumentSourceType =
+        effectiveType === "text" ? "html_dblab" : sourceType;
+      validateUploadSize(rawFile.size, uploadLimitType);
       buffer = Buffer.from(await rawFile.arrayBuffer());
-      validateUploadSize(buffer.byteLength, sourceType);
+      validateUploadSize(buffer.byteLength, uploadLimitType);
     } else {
       const rawBody: unknown = await request.json();
       const parsedBody = gdriveCreateSchema.parse(rawBody);
@@ -437,7 +500,10 @@ export async function POST(request: Request) {
       effectiveType = downloaded.effectiveType;
       title = (parsedBody.title || filename).slice(0, 255);
 
-      validateUploadSize(buffer.byteLength, effectiveType);
+      validateUploadSize(
+        buffer.byteLength,
+        effectiveType === "text" ? "html_dblab" : effectiveType
+      );
     }
 
     const contentHash = computeContentHash(buffer);

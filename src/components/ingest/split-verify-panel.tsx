@@ -653,7 +653,7 @@ export function SplitVerifyPanel({
                         {letter}.
                       </span>
                       <div className="min-w-0 flex-1 overflow-x-auto">
-                        <KatexRenderer preValidate content={opt || "..."} />
+                        <KatexRenderer preValidate inline content={opt || "..."} />
                       </div>
                     </div>
                   );

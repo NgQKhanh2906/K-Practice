@@ -1,9 +1,12 @@
-import { GoogleGenAI } from "@google/genai";
+import { generateText } from "ai";
 import { and, eq } from "drizzle-orm";
 import type { NextRequest } from "next/server";
 import { AppError, handleApiError, ok } from "@/lib/api-response";
 import {
+  getGeminiModelNames,
+  getGeminiModels,
   isGeminiRateLimitError,
+  isGeminiServiceUnavailableError,
   resolveGeminiKeyChain,
   runWithGeminiRotation,
 } from "@/lib/ai/key-manager";
@@ -19,12 +22,37 @@ import {
 } from "@/lib/essay/tutor-prompt";
 import { filterUsableGeminiKeys } from "@/lib/rag/hybrid-search";
 
-function shouldFallbackFromInteractions(error: unknown): boolean {
-  if (isGeminiRateLimitError(error)) return false;
+function isModelNotFoundError(error: unknown): boolean {
+  if (!error || typeof error !== "object") {
+    return /\b404\b|not found/i.test(String(error ?? ""));
+  }
+  const record = error as Record<string, unknown>;
+  if (record.status === 404 || record.statusCode === 404) {
+    return true;
+  }
   const message =
-    error instanceof Error ? error.message : String(error ?? "");
-  return /interactions|not found|unsupported|400|404|unknown field|invalid argument/i.test(
-    message
+    error instanceof Error ? error.message : String(record.message ?? "");
+  return /\b404\b|not found/i.test(message);
+}
+
+function isTransientAiFailure(error: unknown): boolean {
+  if (isGeminiServiceUnavailableError(error) || isModelNotFoundError(error)) {
+    return true;
+  }
+  if (!error || typeof error !== "object") {
+    return /abort|timeout|fetch failed|connection|econnreset|etimedout/i.test(
+      String(error ?? "")
+    );
+  }
+  const errName = error instanceof Error ? error.name : "";
+  const errMsg = error instanceof Error ? error.message : String(error);
+  return (
+    errName === "AbortError" ||
+    errName === "TimeoutError" ||
+    errName === "APIConnectionError" ||
+    /abort|timeout|timed out|fetch failed|connection|econnreset|etimedout/i.test(
+      errMsg
+    )
   );
 }
 
@@ -83,67 +111,71 @@ export async function POST(request: NextRequest) {
       modelAnswerMarkdown: content.model_answer_markdown ?? "",
     });
 
+    const modelNames = getGeminiModelNames();
+    const candidateModels = Array.from(
+      new Set(
+        [modelNames.standard, modelNames.lite, GEMINI_TUTOR_MODEL]
+          .map((m) => m.trim())
+          .filter(Boolean)
+      )
+    );
+
+    const messages: Array<{ role: "user" | "assistant"; content: string }> = [
+      ...(parsed.history ?? []).map((msg) => ({
+        role: (msg.role === "user" ? "user" : "assistant") as
+          | "user"
+          | "assistant",
+        content: msg.text,
+      })),
+      { role: "user", content: parsed.user_message },
+    ];
+
     const result = await runWithGeminiRotation(keyChain, async (apiKey) => {
-      const client = new GoogleGenAI({ apiKey });
+      const { provider } = getGeminiModels(apiKey);
+      let lastUnavailableErr: unknown = null;
 
-      try {
-        const interaction = await client.interactions.create({
-          model: GEMINI_TUTOR_MODEL,
-          system_instruction: systemInstruction,
-          input: parsed.user_message,
-          ...(parsed.previous_interaction_id
-            ? { previous_interaction_id: parsed.previous_interaction_id }
-            : {}),
-        });
+      for (const candidateModel of candidateModels) {
+        try {
+          const res = await generateText({
+            model: provider(candidateModel),
+            system: systemInstruction,
+            messages,
+            abortSignal: AbortSignal.timeout(25_000),
+          });
 
-        const text = interaction.output_text?.trim();
-        if (text) {
-          return {
-            answer_markdown: text,
-            interaction_id: interaction.id ?? null,
-            model: GEMINI_TUTOR_MODEL,
-          };
-        }
-      } catch (interactionErr) {
-        if (!shouldFallbackFromInteractions(interactionErr)) {
-          throw interactionErr;
+          const answerText = res.text?.trim();
+          if (answerText) {
+            return {
+              answer_markdown: answerText,
+              interaction_id: null,
+              model: candidateModel,
+            };
+          }
+        } catch (modelErr) {
+          if (isGeminiRateLimitError(modelErr)) {
+            throw modelErr;
+          }
+          if (isTransientAiFailure(modelErr)) {
+            lastUnavailableErr = modelErr;
+            continue;
+          }
+          throw modelErr;
         }
       }
 
-      const historyText =
-        parsed.history && parsed.history.length > 0
-          ? [
-              "LỊCH SỬ HỘI THOẠI TRƯỚC ĐÓ:",
-              ...parsed.history.map(
-                (msg) =>
-                  `${msg.role === "user" ? "Sinh viên" : "Gia sư"}: ${msg.text}`
-              ),
-              "",
-            ].join("\n")
-          : "";
-
-      const fallbackRes = await client.models.generateContent({
-        model: GEMINI_TUTOR_MODEL,
-        contents: `${historyText}Sinh viên: ${parsed.user_message}`,
-        config: {
-          systemInstruction,
-        },
-      });
-
-      const answerText = fallbackRes.text?.trim();
-      if (!answerText) {
+      if (lastUnavailableErr) {
         throw new AppError(
-          "INTERNAL_SERVER_ERROR",
-          "Gia sư AI không trả về nội dung hợp lệ. Vui lòng thử lại.",
-          500
+          "AI_SERVICE_UNAVAILABLE",
+          "Hệ thống Gemini AI đang quá tải tạm thời. Vui lòng thử lại sau vài giây.",
+          503
         );
       }
 
-      return {
-        answer_markdown: answerText,
-        interaction_id: null,
-        model: GEMINI_TUTOR_MODEL,
-      };
+      throw new AppError(
+        "INTERNAL_SERVER_ERROR",
+        "Gia sư AI không trả về nội dung hợp lệ. Vui lòng thử lại.",
+        500
+      );
     });
 
     return ok(result);

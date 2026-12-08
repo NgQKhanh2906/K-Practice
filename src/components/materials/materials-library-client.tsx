@@ -245,15 +245,25 @@ export function MaterialsLibraryClient() {
                 Tài liệu chung &amp; Học liệu có sẵn
               </h1>
               <div className="flex flex-wrap items-center gap-1.5">
-                <Badge variant="secondary" className="font-mono tabular-nums">
-                  {totals.subjects} môn
-                </Badge>
-                <Badge variant="secondary" className="font-mono tabular-nums">
-                  {totals.documents} tài liệu
-                </Badge>
-                <Badge variant="secondary" className="font-mono tabular-nums">
-                  {totals.questions} bài tập
-                </Badge>
+                {loading && subjects.length === 0 ? (
+                  <>
+                    <Skeleton className="h-6 w-16 rounded-full" />
+                    <Skeleton className="h-6 w-20 rounded-full" />
+                    <Skeleton className="h-6 w-20 rounded-full" />
+                  </>
+                ) : (
+                  <>
+                    <Badge variant="secondary" className="font-mono tabular-nums">
+                      {totals.subjects} môn
+                    </Badge>
+                    <Badge variant="secondary" className="font-mono tabular-nums">
+                      {totals.documents} tài liệu
+                    </Badge>
+                    <Badge variant="secondary" className="font-mono tabular-nums">
+                      {totals.questions} bài tập
+                    </Badge>
+                  </>
+                )}
               </div>
             </div>
             <p className="text-sm text-[var(--text-secondary)]">

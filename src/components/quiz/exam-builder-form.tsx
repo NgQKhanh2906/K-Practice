@@ -1347,7 +1347,7 @@ export function QuizBankBrowser({
                                 {OPTION_LETTERS[idx] ?? idx + 1}.
                               </span>
                               <div className="min-w-0 flex-1 overflow-x-auto text-[var(--text-primary)]">
-                                <KatexRenderer content={opt} />
+                                <KatexRenderer content={opt} inline />
                               </div>
                             </div>
                           );

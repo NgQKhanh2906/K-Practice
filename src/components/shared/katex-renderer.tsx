@@ -12,6 +12,10 @@ import { CodeBlock } from "@/components/shared/os-visuals/code-block";
 import { MermaidBlock } from "@/components/shared/os-visuals/mermaid-block";
 import { OsVisualBlock } from "@/components/shared/os-visuals/os-visual-block";
 import { remarkHighlightMark } from "@/lib/essay/markdown-highlight";
+import {
+  escapeLeadingBlockMarkdown,
+  hasInlineRichMarkdownOrMath,
+} from "@/lib/essay/katex-text-helpers";
 import { cn } from "@/lib/utils";
 
 const REMARK_PLUGINS: NonNullable<ReactMarkdownOptions["remarkPlugins"]> = [
@@ -274,10 +278,16 @@ class KatexErrorBoundary extends React.Component<
   }
 }
 
+export {
+  escapeLeadingBlockMarkdown,
+  hasInlineRichMarkdownOrMath,
+} from "@/lib/essay/katex-text-helpers";
+
 export interface KatexRendererProps {
   content: string;
   className?: string;
   preValidate?: boolean;
+  inline?: boolean;
 }
 
 function extractPlainText(node: React.ReactNode): string {
@@ -527,12 +537,17 @@ export const KatexRenderer = React.memo(function KatexRenderer({
   content,
   className,
   preValidate = false,
+  inline = false,
 }: KatexRendererProps) {
   const safeContent = content ?? "";
 
   const isPlainText = React.useMemo(
-    () => !preValidate && !hasRichMarkdownOrMath(safeContent),
-    [preValidate, safeContent]
+    () =>
+      !preValidate &&
+      (inline
+        ? !hasInlineRichMarkdownOrMath(safeContent)
+        : !hasRichMarkdownOrMath(safeContent)),
+    [inline, preValidate, safeContent]
   );
 
   const validation = React.useMemo(
@@ -540,10 +555,11 @@ export const KatexRenderer = React.memo(function KatexRenderer({
     [preValidate, safeContent]
   );
 
-  const normalizedMarkdown = React.useMemo(
-    () => (isPlainText ? "" : normalizeLatexDelimitersForMarkdown(safeContent)),
-    [isPlainText, safeContent]
-  );
+  const normalizedMarkdown = React.useMemo(() => {
+    if (isPlainText) return "";
+    const normalized = normalizeLatexDelimitersForMarkdown(safeContent);
+    return inline ? escapeLeadingBlockMarkdown(normalized) : normalized;
+  }, [inline, isPlainText, safeContent]);
 
   if (isPlainText) {
     const paragraphs = safeContent.split(/\n{2,}/);

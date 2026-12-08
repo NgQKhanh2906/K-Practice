@@ -254,10 +254,18 @@ export function JsonBackupPanel() {
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2 rounded-[18px] bg-[var(--bg-surface-muted)] p-3.5">
+            <label
+              htmlFor="anki-restore-file"
+              className="block text-xs font-medium text-[var(--text-secondary)]"
+            >
+              Chọn tệp sao lưu (.json)
+            </label>
             <input
+              id="anki-restore-file"
               ref={fileInputRef}
               type="file"
               accept=".json,application/json"
+              aria-label="Chọn tệp sao lưu JSON"
               onChange={(e) => void handleFileChange(e)}
               className="block w-full cursor-pointer rounded-full bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--text-primary)] file:mr-3 file:rounded-full file:border-0 file:bg-[var(--bg-surface-muted)] file:px-3.5 file:py-1 file:text-xs file:font-medium file:text-[var(--text-primary)] hover:file:bg-[var(--border-default)]"
             />
