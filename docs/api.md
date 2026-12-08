@@ -513,27 +513,9 @@
 
 ---
 
-### Nhóm 9: Xuất Anki `.apkg` & Sao lưu `.json` (`/api/anki`)
+### Nhóm 9: Cấu hình Khóa API Free & MCP Token (`/api/settings/keys`)
 
-#### 9.1. `POST /api/anki/export`
-- **Auth:** Session.
-- **Request Payload:** `{ "subject_id": "subj_csdl", "item_types": ["mcq", "essay", "sql"], "only_weak": false }`
-- **Response `200 OK`:** Trả về mảng thẻ đã định dạng chuẩn Front/Back/Tags/MathJax để trình duyệt đóng gói tệp `.apkg` qua `anki-apkg-export`.
-
-#### 9.2. `GET /api/anki/backup`
-- **Auth:** Session.
-- **Response `200 OK` (`Content-Disposition: attachment; filename="kpractice-backup-2026-12-01.json"`):** Tệp JSON chứa toàn bộ `subjects`, `documents` (chỉ `raw_markdown`), `study_items`, `fsrs_cards`, `review_logs` và `exam_attempts`.
-
-#### 9.3. `POST /api/anki/restore`
-- **Auth:** Session.
-- **Request Payload:** Tệp JSON xuất ra từ `/api/anki/backup`.
-- **Response `200 OK`:** `{ "data": { "restored_subjects": 3, "restored_items": 48, "restored_cards": 48 } }`
-
----
-
-### Nhóm 10: Cấu hình Khóa API Free & MCP Token (`/api/settings/keys`)
-
-#### 10.1. `GET /api/settings/keys`
+#### 9.1. `GET /api/settings/keys`
 - **Auth:** Session.
 - **Response `200 OK`:**
 ```json
@@ -550,14 +532,14 @@
 }
 ```
 
-#### 10.2. `PUT /api/settings/keys`
+#### 9.2. `PUT /api/settings/keys`
 - **Auth:** Session.
 - **Request Payload:** `{ "daily_budget_mins": 240, "gemini_keys": { "primary": "AIzaSy...", "sql": "AIzaSy..." }, "regenerate_mcp_token": true }`
 - **Response `200 OK`:** Trả về trạng thái masked và chỉ hiển thị 1 lần duy nhất chuỗi `plain_mcp_token` mới tạo nếu `regenerate_mcp_token = true`.
 
 ---
 
-### Nhóm 11: Cổng MCP Server 1 chiều (`/api/mcp` — Streamable HTTP)
+### Nhóm 10: Cổng MCP Server 1 chiều (`/api/mcp` — Streamable HTTP)
 
 - **Auth:** `Authorization: Bearer <MCP_TOKEN>`.
 - **Giao thức:** Streamable HTTP (`POST /api/mcp`) theo chuẩn `mcp-handler` JSON-RPC 2.0.

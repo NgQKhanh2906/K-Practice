@@ -82,7 +82,6 @@ K-Practice/
     │   │   ├── sql-lab/
     │   │   │   ├── page.tsx                   # Danh sách bài tập SQL lọc theo 10 nhóm Taxonomy & mức độ thành thạo
     │   │   │   └── [id]/page.tsx              # Không gian làm bài SQL (Schema Explorer, Editor, Parsons, Diff, Socratic)
-    │   │   ├── anki/page.tsx                  # Cấu hình xuất Anki .apkg & Sao lưu/Khôi phục toàn bộ .json
     │   │   └── settings/page.tsx              # Quản lý đa khóa Gemini Free (BYOK), quỹ phút học/ngày, MCP Token
     │   │
     │   └── api/
@@ -116,10 +115,6 @@ K-Practice/
     │       ├── planner/
     │       │   ├── daily/route.ts             # GET kế hoạch học hôm nay (Pomodoro 25p, Overload Ratio)
     │       │   └── recover/route.ts           # POST áp dụng 1 trong 3 phương án Backlog Recovery
-    │       ├── anki/
-    │       │   ├── export/route.ts            # POST chuẩn bị payload thẻ sạch cho client đóng gói .apkg
-    │       │   ├── backup/route.ts            # GET xuất toàn bộ dữ liệu tài khoản ra tệp .json
-    │       │   └── restore/route.ts           # POST khôi phục dữ liệu từ tệp .json sao lưu
     │       ├── settings/
     │       │   └── keys/route.ts              # GET trạng thái masked keys, PUT lưu mã hóa BYOK Gemini Keys
     │       └── mcp/
@@ -158,11 +153,8 @@ K-Practice/
     │   │   ├── parsons-sql-builder.tsx        # Kéo-thả / bấm sắp xếp khối SQL Parsons và điền khuyết Faded SQL
     │   │   ├── result-diff-table.tsx          # Bảng hiển thị Result Set và so sánh Expected vs Actual Diff
     │   │   └── socratic-hint-drawer.tsx       # Ngăn kéo Gia sư Socratic 3 nấc khóa lời giải
-    │   └── anki/
-    │       ├── anki-export-panel.tsx          # Giao diện chọn môn/nhóm và chạy anki-apkg-export trên trình duyệt
-    │       └── json-backup-panel.tsx          # Giao diện xuất/nhập bản sao lưu .json
-    │
-    └── lib/
+    │   │
+    │   └── lib/
         ├── env.ts                             # Kiểm tra biến môi trường bằng Zod khi khởi động (fail-fast)
         ├── crypto.ts                          # Mã hóa/giải mã AES-256-GCM cho BYOK Gemini Keys
         ├── auth/
@@ -171,6 +163,8 @@ K-Practice/
         ├── db/
         │   ├── index.ts                       # Khởi tạo pool kết nối MySQL 8.0 chính (`appDb`) qua mysql2 + Drizzle
         │   ├── sandbox-pool.ts                # Khởi tạo pool kết nối Sandbox riêng biệt (`sandboxPool` dùng SANDBOX_DATABASE_URL)
+        │   ├── pool-options.ts                # Tùy chọn kết nối MySQL/TiDB Cloud (TLS, timeout)
+        │   ├── retry.ts                       # Thử lại lỗi DB tạm thời và trích xuất mã chẩn đoán an toàn
         │   ├── schema.ts                      # Định nghĩa toàn bộ 8 bảng nghiệp vụ + bảng Auth bằng mysqlTable
         │   └── seed.ts                        # Kịch bản nạp Concrete Seed Data (3 môn, 3 MCQ, 2 Tự luận, 3 SQL DQL/DML/DDL)
         ├── ai/
@@ -192,8 +186,6 @@ K-Practice/
         ├── fsrs/
         │   ├── scheduler.ts                   # Thuật toán chia lịch động đa môn (Largest Remainder + Backlog Recovery + Pomodoro)
         │   └── fsrs-engine.ts                 # Lớp bọc ts-fsrs (ngưỡng 0.90 -> 0.95 trong 14 ngày cuối, tránh giờ ngủ 22:00–08:00)
-        ├── anki/
-        │   └── apkg-builder.ts                # Đóng gói dữ liệu thẻ MCQ/Essay/SQL sang cấu trúc anki-apkg-export
         └── mcp/
             └── server.ts                      # Khai báo 4 tools MCP cho mcp-handler (Streamable HTTP)
 

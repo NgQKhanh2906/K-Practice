@@ -9,7 +9,6 @@ import {
   Database,
   FileQuestion,
   FileText,
-  Layers,
   LayoutDashboard,
   Loader2,
   Search,
@@ -128,15 +127,6 @@ const ROUTE_SHORTCUTS: RouteShortcut[] = [
     href: "/sql-lab",
     keywords: "sql lab mysql sandbox dql dml ddl",
     icon: Database,
-    badge: "Điều hướng",
-  },
-  {
-    id: "route-anki",
-    title: "Sao lưu JSON",
-    subtitle: "Sao lưu và khôi phục dữ liệu học tập dạng JSON",
-    href: "/anki",
-    keywords: "backup restore sao luu khoi phuc json",
-    icon: Layers,
     badge: "Điều hướng",
   },
   {

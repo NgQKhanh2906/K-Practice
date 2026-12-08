@@ -3,6 +3,7 @@ import { and, asc, eq, or, sql } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
 import { AppError } from "@/lib/api-response";
 import { appDb, type AppDatabase } from "@/lib/db";
+import { withDbRetry } from "@/lib/db/retry";
 import {
   documentChunks,
   documents,
@@ -45,18 +46,6 @@ function normalizeDateString(value: Date | string): string {
     return value.toISOString().slice(0, 10);
   }
   return String(value).slice(0, 10);
-}
-
-function isRetryableTxnConflict(error: unknown): boolean {
-  if (!error || typeof error !== "object") return false;
-  const errno = (error as { errno?: number }).errno;
-  const message = error instanceof Error ? error.message : String(error);
-  return (
-    errno === 1213 ||
-    errno === 1205 ||
-    errno === 9007 ||
-    /write conflict|deadlock|lock wait timeout/i.test(message)
-  );
 }
 
 export type SubjectRecord = typeof subjects.$inferSelect;
@@ -152,15 +141,10 @@ async function runEnsureUserFsrsCardsSql(
       )
   `;
 
-  try {
-    await db.execute(sqlQuery);
-  } catch (error) {
-    if (!isRetryableTxnConflict(error)) {
-      throw error;
-    }
-    await new Promise((resolve) => setTimeout(resolve, 150));
-    await db.execute(sqlQuery);
-  }
+  await withDbRetry(() => db.execute(sqlQuery), {
+    attempts: 3,
+    baseDelayMs: 200,
+  });
 }
 
 /**

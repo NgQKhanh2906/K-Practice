@@ -679,7 +679,7 @@ export function BentoDashboardClient({
 
         {/* c) Fanned Quick-Cards Widget */}
         <section
-          aria-label="Lối tắt nhanh hậu kiểm, leech và sao lưu"
+          aria-label="Lối tắt nhanh hậu kiểm, tự luận và luyện đề"
           className="rounded-[24px] border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-bento-card)]"
         >
           <div className="mb-3.5 flex items-center justify-between">
@@ -738,9 +738,9 @@ export function BentoDashboardClient({
               </span>
             </Link>
 
-            {/* Fanned Card 3: Backup */}
+            {/* Fanned Card 3: Quiz & CBT Bank */}
             <Link
-              href="/anki"
+              href="/quiz"
               prefetch={false}
               className="group flex items-center justify-between gap-3 rounded-[20px] bg-[var(--status-info-bg)]/75 p-3.5 shadow-sm transition-[background-color,transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-[var(--shadow-bento-card)] sm:-rotate-[0.6deg]"
             >
@@ -750,10 +750,10 @@ export function BentoDashboardClient({
                 </span>
                 <div className="min-w-0">
                   <p className="text-xs font-medium text-[var(--text-secondary)]">
-                    Sao lưu &amp; Khôi phục JSON
+                    Ngân hàng Trắc nghiệm &amp; CBT
                   </p>
                   <p className="font-mono text-base font-bold text-[var(--text-primary)] tabular-nums">
-                    {analytics.totals.verified_items} thẻ sẵn sàng
+                    {analytics.totals.verified_items} câu sẵn sàng
                   </p>
                 </div>
               </div>

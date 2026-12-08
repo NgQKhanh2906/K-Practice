@@ -10,7 +10,6 @@ import {
   FileQuestion,
   FileText,
   FolderOpen,
-  Layers,
   LayoutDashboard,
   Loader2,
   Settings,
@@ -68,11 +67,6 @@ export const SIDEBAR_NAV_ITEMS: NavItem[] = [
     label: "SQL Lab",
     href: "/sql-lab",
     icon: Database,
-  },
-  {
-    label: "Sao lưu JSON",
-    href: "/anki",
-    icon: Layers,
   },
   {
     label: "Cài đặt",
