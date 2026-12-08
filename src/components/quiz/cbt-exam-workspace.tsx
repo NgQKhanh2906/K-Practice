@@ -1235,7 +1235,7 @@ export function CbtExamWorkspace({
                           )}
                         </span>
                         <div className="min-w-0 flex-1 overflow-x-auto text-sm leading-relaxed text-[var(--text-primary)]">
-                          <KatexRenderer content={optionText} />
+                          <KatexRenderer content={optionText} inline />
                         </div>
                         <span className="hidden shrink-0 rounded-full bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-muted)] sm:inline-block">
                           {optIdx + 1}

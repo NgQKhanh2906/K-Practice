@@ -179,6 +179,78 @@ export function isGeminiRateLimitError(error: unknown, depth = 0): boolean {
   return false;
 }
 
+const SERVICE_UNAVAILABLE_PATTERN =
+  /\b503\b|service_unavailable|high demand|overloaded|service unavailable/i;
+
+/**
+ * Kiểm tra xem lỗi từ Gemini API có phải quá tải tạm thời (HTTP 503) hay không.
+ */
+export function isGeminiServiceUnavailableError(
+  error: unknown,
+  depth = 0
+): boolean {
+  if (!error || depth > 3) {
+    return false;
+  }
+
+  if (typeof error === "string") {
+    return SERVICE_UNAVAILABLE_PATTERN.test(error);
+  }
+
+  if (typeof error !== "object") {
+    return false;
+  }
+
+  const record = error as Record<string, unknown>;
+
+  if (
+    record.status === 503 ||
+    record.statusCode === 503 ||
+    record.code === 503 ||
+    record.code === "service_unavailable"
+  ) {
+    return true;
+  }
+
+  const messageFields = [
+    record.message,
+    record.statusText,
+    record.responseBody,
+    record.body,
+    record.reason,
+  ];
+  for (const field of messageFields) {
+    if (typeof field === "string" && SERVICE_UNAVAILABLE_PATTERN.test(field)) {
+      return true;
+    }
+  }
+
+  if (record.cause && isGeminiServiceUnavailableError(record.cause, depth + 1)) {
+    return true;
+  }
+
+  if (record.error && isGeminiServiceUnavailableError(record.error, depth + 1)) {
+    return true;
+  }
+
+  if (
+    record.lastError &&
+    isGeminiServiceUnavailableError(record.lastError, depth + 1)
+  ) {
+    return true;
+  }
+
+  if (Array.isArray(record.errors)) {
+    for (const nestedError of record.errors) {
+      if (isGeminiServiceUnavailableError(nestedError, depth + 1)) {
+        return true;
+      }
+    }
+  }
+
+  return false;
+}
+
 export function clearGeminiKeyCooldowns(): void {
   keyCooldownUntilMap.clear();
 }

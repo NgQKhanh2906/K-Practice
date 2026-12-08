@@ -60,13 +60,13 @@ const EDITORIAL_FEATURES = [
     icon: Database,
   },
   {
-    tabLabel: "Lịch ôn & Sao lưu",
-    title: "Phân bổ giờ học & Sao lưu JSON",
+    tabLabel: "Lịch ôn & FSRS",
+    title: "Phân bổ giờ học & Ghi nhớ FSRS",
     description:
-      "Tự động chia thời lượng ôn tập theo ngày thi, cảnh báo khi bài tồn đọng quá tải và sao lưu dữ liệu học tập an toàn.",
-    highlight: "Sao lưu, phục hồi dữ liệu an toàn theo từng tài khoản",
+      "Tự động chia thời lượng ôn tập theo ngày thi, cảnh báo khi bài tồn đọng quá tải và nhắc ôn đúng điểm rơi trí nhớ.",
+    highlight: "Tự động tính áp lực ôn tập và gợi ý phương án xử lý quá tải",
     techInfo:
-      "Lập lịch ghi nhớ bằng thuật toán FSRS, chia phiên Pomodoro 25 phút theo Largest Remainder và sao lưu toàn bộ tiến độ dạng JSON.",
+      "Lập lịch ghi nhớ bằng thuật toán FSRS, chia phiên học 25 phút theo Largest Remainder và tự động nâng mục tiêu ghi nhớ khi cận ngày thi.",
     href: "/login",
     icon: CalendarClock,
   },

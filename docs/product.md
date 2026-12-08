@@ -53,7 +53,7 @@ Thay vì để người học tự xoay xở với 4–5 công cụ rời rạc 
 - **Số hóa tài liệu & Trắc nghiệm:** Nhập Ảnh, PDF, `.docx` (giữ công thức OMML), chọn file Google Drive qua Google Picker; màn hình Hậu kiểm cạnh ảnh gốc; hiển thị KaTeX; bộ tạo đề 3 chế độ (Theo chương / Thi thử chuẩn / Đánh điểm yếu) + **Interleaved CBT Mode**.
 - **Tự luận RAG & MCP:** Tách chunk + embedding Gemini Free lưu MySQL 8.0 (`FULLTEXT INDEX` + Vector JSON); tách ngân hàng tự luận và sinh câu hỏi kèm Checklist dẫn chứng trang; chấm tự luận 3 mức + đối chiếu dưới 70%; **Feynman Self-Explanation Gate** cho thẻ sai lặp lại; cổng **MCP Server 1 chiều** (`/api/mcp`).
 - **Phòng Lab SQL (MySQL 8.0):** Nhập đề `.html` chuẩn `db-pshit` / ảnh / nhập tay; phân loại 10 nhóm Taxonomy; chấm tự động DQL/DML/DDL trên schema sandbox cô lập `sbx_<uuid>`; Monaco Editor (desktop) / CodeMirror 6 (mobile); Schema Explorer Sidebar; bảng đối chiếu Result Diff; 3 chế độ luyện (SQL Parsons / Faded SQL / Gõ tự do); Gia sư Socratic 3 nấc.
-- **Lập lịch động & Anki:** Bộ đếm ngược ngày thi, thuật toán chia lịch động đa môn + Backlog Recovery + Pomodoro 25 phút; tích hợp `ts-fsrs` (0.90 -> 0.95 trong 14 ngày cuối); xuất/nhập thẻ Anki `.apkg` và sao lưu/khôi phục `.json`.
+- **Lập lịch động & FSRS:** Bộ đếm ngược ngày thi, thuật toán chia lịch động đa môn + Backlog Recovery + Pomodoro 25 phút; tích hợp `ts-fsrs` (0.90 -> 0.95 trong 14 ngày cuối).
 
 ### 5.2. Ngoài phạm vi dự án (Out-of-Scope — Đã chủ động loại bỏ)
 - Không xây dựng trình biên dịch/sandbox cho Python, Java, C, C++ (đã có nền tảng `code.ptit.edu.vn` của trường).

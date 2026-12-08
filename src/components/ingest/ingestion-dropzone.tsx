@@ -57,7 +57,7 @@ interface IngestionDropzoneProps {
   onDocumentCreated: (doc: CreatedDocumentSummary) => void;
 }
 
-type SourceTabKey = "pdf" | "docx" | "image" | "gdrive";
+type SourceTabKey = "pdf" | "docx" | "text" | "image" | "gdrive";
 
 const SOURCE_TABS: Array<{
   key: SourceTabKey;
@@ -89,6 +89,16 @@ const SOURCE_TABS: Array<{
     icon: FileType2,
   },
   {
+    key: "text",
+    label: "Văn bản .txt/.md",
+    accept: ".txt,.md,.markdown",
+    limitLabel: "Tối đa 5 MB",
+    title: "Kéo-thả tệp văn bản (.txt, .md) vào đây hoặc bấm để chọn",
+    description:
+      "Nạp nhanh đề cương, ghi chú hoặc bộ câu hỏi văn bản thuần để AI tách và lập chỉ mục.",
+    icon: FileText,
+  },
+  {
     key: "image",
     label: "Ảnh chụp",
     accept: ".png,.jpg,.jpeg,.webp",
@@ -115,12 +125,19 @@ const MAX_IMAGE_HTML_BYTES = 5 * 1024 * 1024;
 
 function detectFileType(
   file: File
-): "pdf" | "docx" | "image" | "html_dblab" | null {
+): "pdf" | "docx" | "text" | "image" | "html_dblab" | null {
   const name = file.name.toLowerCase();
   const type = file.type.toLowerCase();
 
   if (type === "application/pdf" || name.endsWith(".pdf")) return "pdf";
   if (type.includes("wordprocessingml") || name.endsWith(".docx")) return "docx";
+  if (
+    type === "text/plain" ||
+    type === "text/markdown" ||
+    /\.(txt|md|markdown)$/i.test(name)
+  ) {
+    return "text";
+  }
   if (type.startsWith("image/") || /\.(png|jpe?g|webp)$/i.test(name)) {
     return "image";
   }
@@ -156,12 +173,12 @@ export function IngestionDropzone({
     const detected = detectFileType(file);
     if (!detected) {
       throw new Error(
-        `Tệp "${file.name}" không đúng định dạng hỗ trợ (PDF, DOCX, PNG/JPG/WebP, HTML).`
+        `Tệp "${file.name}" không đúng định dạng hỗ trợ (PDF, DOCX, TXT/MD, PNG/JPG/WebP, HTML).`
       );
     }
 
     const maxBytes =
-      detected === "image" || detected === "html_dblab"
+      detected === "image" || detected === "html_dblab" || detected === "text"
         ? MAX_IMAGE_HTML_BYTES
         : MAX_DOC_BYTES;
     if (file.size > maxBytes) {

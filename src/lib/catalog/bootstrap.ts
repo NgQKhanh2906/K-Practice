@@ -37,18 +37,22 @@ const globalForCatalogBootstrap = globalThis as unknown as {
   __kpracticeSharedCatalogReadyPromise?: Promise<void>;
 };
 
-function isDuplicateSchemaError(error: unknown): boolean {
-  if (!error || typeof error !== "object") return false;
+function isDuplicateSchemaError(error: unknown, depth = 0): boolean {
+  if (!error || typeof error !== "object" || depth > 3) return false;
   const code = (error as { errno?: number; code?: string }).errno;
   const sqlCode = (error as { code?: string }).code;
-  return (
+  if (
     code === 1060 ||
     code === 1061 ||
     code === 1050 ||
     sqlCode === "ER_DUP_FIELDNAME" ||
     sqlCode === "ER_DUP_KEYNAME" ||
     sqlCode === "ER_TABLE_EXISTS_ERROR"
-  );
+  ) {
+    return true;
+  }
+  const cause = (error as { cause?: unknown }).cause;
+  return cause ? isDuplicateSchemaError(cause, depth + 1) : false;
 }
 
 /**
@@ -219,12 +223,9 @@ export async function ensureSharedCatalogSchema(
       await pool.query(idx.sql);
     } catch (error) {
       if (isDuplicateSchemaError(error)) continue;
-      if (idx.ignoreErrors) {
-        const msg = error instanceof Error ? error.message : String(error);
-        console.warn(`[CATALOG_SCHEMA_WARN] Bo qua chi muc ${idx.name}: ${msg}`);
-        continue;
-      }
-      throw error;
+      const msg = error instanceof Error ? error.message : String(error);
+      console.warn(`[CATALOG_SCHEMA_WARN] Bo qua chi muc ${idx.name}: ${msg}`);
+      continue;
     }
   }
 }

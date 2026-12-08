@@ -1,15 +1,15 @@
 import crypto from "node:crypto";
 import { Suspense } from "react";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { and, desc, eq, sql } from "drizzle-orm";
-import { AlertTriangle, BookOpen, RefreshCw } from "lucide-react";
+import { AlertTriangle, BookOpen } from "lucide-react";
 import {
   BentoDashboardClient,
   type DashboardAnalyticsProp,
   type DashboardScheduleProp,
   type DashboardTaxonomyStatProp,
 } from "@/components/planner/bento-dashboard-client";
+import { DashboardRetryButton } from "@/components/planner/dashboard-retry-button";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -22,6 +22,7 @@ import {
   visibleStudyItemsWhere,
 } from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
+import { extractDbErrorDiagnostic, withDbRetry } from "@/lib/db/retry";
 import {
   examAttempts,
   fsrsCards,
@@ -78,7 +79,10 @@ async function loadDashboardData(userId: string): Promise<LoadedDashboardData> {
 
   await ensureUserFsrsCards(userId);
 
-  const vnDateExpr = sql<string>`DATE_FORMAT(DATE_ADD(${reviewLogs.reviewedAt}, INTERVAL 7 HOUR), '%Y-%m-%d')`;
+  const vnDateAlias =
+    sql<string>`DATE_FORMAT(DATE_ADD(${reviewLogs.reviewedAt}, INTERVAL 7 HOUR), '%Y-%m-%d')`.as(
+      "vn_date"
+    );
 
   const [
     userRows,
@@ -133,13 +137,13 @@ async function loadDashboardData(userId: string): Promise<LoadedDashboardData> {
       .limit(1),
     appDb
       .select({
-        vnDate: vnDateExpr,
-        cnt: sql<number>`COUNT(*)`,
+        vnDate: vnDateAlias,
+        cnt: sql<number>`COUNT(*)`.as("cnt"),
       })
       .from(reviewLogs)
       .where(eq(reviewLogs.userId, userId))
-      .groupBy(vnDateExpr)
-      .orderBy(desc(vnDateExpr))
+      .groupBy(sql.raw("`vn_date`"))
+      .orderBy(desc(sql.raw("`vn_date`")))
       .limit(400),
     appDb
       .select({ total: sql<number>`COUNT(*)` })
@@ -270,28 +274,37 @@ async function loadDashboardData(userId: string): Promise<LoadedDashboardData> {
       JSON.stringify(schedule.allocations);
 
   if (!planUnchanged) {
-    await appDb
-      .insert(studyPlansDaily)
-      .values({
-        id: planId,
-        userId,
-        planDate,
-        dailyBudgetMins: schedule.dailyBudgetMins,
-        overloadRatio: clampedOverloadRatio,
-        recoveryMode: schedule.recoveryMode,
-        allocationsJson: schedule.allocations as AllocationItem[],
-        completedMins: totalCompletedMins,
-      })
-      .onDuplicateKeyUpdate({
-        set: {
-          dailyBudgetMins: schedule.dailyBudgetMins,
-          overloadRatio: clampedOverloadRatio,
-          recoveryMode: schedule.recoveryMode,
-          allocationsJson: schedule.allocations as AllocationItem[],
-          completedMins: totalCompletedMins,
-          updatedAt: now,
+    try {
+      await withDbRetry(
+        async () => {
+          await appDb
+            .insert(studyPlansDaily)
+            .values({
+              id: planId,
+              userId,
+              planDate,
+              dailyBudgetMins: schedule.dailyBudgetMins,
+              overloadRatio: clampedOverloadRatio,
+              recoveryMode: schedule.recoveryMode,
+              allocationsJson: schedule.allocations as AllocationItem[],
+              completedMins: totalCompletedMins,
+            })
+            .onDuplicateKeyUpdate({
+              set: {
+                dailyBudgetMins: schedule.dailyBudgetMins,
+                overloadRatio: clampedOverloadRatio,
+                recoveryMode: schedule.recoveryMode,
+                allocationsJson: schedule.allocations as AllocationItem[],
+                completedMins: totalCompletedMins,
+                updatedAt: now,
+              },
+            });
         },
-      });
+        { attempts: 2, baseDelayMs: 200 }
+      );
+    } catch (persistErr) {
+      console.warn("[DASHBOARD_PLAN_PERSIST_WARN]", persistErr);
+    }
   }
 
   return {
@@ -312,10 +325,15 @@ async function DashboardContent({
 }) {
   let data: LoadedDashboardData | null = null;
   let loadFailed = false;
+  let diagnosticCode = "DB_LOAD_FAILED";
 
   try {
-    data = await loadDashboardData(userId);
+    data = await withDbRetry(() => loadDashboardData(userId), {
+      attempts: 2,
+      baseDelayMs: 300,
+    });
   } catch (error) {
+    diagnosticCode = extractDbErrorDiagnostic(error).code;
     console.error("[DASHBOARD_LOAD_ERROR]", error);
     loadFailed = true;
   }
@@ -329,18 +347,15 @@ async function DashboardContent({
             <AlertTitle>Không thể tải kế hoạch học hôm nay</AlertTitle>
             <AlertDescription>
               Hệ thống không kết nối được cơ sở dữ liệu MySQL hoặc gặp lỗi khi
-              tính lịch học động. Vui lòng thử tải lại trang.
+              tính lịch học động. Vui lòng thử tải lại trang.{" "}
+              <span className="font-mono text-xs opacity-80">
+                (Mã chẩn đoán: {diagnosticCode})
+              </span>
             </AlertDescription>
           </div>
         </div>
         <div>
-          <Link
-            href="/dashboard"
-            className="inline-flex h-9 items-center gap-2 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)]"
-          >
-            <RefreshCw className="h-3.5 w-3.5" />
-            Thử lại
-          </Link>
+          <DashboardRetryButton />
         </div>
       </Alert>
     );

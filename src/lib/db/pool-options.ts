@@ -16,16 +16,29 @@ export function buildMysqlPoolOptions(
 ): mysql.PoolOptions {
   const url = new URL(connectionString);
   const sslParam = url.searchParams.get("ssl");
+  const sslMode = url.searchParams.get("sslmode")?.toUpperCase();
   const allowPublicKeyParam = url.searchParams.get("allowPublicKeyRetrieval");
   let ssl: mysql.SslOptions | undefined;
 
-  if (sslParam) {
-    try {
-      ssl = JSON.parse(sslParam) as mysql.SslOptions;
-    } catch {
-      if (sslParam === "true" || sslParam === "1") {
-        ssl = { rejectUnauthorized: true };
+  const explicitlyDisabledSsl =
+    sslParam === "false" || sslParam === "0" || sslMode === "DISABLED";
+
+  if (!explicitlyDisabledSsl) {
+    if (sslParam) {
+      try {
+        ssl = JSON.parse(sslParam) as mysql.SslOptions;
+      } catch {
+        if (sslParam === "true" || sslParam === "1") {
+          ssl = { minVersion: "TLSv1.2", rejectUnauthorized: true };
+        }
       }
+    } else if (
+      sslMode === "REQUIRED" ||
+      sslMode === "VERIFY_CA" ||
+      sslMode === "VERIFY_IDENTITY" ||
+      url.hostname.toLowerCase().endsWith(".tidbcloud.com")
+    ) {
+      ssl = { minVersion: "TLSv1.2", rejectUnauthorized: true };
     }
   }
 
@@ -47,7 +60,8 @@ export function buildMysqlPoolOptions(
     waitForConnections: true,
     connectionLimit: options?.connectionLimit ?? 10,
     maxIdle: Math.min(5, options?.connectionLimit ?? 10),
-    idleTimeout: 60_000,
+    connectTimeout: 20_000,
+    idleTimeout: 30_000,
     enableKeepAlive: true,
     keepAliveInitialDelay: 10_000,
     queueLimit: 0,

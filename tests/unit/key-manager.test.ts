@@ -6,6 +6,7 @@ import {
   getGeminiKeyCooldownRemainingMs,
   getGeminiModels,
   isGeminiRateLimitError,
+  isGeminiServiceUnavailableError,
   resolveGeminiKeyChain,
   runWithGeminiRotation,
 } from "@/lib/ai/key-manager";
@@ -176,6 +177,23 @@ describe("key-manager - BYOK Priority, Rotation & Rate-Limit Handling", () => {
 
     expect(runnerFn).toHaveBeenCalledTimes(1);
     expect(sleepFn).not.toHaveBeenCalled();
+  });
+
+  it("detects service-unavailable (503) errors across status, cause, and message", () => {
+    expect(isGeminiServiceUnavailableError({ statusCode: 503 })).toBe(true);
+    expect(
+      isGeminiServiceUnavailableError({
+        cause: { error: { code: "service_unavailable" } },
+      })
+    ).toBe(true);
+    expect(
+      isGeminiServiceUnavailableError(
+        new Error("gemini-3.8-flash is currently experiencing high demand")
+      )
+    ).toBe(true);
+    expect(
+      isGeminiServiceUnavailableError(new Error("Validation failed"))
+    ).toBe(false);
   });
 
   it("detects rate-limit errors across nested properties and returns configured Gemini models", () => {

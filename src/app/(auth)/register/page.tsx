@@ -45,8 +45,8 @@ const ACCOUNT_BENEFITS = [
   },
   {
     icon: Layers,
-    title: "Đồng bộ tiến độ và sao lưu dữ liệu",
-    detail: "Sao lưu và khôi phục toàn bộ môn học, câu hỏi, lịch FSRS dạng tệp JSON.",
+    title: "Lộ trình ôn tập và nhắc lịch FSRS",
+    detail: "Tự động phân bổ phiên học theo ngày thi và lưu tiến độ ghi nhớ gắn theo tài khoản.",
   },
   {
     icon: CheckCircle2,
