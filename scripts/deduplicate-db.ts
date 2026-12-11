@@ -33,17 +33,35 @@ async function main() {
     process.env.SKIP_ENV_VALIDATION = "true";
   }
 
-  const [{ appDb, appPool }, { fsrsCards, questionReports, reviewLogs, studyItems, subjects }] =
-    await Promise.all([
-      import("../src/lib/db"),
-      import("../src/lib/db/schema"),
-    ]);
+  const [
+    { appDb, appPool },
+    { fsrsCards, questionReports, reviewLogs, studyItems, subjects },
+    { ensureSharedCatalogSchema },
+  ] = await Promise.all([
+    import("../src/lib/db"),
+    import("../src/lib/db/schema"),
+    import("../src/lib/catalog/bootstrap"),
+  ]);
+
+  let targetLabel = "unknown";
+  try {
+    const rawUrl = process.env.DATABASE_URL;
+    if (rawUrl) {
+      const parsedUrl = new URL(rawUrl);
+      targetLabel = `${parsedUrl.hostname}:${parsedUrl.port || "3306"}${parsedUrl.pathname}`;
+    }
+  } catch {
+    targetLabel = "configured-db";
+  }
 
   console.log(
-    `[DB_DEDUP] Chế độ: ${opts.apply ? "APPLY (Gộp FSRS/Reports & Xóa bản trùng)" : "DRY-RUN (Chỉ kiểm tra, không sửa DB)"}`
+    `[DB_DEDUP] Mục tiêu: ${targetLabel} | Chế độ: ${opts.apply ? "APPLY (Gộp FSRS/Reports & Xóa bản trùng)" : "DRY-RUN (Chỉ kiểm tra, không sửa DB)"}`
   );
 
   try {
+    if (opts.apply) {
+      await ensureSharedCatalogSchema(appPool);
+    }
     const subjectRows = await appDb
       .select({
         id: subjects.id,
