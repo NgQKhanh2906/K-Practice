@@ -14,9 +14,13 @@
     "db:generate": "drizzle-kit generate",
     "db:seed": "tsx src/lib/db/seed.ts",
     "db:verify": "tsx scripts/verify-db.ts",
+    "db:dedup": "tsx scripts/deduplicate-db.ts --dry-run",
+    "db:dedup:apply": "tsx scripts/deduplicate-db.ts --apply",
     "materials:compile": "tsx scripts/materials-sync.ts --compile-only",
     "materials:upsert": "tsx scripts/materials-sync.ts --upsert-only",
-    "materials:sync": "tsx scripts/materials-sync.ts"
+    "materials:sync": "tsx scripts/materials-sync.ts",
+    "materials:dedup": "tsx scripts/deduplicate-materials.ts --dry-run",
+    "materials:dedup:apply": "tsx scripts/deduplicate-materials.ts --apply"
   },
   "dependencies": {
     "@ai-sdk/google": "latest",

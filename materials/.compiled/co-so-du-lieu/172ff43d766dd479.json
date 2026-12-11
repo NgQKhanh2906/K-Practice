@@ -1284,27 +1284,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:47",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 13,
-      "content_json": {
-        "question_markdown": "Cho các phụ thuộc hàm{B Q -> L, L -> H} của lược đồ quan hệ S(B Q L H), phụ thuộc hàm B -> H có thể được suy ra nhờ vào:",
-        "options": [
-          "Luật phản xạ",
-          "Luật thêm vào",
-          "Luật bắc cầu",
-          "Tất cả điều sai."
-        ],
-        "correct_answer": 3,
-        "explanation": "",
-        "source_page": 13
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:48",
       "item_type": "mcq",
       "topic_tag": "Cơ sở dữ liệu tổng hợp",

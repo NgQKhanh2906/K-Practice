@@ -13,7 +13,11 @@ import {
 import { buildOcrExtractionSystemPrompt } from "@/lib/ai/prompts";
 import { ocrExtractionObjectSchema } from "@/lib/ai/schemas";
 import { requireSession } from "@/lib/auth/session";
-import { visibleSubjectsWhere } from "@/lib/catalog/shared-catalog";
+import {
+  visibleStudyItemsWhere,
+  visibleSubjectsWhere,
+} from "@/lib/catalog/shared-catalog";
+import { createDuplicateChecker } from "@/lib/dedup/study-item-dedup";
 import { appDb } from "@/lib/db";
 import {
   documentChunks,
@@ -409,6 +413,7 @@ export async function POST(request: Request, context: RouteContext) {
 
     let itemsExtracted = 0;
     let itemsNeedingVerification = 0;
+    let duplicatesSkipped = 0;
 
     if (body.extract_items) {
       const hasTextPayload = batchSections.some(
@@ -503,6 +508,33 @@ export async function POST(request: Request, context: RouteContext) {
         const extractedItems = extractedResult.object.items ?? [];
         const now = new Date();
 
+        // Nạp các câu hỏi hiện có của môn học (cả Kho dùng chung và cá nhân) để lọc trùng trước khi ghi DB
+        const existingSubjectItems = await appDb
+          .select({
+            id: studyItems.id,
+            itemType: studyItems.itemType,
+            contentJson: studyItems.contentJson,
+            isVerified: studyItems.isVerified,
+            isSystem: studyItems.isSystem,
+          })
+          .from(studyItems)
+          .where(
+            and(
+              eq(studyItems.subjectId, doc.subjectId),
+              visibleStudyItemsWhere(session.user.id)
+            )
+          );
+
+        const dedupChecker = createDuplicateChecker(
+          existingSubjectItems.map((row) => ({
+            id: row.id,
+            itemType: row.itemType,
+            contentJson: row.contentJson,
+            isVerified: row.isVerified,
+            isSystem: row.isSystem,
+          }))
+        );
+
         for (const rawItem of extractedItems) {
           const itemId = crypto.randomUUID();
           const clampedPage = Math.max(
@@ -585,6 +617,20 @@ export async function POST(request: Request, context: RouteContext) {
             1,
             Math.min(3, Math.round(rawItem.difficulty_level || 2))
           );
+
+          if (
+            dedupChecker.isDuplicateAndRemember({
+              id: itemId,
+              itemType: rawItem.item_type,
+              contentJson,
+              isVerified,
+              isSystem: false,
+              confidenceScore: rawItem.confidence_score,
+            })
+          ) {
+            duplicatesSkipped += 1;
+            continue;
+          }
 
           await appDb.insert(studyItems).values({
             id: itemId,
@@ -687,6 +733,7 @@ export async function POST(request: Request, context: RouteContext) {
       total_pages: totalPages,
       chunks_created: chunksCreated,
       items_extracted: itemsExtracted,
+      duplicates_skipped: duplicatesSkipped,
       items_needing_verification: itemsNeedingVerification,
       next_cooldown_ms: nextStatus === "completed" ? 0 : cooldownMs,
     });

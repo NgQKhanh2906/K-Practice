@@ -535,27 +535,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:22",
-      "item_type": "mcq",
-      "topic_tag": "Dạng chuẩn và BCNF",
-      "taxonomy_tag": null,
-      "difficulty_level": 3,
-      "confidence_score": 1,
-      "source_page": 77,
-      "content_json": {
-        "question_markdown": "Cho `R(A,B,C,D)`, `F = {A->B, B->A, C->D, D->C}`. Giả sử `R` ở 1NF. Dạng chuẩn cao nhất là:",
-        "options": [
-          "BCNF",
-          "chỉ 1NF",
-          "3NF (nhưng không phải BCNF)",
-          "2NF (nhưng không phải 3NF)"
-        ],
-        "correct_answer": 2,
-        "explanation": "Các khóa ứng viên là `AC, AD, BC, BD` nên mọi thuộc tính đều là thuộc tính khóa (tự động đạt 3NF). Tuy nhiên các vế trái `A, B, C, D` đều không phải siêu khóa nên không đạt BCNF.",
-        "source_page": 77
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:23",
       "item_type": "mcq",
       "topic_tag": "Phủ tối thiểu và Tương đương FD",
@@ -574,27 +553,6 @@
         "correct_answer": 1,
         "explanation": "Từ `F1`, `A+ = {A,B,C,D}` nên `F1` suy ra toàn bộ `F2`. Ngược lại trong `F2`, `B+ = {B}` và `C+ = {C}` nên `F2` không suy ra `B->C` và `C->D`.",
         "source_page": 78
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:24",
-      "item_type": "mcq",
-      "topic_tag": "Hệ tiên đề Armstrong và Suy diễn FD",
-      "taxonomy_tag": null,
-      "difficulty_level": 1,
-      "confidence_score": 1,
-      "source_page": 79,
-      "content_json": {
-        "question_markdown": "Cho `R(A,B,C,D,E)`, `F = {AB->C, C->D, D->E}`. Phụ thuộc hàm nào suy ra được?",
-        "options": [
-          "B->E",
-          "E->A",
-          "A->E",
-          "AB->E"
-        ],
-        "correct_answer": 3,
-        "explanation": "Bắc cầu từ `AB->C->D->E` cho `AB->E`.",
-        "source_page": 79
       }
     },
     {
@@ -703,27 +661,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:30",
-      "item_type": "mcq",
-      "topic_tag": "Bao đóng tập thuộc tính",
-      "taxonomy_tag": null,
-      "difficulty_level": 1,
-      "confidence_score": 1,
-      "source_page": 85,
-      "content_json": {
-        "question_markdown": "Cho `R(A,B,C,D,E,F)`, `F = {AB->D, D->E, E->B, C->F}`. Bao đóng `(AC)+` là:",
-        "options": [
-          "{A, B, C, D, F}",
-          "{A, C}",
-          "{A, C, F}",
-          "{A, C, D, E, F}"
-        ],
-        "correct_answer": 2,
-        "explanation": "Từ `{A,C}`, chỉ dùng được `C->F` để thu được `{A, C, F}`.",
-        "source_page": 85
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:31",
       "item_type": "mcq",
       "topic_tag": "Khóa ứng viên",
@@ -742,27 +679,6 @@
         "correct_answer": 1,
         "explanation": "`A` không nằm ở vế phải và `A+ = {A,B,C}`.",
         "source_page": 86
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:32",
-      "item_type": "mcq",
-      "topic_tag": "Hệ tiên đề Armstrong và Suy diễn FD",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 87,
-      "content_json": {
-        "question_markdown": "Cho `R(A,B,C,D,E)`, `F = {AB->D, D->E, C->A}`. Phụ thuộc hàm nào suy ra được?",
-        "options": [
-          "B->E",
-          "C->E",
-          "BC->E",
-          "AC->D"
-        ],
-        "correct_answer": 2,
-        "explanation": "Từ `{B,C}`, áp dụng `C->A` được `{A,B,C}`, sau đó `AB->D->E` cho `E`. Vậy `BC->E` suy ra được.",
-        "source_page": 87
       }
     },
     {
@@ -787,27 +703,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:34",
-      "item_type": "mcq",
-      "topic_tag": "Hệ tiên đề Armstrong và Suy diễn FD",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 89,
-      "content_json": {
-        "question_markdown": "Cho `R(A,B,C,D,E)`, `F = {A->B, B->A, AC->D, D->E}`. Phụ thuộc hàm nào suy ra được?",
-        "options": [
-          "B->D",
-          "BC->E",
-          "C->E",
-          "A->E"
-        ],
-        "correct_answer": 1,
-        "explanation": "Từ `BC`, `B->A` cho `A`, có `{A,C}` kéo theo `D` rồi `E`, suy ra `BC->E`.",
-        "source_page": 89
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:35",
       "item_type": "mcq",
       "topic_tag": "Bao đóng tập thuộc tính",
@@ -826,27 +721,6 @@
         "correct_answer": 1,
         "explanation": "`A->BC`, `C->D`, kết hợp `B, D` cho `E` (`BD->E`), rồi `E->F`, được toàn bộ `{A, B, C, D, E, F}`.",
         "source_page": 90
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:36",
-      "item_type": "mcq",
-      "topic_tag": "Phủ tối thiểu và Tương đương FD",
-      "taxonomy_tag": null,
-      "difficulty_level": 1,
-      "confidence_score": 1,
-      "source_page": 91,
-      "content_json": {
-        "question_markdown": "Cho `R(A,B,C,D,E)`, `F = {A->B, B->C, A->C, AC->D}`. Phụ thuộc hàm nào dư thừa?",
-        "options": [
-          "A->C",
-          "B->C",
-          "AC->D",
-          "A->B"
-        ],
-        "correct_answer": 0,
-        "explanation": "`A->B` và `B->C` suy ra `A->C` nên `A->C` dư thừa.",
-        "source_page": 91
       }
     },
     {
@@ -934,48 +808,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:41",
-      "item_type": "mcq",
-      "topic_tag": "Bao đóng tập thuộc tính",
-      "taxonomy_tag": null,
-      "difficulty_level": 1,
-      "confidence_score": 1,
-      "source_page": 96,
-      "content_json": {
-        "question_markdown": "Cho `R(A,B,C,D,E)`, `F = {A->C, C->E, BE->D}`. Bao đóng `A+` là:",
-        "options": [
-          "{A, B, C, D, E}",
-          "{A, C, E}",
-          "{A, C}",
-          "{A, E}"
-        ],
-        "correct_answer": 1,
-        "explanation": "`A->C->E` cho `{A, C, E}`.",
-        "source_page": 96
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:42",
-      "item_type": "mcq",
-      "topic_tag": "Phủ tối thiểu và Tương đương FD",
-      "taxonomy_tag": null,
-      "difficulty_level": 1,
-      "confidence_score": 1,
-      "source_page": 97,
-      "content_json": {
-        "question_markdown": "Cho `R(A,B,C,D,E)`, `F = {AB->C, A->C, C->D, D->E}`. Phụ thuộc hàm nào dư thừa?",
-        "options": [
-          "A->C",
-          "C->D",
-          "D->E",
-          "AB->C"
-        ],
-        "correct_answer": 3,
-        "explanation": "Do `A->C` suy ra ngay `AB->C` bằng luật gia tăng, nên `AB->C` dư thừa.",
-        "source_page": 97
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:43",
       "item_type": "mcq",
       "topic_tag": "Phủ tối thiểu và Tương đương FD",
@@ -1039,27 +871,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:46",
-      "item_type": "mcq",
-      "topic_tag": "Bao đóng tập thuộc tính",
-      "taxonomy_tag": null,
-      "difficulty_level": 1,
-      "confidence_score": 1,
-      "source_page": 101,
-      "content_json": {
-        "question_markdown": "Cho `R(A,B,C,D,E,F)`, `F = {AC->D, D->E, E->B, B->F}`. Bao đóng `(AC)+` là:",
-        "options": [
-          "{A, C}",
-          "{A, C, D, F}",
-          "{A, C, D, E}",
-          "{A, B, C, D, E, F}"
-        ],
-        "correct_answer": 3,
-        "explanation": "`AC->D->E->B->F` phủ kín `{A, B, C, D, E, F}`.",
-        "source_page": 101
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:47",
       "item_type": "mcq",
       "topic_tag": "Hệ tiên đề Armstrong và Suy diễn FD",
@@ -1081,27 +892,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:48",
-      "item_type": "mcq",
-      "topic_tag": "Bao đóng tập thuộc tính",
-      "taxonomy_tag": null,
-      "difficulty_level": 1,
-      "confidence_score": 1,
-      "source_page": 103,
-      "content_json": {
-        "question_markdown": "Cho `R(A,B,C,D,E)`, `F = {A->B, B->C, AC->D, D->E}`. Bao đóng `A+` là:",
-        "options": [
-          "{A, B, C, D, E}",
-          "{A, B, C}",
-          "{A, B, C, D}",
-          "{A, B, C, E}"
-        ],
-        "correct_answer": 0,
-        "explanation": "`A->B->C` kết hợp `A, C` cho `D` và `E`, thu được `{A, B, C, D, E}`.",
-        "source_page": 103
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:49",
       "item_type": "mcq",
       "topic_tag": "Dạng chuẩn và BCNF",
@@ -1120,27 +910,6 @@
         "correct_answer": 1,
         "explanation": "Khóa duy nhất là `AC`. Cả `A->B` và `C->D` đều là phụ thuộc bộ phận vào một phần của khóa `AC`, nên `R` chỉ đạt 1NF.",
         "source_page": 104
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p2.items.json:4711ad7f3303:mcq:50",
-      "item_type": "mcq",
-      "topic_tag": "Phủ tối thiểu và Tương đương FD",
-      "taxonomy_tag": null,
-      "difficulty_level": 1,
-      "confidence_score": 1,
-      "source_page": 105,
-      "content_json": {
-        "question_markdown": "Cho `R(A,B,C,D,E)`, `F = {A->BC, A->B, B->D, D->E}`. Phụ thuộc hàm nào dư thừa?",
-        "options": [
-          "A->BC",
-          "A->B",
-          "B->D",
-          "D->E"
-        ],
-        "correct_answer": 1,
-        "explanation": "Từ `A->BC` tách được `A->B`, nên `A->B` dư thừa.",
-        "source_page": 105
       }
     },
     {

@@ -831,27 +831,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:22",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 5,
-      "content_json": {
-        "question_markdown": "Mô hình CSDL phân cấp là mô hình?",
-        "options": [
-          "Dữ liệu được biểu diễn bằng con trỏ",
-          "Dữ liệu được biểu diễn bằng mối quan hệ thực thể",
-          "Dữ liệu được biểu diễn bằng bảng",
-          "Dữ liệu được biểu diễn bằng cấu trúc cây"
-        ],
-        "correct_answer": 3,
-        "explanation": "",
-        "source_page": 5
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:23",
       "item_type": "mcq",
       "topic_tag": "Cơ sở dữ liệu (356 câu)",
@@ -936,24 +915,24 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:27",
+      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:115",
       "item_type": "mcq",
       "topic_tag": "Cơ sở dữ liệu (356 câu)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
-      "source_page": 5,
+      "source_page": 19,
       "content_json": {
-        "question_markdown": "Ngôn ngữ thao tác dữ liệu quan hệ?",
+        "question_markdown": "Ngôn ngữ thao tác dữ liệu quan hệ:",
         "options": [
-          "Phức tạp, tổn thất thông tin",
-          "Đơn giản và thụân tiện cho người sử dụng",
           "Không toàn vẹn dữ liệu",
-          "Đơn giản nhưng không tiện lợi cho người sử dụng"
+          "Đơn giản nhưng không tiện lợi cho người sử dụng.",
+          "Phức tạp, tổn thất thông tin",
+          "Đơn giản và thụân tiện cho người sử dụng"
         ],
-        "correct_answer": 1,
-        "explanation": "",
-        "source_page": 5
+        "correct_answer": 3,
+        "explanation": "Ngôn ngữ thao tác dữ liệu quan hệ đơn giản và thuận tiện cho người sử dụng (nhất quán với câu cùng nội dung ở trang 5; bản PDF trang 19 tô nhầm).",
+        "source_page": 19
       }
     },
     {
@@ -1143,27 +1122,6 @@
         "correct_answer": 2,
         "explanation": "",
         "source_page": 6
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:37",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 7,
-      "content_json": {
-        "question_markdown": "Người sử dụng có thể truy nhập?",
-        "options": [
-          "Toàn bộ cơ sở dữ liệu",
-          "Hạn chế",
-          "Một phần cơ sở dữ liệu",
-          "Phụ thuộc vào quyền truy nhập"
-        ],
-        "correct_answer": 3,
-        "explanation": "",
-        "source_page": 7
       }
     },
     {
@@ -2007,27 +1965,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:78",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 13,
-      "content_json": {
-        "question_markdown": "An toàn dữ liệu có thể hiểu là:",
-        "options": [
-          "Ngăn chặn các truy nhập trái phép, sai quy định từ trong ra hoặc từ ngoài vào...",
-          "Tính nhất quán và toàn vẹn dữ liệu.",
-          "Dễ dàng cho công việc bảo trì dữ liệu.",
-          "Thống nhất các tiêu chuẩn, thủ tục và các biện pháp bảo vệ, an toàn dữ liệu"
-        ],
-        "correct_answer": 0,
-        "explanation": "",
-        "source_page": 13
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:79",
       "item_type": "mcq",
       "topic_tag": "Cơ sở dữ liệu (356 câu)",
@@ -2070,48 +2007,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:81",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 14,
-      "content_json": {
-        "question_markdown": "Mô hình ngoài là:",
-        "options": [
-          "Nội dung thông tin của toàn bộ CSDL",
-          "Nội dung thông tin của một phần dữ liệu dưới cách nhìn của người sử dụng.",
-          "Nội dung thông tin của toàn bộ CSDL dưới cách nhìn của người sử dụng.",
-          "Nội dung thông tin của một phần cơ sở dữ liệu"
-        ],
-        "correct_answer": 1,
-        "explanation": "",
-        "source_page": 14
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:82",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 14,
-      "content_json": {
-        "question_markdown": "Mô hình trong là:",
-        "options": [
-          "Mô hình biểu diễn cơ sở dữ liệu trìu tượng ở mức quan niệm.",
-          "Có nhiều cách biểu diễn CSDL dưới dạng lưu trữ vật lý.",
-          "Mô hình lưu trữ vật lý dữ liệu.",
-          "Là một trong các mô hình biểu diễn CSDL dưới dạng lưu trữ vật lý."
-        ],
-        "correct_answer": 2,
-        "explanation": "",
-        "source_page": 14
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:83",
       "item_type": "mcq",
       "topic_tag": "Cơ sở dữ liệu (356 câu)",
@@ -2133,27 +2028,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:84",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 15,
-      "content_json": {
-        "question_markdown": "Ánh xạ quan niệm-ngoài:",
-        "options": [
-          "Quan hệ giữa mô hình ngoài và mô hình ngoài",
-          "Quan hệ giữa mô hình trong và mô hình trong",
-          "Quan hệ môt-một giữa mô hình ngoài và mô hình dữ liệu.",
-          "Quan hệ giữa mô hình ngoài và mô hình trong."
-        ],
-        "correct_answer": 2,
-        "explanation": "",
-        "source_page": 15
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:85",
       "item_type": "mcq",
       "topic_tag": "Cơ sở dữ liệu (356 câu)",
@@ -2170,27 +2044,6 @@
           "Bảo đảm tính độc lập dữ liệu"
         ],
         "correct_answer": 3,
-        "explanation": "",
-        "source_page": 15
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:86",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 15,
-      "content_json": {
-        "question_markdown": "Hệ quản trị CSDL DBMS (DataBase Management System) là:",
-        "options": [
-          "Đảm bảo an toàn, bảo mật dữ liệu và tính toàn vẹn dữ liệu.",
-          "Tạo cấu trúc dữ liệu tương ứng với mô hình dữ liệu.",
-          "Hệ thống phần mềm điều khiển các chiến lược truy nhập và tổ chức lưu trữ cơ sở dữ liệu.",
-          "Cập nhật, chèn thêm, loại bỏ hay sửa đổi dữ liệu mức tệp."
-        ],
-        "correct_answer": 2,
         "explanation": "",
         "source_page": 15
       }
@@ -2301,48 +2154,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:92",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 16,
-      "content_json": {
-        "question_markdown": "Khi thao tác bằng ngôn ngữ thao tác dữ liệu trên CSDL phân cấp:",
-        "options": [
-          "Có nhiều khả năng xẩy ra di thường thông tin.",
-          "Đảm bảo tính toàn vẹn của dữ liệu.",
-          "Đảm bảo tính độc lập của dữ liệu",
-          "Đảm bảo tính ổn định"
-        ],
-        "correct_answer": 0,
-        "explanation": "",
-        "source_page": 16
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:93",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 16,
-      "content_json": {
-        "question_markdown": "Đặc trưng cấu trúc của mô hình mạng là:",
-        "options": [
-          "Chứa các liên kết một - một và một - nhiều.",
-          "Chứa các liên kết một - một, một - nhiều và nhiều - nhiều.",
-          "Chứa các liên kết một - một, một - nhiều và nhiều - nhiều.",
-          "Chứa các liên kết nhiều - một và một - nhiều."
-        ],
-        "correct_answer": 0,
-        "explanation": "",
-        "source_page": 16
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:94",
       "item_type": "mcq",
       "topic_tag": "Cơ sở dữ liệu (356 câu)",
@@ -2448,27 +2259,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:99",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 17,
-      "content_json": {
-        "question_markdown": "Ràng buộc giải tích:",
-        "options": [
-          "Mối quan hệ giữa các thuộc tính được biểu diễn bằng các biểu thức toán học.",
-          "Quy tắc biểu diễn cấu trúc dữ liệu.",
-          "Các phép toán đại số quan hệ",
-          "Mô tả tính chất của các thuộc tính khi tạo lập CSDL"
-        ],
-        "correct_answer": 0,
-        "explanation": "",
-        "source_page": 17
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:100",
       "item_type": "mcq",
       "topic_tag": "Cơ sở dữ liệu (356 câu)",
@@ -2506,27 +2296,6 @@
           "Các máy khách chia sẻ gánh nặng xử lý của máy chủ trung tâm."
         ],
         "correct_answer": 1,
-        "explanation": "",
-        "source_page": 17
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:102",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 17,
-      "content_json": {
-        "question_markdown": "Đặc trưng của một mô hình dữ liệu:",
-        "options": [
-          "Mô hình dữ liệu đơn giản.",
-          "Biểu diễn dữ liệu đơn giản và không cấu trúc.",
-          "Tính ổn định, tính đơn giản, cần phải kiểm tra dư thừa , đối xứng và có cơ sở lý thuyết vững chắc.",
-          "Người sử dụng có quyền truy nhập tại mọi lúc, mọi nơi."
-        ],
-        "correct_answer": 2,
         "explanation": "",
         "source_page": 17
       }
@@ -2637,27 +2406,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:108",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 18,
-      "content_json": {
-        "question_markdown": "Trong CSDL mạng, khi thực hiện các phép tìm kiếm:",
-        "options": [
-          "Câu hỏi và kết quả các câu hỏi tìm kiếm không đối xứng với nhau.",
-          "CSDL càng lớn thì tìm kiếm càng phức tạp.",
-          "Câu hỏi và kết quả các câu hỏi tìm kiếm thường đối xứng với nhau.",
-          "Không phức tạp"
-        ],
-        "correct_answer": 2,
-        "explanation": "",
-        "source_page": 18
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:109",
       "item_type": "mcq",
       "topic_tag": "Cơ sở dữ liệu (356 câu)",
@@ -2674,27 +2422,6 @@
           "Chứa n thực thể"
         ],
         "correct_answer": 0,
-        "explanation": "",
-        "source_page": 18
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:110",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 18,
-      "content_json": {
-        "question_markdown": "Trong mô hình cơ sở dữ liệu quan hệ:",
-        "options": [
-          "Thứ tự của các cột là quan trọng.",
-          "Thứ tự của các cột là không quan trọng.",
-          "Thứ tự của các hàng là không quan trọng.",
-          "Thứ tự của các hàng là quan trọng."
-        ],
-        "correct_answer": 1,
         "explanation": "",
         "source_page": 18
       }
@@ -2784,27 +2511,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:115",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 19,
-      "content_json": {
-        "question_markdown": "Ngôn ngữ thao tác dữ liệu quan hệ:",
-        "options": [
-          "Không toàn vẹn dữ liệu",
-          "Đơn giản nhưng không tiện lợi cho người sử dụng.",
-          "Phức tạp, tổn thất thông tin",
-          "Đơn giản và thụân tiện cho người sử dụng"
-        ],
-        "correct_answer": 3,
-        "explanation": "Ngôn ngữ thao tác dữ liệu quan hệ đơn giản và thuận tiện cho người sử dụng (nhất quán với câu cùng nội dung ở trang 5; bản PDF trang 19 tô nhầm).",
-        "source_page": 19
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:116",
       "item_type": "mcq",
       "topic_tag": "Cơ sở dữ liệu (356 câu)",
@@ -2821,27 +2527,6 @@
           "Lược đồ khái niệm của một tổ chức."
         ],
         "correct_answer": 3,
-        "explanation": "",
-        "source_page": 19
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:117",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 19,
-      "content_json": {
-        "question_markdown": "Thực thể là:",
-        "options": [
-          "Các đối tượng và mối liên kết giữa các đối tượng",
-          "Các đối tượng dữ liệu",
-          "Các mối liên kết giữa các đối tượng.",
-          "Các quan hệ"
-        ],
-        "correct_answer": 1,
         "explanation": "",
         "source_page": 19
       }
@@ -3204,27 +2889,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:135",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 22,
-      "content_json": {
-        "question_markdown": "Mục tiêu của cơ sở dữ liệu là:",
-        "options": [
-          "Tính toàn vẹn của dữ liệu",
-          "Phản ánh trung thực thế giới hiện thực dữ liệu",
-          "Tính độc lập của dữ liệu.",
-          "Tính phụ thuộc dữ liệu."
-        ],
-        "correct_answer": 2,
-        "explanation": "",
-        "source_page": 22
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:136",
       "item_type": "mcq",
       "topic_tag": "Cơ sở dữ liệu (356 câu)",
@@ -3309,27 +2973,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:140",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 23,
-      "content_json": {
-        "question_markdown": "Cần thiết phải chuẩn hoá dữ liệu vì:",
-        "options": [
-          "Giá trị khoá nhận giá trị null hay giá trị không xác định.",
-          "Khi thực hiện các phép lưu trữ trên các quan hệ chưa được chuẩn hoá thường xuất hiện các dị thường thông tin.",
-          "Khi thực hiện các phép tách - kết nối tự nhiiên các quan hệ",
-          "Khi thực hiện các phép tìm kiếm, xuất hiện các dị thường thông tin."
-        ],
-        "correct_answer": 1,
-        "explanation": "",
-        "source_page": 23
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:141",
       "item_type": "mcq",
       "topic_tag": "Cơ sở dữ liệu (356 câu)",
@@ -3346,27 +2989,6 @@
           "Gây cản trở cho việc thực hiện các phép lưu trữ"
         ],
         "correct_answer": 2,
-        "explanation": "",
-        "source_page": 23
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:142",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 23,
-      "content_json": {
-        "question_markdown": "Mục tiêu của chuẩn hoá dữ liệu là:",
-        "options": [
-          "Đảm bảo tính nhất quán dữ liệu.",
-          "Triệt tiêu mức cao nhất khả năng xuất hiện các dị thường thông tin.",
-          "Đảm bảo tính bảo mật dữ liệu",
-          "Đảm bảo cho việc lưu trữ dữ liệu"
-        ],
-        "correct_answer": 1,
         "explanation": "",
         "source_page": 23
       }
@@ -3519,27 +3141,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:150",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 24,
-      "content_json": {
-        "question_markdown": "Có thể chèn thêm thông tin một loại cáp khi chưa được lắp đặt ?",
-        "options": [
-          "Không thể được. vì dị thường thông tin.",
-          "Không thể được. vì giá trị khoá không xác định",
-          "Không thể được. vì mâu thuẫn thông tin.",
-          "Có thể chèn được."
-        ],
-        "correct_answer": 1,
-        "explanation": "",
-        "source_page": 24
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:151",
       "item_type": "mcq",
       "topic_tag": "Cơ sở dữ liệu (356 câu)",
@@ -3577,27 +3178,6 @@
           "Không xuất hiện di thường thông tin khi thực hiện các phép lưu trữ"
         ],
         "correct_answer": 3,
-        "explanation": "",
-        "source_page": 24
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:153",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 24,
-      "content_json": {
-        "question_markdown": "Quan hệ gồm các thuộc tính mã số, họ tên và địa chỉ ở dạng chuẩn nào ?:",
-        "options": [
-          "Dạng chuẩn 3NF",
-          "Dạng chuẩn 2NF, không là 3NF",
-          "Dạng chuẩn 1NF, không là 2NF",
-          "Dạng chuẩn 2NF"
-        ],
-        "correct_answer": 0,
         "explanation": "",
         "source_page": 24
       }
@@ -3645,69 +3225,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:156",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 25,
-      "content_json": {
-        "question_markdown": "Ngôn ngữ thao tác dữ liệu là:",
-        "options": [
-          "Một tập các ký hiệu biểu diễn dữ liệu",
-          "Một tập các quy tắc biểu diễn dữ liệu.",
-          "Một tập các phép toán dùng để thao tác trên các hệ cơ sở dữ liệu",
-          "Một tập các phép toán dùng để cập nhật, bổ sung trên các hệ cơ sở dữ liệu."
-        ],
-        "correct_answer": 2,
-        "explanation": "",
-        "source_page": 25
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:157",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 25,
-      "content_json": {
-        "question_markdown": "Các toán hạng trong các phép toán là:",
-        "options": [
-          "Các thuộc tính",
-          "Các biểu thức",
-          "Các bộ n_giá trị",
-          "Các quan hệ"
-        ],
-        "correct_answer": 3,
-        "explanation": "",
-        "source_page": 25
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:158",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 25,
-      "content_json": {
-        "question_markdown": "Kết quả của các phép thao tác dữ liệu là:",
-        "options": [
-          "Quan hệ",
-          "Tệp dữ liệu",
-          "Chuỗi dữ liệu.",
-          "Cơ sở dữ liệu"
-        ],
-        "correct_answer": 0,
-        "explanation": "",
-        "source_page": 25
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:159",
       "item_type": "mcq",
       "topic_tag": "Cơ sở dữ liệu (356 câu)",
@@ -3747,27 +3264,6 @@
         "correct_answer": 3,
         "explanation": "",
         "source_page": 25
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:161",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 26,
-      "content_json": {
-        "question_markdown": "Phép sửa đổi là phép toán:",
-        "options": [
-          "Sửa đổi giá trị của một bộ hay một nhóm các bộ.",
-          "Sửa đổi giá trị của một số thuộc tính.",
-          "Sửa đổi mô tả các thuộc tính.",
-          "Sửa đổi giá trị của một quan hệ hay một nhóm các quan hệ"
-        ],
-        "correct_answer": 1,
-        "explanation": "",
-        "source_page": 26
       }
     },
     {
@@ -3855,27 +3351,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:166",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 26,
-      "content_json": {
-        "question_markdown": "Trong SQL, ngôn ngữ thao tác dữ liệu DML bao gồm các chức năng::",
-        "options": [
-          "Truy vấn thông tin, thêm, sửa, xoá dữ liệu",
-          "Bảo mật và quyền truy nhập.",
-          "Tạo, sửa và xóa cấu trúc quan hệ.",
-          "Tạo, sửa và xóa cấu trúc và đảm bảo bảo mật và quyền truy nhập."
-        ],
-        "correct_answer": 0,
-        "explanation": "",
-        "source_page": 26
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:167",
       "item_type": "mcq",
       "topic_tag": "Cơ sở dữ liệu (356 câu)",
@@ -3918,27 +3393,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:169",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 27,
-      "content_json": {
-        "question_markdown": "Phép toán tập hợp trong mệnh đề WHERE bao gồm:",
-        "options": [
-          "Các phép số học và các phép so sánh",
-          "Các phép đại số quan hệ",
-          "Các phép so sánh.",
-          "Biểu thức đại số"
-        ],
-        "correct_answer": 0,
-        "explanation": "",
-        "source_page": 27
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:170",
       "item_type": "mcq",
       "topic_tag": "Cơ sở dữ liệu (356 câu)",
@@ -3960,27 +3414,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:171",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 27,
-      "content_json": {
-        "question_markdown": "Phép chọn được thực hiện sau mệnh đề nào trong SELECT - FROM - WHERE",
-        "options": [
-          "GROUP BY HAVING",
-          "SELECT",
-          "WHERE",
-          "FROM"
-        ],
-        "correct_answer": 2,
-        "explanation": "Trong SQL, phép chọn (lọc bộ thỏa điều kiện) thực hiện ở mệnh đề WHERE sau FROM (bản PDF gốc tô nhầm chữ SELECT).",
-        "source_page": 27
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:172",
       "item_type": "mcq",
       "topic_tag": "Cơ sở dữ liệu (356 câu)",
@@ -3997,27 +3430,6 @@
           "Tách các quan hệ thành các quan hệ con, không tổn thất thông tin"
         ],
         "correct_answer": 2,
-        "explanation": "",
-        "source_page": 27
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:173",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 27,
-      "content_json": {
-        "question_markdown": "Ngôn ngữ đinh nghĩa dữ liệu - DDL (Data Definition Language).",
-        "options": [
-          "Được đặc tả bằng một ngôn ngữ dữ liệu",
-          "Được đặc tả bằng một ngôn ngữ, một phần của hệ quản trị cơ sở dữ liệu.",
-          "Được đặc tả bằng một phần của hệ quản trị cơ sở dữ liệu.",
-          "Được đặc tả bằng cách chương trùnh ứng dụng"
-        ],
-        "correct_answer": 1,
         "explanation": "",
         "source_page": 27
       }
@@ -4060,27 +3472,6 @@
           "Tối ưu về không gian lưu trữ."
         ],
         "correct_answer": 3,
-        "explanation": "",
-        "source_page": 28
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:176",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 28,
-      "content_json": {
-        "question_markdown": "Tối ưu theo nghĩa biến đổi một biểu thức đại số quan hệ:",
-        "options": [
-          "Cho cùng một kết quả với chi phí thời gian thực hiện và sử dụng bộ nhớ ít hơn.",
-          "Cho cùng một kết quả, không tổn thất thông tin.",
-          "Với chi phí thời gian ít hơn rất nhiều",
-          "Cho cùng một kết quả với chi phí bộ nhớ không nhiều"
-        ],
-        "correct_answer": 0,
         "explanation": "",
         "source_page": 28
       }
@@ -4142,27 +3533,6 @@
           "Chúng biểu diễn cùng một ánh xạ.",
           "Các kết quả giống nhau.",
           "Các quan hệ trong các biểu thức cùng miền xác định"
-        ],
-        "correct_answer": 1,
-        "explanation": "",
-        "source_page": 28
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:180",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 28,
-      "content_json": {
-        "question_markdown": "Khi thực hiện các phép toán trong một biểu thức quan hệ, thứ tự ưu tiên là :",
-        "options": [
-          "Phép kết nối được ưu tiên hơn so với phép chọ và chiếu",
-          "Các phép toán một ngôi có thứ tự ưu tiên cao hơn so với phép toán hai ngôi.",
-          "Phụ thuộc vào vị trí của các phép toán",
-          "Phép kết nối được ưu tiên hơn so với phép hợp, phép giao"
         ],
         "correct_answer": 1,
         "explanation": "",
@@ -4485,27 +3855,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:196",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 31,
-      "content_json": {
-        "question_markdown": "Chọn một khẳng định nào sau đây là đúng nhất :",
-        "options": [
-          "Sự không nhất quán dữ liệu trong lưu trữ làm cho dữ liệu mất đi tính toàn vẹn.",
-          "Tổ chức lưu trữ theo lý thuyết cơ sở dữ liệu, các thuộc tính có thể lặp lại.",
-          "Tính toàn vẹn dữ liệu đảm bảo dữ liệu luôn luôn đúng.",
-          "Tính nhất quán dữ liệu đảm bảo cho sự cập nhật, bổ sung dễ dàng"
-        ],
-        "correct_answer": 0,
-        "explanation": "",
-        "source_page": 31
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:197",
       "item_type": "mcq",
       "topic_tag": "Cơ sở dữ liệu (356 câu)",
@@ -4606,27 +3955,6 @@
           "Biểu diễn cơ sở dữ liệu trìu tượng ở mức thấp nhất."
         ],
         "correct_answer": 1,
-        "explanation": "",
-        "source_page": 31
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:202",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 31,
-      "content_json": {
-        "question_markdown": "Chọn một khẳng định nào sau đây là đúng nhất:",
-        "options": [
-          "Cấu trúc lưu trữ và các hệ chương trình ứng dụng trên độc lập với nhau.",
-          "Người sử dụng khi thao tác trên các cơ sở dữ liệu có thể làm thay đổi cấu trúc lưu trữ dữ liệu và chiến lược truy nhập cơ sở dữ liệu.",
-          "Mục tiêu của các hệ CSDL là: tính bất biến cuả các hệ ứng dụng đối với sự thay đổi trong cấu trúc lưu trữ và chiến lược truy nhập dữ liệu.",
-          "Dữ liệu được biểu diễn, mô tả nhiều cách khác nhau."
-        ],
-        "correct_answer": 2,
         "explanation": "",
         "source_page": 31
       }
@@ -5220,27 +4548,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:231",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 36,
-      "content_json": {
-        "question_markdown": "Chọn một khẳng định nào sau đây là đúng nhất:",
-        "options": [
-          "Chuẩn hoá dữ liệu là quá trình thực hiện các phép lưu trữ",
-          "Dữ liệu lưu trữ trong CSDL phản ảnh tính tính toàn vẹn dữ liệu.",
-          "Chuẩn hoá dữ liệu là quá trình tách quan hệ không làm tổn thất thông tin.",
-          "Quan hệ gốc được chứa trong quan hệ kết nối tự nhiên của các quan hệ chiếu."
-        ],
-        "correct_answer": 2,
-        "explanation": "",
-        "source_page": 36
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:232",
       "item_type": "mcq",
       "topic_tag": "Cơ sở dữ liệu (356 câu)",
@@ -5276,48 +4583,6 @@
           "Thông tin của R có thể nhận được từ các quan hệ chiếu ứng với phép tách j .",
           "Thông tin của R có thể nhận được từ các quan hệ khác",
           "Quan hệ R được khôi phục từ phép kết nối các quan hệ chiếu"
-        ],
-        "correct_answer": 1,
-        "explanation": "",
-        "source_page": 36
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:234",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 36,
-      "content_json": {
-        "question_markdown": "Chọn một khẳng định nào sau đây là đúng nhất: khi nói về mục tiêu :",
-        "options": [
-          "Tách quan hệ là thực hiện tối ưu truy vấn, tìm kiếm.",
-          "Tách quan hệ là thực hiện tối ưu lưu trữ, tiết kiệm bộ nhớ.",
-          "Tách quan hệ là nhằm đảm bảo tính độc lập dữ liệu.",
-          "Tách quan hệ là làm giảm nhẹ tính toán"
-        ],
-        "correct_answer": 2,
-        "explanation": "",
-        "source_page": 36
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:235",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 36,
-      "content_json": {
-        "question_markdown": "Chọn một khẳng định nào sau đây là đúng nhất:",
-        "options": [
-          "Khi thực hiện phép tách, quan hệ gốc bị tổn thất.",
-          "Khi thực hiện phép tách, quan hệ gốc có thể bị tổn thất.",
-          "Khi thực hiện phép tách, quan hệ gốc luôn luôn tổn thất",
-          "Khi thực hiện phép tách, quan hệ gốc không tổn thất."
         ],
         "correct_answer": 1,
         "explanation": "",
@@ -5490,27 +4755,6 @@
         "correct_answer": 1,
         "explanation": "",
         "source_page": 37
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:244",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 38,
-      "content_json": {
-        "question_markdown": "Chọn một khẳng định nào sau đây là đúng nhất khi khảo sát quan hệ gồm các thuộc tính: Mã cáp, tên cáp, giá, mã nước sản xuất,nước sản xuất:",
-        "options": [
-          "Là quan hệ 2NF và không chứa các phụ thuộc bắc cầu",
-          "Là quan hệ 3NF, không phải là quan hệ 2NF",
-          "Là quan hệ 3NF",
-          "Tồn tại phụ thuộc mà vế phải và trái không phải là thuộc tính khoá."
-        ],
-        "correct_answer": 3,
-        "explanation": "",
-        "source_page": 38
       }
     },
     {
@@ -6081,27 +5325,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:272",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 42,
-      "content_json": {
-        "question_markdown": "Hãy chọn từ/cụm từ tương ứng để hoàn thiện khẳng định sau: Tính độc lập dữ liệu là \"...... cuả các hệ ứng dụng đối với sự thay đổi trong cấu trúc lưu trữ và chiến lược truy nhập dữ liệu\".",
-        "options": [
-          "Nội dung thông tin.",
-          "Phương thức truy nhập.",
-          "Tính tất biến",
-          "Các chiến lược truy nhập"
-        ],
-        "correct_answer": 2,
-        "explanation": "",
-        "source_page": 42
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:273",
       "item_type": "mcq",
       "topic_tag": "Cơ sở dữ liệu (356 câu)",
@@ -6396,27 +5619,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:287",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 45,
-      "content_json": {
-        "question_markdown": "Hãy chọn từ/cụm từ tương ứng để hoàn thiện khảng định sau: Tính độc lập dữ liệu trong các hệ cơ sở dữ liệu quan hệ cao, thể hiện cấu trúc lưu trữ và chiến lược truy nhập có thể .........nhưng không thay đổi sơ đồ quan niệm và ngược lại.",
-        "options": [
-          "Không thay đổi",
-          "Thay đổi",
-          "Phụ thuộc lẫn nhau",
-          "Độc lập lẫn nhau"
-        ],
-        "correct_answer": 1,
-        "explanation": "",
-        "source_page": 45
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:288",
       "item_type": "mcq",
       "topic_tag": "Cơ sở dữ liệu (356 câu)",
@@ -6648,27 +5850,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:299",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 46,
-      "content_json": {
-        "question_markdown": "Hãy chọn từ/cụm từ tương ứng để hoàn thiện khẳng định sau: Một mô hình CSDL được coi là mô hình chuẩn hoá tốt, nếu........",
-        "options": [
-          "Các thuộc tính không khoá phụ thuộc hàm vào khoá.",
-          "Các thuộc tính không khoá phụ thuộc hàm đầy đủ vào khoá",
-          "Các thuộc tính khoá xác định duy nhất",
-          "Các thuộc tính không khoá không phụ thuộc bắc cầu vào khoá."
-        ],
-        "correct_answer": 1,
-        "explanation": "",
-        "source_page": 46
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:300",
       "item_type": "mcq",
       "topic_tag": "Cơ sở dữ liệu (356 câu)",
@@ -6811,27 +5992,6 @@
           "Thoả mãn một tân từ xác định."
         ],
         "correct_answer": 3,
-        "explanation": "",
-        "source_page": 48
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:307",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 48,
-      "content_json": {
-        "question_markdown": "Hãy chọn từ/cụm từ tương ứng để hoàn thiện khẳng định sau: Toán hạng trong các phép đại số quan hệ là các ......",
-        "options": [
-          "Các biểu thức toán học",
-          "Quan hệ hoặc các biểu thức quan hệ",
-          "Quan hệ hằng hoặc các biến biểu thị cho các quan hệ có bậc cố định.",
-          "Các biến biểu thị cho các quan hệ có bậc cố định."
-        ],
-        "correct_answer": 2,
         "explanation": "",
         "source_page": 48
       }
@@ -7068,27 +6228,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:319",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 50,
-      "content_json": {
-        "question_markdown": "Hãy chọn từ/cụm từ tương ứng để hoàn thiện khẳng định sau: Trong biểu thức quan hệ các toán hạng là .........",
-        "options": [
-          "Các phần tử",
-          "Các phụ thuộc hàm",
-          "Các thuộc tính.",
-          "Các quan hệ trong một CSDL"
-        ],
-        "correct_answer": 3,
-        "explanation": "",
-        "source_page": 50
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:320",
       "item_type": "mcq",
       "topic_tag": "Cơ sở dữ liệu (356 câu)",
@@ -7126,27 +6265,6 @@
           "Vi phạm tính độc lập và tính toàn vẹn dữ liệu"
         ],
         "correct_answer": 1,
-        "explanation": "",
-        "source_page": 50
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:322",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 50,
-      "content_json": {
-        "question_markdown": "Hãy chọn từ/cụm từ tương ứng để hoàn thiện khẳng định sau: Hình thức thông dụng nhất để nhận biết người sử dụng là mật khẩu......",
-        "options": [
-          "Đảm bảo toàn vẹn dữ liệu",
-          "Và các quy tắc bảo vệ cơ sở dữ liệu",
-          "Chỉ có hệ thống và người sử dụng biết.",
-          "Mới được phép truy nhập CSDL"
-        ],
-        "correct_answer": 2,
         "explanation": "",
         "source_page": 50
       }
@@ -7215,48 +6333,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:326",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 51,
-      "content_json": {
-        "question_markdown": "Hãy chọn từ/cụm từ tương ứng để hoàn thiện khẳng định sau: Toàn vẹn dữ liệu nghĩa là ......",
-        "options": [
-          "Dữ liệu trong CSDL luôn luôn chính xác tại mọi thời điểm",
-          "Có thể thực hiện các chiến lược truy nhập dữ liệu.",
-          "Bảo đảm tính độc lập dữ liệu tại mọi thời điểm",
-          "Có thể tìm kiếm tại mọi thời điểm"
-        ],
-        "correct_answer": 0,
-        "explanation": "",
-        "source_page": 51
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:327",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 51,
-      "content_json": {
-        "question_markdown": "Hãy chọn từ/cụm từ tương ứng để hoàn thiện khẳng định sau: Mô hình kiến trúc CSDL có 3 mức, thể hiện ............",
-        "options": [
-          "Tính nhất quán dữ liệu",
-          "Tính đơn giản thao tác dữ liệu",
-          "Tính toàn vẹn dữ liệu",
-          "Tính toàn độc lập dữ liệu"
-        ],
-        "correct_answer": 3,
-        "explanation": "",
-        "source_page": 51
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:328",
       "item_type": "mcq",
       "topic_tag": "Cơ sở dữ liệu (356 câu)",
@@ -7317,111 +6393,6 @@
         "correct_answer": 0,
         "explanation": "",
         "source_page": 51
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:331",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 52,
-      "content_json": {
-        "question_markdown": "Trong quan hệ 2NF, cấm tất cả các phụ thuộc không đầy đủ :",
-        "options": [
-          "Trong quan hệ 2NF, cấm tất cả các phụ thuộc không đầy đủ vào khoá.",
-          "Trong quan hệ 2NF, cấm tất cả các phụ thuộc đầy đủ vào khoá.",
-          "Trong quan hệ 2NF, các thuộc tính khoá phụ thuộc vào các tập con của khoá.",
-          "Trong quan hệ 2NF, các thuộc tính không khoá phụ thuộc vào khoá."
-        ],
-        "correct_answer": 0,
-        "explanation": "",
-        "source_page": 52
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:332",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 52,
-      "content_json": {
-        "question_markdown": "Chọn một khẳng định nào sau đây là đúng nhất:",
-        "options": [
-          "Trong quan hệ 3NF, các thuộc tính không khoá bằng rỗng.",
-          "Trong quan hệ 3NF, cấm các thuộc tính không khoá phụ thuộc vào thuộc tính có bao đóng khác Ω.",
-          "Trong quan hệ 3NF, cấm thuộc tính không khoá phụ thuộc vào các thuộc tính có bao đóng bằng Ω.",
-          "Trong quan hệ 3NF, các thuộc tính không khoá phụ thuộc hàm vào thuộc tính có bao đóng khác Ω."
-        ],
-        "correct_answer": 1,
-        "explanation": "",
-        "source_page": 52
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:333",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 52,
-      "content_json": {
-        "question_markdown": "Chọn một khẳng định nào sau đây là đúng nhất khi khảo sát quan hệ gồm các thuộc tính: Mã cáp, tên cáp, giá, mã nước sản xuất,nước sản xuất:",
-        "options": [
-          "Là quan hệ 2NF và không chứa các phụ thuộc bắc cầu",
-          "Là quan hệ 3NF, không phải là quan hệ 2NF",
-          "Là quan hệ 3NF",
-          "Tồn tại phụ thuộc mà vế phải và trái không phải là thuộc tính khoá."
-        ],
-        "correct_answer": 3,
-        "explanation": "",
-        "source_page": 52
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:334",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 52,
-      "content_json": {
-        "question_markdown": "Chọn một khẳng định nào sau đây là đúng nhất :",
-        "options": [
-          "Tách một quan hệ không 3NF thành nhiều quan hệ 3NF, tổn thất thông tin.",
-          "Từ một quan hệ 2NF tách thành nhiều quan hệ 3NF",
-          "Tách một quan hệ thành nhiều quan hệ 3NF, không mất thông tin.",
-          "Từ một quan hệ 2NF tách thành nhiều quan hệ 3NF, không làm mất thông tin."
-        ],
-        "correct_answer": 3,
-        "explanation": "",
-        "source_page": 52
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-356-marked.items.json:59f998fa4063:mcq:335",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu (356 câu)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 52,
-      "content_json": {
-        "question_markdown": "Xét quan hệ Ω = {A, B, C, D, E, G, H} và F = {C --> AB, D --> E, B --> G}.",
-        "options": [
-          "Khoá quan hệ là {B, C, A}.",
-          "Quan hệ có dạng chuẩn 3NF",
-          "Khoá quan hệ là {H, C, D}.",
-          "Tất cả đều sai"
-        ],
-        "correct_answer": 2,
-        "explanation": "",
-        "source_page": 52
       }
     }
   ],

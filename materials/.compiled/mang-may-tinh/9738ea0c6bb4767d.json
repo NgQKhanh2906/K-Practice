@@ -1538,27 +1538,6 @@
       }
     },
     {
-      "external_key": "mang-may-tinh:mmt-ngan-hang-1-marked.items.json:9738ea0c6bb4:mcq:61",
-      "item_type": "mcq",
-      "topic_tag": "Mạng máy tính INT1336",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 9,
-      "content_json": {
-        "question_markdown": "Theo mô hình OSI, định dạng ảnh JPG nằm ở tầng:",
-        "options": [
-          "Ứng dụng",
-          "Phiên",
-          "Trình diễn",
-          "Mạng"
-        ],
-        "correct_answer": 2,
-        "explanation": "",
-        "source_page": 9
-      }
-    },
-    {
       "external_key": "mang-may-tinh:mmt-ngan-hang-1-marked.items.json:9738ea0c6bb4:mcq:62",
       "item_type": "mcq",
       "topic_tag": "Mạng máy tính INT1336",
@@ -2525,27 +2504,6 @@
       }
     },
     {
-      "external_key": "mang-may-tinh:mmt-ngan-hang-1-marked.items.json:9738ea0c6bb4:mcq:108",
-      "item_type": "mcq",
-      "topic_tag": "Mạng máy tính INT1336",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 16,
-      "content_json": {
-        "question_markdown": "Định danh (identifier) của tiến trình bao gồm:",
-        "options": [
-          "Địa chỉ IP của host",
-          "Địa chỉ IP và số hiệu cổng liên kết với tiến trình trên host",
-          "Địa chỉ IP nguồn và địa chỉ IP đích",
-          "Địa chỉ IP nguồn, số hiệu cổng nguồn, địa chỉ IP đích, số hiệu cổng đích"
-        ],
-        "correct_answer": 1,
-        "explanation": "",
-        "source_page": 16
-      }
-    },
-    {
       "external_key": "mang-may-tinh:mmt-ngan-hang-1-marked.items.json:9738ea0c6bb4:mcq:109",
       "item_type": "mcq",
       "topic_tag": "Mạng máy tính INT1336",
@@ -2667,27 +2625,6 @@
           "Tất cả đều sai"
         ],
         "correct_answer": 0,
-        "explanation": "",
-        "source_page": 17
-      }
-    },
-    {
-      "external_key": "mang-may-tinh:mmt-ngan-hang-1-marked.items.json:9738ea0c6bb4:mcq:115",
-      "item_type": "mcq",
-      "topic_tag": "Mạng máy tính INT1336",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 17,
-      "content_json": {
-        "question_markdown": "Gói tin TCP yêu cầu kết nối sẽ có giá trị của các cờ:",
-        "options": [
-          "RST=1, SYN=1",
-          "ACK=1, SYN=1",
-          "ACK=0, SYN=1",
-          "FIN=1, SYN=0"
-        ],
-        "correct_answer": 2,
         "explanation": "",
         "source_page": 17
       }
@@ -3024,27 +2961,6 @@
           "Header length"
         ],
         "correct_answer": 2,
-        "explanation": "",
-        "source_page": 19
-      }
-    },
-    {
-      "external_key": "mang-may-tinh:mmt-ngan-hang-1-marked.items.json:9738ea0c6bb4:mcq:132",
-      "item_type": "mcq",
-      "topic_tag": "Mạng máy tính INT1336",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 19,
-      "content_json": {
-        "question_markdown": "Sau khi thực thể TCP gửi đi gói SYN segment với trường Sequence Number = 100, nó nhận được gói ACKSYN với truờng Sequence Number = 200. Trường Acknowledgment Number của gói ACKSYN này sẽ là:",
-        "options": [
-          "100",
-          "101",
-          "200",
-          "201"
-        ],
-        "correct_answer": 1,
         "explanation": "",
         "source_page": 19
       }
@@ -4373,27 +4289,6 @@
       }
     },
     {
-      "external_key": "mang-may-tinh:mmt-ngan-hang-1-marked.items.json:9738ea0c6bb4:mcq:196",
-      "item_type": "mcq",
-      "topic_tag": "Mạng máy tính INT1336",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 29,
-      "content_json": {
-        "question_markdown": "Giao thức nào dùng để chuyển đổi từ địa chỉ IP sang địa chỉ vật lý MAC:",
-        "options": [
-          "ARP",
-          "RARP",
-          "ICMP",
-          "TCP"
-        ],
-        "correct_answer": 0,
-        "explanation": "",
-        "source_page": 29
-      }
-    },
-    {
       "external_key": "mang-may-tinh:mmt-ngan-hang-1-marked.items.json:9738ea0c6bb4:mcq:197",
       "item_type": "mcq",
       "topic_tag": "Mạng máy tính INT1336",
@@ -4914,27 +4809,6 @@
           "Subnetwork address"
         ],
         "correct_answer": 1,
-        "explanation": "",
-        "source_page": 32
-      }
-    },
-    {
-      "external_key": "mang-may-tinh:mmt-ngan-hang-1-marked.items.json:9738ea0c6bb4:mcq:222",
-      "item_type": "mcq",
-      "topic_tag": "Mạng máy tính INT1336",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 32,
-      "content_json": {
-        "question_markdown": "Dịch vụ nào sau đây mà tầng liên kết dữ liệu phải cung cấp:",
-        "options": [
-          "Đặt gói tin tầng mạng vào các Frame",
-          "Định tuyến",
-          "Mã hoá các bit thành các tín hiệu vật lý",
-          "Tạo đường truyền tin cậy"
-        ],
-        "correct_answer": 0,
         "explanation": "",
         "source_page": 32
       }

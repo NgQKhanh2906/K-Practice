@@ -748,27 +748,6 @@
         "explanation": "Trước thắng lợi của quân Đồng Minh cuối 1944 đầu 1945, quân Pháp ở Đông Dương ráo riết hoạt động bí mật, chuẩn bị lực lượng chờ thời cơ phản công hất cẳng quân Nhật.",
         "source_page": 33
       }
-    },
-    {
-      "external_key": "lich-su-dang-cong-san-viet-nam:lsd-chuong-1-marked.items.json:5021d5062a48:mcq:33",
-      "item_type": "mcq",
-      "topic_tag": "Chương 1: Đảng ra đời và đấu tranh giành chính quyền",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 34,
-      "content_json": {
-        "question_markdown": "Nội dung nào dưới đây không phải là ý nghĩa lịch sử của phong trào cách mạng 1930 - 1931?",
-        "options": [
-          "Giải phóng một vùng đất đai rộng lớn làm căn cứ cho phong trào đấu tranh",
-          "Khẳng định trong thực tế quyền lãnh đạo và năng lực lãnh đạo cách mạng của giai cấp vô sản",
-          "Đem lại cho nông dân niềm tin vững chắc vào GCVS",
-          "Đem lại cho đông đảo quần chúng công nông niềm tin vào sức lực cách mạng vĩ đại của mình"
-        ],
-        "correct_answer": 0,
-        "explanation": "Phong trào cách mạng 1930–1931 tuy lập được chính quyền Xô viết ở một số vùng nông thôn Nghệ Tĩnh nhưng chưa giải phóng được vùng đất đai rộng lớn làm căn cứ địa cách mạng.",
-        "source_page": 34
-      }
     }
   ],
   "compiled_at": "2026-12-04T18:34:59.479Z",

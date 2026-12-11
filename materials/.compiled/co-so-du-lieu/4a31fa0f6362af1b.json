@@ -212,27 +212,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:7",
-      "item_type": "mcq",
-      "topic_tag": "Bao đóng tập thuộc tính",
-      "taxonomy_tag": null,
-      "difficulty_level": 1,
-      "confidence_score": 1,
-      "source_page": 8,
-      "content_json": {
-        "question_markdown": "`R(A,B,C,D,E)`, `F = {AB->C, C->A, A->D, D->E}`. Bao đóng `C+` là:",
-        "options": [
-          "{A, B, C, D, E}",
-          "{C, D, E}",
-          "{A, C}",
-          "{A, C, D, E}"
-        ],
-        "correct_answer": 3,
-        "explanation": "Từ `{C}` suy ra `A` (`C->A`), tiếp tục `A->D` và `D->E`, kết quả `{A, C, D, E}`.",
-        "source_page": 8
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:8",
       "item_type": "mcq",
       "topic_tag": "Dạng chuẩn và BCNF",
@@ -506,27 +485,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:21",
-      "item_type": "mcq",
-      "topic_tag": "Bao đóng tập thuộc tính",
-      "taxonomy_tag": null,
-      "difficulty_level": 1,
-      "confidence_score": 1,
-      "source_page": 22,
-      "content_json": {
-        "question_markdown": "Cho `R(A,B,C,D,E,F)`, `F = {A->B, B->D, CD->E, E->F}`. Bao đóng `(AC)+` là:",
-        "options": [
-          "{A, B, C, D, E, F}",
-          "{A, B, C, D}",
-          "{A, B, C, D, E}",
-          "{A, C, D, F}"
-        ],
-        "correct_answer": 0,
-        "explanation": "`A->B->D` cho `{A,B,C,D}`, sau đó `CD->E->F` cho đủ `{A, B, C, D, E, F}`.",
-        "source_page": 22
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:22",
       "item_type": "mcq",
       "topic_tag": "Phân rã BCNF và Lossless Join",
@@ -608,27 +566,6 @@
         "correct_answer": 1,
         "explanation": "Mỗi lược đồ con trong `{R1(C,D,E), R2(B,C), R3(A,B), R4(A,D)}` đều đạt BCNF (`CD`, `B`, `A`, `AD` là khóa từng bảng con) và `R4(A,D)` nối tiếp qua `A->B`, `B->C`, `CD->E` nên hoàn toàn lossless.",
         "source_page": 26
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:26",
-      "item_type": "mcq",
-      "topic_tag": "Bao đóng tập thuộc tính",
-      "taxonomy_tag": null,
-      "difficulty_level": 1,
-      "confidence_score": 1,
-      "source_page": 27,
-      "content_json": {
-        "question_markdown": "Cho `R(A,B,C,D,E)`, `F = {AB->C, C->A, A->D, D->E}`. Bao đóng `C+` là:",
-        "options": [
-          "{A, C}",
-          "{A, B, C, D, E}",
-          "{A, C, D, E}",
-          "{C, D, E}"
-        ],
-        "correct_answer": 2,
-        "explanation": "Từ `{C}` theo chuỗi `C->A->D->E` thu được `{A, C, D, E}`.",
-        "source_page": 27
       }
     },
     {
@@ -755,27 +692,6 @@
         "correct_answer": 1,
         "explanation": "`AB->C` dư thừa thuộc tính `B` ở vế trái vì đã có `A->C`. Loại bỏ `AB->C` và kiểm tra phần còn lại không dư thuộc tính hay FD nào nên được `{A->C, C->D, AD->E, E->B}`.",
         "source_page": 33
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:33",
-      "item_type": "mcq",
-      "topic_tag": "Bao đóng tập thuộc tính",
-      "taxonomy_tag": null,
-      "difficulty_level": 1,
-      "confidence_score": 1,
-      "source_page": 34,
-      "content_json": {
-        "question_markdown": "Cho `R(A,B,C,D,E,F)`, `F = {AB->C, C->A, A->D, D->E, E->F}`. Bao đóng `(BC)+` là:",
-        "options": [
-          "{A, B, C, D, E, F}",
-          "{A, B, C}",
-          "{B, C, D, E, F}",
-          "{A, B, C, D, E}"
-        ],
-        "correct_answer": 0,
-        "explanation": "`C->A->D->E->F` kết hợp với `B, C` cho toàn bộ `{A, B, C, D, E, F}`.",
-        "source_page": 34
       }
     },
     {
@@ -989,48 +905,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:44",
-      "item_type": "mcq",
-      "topic_tag": "Hệ tiên đề Armstrong và Suy diễn FD",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 45,
-      "content_json": {
-        "question_markdown": "Cho `R(A,B,C,D,E)`, `F = {A->B, B->C, C->D, AD->E}`. Phụ thuộc hàm nào suy ra được?",
-        "options": [
-          "B->E",
-          "C->E",
-          "D->E",
-          "A->E"
-        ],
-        "correct_answer": 3,
-        "explanation": "Vì `A->B->C->D` nên `A` xác định được cả `A` và `D`, kéo theo `E` qua `AD->E`.",
-        "source_page": 45
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:45",
-      "item_type": "mcq",
-      "topic_tag": "Bao đóng tập thuộc tính",
-      "taxonomy_tag": null,
-      "difficulty_level": 1,
-      "confidence_score": 1,
-      "source_page": 46,
-      "content_json": {
-        "question_markdown": "`R(A,B,C,D,E,F)`, `F = {F->A, A->B, B->C, CD->E}`. Bao đóng `F+` là:",
-        "options": [
-          "{A, C, F}",
-          "{A, B, C, F}",
-          "{A, B, C, D, E, F}",
-          "{F}"
-        ],
-        "correct_answer": 1,
-        "explanation": "`F->A->B->C` thu được `{A, B, C, F}`.",
-        "source_page": 46
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:46",
       "item_type": "mcq",
       "topic_tag": "Bao đóng tập thuộc tính",
@@ -1073,27 +947,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:48",
-      "item_type": "mcq",
-      "topic_tag": "Dạng chuẩn và BCNF",
-      "taxonomy_tag": null,
-      "difficulty_level": 1,
-      "confidence_score": 1,
-      "source_page": 49,
-      "content_json": {
-        "question_markdown": "Cho `R(A,B,C)`, `F = {A->B, B->C}` và giả sử `R` ở 1NF. Dạng chuẩn cao nhất của `R` là:",
-        "options": [
-          "2NF (không đạt 3NF)",
-          "Chỉ 1NF",
-          "3NF (không BCNF)",
-          "BCNF"
-        ],
-        "correct_answer": 0,
-        "explanation": "Khóa là `{A}` (1 thuộc tính nên đạt 2NF). Tồn tại phụ thuộc bắc cầu `A->B->C` nên không đạt 3NF.",
-        "source_page": 49
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:49",
       "item_type": "mcq",
       "topic_tag": "Bao đóng tập thuộc tính",
@@ -1133,27 +986,6 @@
         "correct_answer": 0,
         "explanation": "`C` và `D` không xuất hiện ở vế phải nên phải có trong mọi khóa. Kiểm tra `(BCD)+ = {B,C,D,A,E}`, còn `(CD)+ = {C,D,E}` chưa đủ, nên `BCD` là khóa ứng viên.",
         "source_page": 51
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:51",
-      "item_type": "mcq",
-      "topic_tag": "Hệ tiên đề Armstrong và Suy diễn FD",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 52,
-      "content_json": {
-        "question_markdown": "Cho `R(A,B,C,D,E,F)`, `F = {A->BC, B->D, DE->F}`. Phụ thuộc hàm nào suy ra được?",
-        "options": [
-          "CE->F",
-          "B->F",
-          "AE->F",
-          "A->F"
-        ],
-        "correct_answer": 2,
-        "explanation": "Từ `AE` có `A->BC` và `B->D`, kết hợp với `E` tạo thành `DE->F`, suy ra `AE->F`.",
-        "source_page": 52
       }
     },
     {

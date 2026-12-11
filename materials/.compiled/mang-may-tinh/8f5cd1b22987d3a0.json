@@ -33,6 +33,27 @@
   ],
   "items": [
     {
+      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:8",
+      "item_type": "mcq",
+      "topic_tag": "Mạng máy tính INT1336",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 11,
+      "content_json": {
+        "question_markdown": "Theo mô hình OSI, định dạng ảnh JPG nằm ở tầng:",
+        "options": [
+          "Ứng dụng",
+          "Phiên",
+          "Trình diễn",
+          "Mạng"
+        ],
+        "correct_answer": 2,
+        "explanation": "Chuẩn biểu diễn, mã hóa và nén dữ liệu đa phương tiện (như JPG) thuộc chức năng của tầng Trình diễn (Presentation).",
+        "source_page": 11
+      }
+    },
+    {
       "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:0",
       "item_type": "mcq",
       "topic_tag": "Mạng máy tính INT1336",
@@ -201,27 +222,6 @@
       }
     },
     {
-      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:8",
-      "item_type": "mcq",
-      "topic_tag": "Mạng máy tính INT1336",
-      "taxonomy_tag": null,
-      "difficulty_level": 1,
-      "confidence_score": 1,
-      "source_page": 11,
-      "content_json": {
-        "question_markdown": "Theo mô hình OSI, định dạng ảnh JPG nằm ở tầng:",
-        "options": [
-          "Ứng dụng",
-          "Phiên",
-          "Trình diễn",
-          "Mạng"
-        ],
-        "correct_answer": 2,
-        "explanation": "Chuẩn biểu diễn, mã hóa và nén dữ liệu đa phương tiện (như JPG) thuộc chức năng của tầng Trình diễn (Presentation).",
-        "source_page": 11
-      }
-    },
-    {
       "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:9",
       "item_type": "mcq",
       "topic_tag": "Mạng máy tính INT1336",
@@ -327,27 +327,6 @@
       }
     },
     {
-      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:14",
-      "item_type": "mcq",
-      "topic_tag": "Mạng máy tính INT1336",
-      "taxonomy_tag": null,
-      "difficulty_level": 1,
-      "confidence_score": 1,
-      "source_page": 21,
-      "content_json": {
-        "question_markdown": "TCP socket được xác định bởi:",
-        "options": [
-          "Địa chỉ IP nguồn, địa chỉ IP đích",
-          "Địa chỉ IP nguồn, số port nguồn, địa chỉ IP đích",
-          "Địa chỉ IP nguồn, địa chỉ IP đích, số port đích",
-          "Địa chỉ IP nguồn, số port nguồn, địa chỉ IP đích, số port đích"
-        ],
-        "correct_answer": 3,
-        "explanation": "Kết nối hướng kết nối TCP phân kênh dựa trên đủ bộ 4 thông số nguồn và đích.",
-        "source_page": 21
-      }
-    },
-    {
       "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:15",
       "item_type": "mcq",
       "topic_tag": "Mạng máy tính INT1336",
@@ -365,27 +344,6 @@
         ],
         "correct_answer": 2,
         "explanation": "Địa chỉ IPv4 dài 32 bit nên có tối đa $2^{32}$ địa chỉ (xác nhận theo chữ đỏ trên trang 23).",
-        "source_page": 23
-      }
-    },
-    {
-      "external_key": "mang-may-tinh:mmt-nh1-resolved-mcq.items.json:8f5cd1b22987:mcq:16",
-      "item_type": "mcq",
-      "topic_tag": "Mạng máy tính INT1336",
-      "taxonomy_tag": null,
-      "difficulty_level": 1,
-      "confidence_score": 1,
-      "source_page": 23,
-      "content_json": {
-        "question_markdown": "Giao thức OSPF sử dụng thuật toán tìm đường đi nào?",
-        "options": [
-          "Flooding",
-          "Distance vector routing",
-          "Link state",
-          "Bellman-Ford"
-        ],
-        "correct_answer": 2,
-        "explanation": "OSPF chạy thuật toán Link State (Dijkstra).",
         "source_page": 23
       }
     },

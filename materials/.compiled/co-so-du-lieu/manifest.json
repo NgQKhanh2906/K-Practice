@@ -31,7 +31,7 @@
       "artifact_file": "172ff43d766dd479.json",
       "source_type": "docx",
       "chunks_count": 36,
-      "items_count": 178,
+      "items_count": 177,
       "compiled_at": "2026-12-04T10:43:12.477Z"
     },
     "csdl-250-resolved.items.json": {
@@ -39,7 +39,7 @@
       "artifact_file": "47aa94e17dc5bea3.json",
       "source_type": "docx",
       "chunks_count": 15,
-      "items_count": 72,
+      "items_count": 70,
       "compiled_at": "2026-12-04T10:43:12.524Z"
     },
     "csdl-356-marked.items.json": {
@@ -47,7 +47,7 @@
       "artifact_file": "59f998fa4063b0c6.json",
       "source_type": "docx",
       "chunks_count": 45,
-      "items_count": 336,
+      "items_count": 287,
       "compiled_at": "2026-12-04T10:43:12.539Z"
     },
     "csdl-356-resolved.items.json": {
@@ -71,7 +71,7 @@
       "artifact_file": "e0f3856cfddb316a.json",
       "source_type": "docx",
       "chunks_count": 8,
-      "items_count": 41,
+      "items_count": 39,
       "compiled_at": "2026-12-04T10:43:12.597Z"
     },
     "csdl-lythuyet-1-p3.items.json": {
@@ -87,7 +87,7 @@
       "artifact_file": "4a31fa0f6362af1b.json",
       "source_type": "docx",
       "chunks_count": 7,
-      "items_count": 54,
+      "items_count": 46,
       "compiled_at": "2026-12-04T10:43:12.618Z"
     },
     "csdl-lythuyet-2-p2.items.json": {
@@ -95,9 +95,9 @@
       "artifact_file": "4711ad7f33036052.json",
       "source_type": "docx",
       "chunks_count": 8,
-      "items_count": 53,
+      "items_count": 42,
       "compiled_at": "2026-12-04T10:43:12.625Z"
     }
   },
-  "updated_at": "2026-12-04T10:43:12.627Z"
+  "updated_at": "2026-12-11T11:24:50.191Z"
 }
