@@ -13,6 +13,7 @@ import {
   LayoutDashboard,
   Loader2,
   Settings,
+  Trophy,
   UploadCloud,
   type LucideIcon,
 } from "lucide-react";
@@ -67,6 +68,12 @@ export const SIDEBAR_NAV_ITEMS: NavItem[] = [
     label: "SQL Lab",
     href: "/sql-lab",
     icon: Database,
+  },
+  {
+    label: "Thi thử & Xếp hạng",
+    href: "/contests",
+    icon: Trophy,
+    matchPrefixes: ["/contests", "/leaderboard"],
   },
   {
     label: "Cài đặt",

@@ -8,10 +8,12 @@ import {
   visibleStudyItemsWhere,
 } from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
-import { fsrsCards, studyItems, subjects } from "@/lib/db/schema";
+import { documents, fsrsCards, studyItems, subjects } from "@/lib/db/schema";
 import {
+  buildSubjectSlug,
   computeDaysLeft,
   createSubjectSchema,
+  deriveDepartmentPrefix,
   getTodayHcmDateString,
   serializeSubject,
 } from "@/lib/subjects/helpers";
@@ -25,38 +27,63 @@ export async function GET() {
 
     await ensureUserFsrsCards(userId);
 
-    const [subjectRows, dueRows, pendingRows] = await Promise.all([
-      getEffectiveSubjectsForUser(userId),
-      appDb
-        .select({
-          subjectId: studyItems.subjectId,
-          cnt: sql<number>`COUNT(*)`,
-        })
-        .from(fsrsCards)
-        .innerJoin(studyItems, eq(fsrsCards.studyItemId, studyItems.id))
-        .where(
-          and(
-            eq(fsrsCards.userId, userId),
-            visibleStudyItemsWhere(userId),
-            eq(studyItems.isVerified, true),
-            lte(fsrsCards.due, now)
+    const [subjectRows, dueRows, pendingRows, itemBreakdownRows, docCountRows] =
+      await Promise.all([
+        getEffectiveSubjectsForUser(userId),
+        appDb
+          .select({
+            subjectId: studyItems.subjectId,
+            cnt: sql<number>`COUNT(*)`,
+          })
+          .from(fsrsCards)
+          .innerJoin(studyItems, eq(fsrsCards.studyItemId, studyItems.id))
+          .where(
+            and(
+              eq(fsrsCards.userId, userId),
+              visibleStudyItemsWhere(userId),
+              eq(studyItems.isVerified, true),
+              lte(fsrsCards.due, now)
+            )
           )
-        )
-        .groupBy(studyItems.subjectId),
-      appDb
-        .select({
-          subjectId: studyItems.subjectId,
-          cnt: sql<number>`COUNT(*)`,
-        })
-        .from(studyItems)
-        .where(
-          and(
-            visibleStudyItemsWhere(userId),
-            eq(studyItems.isVerified, false)
+          .groupBy(studyItems.subjectId),
+        appDb
+          .select({
+            subjectId: studyItems.subjectId,
+            cnt: sql<number>`COUNT(*)`,
+          })
+          .from(studyItems)
+          .where(
+            and(
+              visibleStudyItemsWhere(userId),
+              eq(studyItems.isVerified, false)
+            )
           )
-        )
-        .groupBy(studyItems.subjectId),
-    ]);
+          .groupBy(studyItems.subjectId),
+        appDb
+          .select({
+            subjectId: studyItems.subjectId,
+            itemType: studyItems.itemType,
+            cnt: sql<number>`COUNT(*)`,
+          })
+          .from(studyItems)
+          .where(
+            and(
+              visibleStudyItemsWhere(userId),
+              eq(studyItems.isVerified, true)
+            )
+          )
+          .groupBy(studyItems.subjectId, studyItems.itemType),
+        appDb
+          .select({
+            subjectId: documents.subjectId,
+            cnt: sql<number>`COUNT(*)`,
+          })
+          .from(documents)
+          .where(
+            sql`(${documents.userId} = ${userId} OR ${documents.isSystem} = 1)`
+          )
+          .groupBy(documents.subjectId),
+      ]);
 
     const dueMap = new Map<string, number>();
     for (const r of dueRows) {
@@ -68,14 +95,43 @@ export async function GET() {
       pendingMap.set(r.subjectId, Number(r.cnt));
     }
 
-    const data = subjectRows.map((row) =>
-      serializeSubject(
+    const breakdownMap = new Map<
+      string,
+      { mcq: number; essay: number; sql: number; documents: number }
+    >();
+    const ensureBreakdown = (subjectId: string) => {
+      let entry = breakdownMap.get(subjectId);
+      if (!entry) {
+        entry = { mcq: 0, essay: 0, sql: 0, documents: 0 };
+        breakdownMap.set(subjectId, entry);
+      }
+      return entry;
+    };
+    for (const r of itemBreakdownRows) {
+      const entry = ensureBreakdown(r.subjectId);
+      if (r.itemType === "mcq") entry.mcq = Number(r.cnt);
+      else if (r.itemType === "essay") entry.essay = Number(r.cnt);
+      else if (r.itemType === "sql") entry.sql = Number(r.cnt);
+    }
+    for (const r of docCountRows) {
+      const entry = ensureBreakdown(r.subjectId);
+      entry.documents = Number(r.cnt);
+    }
+
+    const data = subjectRows.map((row) => ({
+      ...serializeSubject(
         row,
         dueMap.get(row.id) ?? 0,
         pendingMap.get(row.id) ?? 0,
         todayStr
-      )
-    );
+      ),
+      item_counts: breakdownMap.get(row.id) ?? {
+        mcq: 0,
+        essay: 0,
+        sql: 0,
+        documents: 0,
+      },
+    }));
 
     return ok(data);
   } catch (error) {
@@ -100,6 +156,8 @@ export async function POST(request: Request) {
       userId: session.user.id,
       name: parsed.name,
       code: parsed.code ? parsed.code : null,
+      slug: buildSubjectSlug(parsed.name, id),
+      departmentPrefix: deriveDepartmentPrefix(parsed.code, parsed.name),
       examDate: parsed.exam_date,
       bufferDays: parsed.buffer_days,
       severityWeight: parsed.severity_weight.toFixed(2),

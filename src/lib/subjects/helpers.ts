@@ -10,6 +10,57 @@ export const SUBJECT_COLOR_PRESETS = [
   "#4F46E5",
 ] as const;
 
+export function buildSubjectSlug(name: string, fallbackId?: string): string {
+  const folded = name
+    .normalize("NFC")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  if (folded) return folded.slice(0, 80);
+  return fallbackId ? `mon-${fallbackId.slice(0, 8)}` : "mon-hoc";
+}
+
+export function deriveDepartmentPrefix(
+  code?: string | null,
+  name?: string | null
+): string | null {
+  const rawCode = (code ?? "").trim().toUpperCase();
+  const codeMatch = rawCode.match(/^([A-Z]{2,5})\d/);
+  if (codeMatch) {
+    return codeMatch[1];
+  }
+  const lettersOnly = rawCode.match(/^([A-Z]{2,5})$/);
+  if (lettersOnly) {
+    return lettersOnly[1];
+  }
+  const normalizedName = (name ?? "").toLowerCase();
+  if (
+    normalizedName.includes("lịch sử đảng") ||
+    normalizedName.includes("triết học") ||
+    normalizedName.includes("kinh tế chính trị") ||
+    normalizedName.includes("chủ nghĩa xã hội") ||
+    normalizedName.includes("tư tưởng hồ chí minh") ||
+    normalizedName.includes("giải tích") ||
+    normalizedName.includes("đại số")
+  ) {
+    return "BAS";
+  }
+  if (
+    normalizedName.includes("cơ sở dữ liệu") ||
+    normalizedName.includes("hệ điều hành") ||
+    normalizedName.includes("mạng máy tính") ||
+    normalizedName.includes("lập trình") ||
+    normalizedName.includes("cấu trúc dữ liệu") ||
+    normalizedName.includes("công nghệ phần mềm")
+  ) {
+    return "INT";
+  }
+  return null;
+}
+
 export function getTodayHcmDateString(): string {
   return new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Ho_Chi_Minh",
@@ -132,11 +183,16 @@ export function serializeSubject(
 ) {
   const daysLeft = computeDaysLeft(row.examDate, todayStr);
   const targetRetention = daysLeft <= 14 ? 0.95 : Number(row.targetRetention);
+  const slug = row.slug || buildSubjectSlug(row.name, row.id);
+  const departmentPrefix =
+    row.departmentPrefix ?? deriveDepartmentPrefix(row.code, row.name);
   return {
     id: row.id,
     is_system: row.isSystem,
     name: row.name,
     code: row.code,
+    slug,
+    department_prefix: departmentPrefix,
     exam_date: row.examDate,
     buffer_days: row.bufferDays,
     severity_weight: Number(row.severityWeight),

@@ -37,6 +37,13 @@ const updateSettingsSchema = z.object({
     .optional(),
   regenerate_mcp_token: z.boolean().optional(),
   feynman_gate_enabled: z.boolean().optional(),
+  class_code: z
+    .string()
+    .trim()
+    .max(24, "Mã lớp tối đa 24 ký tự.")
+    .nullable()
+    .optional(),
+  leaderboard_opt_in: z.boolean().optional(),
 });
 
 function parseStoredGeminiKeys(encrypted: string | null): StoredGeminiKeys {
@@ -71,6 +78,8 @@ export async function GET() {
         id: users.id,
         dailyBudgetMins: users.dailyBudgetMins,
         feynmanGateEnabled: users.feynmanGateEnabled,
+        classCode: users.classCode,
+        leaderboardOptIn: users.leaderboardOptIn,
         encryptedGeminiKeys: users.encryptedGeminiKeys,
         mcpTokenHash: users.mcpTokenHash,
       })
@@ -88,6 +97,8 @@ export async function GET() {
     return ok({
       daily_budget_mins: user.dailyBudgetMins,
       feynman_gate_enabled: Boolean(user.feynmanGateEnabled),
+      class_code: user.classCode ?? null,
+      leaderboard_opt_in: Boolean(user.leaderboardOptIn),
       gemini_keys_masked: formatMaskedKeys(keys),
       has_mcp_token: Boolean(user.mcpTokenHash),
     });
@@ -108,6 +119,8 @@ export async function PUT(request: Request) {
         id: users.id,
         dailyBudgetMins: users.dailyBudgetMins,
         feynmanGateEnabled: users.feynmanGateEnabled,
+        classCode: users.classCode,
+        leaderboardOptIn: users.leaderboardOptIn,
         encryptedGeminiKeys: users.encryptedGeminiKeys,
         mcpTokenHash: users.mcpTokenHash,
       })
@@ -147,6 +160,14 @@ export async function PUT(request: Request) {
       parsed.daily_budget_mins ?? user.dailyBudgetMins;
     const nextFeynmanGateEnabled =
       parsed.feynman_gate_enabled ?? user.feynmanGateEnabled;
+    const nextClassCode =
+      parsed.class_code === undefined
+        ? user.classCode
+        : parsed.class_code === null || parsed.class_code === ""
+          ? null
+          : parsed.class_code.toUpperCase();
+    const nextLeaderboardOptIn =
+      parsed.leaderboard_opt_in ?? user.leaderboardOptIn;
 
     let plainMcpToken: string | undefined;
     let nextMcpTokenHash = user.mcpTokenHash;
@@ -161,6 +182,8 @@ export async function PUT(request: Request) {
       .set({
         dailyBudgetMins: nextDailyBudget,
         feynmanGateEnabled: nextFeynmanGateEnabled,
+        classCode: nextClassCode,
+        leaderboardOptIn: nextLeaderboardOptIn,
         encryptedGeminiKeys: nextEncryptedKeys,
         mcpTokenHash: nextMcpTokenHash,
         updatedAt: new Date(),
@@ -170,6 +193,8 @@ export async function PUT(request: Request) {
     return ok({
       daily_budget_mins: nextDailyBudget,
       feynman_gate_enabled: Boolean(nextFeynmanGateEnabled),
+      class_code: nextClassCode ?? null,
+      leaderboard_opt_in: Boolean(nextLeaderboardOptIn),
       gemini_keys_masked: formatMaskedKeys(mergedKeys),
       has_mcp_token: Boolean(nextMcpTokenHash),
       ...(plainMcpToken ? { plain_mcp_token: plainMcpToken } : {}),

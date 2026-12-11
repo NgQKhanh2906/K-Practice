@@ -27,7 +27,12 @@ import {
   type SubjectCompiledManifest,
 } from "@/lib/materials/compiled-types";
 import { filterUsableGeminiKeys } from "@/lib/rag/hybrid-search";
-import { computeDaysLeft, getTodayHcmDateString } from "@/lib/subjects/helpers";
+import {
+  buildSubjectSlug,
+  computeDaysLeft,
+  deriveDepartmentPrefix,
+  getTodayHcmDateString,
+} from "@/lib/subjects/helpers";
 
 export const SYSTEM_CATALOG_USER_ID = "user_system_catalog";
 
@@ -69,7 +74,8 @@ export async function ensureSharedCatalogSchema(
        WHERE TABLE_SCHEMA = DATABASE()
          AND (
            (TABLE_NAME IN ('subjects', 'documents', 'document_chunks', 'study_items') AND COLUMN_NAME = 'is_system')
-           OR (TABLE_NAME = 'users' AND COLUMN_NAME = 'feynman_gate_enabled')
+           OR (TABLE_NAME = 'subjects' AND COLUMN_NAME IN ('slug', 'department_prefix'))
+           OR (TABLE_NAME = 'users' AND COLUMN_NAME IN ('feynman_gate_enabled', 'class_code', 'leaderboard_opt_in'))
          )`
     ),
     pool.query<RowDataPacket[]>(
@@ -77,7 +83,7 @@ export async function ensureSharedCatalogSchema(
        FROM INFORMATION_SCHEMA.STATISTICS
        WHERE TABLE_SCHEMA = DATABASE()
          AND (
-           (TABLE_NAME = 'subjects' AND INDEX_NAME IN ('idx_subjects_user_system', 'idx_subjects_system'))
+           (TABLE_NAME = 'subjects' AND INDEX_NAME IN ('idx_subjects_user_system', 'idx_subjects_system', 'idx_subjects_slug'))
            OR (TABLE_NAME = 'documents' AND INDEX_NAME = 'idx_docs_system_subject')
            OR (TABLE_NAME = 'document_chunks' AND INDEX_NAME IN ('idx_chunks_system_subject', 'idx_chunks_content_ft'))
            OR (TABLE_NAME = 'study_items' AND INDEX_NAME IN ('idx_items_system_subject_type', 'idx_items_system_type_verified_created', 'idx_items_user_type_verified_created'))
@@ -123,6 +129,54 @@ export async function ensureSharedCatalogSchema(
     }
   }
 
+  if (!existingColumns.has("users:class_code")) {
+    try {
+      await pool.query(
+        "ALTER TABLE `users` ADD COLUMN `class_code` varchar(24) NULL"
+      );
+    } catch (error) {
+      if (!isDuplicateSchemaError(error)) {
+        throw error;
+      }
+    }
+  }
+
+  if (!existingColumns.has("users:leaderboard_opt_in")) {
+    try {
+      await pool.query(
+        "ALTER TABLE `users` ADD COLUMN `leaderboard_opt_in` tinyint(1) NOT NULL DEFAULT 0"
+      );
+    } catch (error) {
+      if (!isDuplicateSchemaError(error)) {
+        throw error;
+      }
+    }
+  }
+
+  if (!existingColumns.has("subjects:slug")) {
+    try {
+      await pool.query(
+        "ALTER TABLE `subjects` ADD COLUMN `slug` varchar(120) NULL"
+      );
+    } catch (error) {
+      if (!isDuplicateSchemaError(error)) {
+        throw error;
+      }
+    }
+  }
+
+  if (!existingColumns.has("subjects:department_prefix")) {
+    try {
+      await pool.query(
+        "ALTER TABLE `subjects` ADD COLUMN `department_prefix` varchar(16) NULL"
+      );
+    } catch (error) {
+      if (!isDuplicateSchemaError(error)) {
+        throw error;
+      }
+    }
+  }
+
   await pool.query(`
     CREATE TABLE IF NOT EXISTS \`user_subject_settings\` (
       \`id\` varchar(36) NOT NULL,
@@ -141,6 +195,70 @@ export async function ensureSharedCatalogSchema(
       UNIQUE KEY \`uq_user_subj_settings\` (\`user_id\`, \`subject_id\`),
       CONSTRAINT \`fk_uss_user\` FOREIGN KEY (\`user_id\`) REFERENCES \`users\` (\`id\`) ON DELETE CASCADE,
       CONSTRAINT \`fk_uss_subject\` FOREIGN KEY (\`subject_id\`) REFERENCES \`subjects\` (\`id\`) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+  `);
+
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS \`question_reports\` (
+      \`id\` varchar(36) NOT NULL,
+      \`user_id\` varchar(36) NOT NULL,
+      \`study_item_id\` varchar(36) NOT NULL,
+      \`subject_id\` varchar(36) NOT NULL,
+      \`reason\` enum('wrong_answer','typo_formula','outdated','sql_test_bug','other') NOT NULL,
+      \`description\` text NOT NULL,
+      \`status\` enum('open','reviewing','resolved','dismissed') NOT NULL DEFAULT 'open',
+      \`created_at\` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+      \`resolved_at\` datetime(3) NULL,
+      PRIMARY KEY (\`id\`),
+      INDEX \`idx_qreports_item_status\` (\`study_item_id\`, \`status\`),
+      INDEX \`idx_qreports_user_created\` (\`user_id\`, \`created_at\`),
+      CONSTRAINT \`fk_qreports_user\` FOREIGN KEY (\`user_id\`) REFERENCES \`users\` (\`id\`) ON DELETE CASCADE,
+      CONSTRAINT \`fk_qreports_item\` FOREIGN KEY (\`study_item_id\`) REFERENCES \`study_items\` (\`id\`) ON DELETE CASCADE,
+      CONSTRAINT \`fk_qreports_subject\` FOREIGN KEY (\`subject_id\`) REFERENCES \`subjects\` (\`id\`) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+  `);
+
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS \`mock_contests\` (
+      \`id\` varchar(36) NOT NULL,
+      \`creator_user_id\` varchar(36) NOT NULL,
+      \`subject_id\` varchar(36) NOT NULL,
+      \`title\` varchar(160) NOT NULL,
+      \`share_code\` varchar(16) NOT NULL,
+      \`item_ids\` json NOT NULL,
+      \`duration_mins\` int unsigned NOT NULL DEFAULT 45,
+      \`shuffle_options\` tinyint(1) NOT NULL DEFAULT 1,
+      \`starts_at\` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+      \`ends_at\` datetime(3) NULL,
+      \`is_public\` tinyint(1) NOT NULL DEFAULT 1,
+      \`created_at\` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+      PRIMARY KEY (\`id\`),
+      UNIQUE KEY \`mock_contests_share_code_unique\` (\`share_code\`),
+      INDEX \`idx_contests_subject_created\` (\`subject_id\`, \`created_at\`),
+      INDEX \`idx_contests_creator\` (\`creator_user_id\`, \`created_at\`),
+      CONSTRAINT \`fk_contests_creator\` FOREIGN KEY (\`creator_user_id\`) REFERENCES \`users\` (\`id\`) ON DELETE CASCADE,
+      CONSTRAINT \`fk_contests_subject\` FOREIGN KEY (\`subject_id\`) REFERENCES \`subjects\` (\`id\`) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+  `);
+
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS \`mock_contest_entries\` (
+      \`id\` varchar(36) NOT NULL,
+      \`contest_id\` varchar(36) NOT NULL,
+      \`user_id\` varchar(36) NOT NULL,
+      \`exam_attempt_id\` varchar(36) NOT NULL,
+      \`score\` decimal(5,2) NOT NULL DEFAULT '0.00',
+      \`correct_count\` int unsigned NOT NULL DEFAULT 0,
+      \`total_count\` int unsigned NOT NULL DEFAULT 0,
+      \`time_spent_sec\` int unsigned NOT NULL DEFAULT 0,
+      \`submitted_at\` datetime(3) NULL,
+      \`created_at\` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+      PRIMARY KEY (\`id\`),
+      UNIQUE KEY \`uq_contest_user\` (\`contest_id\`, \`user_id\`),
+      INDEX \`idx_contest_entries_rank\` (\`contest_id\`, \`score\`, \`time_spent_sec\`),
+      CONSTRAINT \`fk_contest_entries_contest\` FOREIGN KEY (\`contest_id\`) REFERENCES \`mock_contests\` (\`id\`) ON DELETE CASCADE,
+      CONSTRAINT \`fk_contest_entries_user\` FOREIGN KEY (\`user_id\`) REFERENCES \`users\` (\`id\`) ON DELETE CASCADE,
+      CONSTRAINT \`fk_contest_entries_attempt\` FOREIGN KEY (\`exam_attempt_id\`) REFERENCES \`exam_attempts\` (\`id\`) ON DELETE CASCADE
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
   `);
 
@@ -164,6 +282,11 @@ export async function ensureSharedCatalogSchema(
       table: "subjects",
       name: "idx_subjects_system",
       sql: "CREATE INDEX `idx_subjects_system` ON `subjects` (`is_system`)",
+    },
+    {
+      table: "subjects",
+      name: "idx_subjects_slug",
+      sql: "CREATE INDEX `idx_subjects_slug` ON `subjects` (`slug`)",
     },
     {
       table: "documents",
@@ -345,6 +468,12 @@ export async function upsertCompiledCatalogFromDisk(
     const subjectId = deterministicUuid(`subject:${manifest.subject_slug}`);
     const daysLeft = computeDaysLeft(manifest.config.exam_date, todayStr);
     const targetRetention = daysLeft <= 14 ? "0.95" : "0.90";
+    const resolvedSlug =
+      manifest.subject_slug || buildSubjectSlug(manifest.subject_name, subjectId);
+    const resolvedPrefix = deriveDepartmentPrefix(
+      manifest.config.code,
+      manifest.subject_name
+    );
     const now = new Date();
 
     await appDb
@@ -355,6 +484,8 @@ export async function upsertCompiledCatalogFromDisk(
         isSystem: true,
         name: manifest.subject_name,
         code: manifest.config.code,
+        slug: resolvedSlug,
+        departmentPrefix: resolvedPrefix,
         examDate: manifest.config.exam_date,
         bufferDays: manifest.config.buffer_days,
         severityWeight: manifest.config.severity_weight.toFixed(2),
@@ -368,6 +499,8 @@ export async function upsertCompiledCatalogFromDisk(
       .onDuplicateKeyUpdate({
         set: {
           isSystem: true,
+          slug: resolvedSlug,
+          departmentPrefix: resolvedPrefix,
           name: manifest.subject_name,
           code: manifest.config.code,
           examDate: manifest.config.exam_date,

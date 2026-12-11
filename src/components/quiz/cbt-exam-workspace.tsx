@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import {
+  AlertCircle,
   AlertTriangle,
   ArrowLeft,
   Brain,
@@ -10,6 +11,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
+  CloudOff,
   Flag,
   Loader2,
   Lock,
@@ -22,6 +24,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { KatexRenderer } from "@/components/shared/katex-renderer";
+import { ReportQuestionDialog } from "@/components/shared/report-question-dialog";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -42,6 +45,11 @@ import {
   resolveDisplayedCorrectIndex,
   tryAcquireInstantSelectionLock,
 } from "@/lib/quiz/cbt-helpers";
+import {
+  enqueuePendingSubmission,
+  isRetryableSubmissionStatus,
+  removePendingSubmission,
+} from "@/lib/quiz/offline-submit-queue";
 import { validateFeynmanExplanation } from "@/lib/rag/feynman-validation";
 import { QuestionNavigatorGrid } from "./question-navigator-grid";
 
@@ -293,6 +301,8 @@ export function CbtExamWorkspace({
     null
   );
   const [confirmSubmitOpen, setConfirmSubmitOpen] = React.useState(false);
+  const [reportDialogOpen, setReportDialogOpen] = React.useState(false);
+  const [queuedOffline, setQueuedOffline] = React.useState(false);
   const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
   const [isFullscreen, setIsFullscreen] = React.useState(false);
   const [reviewFilter, setReviewFilter] = React.useState<
@@ -512,7 +522,7 @@ export function CbtExamWorkspace({
         body: JSON.stringify(payload),
       });
 
-      const json = (await res.json()) as {
+      const json = (await res.json().catch(() => ({}))) as {
         data?: {
           attempt_id: string;
           score: number;
@@ -526,11 +536,24 @@ export function CbtExamWorkspace({
       if (!res.ok || !json.data) {
         const msg =
           json.error?.message ?? "Không thể nộp bài lúc này. Vui lòng thử lại.";
+        if (isRetryableSubmissionStatus(res.status)) {
+          enqueuePendingSubmission({
+            attempt_id: attemptId,
+            subject_name: subjectName,
+            time_spent_sec: spentSec,
+            answers: payload.answers,
+            last_error: msg,
+          });
+          setQueuedOffline(true);
+        }
         setErrorMsg(msg);
-        toast.error("Nộp bài thất bại", msg);
+        toast.error("Nộp bài tạm hoãn", msg);
         autoSubmittedRef.current = false;
         return;
       }
+
+      removePendingSubmission(attemptId);
+      setQueuedOffline(false);
 
       const nextMap: Record<string, CbtQuestionResult> = {};
       for (const r of json.data.results) {
@@ -555,10 +578,33 @@ export function CbtExamWorkspace({
         // Ignore
       }
     } catch {
+      const latestAnswers = answersRef.current;
+      const queuedAnswers = questions.map((q) => {
+        const st = latestAnswers[q.study_item_id] ?? {
+          selected_index: null,
+          flagged: false,
+          duration_ms: 0,
+        };
+        return {
+          study_item_id: q.study_item_id,
+          selected_index: st.selected_index,
+          flagged: st.flagged,
+          duration_ms:
+            durationMapRef.current[q.study_item_id] ?? st.duration_ms,
+        };
+      });
+      enqueuePendingSubmission({
+        attempt_id: attemptId,
+        subject_name: subjectName,
+        time_spent_sec: spentSec,
+        answers: queuedAnswers,
+        last_error: "Mất kết nối mạng hoặc máy chủ đang khởi động lại.",
+      });
+      setQueuedOffline(true);
       const msg =
-        "Lỗi kết nối máy chủ khi nộp bài. Bài làm vẫn được giữ an toàn.";
+        "Mất kết nối khi nộp bài. Bài làm đã được lưu vào hàng đợi Offline và sẽ tự động gửi lại khi có mạng.";
       setErrorMsg(msg);
-      toast.error("Mất kết nối máy chủ", msg);
+      toast.error("Đã lưu vào hàng đợi Offline", msg);
       autoSubmittedRef.current = false;
     } finally {
       setIsSubmitting(false);
@@ -570,8 +616,18 @@ export function CbtExamWorkspace({
     isCompleted,
     isSubmitting,
     questions,
+    subjectName,
     toast,
   ]);
+
+  React.useEffect(() => {
+    if (!queuedOffline || isCompleted) return;
+    const onOnline = () => {
+      void handleSubmitExam();
+    };
+    window.addEventListener("online", onOnline);
+    return () => window.removeEventListener("online", onOnline);
+  }, [handleSubmitExam, isCompleted, queuedOffline]);
 
   const handleTimerExpire = React.useCallback(() => {
     if (!draftHydrated || isCompleted || autoSubmittedRef.current) return;
@@ -717,7 +773,7 @@ export function CbtExamWorkspace({
   React.useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.repeat) return;
-      if (confirmSubmitOpen) return;
+      if (confirmSubmitOpen || reportDialogOpen) return;
       if (event.metaKey || event.ctrlKey || event.altKey) return;
 
       const target = event.target as HTMLElement | null;
@@ -759,6 +815,7 @@ export function CbtExamWorkspace({
     currentQuestion,
     handleSelectOption,
     questions.length,
+    reportDialogOpen,
   ]);
 
   const handleToggleFullscreen = async () => {
@@ -1144,21 +1201,33 @@ export function CbtExamWorkspace({
                     )}
                   </div>
 
-                  {!isCompleted && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    {!isCompleted && (
+                      <Button
+                        type="button"
+                        variant={currentAnswer.flagged ? "secondary" : "outline"}
+                        size="sm"
+                        onClick={handleToggleFlag}
+                        className={cn(
+                          currentAnswer.flagged &&
+                            "border-[var(--status-warning)] bg-[var(--status-warning-bg)] text-[var(--status-warning)]"
+                        )}
+                      >
+                        <Flag className="h-3.5 w-3.5" />
+                        {currentAnswer.flagged ? "Đã gắn cờ" : "Gắn cờ phân vân"}
+                      </Button>
+                    )}
                     <Button
                       type="button"
-                      variant={currentAnswer.flagged ? "secondary" : "outline"}
+                      variant="ghost"
                       size="sm"
-                      onClick={handleToggleFlag}
-                      className={cn(
-                        currentAnswer.flagged &&
-                          "border-[var(--status-warning)] bg-[var(--status-warning-bg)] text-[var(--status-warning)]"
-                      )}
+                      onClick={() => setReportDialogOpen(true)}
+                      className="text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                     >
-                      <Flag className="h-3.5 w-3.5" />
-                      {currentAnswer.flagged ? "Đã gắn cờ" : "Gắn cờ phân vân"}
+                      <AlertCircle className="h-3.5 w-3.5" />
+                      <span>Báo lỗi</span>
                     </Button>
-                  )}
+                  </div>
                 </div>
               </CardHeader>
 
@@ -1528,6 +1597,35 @@ export function CbtExamWorkspace({
       </main>
 
       {/* Confirm Submit Dialog */}
+      {queuedOffline && !isCompleted && (
+        <div className="fixed inset-x-4 bottom-4 z-40 mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-3 rounded-[22px] border border-[var(--status-warning)] bg-[var(--status-warning-bg)] px-4 py-3 text-sm text-[var(--status-warning)] shadow-lg">
+          <div className="flex items-center gap-2">
+            <CloudOff className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span className="font-medium">
+              Bài nộp đang nằm trong hàng đợi Offline. Sẽ tự gửi khi có mạng.
+            </span>
+          </div>
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            loading={isSubmitting}
+            loadingText="Đang thử lại..."
+            onClick={() => void handleSubmitExam()}
+            className="border-[var(--status-warning)]/40 bg-white text-[var(--status-warning)]"
+          >
+            Thử nộp lại ngay
+          </Button>
+        </div>
+      )}
+
+      <ReportQuestionDialog
+        open={reportDialogOpen}
+        onOpenChange={setReportDialogOpen}
+        studyItemId={currentQuestion.study_item_id}
+        itemLabel={`Câu ${currentIndex + 1} · ${subjectName}`}
+      />
+
       <Dialog open={confirmSubmitOpen} onOpenChange={setConfirmSubmitOpen}>
         <DialogContent>
           <DialogHeader>

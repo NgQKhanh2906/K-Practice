@@ -145,6 +145,8 @@ export const users = mysqlTable("users", {
   feynmanGateEnabled: boolean("feynman_gate_enabled")
     .notNull()
     .default(false),
+  classCode: varchar("class_code", { length: 24 }),
+  leaderboardOptIn: boolean("leaderboard_opt_in").notNull().default(false),
   encryptedGeminiKeys: text("encrypted_gemini_keys"),
   mcpTokenHash: varchar("mcp_token_hash", { length: 128 }),
   createdAt: datetime("created_at", { fsp: 3 })
@@ -221,6 +223,8 @@ export const subjects = mysqlTable(
     isSystem: boolean("is_system").notNull().default(false),
     name: varchar("name", { length: 160 }).notNull(),
     code: varchar("code", { length: 32 }),
+    slug: varchar("slug", { length: 120 }),
+    departmentPrefix: varchar("department_prefix", { length: 16 }),
     examDate: date("exam_date", { mode: "string" }).notNull(),
     bufferDays: tinyint("buffer_days", { unsigned: true }).notNull().default(2),
     severityWeight: decimal("severity_weight", { precision: 3, scale: 2 })
@@ -246,6 +250,7 @@ export const subjects = mysqlTable(
   (table) => [
     index("idx_subjects_user_system").on(table.userId, table.isSystem),
     index("idx_subjects_system").on(table.isSystem),
+    index("idx_subjects_slug").on(table.slug),
   ]
 );
 
@@ -620,5 +625,132 @@ export const studyPlansDaily = mysqlTable(
   },
   (table) => [
     uniqueIndex("uq_plan_user_date").on(table.userId, table.planDate),
+  ]
+);
+
+// ==========================================
+// 4. Question Quality Reports & Mock Contests
+// ==========================================
+
+export type QuestionReportReason =
+  | "wrong_answer"
+  | "typo_formula"
+  | "outdated"
+  | "sql_test_bug"
+  | "other";
+
+export type QuestionReportStatus =
+  | "open"
+  | "reviewing"
+  | "resolved"
+  | "dismissed";
+
+export const questionReports = mysqlTable(
+  "question_reports",
+  {
+    id: varchar("id", { length: 36 }).primaryKey(),
+    userId: varchar("user_id", { length: 36 })
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    studyItemId: varchar("study_item_id", { length: 36 })
+      .notNull()
+      .references(() => studyItems.id, { onDelete: "cascade" }),
+    subjectId: varchar("subject_id", { length: 36 })
+      .notNull()
+      .references(() => subjects.id, { onDelete: "cascade" }),
+    reason: mysqlEnum("reason", [
+      "wrong_answer",
+      "typo_formula",
+      "outdated",
+      "sql_test_bug",
+      "other",
+    ]).notNull(),
+    description: text("description").notNull(),
+    status: mysqlEnum("status", [
+      "open",
+      "reviewing",
+      "resolved",
+      "dismissed",
+    ])
+      .notNull()
+      .default("open"),
+    createdAt: datetime("created_at", { fsp: 3 })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP(3)`),
+    resolvedAt: datetime("resolved_at", { fsp: 3 }),
+  },
+  (table) => [
+    index("idx_qreports_item_status").on(table.studyItemId, table.status),
+    index("idx_qreports_user_created").on(table.userId, table.createdAt),
+  ]
+);
+
+export const mockContests = mysqlTable(
+  "mock_contests",
+  {
+    id: varchar("id", { length: 36 }).primaryKey(),
+    creatorUserId: varchar("creator_user_id", { length: 36 })
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    subjectId: varchar("subject_id", { length: 36 })
+      .notNull()
+      .references(() => subjects.id, { onDelete: "cascade" }),
+    title: varchar("title", { length: 160 }).notNull(),
+    shareCode: varchar("share_code", { length: 16 }).notNull().unique(),
+    itemIds: json("item_ids").$type<string[]>().notNull(),
+    durationMins: int("duration_mins", { unsigned: true })
+      .notNull()
+      .default(45),
+    shuffleOptions: boolean("shuffle_options").notNull().default(true),
+    startsAt: datetime("starts_at", { fsp: 3 })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP(3)`),
+    endsAt: datetime("ends_at", { fsp: 3 }),
+    isPublic: boolean("is_public").notNull().default(true),
+    createdAt: datetime("created_at", { fsp: 3 })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP(3)`),
+  },
+  (table) => [
+    index("idx_contests_subject_created").on(table.subjectId, table.createdAt),
+    index("idx_contests_creator").on(table.creatorUserId, table.createdAt),
+  ]
+);
+
+export const mockContestEntries = mysqlTable(
+  "mock_contest_entries",
+  {
+    id: varchar("id", { length: 36 }).primaryKey(),
+    contestId: varchar("contest_id", { length: 36 })
+      .notNull()
+      .references(() => mockContests.id, { onDelete: "cascade" }),
+    userId: varchar("user_id", { length: 36 })
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    examAttemptId: varchar("exam_attempt_id", { length: 36 })
+      .notNull()
+      .references(() => examAttempts.id, { onDelete: "cascade" }),
+    score: decimal("score", { precision: 5, scale: 2 })
+      .notNull()
+      .default("0.00"),
+    correctCount: int("correct_count", { unsigned: true })
+      .notNull()
+      .default(0),
+    totalCount: int("total_count", { unsigned: true }).notNull().default(0),
+    timeSpentSec: int("time_spent_sec", { unsigned: true })
+      .notNull()
+      .default(0),
+    submittedAt: datetime("submitted_at", { fsp: 3 }),
+    createdAt: datetime("created_at", { fsp: 3 })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP(3)`),
+  },
+  (table) => [
+    uniqueIndex("uq_contest_user").on(table.contestId, table.userId),
+    index("idx_contest_entries_rank").on(
+      table.contestId,
+      table.score,
+      table.timeSpentSec
+    ),
   ]
 );

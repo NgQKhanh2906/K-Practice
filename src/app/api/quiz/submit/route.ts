@@ -14,6 +14,7 @@ import { appDb } from "@/lib/db";
 import {
   examAttempts,
   fsrsCards,
+  mockContestEntries,
   reviewLogs,
   studyItems,
   users,
@@ -468,6 +469,23 @@ export async function POST(request: NextRequest) {
         now,
         effectiveSubject
       );
+
+      // Sync linked shared mock contest entry if this attempt belongs to a contest
+      await tx
+        .update(mockContestEntries)
+        .set({
+          score: score.toFixed(2),
+          correctCount,
+          totalCount,
+          timeSpentSec: parsed.time_spent_sec,
+          submittedAt: now,
+        })
+        .where(
+          and(
+            eq(mockContestEntries.examAttemptId, attempt.id),
+            eq(mockContestEntries.userId, userId)
+          )
+        );
     });
 
     return ok({

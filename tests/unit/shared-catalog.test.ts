@@ -13,6 +13,8 @@ describe("shared-catalog helpers", () => {
     isSystem: true,
     name: "Cơ sở dữ liệu",
     code: "INT1313",
+    slug: "co-so-du-lieu",
+    departmentPrefix: "INT",
     examDate: "2026-12-30",
     bufferDays: 2,
     severityWeight: "1.00",
