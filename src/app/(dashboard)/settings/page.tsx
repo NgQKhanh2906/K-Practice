@@ -12,6 +12,7 @@ import {
   Save,
   ShieldCheck,
   Terminal,
+  Trophy,
 } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -34,6 +35,8 @@ import { parseNumericDraft } from "@/lib/numeric-input";
 interface SettingsData {
   daily_budget_mins: number;
   feynman_gate_enabled: boolean;
+  class_code: string | null;
+  leaderboard_opt_in: boolean;
   gemini_keys_masked: {
     primary: string | null;
     sql: string | null;
@@ -54,6 +57,8 @@ export default function SettingsPage() {
   const [budgetError, setBudgetError] = React.useState<string | null>(null);
   const [feynmanGateEnabled, setFeynmanGateEnabled] = React.useState(false);
   const [togglingFeynman, setTogglingFeynman] = React.useState(false);
+  const [classCode, setClassCode] = React.useState("");
+  const [leaderboardOptIn, setLeaderboardOptIn] = React.useState(false);
   const [primaryKey, setPrimaryKey] = React.useState("");
   const [sqlKey, setSqlKey] = React.useState("");
   const [backupKey, setBackupKey] = React.useState("");
@@ -89,6 +94,8 @@ export default function SettingsPage() {
       setData(loaded);
       setDailyBudget(String(loaded.daily_budget_mins));
       setFeynmanGateEnabled(Boolean(loaded.feynman_gate_enabled));
+      setClassCode(loaded.class_code ?? "");
+      setLeaderboardOptIn(Boolean(loaded.leaderboard_opt_in));
     } catch (err) {
       setErrorMsg(
         err instanceof Error
@@ -165,6 +172,8 @@ export default function SettingsPage() {
         body: JSON.stringify({
           daily_budget_mins: budgetNum,
           feynman_gate_enabled: feynmanGateEnabled,
+          class_code: classCode.trim() ? classCode.trim().toUpperCase() : null,
+          leaderboard_opt_in: leaderboardOptIn,
           ...(Object.keys(geminiKeysPayload).length > 0
             ? { gemini_keys: geminiKeysPayload }
             : {}),
@@ -512,6 +521,50 @@ export default function SettingsPage() {
                     </p>
                   )}
                 </div>
+              </CardContent>
+            </Card>
+
+            <Card className="rounded-[24px]">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2.5">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--bg-surface-muted)] text-[var(--brand-primary)]">
+                    <Trophy className="h-4 w-4" />
+                  </span>
+                  <span>Bảng xếp hạng tuần &amp; Mã lớp</span>
+                </CardTitle>
+                <CardDescription>
+                  Tùy chọn tham gia Bảng xếp hạng học tập hàng tuần (mặc định
+                  ẩn danh/tắt) và gắn mã lớp sinh viên.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="max-w-xs space-y-1.5">
+                  <Label htmlFor="class-code">Mã lớp / Khóa (tùy chọn)</Label>
+                  <Input
+                    id="class-code"
+                    value={classCode}
+                    maxLength={24}
+                    placeholder="VD: D24CQCN01 hoặc D25CN"
+                    onChange={(e) => setClassCode(e.target.value)}
+                  />
+                </div>
+                <label className="flex cursor-pointer items-center justify-between gap-3 rounded-[18px] bg-[var(--bg-surface-muted)] px-4 py-3 text-sm">
+                  <div className="min-w-0">
+                    <p className="font-medium text-[var(--text-primary)]">
+                      Hiển thị thành tích trên Bảng xếp hạng tuần
+                    </p>
+                    <p className="text-xs text-[var(--text-secondary)]">
+                      Chỉ hiển thị tên tài khoản, mã lớp và tổng điểm ôn luyện
+                      của bạn.
+                    </p>
+                  </div>
+                  <input
+                    type="checkbox"
+                    checked={leaderboardOptIn}
+                    onChange={(e) => setLeaderboardOptIn(e.target.checked)}
+                    className="h-4 w-4 accent-[var(--brand-primary)]"
+                  />
+                </label>
               </CardContent>
             </Card>
 

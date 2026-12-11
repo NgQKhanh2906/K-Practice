@@ -128,6 +128,12 @@ export default async function HomePage({
             ) : (
               <>
                 <Link
+                  href="/explore"
+                  className="hidden h-8 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[13px] font-medium text-[var(--text-secondary)] transition-[background-color,color] duration-150 hover:bg-[var(--bg-surface-muted)] hover:text-[var(--text-primary)] sm:inline-flex sm:h-9"
+                >
+                  <span>Học thử miễn phí</span>
+                </Link>
+                <Link
                   href="/login"
                   className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 text-[13px] font-semibold text-[var(--text-primary)] transition-[background-color,border-color] duration-150 hover:bg-[var(--bg-surface-muted)] sm:h-9 sm:px-4"
                 >
@@ -180,15 +186,22 @@ export default async function HomePage({
 
             <div className="relative z-10 mx-auto max-w-3xl text-center">
               <h1 className="text-[30px] font-extrabold leading-[1.12] tracking-[-0.025em] text-[var(--text-primary)] sm:text-[42px] lg:text-[48px]">
-                Ôn thi đại học CNTT và thực hành SQL tập trung
+                Ôn đúng trọng tâm, nhớ sâu tới ngày thi CNTT &amp; SQL Lab
               </h1>
               <p className="mx-auto mt-3.5 max-w-2xl text-[15px] leading-6 font-medium text-[var(--text-secondary)] sm:text-base">
-                Hợp nhất số hóa đề thi, luyện tự luận trích dẫn giáo trình, thực
-                hành SQL và lịch ôn tập thông minh theo ngày thi trong một không
-                gian sáng gọn.
+                Trắc nghiệm theo chương &amp; thi thử trộn đề, Tự luận có dẫn
+                chứng giáo trình, Phòng thực hành SQL MySQL 8.0 và lịch ôn tập
+                tự động theo ngày thi — miễn phí hoàn toàn.
               </p>
 
               <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                <Link
+                  href="/explore"
+                  className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-6 text-[14px] font-semibold text-[var(--text-primary)] shadow-sm transition-[background-color,transform] duration-150 hover:-translate-y-0.5 hover:bg-[var(--bg-surface-muted)] active:scale-[0.98]"
+                >
+                  <BookOpen className="h-4 w-4 text-[var(--brand-primary)]" aria-hidden="true" />
+                  <span>Khám phá &amp; Học thử ngay</span>
+                </Link>
                 <Link
                   href="/login"
                   className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-full bg-[var(--brand-primary)] px-7 text-[14px] font-semibold text-white shadow-[var(--shadow-brand-pill)] transition-[background-color,transform] duration-150 hover:-translate-y-0.5 hover:bg-[var(--brand-primary-hover)] active:scale-[0.98]"
@@ -294,6 +307,12 @@ export default async function HomePage({
       <footer className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-sm text-[var(--text-secondary)] sm:px-6">
         <span className="font-medium">K-Practice — Susun-Susun Nature Studio</span>
         <div className="flex items-center gap-4">
+          <Link
+            href="/explore"
+            className="transition-[color] duration-150 hover:text-[var(--text-primary)]"
+          >
+            Học thử
+          </Link>
           <Link
             href="/login"
             className="transition-[color] duration-150 hover:text-[var(--text-primary)]"

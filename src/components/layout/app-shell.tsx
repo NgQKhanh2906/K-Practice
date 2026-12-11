@@ -23,6 +23,7 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/toast";
 import { CommandPalette } from "./command-palette";
 import { useNavigationStatus } from "./navigation-progress";
+import { OfflineQueueBanner } from "./offline-queue-banner";
 import { SIDEBAR_NAV_ITEMS, SidebarNav } from "./sidebar-nav";
 
 export interface AppShellUser {
@@ -388,6 +389,7 @@ export function AppShell({ user, children }: AppShellProps) {
         </header>
 
         <main className="mx-auto w-full max-w-7xl flex-1 px-3.5 pt-4 pb-24 md:px-4 md:pt-5 md:pb-8 lg:px-5">
+          <OfflineQueueBanner />
           <div
             className={cn(
               "min-w-0 transition-opacity duration-150",

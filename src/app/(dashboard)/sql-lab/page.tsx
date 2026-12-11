@@ -14,7 +14,7 @@ import {
   UploadCloud,
 } from "lucide-react";
 import { EmptyState } from "@/components/shared/empty-state";
-import { FeatureInDevDialog } from "@/components/shared/feature-in-dev-dialog";
+import { DblabImportDialog } from "@/components/sql-lab/dblab-import-dialog";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -29,6 +29,10 @@ import {
   SQL_TAXONOMY_LIST,
   SQL_TAXONOMY_MAP,
 } from "@/lib/sql-judge/taxonomy";
+import {
+  detectSqlCommandVerb,
+  type SqlCommandVerb,
+} from "@/lib/sql-judge/import-helpers";
 import { cn } from "@/lib/utils";
 
 interface SubjectOption {
@@ -54,6 +58,17 @@ interface SqlStudyItemRow {
 
 type CompletionFilter = "all" | "completed" | "in_progress" | "not_started";
 type GradingModeFilter = "all" | "dql" | "dml" | "ddl";
+type DifficultyFilter = "all" | "easy" | "medium" | "hard";
+type CommandVerbFilter = "all" | SqlCommandVerb;
+
+function getDifficultyBadgeMeta(level: number): {
+  label: string;
+  variant: "success" | "warning" | "danger";
+} {
+  if (level <= 2) return { label: "Dễ", variant: "success" };
+  if (level === 3) return { label: "Trung bình", variant: "warning" };
+  return { label: "Khó", variant: "danger" };
+}
 
 function getCompletionBucket(
   fsrsState: SqlStudyItemRow["fsrs_state"]
@@ -93,6 +108,10 @@ export default function SqlLabListPage() {
   >("all");
   const [selectedMode, setSelectedMode] =
     React.useState<GradingModeFilter>("all");
+  const [selectedVerb, setSelectedVerb] =
+    React.useState<CommandVerbFilter>("all");
+  const [selectedDifficulty, setSelectedDifficulty] =
+    React.useState<DifficultyFilter>("all");
   const [selectedStatus, setSelectedStatus] =
     React.useState<CompletionFilter>("all");
   const [selectedSubjectId, setSelectedSubjectId] =
@@ -235,6 +254,24 @@ export default function SqlLabListPage() {
       ) {
         return false;
       }
+      if (selectedVerb !== "all") {
+        const verb = detectSqlCommandVerb(
+          item.content_json?.reference_sql,
+          item.content_json?.grading_mode
+        );
+        if (verb !== selectedVerb) return false;
+      }
+      if (selectedDifficulty !== "all") {
+        if (selectedDifficulty === "easy" && item.difficulty_level > 2) {
+          return false;
+        }
+        if (selectedDifficulty === "medium" && item.difficulty_level !== 3) {
+          return false;
+        }
+        if (selectedDifficulty === "hard" && item.difficulty_level < 4) {
+          return false;
+        }
+      }
       if (selectedSubjectId !== "all" && item.subject_id !== selectedSubjectId) {
         return false;
       }
@@ -260,10 +297,12 @@ export default function SqlLabListPage() {
   }, [
     items,
     searchQuery,
+    selectedDifficulty,
     selectedMode,
     selectedStatus,
     selectedSubjectId,
     selectedTaxonomy,
+    selectedVerb,
   ]);
 
   const handleOpenImportModal = () => {
@@ -538,7 +577,7 @@ export default function SqlLabListPage() {
                       })}
                     </div>
 
-                    <div className="grid flex-1 gap-3 sm:grid-cols-3">
+                    <div className="grid flex-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
                       <div className="relative">
                         <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
                         <Input
@@ -549,6 +588,37 @@ export default function SqlLabListPage() {
                           aria-label="Tìm kiếm bài tập SQL"
                         />
                       </div>
+
+                      <Select
+                        value={selectedVerb}
+                        onChange={(e) =>
+                          setSelectedVerb(e.target.value as CommandVerbFilter)
+                        }
+                        aria-label="Lọc theo loại câu lệnh SQL"
+                      >
+                        <option value="all">Mọi loại lệnh</option>
+                        <option value="SELECT">SELECT</option>
+                        <option value="INSERT">INSERT</option>
+                        <option value="UPDATE">UPDATE</option>
+                        <option value="DELETE">DELETE</option>
+                        <option value="CREATE">CREATE</option>
+                        <option value="ALTER">ALTER</option>
+                      </Select>
+
+                      <Select
+                        value={selectedDifficulty}
+                        onChange={(e) =>
+                          setSelectedDifficulty(
+                            e.target.value as DifficultyFilter
+                          )
+                        }
+                        aria-label="Lọc theo độ khó bài tập"
+                      >
+                        <option value="all">Mọi độ khó</option>
+                        <option value="easy">Dễ (1-2)</option>
+                        <option value="medium">Trung bình (3)</option>
+                        <option value="hard">Khó (4-5)</option>
+                      </Select>
 
                       <Select
                         value={selectedStatus}
@@ -590,6 +660,8 @@ export default function SqlLabListPage() {
                   onAction={() => {
                     setSelectedTaxonomy("all");
                     setSelectedMode("all");
+                    setSelectedVerb("all");
+                    setSelectedDifficulty("all");
                     setSelectedStatus("all");
                     setSelectedSubjectId("all");
                     setSearchQuery("");
@@ -606,6 +678,13 @@ export default function SqlLabListPage() {
                       : null;
                     const bucket = getCompletionBucket(item.fsrs_state);
                     const statusBadge = getCompletionLabel(bucket);
+                    const diffBadge = getDifficultyBadgeMeta(
+                      item.difficulty_level
+                    );
+                    const verb = detectSqlCommandVerb(
+                      item.content_json?.reference_sql,
+                      item.content_json?.grading_mode
+                    );
 
                     return (
                       <Card
@@ -632,6 +711,20 @@ export default function SqlLabListPage() {
                                 className="font-mono uppercase"
                               >
                                 {item.content_json?.grading_mode ?? "dql"}
+                              </Badge>
+                              {verb !== "OTHER" && (
+                                <Badge
+                                  variant="secondary"
+                                  className="font-mono text-[11px]"
+                                >
+                                  {verb}
+                                </Badge>
+                              )}
+                              <Badge
+                                variant={diffBadge.variant}
+                                className="text-[11px]"
+                              >
+                                {diffBadge.label}
                               </Badge>
                             </div>
 
@@ -684,10 +777,11 @@ export default function SqlLabListPage() {
       )}
 
       {/* Import .html DBLab Modal */}
-      <FeatureInDevDialog
+      <DblabImportDialog
         open={importOpen}
         onOpenChange={setImportOpen}
-        featureName="Nhập đề bài SQL (.html DBLab) cá nhân"
+        subjects={subjects}
+        onImported={loadData}
       />
     </div>
   );

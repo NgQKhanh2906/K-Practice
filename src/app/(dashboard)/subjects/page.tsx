@@ -8,9 +8,14 @@ import {
   BookOpen,
   CalendarClock,
   Check,
+  Database,
+  FileQuestion,
+  FileText,
+  FolderOpen,
   Pencil,
   Plus,
   RefreshCw,
+  Search,
   Trash2,
 } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -58,6 +63,8 @@ interface SubjectItem {
   is_system?: boolean;
   name: string;
   code: string | null;
+  slug?: string;
+  department_prefix?: string | null;
   exam_date: string;
   buffer_days: number;
   severity_weight: number;
@@ -68,6 +75,12 @@ interface SubjectItem {
   days_left: number;
   due_cards_count: number;
   pending_verify_count: number;
+  item_counts?: {
+    mcq: number;
+    essay: number;
+    sql: number;
+    documents: number;
+  };
 }
 
 interface SubjectFormState {
@@ -113,6 +126,8 @@ export default function SubjectsPage() {
   const [loading, setLoading] = React.useState(true);
   const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
   const [activeFilter, setActiveFilter] = React.useState<SubjectFilterTab>("all");
+  const [prefixFilter, setPrefixFilter] = React.useState<string>("ALL");
+  const [searchQuery, setSearchQuery] = React.useState<string>("");
 
   const [formOpen, setFormOpen] = React.useState(false);
   const [editingSubject, setEditingSubject] =
@@ -353,18 +368,38 @@ export default function SubjectsPage() {
     0
   );
 
+  const availablePrefixes = React.useMemo(() => {
+    const set = new Set<string>();
+    for (const s of subjectsList) {
+      if (s.department_prefix) {
+        set.add(s.department_prefix);
+      }
+    }
+    return Array.from(set).sort();
+  }, [subjectsList]);
+
   const filteredSubjects = React.useMemo(() => {
-    if (activeFilter === "urgent") {
-      return subjectsList.filter((s) => s.days_left <= 14);
-    }
-    if (activeFilter === "due") {
-      return subjectsList.filter((s) => s.due_cards_count > 0);
-    }
-    if (activeFilter === "pending_verify") {
-      return subjectsList.filter((s) => s.pending_verify_count > 0);
-    }
-    return subjectsList;
-  }, [subjectsList, activeFilter]);
+    const q = searchQuery.trim().toLowerCase();
+    return subjectsList.filter((s) => {
+      if (activeFilter === "urgent" && s.days_left > 14) return false;
+      if (activeFilter === "due" && s.due_cards_count <= 0) return false;
+      if (activeFilter === "pending_verify" && s.pending_verify_count <= 0) {
+        return false;
+      }
+      if (prefixFilter !== "ALL") {
+        if (prefixFilter === "OTHER") {
+          if (s.department_prefix) return false;
+        } else if (s.department_prefix !== prefixFilter) {
+          return false;
+        }
+      }
+      if (q) {
+        const hay = `${s.name} ${s.code ?? ""} ${s.department_prefix ?? ""}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [subjectsList, activeFilter, prefixFilter, searchQuery]);
 
   const filterPills: Array<{
     key: SubjectFilterTab;
@@ -413,47 +448,96 @@ export default function SubjectsPage() {
         </div>
 
         {subjectsList.length > 0 && (
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-default)] pt-4">
-            <div className="flex flex-wrap gap-1.5">
-              {filterPills.map((pill) => {
-                const selected = activeFilter === pill.key;
-                return (
+          <div className="mt-4 space-y-3 border-t border-[var(--border-default)] pt-4">
+            <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="relative flex-1 sm:max-w-sm">
+                <Search
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+                />
+                <Input
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Tìm tên môn hoặc mã môn (VD: INT1313, BAS1153)..."
+                  className="pl-9"
+                />
+              </div>
+
+              {availablePrefixes.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5">
                   <button
-                    key={pill.key}
                     type="button"
-                    onClick={() => setActiveFilter(pill.key)}
+                    onClick={() => setPrefixFilter("ALL")}
                     className={cn(
-                      "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-[background-color,color] duration-150",
-                      selected
-                        ? "bg-[var(--brand-primary)] text-white"
+                      "rounded-full px-3 py-1 text-xs font-medium transition-[background-color,color] duration-150",
+                      prefixFilter === "ALL"
+                        ? "bg-[var(--brand-sky)] text-white"
                         : "bg-[var(--bg-surface-muted)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                     )}
                   >
-                    <span>{pill.label}</span>
-                    <span
+                    Tất cả mã
+                  </button>
+                  {availablePrefixes.map((pref) => (
+                    <button
+                      key={pref}
+                      type="button"
+                      onClick={() => setPrefixFilter(pref)}
                       className={cn(
-                        "rounded-full px-1.5 py-0.5 font-mono text-[11px] tabular-nums",
-                        selected
-                          ? "bg-white/20 text-white"
-                          : "bg-[var(--bg-surface)] text-[var(--text-primary)]"
+                        "rounded-full px-3 py-1 font-mono text-xs font-semibold transition-[background-color,color] duration-150",
+                        prefixFilter === pref
+                          ? "bg-[var(--brand-sky)] text-white"
+                          : "bg-[var(--bg-surface-muted)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                       )}
                     >
-                      {pill.count}
-                    </span>
-                  </button>
-                );
-              })}
+                      {pref}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 text-xs">
-              <Badge variant="secondary" className="font-mono tabular-nums">
-                {totalDueCount} thẻ đến hạn
-              </Badge>
-              {totalPendingVerifyCount > 0 && (
-                <Badge variant="warning" className="font-mono tabular-nums">
-                  {totalPendingVerifyCount} chờ hậu kiểm
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap gap-1.5">
+                {filterPills.map((pill) => {
+                  const selected = activeFilter === pill.key;
+                  return (
+                    <button
+                      key={pill.key}
+                      type="button"
+                      onClick={() => setActiveFilter(pill.key)}
+                      className={cn(
+                        "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-[background-color,color] duration-150",
+                        selected
+                          ? "bg-[var(--brand-primary)] text-white"
+                          : "bg-[var(--bg-surface-muted)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                      )}
+                    >
+                      <span>{pill.label}</span>
+                      <span
+                        className={cn(
+                          "rounded-full px-1.5 py-0.5 font-mono text-[11px] tabular-nums",
+                          selected
+                            ? "bg-white/20 text-white"
+                            : "bg-[var(--bg-surface)] text-[var(--text-primary)]"
+                        )}
+                      >
+                        {pill.count}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <Badge variant="secondary" className="font-mono tabular-nums">
+                  {totalDueCount} thẻ đến hạn
                 </Badge>
-              )}
+                {totalPendingVerifyCount > 0 && (
+                  <Badge variant="warning" className="font-mono tabular-nums">
+                    {totalPendingVerifyCount} chờ hậu kiểm
+                  </Badge>
+                )}
+              </div>
             </div>
           </div>
         )}
@@ -513,7 +597,11 @@ export default function SubjectsPage() {
           description="Thử chuyển sang bộ lọc Tất cả để xem toàn bộ danh sách môn học hiện có."
           icon={<BookOpen className="h-6 w-6" />}
           actionLabel="Xem tất cả môn học"
-          onAction={() => setActiveFilter("all")}
+          onAction={() => {
+            setActiveFilter("all");
+            setPrefixFilter("ALL");
+            setSearchQuery("");
+          }}
         />
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -615,6 +703,39 @@ export default function SubjectsPage() {
                     </div>
                   </div>
 
+                  {subj.item_counts &&
+                    (subj.item_counts.mcq > 0 ||
+                      subj.item_counts.essay > 0 ||
+                      subj.item_counts.sql > 0 ||
+                      subj.item_counts.documents > 0) && (
+                      <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                        {subj.item_counts.mcq > 0 && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-surface-muted)] px-2.5 py-1 font-medium text-[var(--text-primary)]">
+                            <FileQuestion className="h-3 w-3 text-[var(--brand-primary)]" />
+                            {subj.item_counts.mcq} TN
+                          </span>
+                        )}
+                        {subj.item_counts.essay > 0 && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-surface-muted)] px-2.5 py-1 font-medium text-[var(--text-primary)]">
+                            <FileText className="h-3 w-3 text-[var(--brand-sky)]" />
+                            {subj.item_counts.essay} TL
+                          </span>
+                        )}
+                        {subj.item_counts.sql > 0 && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-surface-muted)] px-2.5 py-1 font-medium text-[var(--text-primary)]">
+                            <Database className="h-3 w-3 text-[var(--brand-meadow)]" />
+                            {subj.item_counts.sql} SQL
+                          </span>
+                        )}
+                        {subj.item_counts.documents > 0 && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-surface-muted)] px-2.5 py-1 font-medium text-[var(--text-primary)]">
+                            <FolderOpen className="h-3 w-3 text-[var(--brand-sun)]" />
+                            {subj.item_counts.documents} TLiệu
+                          </span>
+                        )}
+                      </div>
+                    )}
+
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <Badge variant="secondary" className="font-mono tabular-nums">
@@ -629,13 +750,14 @@ export default function SubjectsPage() {
 
                     <div className="flex items-center gap-1">
                       <Link
-                        href={`/quiz?subject_id=${encodeURIComponent(subj.id)}`}
+                        href={`/subjects/${encodeURIComponent(subj.slug || subj.id)}`}
                         prefetch={false}
-                        aria-label={`Ôn tập môn ${subj.name}`}
-                        title="Vào ôn tập"
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--bg-surface-muted)] text-[var(--text-primary)] transition-[background-color,color] duration-150 hover:bg-[var(--brand-primary)] hover:text-white"
+                        aria-label={`Vào không gian môn ${subj.name}`}
+                        title="Vào không gian môn học"
+                        className="inline-flex h-8 items-center gap-1 rounded-full bg-[var(--brand-primary)] px-3 text-xs font-semibold text-white transition-[background-color] duration-150 hover:bg-[var(--brand-primary-hover)]"
                       >
-                        <ArrowUpRight className="h-4 w-4" />
+                        <span>Vào môn</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
                       </Link>
                       <Button
                         type="button"

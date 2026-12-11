@@ -11,14 +11,14 @@ Tài liệu này quy định các luật bắt buộc dành cho Google Antigravi
 - Tuyệt đối không truyền `appDb` vào `src/lib/sql-judge/` và không chạy truy vấn SQL của người dùng trên `appDb`.
 
 ## 2. Quy chuẩn Ràng buộc Hạ tầng 0 Đồng (Zero-Cost)
-- Không cài đặt các thư viện nặng phía server như `puppeteer`, `playwright` hoặc `monaco-editor` trực tiếp vào server bundle. Dùng `@monaco-editor/react` và nạp lười bằng `next/dynamic(..., { ssr: false })`.
+- Không cài đặt các thư viện nặng phía server như `puppeteer`, `playwright` hoặc `monaco-editor` trực tiếp vào server bundle. Dùng `@uiw/react-codemirror` (CodeMirror 6) nạp lười bằng `next/dynamic(..., { ssr: false })`.
 - Mọi khóa Gemini API Free BYOK của người dùng phải mã hóa AES-256-GCM trước khi lưu vào MySQL và không bao giờ trả bản rõ về client.
 - Luôn hỗ trợ xoay vòng khóa Gemini Free + hàng đợi cooldown khi gặp `HTTP 429`.
 - Giữ mức tiêu thụ RAM của tiến trình `next start` dưới `350 MB` để vận hành ổn định trên Render Free (512 MB RAM).
 
 ## 3. Ranh giới Server / Client & Giao diện
 - Các Client Component (`"use client"`) trong `src/components/` không được import trực tiếp từ `src/lib/db/`, `src/lib/ai/`, `src/lib/sql-judge/`, `src/lib/crypto.ts` hay `src/lib/auth/auth.ts`.
-- Toàn bộ giao diện sử dụng tiếng Việt, thiết kế theo phong cách Academic Focus Studio (`docs/design-system.md`), dùng icon từ `lucide-react` và tuyệt đối không dùng emoji hay icon Unicode.
+- Toàn bộ giao diện sử dụng tiếng Việt, thiết kế theo phong cách Susun-Susun Nature Studio (100% Pure Light Mode, `docs/design-system.md`), dùng icon từ `lucide-react` và tuyệt đối không dùng emoji hay icon Unicode.
 - Mọi công thức KaTeX và bảng dữ liệu SQL phải nằm trong khung cuộn ngang an toàn, không làm tràn khung trên màn hình `390px` và `1280px`.
 
 ## 4. Quy trình Kiểm chứng Bắt buộc (Verification Loop)

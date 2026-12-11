@@ -6,7 +6,7 @@
 
 Hệ thống vận hành **100% Pure Light Mode** (gỡ bỏ hoàn toàn Dark Mode để tối ưu hiệu năng và độ nhất quán) theo mô hình **Phân tầng 3 cấp độ (3-Tier Focus Architecture)**:
 1. **Tầng 1 — Full Showcase & Ambient Nature** (`/`, `/login`, `/register`, `/dashboard`, `AppShell`, `EmptyState`): Áp dụng trọn vẹn khối Susun-Susun cắt lõm, tranh minh họa AI thiên nhiên và lớp chuyển động SVG/CSS siêu nhẹ (`transform`/`opacity`, tôn trọng `prefers-reduced-motion`).
-2. **Tầng 2 — Clean Susun-Susun Workspace** (`/subjects`, `/ingest`, `/quiz`, `/cbt`, `/essay`, `/sql-lab`, `/anki`, `/settings`): Thừa hưởng bảng màu mới, bộ chữ mềm mại, thẻ Susun-Susun gọn sạch và Empty State thiên nhiên.
+2. **Tầng 2 — Clean Susun-Susun Workspace** (`/subjects`, `/subjects/[slug]`, `/materials`, `/ingest`, `/quiz`, `/cbt`, `/essay`, `/sql-lab`, `/contests`, `/leaderboard`, `/settings`): Thừa hưởng bảng màu mới, bộ chữ mềm mại, thẻ Susun-Susun gọn sạch và Empty State thiên nhiên.
 3. **Tầng 3 — Zero-Distraction Focus** (`/cbt/session/[id]`, `/verify`, `/sql-lab/[id]`): Chỉ giữ bảng màu dịu mắt độ tương phản cao và bo góc mềm; ẩn hoàn toàn tranh nền và chuyển động trang trí để đảm bảo tập trung tuyệt đối cho công thức KaTeX và mã SQL.
 
 Bốn nguyên tắc kỹ thuật bắt buộc:
@@ -33,7 +33,7 @@ Bốn nguyên tắc kỹ thuật bắt buộc:
 | `--bg-glass` | `rgba(255, 255, 255, 0.86)` | Thanh tiêu đề nổi và dock di động có `backdrop-blur-md` |
 | `--bg-editorial` | `#1D5F6E` | Sắc núi lam-ngọc sâu cho phân khu nhấn & Auth panel |
 | `--bg-editorial-deep` | `#13424E` | Điểm cuối gradient khối Editorial |
-| `--bg-editor` | `#F5FAFD` | Nền trình soạn thảo SQL sáng sạch (Monaco / CodeMirror 6) |
+| `--bg-editor` | `#F5FAFD` | Nền trình soạn thảo SQL sáng sạch (CodeMirror 6) |
 | `--border-default` | `rgba(29, 95, 110, 0.14)` | Đường viền mảnh hài hòa khối Susun-Susun |
 | `--border-strong` | `rgba(29, 95, 110, 0.24)` | Viền nổi cho Empty State và thẻ tương tác |
 | `--border-focus` | `#1C7BB7` | Đường viền focus xanh bầu trời |
@@ -102,7 +102,7 @@ Bốn nguyên tắc kỹ thuật bắt buộc:
 
 ### 4.2. Breakpoints Responsive
 - **Mobile (`< 768px`, kiểm thử chuẩn tại `390px`):** Header nổi 1 dòng + **Floating Bottom Pill Dock** 5 mục (`Dashboard`, `CBT`, `SQL Lab`, `Tự luận`, `Menu` mở Drawer 9 phân khu) + CodeMirror 6.
-- **Tablet & Desktop (`>= 768px` / `1280px`):** Thanh điều hướng nổi bên trái (`78px` thu gọn / `238px` mở rộng) + Monaco Editor + lưới 2–3 cột song song.
+- **Tablet & Desktop (`>= 768px` / `1280px`):** Thanh điều hướng nổi bên trái (`78px` thu gọn / `238px` mở rộng) + CodeMirror 6 + lưới 2–3 cột song song.
 
 ---
 
@@ -129,7 +129,7 @@ Bốn nguyên tắc kỹ thuật bắt buộc:
 ### 5.3. Frameworks & Libraries
 - **Framework:** Next.js App Router (React 19), TypeScript strict (`tsc --noEmit`).
 - **Styling:** Tailwind CSS v4 (`@import "tailwindcss";` + `@theme inline`).
-- **Chuyên biệt:** `lucide-react`, `katex` + `react-markdown` + `rehype-katex`, `@monaco-editor/react` (lazy `ssr: false`), `@uiw/react-codemirror`.
+- **Chuyên biệt:** `lucide-react`, `katex` + `react-markdown` + `rehype-katex`, `@uiw/react-codemirror` (lazy `ssr: false`).
 
 ### 5.4. Asset Management
 - Toàn bộ tranh minh họa thiên nhiên lưu cục bộ tại `public/images/nature/` (không phụ thuộc CDN ngoài), dựng qua `next/image` với `aspect-ratio` và `sizes` cố định để đạt CLS = 0.

@@ -48,6 +48,22 @@ export const metadata: Metadata = {
   },
 };
 
+const JSON_LD_APP = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "K-Practice",
+  applicationCategory: "EducationalApplication",
+  operatingSystem: "Web",
+  inLanguage: "vi",
+  description:
+    "Nền tảng ôn thi đại học khối CNTT: Trắc nghiệm LaTeX, Tự luận dẫn chứng giáo trình, SQL Lab MySQL 8.0 và Lịch ôn FSRS.",
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "VND",
+  },
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -60,6 +76,10 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD_APP) }}
+        />
         <ToastProvider>
           <NavigationProvider>
             <ColdStartBanner />
