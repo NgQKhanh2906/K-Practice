@@ -99,7 +99,7 @@ async function main() {
       skipEmbeddings: opts.skipEmbeddings,
     });
     console.log(
-      `[UPSERT_DONE] subjects=${summary.subjectsUpserted}, documents=${summary.docsUpserted}, chunks=${summary.chunksUpserted}, study_items=${summary.itemsUpserted}`
+      `[UPSERT_DONE] subjects=${summary.subjectsUpserted}, documents=${summary.docsUpserted}, chunks=${summary.chunksUpserted}, study_items=${summary.itemsUpserted}, duplicates_skipped=${summary.duplicatesSkipped}`
     );
   } finally {
     await Promise.allSettled([appPool.end(), sandboxPool.end()]);

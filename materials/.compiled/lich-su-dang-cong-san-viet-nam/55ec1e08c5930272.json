@@ -302,13 +302,13 @@
       }
     },
     {
-      "external_key": "lich-su-dang-cong-san-viet-nam:lsd-chuong-3-marked.items.json:55ec1e08c593:mcq:9",
+      "external_key": "lich-su-dang-cong-san-viet-nam:lsd-chuong-3-marked.items.json:55ec1e08c593:mcq:17",
       "item_type": "mcq",
       "topic_tag": "Chương 3: Đảng lãnh đạo thời kỳ quá độ và Đổi mới",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
-      "source_page": 10,
+      "source_page": 18,
       "content_json": {
         "question_markdown": "“Nước ta đã ra khỏi khủng hoảng kinh tế - xã hội, nhưng một số mặt còn chưa vững chắc” là đánh giá tổng quát của Đại hội nào?",
         "options": [
@@ -318,8 +318,8 @@
           "Đại hội lần thứ IX (2001)"
         ],
         "correct_answer": 2,
-        "explanation": "Đại hội đại biểu toàn quốc lần thứ VIII (6/1996) tổng kết 10 năm đổi mới và khẳng định: “Nước ta đã ra khỏi khủng hoảng kinh tế - xã hội, nhưng một số mặt còn chưa vững chắc”.",
-        "source_page": 10
+        "explanation": "Đại hội đại biểu toàn quốc lần thứ VIII (1996) đưa ra nhận định tổng quát: nước ta đã ra khỏi khủng hoảng kinh tế - xã hội, chuyển sang thời kỳ đẩy mạnh công nghiệp hóa, hiện đại hóa.",
+        "source_page": 18
       }
     },
     {
@@ -467,27 +467,6 @@
         "correct_answer": 1,
         "explanation": "Đại hội VII (6/1991) thông qua Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên CNXH, lần đầu tiên khẳng định Đảng lấy chủ nghĩa Mác - Lênin và tư tưởng Hồ Chí Minh làm nền tảng tư tưởng.",
         "source_page": 17
-      }
-    },
-    {
-      "external_key": "lich-su-dang-cong-san-viet-nam:lsd-chuong-3-marked.items.json:55ec1e08c593:mcq:17",
-      "item_type": "mcq",
-      "topic_tag": "Chương 3: Đảng lãnh đạo thời kỳ quá độ và Đổi mới",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 18,
-      "content_json": {
-        "question_markdown": "“Nước ta đã ra khỏi khủng hoảng kinh tế - xã hội, nhưng một số mặt còn chưa vững chắc” là đánh giá tổng quát của Đại hội nào?",
-        "options": [
-          "Đại hội lần thứ VI (1986)",
-          "Đại hội lần thứ VII (1991)",
-          "Đại hội lần thứ VIII (1996)",
-          "Đại hội lần thứ IX (2001)"
-        ],
-        "correct_answer": 2,
-        "explanation": "Đại hội đại biểu toàn quốc lần thứ VIII (1996) đưa ra nhận định tổng quát: nước ta đã ra khỏi khủng hoảng kinh tế - xã hội, chuyển sang thời kỳ đẩy mạnh công nghiệp hóa, hiện đại hóa.",
-        "source_page": 18
       }
     },
     {

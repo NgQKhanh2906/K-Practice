@@ -364,27 +364,6 @@
       }
     },
     {
-      "external_key": "lich-su-dang-cong-san-viet-nam:lsd-resolved.items.json:c8fbf522f32c:mcq:15",
-      "item_type": "mcq",
-      "topic_tag": "Lịch sử Đảng CSVN tổng hợp",
-      "taxonomy_tag": null,
-      "difficulty_level": 1,
-      "confidence_score": 1,
-      "source_page": 4,
-      "content_json": {
-        "question_markdown": "Tổ chức cộng sản nào ra đời đầu tiên ở Việt Nam?",
-        "options": [
-          "Hội Việt Nam cách mạng thanh niên",
-          "Đông Dương cộng sản Đảng",
-          "An Nam cộng sản Đảng",
-          "Đông Dương cộng sản liên đoàn"
-        ],
-        "correct_answer": 1,
-        "explanation": "Đông Dương Cộng sản Đảng thành lập tháng 6/1929 tại Bắc Kỳ, là tổ chức cộng sản đầu tiên ở Việt Nam.",
-        "source_page": 4
-      }
-    },
-    {
       "external_key": "lich-su-dang-cong-san-viet-nam:lsd-resolved.items.json:c8fbf522f32c:mcq:16",
       "item_type": "mcq",
       "topic_tag": "Lịch sử Đảng CSVN tổng hợp",

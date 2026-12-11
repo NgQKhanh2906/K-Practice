@@ -26,6 +26,10 @@ import {
   type CompiledDocumentArtifact,
   type SubjectCompiledManifest,
 } from "@/lib/materials/compiled-types";
+import {
+  deduplicateStudyItems,
+  type DedupCandidate,
+} from "@/lib/dedup/study-item-dedup";
 import { filterUsableGeminiKeys } from "@/lib/rag/hybrid-search";
 import {
   buildSubjectSlug,
@@ -381,6 +385,7 @@ export interface UpsertCompiledCatalogSummary {
   docsUpserted: number;
   chunksUpserted: number;
   itemsUpserted: number;
+  duplicatesSkipped: number;
 }
 
 async function readCompiledSubjectManifests(
@@ -442,6 +447,7 @@ export async function upsertCompiledCatalogFromDisk(
       docsUpserted: 0,
       chunksUpserted: 0,
       itemsUpserted: 0,
+      duplicatesSkipped: 0,
     };
   }
 
@@ -454,6 +460,7 @@ export async function upsertCompiledCatalogFromDisk(
   let docsUpserted = 0;
   let chunksUpserted = 0;
   let itemsUpserted = 0;
+  let duplicatesSkipped = 0;
 
   for (const { dirName, manifest } of manifests) {
     if (
@@ -513,6 +520,17 @@ export async function upsertCompiledCatalogFromDisk(
         },
       });
     subjectsUpserted += 1;
+
+    interface StagedSubjectItemMeta {
+      docId: string;
+      topicTag: string;
+      taxonomyTag: typeof studyItems.$inferInsert.taxonomyTag;
+      difficultyLevel: number;
+      confidenceScore: number;
+      sourceChunkIds: Array<{ chunk_id: string; page_number: number }> | null;
+    }
+    const stagedSubjectCandidates: Array<DedupCandidate<StagedSubjectItemMeta>> =
+      [];
 
     for (const [relPath, fileEntry] of Object.entries(manifest.files)) {
       const artifactPath = path.join(
@@ -646,7 +664,7 @@ export async function upsertCompiledCatalogFromDisk(
           : null;
 
       if (artifact.items.length > 0) {
-        const itemRows = artifact.items.map((item) => {
+        for (const item of artifact.items) {
           const itemId = deterministicUuid(`item:${item.external_key}`);
           const matchedChunkId =
             (item.source_page ? pageToChunkId.get(item.source_page) : null) ??
@@ -678,64 +696,93 @@ export async function upsertCompiledCatalogFromDisk(
             }
           }
 
-          return {
+          stagedSubjectCandidates.push({
             id: itemId,
-            userId: SYSTEM_CATALOG_USER_ID,
-            subjectId,
-            documentId: docId,
-            isSystem: true,
             itemType: item.item_type,
-            topicTag: item.topic_tag,
-            taxonomyTag: item.taxonomy_tag,
-            difficultyLevel: item.difficulty_level,
-            confidenceScore: item.confidence_score.toFixed(2),
             contentJson: finalContent,
-            sourceChunkIds,
             isVerified: true,
-            createdAt: now,
-            updatedAt: now,
-          };
-        });
-
-        for (let i = 0; i < itemRows.length; i += BATCH_INSERT_SIZE) {
-          await appDb
-            .insert(studyItems)
-            .values(itemRows.slice(i, i + BATCH_INSERT_SIZE))
-            .onDuplicateKeyUpdate({
-              set: {
-                documentId: sql`VALUES(document_id)`,
-                isSystem: sql`VALUES(is_system)`,
-                topicTag: sql`VALUES(topic_tag)`,
-                taxonomyTag: sql`VALUES(taxonomy_tag)`,
-                difficultyLevel: sql`VALUES(difficulty_level)`,
-                confidenceScore: sql`VALUES(confidence_score)`,
-                contentJson: sql`VALUES(content_json)`,
-                sourceChunkIds: sql`VALUES(source_chunk_ids)`,
-                isVerified: sql`VALUES(is_verified)`,
-                updatedAt: sql`VALUES(updated_at)`,
-              },
-            });
+            isSystem: true,
+            confidenceScore: item.confidence_score,
+            meta: {
+              docId,
+              topicTag: item.topic_tag,
+              taxonomyTag: item.taxonomy_tag,
+              difficultyLevel: item.difficulty_level,
+              confidenceScore: item.confidence_score,
+              sourceChunkIds,
+            },
+          });
         }
-
-        const activeItemIds = itemRows.map((row) => row.id);
-        await appDb
-          .delete(studyItems)
-          .where(
-            and(
-              eq(studyItems.documentId, docId),
-              eq(studyItems.isSystem, true),
-              notInArray(studyItems.id, activeItemIds)
-            )
-          );
-
-        itemsUpserted += itemRows.length;
-      } else {
-        await appDb
-          .delete(studyItems)
-          .where(
-            and(eq(studyItems.documentId, docId), eq(studyItems.isSystem, true))
-          );
       }
+    }
+
+    // Lọc trùng toàn diện xuyên suốt mọi tài liệu trong cùng một môn học trước khi ghi DB
+    const dedupResult = deduplicateStudyItems(stagedSubjectCandidates);
+    duplicatesSkipped += dedupResult.stats.removedCount;
+
+    if (dedupResult.kept.length > 0) {
+      const itemRows = dedupResult.kept.map((keptItem) => {
+        const meta = keptItem.meta!;
+        return {
+          id: keptItem.id,
+          userId: SYSTEM_CATALOG_USER_ID,
+          subjectId,
+          documentId: meta.docId,
+          isSystem: true,
+          itemType: keptItem.itemType,
+          topicTag: meta.topicTag,
+          taxonomyTag: meta.taxonomyTag,
+          difficultyLevel: meta.difficultyLevel,
+          confidenceScore: meta.confidenceScore.toFixed(2),
+          contentJson: keptItem.contentJson,
+          sourceChunkIds: meta.sourceChunkIds,
+          isVerified: true,
+          createdAt: now,
+          updatedAt: now,
+        };
+      });
+
+      for (let i = 0; i < itemRows.length; i += BATCH_INSERT_SIZE) {
+        await appDb
+          .insert(studyItems)
+          .values(itemRows.slice(i, i + BATCH_INSERT_SIZE))
+          .onDuplicateKeyUpdate({
+            set: {
+              documentId: sql`VALUES(document_id)`,
+              isSystem: sql`VALUES(is_system)`,
+              topicTag: sql`VALUES(topic_tag)`,
+              taxonomyTag: sql`VALUES(taxonomy_tag)`,
+              difficultyLevel: sql`VALUES(difficulty_level)`,
+              confidenceScore: sql`VALUES(confidence_score)`,
+              contentJson: sql`VALUES(content_json)`,
+              sourceChunkIds: sql`VALUES(source_chunk_ids)`,
+              isVerified: sql`VALUES(is_verified)`,
+              updatedAt: sql`VALUES(updated_at)`,
+            },
+          });
+      }
+
+      const activeItemIds = itemRows.map((row) => row.id);
+      await appDb
+        .delete(studyItems)
+        .where(
+          and(
+            eq(studyItems.subjectId, subjectId),
+            eq(studyItems.isSystem, true),
+            notInArray(studyItems.id, activeItemIds)
+          )
+        );
+
+      itemsUpserted += itemRows.length;
+    } else {
+      await appDb
+        .delete(studyItems)
+        .where(
+          and(
+            eq(studyItems.subjectId, subjectId),
+            eq(studyItems.isSystem, true)
+          )
+        );
     }
   }
 
@@ -750,6 +797,7 @@ export async function upsertCompiledCatalogFromDisk(
     docsUpserted,
     chunksUpserted,
     itemsUpserted,
+    duplicatesSkipped,
   };
 }
 

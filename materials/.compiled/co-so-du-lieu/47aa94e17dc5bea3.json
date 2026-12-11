@@ -465,48 +465,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:47aa94e17dc5:mcq:16",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
-      "taxonomy_tag": null,
-      "difficulty_level": 3,
-      "confidence_score": 1,
-      "source_page": 22,
-      "content_json": {
-        "question_markdown": "Cho lược đồ quan hệ $Q(A,B,C,D,E,G,H)$ và tập phụ thuộc hàm $F=\\{A\\to BC, D\\to E, H\\to G\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?",
-        "options": [
-          "Dạng chuẩn 1 (1NF)",
-          "Dạng chuẩn 2 (2NF)",
-          "Dạng chuẩn 3 (3NF)",
-          "Dạng chuẩn Boyce-Codd (BCNF)"
-        ],
-        "correct_answer": 0,
-        "explanation": "Khóa duy nhất là $\\{A,D,H\\}$; các phụ thuộc $A \\to BC$, $D \\to E$, $H \\to G$ là phụ thuộc bộ phận vào khóa -> chỉ đạt 1NF.",
-        "source_page": 22
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:47aa94e17dc5:mcq:17",
-      "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
-      "taxonomy_tag": null,
-      "difficulty_level": 3,
-      "confidence_score": 1,
-      "source_page": 22,
-      "content_json": {
-        "question_markdown": "Cho lược đồ quan hệ $Q(A,B,C,D,E,G,H)$ và tập phụ thuộc hàm $F=\\{C\\to AB, D\\to E, B\\to G\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?",
-        "options": [
-          "Dạng chuẩn 1 (1NF)",
-          "Dạng chuẩn 2 (2NF)",
-          "Dạng chuẩn 3 (3NF)",
-          "Dạng chuẩn Boyce-Codd (BCNF)"
-        ],
-        "correct_answer": 0,
-        "explanation": "Khóa duy nhất là $\\{C,D,H\\}$; phụ thuộc $C \\to AB$ và $D \\to E$ phụ thuộc vào bộ phận của khóa -> chỉ đạt 1NF.",
-        "source_page": 22
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:47aa94e17dc5:mcq:18",
       "item_type": "mcq",
       "topic_tag": "Cơ sở dữ liệu tổng hợp",

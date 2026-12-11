@@ -1105,27 +1105,6 @@
       }
     },
     {
-      "external_key": "lich-su-dang-cong-san-viet-nam:lsd-chuong-2-marked.items.json:6db6424d29e3:mcq:48",
-      "item_type": "mcq",
-      "topic_tag": "Chương 2: Đảng lãnh đạo hai cuộc kháng chiến",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 51,
-      "content_json": {
-        "question_markdown": "Điểm giống nhau giữa chiến dịch Điện Biên Phủ (1954) và chiến dịch Hồ Chí Minh (1975) là?",
-        "options": [
-          "Có sự kết hợp với nổi dậy của quần chúng",
-          "Có sự điều chỉnh phương châm tác chiến",
-          "Tiêu diệt mọi lực lượng của đối phương",
-          "Là những trận quyết chiến chiến lược"
-        ],
-        "correct_answer": 3,
-        "explanation": "Cả Chiến dịch Điện Biên Phủ (1954) và Chiến dịch Hồ Chí Minh (1975) đều là những trận quyết chiến chiến lược đỉnh cao, trực tiếp kết thúc thắng lợi hai cuộc kháng chiến vĩ đại của dân tộc.",
-        "source_page": 51
-      }
-    },
-    {
       "external_key": "lich-su-dang-cong-san-viet-nam:lsd-chuong-2-marked.items.json:6db6424d29e3:mcq:49",
       "item_type": "mcq",
       "topic_tag": "Chương 2: Đảng lãnh đạo hai cuộc kháng chiến",

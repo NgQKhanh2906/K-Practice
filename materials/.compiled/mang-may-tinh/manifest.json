@@ -47,7 +47,7 @@
       "artifact_file": "9738ea0c6bb4767d.json",
       "source_type": "docx",
       "chunks_count": 31,
-      "items_count": 267,
+      "items_count": 261,
       "compiled_at": "2026-12-04T10:43:14.392Z"
     },
     "mmt-ngan-hang-2.items.json": {
@@ -63,7 +63,7 @@
       "artifact_file": "8f5cd1b22987d3a0.json",
       "source_type": "docx",
       "chunks_count": 3,
-      "items_count": 29,
+      "items_count": 27,
       "compiled_at": "2026-12-04T10:43:14.401Z"
     },
     "Ngân hàng 1.pdf": {
@@ -75,5 +75,5 @@
       "compiled_at": "2026-12-04T10:43:14.631Z"
     }
   },
-  "updated_at": "2026-12-04T10:43:14.634Z"
+  "updated_at": "2026-12-11T11:24:50.310Z"
 }

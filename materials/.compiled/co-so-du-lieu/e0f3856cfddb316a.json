@@ -388,27 +388,6 @@
       }
     },
     {
-      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:15",
-      "item_type": "mcq",
-      "topic_tag": "Phụ thuộc hàm và Bao đóng",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 61,
-      "content_json": {
-        "question_markdown": "Cho $R(A,B,C,D,E)$, $F=\\{A \\to B, B \\to C, C \\to D, AD \\to E\\}$. Phụ thuộc hàm nào suy ra được?",
-        "options": [
-          "$B \\to E$",
-          "$C \\to E$",
-          "$A \\to E$",
-          "$D \\to E$"
-        ],
-        "correct_answer": 2,
-        "explanation": "$A^+ = ABCDE$ nên suy ra $A \\to E$.",
-        "source_page": 61
-      }
-    },
-    {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:16",
       "item_type": "mcq",
       "topic_tag": "Phụ thuộc hàm và Bao đóng",
@@ -427,27 +406,6 @@
         "correct_answer": 1,
         "explanation": "$F \\to A \\to B \\to C$; không có $D$ nên dừng lại ở $\\{A, B, C, F\\}$.",
         "source_page": 62
-      }
-    },
-    {
-      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:17",
-      "item_type": "mcq",
-      "topic_tag": "Phụ thuộc hàm và Bao đóng",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 65,
-      "content_json": {
-        "question_markdown": "Cho $R(A,B,C,D,E)$, $F = \\{AB \\to D, D \\to E, C \\to A\\}$. Phụ thuộc hàm nào suy ra được?",
-        "options": [
-          "$AC \\to D$",
-          "$C \\to E$",
-          "$BC \\to E$",
-          "$B \\to E$"
-        ],
-        "correct_answer": 2,
-        "explanation": "$(BC)^+ = BCADE$, suy ra $BC \\to E$.",
-        "source_page": 65
       }
     },
     {

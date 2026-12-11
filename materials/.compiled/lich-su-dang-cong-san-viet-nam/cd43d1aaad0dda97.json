@@ -720,24 +720,24 @@
       }
     },
     {
-      "external_key": "lich-su-dang-cong-san-viet-nam:lsd-ptit-marked.items.json:cd43d1aaad0d:mcq:27",
+      "external_key": "lich-su-dang-cong-san-viet-nam:lsd-ptit-marked.items.json:cd43d1aaad0d:mcq:75",
       "item_type": "mcq",
       "topic_tag": "Lịch sử Đảng CSVN (PTIT)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
-      "source_page": 6,
+      "source_page": 15,
       "content_json": {
         "question_markdown": "Biện pháp cơ bản nào dưới đây nhằm để giải quyết nạn đói về lâu dài?",
         "options": [
           "Phát động ngày đồng tâm",
           "Kêu gọi sự cứu trợ từ bên ngoài",
-          "Chia lại ruộng công cho dân nghèo",
+          "Chia ruộng công cho dân nghèo",
           "Tăng gia sản xuất thực hành tiết kiệm"
         ],
         "correct_answer": 3,
-        "explanation": "Đảng và Chủ tịch Hồ Chí Minh xác định tăng gia sản xuất, thực hành tiết kiệm là biện pháp cơ bản, lâu dài để giải quyết tận gốc nạn đói sau năm 1945.",
-        "source_page": 6
+        "explanation": "Để giải quyết tận gốc và lâu dài nạn đói sau Cách mạng Tháng Tám, Đảng và Chính phủ xác định biện pháp căn bản là tăng gia sản xuất, thực hành tiết kiệm.",
+        "source_page": 15
       }
     },
     {
@@ -1560,27 +1560,6 @@
       }
     },
     {
-      "external_key": "lich-su-dang-cong-san-viet-nam:lsd-ptit-marked.items.json:cd43d1aaad0d:mcq:67",
-      "item_type": "mcq",
-      "topic_tag": "Lịch sử Đảng CSVN (PTIT)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 14,
-      "content_json": {
-        "question_markdown": "Luận cương chính trị tháng 10-1930 xác định ưu tiên thực hiện nhiệm vụ nào trước:",
-        "options": [
-          "Đấu tranh giải phóng dân tộc",
-          "Đấu tranh giai cấp và cách mạng ruộng đất",
-          "Đấu tranh dân tộc và đấu tranh giai cấp",
-          "Đấu tranh giải phóng giai cấp vô sản"
-        ],
-        "correct_answer": 1,
-        "explanation": "Luận cương chính trị tháng 10/1930 do Trần Phú soạn thảo xác định đặt nhiệm vụ đấu tranh giai cấp và cách mạng ruộng đất lên trước hết.",
-        "source_page": 14
-      }
-    },
-    {
       "external_key": "lich-su-dang-cong-san-viet-nam:lsd-ptit-marked.items.json:cd43d1aaad0d:mcq:68",
       "item_type": "mcq",
       "topic_tag": "Lịch sử Đảng CSVN (PTIT)",
@@ -1598,27 +1577,6 @@
         ],
         "correct_answer": 0,
         "explanation": "Cuộc Tổng tuyển cử ngày 6/1/1946 theo nguyên tắc phổ thông đầu phiếu đã bầu ra Quốc hội khóa I, khẳng định tính hợp pháp và địa vị pháp lý của Nhà nước Việt Nam Dân chủ Cộng hòa.",
-        "source_page": 14
-      }
-    },
-    {
-      "external_key": "lich-su-dang-cong-san-viet-nam:lsd-ptit-marked.items.json:cd43d1aaad0d:mcq:69",
-      "item_type": "mcq",
-      "topic_tag": "Lịch sử Đảng CSVN (PTIT)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 14,
-      "content_json": {
-        "question_markdown": "Chiến lược cơ bản của cách mạng Việt Nam được Nguyễn Ái Quốc trình bày trong tài liệu nào dưới đây?",
-        "options": [
-          "Tạp chí thư tín quốc tế",
-          "Báo người cùng khổ",
-          "Bản án chế độ thực dân",
-          "Tác phẩm Đường cách mệnh"
-        ],
-        "correct_answer": 3,
-        "explanation": "Trong tác phẩm “Đường cách mệnh” (1927), Nguyễn Ái Quốc đã trình bày những luận điểm chiến lược và sách lược cơ bản về con đường cách mạng Việt Nam.",
         "source_page": 14
       }
     },
@@ -1728,27 +1686,6 @@
       }
     },
     {
-      "external_key": "lich-su-dang-cong-san-viet-nam:lsd-ptit-marked.items.json:cd43d1aaad0d:mcq:75",
-      "item_type": "mcq",
-      "topic_tag": "Lịch sử Đảng CSVN (PTIT)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 15,
-      "content_json": {
-        "question_markdown": "Biện pháp cơ bản nào dưới đây nhằm để giải quyết nạn đói về lâu dài?",
-        "options": [
-          "Phát động ngày đồng tâm",
-          "Kêu gọi sự cứu trợ từ bên ngoài",
-          "Chia ruộng công cho dân nghèo",
-          "Tăng gia sản xuất thực hành tiết kiệm"
-        ],
-        "correct_answer": 3,
-        "explanation": "Để giải quyết tận gốc và lâu dài nạn đói sau Cách mạng Tháng Tám, Đảng và Chính phủ xác định biện pháp căn bản là tăng gia sản xuất, thực hành tiết kiệm.",
-        "source_page": 15
-      }
-    },
-    {
       "external_key": "lich-su-dang-cong-san-viet-nam:lsd-ptit-marked.items.json:cd43d1aaad0d:mcq:76",
       "item_type": "mcq",
       "topic_tag": "Lịch sử Đảng CSVN (PTIT)",
@@ -1766,27 +1703,6 @@
         ],
         "correct_answer": 0,
         "explanation": "Từ tháng 9/1945 đến tháng 3/1946, Đảng thực hiện sách lược hòa hoãn, nhân nhượng có nguyên tắc với quân Tưởng ở miền Bắc để tập trung lực lượng đánh thực dân Pháp xâm lược ở miền Nam.",
-        "source_page": 15
-      }
-    },
-    {
-      "external_key": "lich-su-dang-cong-san-viet-nam:lsd-ptit-marked.items.json:cd43d1aaad0d:mcq:77",
-      "item_type": "mcq",
-      "topic_tag": "Lịch sử Đảng CSVN (PTIT)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 15,
-      "content_json": {
-        "question_markdown": "Thắng lợi nào dưới đây chứng tỏ quân dân miền Nam có khả năng đánh bại chiến lược “ Chiến tranh đặc biệt” của Mỹ?",
-        "options": [
-          "Chiến thắng Bình Giã",
-          "Chiến thắng Vạn Tường",
-          "Chiến thắng Đồng Xoài",
-          "Chiến thắng Ấp Bắc"
-        ],
-        "correct_answer": 3,
-        "explanation": "Chiến thắng Ấp Bắc (2/1/1963) đánh dấu bước trưởng thành của quân giải phóng, chứng tỏ quân dân miền Nam hoàn toàn có thể đánh bại chiến lược Chiến tranh đặc biệt của Mỹ.",
         "source_page": 15
       }
     },
@@ -1829,27 +1745,6 @@
         ],
         "correct_answer": 1,
         "explanation": "Hội nghị Trung ương 8 khóa V (6/1985) với quyết định xóa bỏ cơ chế bao cấp, chuyển sang hạch toán kinh doanh XHCN được đánh giá là bước đột phá thứ hai về tư duy đổi mới kinh tế.",
-        "source_page": 16
-      }
-    },
-    {
-      "external_key": "lich-su-dang-cong-san-viet-nam:lsd-ptit-marked.items.json:cd43d1aaad0d:mcq:80",
-      "item_type": "mcq",
-      "topic_tag": "Lịch sử Đảng CSVN (PTIT)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 16,
-      "content_json": {
-        "question_markdown": "Nội dung nào sau đây KHÔNG phải là một trong những đặc trưng của CNXH do Đại hội lần thứ VII (1991) của Đảng thông qua?",
-        "options": [
-          "Do nhân dân lao động làm chủ",
-          "Có nền kinh tế phát triển cao dựa trên lực lượng sản xuất hiện đại và chế độ công hữu về cac tư liệu sản xuất chủ yếu",
-          "Dân giàu, nước mạnh, xã hội công bằng, dân chủ, văn minh",
-          "Có nền văn hóa tiên tiến, đậm đà bản sắc dân tộc"
-        ],
-        "correct_answer": 2,
-        "explanation": "Đặc trưng “Dân giàu, nước mạnh, dân chủ, công bằng, văn minh” thuộc Cương lĩnh bổ sung, phát triển năm 2011 (Đại hội XI), không nằm trong 6 đặc trưng của Cương lĩnh 1991 (Đại hội VII).",
         "source_page": 16
       }
     },
