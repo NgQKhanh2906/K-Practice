@@ -31,6 +31,7 @@ import {
   filterUsableGeminiKeys,
   validateFeynmanExplanation,
 } from "@/lib/rag/hybrid-search";
+import { enforceUserRateLimit } from "@/lib/server/rate-limit";
 
 const feynmanRequestSchema = z.object({
   study_item_id: z.string().trim().min(1, "Thiếu study_item_id."),
@@ -100,6 +101,11 @@ export async function POST(request: NextRequest) {
   try {
     const session = await requireSession();
     const userId = session.user.id;
+    enforceUserRateLimit(userId, {
+      namespace: "ai-essay",
+      maxRequests: 20,
+      windowMs: 60_000,
+    });
     const rawBody: unknown = await request.json();
     const parsed = feynmanRequestSchema.parse(rawBody);
 
@@ -147,34 +153,11 @@ export async function POST(request: NextRequest) {
       .limit(1);
 
     const now = new Date();
-    let card = existingCardRows[0];
-    if (!card) {
-      const newCardId = crypto.randomUUID();
-      await appDb.insert(fsrsCards).values({
-        id: newCardId,
-        userId,
-        studyItemId: item.id,
-        state: "new",
-        due: now,
-        stability: 0,
-        difficulty: 0,
-        elapsedDays: 0,
-        scheduledDays: 0,
-        reps: 0,
-        lapses: 0,
-        consecutiveAgain: 0,
-        lastReview: null,
-        createdAt: now,
-        updatedAt: now,
-      });
-
-      const createdRows = await appDb
-        .select()
-        .from(fsrsCards)
-        .where(eq(fsrsCards.id, newCardId))
-        .limit(1);
-      card = createdRows[0];
-    }
+    const existingCard = existingCardRows[0];
+    let cardId = existingCard?.id ?? crypto.randomUUID();
+    const cardState = existingCard?.state ?? ("new" as const);
+    const cardElapsedDays = existingCard?.elapsedDays ?? 0;
+    const cardScheduledDays = existingCard?.scheduledDays ?? 0;
 
     const { questionContext, referenceSummary, unlockedAnswer } =
       buildQuestionAndReferenceContext(item.itemType, item.contentJson);
@@ -207,6 +190,7 @@ export async function POST(request: NextRequest) {
               schema: feynmanFeedbackSchema,
               system: systemPrompt,
               prompt: `LỜI TỰ GIẢI THÍCH KIỂU FEYNMAN CỦA SINH VIÊN:\n${validation.trimmed}`,
+              abortSignal: AbortSignal.timeout(30_000),
             });
           }
         );
@@ -252,19 +236,67 @@ export async function POST(request: NextRequest) {
       summary: aiFeedback,
     };
 
-    // Append Feynman self-explanation to immutable review_logs
-    await appDb.insert(reviewLogs).values({
-      id: crypto.randomUUID(),
-      cardId: card.id,
-      userId,
-      rating: 1,
-      stateBefore: card.state,
-      elapsedDays: card.elapsedDays,
-      scheduledDays: card.scheduledDays,
-      durationMs: 0,
-      feynmanExplanation: validation.trimmed,
-      aiFeedbackJson,
-      reviewedAt: now,
+    // Upsert fsrs_cards (if missing) + append Feynman self-explanation to review_logs atomically
+    await appDb.transaction(async (tx) => {
+      if (!existingCard) {
+        const upsertRes = await tx
+          .insert(fsrsCards)
+          .values({
+            id: cardId,
+            userId,
+            studyItemId: item.id,
+            state: "new",
+            due: now,
+            stability: 0,
+            difficulty: 0,
+            elapsedDays: 0,
+            scheduledDays: 0,
+            reps: 0,
+            lapses: 0,
+            consecutiveAgain: 0,
+            lastReview: null,
+            createdAt: now,
+            updatedAt: now,
+          })
+          .onDuplicateKeyUpdate({
+            set: { updatedAt: now },
+          });
+
+        const header = Array.isArray(upsertRes) ? upsertRes[0] : upsertRes;
+        const affectedRows =
+          header && typeof header === "object" && "affectedRows" in header
+            ? Number(header.affectedRows)
+            : 1;
+        if (affectedRows !== 1) {
+          const [raceCard] = await tx
+            .select({ id: fsrsCards.id })
+            .from(fsrsCards)
+            .where(
+              and(
+                eq(fsrsCards.studyItemId, item.id),
+                eq(fsrsCards.userId, userId)
+              )
+            )
+            .limit(1);
+          if (raceCard) {
+            cardId = raceCard.id;
+          }
+        }
+      }
+
+      await tx.insert(reviewLogs).values({
+        id: crypto.randomUUID(),
+        cardId,
+        userId,
+        rating: 1,
+        stateBefore: cardState,
+        elapsedDays: cardElapsedDays,
+        scheduledDays: cardScheduledDays,
+        durationMs: 0,
+        feynmanExplanation: validation.trimmed,
+        aiFeedbackJson,
+        reviewedAt: now,
+      });
     });
 
     return ok({

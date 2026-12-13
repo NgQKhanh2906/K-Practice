@@ -60,7 +60,8 @@ export default async function EssayPage() {
       .where(
         and(visibleStudyItemsWhere(userId), eq(studyItems.itemType, "essay"))
       )
-      .orderBy(desc(studyItems.createdAt)),
+      .orderBy(desc(studyItems.createdAt))
+      .limit(100),
   ]);
 
   const subjectMap = new Map(subjectRows.map((s) => [s.id, s]));

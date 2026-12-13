@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { AppError } from "@/lib/api-response";
 import { decryptSecret } from "@/lib/crypto";
@@ -30,8 +31,36 @@ export interface GeminiRotationContext {
 
 const DEFAULT_BACKOFF_MS = [2000, 5000, 10000];
 const DEFAULT_KEY_COOLDOWN_MS = 60_000;
+const MAX_COOLDOWN_ENTRIES = 500;
+const RATE_LIMIT_ERROR_PATTERN =
+  /(?:status|code|http|error)[\s:=]*429\b|\b429\s+(?:too many|rate|quota)|resource_exhausted|rate[\s_-]?limit|too many requests/i;
 
 const keyCooldownUntilMap = new Map<string, number>();
+
+function hashCooldownKey(apiKey: string): string {
+  return crypto.createHash("sha256").update(apiKey.trim()).digest("hex");
+}
+
+function setKeyCooldown(apiKey: string, untilMs: number, nowMs: number): void {
+  const hashedKey = hashCooldownKey(apiKey);
+  if (
+    !keyCooldownUntilMap.has(hashedKey) &&
+    keyCooldownUntilMap.size >= MAX_COOLDOWN_ENTRIES
+  ) {
+    for (const [entryKey, expiresAt] of keyCooldownUntilMap.entries()) {
+      if (expiresAt <= nowMs) {
+        keyCooldownUntilMap.delete(entryKey);
+      }
+    }
+    while (keyCooldownUntilMap.size >= MAX_COOLDOWN_ENTRIES) {
+      const oldestKey = keyCooldownUntilMap.keys().next().value;
+      if (oldestKey === undefined) break;
+      keyCooldownUntilMap.delete(oldestKey);
+    }
+  }
+  keyCooldownUntilMap.delete(hashedKey);
+  keyCooldownUntilMap.set(hashedKey, untilMs);
+}
 
 const defaultSleep = (ms: number): Promise<void> =>
   new Promise((resolve) => {
@@ -72,6 +101,9 @@ function parseUserEncryptedKeys(
       backup: typeof parsed.backup === "string" ? parsed.backup : undefined,
     };
   } catch {
+    console.warn(
+      "[GEMINI_KEY_MANAGER] Không thể giải mã BYOK keys của người dùng."
+    );
     return {};
   }
 }
@@ -106,11 +138,18 @@ export function resolveGeminiKeyChain({
       ? [byok.sql, byok.backup, byok.primary]
       : [byok.primary, byok.backup, byok.sql];
 
-  const serverFallback = [
-    getRuntimeEnvValue("GEMINI_API_KEY_PRIMARY"),
-    getRuntimeEnvValue("GEMINI_API_KEY_SQL"),
-    getRuntimeEnvValue("GEMINI_API_KEY_BACKUP"),
-  ];
+  const serverFallback =
+    purpose === "sql"
+      ? [
+          getRuntimeEnvValue("GEMINI_API_KEY_SQL"),
+          getRuntimeEnvValue("GEMINI_API_KEY_BACKUP"),
+          getRuntimeEnvValue("GEMINI_API_KEY_PRIMARY"),
+        ]
+      : [
+          getRuntimeEnvValue("GEMINI_API_KEY_PRIMARY"),
+          getRuntimeEnvValue("GEMINI_API_KEY_SQL"),
+          getRuntimeEnvValue("GEMINI_API_KEY_BACKUP"),
+        ];
 
   return deduplicateKeys([...orderedByok, ...serverFallback]);
 }
@@ -124,9 +163,7 @@ export function isGeminiRateLimitError(error: unknown, depth = 0): boolean {
   }
 
   if (typeof error === "string") {
-    return /\b429\b|resource_exhausted|rate[\s_-]?limit|too many requests/i.test(
-      error
-    );
+    return RATE_LIMIT_ERROR_PATTERN.test(error);
   }
 
   if (typeof error !== "object") {
@@ -150,12 +187,7 @@ export function isGeminiRateLimitError(error: unknown, depth = 0): boolean {
     record.reason,
   ];
   for (const field of messageFields) {
-    if (
-      typeof field === "string" &&
-      /\b429\b|resource_exhausted|rate[\s_-]?limit|too many requests/i.test(
-        field
-      )
-    ) {
+    if (typeof field === "string" && RATE_LIMIT_ERROR_PATTERN.test(field)) {
       return true;
     }
   }
@@ -259,18 +291,21 @@ export function getGeminiKeyCooldownRemainingMs(
   apiKey: string,
   now = Date.now()
 ): number {
-  const trimmed = apiKey.trim();
-  const until = keyCooldownUntilMap.get(trimmed);
+  const hashedKey = hashCooldownKey(apiKey);
+  const until = keyCooldownUntilMap.get(hashedKey);
   if (!until) return 0;
   const remaining = until - now;
   if (remaining <= 0) {
-    keyCooldownUntilMap.delete(trimmed);
+    keyCooldownUntilMap.delete(hashedKey);
     return 0;
   }
   return remaining;
 }
 
-function orderKeysByAvailability(keyChain: string[], now: number): string[] {
+function classifyKeysByAvailability(
+  keyChain: string[],
+  now: number
+): { ready: string[]; ordered: string[] } {
   const ready: string[] = [];
   const cooling: Array<{ key: string; until: number }> = [];
 
@@ -284,7 +319,14 @@ function orderKeysByAvailability(keyChain: string[], now: number): string[] {
   }
 
   cooling.sort((a, b) => a.until - b.until);
-  return [...ready, ...cooling.map((item) => item.key)];
+  return {
+    ready,
+    ordered: [...ready, ...cooling.map((item) => item.key)],
+  };
+}
+
+function orderKeysByAvailability(keyChain: string[], now: number): string[] {
+  return classifyKeysByAvailability(keyChain, now).ordered;
 }
 
 /**
@@ -314,13 +356,20 @@ export async function runWithGeminiRotation<T>(
   let attempt = 0;
 
   for (let round = 0; round < totalRounds; round += 1) {
-    const orderedKeys =
+    const roundNow = nowFn();
+    const orderedKeys = orderKeysByAvailability(normalizedChain, roundNow);
+    const keysToTry =
       round === 0
-        ? orderKeysByAvailability(normalizedChain, nowFn())
-        : normalizedChain;
+        ? (() => {
+            const readyKeys = orderedKeys.filter(
+              (key) => getGeminiKeyCooldownRemainingMs(key, roundNow) <= 0
+            );
+            return readyKeys.length > 0 ? readyKeys : orderedKeys;
+          })()
+        : orderedKeys;
 
-    for (let i = 0; i < orderedKeys.length; i += 1) {
-      const apiKey = orderedKeys[i];
+    for (let i = 0; i < keysToTry.length; i += 1) {
+      const apiKey = keysToTry[i];
       attempt += 1;
 
       try {
@@ -328,13 +377,14 @@ export async function runWithGeminiRotation<T>(
           attempt,
           keyIndex: normalizedChain.indexOf(apiKey),
         });
-        keyCooldownUntilMap.delete(apiKey);
+        keyCooldownUntilMap.delete(hashCooldownKey(apiKey));
         return result;
       } catch (error) {
         if (!isGeminiRateLimitError(error)) {
           throw error;
         }
-        keyCooldownUntilMap.set(apiKey, nowFn() + cooldownMs);
+        const cooldownNow = nowFn();
+        setKeyCooldown(apiKey, cooldownNow + cooldownMs, cooldownNow);
       }
     }
 

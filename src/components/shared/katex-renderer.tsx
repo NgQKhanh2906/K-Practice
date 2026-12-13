@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import dynamic from "next/dynamic";
 import katex from "katex";
 import "katex/dist/katex.min.css";
 import ReactMarkdown, { type Options as ReactMarkdownOptions } from "react-markdown";
@@ -10,8 +11,20 @@ import remarkMath from "remark-math";
 import { AlertTriangle, Info, Lightbulb, ShieldAlert } from "lucide-react";
 import { CodeBlock } from "@/components/shared/os-visuals/code-block";
 import { MermaidBlock } from "@/components/shared/os-visuals/mermaid-block";
-import { OsVisualBlock } from "@/components/shared/os-visuals/os-visual-block";
 import { remarkHighlightMark } from "@/lib/essay/markdown-highlight";
+
+const OsVisualBlock = dynamic(
+  () =>
+    import("@/components/shared/os-visuals/os-visual-block").then(
+      (m) => m.OsVisualBlock
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="my-3 h-32 w-full animate-pulse rounded-[16px] border border-[var(--border-default)] bg-[var(--bg-surface-muted)]/60" />
+    ),
+  }
+);
 import {
   escapeLeadingBlockMarkdown,
   hasInlineRichMarkdownOrMath,

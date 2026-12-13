@@ -87,11 +87,15 @@ export async function ensureSharedCatalogSchema(
        FROM INFORMATION_SCHEMA.STATISTICS
        WHERE TABLE_SCHEMA = DATABASE()
          AND (
-           (TABLE_NAME = 'subjects' AND INDEX_NAME IN ('idx_subjects_user_system', 'idx_subjects_system', 'idx_subjects_slug'))
+           (TABLE_NAME = 'users' AND INDEX_NAME = 'idx_users_mcp_token_hash')
+           OR (TABLE_NAME = 'sessions' AND INDEX_NAME = 'idx_sessions_user_id')
+           OR (TABLE_NAME = 'accounts' AND INDEX_NAME = 'idx_accounts_user_provider')
+           OR (TABLE_NAME = 'verifications' AND INDEX_NAME = 'idx_verifications_identifier')
+           OR (TABLE_NAME = 'subjects' AND INDEX_NAME IN ('idx_subjects_user_system', 'idx_subjects_system', 'idx_subjects_slug'))
            OR (TABLE_NAME = 'documents' AND INDEX_NAME = 'idx_docs_system_subject')
            OR (TABLE_NAME = 'document_chunks' AND INDEX_NAME IN ('idx_chunks_system_subject', 'idx_chunks_content_ft'))
            OR (TABLE_NAME = 'study_items' AND INDEX_NAME IN ('idx_items_system_subject_type', 'idx_items_system_type_verified_created', 'idx_items_user_type_verified_created'))
-           OR (TABLE_NAME = 'fsrs_cards' AND INDEX_NAME = 'idx_fsrs_user_due_at')
+           OR (TABLE_NAME = 'fsrs_cards' AND INDEX_NAME IN ('idx_fsrs_user_due_at', 'idx_fsrs_study_item_id'))
            OR (TABLE_NAME = 'review_logs' AND INDEX_NAME = 'idx_logs_user_reviewed_at')
            OR (TABLE_NAME = 'exam_attempts' AND INDEX_NAME IN ('idx_attempts_user_started', 'idx_attempts_user_mode_started'))
          )`
@@ -278,6 +282,26 @@ export async function ensureSharedCatalogSchema(
     ignoreErrors?: boolean;
   }> = [
     {
+      table: "users",
+      name: "idx_users_mcp_token_hash",
+      sql: "CREATE INDEX `idx_users_mcp_token_hash` ON `users` (`mcp_token_hash`)",
+    },
+    {
+      table: "sessions",
+      name: "idx_sessions_user_id",
+      sql: "CREATE INDEX `idx_sessions_user_id` ON `sessions` (`user_id`)",
+    },
+    {
+      table: "accounts",
+      name: "idx_accounts_user_provider",
+      sql: "CREATE INDEX `idx_accounts_user_provider` ON `accounts` (`user_id`, `provider_id`)",
+    },
+    {
+      table: "verifications",
+      name: "idx_verifications_identifier",
+      sql: "CREATE INDEX `idx_verifications_identifier` ON `verifications` (`identifier`)",
+    },
+    {
       table: "subjects",
       name: "idx_subjects_user_system",
       sql: "CREATE INDEX `idx_subjects_user_system` ON `subjects` (`user_id`, `is_system`)",
@@ -323,6 +347,11 @@ export async function ensureSharedCatalogSchema(
       sql: "CREATE INDEX `idx_fsrs_user_due_at` ON `fsrs_cards` (`user_id`, `due`)",
     },
     {
+      table: "fsrs_cards",
+      name: "idx_fsrs_study_item_id",
+      sql: "CREATE INDEX `idx_fsrs_study_item_id` ON `fsrs_cards` (`study_item_id`)",
+    },
+    {
       table: "review_logs",
       name: "idx_logs_user_reviewed_at",
       sql: "CREATE INDEX `idx_logs_user_reviewed_at` ON `review_logs` (`user_id`, `reviewed_at`)",
@@ -351,7 +380,13 @@ export async function ensureSharedCatalogSchema(
     } catch (error) {
       if (isDuplicateSchemaError(error)) continue;
       const msg = error instanceof Error ? error.message : String(error);
-      console.warn(`[CATALOG_SCHEMA_WARN] Bo qua chi muc ${idx.name}: ${msg}`);
+      if (idx.ignoreErrors) {
+        console.warn(`[CATALOG_SCHEMA_WARN] Bo qua chi muc ${idx.name}: ${msg}`);
+      } else {
+        console.error(
+          `[CATALOG_SCHEMA_ERROR] Khong the tao chi muc ${idx.name}: ${msg}`
+        );
+      }
       continue;
     }
   }

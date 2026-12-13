@@ -4,8 +4,6 @@ import { appDb } from "@/lib/db";
 import {
   ensureSharedCatalogReady,
   getEffectiveSubjectsForUser,
-  visibleDocumentsWhere,
-  visibleStudyItemsWhere,
 } from "@/lib/catalog/shared-catalog";
 import {
   documents,
@@ -262,20 +260,97 @@ function buildStudyItemCandidateFromProjected(row: {
   };
 }
 
-const SEARCH_CANDIDATES_TTL_MS = 45_000;
-const MAX_SEARCH_CACHE_USERS = 20;
+function buildDocumentCandidate(doc: {
+  id: string;
+  title: string;
+  sourceType: string;
+  parseStatus: string;
+  processedPages: number;
+  totalPages: number;
+  subjectName: string | null;
+}): WorkspaceSearchCandidate {
+  return {
+    id: doc.id,
+    kind: "document",
+    title: doc.title,
+    subtitle: `${doc.sourceType.toUpperCase()} · ${doc.processedPages}/${doc.totalPages} trang (${doc.parseStatus})`,
+    href: "/ingest",
+    badge: "Tài liệu",
+    subject_name: doc.subjectName ?? null,
+  };
+}
+
+export const SEARCH_CANDIDATES_TTL_MS = 45_000;
+export const MAX_SEARCH_CACHE_USERS = 20;
+
+export interface SearchCacheEntry {
+  expiresAt: number;
+  candidates: WorkspaceSearchCandidate[];
+}
+
 const globalForSearchCache = globalThis as typeof globalThis & {
-  __kpracticeSearchCandidatesCache?: Map<
-    string,
-    { expiresAt: number; candidates: WorkspaceSearchCandidate[] }
-  >;
+  __kpracticeSystemSearchCache?: Map<WorkspaceSearchType, SearchCacheEntry>;
+  __kpracticePersonalSearchCache?: Map<string, SearchCacheEntry>;
 };
 
-function getSearchCandidatesCache() {
-  if (!globalForSearchCache.__kpracticeSearchCandidatesCache) {
-    globalForSearchCache.__kpracticeSearchCandidatesCache = new Map();
+function getSystemSearchCache() {
+  if (!globalForSearchCache.__kpracticeSystemSearchCache) {
+    globalForSearchCache.__kpracticeSystemSearchCache = new Map();
   }
-  return globalForSearchCache.__kpracticeSearchCandidatesCache;
+  return globalForSearchCache.__kpracticeSystemSearchCache;
+}
+
+function getPersonalSearchCache() {
+  if (!globalForSearchCache.__kpracticePersonalSearchCache) {
+    globalForSearchCache.__kpracticePersonalSearchCache = new Map();
+  }
+  return globalForSearchCache.__kpracticePersonalSearchCache;
+}
+
+export function getValidPersonalSearchCacheEntry(
+  cache: Map<string, SearchCacheEntry>,
+  key: string,
+  nowMs: number
+): SearchCacheEntry | null {
+  const cached = cache.get(key);
+  if (!cached) {
+    return null;
+  }
+  if (cached.expiresAt <= nowMs) {
+    cache.delete(key);
+    return null;
+  }
+  // LRU touch: xóa rồi ghi lại để đẩy key vừa truy cập về cuối Map
+  cache.delete(key);
+  cache.set(key, cached);
+  return cached;
+}
+
+export function setBoundedPersonalSearchCacheEntry(
+  cache: Map<string, SearchCacheEntry>,
+  key: string,
+  candidates: WorkspaceSearchCandidate[],
+  nowMs: number,
+  maxEntries = MAX_SEARCH_CACHE_USERS,
+  ttlMs = SEARCH_CANDIDATES_TTL_MS
+): void {
+  for (const [entryKey, entry] of cache.entries()) {
+    if (entry.expiresAt <= nowMs) {
+      cache.delete(entryKey);
+    }
+  }
+  if (cache.has(key)) {
+    cache.delete(key);
+  }
+  while (cache.size >= maxEntries) {
+    const oldestKey = cache.keys().next().value;
+    if (oldestKey === undefined) break;
+    cache.delete(oldestKey);
+  }
+  cache.set(key, {
+    expiresAt: nowMs + ttlMs,
+    candidates,
+  });
 }
 
 /**
@@ -299,25 +374,6 @@ export async function searchWorkspace(params: {
     };
   }
 
-  const cacheKey = `${params.userId}:${searchType}`;
-  const nowMs = Date.now();
-  const cache = getSearchCandidatesCache();
-  const cached = cache.get(cacheKey);
-  if (cached && cached.expiresAt > nowMs) {
-    const allMatches = rankSearchResults(
-      trimmedQuery,
-      cached.candidates,
-      cached.candidates.length
-    );
-    return {
-      query: trimmedQuery,
-      total: allMatches.length,
-      results: allMatches.slice(0, limit),
-    };
-  }
-
-  await ensureSharedCatalogReady();
-
   const includeSubjects = searchType === "all" || searchType === "subject";
   const includeDocuments = searchType === "all" || searchType === "document";
   const includeItems =
@@ -326,93 +382,167 @@ export async function searchWorkspace(params: {
     searchType === "essay" ||
     searchType === "sql";
 
-  const itemConditions = [visibleStudyItemsWhere(params.userId)];
-  if (searchType === "mcq" || searchType === "essay" || searchType === "sql") {
-    itemConditions.push(eq(studyItems.itemType, searchType));
-  }
+  const nowMs = Date.now();
+  const systemCache = getSystemSearchCache();
+  const personalCache = getPersonalSearchCache();
+  const personalCacheKey = `${params.userId}:${searchType}`;
 
-  const [subjectRows, documentRows, itemRows] = await Promise.all([
-    includeSubjects
-      ? getEffectiveSubjectsForUser(params.userId)
-      : Promise.resolve([]),
-    includeDocuments
-      ? appDb
-          .select({
-            id: documents.id,
-            title: documents.title,
-            sourceType: documents.sourceType,
-            parseStatus: documents.parseStatus,
-            processedPages: documents.processedPages,
-            totalPages: documents.totalPages,
-            subjectName: subjects.name,
-          })
-          .from(documents)
-          .leftJoin(subjects, eq(documents.subjectId, subjects.id))
-          .where(visibleDocumentsWhere(params.userId))
-      : Promise.resolve([]),
-    includeItems
-      ? appDb
-          .select({
-            id: studyItems.id,
-            itemType: studyItems.itemType,
-            topicTag: studyItems.topicTag,
-            taxonomyTag: studyItems.taxonomyTag,
-            isVerified: studyItems.isVerified,
-            subjectName: subjects.name,
-            sqlTitle: sql<string | null>`JSON_UNQUOTE(JSON_EXTRACT(${studyItems.contentJson}, '$.title'))`,
-            promptPreview: sql<string | null>`LEFT(JSON_UNQUOTE(JSON_EXTRACT(${studyItems.contentJson}, '$.prompt_markdown')), 300)`,
-            questionPreview: sql<string | null>`LEFT(JSON_UNQUOTE(JSON_EXTRACT(${studyItems.contentJson}, '$.question_markdown')), 300)`,
-          })
-          .from(studyItems)
-          .leftJoin(subjects, eq(studyItems.subjectId, subjects.id))
-          .where(and(...itemConditions))
-      : Promise.resolve([]),
-  ]);
-
-  const candidates: WorkspaceSearchCandidate[] = [];
-
-  for (const subj of subjectRows) {
-    candidates.push({
-      id: subj.id,
-      kind: "subject",
-      title: subj.name,
-      subtitle: subj.code
-        ? `Mã HP: ${subj.code} · Ngày thi ${subj.examDate}`
-        : `Ngày thi ${subj.examDate}`,
-      href: "/subjects",
-      badge: "Môn học",
-      subject_name: subj.name,
-      searchable_extra: subj.code ?? undefined,
-    });
-  }
-
-  for (const doc of documentRows) {
-    candidates.push({
-      id: doc.id,
-      kind: "document",
-      title: doc.title,
-      subtitle: `${doc.sourceType.toUpperCase()} · ${doc.processedPages}/${doc.totalPages} trang (${doc.parseStatus})`,
-      href: "/ingest",
-      badge: "Tài liệu",
-      subject_name: doc.subjectName ?? null,
-    });
-  }
-
-  for (const item of itemRows) {
-    candidates.push(buildStudyItemCandidateFromProjected(item));
-  }
-
-  if (cache.size >= MAX_SEARCH_CACHE_USERS) {
-    const oldestKey = cache.keys().next().value;
-    if (oldestKey !== undefined) {
-      cache.delete(oldestKey);
+  let systemCandidates: WorkspaceSearchCandidate[] | null = null;
+  if (!includeDocuments && !includeItems) {
+    systemCandidates = [];
+  } else {
+    const cachedSystem = systemCache.get(searchType);
+    if (cachedSystem && cachedSystem.expiresAt > nowMs) {
+      systemCandidates = cachedSystem.candidates;
+    } else if (cachedSystem) {
+      systemCache.delete(searchType);
     }
   }
-  cache.set(cacheKey, {
-    expiresAt: nowMs + SEARCH_CANDIDATES_TTL_MS,
-    candidates,
-  });
 
+  let personalCandidates: WorkspaceSearchCandidate[] | null =
+    getValidPersonalSearchCacheEntry(personalCache, personalCacheKey, nowMs)
+      ?.candidates ?? null;
+
+  if (systemCandidates === null || personalCandidates === null) {
+    await ensureSharedCatalogReady();
+
+    const itemTypeCondition =
+      searchType === "mcq" || searchType === "essay" || searchType === "sql"
+        ? eq(studyItems.itemType, searchType)
+        : null;
+
+    const selectDocumentColumns = {
+      id: documents.id,
+      title: documents.title,
+      sourceType: documents.sourceType,
+      parseStatus: documents.parseStatus,
+      processedPages: documents.processedPages,
+      totalPages: documents.totalPages,
+      subjectName: subjects.name,
+    };
+
+    const selectItemColumns = {
+      id: studyItems.id,
+      itemType: studyItems.itemType,
+      topicTag: studyItems.topicTag,
+      taxonomyTag: studyItems.taxonomyTag,
+      isVerified: studyItems.isVerified,
+      subjectName: subjects.name,
+      sqlTitle: sql<string | null>`JSON_UNQUOTE(JSON_EXTRACT(${studyItems.contentJson}, '$.title'))`,
+      promptPreview: sql<string | null>`LEFT(JSON_UNQUOTE(JSON_EXTRACT(${studyItems.contentJson}, '$.prompt_markdown')), 300)`,
+      questionPreview: sql<string | null>`LEFT(JSON_UNQUOTE(JSON_EXTRACT(${studyItems.contentJson}, '$.question_markdown')), 300)`,
+    };
+
+    const [
+      systemDocRows,
+      systemItemRows,
+      subjectRows,
+      personalDocRows,
+      personalItemRows,
+    ] = await Promise.all([
+      systemCandidates === null && includeDocuments
+        ? appDb
+            .select(selectDocumentColumns)
+            .from(documents)
+            .leftJoin(subjects, eq(documents.subjectId, subjects.id))
+            .where(eq(documents.isSystem, true))
+        : Promise.resolve([]),
+      systemCandidates === null && includeItems
+        ? appDb
+            .select(selectItemColumns)
+            .from(studyItems)
+            .leftJoin(subjects, eq(studyItems.subjectId, subjects.id))
+            .where(
+              itemTypeCondition
+                ? and(eq(studyItems.isSystem, true), itemTypeCondition)
+                : eq(studyItems.isSystem, true)
+            )
+        : Promise.resolve([]),
+      personalCandidates === null && includeSubjects
+        ? getEffectiveSubjectsForUser(params.userId)
+        : Promise.resolve([]),
+      personalCandidates === null && includeDocuments
+        ? appDb
+            .select(selectDocumentColumns)
+            .from(documents)
+            .leftJoin(subjects, eq(documents.subjectId, subjects.id))
+            .where(
+              and(
+                eq(documents.userId, params.userId),
+                eq(documents.isSystem, false)
+              )
+            )
+        : Promise.resolve([]),
+      personalCandidates === null && includeItems
+        ? appDb
+            .select(selectItemColumns)
+            .from(studyItems)
+            .leftJoin(subjects, eq(studyItems.subjectId, subjects.id))
+            .where(
+              itemTypeCondition
+                ? and(
+                    eq(studyItems.userId, params.userId),
+                    eq(studyItems.isSystem, false),
+                    itemTypeCondition
+                  )
+                : and(
+                    eq(studyItems.userId, params.userId),
+                    eq(studyItems.isSystem, false)
+                  )
+            )
+        : Promise.resolve([]),
+    ]);
+
+    const writeNow = Date.now();
+
+    if (systemCandidates === null) {
+      const builtSystem: WorkspaceSearchCandidate[] = [];
+      for (const doc of systemDocRows) {
+        builtSystem.push(buildDocumentCandidate(doc));
+      }
+      for (const item of systemItemRows) {
+        builtSystem.push(buildStudyItemCandidateFromProjected(item));
+      }
+      systemCandidates = builtSystem;
+      systemCache.set(searchType, {
+        expiresAt: writeNow + SEARCH_CANDIDATES_TTL_MS,
+        candidates: systemCandidates,
+      });
+    }
+
+    if (personalCandidates === null) {
+      const builtPersonal: WorkspaceSearchCandidate[] = [];
+      for (const subj of subjectRows) {
+        builtPersonal.push({
+          id: subj.id,
+          kind: "subject",
+          title: subj.name,
+          subtitle: subj.code
+            ? `Mã HP: ${subj.code} · Ngày thi ${subj.examDate}`
+            : `Ngày thi ${subj.examDate}`,
+          href: "/subjects",
+          badge: "Môn học",
+          subject_name: subj.name,
+          searchable_extra: subj.code ?? undefined,
+        });
+      }
+      for (const doc of personalDocRows) {
+        builtPersonal.push(buildDocumentCandidate(doc));
+      }
+      for (const item of personalItemRows) {
+        builtPersonal.push(buildStudyItemCandidateFromProjected(item));
+      }
+      personalCandidates = builtPersonal;
+      setBoundedPersonalSearchCacheEntry(
+        personalCache,
+        personalCacheKey,
+        personalCandidates,
+        writeNow
+      );
+    }
+  }
+
+  const candidates = [...personalCandidates, ...systemCandidates];
   const allMatches = rankSearchResults(
     trimmedQuery,
     candidates,

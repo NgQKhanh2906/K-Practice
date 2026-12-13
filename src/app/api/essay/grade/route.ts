@@ -39,6 +39,7 @@ import {
   filterUsableGeminiKeys,
   verifyChecklistEvidence,
 } from "@/lib/rag/hybrid-search";
+import { enforceUserRateLimit } from "@/lib/server/rate-limit";
 
 const gradeEssaySchema = z.object({
   study_item_id: z.string().trim().min(1, "Thiếu mã câu tự luận."),
@@ -122,6 +123,11 @@ export async function POST(request: NextRequest) {
     await ensureSharedCatalogReady();
     const session = await requireSession();
     const userId = session.user.id;
+    enforceUserRateLimit(userId, {
+      namespace: "ai-essay",
+      maxRequests: 20,
+      windowMs: 60_000,
+    });
     const rawBody: unknown = await request.json();
     const parsed = gradeEssaySchema.parse(rawBody);
 
@@ -184,34 +190,13 @@ export async function POST(request: NextRequest) {
       .limit(1);
 
     const now = new Date();
-    let card = existingCardRows[0];
-    if (!card) {
-      const newCardId = crypto.randomUUID();
-      await appDb.insert(fsrsCards).values({
-        id: newCardId,
-        userId,
-        studyItemId: item.id,
-        state: "new",
-        due: now,
-        stability: 0,
-        difficulty: 0,
-        elapsedDays: 0,
-        scheduledDays: 0,
-        reps: 0,
-        lapses: 0,
-        consecutiveAgain: 0,
-        lastReview: null,
-        createdAt: now,
-        updatedAt: now,
-      });
-
-      const createdRows = await appDb
-        .select()
-        .from(fsrsCards)
-        .where(eq(fsrsCards.id, newCardId))
-        .limit(1);
-      card = createdRows[0];
-    }
+    const existingCard = existingCardRows[0];
+    let cardId = existingCard?.id ?? crypto.randomUUID();
+    const cardState = existingCard?.state ?? ("new" as const);
+    const cardElapsedDays = existingCard?.elapsedDays ?? 0;
+    const cardScheduledDays = existingCard?.scheduledDays ?? 0;
+    const cardLapses = existingCard?.lapses ?? 0;
+    const cardConsecutiveAgain = existingCard?.consecutiveAgain ?? 0;
 
     const userEncryptedKeysJson = userRows[0]?.encryptedGeminiKeys ?? null;
     const keyChain = filterUsableGeminiKeys(
@@ -245,6 +230,7 @@ export async function POST(request: NextRequest) {
               schema: essayGradingResponseSchema,
               system: systemPrompt,
               prompt: `BÀI LÀM CỦA SINH VIÊN:\n${parsed.student_answer}`,
+              abortSignal: AbortSignal.timeout(30_000),
             });
           }
         );
@@ -297,7 +283,7 @@ export async function POST(request: NextRequest) {
       totalScorePct < 70 ||
       verifiedResults.some((row) => row.status === "partial");
 
-    const isLeech = isLeechCard(card.lapses, card.consecutiveAgain);
+    const isLeech = isLeechCard(cardLapses, cardConsecutiveAgain);
     const feynmanGateEnabled = Boolean(userRows[0]?.feynmanGateEnabled);
     const feynmanLocked =
       totalScorePct < 70 && isFeynmanLockActive(isLeech, feynmanGateEnabled);
@@ -373,24 +359,72 @@ export async function POST(request: NextRequest) {
         `Tổng điểm checklist: ${totalScorePct}%.`,
     };
 
-    // Append-only log entry for grading feedback
-    await appDb.insert(reviewLogs).values({
-      id: crypto.randomUUID(),
-      cardId: card.id,
-      userId,
-      rating: preliminaryRating,
-      stateBefore: card.state,
-      elapsedDays: card.elapsedDays,
-      scheduledDays: card.scheduledDays,
-      durationMs: parsed.duration_ms,
-      feynmanExplanation: null,
-      aiFeedbackJson,
-      reviewedAt: now,
+    // Upsert fsrs_cards (if missing) + append-only log entry for grading feedback atomically
+    await appDb.transaction(async (tx) => {
+      if (!existingCard) {
+        const upsertRes = await tx
+          .insert(fsrsCards)
+          .values({
+            id: cardId,
+            userId,
+            studyItemId: item.id,
+            state: "new",
+            due: now,
+            stability: 0,
+            difficulty: 0,
+            elapsedDays: 0,
+            scheduledDays: 0,
+            reps: 0,
+            lapses: 0,
+            consecutiveAgain: 0,
+            lastReview: null,
+            createdAt: now,
+            updatedAt: now,
+          })
+          .onDuplicateKeyUpdate({
+            set: { updatedAt: now },
+          });
+
+        const header = Array.isArray(upsertRes) ? upsertRes[0] : upsertRes;
+        const affectedRows =
+          header && typeof header === "object" && "affectedRows" in header
+            ? Number(header.affectedRows)
+            : 1;
+        if (affectedRows !== 1) {
+          const [raceCard] = await tx
+            .select({ id: fsrsCards.id })
+            .from(fsrsCards)
+            .where(
+              and(
+                eq(fsrsCards.studyItemId, item.id),
+                eq(fsrsCards.userId, userId)
+              )
+            )
+            .limit(1);
+          if (raceCard) {
+            cardId = raceCard.id;
+          }
+        }
+      }
+
+      await tx.insert(reviewLogs).values({
+        id: crypto.randomUUID(),
+        cardId,
+        userId,
+        rating: preliminaryRating,
+        stateBefore: cardState,
+        elapsedDays: cardElapsedDays,
+        scheduledDays: cardScheduledDays,
+        durationMs: parsed.duration_ms,
+        feynmanExplanation: null,
+        aiFeedbackJson,
+        reviewedAt: now,
+      });
     });
 
     return ok({
       study_item_id: item.id,
-      card_id: card.id,
+      card_id: cardId,
       total_score_pct: totalScorePct,
       require_self_verification: requireSelfVerification,
       feynman_locked: feynmanLocked,

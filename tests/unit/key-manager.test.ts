@@ -59,9 +59,9 @@ describe("key-manager - BYOK Priority, Rotation & Rate-Limit Handling", () => {
       "user-sql-key",
       "user-backup-key",
       "user-primary-key",
-      "env-primary-key",
       "env-sql-key",
       "env-backup-key",
+      "env-primary-key",
     ]);
 
     // Deduplicates duplicate/empty keys and falls back gracefully on invalid encrypted payload
@@ -200,6 +200,9 @@ describe("key-manager - BYOK Priority, Rotation & Rate-Limit Handling", () => {
     expect(isGeminiRateLimitError({ status: 429 })).toBe(true);
     expect(isGeminiRateLimitError({ statusCode: 429 })).toBe(true);
     expect(isGeminiRateLimitError({ cause: { message: "RESOURCE_EXHAUSTED" } })).toBe(true);
+    expect(isGeminiRateLimitError(new Error("429 rate limit exceeded"))).toBe(true);
+    expect(isGeminiRateLimitError(new Error("Invalid offset 429"))).toBe(false);
+    expect(isGeminiRateLimitError({ message: "Record id 429 not found" })).toBe(false);
     expect(isGeminiRateLimitError(new Error("Validation failed"))).toBe(false);
 
     process.env.GEMINI_MODEL_LITE = "gemini-3.5-flash-lite";
@@ -215,5 +218,47 @@ describe("key-manager - BYOK Priority, Rotation & Rate-Limit Handling", () => {
     expect(models.lite.modelId).toBe("gemini-3.5-flash-lite");
     expect(models.standard.modelId).toBe("gemini-3.5-flash-lite");
     expect(models.embedding.modelId).toBe("gemini-embedding-001");
+  });
+
+  it("skips cooling keys in round 0 when at least one ready key exists, then retries all ordered keys in backoff rounds", async () => {
+    const sleepFn = vi.fn().mockResolvedValue(undefined);
+    let now = 10_000;
+    const nowFn = () => now;
+
+    // Put key-1 into cooldown
+    await runWithGeminiRotation(
+      ["key-1", "key-2"],
+      async (apiKey) => {
+        if (apiKey === "key-1") {
+          throw { status: 429, message: "Too many requests" };
+        }
+        return "ok";
+      },
+      { sleepFn, cooldownMs: 60_000, nowFn }
+    );
+
+    expect(getGeminiKeyCooldownRemainingMs("key-1", now)).toBe(60_000);
+
+    // Next call: key-2 is ready while key-1 is cooling.
+    // Even if key-2 fails with 429 in round 0, key-1 must be skipped in round 0.
+    // Then after backoff sleep, round 1 retries orderedKeys ([key-2, key-1] or earliest-cooldown first).
+    const roundCalls: string[] = [];
+    now += 1_000;
+    const res = await runWithGeminiRotation(
+      ["key-1", "key-2"],
+      async (apiKey) => {
+        roundCalls.push(apiKey);
+        if (roundCalls.length === 1) {
+          throw { status: 429, message: "rate limit" };
+        }
+        return `recovered-with-${apiKey}`;
+      },
+      { backoffMs: [2000], sleepFn, cooldownMs: 60_000, nowFn }
+    );
+
+    expect(roundCalls[0]).toBe("key-2");
+    expect(roundCalls).toEqual(["key-2", "key-1"]);
+    expect(res).toBe("recovered-with-key-1");
+    expect(sleepFn).toHaveBeenCalledWith(2000);
   });
 });

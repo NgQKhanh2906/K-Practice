@@ -123,83 +123,79 @@ export async function PATCH(request: Request, context: RouteContext) {
       }
     }
 
+    const nextTopicTag = parsed.topic_tag ?? existing.topicTag;
+    const nextTaxonomyTag =
+      parsed.taxonomy_tag !== undefined
+        ? parsed.taxonomy_tag
+        : existing.taxonomyTag;
+    const nextDifficultyLevel =
+      parsed.difficulty_level ?? existing.difficultyLevel;
     const now = new Date();
-    await appDb
-      .update(studyItems)
-      .set({
-        isVerified: nextIsVerified,
-        topicTag: parsed.topic_tag ?? existing.topicTag,
-        taxonomyTag:
-          parsed.taxonomy_tag !== undefined
-            ? parsed.taxonomy_tag
-            : existing.taxonomyTag,
-        difficultyLevel: parsed.difficulty_level ?? existing.difficultyLevel,
-        contentJson: nextContentJson,
-        updatedAt: now,
-      })
-      .where(
-        and(eq(studyItems.id, id), eq(studyItems.userId, session.user.id))
-      );
-
     let fsrsCardCreated = false;
-    if (nextIsVerified) {
-      const existingCard = await appDb
-        .select({ id: fsrsCards.id })
-        .from(fsrsCards)
-        .where(
-          and(
-            eq(fsrsCards.userId, session.user.id),
-            eq(fsrsCards.studyItemId, existing.id)
-          )
-        )
-        .limit(1);
 
-      if (!existingCard[0]) {
-        await appDb.insert(fsrsCards).values({
-          id: crypto.randomUUID(),
-          userId: session.user.id,
-          studyItemId: existing.id,
-          state: "new",
-          due: now,
-          stability: 0,
-          difficulty: 0,
-          elapsedDays: 0,
-          scheduledDays: 0,
-          reps: 0,
-          lapses: 0,
-          consecutiveAgain: 0,
-          lastReview: null,
-          createdAt: now,
+    await appDb.transaction(async (tx) => {
+      await tx
+        .update(studyItems)
+        .set({
+          isVerified: nextIsVerified,
+          topicTag: nextTopicTag,
+          taxonomyTag: nextTaxonomyTag,
+          difficultyLevel: nextDifficultyLevel,
+          contentJson: nextContentJson,
           updatedAt: now,
-        });
-        fsrsCardCreated = true;
+        })
+        .where(
+          and(eq(studyItems.id, id), eq(studyItems.userId, session.user.id))
+        );
+
+      if (nextIsVerified) {
+        const insertRes = await tx
+          .insert(fsrsCards)
+          .values({
+            id: crypto.randomUUID(),
+            userId: session.user.id,
+            studyItemId: existing.id,
+            state: "new",
+            due: now,
+            stability: 0,
+            difficulty: 0,
+            elapsedDays: 0,
+            scheduledDays: 0,
+            reps: 0,
+            lapses: 0,
+            consecutiveAgain: 0,
+            lastReview: null,
+            createdAt: now,
+            updatedAt: now,
+          })
+          .onDuplicateKeyUpdate({
+            set: { updatedAt: now },
+          });
+
+        const header = Array.isArray(insertRes) ? insertRes[0] : insertRes;
+        const affectedRows =
+          header && typeof header === "object" && "affectedRows" in header
+            ? Number(header.affectedRows)
+            : 1;
+        fsrsCardCreated = affectedRows === 1;
       }
-    }
+    });
 
-    const updatedRows = await appDb
-      .select()
-      .from(studyItems)
-      .where(
-        and(eq(studyItems.id, id), eq(studyItems.userId, session.user.id))
-      )
-      .limit(1);
-
-    const updated = updatedRows[0];
     return ok({
-      id: updated.id,
-      subject_id: updated.subjectId,
-      document_id: updated.documentId,
-      item_type: updated.itemType,
-      topic_tag: updated.topicTag,
-      taxonomy_tag: updated.taxonomyTag,
-      difficulty_level: updated.difficultyLevel,
-      confidence_score: Number(updated.confidenceScore),
-      content_json: updated.contentJson,
-      source_chunk_ids: updated.sourceChunkIds,
-      is_verified: updated.isVerified,
+      id: existing.id,
+      subject_id: existing.subjectId,
+      document_id: existing.documentId,
+      item_type: existing.itemType,
+      topic_tag: nextTopicTag,
+      taxonomy_tag: nextTaxonomyTag,
+      difficulty_level: nextDifficultyLevel,
+      confidence_score: Number(existing.confidenceScore),
+      content_json: nextContentJson,
+      source_chunk_ids: existing.sourceChunkIds,
+      is_verified: nextIsVerified,
       fsrs_card_created: fsrsCardCreated,
-      created_at: updated.createdAt.toISOString(),
-      updated_at: updated.updatedAt.toISOString(),
+      created_at: existing.createdAt.toISOString(),
+      updated_at: now.toISOString(),
     });
   } catch (error) {
     return handleApiError(error);

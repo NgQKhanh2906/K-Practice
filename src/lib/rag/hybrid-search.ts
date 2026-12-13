@@ -1,5 +1,5 @@
 import { embed } from "ai";
-import { and, desc, eq, sql } from "drizzle-orm";
+import { and, desc, eq, isNotNull, like, or, sql } from "drizzle-orm";
 import type { EssayChecklistGradeItem } from "@/lib/ai/schemas";
 import {
   getGeminiModels,
@@ -60,6 +60,60 @@ export interface VerifiedChecklistResult {
 
 const DEFAULT_RRF_K = 60;
 const DEFAULT_SEARCH_LIMIT = 6;
+const FULLTEXT_FALLBACK_PATTERN =
+  /FULLTEXT|not supported|TiDB|syntax error near|cannot find fulltext/i;
+
+function escapeLikePattern(token: string): string {
+  return token.replace(/[\\%_]/g, "\\$&");
+}
+
+function checkFulltextFallbackError(
+  error: unknown,
+  depth: number,
+  seen: Set<object>
+): boolean {
+  if (!error || depth > 5) {
+    return false;
+  }
+
+  if (typeof error === "string") {
+    return FULLTEXT_FALLBACK_PATTERN.test(error);
+  }
+
+  if (typeof error !== "object") {
+    return false;
+  }
+
+  if (seen.has(error)) {
+    return false;
+  }
+  seen.add(error);
+
+  const record = error as Record<string, unknown>;
+  if (record.errno === 1191 || record.errno === 1064) {
+    return true;
+  }
+
+  for (const field of [record.message, record.sqlMessage]) {
+    if (typeof field === "string" && FULLTEXT_FALLBACK_PATTERN.test(field)) {
+      return true;
+    }
+  }
+
+  if (record.cause && checkFulltextFallbackError(record.cause, depth + 1, seen)) {
+    return true;
+  }
+
+  return false;
+}
+
+/**
+ * Returns true only for missing/unsupported FULLTEXT errors (errno 1191/1064 or FTS parser/TiDB messages),
+ * so real database connection/timeout errors are propagated rather than swallowed.
+ */
+export function isFulltextFallbackError(error: unknown): boolean {
+  return checkFulltextFallbackError(error, 0, new Set());
+}
 
 export function isPlaceholderGeminiKey(key: string): boolean {
   const trimmed = key.trim();
@@ -324,6 +378,20 @@ export async function hybridSearchChunks(params: {
 
   let rows: DbChunkRow[] = [];
 
+  const mergeDeduplicatedRows = (
+    primaryRows: DbChunkRow[],
+    extraRows: DbChunkRow[]
+  ): DbChunkRow[] => {
+    const seen = new Set(primaryRows.map((row) => row.chunkId));
+    const merged = [...primaryRows];
+    for (const row of extraRows) {
+      if (seen.has(row.chunkId)) continue;
+      seen.add(row.chunkId);
+      merged.push(row);
+    }
+    return merged;
+  };
+
   try {
     const ftsExpr = sql<number>`MATCH(${documentChunks.content}) AGAINST(${trimmedQuery} IN NATURAL LANGUAGE MODE)`;
     rows = await appDb
@@ -347,29 +415,107 @@ export async function hybridSearchChunks(params: {
       )
       .orderBy(desc(ftsExpr))
       .limit(40);
-  } catch {
-    // Graceful fallback when FULLTEXT index is absent or query triggers FTS parser error
-    const fallbackRows = await appDb
-      .select({
-        chunkId: documentChunks.id,
-        documentId: documentChunks.documentId,
-        documentTitle: documents.title,
-        pageNumber: documentChunks.pageNumber,
-        headingPath: documentChunks.headingPath,
-        content: documentChunks.content,
-        embedding: documentChunks.embedding,
-      })
-      .from(documentChunks)
-      .innerJoin(documents, eq(documentChunks.documentId, documents.id))
-      .where(
-        and(
-          visibleChunksWhere(params.userId),
-          eq(documentChunks.subjectId, params.subjectId)
-        )
-      )
-      .limit(60);
 
-    rows = fallbackRows.map((row) => ({ ...row, ftsScore: 0 }));
+    const positiveFtsCount = rows.filter(
+      (row) => Number(row.ftsScore ?? 0) > 0
+    ).length;
+
+    if (positiveFtsCount < limit * 3) {
+      const embeddedRows = await appDb
+        .select({
+          chunkId: documentChunks.id,
+          documentId: documentChunks.documentId,
+          documentTitle: documents.title,
+          pageNumber: documentChunks.pageNumber,
+          headingPath: documentChunks.headingPath,
+          content: documentChunks.content,
+          embedding: documentChunks.embedding,
+        })
+        .from(documentChunks)
+        .innerJoin(documents, eq(documentChunks.documentId, documents.id))
+        .where(
+          and(
+            visibleChunksWhere(params.userId),
+            eq(documentChunks.subjectId, params.subjectId),
+            isNotNull(documentChunks.embedding)
+          )
+        )
+        .limit(80);
+
+      rows = mergeDeduplicatedRows(
+        rows,
+        embeddedRows.map((row) => ({ ...row, ftsScore: 0 }))
+      );
+    }
+  } catch (error) {
+    if (!isFulltextFallbackError(error)) {
+      throw error;
+    }
+
+    // Graceful fallback when FULLTEXT index is absent or query triggers FTS parser error
+    const fallbackTokens = Array.from(
+      new Set(tokenizeVietnamese(trimmedQuery, false))
+    )
+      .sort((a, b) => b.length - a.length)
+      .slice(0, 5);
+
+    let likeMatchedRows: DbChunkRow[] = [];
+    if (fallbackTokens.length > 0) {
+      const likeClauses = fallbackTokens.map((token) =>
+        like(documentChunks.content, `%${escapeLikePattern(token)}%`)
+      );
+      const likeRows = await appDb
+        .select({
+          chunkId: documentChunks.id,
+          documentId: documentChunks.documentId,
+          documentTitle: documents.title,
+          pageNumber: documentChunks.pageNumber,
+          headingPath: documentChunks.headingPath,
+          content: documentChunks.content,
+          embedding: documentChunks.embedding,
+        })
+        .from(documentChunks)
+        .innerJoin(documents, eq(documentChunks.documentId, documents.id))
+        .where(
+          and(
+            visibleChunksWhere(params.userId),
+            eq(documentChunks.subjectId, params.subjectId),
+            or(...likeClauses)
+          )
+        )
+        .limit(120);
+
+      likeMatchedRows = likeRows.map((row) => ({ ...row, ftsScore: 0 }));
+    }
+
+    if (likeMatchedRows.length < 10) {
+      const supplementRows = await appDb
+        .select({
+          chunkId: documentChunks.id,
+          documentId: documentChunks.documentId,
+          documentTitle: documents.title,
+          pageNumber: documentChunks.pageNumber,
+          headingPath: documentChunks.headingPath,
+          content: documentChunks.content,
+          embedding: documentChunks.embedding,
+        })
+        .from(documentChunks)
+        .innerJoin(documents, eq(documentChunks.documentId, documents.id))
+        .where(
+          and(
+            visibleChunksWhere(params.userId),
+            eq(documentChunks.subjectId, params.subjectId)
+          )
+        )
+        .limit(60);
+
+      rows = mergeDeduplicatedRows(
+        likeMatchedRows,
+        supplementRows.map((row) => ({ ...row, ftsScore: 0 }))
+      );
+    } else {
+      rows = likeMatchedRows;
+    }
   }
 
   if (rows.length === 0) {
@@ -398,6 +544,7 @@ export async function hybridSearchChunks(params: {
             const result = await embed({
               model: models.embedding,
               value: trimmedQuery,
+              abortSignal: AbortSignal.timeout(15_000),
             });
             return result.embedding;
           },

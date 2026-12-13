@@ -341,40 +341,43 @@ export async function POST(request: Request) {
     const cardId = crypto.randomUUID();
     const now = new Date();
 
-    await appDb.insert(studyItems).values({
-      id,
-      userId: session.user.id,
-      isSystem: false,
-      subjectId: parsed.subject_id,
-      documentId: null,
-      itemType: parsed.item_type,
-      topicTag: parsed.topic_tag,
-      taxonomyTag: parsed.item_type === "sql" ? (parsed.taxonomy_tag ?? null) : null,
-      difficultyLevel: parsed.difficulty_level,
-      confidenceScore: "1.00",
-      contentJson: validatedContent,
-      sourceChunkIds: null,
-      isVerified: true,
-      createdAt: now,
-      updatedAt: now,
-    });
+    await appDb.transaction(async (tx) => {
+      await tx.insert(studyItems).values({
+        id,
+        userId: session.user.id,
+        isSystem: false,
+        subjectId: parsed.subject_id,
+        documentId: null,
+        itemType: parsed.item_type,
+        topicTag: parsed.topic_tag,
+        taxonomyTag:
+          parsed.item_type === "sql" ? (parsed.taxonomy_tag ?? null) : null,
+        difficultyLevel: parsed.difficulty_level,
+        confidenceScore: "1.00",
+        contentJson: validatedContent,
+        sourceChunkIds: null,
+        isVerified: true,
+        createdAt: now,
+        updatedAt: now,
+      });
 
-    await appDb.insert(fsrsCards).values({
-      id: cardId,
-      userId: session.user.id,
-      studyItemId: id,
-      state: "new",
-      due: now,
-      stability: 0,
-      difficulty: 0,
-      elapsedDays: 0,
-      scheduledDays: 0,
-      reps: 0,
-      lapses: 0,
-      consecutiveAgain: 0,
-      lastReview: null,
-      createdAt: now,
-      updatedAt: now,
+      await tx.insert(fsrsCards).values({
+        id: cardId,
+        userId: session.user.id,
+        studyItemId: id,
+        state: "new",
+        due: now,
+        stability: 0,
+        difficulty: 0,
+        elapsedDays: 0,
+        scheduledDays: 0,
+        reps: 0,
+        lapses: 0,
+        consecutiveAgain: 0,
+        lastReview: null,
+        createdAt: now,
+        updatedAt: now,
+      });
     });
 
     return ok(

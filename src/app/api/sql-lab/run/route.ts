@@ -6,6 +6,7 @@ import { requireSession } from "@/lib/auth/session";
 import { visibleStudyItemsWhere } from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
 import { studyItems, type SqlContent } from "@/lib/db/schema";
+import { enforceUserRateLimit } from "@/lib/server/rate-limit";
 import { validateUserSql } from "@/lib/sql-judge/guard";
 import { runInSandbox } from "@/lib/sql-judge/runner";
 
@@ -17,6 +18,11 @@ const runSqlSchema = z.object({
 export async function POST(request: NextRequest) {
   try {
     const session = await requireSession();
+    enforceUserRateLimit(session.user.id, {
+      namespace: "sql-sandbox",
+      maxRequests: 30,
+      windowMs: 60_000,
+    });
     const rawBody: unknown = await request.json();
     const parsed = runSqlSchema.parse(rawBody);
 

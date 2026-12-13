@@ -19,6 +19,9 @@ const EXPECTED_TABLES = [
   "review_logs",
   "exam_attempts",
   "study_plans_daily",
+  "question_reports",
+  "mock_contests",
+  "mock_contest_entries",
 ] as const;
 
 function printSetupGuide(missingVars: string[]) {
@@ -82,7 +85,7 @@ async function verifyDatabase(): Promise<void> {
     const appLatencyMs = Math.max(0, Math.round(performance.now() - appStart));
     console.log(`[DB_VERIFY] [OK] appPool ket noi thanh cong (${appLatencyMs} ms).`);
 
-    // 2. Kiem tra du 12 bang
+    // 2. Kiem tra du 16 bang
     const [tableRows] = await appPool.query<RowDataPacket[]>(
       `SELECT TABLE_NAME AS tableName
        FROM INFORMATION_SCHEMA.TABLES
