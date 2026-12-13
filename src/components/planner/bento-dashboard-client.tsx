@@ -24,10 +24,6 @@ import {
   type RecoveryOptionItem,
 } from "@/components/planner/backlog-recovery-banner";
 import { CountdownCard } from "@/components/planner/countdown-card";
-import {
-  PomodoroActionList,
-  type PomodoroBlockItem,
-} from "@/components/planner/pomodoro-action-list";
 import { Badge } from "@/components/ui/badge";
 import { InfoTooltip } from "@/components/ui/info-tooltip";
 import { cn } from "@/lib/utils";
@@ -42,12 +38,10 @@ export interface DashboardAllocationProp {
   effective_days: number;
   target_retention: number;
   allocated_mins: number;
-  completed_mins: number;
   mastery_score: number;
   due_cards_count: number;
   pending_units: number;
   is_core_80_20?: boolean;
-  pomodoro_blocks: PomodoroBlockItem[];
 }
 
 export interface DashboardScheduleProp {
@@ -115,7 +109,6 @@ export interface DashboardTaxonomyStatProp {
 export interface BentoDashboardClientProps {
   userName: string;
   schedule: DashboardScheduleProp;
-  totalCompletedMins: number;
   analytics: DashboardAnalyticsProp;
   sqlTaxonomies: DashboardTaxonomyStatProp[];
 }
@@ -144,35 +137,9 @@ function formatVietnamPlanDateLabel(planDate: string): string {
 export function BentoDashboardClient({
   userName,
   schedule,
-  totalCompletedMins,
   analytics,
   sqlTaxonomies,
 }: BentoDashboardClientProps) {
-  const [liveCompletedState, setLiveCompletedState] = React.useState<{
-    serverTotal: number;
-    value: number;
-  }>({
-    serverTotal: totalCompletedMins,
-    value: totalCompletedMins,
-  });
-
-  const liveCompletedMins =
-    liveCompletedState.serverTotal === totalCompletedMins
-      ? liveCompletedState.value
-      : totalCompletedMins;
-
-  const handleCompletedMinsChange = React.useCallback(
-    (nextMins: number) => {
-      setLiveCompletedState((prev) => {
-        if (prev.serverTotal === totalCompletedMins && prev.value === nextMins) {
-          return prev;
-        }
-        return { serverTotal: totalCompletedMins, value: nextMins };
-      });
-    },
-    [totalCompletedMins]
-  );
-
   const sortedAllocations = React.useMemo(() => {
     return [...schedule.allocations].sort((a, b) => {
       if (a.days_left !== b.days_left) {
@@ -192,11 +159,14 @@ export function BentoDashboardClient({
     ? focusedSubjectId
     : (sortedAllocations[0]?.subject_id ?? "");
 
-  const budgetSafe = Math.max(1, schedule.dailyBudgetMins);
-  const progressPct = Math.min(
-    100,
-    Math.round((liveCompletedMins / budgetSafe) * 100)
-  );
+  const totalDailyTarget = analytics.reviews_today + analytics.due_now_count;
+  const dailyReviewPct =
+    totalDailyTarget > 0
+      ? Math.min(
+          100,
+          Math.round((analytics.reviews_today / totalDailyTarget) * 100)
+        )
+      : 100;
   const isOverloaded = schedule.overloadRatio > 1.0;
 
   const maxDailyReviews = Math.max(
@@ -298,8 +268,7 @@ export function BentoDashboardClient({
 
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white/15 px-3.5 py-1 font-mono text-xs font-medium text-white tabular-nums">
-                {liveCompletedMins}/{schedule.dailyBudgetMins} phút ({progressPct}
-                %)
+                Quỹ {schedule.dailyBudgetMins} phút/ngày
               </span>
 
               <span
@@ -314,7 +283,7 @@ export function BentoDashboardClient({
               </span>
               <InfoTooltip
                 title="Chỉ số áp lực ôn tập"
-                content="Tỷ lệ giữa tổng thời lượng cần ôn hôm nay và quỹ thời gian bạn cài đặt. Trên 1.00x nghĩa là đang tồn đọng bài; các phiên học được chia theo thuật toán Largest Remainder."
+                content="Tỷ lệ giữa tổng thời lượng cần ôn hôm nay và quỹ thời gian bạn cài đặt. Trên 1.00x nghĩa là đang tồn đọng bài; quỹ thời gian từng môn được phân bổ theo thuật toán Largest Remainder."
                 iconClassName="border-white/25 bg-white/15 text-white hover:bg-white/25 hover:text-white"
               />
             </div>
@@ -355,7 +324,7 @@ export function BentoDashboardClient({
             <div className="h-2.5 w-full overflow-hidden rounded-full bg-white/20">
               <div
                 className="h-full rounded-full bg-gradient-to-r from-[#88D46B] to-[#63D2C6] transition-[width] duration-300"
-                style={{ width: `${progressPct}%` }}
+                style={{ width: `${dailyReviewPct}%` }}
               />
             </div>
           </div>
@@ -386,14 +355,6 @@ export function BentoDashboardClient({
           recoveryMode={schedule.recoveryMode}
           recoveryOptions={schedule.recoveryOptions}
           dailyBudgetMins={schedule.dailyBudgetMins}
-        />
-
-        {/* b) Interactive Pomodoro Focus Studio Card */}
-        <PomodoroActionList
-          allocations={schedule.allocations}
-          dailyBudgetMins={schedule.dailyBudgetMins}
-          totalCompletedMins={totalCompletedMins}
-          onCompletedMinsChange={handleCompletedMinsChange}
         />
 
         {/* c) 7-Day Activity & FSRS Readiness Card */}
@@ -526,11 +487,11 @@ export function BentoDashboardClient({
           className="rounded-[24px] border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-bento-card)]"
         >
           <div className="mb-4 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--bg-surface-muted)] text-[var(--brand-primary)]">
+            <div className="flex min-w-0 flex-1 items-center gap-2">
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--bg-surface-muted)] text-[var(--brand-primary)]">
                 <BookOpen className="h-4 w-4" />
               </span>
-              <div>
+              <div className="min-w-0">
                 <h2 className="text-base font-semibold tracking-tight text-[var(--text-primary)]">
                   Bộ đếm ngược kỳ thi
                 </h2>
@@ -542,7 +503,7 @@ export function BentoDashboardClient({
 
             <Link
               href="/subjects"
-              className="rounded-full bg-[var(--bg-surface-muted)] px-3 py-1 text-xs font-medium text-[var(--text-primary)] transition-[background-color] duration-150 hover:bg-[var(--border-default)]"
+              className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-[var(--bg-surface-muted)] px-3 py-1 text-xs font-medium text-[var(--text-primary)] transition-[background-color] duration-150 hover:bg-[var(--border-default)]"
             >
               {sortedAllocations.length} môn
             </Link>
@@ -686,7 +647,9 @@ export function BentoDashboardClient({
             <h2 className="text-base font-semibold tracking-tight text-[var(--text-primary)]">
               Lối tắt tác vụ
             </h2>
-            <Badge variant="secondary">3 bước quan trọng</Badge>
+            <Badge variant="secondary" className="shrink-0 whitespace-nowrap">
+              3 bước quan trọng
+            </Badge>
           </div>
 
           <div className="space-y-2.5 sm:px-1">
@@ -787,7 +750,9 @@ export function BentoDashboardClient({
               <h2 className="text-sm font-semibold text-[var(--text-primary)]">
                 Nhịp học xanh cùng Kho tài liệu chung
               </h2>
-              <Badge variant="success">Sẵn sàng</Badge>
+              <Badge variant="success" className="shrink-0 whitespace-nowrap">
+                Sẵn sàng
+              </Badge>
             </div>
             <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
               Khám phá giáo trình chuẩn hóa, đề trắc nghiệm KaTeX và bài tập

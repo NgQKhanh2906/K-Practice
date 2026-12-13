@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
   allocateLargestRemainder,
-  buildPomodoroBlocks,
   calculateDaysLeft,
   computeDailySchedule,
   type SchedulerSubjectInput,
@@ -159,7 +158,6 @@ describe("scheduler - Largest Remainder Method & FR-06.1 formulas", () => {
     );
     expect(zeroUnits.overloadRatio).toBe(0);
     expect(zeroUnits.allocations[0].allocated_mins).toBe(0);
-    expect(zeroUnits.allocations[0].pomodoro_blocks).toEqual([]);
 
     const mixed = computeDailySchedule(
       [
@@ -269,34 +267,13 @@ describe("scheduler - Largest Remainder Method & FR-06.1 formulas", () => {
     );
 
     expect(trr2Alloc?.is_core_80_20).toBe(true);
-    expect(trr2Alloc?.pomodoro_blocks[0]?.focus_task).toContain("Cốt lõi 80/20");
+    expect(trr2Alloc?.pending_units).toBe(Math.round(850 * 0.8));
     expect(csdlAlloc!.allocated_mins).toBeGreaterThanOrEqual(
       prevCsdlAlloc!.allocated_mins
     );
     expect(
       afterCore.allocations.reduce((s, a) => s + a.allocated_mins, 0)
     ).toBe(240);
-  });
-
-  it("converts allocated minutes into 25-min Pomodoro blocks + remainder block", () => {
-    const blocks = buildPomodoroBlocks(65, SEED_LIKE_SUBJECTS[0]);
-    expect(blocks).toHaveLength(3);
-    expect(blocks[0]).toMatchObject({
-      label: "Phiên Pomodoro 1",
-      minutes: 25,
-      done: false,
-    });
-    expect(blocks[1]).toMatchObject({
-      label: "Phiên Pomodoro 2",
-      minutes: 25,
-      done: false,
-    });
-    expect(blocks[2]).toMatchObject({
-      label: "Phiên nhanh",
-      minutes: 15,
-      done: false,
-    });
-    expect(blocks.reduce((sum, b) => sum + b.minutes, 0)).toBe(65);
   });
 
   it("computes Vietnam calendar daysLeft accurately", () => {

@@ -60,9 +60,9 @@ const ROUTE_SHORTCUTS: RouteShortcut[] = [
   {
     id: "route-dashboard",
     title: "Dashboard",
-    subtitle: "Đếm ngược kỳ thi và lịch Pomodoro hôm nay",
+    subtitle: "Đếm ngược kỳ thi và kế hoạch ôn tập hôm nay",
     href: "/dashboard",
-    keywords: "dashboard tong quan lich hoc pomodoro",
+    keywords: "dashboard tong quan lich hoc ke hoach",
     icon: LayoutDashboard,
     badge: "Điều hướng",
   },

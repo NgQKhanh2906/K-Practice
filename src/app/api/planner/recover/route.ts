@@ -17,7 +17,6 @@ import {
   studyPlansDaily,
   users,
   type AllocationItem,
-  type PomodoroBlock,
 } from "@/lib/db/schema";
 import {
   buildSchedulerInputsFromRecords,
@@ -92,14 +91,6 @@ export async function POST(request: NextRequest) {
     }
 
     const existingPlan = existingPlanRows[0];
-    const previousBlocksBySubject = new Map<string, PomodoroBlock[]>();
-    if (existingPlan && Array.isArray(existingPlan.allocationsJson)) {
-      for (const alloc of existingPlan.allocationsJson) {
-        if (alloc?.subject_id && Array.isArray(alloc.pomodoro_blocks)) {
-          previousBlocksBySubject.set(alloc.subject_id, alloc.pomodoro_blocks);
-        }
-      }
-    }
 
     let effectiveBudget = user.dailyBudgetMins;
     const schedulerInputs = buildSchedulerInputsFromRecords(
@@ -157,7 +148,6 @@ export async function POST(request: NextRequest) {
     const recomputed = computeDailySchedule(schedulerInputs, effectiveBudget, {
       planDate,
       recoveryMode,
-      previousBlocksBySubject,
     });
 
     const totalCompletedMins = recomputed.allocations.reduce(

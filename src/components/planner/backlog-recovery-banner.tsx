@@ -152,7 +152,7 @@ export function BacklogRecoveryBanner({
               {dailyBudgetMins}
             </span>{" "}
             phút/ngày. Chọn một phương án điều chỉnh trực tiếp để cân bằng lại
-            các phiên Pomodoro:
+            lịch học hôm nay:
           </p>
         </div>
       </div>

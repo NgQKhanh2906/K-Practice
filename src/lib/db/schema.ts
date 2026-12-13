@@ -1,4 +1,12 @@
 import { sql } from "drizzle-orm";
+import type {
+  BankManifestItem,
+  PdfPreset,
+  SourceInventoryItem,
+  StudyGuideAuditReport,
+  StudyGuideV1,
+  SubjectProfile,
+} from "../study-guides/types";
 import {
   boolean,
   char,
@@ -96,13 +104,6 @@ export interface SqlContent {
 
 export type StudyItemContent = McqContent | EssayContent | SqlContent;
 
-export interface PomodoroBlock {
-  label: string;
-  minutes: number;
-  focus_task: string;
-  done: boolean;
-}
-
 export interface AllocationItem {
   subject_id: string;
   subject_name: string;
@@ -111,7 +112,6 @@ export interface AllocationItem {
   target_retention: number;
   allocated_mins: number;
   completed_mins: number;
-  pomodoro_blocks: PomodoroBlock[];
 }
 
 export interface EssayChecklistFeedbackItem {
@@ -752,5 +752,68 @@ export const mockContestEntries = mysqlTable(
       table.score,
       table.timeSpentSec
     ),
+  ]
+);
+
+// ==========================================
+// 5. Canonical Study Guides (study-guide.v1.json)
+// ==========================================
+
+export const studyGuides = mysqlTable(
+  "study_guides",
+  {
+    id: varchar("id", { length: 36 }).primaryKey(),
+    userId: varchar("user_id", { length: 36 })
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    subjectId: varchar("subject_id", { length: 36 }).references(
+      () => subjects.id,
+      { onDelete: "set null" }
+    ),
+    slug: varchar("slug", { length: 120 }).notNull(),
+    subjectName: varchar("subject_name", { length: 160 }).notNull(),
+    profile: mysqlEnum("profile", [
+      "A_STEM_ESSAY",
+      "B_THEORY_MCQ",
+      "C_STEM_MIXED",
+    ])
+      .$type<SubjectProfile>()
+      .notNull()
+      .default("A_STEM_ESSAY"),
+    pdfPreset: mysqlEnum("pdf_preset", [
+      "a4-source-of-truth",
+      "compact-cheatsheet",
+    ])
+      .$type<PdfPreset>()
+      .notNull()
+      .default("a4-source-of-truth"),
+    isSystem: boolean("is_system").notNull().default(false),
+    coveragePercent: int("coverage_percent", { unsigned: true })
+      .notNull()
+      .default(100),
+    auditStatus: mysqlEnum("audit_status", ["PASS", "FAIL"])
+      .notNull()
+      .default("PASS"),
+    guideJson: json("guide_json").$type<StudyGuideV1>().notNull(),
+    bankManifestJson: json("bank_manifest_json")
+      .$type<BankManifestItem[]>()
+      .notNull(),
+    sourceInventoryJson: json("source_inventory_json")
+      .$type<SourceInventoryItem[]>()
+      .notNull(),
+    auditReportJson: json("audit_report_json")
+      .$type<StudyGuideAuditReport>()
+      .notNull(),
+    createdAt: datetime("created_at", { fsp: 3 })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP(3)`),
+    updatedAt: datetime("updated_at", { fsp: 3 })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP(3)`),
+  },
+  (table) => [
+    uniqueIndex("uq_study_guides_user_slug").on(table.userId, table.slug),
+    index("idx_study_guides_subject").on(table.subjectId),
+    index("idx_study_guides_system").on(table.isSystem, table.updatedAt),
   ]
 );
