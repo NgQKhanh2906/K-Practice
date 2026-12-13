@@ -18,8 +18,6 @@ import {
   Shuffle,
 } from "lucide-react";
 import { EmptyState } from "@/components/shared/empty-state";
-import { StudyGuidesWorkspace } from "@/components/study-guides/study-guides-workspace";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -97,9 +95,6 @@ export function MaterialsLibraryClient() {
   const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
   const [searchQuery, setSearchQuery] = React.useState("");
   const [selectedSubjectId, setSelectedSubjectId] = React.useState<string>("all");
-  const [activeTab, setActiveTab] = React.useState<"library" | "study-guides">(
-    "library"
-  );
 
   const [activeDoc, setActiveDoc] = React.useState<{
     subjectName: string;
@@ -241,29 +236,7 @@ export function MaterialsLibraryClient() {
   }, [subjects]);
 
   return (
-    <Tabs
-      value={activeTab}
-      onValueChange={(v) => setActiveTab(v as "library" | "study-guides")}
-      className="space-y-5"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
-        <TabsList className="bg-[var(--bg-surface-muted)] p-1">
-          <TabsTrigger value="library" className="gap-1.5">
-            <FolderOpen className="h-4 w-4" />
-            Kho tài liệu chung
-          </TabsTrigger>
-          <TabsTrigger value="study-guides" className="gap-1.5">
-            <BookOpen className="h-4 w-4" />
-            Đề cương Chuẩn hóa (Source of Truth)
-          </TabsTrigger>
-        </TabsList>
-      </div>
-
-      <TabsContent value="study-guides" className="mt-0">
-        <StudyGuidesWorkspace availableSubjects={subjects} />
-      </TabsContent>
-
-      <TabsContent value="library" className="mt-0 space-y-5">
+    <div className="space-y-5">
       <section className="rounded-[24px] border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-bento-card)] md:p-6">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="min-w-0 space-y-1">
@@ -695,7 +668,6 @@ export function MaterialsLibraryClient() {
           )}
         </DialogContent>
       </Dialog>
-      </TabsContent>
-    </Tabs>
+    </div>
   );
 }
