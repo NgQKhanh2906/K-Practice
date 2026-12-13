@@ -11,12 +11,52 @@ import { appDb } from "@/lib/db";
 import {
   fsrsCards,
   studyItems,
+  type EssayContent,
+  type McqContent,
+  type SqlContent,
   type StudyItemContent,
 } from "@/lib/db/schema";
+import {
+  sqlContentSchema,
+  validateSqlContentScripts,
+} from "@/lib/sql-judge/content-schema";
 
 interface RouteContext {
   params: Promise<{ id: string }>;
 }
+
+const mcqPatchContentSchema = z.object({
+  question_markdown: z.string().trim().min(1, "Thiếu nội dung câu hỏi."),
+  options: z.array(z.string().trim().min(1)).min(2).max(6),
+  correct_answer: z.number().int().min(0).max(5),
+  explanation: z.string().optional().default(""),
+  source_page: z.number().int().min(1).nullable().optional(),
+});
+
+const essayPatchContentSchema = z.object({
+  prompt_markdown: z.string().trim().min(1, "Thiếu đề tự luận."),
+  model_answer_markdown: z.string().optional().default(""),
+  rubric_checklist: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        key_concept: z.string().min(1),
+        point_weight: z.number().positive().max(1),
+        source_chunk_id: z.string().min(1),
+        source_page: z.number().int().min(1),
+      })
+    )
+    .default([]),
+  point_tier: z
+    .union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)])
+    .nullable()
+    .optional(),
+  question_code: z.string().trim().max(120).nullable().optional(),
+  source_origin: z.enum(["pdf", "word", "merged"]).nullable().optional(),
+  chapter: z.string().trim().max(255).nullable().optional(),
+  key_takeaways: z.array(z.string().trim().min(1)).max(50).optional(),
+  source_page: z.number().int().min(1).nullable().optional(),
+});
 
 const patchStudyItemSchema = z.object({
   is_verified: z.boolean().optional(),
@@ -54,12 +94,34 @@ export async function PATCH(request: Request, context: RouteContext) {
     }
 
     const nextIsVerified = parsed.is_verified ?? existing.isVerified;
-    const nextContentJson: StudyItemContent = parsed.content_json
-      ? ({
-          ...(existing.contentJson as unknown as Record<string, unknown>),
-          ...parsed.content_json,
-        } as unknown as StudyItemContent)
-      : existing.contentJson;
+    let nextContentJson: StudyItemContent = existing.contentJson;
+    if (parsed.content_json) {
+      const mergedContent: Record<string, unknown> = {
+        ...(existing.contentJson as unknown as Record<string, unknown>),
+        ...parsed.content_json,
+      };
+      if (existing.itemType === "mcq") {
+        const mcq = mcqPatchContentSchema.parse(mergedContent);
+        if (mcq.correct_answer >= mcq.options.length) {
+          throw new AppError(
+            "VALIDATION_ERROR",
+            "Chỉ số correct_answer vượt quá số lượng phương án.",
+            400
+          );
+        }
+        nextContentJson = mcq satisfies McqContent;
+      } else if (existing.itemType === "essay") {
+        nextContentJson = essayPatchContentSchema.parse(
+          mergedContent
+        ) satisfies EssayContent;
+      } else {
+        const parsedSql = sqlContentSchema.parse(
+          mergedContent
+        ) satisfies SqlContent;
+        validateSqlContentScripts(parsedSql);
+        nextContentJson = parsedSql;
+      }
+    }
 
     const now = new Date();
     await appDb

@@ -16,11 +16,11 @@ CREATE DATABASE IF NOT EXISTS kpractice_app
 CREATE USER IF NOT EXISTS 'kpractice_sandbox'@'localhost'
   IDENTIFIED BY 'sandbox_local_pass';
 
-GRANT ALL PRIVILEGES ON sbx\_%.* TO 'kpractice_sandbox'@'localhost';
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, DROP, INDEX, REFERENCES ON sbx\_%.* TO 'kpractice_sandbox'@'localhost';
 
 -- Tuy chon neu client ket noi qua 127.0.0.1 thay vi localhost:
 -- CREATE USER IF NOT EXISTS 'kpractice_sandbox'@'127.0.0.1' IDENTIFIED BY 'sandbox_local_pass';
--- GRANT ALL PRIVILEGES ON sbx\_%.* TO 'kpractice_sandbox'@'127.0.0.1';
+-- GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, DROP, INDEX, REFERENCES ON sbx\_%.* TO 'kpractice_sandbox'@'127.0.0.1';
 
 FLUSH PRIVILEGES;
 

@@ -70,20 +70,23 @@ export default function LeaderboardPage() {
   const [optingIn, setOptingIn] = React.useState(false);
   const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
 
-  const fetchLeaderboardRequest = React.useCallback(async () => {
-    const res = await fetch(
-      `/api/leaderboard?board=${board}&period=${period}`,
-      { cache: "no-store" }
-    );
-    const json = (await res.json()) as {
-      data?: LeaderboardPayload;
-      error?: { message?: string };
-    };
-    if (!res.ok || !json.data) {
-      throw new Error(json.error?.message ?? "Không thể tải bảng xếp hạng.");
-    }
-    return json.data;
-  }, [board, period]);
+  const fetchLeaderboardRequest = React.useCallback(
+    async (signal?: AbortSignal) => {
+      const res = await fetch(
+        `/api/leaderboard?board=${board}&period=${period}`,
+        { cache: "no-store", signal }
+      );
+      const json = (await res.json()) as {
+        data?: LeaderboardPayload;
+        error?: { message?: string };
+      };
+      if (!res.ok || !json.data) {
+        throw new Error(json.error?.message ?? "Không thể tải bảng xếp hạng.");
+      }
+      return json.data;
+    },
+    [board, period]
+  );
 
   const loadLeaderboard = React.useCallback(async () => {
     setLoading(true);
@@ -103,15 +106,16 @@ export default function LeaderboardPage() {
   }, [fetchLeaderboardRequest]);
 
   React.useEffect(() => {
-    let active = true;
-    fetchLeaderboardRequest()
+    const controller = new AbortController();
+    fetchLeaderboardRequest(controller.signal)
       .then((payload) => {
-        if (!active) return;
+        if (controller.signal.aborted) return;
         setData(payload);
         setErrorMsg(null);
       })
       .catch((err: unknown) => {
-        if (!active) return;
+        if (controller.signal.aborted) return;
+        if (err instanceof DOMException && err.name === "AbortError") return;
         setErrorMsg(
           err instanceof Error
             ? err.message
@@ -119,32 +123,67 @@ export default function LeaderboardPage() {
         );
       })
       .finally(() => {
-        if (active) setLoading(false);
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
       });
     return () => {
-      active = false;
+      controller.abort();
     };
   }, [fetchLeaderboardRequest]);
 
+  const handleSelectBoard = (nextBoard: BoardType) => {
+    if (nextBoard === board) return;
+    setLoading(true);
+    setErrorMsg(null);
+    setBoard(nextBoard);
+  };
+
+  const handleSelectPeriod = (nextPeriod: PeriodType) => {
+    if (nextPeriod === period) return;
+    setLoading(true);
+    setErrorMsg(null);
+    setPeriod(nextPeriod);
+  };
+
   const handleQuickOptIn = async () => {
     setOptingIn(true);
+    setErrorMsg(null);
     try {
       const res = await fetch("/api/settings/keys", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ leaderboard_opt_in: true }),
       });
-      if (res.ok) {
-        toast.success(
-          "Đã tham gia Bảng xếp hạng tuần",
-          "Bạn có thể cập nhật thêm mã lớp trong phần Cài đặt."
-        );
-        await loadLeaderboard();
+      const json = (await res.json().catch(() => ({}))) as {
+        error?: { message?: string };
+      };
+      if (!res.ok) {
+        const msg =
+          json.error?.message ??
+          "Không thể bật chế độ tham gia bảng xếp hạng.";
+        setErrorMsg(msg);
+        toast.error("Không thể tham gia", msg);
+        return;
       }
+      toast.success(
+        "Đã tham gia Bảng xếp hạng tuần",
+        "Bạn có thể cập nhật thêm mã lớp trong phần Cài đặt."
+      );
+      await loadLeaderboard();
+    } catch (err) {
+      const msg =
+        err instanceof Error
+          ? err.message
+          : "Lỗi kết nối máy chủ khi bật tham gia bảng xếp hạng.";
+      setErrorMsg(msg);
+      toast.error("Mất kết nối máy chủ", msg);
     } finally {
       setOptingIn(false);
     }
   };
+
+  const activeBoard: BoardType = data?.board ?? board;
 
   return (
     <div className="space-y-6">
@@ -222,7 +261,7 @@ export default function LeaderboardPage() {
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={() => setBoard("quiz")}
+              onClick={() => handleSelectBoard("quiz")}
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-[background-color,color] duration-150",
                 board === "quiz"
@@ -235,7 +274,7 @@ export default function LeaderboardPage() {
             </button>
             <button
               type="button"
-              onClick={() => setBoard("sql")}
+              onClick={() => handleSelectBoard("sql")}
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-[background-color,color] duration-150",
                 board === "sql"
@@ -259,7 +298,7 @@ export default function LeaderboardPage() {
               <button
                 key={p.id}
                 type="button"
-                onClick={() => setPeriod(p.id)}
+                onClick={() => handleSelectPeriod(p.id)}
                 className={cn(
                   "rounded-full border px-3 py-1 text-xs font-medium transition-[background-color,color] duration-150",
                   period === p.id
@@ -296,7 +335,7 @@ export default function LeaderboardPage() {
                   <tr className="border-b border-[var(--border-default)] bg-[var(--bg-surface-muted)]/60 text-xs text-[var(--text-secondary)]">
                     <th className="px-4 py-3 font-semibold">Hạng</th>
                     <th className="px-4 py-3 font-semibold">Sinh viên</th>
-                    {board === "quiz" ? (
+                    {activeBoard === "quiz" ? (
                       <>
                         <th className="px-4 py-3 text-right font-semibold">
                           Điểm TB
@@ -356,25 +395,42 @@ export default function LeaderboardPage() {
                           )}
                         </div>
                       </td>
-                      {board === "quiz" ? (
+                      {activeBoard === "quiz" ? (
                         <>
                           <td className="px-4 py-3 text-right font-mono tabular-nums">
-                            {(entry as QuizLeaderboardEntry).avg_score.toFixed(2)}
+                            {typeof (entry as QuizLeaderboardEntry).avg_score ===
+                            "number"
+                              ? (entry as QuizLeaderboardEntry).avg_score.toFixed(
+                                  2
+                                )
+                              : "--"}
                           </td>
                           <td className="px-4 py-3 text-right font-mono tabular-nums">
-                            {(entry as QuizLeaderboardEntry).attempt_count}
+                            {typeof (entry as QuizLeaderboardEntry)
+                              .attempt_count === "number"
+                              ? (entry as QuizLeaderboardEntry).attempt_count
+                              : 0}
                           </td>
                           <td className="px-4 py-3 text-right font-mono tabular-nums">
-                            {(entry as QuizLeaderboardEntry).total_correct}
+                            {typeof (entry as QuizLeaderboardEntry)
+                              .total_correct === "number"
+                              ? (entry as QuizLeaderboardEntry).total_correct
+                              : 0}
                           </td>
                         </>
                       ) : (
                         <>
                           <td className="px-4 py-3 text-right font-mono tabular-nums">
-                            {(entry as SqlLeaderboardEntry).ac_problems}
+                            {typeof (entry as SqlLeaderboardEntry)
+                              .ac_problems === "number"
+                              ? (entry as SqlLeaderboardEntry).ac_problems
+                              : 0}
                           </td>
                           <td className="px-4 py-3 text-right font-mono tabular-nums">
-                            {(entry as SqlLeaderboardEntry).ac_submissions}
+                            {typeof (entry as SqlLeaderboardEntry)
+                              .ac_submissions === "number"
+                              ? (entry as SqlLeaderboardEntry).ac_submissions
+                              : 0}
                           </td>
                         </>
                       )}
@@ -399,7 +455,7 @@ export default function LeaderboardPage() {
           <CardContent className="flex flex-wrap items-center justify-between gap-2 text-sm">
             <span>
               {data.my_rank
-                ? `Bạn đang xếp hạng #${data.my_rank} trên bảng ${board === "quiz" ? "Trắc nghiệm & CBT" : "SQL Lab"}.`
+                ? `Bạn đang xếp hạng #${data.my_rank} trên bảng ${activeBoard === "quiz" ? "Trắc nghiệm & CBT" : "SQL Lab"}.`
                 : "Bạn chưa có bài hoàn thành trong chu kỳ này."}
             </span>
             <Link

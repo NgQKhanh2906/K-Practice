@@ -29,6 +29,10 @@ import {
 import { parseDblabHtml } from "@/lib/parsers/dblab-html-parser";
 import { judgeSqlSubmission } from "@/lib/sql-judge/comparator";
 import {
+  sqlContentSchema,
+  validateSqlContentScripts,
+} from "@/lib/sql-judge/content-schema";
+import {
   buildFadedTemplateFromSql,
   buildParsonsBlocksFromSql,
   extractTargetTablesFromSql,
@@ -50,10 +54,10 @@ const importJsonSchema = z.object({
     .enum(SQL_TAXONOMY_TAGS)
     .optional()
     .default("09_retrieval"),
-  manual_setup_ddl: z.string().optional().default(""),
-  manual_seed_dml: z.string().optional().default(""),
-  manual_reference_sql: z.string().optional().default(""),
-  manual_explanation: z.string().optional().default(""),
+  manual_setup_ddl: z.string().max(50_000).optional().default(""),
+  manual_seed_dml: z.string().max(50_000).optional().default(""),
+  manual_reference_sql: z.string().max(50_000).optional().default(""),
+  manual_explanation: z.string().max(10_000).optional().default(""),
 });
 
 async function extractRequestPayload(
@@ -276,6 +280,9 @@ export async function POST(request: NextRequest) {
       };
     }
 
+    sqlContent = sqlContentSchema.parse(sqlContent);
+    validateSqlContentScripts(sqlContent);
+
     // Optional live sandbox verification: self-check reference_sql in isolated sbx_<uuid>
     let sandboxNote: string | null = null;
     if (payload.verify_in_sandbox) {
@@ -294,10 +301,12 @@ export async function POST(request: NextRequest) {
             "Câu lệnh mẫu chạy thử trên sandbox chưa tự khớp hoàn toàn; bạn có thể kiểm tra lại trong phòng Lab.";
         }
       } catch (sandboxErr) {
-        sandboxNote =
-          sandboxErr instanceof Error
-            ? `Chưa thể xác minh tự động trên SQL Sandbox: ${sandboxErr.message}`
-            : "Chưa thể xác minh tự động trên SQL Sandbox lúc này.";
+        if (sandboxErr instanceof AppError) {
+          sandboxNote = `Chưa thể xác minh tự động trên SQL Sandbox: ${sandboxErr.message}`;
+        } else {
+          console.error("[SQL_IMPORT_SANDBOX_VERIFY_ERROR]", sandboxErr);
+          sandboxNote = "Chưa thể xác minh tự động trên SQL Sandbox lúc này.";
+        }
       }
     }
 

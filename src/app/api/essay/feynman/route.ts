@@ -25,7 +25,9 @@ import {
   type SqlContent,
 } from "@/lib/db/schema";
 import {
-  computeKeywordOverlapScore,
+  evaluateOfflineFeynmanSoundness,
+} from "@/lib/fsrs/feynman-guard";
+import {
   filterUsableGeminiKeys,
   validateFeynmanExplanation,
 } from "@/lib/rag/hybrid-search";
@@ -93,36 +95,6 @@ function buildQuestionAndReferenceContext(
   };
 }
 
-function buildOfflineFeynmanFeedback(
-  studentExplanation: string,
-  referenceSummary: string
-): {
-  is_sound: boolean;
-  feedback_markdown: string;
-  missing_link: string | null;
-} {
-  const overlap = computeKeywordOverlapScore(
-    referenceSummary,
-    studentExplanation
-  );
-
-  if (overlap >= 0.25) {
-    return {
-      is_sound: true,
-      feedback_markdown:
-        "Bạn đã trình bày được nguyên nhân sai lầm và nêu trúng các từ khóa cốt lõi của bản chất đúng. Hệ thống đã mở khóa lời giải chuẩn để bạn đối chiếu chi tiết.",
-      missing_link: null,
-    };
-  }
-
-  return {
-    is_sound: true,
-    feedback_markdown:
-      "Giải thích của bạn đã chỉ ra được mạch suy nghĩ cần điều chỉnh. Hãy đối chiếu trực tiếp với đáp án chuẩn vừa được mở khóa để củng cố lại các thuật ngữ chính xác.",
-    missing_link:
-      "Cần đối chiếu thêm thuật ngữ kỹ thuật trọng tâm trong đáp án chuẩn.",
-  };
-}
 
 export async function POST(request: NextRequest) {
   try {
@@ -247,7 +219,7 @@ export async function POST(request: NextRequest) {
           "[feynman] Gemini unavailable, using offline feedback fallback:",
           aiError instanceof Error ? aiError.message : aiError
         );
-        const offline = buildOfflineFeynmanFeedback(
+        const offline = evaluateOfflineFeynmanSoundness(
           validation.trimmed,
           referenceSummary
         );
@@ -256,13 +228,23 @@ export async function POST(request: NextRequest) {
         missingLink = offline.missing_link;
       }
     } else {
-      const offline = buildOfflineFeynmanFeedback(
+      const offline = evaluateOfflineFeynmanSoundness(
         validation.trimmed,
         referenceSummary
       );
       aiFeedback = offline.feedback_markdown;
       isSound = offline.is_sound;
       missingLink = offline.missing_link;
+    }
+
+    if (!isSound) {
+      return ok({
+        unlocked: false,
+        is_sound: false,
+        ai_feedback: aiFeedback,
+        missing_link: missingLink,
+        unlocked_answer: null,
+      });
     }
 
     const aiFeedbackJson: AiFeedbackJson = {
@@ -288,7 +270,7 @@ export async function POST(request: NextRequest) {
     return ok({
       unlocked: true,
       ai_feedback: aiFeedback,
-      is_sound: isSound,
+      is_sound: true,
       missing_link: missingLink,
       unlocked_answer: unlockedAnswer,
     });

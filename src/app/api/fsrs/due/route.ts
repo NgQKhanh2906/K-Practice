@@ -8,7 +8,12 @@ import {
   getEffectiveSubjectsForUser,
 } from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
-import { fsrsCards, studyItems } from "@/lib/db/schema";
+import { fsrsCards, studyItems, users } from "@/lib/db/schema";
+import {
+  getFeynmanUnlockedCardIds,
+  isCardCurrentlyFeynmanLocked,
+  redactContentForFeynmanLock,
+} from "@/lib/fsrs/feynman-guard";
 import {
   getEffectiveRetention,
   isLeechCard,
@@ -91,7 +96,7 @@ export async function GET(request: NextRequest) {
       contentJson: studyItems.contentJson,
     };
 
-    const [dueCountRows, learningRows, reviewRows] = await Promise.all([
+    const [dueCountRows, learningRows, reviewRows, userRows] = await Promise.all([
       appDb
         .select({
           subjectId: studyItems.subjectId,
@@ -126,7 +131,20 @@ export async function GET(request: NextRequest) {
         )
         .orderBy(asc(fsrsCards.due))
         .limit(query.limit),
+      appDb
+        .select({ feynmanGateEnabled: users.feynmanGateEnabled })
+        .from(users)
+        .where(eq(users.id, userId))
+        .limit(1),
     ]);
+
+    const feynmanGateEnabled = Boolean(userRows[0]?.feynmanGateEnabled);
+    const unlockedCardIds = feynmanGateEnabled
+      ? await getFeynmanUnlockedCardIds(userId, [
+          ...learningRows.map((row) => row.cardId),
+          ...reviewRows.map((row) => row.cardId),
+        ])
+      : new Set<string>();
 
     let learningDueCount = 0;
     let reviewDueCount = 0;
@@ -151,6 +169,17 @@ export async function GET(request: NextRequest) {
       const subj = subjectMap.get(row.subjectId)!;
       const daysLeft = calculateDaysLeft(subj.examDate, now);
       const effectiveRetention = getEffectiveRetention(daysLeft);
+      const feynmanLocked = isCardCurrentlyFeynmanLocked({
+        feynmanGateEnabled,
+        isVerified: true,
+        lapses: row.lapses,
+        consecutiveAgain: row.consecutiveAgain,
+        hasFeynmanUnlock: unlockedCardIds.has(row.cardId),
+      });
+      const safeContentJson = feynmanLocked
+        ? redactContentForFeynmanLock(row.itemType, row.contentJson)
+        : row.contentJson;
+
       return {
         card_id: row.cardId,
         study_item_id: row.studyItemId,
@@ -165,6 +194,7 @@ export async function GET(request: NextRequest) {
         consecutive_again: row.consecutiveAgain,
         last_review: row.lastReview,
         is_leech: isLeechCard(row.lapses, row.consecutiveAgain),
+        feynman_locked: feynmanLocked,
         subject: {
           id: subj.id,
           name: subj.name,
@@ -178,7 +208,7 @@ export async function GET(request: NextRequest) {
           topic_tag: row.topicTag,
           taxonomy_tag: row.taxonomyTag,
           difficulty_level: row.difficultyLevel,
-          content_json: row.contentJson,
+          content_json: safeContentJson,
         },
       };
     };

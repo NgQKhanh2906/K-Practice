@@ -250,9 +250,14 @@ export async function withSandboxSchema<T>(
       timer = setTimeout(() => {
         connDestroyed = true;
         if (threadId) {
+          const targetThreadId = Number(threadId);
           sandboxPool
-            .query(`KILL QUERY ${Number(threadId)}`)
-            .catch(() => {});
+            .query(`KILL QUERY ${targetThreadId}`)
+            .catch(() =>
+              sandboxPool
+                .query(`KILL TIDB QUERY ${targetThreadId}`)
+                .catch(() => {})
+            );
         }
         try {
           conn?.destroy();
@@ -274,6 +279,8 @@ export async function withSandboxSchema<T>(
         sql,
         rowsAsArray: true,
       });
+      // Prevent UnhandledPromiseRejection if conn.destroy() rejects queryPromise after timeoutPromise wins
+      queryPromise.catch(() => {});
       const [rawResults, rawFields] = await Promise.race([
         queryPromise,
         timeoutPromise,
@@ -355,14 +362,20 @@ export async function runInSandbox({
   timeoutMs = DEFAULT_TIMEOUT_MS,
   deferCleanup = false,
 }: RunInSandboxParams): Promise<SandboxExecutionResult> {
+  if (setupDdlSql.trim()) {
+    validateUserSql(setupDdlSql, "run");
+  }
+  if (seedDmlSql.trim()) {
+    validateUserSql(seedDmlSql, "run");
+  }
   validateUserSql(querySql, gradingMode);
 
   const combinedInitSql = combineSqlStatements([setupDdlSql, seedDmlSql]);
 
   return withSandboxSchema(
-    async ({ conn, runTimedQuery }) => {
+    async ({ runTimedQuery }) => {
       if (combinedInitSql) {
-        await conn.query(combinedInitSql);
+        await runTimedQuery(combinedInitSql, timeoutMs);
       }
       return runTimedQuery(querySql, timeoutMs);
     },

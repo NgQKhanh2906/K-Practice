@@ -1,6 +1,11 @@
 import crypto from "node:crypto";
 import type { RowDataPacket } from "mysql2/promise";
+import { AppError } from "@/lib/api-response";
 import type { SqlContent } from "@/lib/db/schema";
+import {
+  SQL_IDENTIFIER_REGEX,
+  validateSqlContentScripts,
+} from "@/lib/sql-judge/content-schema";
 import { validateUserSql } from "@/lib/sql-judge/guard";
 import {
   combineSqlStatements,
@@ -777,7 +782,8 @@ async function queryDdlMetadata(
 
 async function runDdlConstraintAssertions(
   ctx: SandboxSessionContext,
-  content: SqlContent
+  content: SqlContent,
+  timeoutMs: number
 ): Promise<DdlAssertionOutcome> {
   const assertions = content.ddl_assertions;
   const outcome: DdlAssertionOutcome = {
@@ -790,8 +796,9 @@ async function runDdlConstraintAssertions(
 
   for (const validSql of assertions.valid_inserts ?? []) {
     if (!validSql.trim()) continue;
+    validateUserSql(validSql, "dml");
     try {
-      await ctx.conn.query(validSql);
+      await ctx.runTimedQuery(validSql, timeoutMs);
     } catch (error) {
       const msg =
         error instanceof Error ? error.message : "Lỗi chèn dữ liệu hợp lệ.";
@@ -801,10 +808,18 @@ async function runDdlConstraintAssertions(
 
   for (const invalidSql of assertions.invalid_inserts_must_fail ?? []) {
     if (!invalidSql.trim()) continue;
+    validateUserSql(invalidSql, "dml");
     try {
-      await ctx.conn.query(invalidSql);
+      await ctx.runTimedQuery(invalidSql, timeoutMs);
       outcome.invalidUnexpectedPasses.push({ sql: invalidSql });
-    } catch {
+    } catch (error) {
+      if (
+        error instanceof AppError &&
+        (error.code === "SQL_EXECUTION_TIMEOUT" ||
+          error.code === "SANDBOX_UNAVAILABLE")
+      ) {
+        throw error;
+      }
       // Expected failure when constraint works properly
     }
   }
@@ -870,6 +885,7 @@ export async function judgeSqlSubmission({
   deferCleanup = false,
 }: JudgeSqlSubmissionParams): Promise<SqlJudgeResult> {
   const mode = content.grading_mode;
+  validateSqlContentScripts(content);
   validateUserSql(userSql, mode);
   const combinedInitSql = combineSqlStatements([
     content.setup_ddl_sql,
@@ -884,17 +900,17 @@ export async function judgeSqlSubmission({
       | undefined;
 
     const runUserDql = () =>
-      withSandboxSchema(async ({ conn, runTimedQuery }) => {
+      withSandboxSchema(async ({ runTimedQuery }) => {
         if (combinedInitSql) {
-          await conn.query(combinedInitSql);
+          await runTimedQuery(combinedInitSql, timeoutMs);
         }
         return runTimedQuery(userSql, timeoutMs);
       }, sandboxOpts);
 
     const runRefDql = () =>
-      withSandboxSchema(async ({ conn, runTimedQuery }) => {
+      withSandboxSchema(async ({ runTimedQuery }) => {
         if (combinedInitSql) {
-          await conn.query(combinedInitSql);
+          await runTimedQuery(combinedInitSql, timeoutMs);
         }
         return runTimedQuery(content.reference_sql, timeoutMs);
       }, sandboxOpts);
@@ -930,52 +946,30 @@ export async function judgeSqlSubmission({
         ? content.target_tables
         : parseTableNamesFromDdl(content.setup_ddl_sql);
 
+    for (const table of targetTables) {
+      if (!SQL_IDENTIFIER_REGEX.test(table)) {
+        throw new AppError(
+          "VALIDATION_ERROR",
+          `Tên bảng mục tiêu không hợp lệ: '${table}'.`,
+          400
+        );
+      }
+    }
+
     const runAndSnapshot = async (querySql: string) =>
-      withSandboxSchema(async ({ conn, runTimedQuery }) => {
+      withSandboxSchema(async ({ runTimedQuery }) => {
         if (combinedInitSql) {
-          await conn.query(combinedInitSql);
+          await runTimedQuery(combinedInitSql, timeoutMs);
         }
         const execRes = await runTimedQuery(querySql, timeoutMs);
 
         const snapshots: Record<string, TabularResult> = {};
-        if (targetTables.length === 1) {
-          const table = targetTables[0];
-          const safeTable = table.replace(/`/g, "");
+        for (const table of targetTables) {
           const snap = await runTimedQuery(
-            `SELECT * FROM \`${safeTable}\`;`,
+            `SELECT * FROM \`${table}\` LIMIT 501;`,
             timeoutMs
           );
           snapshots[table] = { columns: snap.columns, rows: snap.rows };
-        } else if (targetTables.length > 1) {
-          const snapshotSql = targetTables
-            .map((t) => `SELECT * FROM \`${t.replace(/`/g, "")}\`;`)
-            .join("\n");
-          const [rawResults, rawFields] = await conn.query({
-            sql: snapshotSql,
-            rowsAsArray: true,
-          });
-          const resultEntries = Array.isArray(rawResults)
-            ? (rawResults as unknown[])
-            : [];
-          const fieldSets = rawFields as unknown as Array<
-            Array<{ name: string }> | undefined
-          >;
-          targetTables.forEach((table, idx) => {
-            const rowsRaw = Array.isArray(resultEntries[idx])
-              ? resultEntries[idx]
-              : [];
-            const fields = Array.isArray(fieldSets[idx]) ? fieldSets[idx] : [];
-            snapshots[table] = {
-              columns: fields.map((f) => f.name),
-              rows: (rowsRaw as unknown[][]).map((row) =>
-                Array.isArray(row)
-                  ? row.map((cell) =>
-                      Buffer.isBuffer(cell) ? cell.toString("utf8") : cell
-                    )
-                  : [row]
-              ),
-            };
-          });
         }
 
         return {
@@ -1030,7 +1024,11 @@ export async function judgeSqlSubmission({
     withSandboxSchema(async (ctx) => {
       const execRes = await ctx.runTimedQuery(userSql, timeoutMs);
       const meta = await queryDdlMetadata(ctx);
-      const assertionOutcome = await runDdlConstraintAssertions(ctx, content);
+      const assertionOutcome = await runDdlConstraintAssertions(
+        ctx,
+        content,
+        timeoutMs
+      );
       return {
         executionTimeMs: execRes.execution_time_ms,
         meta,

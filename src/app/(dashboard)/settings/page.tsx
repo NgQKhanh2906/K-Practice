@@ -86,16 +86,20 @@ export default function SettingsPage() {
     return payload.data;
   }, []);
 
+  const hydrateFromSettings = React.useCallback((loaded: SettingsData) => {
+    setData(loaded);
+    setDailyBudget(String(loaded.daily_budget_mins));
+    setFeynmanGateEnabled(Boolean(loaded.feynman_gate_enabled));
+    setClassCode(loaded.class_code ?? "");
+    setLeaderboardOptIn(Boolean(loaded.leaderboard_opt_in));
+  }, []);
+
   const loadSettings = React.useCallback(async () => {
     setLoading(true);
     setErrorMsg(null);
     try {
       const loaded = await fetchSettingsRequest();
-      setData(loaded);
-      setDailyBudget(String(loaded.daily_budget_mins));
-      setFeynmanGateEnabled(Boolean(loaded.feynman_gate_enabled));
-      setClassCode(loaded.class_code ?? "");
-      setLeaderboardOptIn(Boolean(loaded.leaderboard_opt_in));
+      hydrateFromSettings(loaded);
     } catch (err) {
       setErrorMsg(
         err instanceof Error
@@ -105,16 +109,14 @@ export default function SettingsPage() {
     } finally {
       setLoading(false);
     }
-  }, [fetchSettingsRequest]);
+  }, [fetchSettingsRequest, hydrateFromSettings]);
 
   React.useEffect(() => {
     let active = true;
     fetchSettingsRequest()
       .then((loaded) => {
         if (!active) return;
-        setData(loaded);
-        setDailyBudget(String(loaded.daily_budget_mins));
-        setFeynmanGateEnabled(Boolean(loaded.feynman_gate_enabled));
+        hydrateFromSettings(loaded);
         setErrorMsg(null);
       })
       .catch((err: unknown) => {
@@ -132,7 +134,7 @@ export default function SettingsPage() {
     return () => {
       active = false;
     };
-  }, [fetchSettingsRequest]);
+  }, [fetchSettingsRequest, hydrateFromSettings]);
 
   const handleSaveSettings = async (e: React.FormEvent) => {
     e.preventDefault();

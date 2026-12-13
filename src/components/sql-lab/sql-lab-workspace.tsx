@@ -112,6 +112,12 @@ export function SqlLabWorkspace({
   const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
 
   const [isAccepted, setIsAccepted] = React.useState(false);
+  const [acceptedReferenceSql, setAcceptedReferenceSql] = React.useState(
+    sqlContent.reference_sql
+  );
+  const [acceptedExplanation, setAcceptedExplanation] = React.useState(
+    sqlContent.explanation
+  );
   const [feynmanLockedFromJudge, setFeynmanLockedFromJudge] =
     React.useState(false);
   const [cardStateLabel, setCardStateLabel] = React.useState<string>(
@@ -250,7 +256,10 @@ export function SqlLabWorkspace({
       });
 
       const json = (await res.json()) as {
-        data?: SqlJudgeResultData;
+        data?: SqlJudgeResultData & {
+          reference_sql?: string | null;
+          explanation?: string | null;
+        };
         error?: { code?: string; message?: string };
       };
 
@@ -295,6 +304,12 @@ export function SqlLabWorkspace({
       if (json.data.verdict === "Accepted") {
         setIsAccepted(true);
         setFeynmanLockedFromJudge(false);
+        if (json.data.reference_sql) {
+          setAcceptedReferenceSql(json.data.reference_sql);
+        }
+        if (json.data.explanation) {
+          setAcceptedExplanation(json.data.explanation);
+        }
         setCardStateLabel("Đã đạt Accepted");
         toast.success("Accepted! Truy vấn chính xác");
       } else {
@@ -542,8 +557,8 @@ export function SqlLabWorkspace({
                 initialIsLeech={initialIsLeech}
                 feynmanLockedFromJudge={feynmanLockedFromJudge}
                 feynmanGateEnabled={feynmanGateEnabled}
-                referenceSql={sqlContent.reference_sql}
-                explanation={sqlContent.explanation}
+                referenceSql={acceptedReferenceSql || sqlContent.reference_sql}
+                explanation={acceptedExplanation || sqlContent.explanation}
               />
             </div>
           )}
@@ -567,8 +582,8 @@ export function SqlLabWorkspace({
               initialIsLeech={initialIsLeech}
               feynmanLockedFromJudge={feynmanLockedFromJudge}
               feynmanGateEnabled={feynmanGateEnabled}
-              referenceSql={sqlContent.reference_sql}
-              explanation={sqlContent.explanation}
+              referenceSql={acceptedReferenceSql || sqlContent.reference_sql}
+              explanation={acceptedExplanation || sqlContent.explanation}
             />
           </div>
         </div>

@@ -41,15 +41,32 @@ interface ZipEntryRecord {
   data: Buffer;
 }
 
+interface ZipEntriesResult {
+  documentXml: Buffer | null;
+  hasEmbeddings: boolean;
+  mediaEntries: ZipEntryRecord[];
+}
+
 const DEFAULT_SECTION_MAX_CHARS = 3000;
+const MAX_ZIP_ENTRIES = 2000;
+const MAX_DOCUMENT_XML_BYTES = 10 * 1024 * 1024;
+const MAX_MEDIA_ENTRY_BYTES = 2 * 1024 * 1024;
+const MAX_MEDIA_ENTRIES = 20;
+const MAX_TOTAL_UNCOMPRESSED_BYTES = 25 * 1024 * 1024;
+const MEDIA_ENTRY_REGEX = /^word\/media\/.*\.(png|jpe?g|webp|wmf|emf)$/i;
 
 /**
  * Lightweight ZIP central-directory reader using Node built-in zlib so we can inspect
  * OMML tags and embedded OLE/Equation media in DOCX buffers without extra dependencies.
  */
-function readZipEntries(buffer: Buffer): ZipEntryRecord[] {
-  const entries: ZipEntryRecord[] = [];
-  if (buffer.length < 22) return entries;
+function readZipEntries(buffer: Buffer): ZipEntriesResult {
+  let documentXml: Buffer | null = null;
+  let hasEmbeddings = false;
+  const mediaEntries: ZipEntryRecord[] = [];
+
+  if (buffer.length < 22) {
+    return { documentXml, hasEmbeddings, mediaEntries };
+  }
 
   // Locate End of Central Directory signature 0x06054b50 from the end
   let eocdOffset = -1;
@@ -65,13 +82,21 @@ function readZipEntries(buffer: Buffer): ZipEntryRecord[] {
       break;
     }
   }
-  if (eocdOffset === -1) return entries;
+  if (eocdOffset === -1) {
+    return { documentXml, hasEmbeddings, mediaEntries };
+  }
 
   const totalEntries = buffer.readUInt16LE(eocdOffset + 10);
   const cdOffset = buffer.readUInt32LE(eocdOffset + 16);
-  let cursor = cdOffset;
+  if (cdOffset >= buffer.length) {
+    return { documentXml, hasEmbeddings, mediaEntries };
+  }
 
-  for (let idx = 0; idx < totalEntries && cursor + 46 <= buffer.length; idx += 1) {
+  let cursor = cdOffset;
+  let totalUncompressedBytes = 0;
+  const entryLimit = Math.min(totalEntries, MAX_ZIP_ENTRIES);
+
+  for (let idx = 0; idx < entryLimit && cursor + 46 <= buffer.length; idx += 1) {
     if (buffer.readUInt32LE(cursor) !== 0x02014b50) break;
 
     const compressionMethod = buffer.readUInt16LE(cursor + 10);
@@ -82,10 +107,28 @@ function readZipEntries(buffer: Buffer): ZipEntryRecord[] {
     const localHeaderOffset = buffer.readUInt32LE(cursor + 42);
 
     const nameStart = cursor + 46;
+    if (nameStart + fileNameLen > buffer.length) break;
     const name = buffer
       .subarray(nameStart, nameStart + fileNameLen)
       .toString("utf8");
     cursor = nameStart + fileNameLen + extraLen + commentLen;
+
+    const isDocumentXml = name === "word/document.xml";
+    const isEmbedding = name.startsWith("word/embeddings/");
+    const isAllowedMedia = MEDIA_ENTRY_REGEX.test(name);
+
+    if (isEmbedding) {
+      hasEmbeddings = true;
+      continue;
+    }
+
+    if (!isDocumentXml && !isAllowedMedia) {
+      continue;
+    }
+
+    if (isAllowedMedia && mediaEntries.length >= MAX_MEDIA_ENTRIES) {
+      continue;
+    }
 
     if (
       localHeaderOffset + 30 > buffer.length ||
@@ -98,21 +141,43 @@ function readZipEntries(buffer: Buffer): ZipEntryRecord[] {
     const localExtraLen = buffer.readUInt16LE(localHeaderOffset + 28);
     const dataStart = localHeaderOffset + 30 + localNameLen + localExtraLen;
     const dataEnd = dataStart + compressedSize;
-    if (dataEnd > buffer.length) continue;
+    if (dataEnd < dataStart || dataEnd > buffer.length) continue;
+
+    const entryMaxBytes = isDocumentXml
+      ? MAX_DOCUMENT_XML_BYTES
+      : MAX_MEDIA_ENTRY_BYTES;
+    const remainingBudget = MAX_TOTAL_UNCOMPRESSED_BYTES - totalUncompressedBytes;
+    const effectiveMaxBytes = Math.min(entryMaxBytes, remainingBudget);
+    if (effectiveMaxBytes <= 0) continue;
 
     const rawSlice = buffer.subarray(dataStart, dataEnd);
     try {
+      let data: Buffer | null = null;
       if (compressionMethod === 0) {
-        entries.push({ name, data: Buffer.from(rawSlice) });
+        if (rawSlice.length > effectiveMaxBytes) continue;
+        data = Buffer.from(rawSlice);
       } else if (compressionMethod === 8) {
-        entries.push({ name, data: zlib.inflateRawSync(rawSlice) });
+        data = zlib.inflateRawSync(rawSlice, {
+          maxOutputLength: effectiveMaxBytes,
+        });
+      }
+
+      if (!data || data.length > effectiveMaxBytes) continue;
+
+      totalUncompressedBytes += data.length;
+      if (isDocumentXml) {
+        if (!documentXml) {
+          documentXml = data;
+        }
+      } else if (isAllowedMedia) {
+        mediaEntries.push({ name, data });
       }
     } catch {
-      // Skip malformed entry safely
+      // Skip malformed or oversized entry safely
     }
   }
 
-  return entries;
+  return { documentXml, hasEmbeddings, mediaEntries };
 }
 
 function guessMediaMimeType(filename: string): string {
@@ -130,49 +195,36 @@ function inspectDocxZipMetadata(buffer: Buffer): {
   hasOleFormulas: boolean;
   embeddedFormulaImages: DocxEmbeddedFormulaImage[];
 } {
-  const entries = readZipEntries(buffer);
+  const { documentXml, hasEmbeddings, mediaEntries } = readZipEntries(buffer);
   let hasOmmlMath = false;
-  let hasOleFormulas = false;
-  const embeddedFormulaImages: DocxEmbeddedFormulaImage[] = [];
+  let hasOleFormulas = hasEmbeddings;
 
-  for (const entry of entries) {
-    if (entry.name === "word/document.xml") {
-      const xml = entry.data.toString("utf8");
-      if (/<(m:)?oMath(Para)?\b/i.test(xml)) {
-        hasOmmlMath = true;
-      }
-      if (
-        /<(w:)?object\b/i.test(xml) ||
-        /Equation\.(3|DSMT4|KSO)/i.test(xml) ||
-        /<o:OLEObject\b/i.test(xml)
-      ) {
-        hasOleFormulas = true;
-      }
+  if (documentXml) {
+    const xml = documentXml.toString("utf8");
+    if (/<(m:)?oMath(Para)?\b/i.test(xml)) {
+      hasOmmlMath = true;
     }
-
-    if (entry.name.startsWith("word/embeddings/")) {
+    if (
+      /<(w:)?object\b/i.test(xml) ||
+      /Equation\.(3|DSMT4|KSO)/i.test(xml) ||
+      /<o:OLEObject\b/i.test(xml)
+    ) {
       hasOleFormulas = true;
     }
-
-    if (
-      entry.name.startsWith("word/media/") &&
-      /\.(png|jpe?g|webp|wmf|emf)$/i.test(entry.name)
-    ) {
-      // Cap extracted media payloads to keep memory well under Render Free 350 MB limit
-      if (entry.data.length <= 2 * 1024 * 1024 && embeddedFormulaImages.length < 20) {
-        embeddedFormulaImages.push({
-          filename: entry.name.split("/").pop() || entry.name,
-          mimeType: guessMediaMimeType(entry.name),
-          base64: entry.data.toString("base64"),
-        });
-      }
-    }
   }
+
+  const embeddedFormulaImages: DocxEmbeddedFormulaImage[] = hasOleFormulas
+    ? mediaEntries.map((entry) => ({
+        filename: entry.name.split("/").pop() || entry.name,
+        mimeType: guessMediaMimeType(entry.name),
+        base64: entry.data.toString("base64"),
+      }))
+    : [];
 
   return {
     hasOmmlMath,
     hasOleFormulas,
-    embeddedFormulaImages: hasOleFormulas ? embeddedFormulaImages : [],
+    embeddedFormulaImages,
   };
 }
 

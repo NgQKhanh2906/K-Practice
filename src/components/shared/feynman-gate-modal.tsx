@@ -103,7 +103,7 @@ function FeynmanGateModalBody({
             reference_sql: string | null;
             explanation: string | null;
             correct_index: number | null;
-          };
+          } | null;
         };
         error?: { message?: string };
       };
@@ -112,6 +112,23 @@ function FeynmanGateModalBody({
         setErrorMsg(
           json.error?.message ?? "Không thể xác thực Cổng Feynman lúc này."
         );
+        return;
+      }
+
+      if (!json.data.unlocked) {
+        const feedbackText =
+          json.data.ai_feedback?.trim() ||
+          "Giải thích chưa đạt yêu cầu để mở khóa đáp án.";
+        setErrorMsg(
+          json.data.missing_link
+            ? `${feedbackText} Mắt xích cần bổ sung: ${json.data.missing_link}`
+            : feedbackText
+        );
+        return;
+      }
+
+      if (!json.data.unlocked_answer) {
+        setErrorMsg("Không nhận được dữ liệu đáp án mở khóa từ máy chủ.");
         return;
       }
 

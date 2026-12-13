@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { and, eq } from "drizzle-orm";
+import { and, eq, gte, isNotNull, or } from "drizzle-orm";
 import { ArrowLeft } from "lucide-react";
 import { SqlLabWorkspace } from "@/components/sql-lab/sql-lab-workspace";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -13,6 +13,7 @@ import {
 import { appDb } from "@/lib/db";
 import {
   fsrsCards,
+  reviewLogs,
   studyItems,
   subjects,
   users,
@@ -96,6 +97,32 @@ export default async function SqlLabDetailPage({
   const sqlContent = found.item.contentJson as SqlContent;
   const card = cardRows[0];
 
+  const unlockRows = card
+    ? await appDb
+        .select({ id: reviewLogs.id })
+        .from(reviewLogs)
+        .where(
+          and(
+            eq(reviewLogs.userId, userId),
+            eq(reviewLogs.cardId, card.id),
+            or(
+              gte(reviewLogs.rating, 3),
+              isNotNull(reviewLogs.feynmanExplanation)
+            )
+          )
+        )
+        .limit(1)
+    : [];
+
+  const hasUnlockedSolution = unlockRows.length > 0;
+  const safeSqlContent: SqlContent = hasUnlockedSolution
+    ? sqlContent
+    : {
+        ...sqlContent,
+        reference_sql: "",
+        explanation: "",
+      };
+
   return (
     <SqlLabWorkspace
       studyItemId={found.item.id}
@@ -103,7 +130,7 @@ export default async function SqlLabDetailPage({
       subjectColor={found.subjectColor}
       taxonomyTag={found.item.taxonomyTag}
       difficultyLevel={found.item.difficultyLevel}
-      sqlContent={sqlContent}
+      sqlContent={safeSqlContent}
       fsrsCard={
         card
           ? {
