@@ -2,6 +2,8 @@ import { AppError } from "@/lib/api-response";
 
 export type SqlGuardMode = "dql" | "dml" | "ddl" | "run";
 
+export const MAX_SQL_LENGTH = 50_000;
+
 export interface ValidatedSqlResult {
   normalizedSql: string;
   statements: string[];
@@ -42,7 +44,53 @@ const FORBIDDEN_RULES: ReadonlyArray<ForbiddenRule> = [
   { pattern: /\bsys\s*\./i, label: "sys.*" },
   { pattern: /\bperformance_schema\s*\./i, label: "performance_schema.*" },
   { pattern: /\binformation_schema\s*\./i, label: "information_schema.*" },
+  { pattern: /\bMETRICS_SCHEMA\s*\./i, label: "METRICS_SCHEMA.*" },
+  { pattern: /\bsbx_[a-z0-9_]+\s*\./i, label: "sbx_*" },
+  { pattern: /(?:^|;)\s*PREPARE\b/i, label: "PREPARE" },
+  { pattern: /\bPREPARE\s+[a-zA-Z_`]/i, label: "PREPARE" },
+  { pattern: /(?:^|;)\s*EXECUTE\b/i, label: "EXECUTE" },
+  { pattern: /\bEXECUTE\s+[a-zA-Z_`]/i, label: "EXECUTE" },
+  { pattern: /\bDEALLOCATE\s+PREPARE\b/i, label: "DEALLOCATE PREPARE" },
+  { pattern: /(?:^|;)\s*SET\b/i, label: "SET" },
+  { pattern: /(?:^|;)\s*SHOW\b/i, label: "SHOW" },
+  { pattern: /(?:^|;)\s*CALL\b/i, label: "CALL" },
+  { pattern: /(?:^|;)\s*DO\b/i, label: "DO" },
+  { pattern: /(?:^|;)\s*HANDLER\b/i, label: "HANDLER" },
+  { pattern: /(?:^|;)\s*FLUSH\b/i, label: "FLUSH" },
+  { pattern: /(?:^|;)\s*RESET\b/i, label: "RESET" },
+  { pattern: /(?:^|;)\s*PURGE\b/i, label: "PURGE" },
+  { pattern: /\bLOCK\s+TABLES?\b/i, label: "LOCK TABLES" },
+  { pattern: /\bUNLOCK\s+TABLES?\b/i, label: "UNLOCK TABLES" },
+  {
+    pattern: /\b(?:INSTALL|UNINSTALL)\s+(?:PLUGIN|COMPONENT)\b/i,
+    label: "INSTALL/UNINSTALL PLUGIN",
+  },
+  {
+    pattern:
+      /\b(?:CREATE|ALTER|DROP)\s+(?:OR\s+REPLACE\s+)?(?:DEFINER\s*=\s*\S+\s+)?(?:EVENT|PROCEDURE|FUNCTION|TRIGGER|VIEW|SERVER|TABLESPACE|LOGFILE)\b/i,
+    label: "CREATE/ALTER/DROP ROUTINE/OBJECT",
+  },
+  { pattern: /\bDEFINER\s*=/i, label: "DEFINER=" },
 ];
+
+const ALLOWED_RUN_KEYWORDS = new Set([
+  "SELECT",
+  "WITH",
+  "INSERT",
+  "UPDATE",
+  "DELETE",
+  "REPLACE",
+  "CREATE",
+  "ALTER",
+  "DROP",
+  "TRUNCATE",
+  "EXPLAIN",
+  "DESC",
+  "DESCRIBE",
+]);
+
+const ALLOWED_DDL_TARGET_RE =
+  /^(?:CREATE|ALTER|DROP)\s+(?:TEMPORARY\s+TABLE|TABLE|(?:UNIQUE|FULLTEXT|SPATIAL)\s+INDEX|INDEX)\b/i;
 
 /**
  * Strips SQL comments (--, #, /* ... *\/ while preserving MySQL /*! ... *\/ conditional code)
@@ -124,14 +172,23 @@ export function stripSqlCommentsAndStrings(sql: string): string {
       continue;
     }
 
-    // Line comment: -- ...
+    // Line comment: MySQL treats -- as a comment only when followed by whitespace, control char, or EOF
     if (ch === "-" && next === "-") {
-      out.push(" ");
-      i += 2;
-      while (i < len && sql[i] !== "\n") {
-        i += 1;
+      const isLineComment =
+        i + 2 >= len ||
+        sql[i + 2] === " " ||
+        sql[i + 2] === "\t" ||
+        sql[i + 2] === "\r" ||
+        sql[i + 2] === "\n" ||
+        sql.charCodeAt(i + 2) < 0x20;
+      if (isLineComment) {
+        out.push(" ");
+        i += 2;
+        while (i < len && sql[i] !== "\n") {
+          i += 1;
+        }
+        continue;
       }
-      continue;
     }
 
     // MySQL hash line comment: # ...
@@ -200,9 +257,23 @@ function extractLeadingKeyword(statement: string): string {
   return match ? match[1].toUpperCase() : "";
 }
 
+function validateDdlStatementTarget(statement: string, lead: string): void {
+  if (lead !== "CREATE" && lead !== "ALTER" && lead !== "DROP") {
+    return;
+  }
+  const cleaned = statement.replace(/^[\s(]+/, "").trim();
+  if (!ALLOWED_DDL_TARGET_RE.test(cleaned)) {
+    throw new AppError(
+      "SQL_FORBIDDEN_STATEMENT",
+      "Chỉ cho phép thao tác DDL trên đối tượng TABLE hoặc INDEX.",
+      400
+    );
+  }
+}
+
 /**
  * Validates user-submitted SQL before executing on MySQL 8.0 Sandbox.
- * Throws AppError("VALIDATION_ERROR", 400) for empty queries and
+ * Throws AppError("VALIDATION_ERROR", 400) for empty/oversized queries and
  * AppError("SQL_FORBIDDEN_STATEMENT", 400) for blocked keywords or disallowed multi-statements.
  */
 export function validateUserSql(
@@ -213,6 +284,14 @@ export function validateUserSql(
     throw new AppError(
       "VALIDATION_ERROR",
       "Câu lệnh SQL không được để trống.",
+      400
+    );
+  }
+
+  if (sql.length > MAX_SQL_LENGTH) {
+    throw new AppError(
+      "VALIDATION_ERROR",
+      `Câu lệnh SQL vượt quá giới hạn ${MAX_SQL_LENGTH} ký tự.`,
       400
     );
   }
@@ -281,13 +360,7 @@ export function validateUserSql(
       }
     }
   } else if (mode === "ddl") {
-    const allowedDdl = new Set([
-      "CREATE",
-      "ALTER",
-      "DROP",
-      "TRUNCATE",
-      "RENAME",
-    ]);
+    const allowedDdl = new Set(["CREATE", "ALTER", "DROP", "TRUNCATE"]);
     for (const stmt of statements) {
       const lead = extractLeadingKeyword(stmt);
       if (!allowedDdl.has(lead)) {
@@ -297,6 +370,19 @@ export function validateUserSql(
           400
         );
       }
+      validateDdlStatementTarget(stmt, lead);
+    }
+  } else if (mode === "run") {
+    for (const stmt of statements) {
+      const lead = extractLeadingKeyword(stmt);
+      if (!ALLOWED_RUN_KEYWORDS.has(lead)) {
+        throw new AppError(
+          "SQL_FORBIDDEN_STATEMENT",
+          `Chế độ chạy thử không cho phép câu lệnh '${lead || "UNKNOWN"}'.`,
+          400
+        );
+      }
+      validateDdlStatementTarget(stmt, lead);
     }
   }
 

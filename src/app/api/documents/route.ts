@@ -14,6 +14,7 @@ import { parseDocxBuffer } from "@/lib/parsers/docx-parser";
 import { parsePdfBuffer } from "@/lib/parsers/pdf-parser";
 import {
   computeContentHash,
+  getMaxUploadBytes,
   storeUploadedFile,
   validateUploadSize,
   type DocumentSourceType,
@@ -210,6 +211,25 @@ async function downloadGoogleDriveFile(
 
   const isGoogleDoc =
     meta.mimeType === "application/vnd.google-apps.document";
+  const resolvedMime = isGoogleDoc
+    ? "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    : meta.mimeType || "application/pdf";
+  const resolvedName = isGoogleDoc
+    ? `${meta.name || "google-doc"}.docx`
+    : meta.name || `gdrive-${fileId}`;
+
+  const inferred = inferSourceTypeFromFile(resolvedName, resolvedMime);
+  const limitType: DocumentSourceType =
+    inferred === "text" ? "html_dblab" : inferred;
+  const maxBytes = getMaxUploadBytes(limitType);
+
+  if (meta.size !== undefined && meta.size !== null && meta.size !== "") {
+    const declaredSize = Number(meta.size);
+    if (Number.isFinite(declaredSize)) {
+      validateUploadSize(declaredSize, limitType);
+    }
+  }
+
   const downloadUrl = isGoogleDoc
     ? `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}/export?mimeType=${encodeURIComponent(
         "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
@@ -225,16 +245,61 @@ async function downloadGoogleDriveFile(
     );
   }
 
-  const arrayBuf = await fileRes.arrayBuffer();
-  const buffer = Buffer.from(arrayBuf);
-  const resolvedMime = isGoogleDoc
-    ? "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-    : meta.mimeType || "application/pdf";
-  const resolvedName = isGoogleDoc
-    ? `${meta.name || "google-doc"}.docx`
-    : meta.name || `gdrive-${fileId}`;
+  const contentLengthHeader = fileRes.headers.get("content-length");
+  if (contentLengthHeader !== null) {
+    const contentLength = Number(contentLengthHeader);
+    if (Number.isFinite(contentLength) && contentLength > maxBytes) {
+      await fileRes.body?.cancel().catch(() => {});
+      const limitMb = Math.round(maxBytes / (1024 * 1024));
+      throw new AppError(
+        "PAYLOAD_TOO_LARGE",
+        `Dung lượng tệp vượt ngưỡng tối đa ${limitMb} MB cho định dạng ${limitType.toUpperCase()}.`,
+        413
+      );
+    }
+  }
 
-  const inferred = inferSourceTypeFromFile(resolvedName, resolvedMime);
+  let buffer: Buffer;
+  if (!fileRes.body) {
+    const arrayBuf = await fileRes.arrayBuffer();
+    if (arrayBuf.byteLength > maxBytes) {
+      const limitMb = Math.round(maxBytes / (1024 * 1024));
+      throw new AppError(
+        "PAYLOAD_TOO_LARGE",
+        `Dung lượng tệp vượt ngưỡng tối đa ${limitMb} MB cho định dạng ${limitType.toUpperCase()}.`,
+        413
+      );
+    }
+    buffer = Buffer.from(arrayBuf);
+  } else {
+    const reader = fileRes.body.getReader();
+    const chunks: Uint8Array[] = [];
+    let totalBytes = 0;
+
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (!value || value.byteLength === 0) continue;
+
+        totalBytes += value.byteLength;
+        if (totalBytes > maxBytes) {
+          await reader.cancel().catch(() => {});
+          const limitMb = Math.round(maxBytes / (1024 * 1024));
+          throw new AppError(
+            "PAYLOAD_TOO_LARGE",
+            `Dung lượng tệp vượt ngưỡng tối đa ${limitMb} MB cho định dạng ${limitType.toUpperCase()}.`,
+            413
+          );
+        }
+        chunks.push(value);
+      }
+    } finally {
+      reader.releaseLock();
+    }
+
+    buffer = Buffer.concat(chunks, totalBytes);
+  }
 
   return {
     buffer,

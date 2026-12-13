@@ -14,7 +14,11 @@ import { requireSession } from "@/lib/auth/session";
 import { ensureSharedCatalogReady } from "@/lib/catalog/bootstrap";
 import { visibleStudyItemsWhere } from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
-import { studyItems, users, type EssayContent } from "@/lib/db/schema";
+import { fsrsCards, studyItems, users, type EssayContent } from "@/lib/db/schema";
+import {
+  getFeynmanUnlockedCardIds,
+  isCardCurrentlyFeynmanLocked,
+} from "@/lib/fsrs/feynman-guard";
 import {
   buildEssayTutorSystemInstruction,
   essayTutorRequestSchema,
@@ -64,7 +68,7 @@ export async function POST(request: NextRequest) {
     const rawBody: unknown = await request.json();
     const parsed = essayTutorRequestSchema.parse(rawBody);
 
-    const [itemRows, userRows] = await Promise.all([
+    const [itemRows, userRows, cardRows] = await Promise.all([
       appDb
         .select()
         .from(studyItems)
@@ -76,9 +80,26 @@ export async function POST(request: NextRequest) {
         )
         .limit(1),
       appDb
-        .select({ encryptedGeminiKeys: users.encryptedGeminiKeys })
+        .select({
+          encryptedGeminiKeys: users.encryptedGeminiKeys,
+          feynmanGateEnabled: users.feynmanGateEnabled,
+        })
         .from(users)
         .where(eq(users.id, userId))
+        .limit(1),
+      appDb
+        .select({
+          id: fsrsCards.id,
+          lapses: fsrsCards.lapses,
+          consecutiveAgain: fsrsCards.consecutiveAgain,
+        })
+        .from(fsrsCards)
+        .where(
+          and(
+            eq(fsrsCards.studyItemId, parsed.study_item_id),
+            eq(fsrsCards.userId, userId)
+          )
+        )
         .limit(1),
     ]);
 
@@ -86,6 +107,22 @@ export async function POST(request: NextRequest) {
     if (!item || item.itemType !== "essay") {
       throw new AppError("NOT_FOUND", "Không tìm thấy câu hỏi tự luận.", 404);
     }
+
+    const feynmanGateEnabled = Boolean(userRows[0]?.feynmanGateEnabled);
+    const card = cardRows[0];
+    const unlockedCardIds =
+      feynmanGateEnabled && card
+        ? await getFeynmanUnlockedCardIds(userId, [card.id])
+        : new Set<string>();
+    const isFeynmanLocked = card
+      ? isCardCurrentlyFeynmanLocked({
+          feynmanGateEnabled,
+          isVerified: item.isVerified,
+          lapses: card.lapses,
+          consecutiveAgain: card.consecutiveAgain,
+          hasFeynmanUnlock: unlockedCardIds.has(card.id),
+        })
+      : false;
 
     const content = item.contentJson as EssayContent;
     const keyChain = filterUsableGeminiKeys(
@@ -108,7 +145,9 @@ export async function POST(request: NextRequest) {
       pointTier: content.point_tier ?? null,
       questionCode: content.question_code ?? null,
       promptMarkdown: content.prompt_markdown ?? "",
-      modelAnswerMarkdown: content.model_answer_markdown ?? "",
+      modelAnswerMarkdown: isFeynmanLocked
+        ? ""
+        : (content.model_answer_markdown ?? ""),
     });
 
     const modelNames = getGeminiModelNames();

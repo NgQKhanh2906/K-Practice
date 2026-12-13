@@ -17,6 +17,13 @@ export const MAX_IMAGE_HTML_BYTES = 5 * 1024 * 1024; // 5 MB (Image, HTML)
 
 const LOCAL_STORAGE_SCHEME = "local://";
 const STORAGE_KEY_MAX_LENGTH = 500;
+const SUPABASE_KEY_REGEX =
+  /^kpractice-uploads\/[a-zA-Z0-9._-]{1,64}\/[a-zA-Z0-9._-]{1,64}\.[a-z0-9]{1,10}$/;
+
+function isPathInsideRoot(root: string, targetPath: string): boolean {
+  const rel = path.relative(root, targetPath);
+  return rel !== "" && !rel.startsWith("..") && !path.isAbsolute(rel);
+}
 
 /**
  * Returns the maximum allowed byte size for a given document source type.
@@ -195,7 +202,7 @@ export async function storeUploadedFile(
   try {
     const root = resolveLocalStorageRoot();
     const targetPath = path.resolve(root, relativeObjectPath);
-    if (!targetPath.startsWith(root)) {
+    if (!isPathInsideRoot(root, targetPath)) {
       throw new Error("Invalid storage target path");
     }
     await fs.mkdir(path.dirname(targetPath), { recursive: true });
@@ -226,7 +233,7 @@ export async function readStoredFileBytes(
     const relative = storageKey.slice(LOCAL_STORAGE_SCHEME.length);
     const root = resolveLocalStorageRoot();
     const targetPath = path.resolve(root, relative);
-    if (!targetPath.startsWith(root)) {
+    if (!isPathInsideRoot(root, targetPath)) {
       return null;
     }
     try {
@@ -237,11 +244,15 @@ export async function readStoredFileBytes(
   }
 
   if (storageKey.startsWith("supabase://")) {
+    const rest = storageKey.slice("supabase://".length);
+    if (!SUPABASE_KEY_REGEX.test(rest) || rest.includes("..")) {
+      return null;
+    }
+
     const baseUrl = env.SUPABASE_URL?.trim().replace(/\/+$/, "");
     const serviceKey = env.SUPABASE_SERVICE_ROLE_KEY?.trim();
     if (!baseUrl || !serviceKey) return null;
 
-    const rest = storageKey.slice("supabase://".length);
     try {
       const res = await fetch(`${baseUrl}/storage/v1/object/${rest}`, {
         headers: {

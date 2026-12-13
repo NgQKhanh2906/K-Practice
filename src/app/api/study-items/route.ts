@@ -15,11 +15,21 @@ import {
   fsrsCards,
   studyItems,
   subjects,
+  users,
   type EssayContent,
   type McqContent,
   type SqlContent,
   type StudyItemContent,
 } from "@/lib/db/schema";
+import {
+  getFeynmanUnlockedCardIds,
+  isCardCurrentlyFeynmanLocked,
+  redactContentForFeynmanLock,
+} from "@/lib/fsrs/feynman-guard";
+import {
+  sqlContentSchema,
+  validateSqlContentScripts,
+} from "@/lib/sql-judge/content-schema";
 import { readStoredImageDataUrl } from "@/lib/storage";
 
 const itemTypeSchema = z.enum(["mcq", "essay", "sql"]);
@@ -47,6 +57,15 @@ const essayContentSchema = z.object({
       })
     )
     .default([]),
+  point_tier: z
+    .union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)])
+    .nullable()
+    .optional(),
+  question_code: z.string().trim().max(120).nullable().optional(),
+  source_origin: z.enum(["pdf", "word", "merged"]).nullable().optional(),
+  chapter: z.string().trim().max(255).nullable().optional(),
+  key_takeaways: z.array(z.string().trim().min(1)).max(50).optional(),
+  source_page: z.number().int().min(1).nullable().optional(),
 });
 
 const createStudyItemSchema = z.object({
@@ -120,7 +139,7 @@ export async function GET(request: Request) {
 
     const whereClause = and(...conditions);
 
-    const [countRows, rows] = await Promise.all([
+    const [countRows, rows, userRows] = await Promise.all([
       appDb
         .select({ total: sql<number>`COUNT(*)` })
         .from(studyItems)
@@ -151,9 +170,11 @@ export async function GET(request: Request) {
           contentJson: studyItems.contentJson,
           sourceChunkIds: studyItems.sourceChunkIds,
           isVerified: studyItems.isVerified,
+          fsrsCardId: fsrsCards.id,
           fsrsState: fsrsCards.state,
           fsrsDue: fsrsCards.due,
           fsrsLapses: fsrsCards.lapses,
+          fsrsConsecutiveAgain: fsrsCards.consecutiveAgain,
           createdAt: studyItems.createdAt,
           updatedAt: studyItems.updatedAt,
         })
@@ -171,9 +192,23 @@ export async function GET(request: Request) {
         .orderBy(desc(studyItems.createdAt))
         .limit(limit)
         .offset(offset),
+      appDb
+        .select({ feynmanGateEnabled: users.feynmanGateEnabled })
+        .from(users)
+        .where(eq(users.id, session.user.id))
+        .limit(1),
     ]);
 
     const total = Number(countRows[0]?.total ?? 0);
+    const feynmanGateEnabled = Boolean(userRows[0]?.feynmanGateEnabled);
+    const unlockedCardIds = feynmanGateEnabled
+      ? await getFeynmanUnlockedCardIds(
+          session.user.id,
+          rows
+            .map((row) => row.fsrsCardId)
+            .filter((cardId): cardId is string => Boolean(cardId))
+        )
+      : new Set<string>();
 
     // Preload image data URLs only for unverified/image items when needed, deduplicated by Promise
     const imagePreviewCache = new Map<string, Promise<string | null>>();
@@ -197,6 +232,19 @@ export async function GET(request: Request) {
           sourceImagePreviewUrl = await getImagePreview(row.documentStorageKey);
         }
 
+        const feynmanLocked = isCardCurrentlyFeynmanLocked({
+          feynmanGateEnabled,
+          isVerified: row.isVerified,
+          lapses: row.fsrsLapses ?? 0,
+          consecutiveAgain: row.fsrsConsecutiveAgain ?? 0,
+          hasFeynmanUnlock: row.fsrsCardId
+            ? unlockedCardIds.has(row.fsrsCardId)
+            : false,
+        });
+        const contentJson = feynmanLocked
+          ? redactContentForFeynmanLock(row.itemType, row.contentJson)
+          : row.contentJson;
+
         return {
           id: row.id,
           subject_id: row.subjectId,
@@ -214,7 +262,8 @@ export async function GET(request: Request) {
           taxonomy_tag: row.taxonomyTag,
           difficulty_level: row.difficultyLevel,
           confidence_score: Number(row.confidenceScore),
-          content_json: row.contentJson,
+          content_json: contentJson,
+          feynman_locked: feynmanLocked,
           source_chunk_ids: row.sourceChunkIds,
           is_verified: row.isVerified,
           fsrs_state: row.fsrsState ?? null,
@@ -281,7 +330,11 @@ export async function POST(request: Request) {
           400
         );
       }
-      validatedContent = parsed.content_json as unknown as SqlContent;
+      const parsedSql = sqlContentSchema.parse(
+        parsed.content_json
+      ) satisfies SqlContent;
+      validateSqlContentScripts(parsedSql);
+      validatedContent = parsedSql;
     }
 
     const id = crypto.randomUUID();

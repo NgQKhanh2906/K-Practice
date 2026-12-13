@@ -189,23 +189,16 @@ export function SocraticHintDrawer({
         }),
       });
 
-      if (res.status === 404) {
-          setFeynmanFeedback(
-            "Không thể xác nhận giải thích lúc này. Giải thích của bạn đã được ghi nhận tạm thời trên trình duyệt."
-          );
-        setFeynmanUnlocked(true);
-        setShowSolution(true);
-        return;
-      }
-
       const json = (await res.json()) as {
         data?: {
           unlocked: boolean;
           ai_feedback?: string;
+          missing_link?: string | null;
           unlocked_answer?: {
             reference_sql?: string | null;
+            explanation?: string | null;
             model_answer_markdown?: string | null;
-          };
+          } | null;
         };
         error?: { message?: string };
       };
@@ -226,12 +219,16 @@ export function SocraticHintDrawer({
         if (json.data.unlocked_answer?.reference_sql) {
           setUnlockedReferenceSql(json.data.unlocked_answer.reference_sql);
         }
+        if (json.data.unlocked_answer?.explanation) {
+          setUnlockedExplanation(json.data.unlocked_answer.explanation);
+        }
         setShowSolution(true);
       } else {
-        setFeynmanError(
-          json.data.ai_feedback ??
-            "Giải thích chưa làm rõ lỗi sai. Hãy bổ sung thêm chi tiết."
-        );
+        const feedbackMsg = json.data.missing_link
+          ? `${json.data.ai_feedback ?? "Giải thích chưa làm rõ lỗi sai."} (${json.data.missing_link})`
+          : (json.data.ai_feedback ??
+            "Giải thích chưa làm rõ lỗi sai. Hãy bổ sung thêm chi tiết.");
+        setFeynmanError(feedbackMsg);
       }
     } catch {
       setFeynmanError("Lỗi kết nối khi gửi giải thích.");

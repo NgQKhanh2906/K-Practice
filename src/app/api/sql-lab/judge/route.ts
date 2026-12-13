@@ -227,6 +227,12 @@ export async function POST(request: NextRequest) {
       execution_time_ms: judgeResult.execution_time_ms,
       feynman_locked: feynmanLocked,
       diff: judgeResult.diff,
+      ...(judgeResult.verdict === "Accepted"
+        ? {
+            reference_sql: content.reference_sql,
+            explanation: content.explanation,
+          }
+        : {}),
       fsrs_update: {
         rating_applied: ratingApplied,
         next_due: scheduleResult.updatedCard.due.toISOString(),
