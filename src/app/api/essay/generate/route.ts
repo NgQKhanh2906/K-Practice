@@ -29,6 +29,7 @@ import {
   hybridSearchChunks,
   type HybridSearchResult,
 } from "@/lib/rag/hybrid-search";
+import { enforceUserRateLimit } from "@/lib/server/rate-limit";
 
 const generateEssaySchema = z.object({
   subject_id: z.string().trim().min(1, "Vui lòng chọn môn học."),
@@ -193,6 +194,11 @@ export async function POST(request: NextRequest) {
   try {
     const session = await requireSession();
     const userId = session.user.id;
+    enforceUserRateLimit(userId, {
+      namespace: "ai-essay-gen",
+      maxRequests: 15,
+      windowMs: 60_000,
+    });
     const rawBody: unknown = await request.json();
     const parsed = generateEssaySchema.parse(rawBody);
 
@@ -237,6 +243,7 @@ export async function POST(request: NextRequest) {
     );
 
     let rawQuestions: GeneratedEssayQuestion[];
+    let usedAi = false;
 
     if (keyChain.length > 0) {
       try {
@@ -261,11 +268,13 @@ export async function POST(request: NextRequest) {
               schema: essayGenerationResponseSchema,
               system: systemPrompt,
               prompt: `Hãy sinh đúng ${parsed.count} câu hỏi tự luận tiếng Việt cho chủ đề "${parsed.topic_query}" dựa trên các CHUNK giáo trình ở trên.`,
+              abortSignal: AbortSignal.timeout(30_000),
             });
           }
         );
 
         rawQuestions = aiResponse.object.questions;
+        usedAi = true;
       } catch (aiError) {
         console.warn(
           "[essay/generate] Gemini unavailable, using deterministic fallback:",
@@ -307,6 +316,8 @@ export async function POST(request: NextRequest) {
     const primaryDocumentId = chunks[0].document_id;
 
     const createdRecords = await appDb.transaction(async (tx) => {
+      const studyItemRows: Array<typeof studyItems.$inferInsert> = [];
+      const fsrsCardRows: Array<typeof fsrsCards.$inferInsert> = [];
       const inserted: Array<{
         id: string;
         subject_id: string;
@@ -338,7 +349,7 @@ export async function POST(request: NextRequest) {
         const studyItemId = crypto.randomUUID();
         const cardId = crypto.randomUUID();
 
-        await tx.insert(studyItems).values({
+        studyItemRows.push({
           id: studyItemId,
           userId,
           isSystem: false,
@@ -356,7 +367,7 @@ export async function POST(request: NextRequest) {
           updatedAt: now,
         });
 
-        await tx.insert(fsrsCards).values({
+        fsrsCardRows.push({
           id: cardId,
           userId,
           studyItemId,
@@ -410,6 +421,11 @@ export async function POST(request: NextRequest) {
         });
       }
 
+      if (studyItemRows.length > 0) {
+        await tx.insert(studyItems).values(studyItemRows);
+        await tx.insert(fsrsCards).values(fsrsCardRows);
+      }
+
       return inserted;
     });
 
@@ -417,7 +433,7 @@ export async function POST(request: NextRequest) {
       {
         items: createdRecords,
         retrieved_chunks_count: chunks.length,
-        used_ai: keyChain.length > 0,
+        used_ai: usedAi,
       },
       undefined,
       201

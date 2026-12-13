@@ -6,6 +6,7 @@ import {
 import {
   computeKeywordOverlapScore,
   cosineSimilarity,
+  isFulltextFallbackError,
   mergeRrf,
   rankHybridCandidates,
   validateFeynmanExplanation,
@@ -226,5 +227,49 @@ describe("Essay Evidence Grounding & Feynman Gate Validation", () => {
     );
     expect(validResult.valid).toBe(true);
     expect(validResult.sentenceCount).toBe(2);
+  });
+});
+
+describe("RAG FULLTEXT Error Classification (isFulltextFallbackError)", () => {
+  it("returns true for missing/unsupported FULLTEXT errors and nested causes", () => {
+    expect(isFulltextFallbackError({ errno: 1191 })).toBe(true);
+    expect(isFulltextFallbackError({ errno: 1064 })).toBe(true);
+    expect(
+      isFulltextFallbackError({
+        message: "DrizzleQueryError",
+        cause: { errno: 1191, message: "Can't find FULLTEXT index matching the column list" },
+      })
+    ).toBe(true);
+    expect(
+      isFulltextFallbackError(new Error("TiDB does not support FULLTEXT index here"))
+    ).toBe(true);
+    expect(
+      isFulltextFallbackError(new Error("Function not supported in this mode"))
+    ).toBe(true);
+    expect(
+      isFulltextFallbackError(new Error("syntax error near '@test'"))
+    ).toBe(true);
+    expect(
+      isFulltextFallbackError(new Error("Cannot find FULLTEXT index matching column list"))
+    ).toBe(true);
+  });
+
+  it("returns false for real DB connection, timeout, or unrelated errors", () => {
+    expect(
+      isFulltextFallbackError(
+        Object.assign(new Error("connect ECONNREFUSED 127.0.0.1:3306"), {
+          code: "ECONNREFUSED",
+          errno: -4078,
+        })
+      )
+    ).toBe(false);
+    expect(
+      isFulltextFallbackError({
+        message: "Query execution was interrupted",
+        cause: { code: "ETIMEDOUT", errno: 2002 },
+      })
+    ).toBe(false);
+    expect(isFulltextFallbackError(null)).toBe(false);
+    expect(isFulltextFallbackError(undefined)).toBe(false);
   });
 });

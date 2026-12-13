@@ -3,11 +3,13 @@ import { redirect } from "next/navigation";
 import { and, desc, eq, sql } from "drizzle-orm";
 import { FileQuestion, Shuffle } from "lucide-react";
 import {
-  QuizBankBrowser,
   QuizStudioTabs,
   type BuilderSubjectOption,
-  type QuizBankItem,
 } from "@/components/quiz/exam-builder-form";
+import {
+  QuizBankBrowser,
+  type QuizBankItem,
+} from "@/components/quiz/quiz-bank-browser";
 import { EmptyState } from "@/components/shared/empty-state";
 import { getServerSession } from "@/lib/auth/session";
 import {

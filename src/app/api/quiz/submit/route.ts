@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { and, eq, inArray, sql } from "drizzle-orm";
+import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 import type { NextRequest } from "next/server";
 import { z } from "zod";
 import { AppError, handleApiError, ok } from "@/lib/api-response";
@@ -386,7 +386,7 @@ export async function POST(request: NextRequest) {
       {}) as StoredAnswersPayload;
 
     await appDb.transaction(async (tx) => {
-      await tx
+      const updateRes = await tx
         .update(examAttempts)
         .set({
           answersJson: {
@@ -400,8 +400,26 @@ export async function POST(request: NextRequest) {
           completedAt: now,
         })
         .where(
-          and(eq(examAttempts.id, attempt.id), eq(examAttempts.userId, userId))
+          and(
+            eq(examAttempts.id, attempt.id),
+            eq(examAttempts.userId, userId),
+            isNull(examAttempts.completedAt)
+          )
         );
+
+      const header = Array.isArray(updateRes) ? updateRes[0] : updateRes;
+      if (
+        header &&
+        typeof header === "object" &&
+        "affectedRows" in header &&
+        Number(header.affectedRows) === 0
+      ) {
+        throw new AppError(
+          "VALIDATION_ERROR",
+          "Phiên thi này đã được nộp bài trước đó.",
+          400
+        );
+      }
 
       const FSRS_UPSERT_BATCH_SIZE = 200;
       for (let i = 0; i < fsrsOps.length; i += FSRS_UPSERT_BATCH_SIZE) {

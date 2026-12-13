@@ -105,19 +105,13 @@ export async function POST(request: NextRequest) {
       recoveryMode: "none",
     });
 
+    let compressTarget: { subjectId: string; nextBuffer: number } | null = null;
+
     if (parsed.recovery_mode === "increase_budget") {
       const computedTarget =
         effectiveBudget +
         Math.max(1, Math.ceil(baseline.totalDailyPressureP - effectiveBudget));
       effectiveBudget = parsed.new_budget_mins ?? computedTarget;
-
-      await appDb
-        .update(users)
-        .set({
-          dailyBudgetMins: effectiveBudget,
-          updatedAt: now,
-        })
-        .where(eq(users.id, userId));
     } else if (parsed.recovery_mode === "compress_buffer") {
       const target = findLowestPrioritySubject(
         baseline.allocations.map((a) => ({
@@ -132,9 +126,7 @@ export async function POST(request: NextRequest) {
 
       if (target && target.bufferDays > 0) {
         const nextBuffer = target.bufferDays >= 2 ? target.bufferDays - 2 : 0;
-        await updateSubjectForUser(userId, target.subjectId, {
-          buffer_days: nextBuffer,
-        });
+        compressTarget = { subjectId: target.subjectId, nextBuffer };
 
         for (const inp of schedulerInputs) {
           if (inp.subjectId === target.subjectId) {
@@ -160,28 +152,47 @@ export async function POST(request: NextRequest) {
     ).toFixed(3);
     const planId = existingPlan?.id ?? crypto.randomUUID();
 
-    await appDb
-      .insert(studyPlansDaily)
-      .values({
-        id: planId,
-        userId,
-        planDate,
-        dailyBudgetMins: recomputed.dailyBudgetMins,
-        overloadRatio: clampedOverloadRatio,
-        recoveryMode: recomputed.recoveryMode,
-        allocationsJson: recomputed.allocations as AllocationItem[],
-        completedMins: totalCompletedMins,
-      })
-      .onDuplicateKeyUpdate({
-        set: {
+    await appDb.transaction(async (tx) => {
+      if (parsed.recovery_mode === "increase_budget") {
+        await tx
+          .update(users)
+          .set({
+            dailyBudgetMins: effectiveBudget,
+            updatedAt: now,
+          })
+          .where(eq(users.id, userId));
+      } else if (compressTarget) {
+        await updateSubjectForUser(
+          userId,
+          compressTarget.subjectId,
+          { buffer_days: compressTarget.nextBuffer },
+          tx
+        );
+      }
+
+      await tx
+        .insert(studyPlansDaily)
+        .values({
+          id: planId,
+          userId,
+          planDate,
           dailyBudgetMins: recomputed.dailyBudgetMins,
           overloadRatio: clampedOverloadRatio,
           recoveryMode: recomputed.recoveryMode,
           allocationsJson: recomputed.allocations as AllocationItem[],
           completedMins: totalCompletedMins,
-          updatedAt: now,
-        },
-      });
+        })
+        .onDuplicateKeyUpdate({
+          set: {
+            dailyBudgetMins: recomputed.dailyBudgetMins,
+            overloadRatio: clampedOverloadRatio,
+            recoveryMode: recomputed.recoveryMode,
+            allocationsJson: recomputed.allocations as AllocationItem[],
+            completedMins: totalCompletedMins,
+            updatedAt: now,
+          },
+        });
+    });
 
     return ok({
       id: planId,

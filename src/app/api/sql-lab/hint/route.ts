@@ -21,6 +21,7 @@ import {
   type SqlTaxonomyTag,
 } from "@/lib/db/schema";
 import { isFeynmanLockActive, isLeechCard } from "@/lib/fsrs/fsrs-engine";
+import { enforceUserRateLimit } from "@/lib/server/rate-limit";
 
 const hintRequestSchema = z.object({
   study_item_id: z.string().trim().min(1, "Thiếu mã bài tập study_item_id."),
@@ -305,6 +306,11 @@ export async function POST(request: Request) {
   try {
     await ensureSharedCatalogReady();
     const session = await requireSession();
+    enforceUserRateLimit(session.user.id, {
+      namespace: "ai-sql",
+      maxRequests: 20,
+      windowMs: 60_000,
+    });
     const rawBody: unknown = await request.json();
     const parsed = hintRequestSchema.parse(rawBody);
 
@@ -377,6 +383,7 @@ export async function POST(request: Request) {
               currentSql: parsed.current_sql,
             }),
             prompt: `Hãy đưa ra gợi ý Socratic Nấc ${parsed.hint_level} cho bài tập SQL này.`,
+            abortSignal: AbortSignal.timeout(30_000),
           });
           return object;
         });

@@ -25,6 +25,7 @@ import {
   type FsrsCardRecord,
 } from "@/lib/fsrs/fsrs-engine";
 import { calculateDaysLeft } from "@/lib/fsrs/scheduler";
+import { enforceUserRateLimit } from "@/lib/server/rate-limit";
 import { judgeSqlSubmission } from "@/lib/sql-judge/comparator";
 import { validateUserSql } from "@/lib/sql-judge/guard";
 
@@ -43,6 +44,11 @@ export async function POST(request: NextRequest) {
     await ensureSharedCatalogReady();
     const session = await requireSession();
     const userId = session.user.id;
+    enforceUserRateLimit(userId, {
+      namespace: "sql-sandbox",
+      maxRequests: 30,
+      windowMs: 60_000,
+    });
     const rawBody: unknown = await request.json();
     const parsed = judgeSqlSchema.parse(rawBody);
 

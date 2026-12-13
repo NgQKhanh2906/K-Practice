@@ -125,81 +125,99 @@ export interface AiFeedbackJson {
 // 2. Auth Tables (Better Auth + K-Practice)
 // ==========================================
 
-export const users = mysqlTable("users", {
-  id: varchar("id", { length: 36 }).primaryKey(),
-  name: varchar("name", { length: 120 }).notNull(),
-  email: varchar("email", { length: 255 }).notNull().unique(),
-  emailVerified: boolean("email_verified").notNull().default(false),
-  image: varchar("image", { length: 500 }),
-  dailyBudgetMins: int("daily_budget_mins", { unsigned: true })
-    .notNull()
-    .default(240),
-  feynmanGateEnabled: boolean("feynman_gate_enabled")
-    .notNull()
-    .default(false),
-  classCode: varchar("class_code", { length: 24 }),
-  leaderboardOptIn: boolean("leaderboard_opt_in").notNull().default(false),
-  encryptedGeminiKeys: text("encrypted_gemini_keys"),
-  mcpTokenHash: varchar("mcp_token_hash", { length: 128 }),
-  createdAt: datetime("created_at", { fsp: 3 })
-    .notNull()
-    .default(sql`CURRENT_TIMESTAMP(3)`),
-  updatedAt: datetime("updated_at", { fsp: 3 })
-    .notNull()
-    .default(sql`CURRENT_TIMESTAMP(3)`),
-});
+export const users = mysqlTable(
+  "users",
+  {
+    id: varchar("id", { length: 36 }).primaryKey(),
+    name: varchar("name", { length: 120 }).notNull(),
+    email: varchar("email", { length: 255 }).notNull().unique(),
+    emailVerified: boolean("email_verified").notNull().default(false),
+    image: varchar("image", { length: 500 }),
+    dailyBudgetMins: int("daily_budget_mins", { unsigned: true })
+      .notNull()
+      .default(240),
+    feynmanGateEnabled: boolean("feynman_gate_enabled")
+      .notNull()
+      .default(false),
+    classCode: varchar("class_code", { length: 24 }),
+    leaderboardOptIn: boolean("leaderboard_opt_in").notNull().default(false),
+    encryptedGeminiKeys: text("encrypted_gemini_keys"),
+    mcpTokenHash: varchar("mcp_token_hash", { length: 128 }),
+    createdAt: datetime("created_at", { fsp: 3 })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP(3)`),
+    updatedAt: datetime("updated_at", { fsp: 3 })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP(3)`),
+  },
+  (table) => [index("idx_users_mcp_token_hash").on(table.mcpTokenHash)]
+);
 
-export const sessions = mysqlTable("sessions", {
-  id: varchar("id", { length: 36 }).primaryKey(),
-  userId: varchar("user_id", { length: 36 })
-    .notNull()
-    .references(() => users.id, { onDelete: "cascade" }),
-  token: varchar("token", { length: 255 }).notNull().unique(),
-  expiresAt: datetime("expires_at", { fsp: 3 }).notNull(),
-  ipAddress: varchar("ip_address", { length: 64 }),
-  userAgent: varchar("user_agent", { length: 500 }),
-  createdAt: datetime("created_at", { fsp: 3 })
-    .notNull()
-    .default(sql`CURRENT_TIMESTAMP(3)`),
-  updatedAt: datetime("updated_at", { fsp: 3 })
-    .notNull()
-    .default(sql`CURRENT_TIMESTAMP(3)`),
-});
+export const sessions = mysqlTable(
+  "sessions",
+  {
+    id: varchar("id", { length: 36 }).primaryKey(),
+    userId: varchar("user_id", { length: 36 })
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    token: varchar("token", { length: 255 }).notNull().unique(),
+    expiresAt: datetime("expires_at", { fsp: 3 }).notNull(),
+    ipAddress: varchar("ip_address", { length: 64 }),
+    userAgent: varchar("user_agent", { length: 500 }),
+    createdAt: datetime("created_at", { fsp: 3 })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP(3)`),
+    updatedAt: datetime("updated_at", { fsp: 3 })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP(3)`),
+  },
+  (table) => [index("idx_sessions_user_id").on(table.userId)]
+);
 
-export const accounts = mysqlTable("accounts", {
-  id: varchar("id", { length: 36 }).primaryKey(),
-  userId: varchar("user_id", { length: 36 })
-    .notNull()
-    .references(() => users.id, { onDelete: "cascade" }),
-  accountId: varchar("account_id", { length: 255 }).notNull(),
-  providerId: varchar("provider_id", { length: 50 }).notNull(),
-  accessToken: text("access_token"),
-  refreshToken: text("refresh_token"),
-  idToken: text("id_token"),
-  accessTokenExpiresAt: datetime("access_token_expires_at", { fsp: 3 }),
-  refreshTokenExpiresAt: datetime("refresh_token_expires_at", { fsp: 3 }),
-  scope: varchar("scope", { length: 500 }),
-  password: varchar("password", { length: 255 }),
-  createdAt: datetime("created_at", { fsp: 3 })
-    .notNull()
-    .default(sql`CURRENT_TIMESTAMP(3)`),
-  updatedAt: datetime("updated_at", { fsp: 3 })
-    .notNull()
-    .default(sql`CURRENT_TIMESTAMP(3)`),
-});
+export const accounts = mysqlTable(
+  "accounts",
+  {
+    id: varchar("id", { length: 36 }).primaryKey(),
+    userId: varchar("user_id", { length: 36 })
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    accountId: varchar("account_id", { length: 255 }).notNull(),
+    providerId: varchar("provider_id", { length: 50 }).notNull(),
+    accessToken: text("access_token"),
+    refreshToken: text("refresh_token"),
+    idToken: text("id_token"),
+    accessTokenExpiresAt: datetime("access_token_expires_at", { fsp: 3 }),
+    refreshTokenExpiresAt: datetime("refresh_token_expires_at", { fsp: 3 }),
+    scope: varchar("scope", { length: 500 }),
+    password: varchar("password", { length: 255 }),
+    createdAt: datetime("created_at", { fsp: 3 })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP(3)`),
+    updatedAt: datetime("updated_at", { fsp: 3 })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP(3)`),
+  },
+  (table) => [
+    index("idx_accounts_user_provider").on(table.userId, table.providerId),
+  ]
+);
 
-export const verifications = mysqlTable("verifications", {
-  id: varchar("id", { length: 36 }).primaryKey(),
-  identifier: varchar("identifier", { length: 255 }).notNull(),
-  value: text("value").notNull(),
-  expiresAt: datetime("expires_at", { fsp: 3 }).notNull(),
-  createdAt: datetime("created_at", { fsp: 3 })
-    .notNull()
-    .default(sql`CURRENT_TIMESTAMP(3)`),
-  updatedAt: datetime("updated_at", { fsp: 3 })
-    .notNull()
-    .default(sql`CURRENT_TIMESTAMP(3)`),
-});
+export const verifications = mysqlTable(
+  "verifications",
+  {
+    id: varchar("id", { length: 36 }).primaryKey(),
+    identifier: varchar("identifier", { length: 255 }).notNull(),
+    value: text("value").notNull(),
+    expiresAt: datetime("expires_at", { fsp: 3 }).notNull(),
+    createdAt: datetime("created_at", { fsp: 3 })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP(3)`),
+    updatedAt: datetime("updated_at", { fsp: 3 })
+      .notNull()
+      .default(sql`CURRENT_TIMESTAMP(3)`),
+  },
+  (table) => [index("idx_verifications_identifier").on(table.identifier)]
+);
 
 // ==========================================
 // 3. Core Business Tables (8 Tables)
@@ -493,6 +511,7 @@ export const fsrsCards = mysqlTable(
     uniqueIndex("uq_fsrs_user_item").on(table.userId, table.studyItemId),
     index("idx_fsrs_user_due").on(table.userId, table.state, table.due),
     index("idx_fsrs_user_due_at").on(table.userId, table.due),
+    index("idx_fsrs_study_item_id").on(table.studyItemId),
   ]
 );
 

@@ -27,6 +27,7 @@ import {
   type SqlTaxonomyTag,
 } from "@/lib/db/schema";
 import { parseDblabHtml } from "@/lib/parsers/dblab-html-parser";
+import { enforceUserRateLimit } from "@/lib/server/rate-limit";
 import { judgeSqlSubmission } from "@/lib/sql-judge/comparator";
 import {
   sqlContentSchema,
@@ -145,6 +146,11 @@ export async function POST(request: NextRequest) {
     await ensureSharedCatalogReady();
     const session = await requireSession();
     const userId = session.user.id;
+    enforceUserRateLimit(userId, {
+      namespace: "ai-sql",
+      maxRequests: 20,
+      windowMs: 60_000,
+    });
     const payload = await extractRequestPayload(request);
 
     const parsedHtml = parseDblabHtml(payload.html_content, payload.filename);
@@ -256,6 +262,7 @@ export async function POST(request: NextRequest) {
             system: systemPrompt,
             prompt: userPrompt,
             temperature: 0.15,
+            abortSignal: AbortSignal.timeout(30_000),
           });
           return result.object;
         }

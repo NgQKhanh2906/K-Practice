@@ -391,6 +391,12 @@ export async function GET(request: Request) {
     const subjectId = searchParams.get("subject_id")?.trim() || null;
     const statusParam = searchParams.get("status")?.trim() || null;
     const scopeParam = searchParams.get("scope")?.trim() || "all";
+    const page = Math.max(1, Math.trunc(Number(searchParams.get("page") ?? 1) || 1));
+    const limit = Math.min(
+      200,
+      Math.max(1, Math.trunc(Number(searchParams.get("limit") ?? 100) || 100))
+    );
+    const offset = (page - 1) * limit;
 
     const conditions =
       scopeParam === "personal"
@@ -433,7 +439,9 @@ export async function GET(request: Request) {
       .from(documents)
       .leftJoin(subjects, eq(documents.subjectId, subjects.id))
       .where(and(...conditions))
-      .orderBy(desc(documents.createdAt));
+      .orderBy(desc(documents.createdAt))
+      .limit(limit)
+      .offset(offset);
 
     const docIds = rows.map((row) => row.id);
     const itemStatsMap = new Map<
@@ -489,7 +497,11 @@ export async function GET(request: Request) {
           created_at: row.createdAt.toISOString(),
           updated_at: row.updatedAt.toISOString(),
         };
-      })
+      }),
+      {
+        page,
+        limit,
+      }
     );
   } catch (error) {
     return handleApiError(error);

@@ -1,8 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
+  getValidPersonalSearchCacheEntry,
+  MAX_SEARCH_CACHE_USERS,
   normalizeSearchText,
   rankSearchResults,
+  SEARCH_CANDIDATES_TTL_MS,
   searchQuerySchema,
+  setBoundedPersonalSearchCacheEntry,
+  type SearchCacheEntry,
   type WorkspaceSearchCandidate,
 } from "@/lib/search/workspace-search";
 
@@ -136,5 +141,93 @@ describe("search/workspace-search - Vietnamese normalization & ranking", () => {
     expect(() =>
       searchQuerySchema.parse({ q: "test", type: "invalid_kind" })
     ).toThrow();
+  });
+
+  it("handles limit <= 0 and combines personal + system candidates in ranking", () => {
+    expect(rankSearchResults("co so du lieu", SAMPLE_CANDIDATES, 0)).toEqual([]);
+    expect(rankSearchResults("co so du lieu", SAMPLE_CANDIDATES, -5)).toEqual([]);
+
+    const personalCandidates: WorkspaceSearchCandidate[] = [
+      {
+        id: "doc_personal",
+        kind: "document",
+        title: "Cơ sở dữ liệu",
+        subtitle: "PDF · 10/10 trang (completed)",
+        href: "/ingest",
+        badge: "Tài liệu",
+        subject_name: "Cơ sở dữ liệu",
+      },
+    ];
+    const systemCandidates = SAMPLE_CANDIDATES.slice(1);
+    const combined = rankSearchResults(
+      "co so du lieu",
+      [...personalCandidates, ...systemCandidates],
+      10
+    );
+    expect(combined[0].id).toBe("doc_personal");
+    expect(combined.map((r) => r.id)).toContain("doc_csdl");
+  });
+
+  it("bounds personal search cache with expired-entry sweep and LRU touch", () => {
+    const cache = new Map<string, SearchCacheEntry>();
+    const baseTime = 1_000_000;
+
+    // Fill cache to capacity (20 users); user-0..user-4 expire early
+    for (let i = 0; i < MAX_SEARCH_CACHE_USERS; i++) {
+      const ttl = i < 5 ? 1_000 : SEARCH_CANDIDATES_TTL_MS;
+      setBoundedPersonalSearchCacheEntry(
+        cache,
+        `user-${i}:all`,
+        SAMPLE_CANDIDATES.slice(0, 1),
+        baseTime,
+        MAX_SEARCH_CACHE_USERS,
+        ttl
+      );
+    }
+    expect(cache.size).toBe(MAX_SEARCH_CACHE_USERS);
+
+    // At baseTime + 2_000, user-0..user-4 are expired; adding user-20 sweeps them
+    // without evicting still-valid entries like user-5
+    setBoundedPersonalSearchCacheEntry(
+      cache,
+      "user-20:all",
+      SAMPLE_CANDIDATES.slice(0, 1),
+      baseTime + 2_000
+    );
+    expect(cache.has("user-0:all")).toBe(false);
+    expect(cache.has("user-5:all")).toBe(true);
+    expect(cache.has("user-20:all")).toBe(true);
+    expect(cache.size).toBe(16);
+
+    // Fill back to 20 entries
+    for (let i = 21; i <= 24; i++) {
+      setBoundedPersonalSearchCacheEntry(
+        cache,
+        `user-${i}:all`,
+        SAMPLE_CANDIDATES.slice(0, 1),
+        baseTime + 2_000
+      );
+    }
+    expect(cache.size).toBe(MAX_SEARCH_CACHE_USERS);
+
+    // Touch oldest active entry (user-5:all) via hit so user-6:all becomes oldest
+    const hit = getValidPersonalSearchCacheEntry(
+      cache,
+      "user-5:all",
+      baseTime + 3_000
+    );
+    expect(hit).not.toBeNull();
+
+    // Inserting one more valid entry evicts user-6:all, keeping user-5:all
+    setBoundedPersonalSearchCacheEntry(
+      cache,
+      "user-25:all",
+      SAMPLE_CANDIDATES.slice(0, 1),
+      baseTime + 3_000
+    );
+    expect(cache.size).toBe(MAX_SEARCH_CACHE_USERS);
+    expect(cache.has("user-5:all")).toBe(true);
+    expect(cache.has("user-6:all")).toBe(false);
+    expect(cache.has("user-25:all")).toBe(true);
   });
 });

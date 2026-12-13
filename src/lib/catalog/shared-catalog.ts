@@ -26,6 +26,7 @@ export { ensureSharedCatalogReady, SYSTEM_CATALOG_USER_ID };
 
 const inFlightFsrsProvisions = new Map<string, Promise<void>>();
 const FSRS_PROVISION_TTL_MS = 15 * 60 * 1000;
+const MAX_PROVISIONED_USERS = 500;
 const globalForProvisionCache = globalThis as unknown as {
   __kpracticeFsrsProvisionedUsers?: Map<string, number>;
 };
@@ -161,8 +162,12 @@ export async function ensureUserFsrsCards(
 
   if (db === appDb) {
     await ensureSharedCatalogReady();
+    const now = Date.now();
     const cachedAt = provisionedUsers.get(userId);
-    if (cachedAt && Date.now() - cachedAt < FSRS_PROVISION_TTL_MS) {
+    if (cachedAt !== undefined && now - cachedAt < FSRS_PROVISION_TTL_MS) {
+      // LRU touch: xóa rồi ghi lại để đẩy user vừa dùng về cuối Map
+      provisionedUsers.delete(userId);
+      provisionedUsers.set(userId, cachedAt);
       return;
     }
     const existingPromise = inFlightFsrsProvisions.get(userId);
@@ -171,7 +176,21 @@ export async function ensureUserFsrsCards(
     }
     const task = runEnsureUserFsrsCardsSql(userId, db)
       .then(() => {
-        provisionedUsers.set(userId, Date.now());
+        const writeNow = Date.now();
+        for (const [key, ts] of provisionedUsers.entries()) {
+          if (writeNow - ts >= FSRS_PROVISION_TTL_MS) {
+            provisionedUsers.delete(key);
+          }
+        }
+        if (provisionedUsers.has(userId)) {
+          provisionedUsers.delete(userId);
+        }
+        while (provisionedUsers.size >= MAX_PROVISIONED_USERS) {
+          const oldestKey = provisionedUsers.keys().next().value;
+          if (oldestKey === undefined) break;
+          provisionedUsers.delete(oldestKey);
+        }
+        provisionedUsers.set(userId, writeNow);
       })
       .finally(() => {
         inFlightFsrsProvisions.delete(userId);

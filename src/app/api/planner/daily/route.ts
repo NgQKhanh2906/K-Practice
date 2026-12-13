@@ -1,11 +1,12 @@
 import crypto from "node:crypto";
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, ne } from "drizzle-orm";
 import type { NextRequest } from "next/server";
 import { AppError, handleApiError, ok } from "@/lib/api-response";
 import { requireSession } from "@/lib/auth/session";
 import {
   ensureUserFsrsCards,
   getEffectiveSubjectsForUser,
+  SYSTEM_CATALOG_USER_ID,
   visibleStudyItemsWhere,
 } from "@/lib/catalog/shared-catalog";
 import { appDb } from "@/lib/db";
@@ -186,27 +187,41 @@ export async function GET(request: NextRequest) {
 
       const activeSubjectUsers = await appDb
         .selectDistinct({ userId: subjects.userId })
-        .from(subjects);
+        .from(subjects)
+        .where(ne(subjects.userId, SYSTEM_CATALOG_USER_ID));
 
       const userIds = activeSubjectUsers.map((row) => row.userId);
       const fallbackUsers =
         userIds.length > 0
           ? userIds
-          : (await appDb.select({ id: users.id }).from(users)).map(
-              (u) => u.id
-            );
+          : (
+              await appDb
+                .select({ id: users.id })
+                .from(users)
+                .where(ne(users.id, SYSTEM_CATALOG_USER_ID))
+            ).map((u) => u.id);
 
       const existingUsers =
         fallbackUsers.length > 0
           ? await appDb
               .select({ id: users.id })
               .from(users)
-              .where(inArray(users.id, fallbackUsers))
+              .where(
+                and(
+                  inArray(users.id, fallbackUsers),
+                  ne(users.id, SYSTEM_CATALOG_USER_ID)
+                )
+              )
           : [];
 
       const plans = [];
-      for (const u of existingUsers) {
-        plans.push(await computeAndPersistUserPlan(u.id, now));
+      const BATCH_CONCURRENCY = 5;
+      for (let i = 0; i < existingUsers.length; i += BATCH_CONCURRENCY) {
+        const batch = existingUsers.slice(i, i + BATCH_CONCURRENCY);
+        const batchPlans = await Promise.all(
+          batch.map((u) => computeAndPersistUserPlan(u.id, now))
+        );
+        plans.push(...batchPlans);
       }
 
       return ok({

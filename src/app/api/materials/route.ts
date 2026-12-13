@@ -35,7 +35,8 @@ export async function GET() {
           })
           .from(documents)
           .where(visibleDocumentsWhere(userId))
-          .orderBy(desc(documents.isSystem), asc(documents.title)),
+          .orderBy(desc(documents.isSystem), asc(documents.title))
+          .limit(500),
         appDb
           .select({
             documentId: documentChunks.documentId,

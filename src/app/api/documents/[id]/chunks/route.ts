@@ -99,7 +99,8 @@ export async function GET(request: Request, context: RouteContext) {
       })
       .from(documentChunks)
       .where(whereClause)
-      .orderBy(asc(documentChunks.chunkIndex));
+      .orderBy(asc(documentChunks.chunkIndex))
+      .limit(200);
 
     return ok(
       rows.map((row) => ({
