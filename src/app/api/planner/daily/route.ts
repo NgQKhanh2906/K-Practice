@@ -1,7 +1,6 @@
 import crypto from "node:crypto";
 import { and, eq, inArray } from "drizzle-orm";
 import type { NextRequest } from "next/server";
-import { z } from "zod";
 import { AppError, handleApiError, ok } from "@/lib/api-response";
 import { requireSession } from "@/lib/auth/session";
 import {
@@ -17,7 +16,6 @@ import {
   subjects,
   users,
   type AllocationItem,
-  type PomodoroBlock,
 } from "@/lib/db/schema";
 import { env } from "@/lib/env";
 import {
@@ -26,12 +24,6 @@ import {
   getVietnamDateString,
   type RecoveryMode,
 } from "@/lib/fsrs/scheduler";
-
-const patchDailySchema = z.object({
-  subject_id: z.string().min(1),
-  block_index: z.number().int().min(0),
-  done: z.boolean(),
-});
 
 function timingSafeSecretMatch(provided: string, expected: string): boolean {
   if (!expected) {
@@ -95,14 +87,6 @@ async function computeAndPersistUserPlan(userId: string, now: Date) {
   }
 
   const existingPlan = existingPlanRows[0];
-  const previousBlocksBySubject = new Map<string, PomodoroBlock[]>();
-  if (existingPlan && Array.isArray(existingPlan.allocationsJson)) {
-    for (const alloc of existingPlan.allocationsJson) {
-      if (alloc?.subject_id && Array.isArray(alloc.pomodoro_blocks)) {
-        previousBlocksBySubject.set(alloc.subject_id, alloc.pomodoro_blocks);
-      }
-    }
-  }
 
   const activeRecoveryMode: RecoveryMode =
     existingPlan?.recoveryMode ?? "none";
@@ -121,7 +105,6 @@ async function computeAndPersistUserPlan(userId: string, now: Date) {
   const schedule = computeDailySchedule(schedulerInputs, dailyBudgetMins, {
     planDate,
     recoveryMode: activeRecoveryMode,
-    previousBlocksBySubject,
   });
 
   const totalCompletedMins = schedule.allocations.reduce(
@@ -236,94 +219,6 @@ export async function GET(request: NextRequest) {
     const session = await requireSession();
     const plan = await computeAndPersistUserPlan(session.user.id, now);
     return ok(plan);
-  } catch (error) {
-    return handleApiError(error);
-  }
-}
-
-export async function PATCH(request: NextRequest) {
-  try {
-    const session = await requireSession();
-    const body = await request.json();
-    const parsed = patchDailySchema.parse(body);
-
-    const now = new Date();
-    const planDate = getVietnamDateString(now);
-
-    const existingRows = await appDb
-      .select()
-      .from(studyPlansDaily)
-      .where(
-        and(
-          eq(studyPlansDaily.userId, session.user.id),
-          eq(studyPlansDaily.planDate, planDate)
-        )
-      )
-      .limit(1);
-
-    const plan = existingRows[0];
-    if (!plan) {
-      throw new AppError(
-        "NOT_FOUND",
-        "Không tìm thấy kế hoạch học ngày hôm nay.",
-        404
-      );
-    }
-
-    let foundBlock = false;
-    const updatedAllocations = (plan.allocationsJson ?? []).map((alloc) => {
-      if (alloc.subject_id !== parsed.subject_id) {
-        return alloc;
-      }
-
-      const blocks = Array.isArray(alloc.pomodoro_blocks)
-        ? alloc.pomodoro_blocks.map((block, index) => {
-            if (index === parsed.block_index) {
-              foundBlock = true;
-              return { ...block, done: parsed.done };
-            }
-            return block;
-          })
-        : [];
-
-      const subjectCompletedMins = blocks
-        .filter((b) => b.done)
-        .reduce((sum, b) => sum + b.minutes, 0);
-
-      return {
-        ...alloc,
-        completed_mins: subjectCompletedMins,
-        pomodoro_blocks: blocks,
-      };
-    });
-
-    if (!foundBlock) {
-      throw new AppError(
-        "NOT_FOUND",
-        "Không tìm thấy phiên Pomodoro cần cập nhật.",
-        404
-      );
-    }
-
-    const totalCompletedMins = updatedAllocations.reduce(
-      (sum, alloc) => sum + (alloc.completed_mins ?? 0),
-      0
-    );
-
-    await appDb
-      .update(studyPlansDaily)
-      .set({
-        allocationsJson: updatedAllocations,
-        completedMins: totalCompletedMins,
-        updatedAt: now,
-      })
-      .where(eq(studyPlansDaily.id, plan.id));
-
-    return ok({
-      plan_date: planDate,
-      completed_mins: totalCompletedMins,
-      allocations: updatedAllocations,
-    });
   } catch (error) {
     return handleApiError(error);
   }

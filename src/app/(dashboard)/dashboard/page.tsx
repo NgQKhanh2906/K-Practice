@@ -31,7 +31,6 @@ import {
   studyPlansDaily,
   users,
   type AllocationItem,
-  type PomodoroBlock,
 } from "@/lib/db/schema";
 import {
   buildSchedulerInputsFromRecords,
@@ -47,7 +46,6 @@ export const dynamic = "force-dynamic";
 interface LoadedDashboardData {
   hasSubjects: boolean;
   schedule: DailyScheduleResult | null;
-  totalCompletedMins: number;
   analytics: DashboardAnalyticsProp;
   sqlTaxonomies: DashboardTaxonomyStatProp[];
 }
@@ -57,7 +55,6 @@ function DashboardSkeleton() {
     <div className="grid grid-cols-1 gap-4 md:gap-5 xl:grid-cols-12">
       <div className="flex flex-col gap-4 md:gap-5 xl:col-span-8">
         <Skeleton className="h-60 w-full rounded-[24px]" />
-        <Skeleton className="h-80 w-full rounded-[24px]" />
         <Skeleton className="h-64 w-full rounded-[24px]" />
       </div>
       <div className="flex flex-col gap-4 md:gap-5 xl:col-span-4">
@@ -217,7 +214,6 @@ async function loadDashboardData(userId: string): Promise<LoadedDashboardData> {
     return {
       hasSubjects: false,
       schedule: null,
-      totalCompletedMins: 0,
       analytics,
       sqlTaxonomies,
     };
@@ -227,14 +223,6 @@ async function loadDashboardData(userId: string): Promise<LoadedDashboardData> {
 
   const user = userRows[0];
   const existingPlan = existingPlanRows[0];
-  const previousBlocksBySubject = new Map<string, PomodoroBlock[]>();
-  if (existingPlan && Array.isArray(existingPlan.allocationsJson)) {
-    for (const alloc of existingPlan.allocationsJson) {
-      if (alloc?.subject_id && Array.isArray(alloc.pomodoro_blocks)) {
-        previousBlocksBySubject.set(alloc.subject_id, alloc.pomodoro_blocks);
-      }
-    }
-  }
 
   const activeRecoveryMode: RecoveryMode =
     existingPlan?.recoveryMode ?? "none";
@@ -253,13 +241,9 @@ async function loadDashboardData(userId: string): Promise<LoadedDashboardData> {
   const schedule = computeDailySchedule(schedulerInputs, dailyBudgetMins, {
     planDate,
     recoveryMode: activeRecoveryMode,
-    previousBlocksBySubject,
   });
 
-  const totalCompletedMins = schedule.allocations.reduce(
-    (sum, item) => sum + item.completed_mins,
-    0
-  );
+  const totalCompletedMins = 0;
   const clampedOverloadRatio = Math.min(99.999, schedule.overloadRatio).toFixed(
     3
   );
@@ -310,7 +294,6 @@ async function loadDashboardData(userId: string): Promise<LoadedDashboardData> {
   return {
     hasSubjects: true,
     schedule,
-    totalCompletedMins,
     analytics,
     sqlTaxonomies,
   };
@@ -365,7 +348,7 @@ async function DashboardContent({
     return (
       <EmptyState
         title="Chưa có môn học nào"
-        description="Hãy thêm môn học đầu tiên kèm ngày thi để hệ thống tính toán đếm ngược, phân bổ phiên học 25 phút và nhắc ôn đúng lúc."
+        description="Hãy thêm môn học đầu tiên kèm ngày thi để hệ thống tính toán đếm ngược, phân bổ quỹ thời gian học mỗi ngày và nhắc ôn đúng lúc."
         icon={<BookOpen className="h-6 w-6" />}
         illustrationSrc="/images/nature/empty-subjects-meadow.png"
         illustrationAlt="Linh vật thiên nhiên đồng hành trên đồi cỏ xanh"
@@ -402,7 +385,6 @@ async function DashboardContent({
       due_cards_count: alloc.due_cards_count,
       pending_units: alloc.pending_units,
       is_core_80_20: alloc.is_core_80_20,
-      pomodoro_blocks: alloc.pomodoro_blocks,
     })),
   };
 
@@ -410,7 +392,6 @@ async function DashboardContent({
     <BentoDashboardClient
       userName={userName}
       schedule={scheduleProp}
-      totalCompletedMins={data.totalCompletedMins}
       analytics={data.analytics}
       sqlTaxonomies={data.sqlTaxonomies}
     />

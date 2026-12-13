@@ -70,7 +70,7 @@ K-Practice/
     │   │
     │   ├── (dashboard)/
     │   │   ├── layout.tsx                     # AppShell chứa SidebarNav (9 mục) + Header thanh công cụ
-    │   │   ├── dashboard/page.tsx             # Đếm ngược ngày thi, Backlog Recovery Banner, khối Pomodoro 25 phút
+    │   │   ├── dashboard/page.tsx             # Đếm ngược ngày thi, Backlog Recovery Banner, nhịp ôn tập 7 ngày
     │   │   ├── subjects/page.tsx              # Quản lý môn học (exam_date, buffer_days, severity_weight, màu)
     │   │   ├── ingest/page.tsx                # Nạp Ảnh, PDF, DOCX, HTML DBLab, Google Drive Picker & Hàng đợi xử lý
     │   │   ├── verify/page.tsx                # Màn hình Hậu kiểm Split-View cho các câu confidence_score < 0.85
@@ -113,7 +113,7 @@ K-Practice/
     │       │   ├── due/route.ts               # GET danh sách thẻ đến hạn ôn theo môn
     │       │   └── review/route.ts            # POST ghi nhận đánh giá (Again/Hard/Good/Easy) và thêm review_logs
     │       ├── planner/
-    │       │   ├── daily/route.ts             # GET kế hoạch học hôm nay (Pomodoro 25p, Overload Ratio)
+    │       │   ├── daily/route.ts             # GET kế hoạch học hôm nay (phân bổ phút, Overload Ratio)
     │       │   └── recover/route.ts           # POST áp dụng 1 trong 3 phương án Backlog Recovery
     │       ├── settings/
     │       │   └── keys/route.ts              # GET trạng thái masked keys, PUT lưu mã hóa BYOK Gemini Keys
@@ -133,8 +133,7 @@ K-Practice/
     │   │   └── empty-state.tsx                # Khung trạng thái rỗng chuẩn mực kèm SVG và nút hành động
     │   ├── planner/
     │   │   ├── countdown-card.tsx             # Thẻ đếm ngược ngày thi và thanh độ thành thạo
-    │   │   ├── backlog-recovery-banner.tsx    # Banner quá tải kèm 3 nút phương án cứu lịch
-    │   │   └── pomodoro-action-list.tsx       # Danh sách khối Pomodoro 25 phút kèm âm báo Web Audio tùy chọn
+    │   │   └── backlog-recovery-banner.tsx    # Banner quá tải kèm 3 nút phương án cứu lịch
     │   ├── ingest/
     │   │   ├── ingestion-dropzone.tsx         # Vùng kéo thả Ảnh/PDF/DOCX/HTML + tích hợp Google Picker
     │   │   ├── batch-progress-tracker.tsx     # Thanh tiến trình từng lô trang và bộ đếm cooldown
@@ -184,7 +183,7 @@ K-Practice/
         │   ├── comparator.ts                  # Engine đối chiếu Result Set (DQL), Snapshot bảng (DML) và INFORMATION_SCHEMA (DDL)
         │   └── taxonomy.ts                    # Hằng số và mô tả 10 nhóm Taxonomy SQL chuẩn db-pshit
         ├── fsrs/
-        │   ├── scheduler.ts                   # Thuật toán chia lịch động đa môn (Largest Remainder + Backlog Recovery + Pomodoro)
+        │   ├── scheduler.ts                   # Thuật toán chia lịch động đa môn (Largest Remainder + Backlog Recovery)
         │   └── fsrs-engine.ts                 # Lớp bọc ts-fsrs (ngưỡng 0.90 -> 0.95 trong 14 ngày cuối, tránh giờ ngủ 22:00–08:00)
         └── mcp/
             └── server.ts                      # Khai báo 4 tools MCP cho mcp-handler (Streamable HTTP)

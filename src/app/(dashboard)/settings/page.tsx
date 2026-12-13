@@ -494,7 +494,8 @@ export default function SettingsPage() {
                 </CardTitle>
                 <CardDescription>
                   Tổng số phút mỗi ngày dành cho ôn thi (từ 30 đến 960 phút). Hệ
-                  thống sẽ chia đều vào các phiên Pomodoro 25 phút.
+                  thống sẽ tự động phân bổ thời lượng này cho từng môn theo độ
+                  ưu tiên và ngày thi.
                 </CardDescription>
               </CardHeader>
               <CardContent>

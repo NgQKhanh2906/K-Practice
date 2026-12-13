@@ -16,7 +16,7 @@ export interface CountdownCardSubject {
   effective_days: number;
   target_retention: number;
   allocated_mins: number;
-  completed_mins: number;
+  completed_mins?: number;
   mastery_score: number;
   due_cards_count?: number;
   pending_units?: number;
@@ -44,7 +44,6 @@ export function CountdownCard({
   const retentionPct = Math.round(subject.target_retention * 100);
   const isUrgent = subject.days_left <= 14;
   const allocatedSafe = Math.max(0, subject.allocated_mins);
-  const completedSafe = Math.max(0, subject.completed_mins);
   const accentColor = subject.color || "#2563EB";
   const quizHref = `/quiz?subject_id=${encodeURIComponent(subject.subject_id)}`;
 
@@ -183,7 +182,7 @@ export function CountdownCard({
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-[16px] bg-[var(--bg-surface-muted)]/70 px-3 py-2 text-xs">
             <span className="inline-flex items-center gap-1.5 font-mono text-[var(--text-secondary)] tabular-nums">
               <Flame className="h-3.5 w-3.5 text-[var(--brand-accent)]" />
-              {completedSafe}/{allocatedSafe} phút hôm nay
+              Mục tiêu {allocatedSafe} phút hôm nay
             </span>
             <Link
               href={quizHref}

@@ -104,13 +104,6 @@ export interface SqlContent {
 
 export type StudyItemContent = McqContent | EssayContent | SqlContent;
 
-export interface PomodoroBlock {
-  label: string;
-  minutes: number;
-  focus_task: string;
-  done: boolean;
-}
-
 export interface AllocationItem {
   subject_id: string;
   subject_name: string;
@@ -119,7 +112,6 @@ export interface AllocationItem {
   target_retention: number;
   allocated_mins: number;
   completed_mins: number;
-  pomodoro_blocks: PomodoroBlock[];
 }
 
 export interface EssayChecklistFeedbackItem {
@@ -762,6 +754,7 @@ export const mockContestEntries = mysqlTable(
     ),
   ]
 );
+
 // ==========================================
 // 5. Canonical Study Guides (study-guide.v1.json)
 // ==========================================

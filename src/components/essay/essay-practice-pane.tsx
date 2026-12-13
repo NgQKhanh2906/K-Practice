@@ -16,9 +16,13 @@ import {
   FilePlus2,
   FileText,
   Lightbulb,
+  List,
   PenLine,
+  Pin,
+  PinOff,
   Search,
   Send,
+  X,
 } from "lucide-react";
 import {
   ChecklistGraderView,
@@ -186,6 +190,9 @@ export function EssayPracticePane({
   const [selectedEssayId, setSelectedEssayId] = React.useState<string>(
     initialEssays[0]?.id ?? ""
   );
+  const [questionPickerOpen, setQuestionPickerOpen] = React.useState(false);
+  const [pickerPinned, setPickerPinned] = React.useState(false);
+  const activeItemRef = React.useRef<HTMLButtonElement | null>(null);
 
   // Study vs Write mode
   const [practiceMode, setPracticeMode] = React.useState<PracticeMode>("study");
@@ -240,6 +247,23 @@ export function EssayPracticePane({
     }, 0);
     return () => window.clearTimeout(timer);
   }, []);
+
+  React.useEffect(() => {
+    if (!questionPickerOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setQuestionPickerOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    const frameId = window.requestAnimationFrame(() => {
+      activeItemRef.current?.scrollIntoView({ block: "nearest" });
+    });
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.cancelAnimationFrame(frameId);
+    };
+  }, [questionPickerOpen]);
 
   const handleToggleAlwaysShow = () => {
     setAlwaysShowAnswer((prev) => {
@@ -837,112 +861,9 @@ export function EssayPracticePane({
           onAction={() => setGenOpen(true)}
         />
       ) : (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Left Column: Essay Bank List */}
-          <aside className="min-w-0 space-y-2.5 lg:col-span-4">
-            <div className="flex items-center justify-between px-1">
-              <span className="text-xs font-semibold uppercase tracking-wide text-[var(--text-secondary)]">
-                Danh sách câu hỏi (
-                <span className="font-mono tabular-nums">
-                  {filteredEssays.length}
-                </span>
-                )
-              </span>
-            </div>
-
-            <div className="max-h-[72vh] space-y-2.5 overflow-y-auto pr-0.5">
-              {filteredEssays.map((item) => {
-                const isSelected = item.id === selectedEssay?.id;
-                const stateMeta = FSRS_STATE_BADGE[item.fsrs_state];
-                const isLeech =
-                  item.fsrs_lapses >= 2 || item.fsrs_consecutive_again >= 2;
-                const tierLabel = getPointTierLabel(item.point_tier);
-                const originLabel = getSourceOriginLabel(item.source_origin);
-
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setSelectedEssayId(item.id)}
-                    className={cn(
-                      "w-full rounded-[20px] border p-4 text-left transition-[background-color,border-color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
-                      isSelected
-                        ? "border-[var(--brand-primary)] bg-[var(--brand-primary)]/10 shadow-[var(--shadow-bento-card)]"
-                        : "border-[var(--border-default)] bg-[var(--bg-surface)] hover:border-[var(--border-focus)]/40 hover:bg-[var(--bg-surface-muted)]/60"
-                    )}
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-1.5">
-                      <span className="flex min-w-0 items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)]">
-                        <span
-                          className="h-2 w-2 shrink-0 rounded-full"
-                          style={{ backgroundColor: item.subject_color }}
-                        />
-                        <span className="truncate">{item.subject_name}</span>
-                      </span>
-
-                      <div className="flex flex-wrap items-center gap-1">
-                        {item.question_code && (
-                          <span className="rounded-md bg-[var(--bg-surface-muted)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[var(--text-primary)]">
-                            {item.question_code}
-                          </span>
-                        )}
-                        {tierLabel && (
-                          <span
-                            className={cn(
-                              "rounded-md border px-1.5 py-0.5 font-mono text-[10px] font-bold",
-                              POINT_TIER_BADGE_CLASS[item.point_tier ?? 1]
-                            )}
-                          >
-                            {tierLabel}
-                          </span>
-                        )}
-                        {isLeech && (
-                          <Badge variant="secondary" className="gap-1 text-[10px]">
-                            <AlertTriangle className="h-2.5 w-2.5" />
-                            Hay sai
-                          </Badge>
-                        )}
-                        <Badge
-                          variant={stateMeta.variant}
-                          className="text-[10px]"
-                        >
-                          {stateMeta.label}
-                        </Badge>
-                      </div>
-                    </div>
-
-                    <p className="mt-2 line-clamp-2 text-sm font-medium text-[var(--text-primary)]">
-                      {item.prompt_markdown}
-                    </p>
-
-                    <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
-                      <Badge
-                        variant="outline"
-                        title={item.topic_tag}
-                        className="max-w-[175px] truncate text-[10px]"
-                      >
-                        {item.topic_tag}
-                      </Badge>
-                      {originLabel && (
-                        <span className="rounded-md bg-[var(--bg-surface-muted)]/70 px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-secondary)]">
-                          {originLabel}
-                        </span>
-                      )}
-                      {!tierLabel && (
-                        <span>
-                          {DIFFICULTY_LABELS[item.difficulty_level] ??
-                            "Trung bình"}
-                        </span>
-                      )}
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </aside>
-
-          {/* Right Column: Dual-Mode Workspace */}
-          <section className="min-w-0 space-y-4 lg:col-span-8">
+        <>
+          {/* Full-width Dual-Mode Workspace */}
+          <section className="min-w-0 space-y-4">
             {selectedEssay && (
               <>
                 {/* Mode Switcher & Prev/Next Bar */}
@@ -976,7 +897,29 @@ export function EssayPracticePane({
                     </button>
                   </div>
 
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant={questionPickerOpen ? "default" : "outline"}
+                      onClick={() => setQuestionPickerOpen((prev) => !prev)}
+                      aria-expanded={questionPickerOpen}
+                      className="h-8 gap-1.5 px-3 text-xs"
+                    >
+                      <List className="h-3.5 w-3.5 shrink-0" />
+                      <span>Danh sách câu hỏi</span>
+                      <span
+                        className={cn(
+                          "rounded-md px-1.5 py-0.5 font-mono text-[11px] tabular-nums",
+                          questionPickerOpen
+                            ? "bg-white/20 text-white"
+                            : "bg-[var(--bg-surface-muted)] text-[var(--text-primary)]"
+                        )}
+                      >
+                        {filteredEssays.length}
+                      </span>
+                    </Button>
+
                     <Button
                       type="button"
                       size="sm"
@@ -1408,7 +1351,212 @@ export function EssayPracticePane({
               </>
             )}
           </section>
-        </div>
+
+          {/* Quick-open floating pill when question picker is collapsed */}
+          {!questionPickerOpen && (
+            <button
+              type="button"
+              onClick={() => setQuestionPickerOpen(true)}
+              aria-label="Mở cửa sổ chọn câu hỏi"
+              className="fixed bottom-20 right-4 z-30 inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] shadow-[var(--shadow-bento-float)] transition-[background-color,transform] duration-150 hover:bg-[var(--bg-surface-muted)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] md:bottom-6 md:right-6"
+            >
+              <List className="h-4 w-4 text-[var(--brand-primary)]" />
+              <span>Chọn câu</span>
+              <span className="rounded-full bg-[var(--bg-surface-muted)] px-2 py-0.5 font-mono text-[11px] font-bold text-[var(--brand-primary)] tabular-nums">
+                {selectedIndex + 1}/{filteredEssays.length}
+              </span>
+            </button>
+          )}
+
+          {/* Collapsible Floating Overlay Question Picker Mini-Window */}
+          {questionPickerOpen && (
+            <>
+              <div
+                aria-hidden="true"
+                onClick={() => setQuestionPickerOpen(false)}
+                className={cn(
+                  "fixed inset-0 z-40 bg-[#0F2938]/20 md:bg-[#0F2938]/10",
+                  pickerPinned && "md:hidden"
+                )}
+              />
+              <aside
+                role="dialog"
+                aria-label="Cửa sổ chọn câu hỏi tự luận"
+                className="fixed right-4 top-20 bottom-20 z-40 flex w-[calc(100vw-2rem)] max-w-[400px] flex-col overflow-hidden rounded-[26px] border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-bento-float)] md:right-6 md:top-20 md:bottom-6"
+              >
+                <div className="shrink-0 space-y-2.5 border-b border-[var(--border-default)] bg-[var(--bg-surface)] p-3.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex min-w-0 items-center gap-2">
+                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--bg-surface-muted)] text-[var(--brand-primary)]">
+                        <List className="h-4 w-4" />
+                      </span>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5">
+                          <h2 className="truncate text-sm font-bold text-[var(--text-primary)]">
+                            Danh sách câu hỏi
+                          </h2>
+                          <span className="rounded-full bg-[var(--bg-surface-muted)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--text-primary)] tabular-nums">
+                            {filteredEssays.length}
+                          </span>
+                        </div>
+                        <p className="truncate text-[11px] text-[var(--text-muted)]">
+                          {pickerPinned
+                            ? "Đang ghim mở bên cạnh bài làm"
+                            : "Chạm một câu để chuyển và tự thu gọn"}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex shrink-0 items-center gap-1">
+                      <Button
+                        type="button"
+                        variant={pickerPinned ? "default" : "outline"}
+                        size="icon"
+                        onClick={() => setPickerPinned((prev) => !prev)}
+                        aria-label={
+                          pickerPinned
+                            ? "Bỏ ghim cửa sổ chọn câu hỏi"
+                            : "Ghim cửa sổ chọn câu hỏi"
+                        }
+                        title={
+                          pickerPinned
+                            ? "Bỏ ghim (tự thu gọn khi chọn câu)"
+                            : "Ghim mở cửa sổ"
+                        }
+                        className="hidden h-8 w-8 rounded-full md:inline-flex"
+                      >
+                        {pickerPinned ? (
+                          <PinOff className="h-3.5 w-3.5" />
+                        ) : (
+                          <Pin className="h-3.5 w-3.5" />
+                        )}
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="icon"
+                        onClick={() => setQuestionPickerOpen(false)}
+                        aria-label="Thu gọn danh sách câu hỏi"
+                        title="Thu gọn"
+                        className="h-8 w-8 rounded-full"
+                      >
+                        <X className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
+
+                  <div className="relative">
+                    <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]" />
+                    <Input
+                      type="search"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Lọc nhanh mã câu, chủ đề..."
+                      aria-label="Lọc nhanh danh sách câu hỏi"
+                      className="h-9 pl-9 text-xs"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex-1 space-y-2.5 overflow-y-auto p-3.5">
+                  {filteredEssays.map((item) => {
+                    const isSelected = item.id === selectedEssay?.id;
+                    const stateMeta = FSRS_STATE_BADGE[item.fsrs_state];
+                    const isLeech =
+                      item.fsrs_lapses >= 2 || item.fsrs_consecutive_again >= 2;
+                    const tierLabel = getPointTierLabel(item.point_tier);
+                    const originLabel = getSourceOriginLabel(item.source_origin);
+
+                    return (
+                      <button
+                        key={item.id}
+                        ref={isSelected ? activeItemRef : undefined}
+                        type="button"
+                        onClick={() => {
+                          setSelectedEssayId(item.id);
+                          if (!pickerPinned || window.innerWidth < 768) {
+                            setQuestionPickerOpen(false);
+                          }
+                        }}
+                        className={cn(
+                          "w-full rounded-[20px] border p-3.5 text-left transition-[background-color,border-color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]",
+                          isSelected
+                            ? "border-[var(--brand-primary)] bg-[var(--brand-primary)]/10 shadow-[var(--shadow-bento-card)]"
+                            : "border-[var(--border-default)] bg-[var(--bg-surface)] hover:border-[var(--border-focus)]/40 hover:bg-[var(--bg-surface-muted)]/60"
+                        )}
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-1.5">
+                          <span className="flex min-w-0 items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)]">
+                            <span
+                              className="h-2 w-2 shrink-0 rounded-full"
+                              style={{ backgroundColor: item.subject_color }}
+                            />
+                            <span className="truncate">{item.subject_name}</span>
+                          </span>
+
+                          <div className="flex flex-wrap items-center gap-1">
+                            {item.question_code && (
+                              <span className="rounded-md bg-[var(--bg-surface-muted)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[var(--text-primary)]">
+                                {item.question_code}
+                              </span>
+                            )}
+                            {tierLabel && (
+                              <span
+                                className={cn(
+                                  "rounded-md border px-1.5 py-0.5 font-mono text-[10px] font-bold",
+                                  POINT_TIER_BADGE_CLASS[item.point_tier ?? 1]
+                                )}
+                              >
+                                {tierLabel}
+                              </span>
+                            )}
+                            {isLeech && (
+                              <Badge variant="secondary" className="gap-1 text-[10px]">
+                                <AlertTriangle className="h-2.5 w-2.5" />
+                                Hay sai
+                              </Badge>
+                            )}
+                            <Badge
+                              variant={stateMeta.variant}
+                              className="text-[10px]"
+                            >
+                              {stateMeta.label}
+                            </Badge>
+                          </div>
+                        </div>
+
+                        <p className="mt-2 line-clamp-2 text-sm font-medium text-[var(--text-primary)]">
+                          {item.prompt_markdown}
+                        </p>
+
+                        <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
+                          <Badge
+                            variant="outline"
+                            title={item.topic_tag}
+                            className="max-w-[175px] truncate text-[10px]"
+                          >
+                            {item.topic_tag}
+                          </Badge>
+                          {originLabel && (
+                            <span className="rounded-md bg-[var(--bg-surface-muted)]/70 px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-secondary)]">
+                              {originLabel}
+                            </span>
+                          )}
+                          {!tierLabel && (
+                            <span>
+                              {DIFFICULTY_LABELS[item.difficulty_level] ??
+                                "Trung bình"}
+                            </span>
+                          )}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </aside>
+            </>
+          )}
+        </>
       )}
 
       {/* Generate Essay Questions Dialog */}

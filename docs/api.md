@@ -496,10 +496,7 @@
         "subject_id": "subj_csdl",
         "subject_name": "Cơ sở dữ liệu (PTIT)",
         "allocated_mins": 120,
-        "target_retention": 0.95,
-        "pomodoro_blocks": [
-          { "label": "Phiên Pomodoro 1", "minutes": 25, "focus_task": "Ôn 8 thẻ FSRS đến hạn", "done": false }
-        ]
+        "target_retention": 0.95
       }
     ]
   }
@@ -550,4 +547,4 @@
 | `search_study_chunks` | `{ "subject_id": "string", "query": "string", "limit": "number (1..10)" }` | Danh sách các đoạn giáo trình khớp Hybrid Search kèm `chunk_id`, `document_title`, `page_number`, `content`. |
 | `get_weak_topics` | `{ "subject_id": "string (optional)" }` | Top chủ đề trắc nghiệm/tự luận và các nhóm SQL Taxonomy (`01..10`) có tỷ lệ `lapses` cao nhất kèm danh sách ID thẻ yếu. |
 | `list_sql_problems` | `{ "taxonomy_tag": "string (optional)", "only_unsolved": "boolean" }` | Danh sách bài tập SQL (mã bài, tiêu đề, `taxonomy_tag`, `grading_mode`, `lapses`). |
-| `get_daily_study_plan` | `{ "plan_date": "YYYY-MM-DD (optional)" }` | Toàn bộ kế hoạch hôm nay gồm `overload_ratio`, phân bổ phút theo môn và danh sách khối Pomodoro 25 phút. |
+| `get_daily_study_plan` | `{ "plan_date": "YYYY-MM-DD (optional)" }` | Toàn bộ kế hoạch hôm nay gồm `overload_ratio`, phân bổ phút theo môn và danh sách thẻ đến hạn. |

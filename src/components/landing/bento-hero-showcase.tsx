@@ -40,7 +40,7 @@ const STUDIO_PANELS: StudioPanelConfig[] = [
     description:
       "Thêm môn học và ngày thi để hệ thống chia thời lượng phiên học hằng ngày và tự động lên lịch nhắc ôn đúng lúc.",
     techInfo:
-      "Sử dụng mô hình trí nhớ ngắt quãng FSRS và thuật toán Largest Remainder để chia phiên Pomodoro 25 phút.",
+      "Sử dụng mô hình trí nhớ ngắt quãng FSRS và thuật toán Largest Remainder để phân bổ thời lượng học mỗi ngày.",
     actionLabel: "Thêm môn học đầu tiên",
     actionHref: "/subjects",
     illustrationSrc: "/images/nature/empty-subjects-meadow.png",

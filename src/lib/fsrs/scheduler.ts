@@ -1,4 +1,4 @@
-import type { AllocationItem, PomodoroBlock } from "@/lib/db/schema";
+import type { AllocationItem } from "@/lib/db/schema";
 
 export type RecoveryMode =
   | "none"
@@ -64,7 +64,6 @@ export interface DailyScheduleResult {
 export interface ComputeDailyScheduleOptions {
   planDate?: string;
   recoveryMode?: RecoveryMode;
-  previousBlocksBySubject?: Map<string, PomodoroBlock[]>;
 }
 
 const VN_OFFSET_MS = 7 * 60 * 60 * 1000;
@@ -103,84 +102,6 @@ export function calculateDaysLeft(
 export function getSchedulerTargetRetention(daysLeft: number): number {
   const retention = daysLeft <= 14 ? 0.95 : 0.90;
   return Math.min(0.97, retention);
-}
-
-/**
- * Converts allocated minutes into 25-minute Pomodoro blocks plus an optional remainder quick block.
- */
-export function buildPomodoroBlocks(
-  allocatedMins: number,
-  subject: SchedulerSubjectInput,
-  options?: {
-    isCore8020?: boolean;
-    previousBlocks?: PomodoroBlock[];
-  }
-): PomodoroBlock[] {
-  if (allocatedMins <= 0) {
-    return [];
-  }
-
-  const fullBlocks = Math.floor(allocatedMins / 25);
-  const remainder = allocatedMins % 25;
-  const blocks: PomodoroBlock[] = [];
-
-  const taskPool: string[] = [];
-  const dueCount = subject.dueCardsCount ?? 0;
-  const newCount = subject.newCardsCount ?? 0;
-  const sqlCount = subject.sqlCount ?? 0;
-  const essayCount = subject.essayCount ?? 0;
-  const mcqCount = subject.mcqCount ?? 0;
-
-  if (dueCount > 0) {
-    taskPool.push(`Ôn ${dueCount} thẻ FSRS đến hạn`);
-  }
-  if (sqlCount > 0) {
-    const taxLabel = subject.topSqlTaxonomy
-      ? ` nhóm ${subject.topSqlTaxonomy}`
-      : "";
-    taskPool.push(`Giải ${Math.min(2, sqlCount)} bài SQL${taxLabel}`);
-  }
-  if (essayCount > 0) {
-    taskPool.push(`Luyện ${Math.min(2, essayCount)} câu tự luận RAG`);
-  }
-  if (mcqCount > 0) {
-    taskPool.push("Làm đề trộn Interleaved CBT");
-  }
-  if (newCount > 0) {
-    taskPool.push(`Học ${Math.min(10, newCount)} thẻ mới`);
-  }
-  if (taskPool.length === 0) {
-    taskPool.push(`Ôn tập trọng tâm ${subject.subjectName}`);
-  }
-
-  const coreSuffix = options?.isCore8020 ? " (Cốt lõi 80/20)" : "";
-
-  for (let i = 0; i < fullBlocks; i++) {
-    const baseTask = taskPool[i % taskPool.length];
-    const prevDone = options?.previousBlocks?.[i]?.done ?? false;
-    blocks.push({
-      label: `Phiên Pomodoro ${i + 1}`,
-      minutes: 25,
-      focus_task: `${baseTask}${coreSuffix}`,
-      done: prevDone,
-    });
-  }
-
-  if (remainder > 0) {
-    const prevDone = options?.previousBlocks?.[fullBlocks]?.done ?? false;
-    const quickTask =
-      dueCount > 0
-        ? `Rà soát thẻ sai & củng cố nhanh${coreSuffix}`
-        : `Tổng hợp ghi chú trọng tâm${coreSuffix}`;
-    blocks.push({
-      label: "Phiên nhanh",
-      minutes: remainder,
-      focus_task: quickTask,
-      done: prevDone,
-    });
-  }
-
-  return blocks;
 }
 
 /**
@@ -485,16 +406,6 @@ export function computeDailySchedule(
 
   const allocations: ComputedSubjectAllocation[] = adjusted.map((item, idx) => {
     const allocatedMins = allocatedMinutes[idx] ?? 0;
-    const prevBlocks = options.previousBlocksBySubject?.get(
-      item.subj.subjectId
-    );
-    const pomodoroBlocks = buildPomodoroBlocks(allocatedMins, item.subj, {
-      isCore8020: item.isCore8020,
-      previousBlocks: prevBlocks,
-    });
-    const completedMins = pomodoroBlocks
-      .filter((b) => b.done)
-      .reduce((sum, b) => sum + b.minutes, 0);
 
     return {
       subject_id: item.subj.subjectId,
@@ -503,8 +414,7 @@ export function computeDailySchedule(
       effective_days: item.dEff,
       target_retention: getSchedulerTargetRetention(item.daysLeft),
       allocated_mins: allocatedMins,
-      completed_mins: completedMins,
-      pomodoro_blocks: pomodoroBlocks,
+      completed_mins: 0,
       color: item.subj.color ?? "#2563EB",
       code: item.subj.code ?? null,
       exam_date: item.subj.examDate ?? null,

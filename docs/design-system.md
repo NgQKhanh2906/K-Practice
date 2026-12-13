@@ -10,7 +10,7 @@ Hệ thống vận hành **100% Pure Light Mode** (gỡ bỏ hoàn toàn Dark Mo
 3. **Tầng 3 — Zero-Distraction Focus** (`/cbt/session/[id]`, `/verify`, `/sql-lab/[id]`): Chỉ giữ bảng màu dịu mắt độ tương phản cao và bo góc mềm; ẩn hoàn toàn tranh nền và chuyển động trang trí để đảm bảo tập trung tuyệt đối cho công thức KaTeX và mã SQL.
 
 Bốn nguyên tắc kỹ thuật bắt buộc:
-1. **Thông tin phân cấp rõ ràng:** Đếm ngược kỳ thi, khối Pomodoro 25 phút và bảng kết quả SQL luôn nằm ở vùng ưu tiên trên thẻ Susun-Susun.
+1. **Thông tin phân cấp rõ ràng:** Đếm ngược kỳ thi, tiến độ ôn tập ngày và bảng kết quả SQL luôn nằm ở vùng ưu tiên trên thẻ Susun-Susun.
 2. **An toàn cho công thức & mã nguồn:** Mọi công thức `.katex-display` và bảng dữ liệu SQL Result Set đều bọc trong khung cuộn ngang độc lập, không tràn vỡ trên màn hình `390px`.
 3. **Không gây xao nhãng khi thi:** Chế độ Interleaved CBT (`/cbt/session/*`) ẩn toàn bộ `SidebarNav`, thanh tiêu đề phụ và thanh dock di động.
 4. **Phản hồi trạng thái tức thì:** Mọi thao tác chậm đều có chỉ báo tiến trình minh bạch, chuyển động dùng thuộc tính CSS tường minh (không dùng `transition-all`) và tự tắt khi bật `prefers-reduced-motion`.

@@ -81,6 +81,8 @@ export function AppShell({ user, children }: AppShellProps) {
   );
   const [paletteOpen, setPaletteOpen] = React.useState(false);
   const [signingOut, setSigningOut] = React.useState(false);
+  const [headerDocked, setHeaderDocked] = React.useState(false);
+  const headerSentinelRef = React.useRef<HTMLDivElement>(null);
 
   const mobileOpen = mobileOpenedPath === (pathname ?? "");
   const setMobileOpen = (open: boolean) => {
@@ -98,6 +100,21 @@ export function AppShell({ user, children }: AppShellProps) {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isFullscreenCbt]);
+
+  React.useEffect(() => {
+    if (isFullscreenCbt) return;
+    const sentinel = headerSentinelRef.current;
+    if (!sentinel) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry) return;
+        setHeaderDocked(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+      },
+      { threshold: 0 }
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
   }, [isFullscreenCbt]);
 
   if (isFullscreenCbt) {
@@ -332,7 +349,59 @@ export function AppShell({ user, children }: AppShellProps) {
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-2 z-30 mx-3 mt-3 flex h-14 items-center justify-between gap-2 rounded-full border border-[var(--border-default)] bg-[#FFFFFF]/95 px-3 shadow-[var(--shadow-bento-card)] md:top-4 md:mx-0 md:mt-0 md:px-5">
+        <div
+          ref={headerSentinelRef}
+          aria-hidden="true"
+          className="pointer-events-none h-px w-full"
+        />
+        <header
+          className={cn(
+            "sticky top-0 z-30 mt-3 flex h-14 items-center justify-between gap-2 border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 transition-[border-radius,margin,box-shadow] duration-200 ease-out md:mt-0 md:px-5",
+            headerDocked
+              ? "mx-4 rounded-t-none rounded-b-[28px] border-t-0 shadow-[0_14px_32px_-14px_rgba(15,41,56,0.22),0_4px_12px_-4px_rgba(27,107,116,0.10)] md:mx-4 lg:mx-5"
+              : "mx-3 rounded-full shadow-[var(--shadow-bento-card)] md:mx-0"
+          )}
+        >
+          {/* Left inverted concave droplet meniscus */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 21 20"
+            fill="none"
+            className={cn(
+              "pointer-events-none absolute -left-4 top-0 h-4 w-[17px] transition-opacity duration-200 lg:-left-5 lg:h-5 lg:w-[21px]",
+              headerDocked ? "opacity-100" : "opacity-0"
+            )}
+          >
+            <path
+              d="M 0 0 L 21 0 L 21 20 L 19.5 20 A 19.5 19.5 0 0 0 0 0.5 Z"
+              fill="var(--bg-surface)"
+            />
+            <path
+              d="M 19.5 20 A 19.5 19.5 0 0 0 0 0.5"
+              stroke="var(--border-default)"
+              strokeWidth="1"
+            />
+          </svg>
+          {/* Right inverted concave droplet meniscus */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 21 20"
+            fill="none"
+            className={cn(
+              "pointer-events-none absolute -right-4 top-0 h-4 w-[17px] -scale-x-100 transition-opacity duration-200 lg:-right-5 lg:h-5 lg:w-[21px]",
+              headerDocked ? "opacity-100" : "opacity-0"
+            )}
+          >
+            <path
+              d="M 0 0 L 21 0 L 21 20 L 19.5 20 A 19.5 19.5 0 0 0 0 0.5 Z"
+              fill="var(--bg-surface)"
+            />
+            <path
+              d="M 19.5 20 A 19.5 19.5 0 0 0 0 0.5"
+              stroke="var(--border-default)"
+              strokeWidth="1"
+            />
+          </svg>
           <div className="flex min-w-0 items-center gap-2.5">
             <Link
               href="/?view=landing"
@@ -388,7 +457,7 @@ export function AppShell({ user, children }: AppShellProps) {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-7xl flex-1 px-3.5 pt-4 pb-24 md:px-4 md:pt-5 md:pb-8 lg:px-5">
+        <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-4 pb-24 md:px-4 md:pt-5 md:pb-8 lg:px-5">
           <OfflineQueueBanner />
           <div
             className={cn(

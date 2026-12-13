@@ -66,7 +66,7 @@ const EDITORIAL_FEATURES = [
       "Tự động chia thời lượng ôn tập theo ngày thi, cảnh báo khi bài tồn đọng quá tải và nhắc ôn đúng điểm rơi trí nhớ.",
     highlight: "Tự động tính áp lực ôn tập và gợi ý phương án xử lý quá tải",
     techInfo:
-      "Lập lịch ghi nhớ bằng thuật toán FSRS, chia phiên học 25 phút theo Largest Remainder và tự động nâng mục tiêu ghi nhớ khi cận ngày thi.",
+      "Lập lịch ghi nhớ bằng thuật toán FSRS, phân bổ quỹ thời gian học theo Largest Remainder và tự động nâng mục tiêu ghi nhớ khi cận ngày thi.",
     href: "/login",
     icon: CalendarClock,
   },

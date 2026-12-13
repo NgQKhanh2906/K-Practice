@@ -611,7 +611,7 @@ export function createKPracticeMcpHandler(userId: string) {
         {
           title: "Kế hoạch học tập trong ngày",
           description:
-            "Trả về kế hoạch học tập ngày hôm nay (hoặc plan_date chỉ định) gồm Overload Ratio, phân bổ phút theo môn, khối Pomodoro 25 phút và danh sách thẻ đến hạn.",
+            "Trả về kế hoạch học tập ngày hôm nay (hoặc plan_date chỉ định) gồm Overload Ratio, phân bổ phút theo môn và danh sách thẻ đến hạn.",
           inputSchema: getDailyStudyPlanInputSchema,
           annotations: { readOnlyHint: true },
         },

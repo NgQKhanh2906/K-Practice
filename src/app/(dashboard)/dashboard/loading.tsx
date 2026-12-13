@@ -9,7 +9,6 @@ export default function DashboardRouteLoading() {
     >
       <div className="flex flex-col gap-4 md:gap-5 xl:col-span-8">
         <Skeleton className="h-60 w-full rounded-[28px]" />
-        <Skeleton className="h-80 w-full rounded-[24px]" />
         <Skeleton className="h-64 w-full rounded-[24px]" />
       </div>
       <div className="flex flex-col gap-4 md:gap-5 xl:col-span-4">

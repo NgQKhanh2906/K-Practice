@@ -330,7 +330,7 @@ erDiagram
 | `daily_budget_mins` | `INT UNSIGNED` | `NOT NULL` | `240` | Quỹ thời gian học mục tiêu trong ngày |
 | `overload_ratio` | `DECIMAL(5,3)` | `NOT NULL` | `0.000` | Tỷ lệ áp lực $\sum P_j / \text{Budget}$ (`> 1.000` kích hoạt Backlog Recovery) |
 | `recovery_mode` | `ENUM('none','increase_budget','compress_buffer','core_80_20')` | `NOT NULL` | `'none'` | Phương án cứu nguy đã chọn nếu bị quá tải |
-| `allocations_json` | `JSON` | `NOT NULL` | — | Mảng phân bổ phút từng môn + danh sách khối Pomodoro 25 phút |
+| `allocations_json` | `JSON` | `NOT NULL` | — | Mảng phân bổ phút và mục tiêu ghi nhớ từng môn |
 | `completed_mins` | `INT UNSIGNED` | `NOT NULL` | `0` | Tổng số phút thực tế đã hoàn thành trong ngày |
 | `created_at` | `DATETIME(3)` | `NOT NULL` | `CURRENT_TIMESTAMP(3)` | Thời điểm lập kế hoạch |
 | `updated_at` | `DATETIME(3)` | `NOT NULL` | `CURRENT_TIMESTAMP(3)` | Thời điểm cập nhật tiến độ |
@@ -405,14 +405,7 @@ erDiagram
     "effective_days": 8,
     "target_retention": 0.95,
     "allocated_mins": 120,
-    "completed_mins": 50,
-    "pomodoro_blocks": [
-      { "label": "Phiên Pomodoro 1", "minutes": 25, "focus_task": "Ôn 8 thẻ FSRS đến hạn", "done": true },
-      { "label": "Phiên Pomodoro 2", "minutes": 25, "focus_task": "Luyện 2 bài SQL 06_relational_division", "done": true },
-      { "label": "Phiên Pomodoro 3", "minutes": 25, "focus_task": "Làm đề trộn Interleaved CBT 15 câu", "done": false },
-      { "label": "Phiên Pomodoro 4", "minutes": 25, "focus_task": "Ôn 2 câu tự luận ACID & Chuẩn hóa", "done": false },
-      { "label": "Phiên nhanh", "minutes": 20, "focus_task": "Rà soát câu mới hậu kiểm", "done": false }
-    ]
+    "completed_mins": 0
   }
 ]
 ```
