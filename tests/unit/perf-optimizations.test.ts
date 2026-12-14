@@ -57,10 +57,20 @@ describe("performance optimizations regression suite", () => {
 
   it("runs background tasks safely outside Next.js request scope", async () => {
     let executed = false;
-    runInBackground("vitest-bg-test", async () => {
-      executed = true;
+    let releaseBarrier!: () => void;
+    const barrier = new Promise<void>((resolve) => {
+      releaseBarrier = resolve;
     });
-    await new Promise((resolve) => setTimeout(resolve, 10));
+
+    runInBackground("vitest-bg-test", async () => {
+      try {
+        executed = true;
+      } finally {
+        releaseBarrier();
+      }
+    });
+
+    await barrier;
     expect(executed).toBe(true);
   });
 

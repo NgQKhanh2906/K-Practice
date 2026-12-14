@@ -25,23 +25,37 @@ erDiagram
     users ||--o{ review_logs : records
     users ||--o{ exam_attempts : takes
     users ||--o{ study_plans_daily : schedules
+    users ||--o{ user_subject_settings : configures
+    users ||--o{ question_reports : submits
+    users ||--o{ mock_contests : creates
+    users ||--o{ mock_contest_entries : enters
 
     subjects ||--o{ documents : contains
     subjects ||--o{ document_chunks : indexes
     subjects ||--o{ study_items : groups
     subjects ||--o{ exam_attempts : scopes
+    subjects ||--o{ user_subject_settings : customized_by
+    subjects ||--o{ question_reports : relates_to
+    subjects ||--o{ mock_contests : hosts
 
     documents ||--o{ document_chunks : splits_into
     documents ||--o{ study_items : generates
 
     study_items ||--o{ fsrs_cards : scheduled_by
+    study_items ||--o{ question_reports : reported_by
     fsrs_cards ||--o{ review_logs : logs
+
+    mock_contests ||--o{ mock_contest_entries : collects
+    exam_attempts ||--o{ mock_contest_entries : backs
 
     users {
         varchar id PK
         varchar name
         varchar email UK
         int daily_budget_mins
+        boolean feynman_gate_enabled
+        varchar class_code
+        boolean leaderboard_opt_in
         text encrypted_gemini_keys
         varchar mcp_token_hash
     }
@@ -49,7 +63,11 @@ erDiagram
     subjects {
         varchar id PK
         varchar user_id FK
+        boolean is_system
         varchar name
+        varchar code
+        varchar slug
+        varchar department_prefix
         date exam_date
         tinyint buffer_days
         decimal severity_weight
@@ -60,6 +78,7 @@ erDiagram
         varchar id PK
         varchar user_id FK
         varchar subject_id FK
+        boolean is_system
         enum source_type
         char content_hash
         enum parse_status
@@ -69,6 +88,8 @@ erDiagram
         varchar id PK
         varchar document_id FK
         varchar subject_id FK
+        varchar user_id FK
+        boolean is_system
         int page_number
         text content
         json embedding
@@ -79,6 +100,7 @@ erDiagram
         varchar user_id FK
         varchar subject_id FK
         varchar document_id FK
+        boolean is_system
         enum item_type
         varchar taxonomy_tag
         json content_json
@@ -94,6 +116,7 @@ erDiagram
         double stability
         double difficulty
         int lapses
+        tinyint learning_steps
     }
 
     review_logs {
@@ -123,6 +146,33 @@ erDiagram
         enum recovery_mode
         json allocations_json
     }
+
+    question_reports {
+        varchar id PK
+        varchar user_id FK
+        varchar study_item_id FK
+        varchar subject_id FK
+        enum reason
+        enum status
+    }
+
+    mock_contests {
+        varchar id PK
+        varchar creator_user_id FK
+        varchar subject_id FK
+        varchar share_code UK
+        int duration_mins
+        boolean is_public
+    }
+
+    mock_contest_entries {
+        varchar id PK
+        varchar contest_id FK
+        varchar user_id FK
+        varchar exam_attempt_id FK
+        decimal score
+        int time_spent_sec
+    }
 ```
 
 ---
@@ -140,6 +190,9 @@ erDiagram
 | `email_verified` | `BOOLEAN` | `NOT NULL` | `FALSE` | Trạng thái xác thực email |
 | `image` | `VARCHAR(500)` | `NULL` | `NULL` | URL ảnh đại diện Google |
 | `daily_budget_mins` | `INT UNSIGNED` | `NOT NULL` | `240` | Quỹ phút học mỗi ngày cho thuật toán chia lịch động |
+| `feynman_gate_enabled` | `BOOLEAN` | `NOT NULL` | `FALSE` | Bật/tắt chế độ bắt buộc đi qua Cổng Feynman khi sai liên tiếp |
+| `class_code` | `VARCHAR(24)` | `NULL` | `NULL` | Mã lớp học dùng để lọc bảng xếp hạng theo lớp |
+| `leaderboard_opt_in` | `BOOLEAN` | `NOT NULL` | `FALSE` | Người dùng đồng ý hiển thị trên bảng xếp hạng |
 | `encrypted_gemini_keys` | `TEXT` | `NULL` | `NULL` | Chuỗi JSON đã mã hóa AES-256-GCM chứa tối đa 3 khóa Gemini Free BYOK |
 | `mcp_token_hash` | `VARCHAR(128)` | `NULL` | `NULL` | Mã băm SHA-256 của Bearer Token dùng cho `/api/mcp` |
 | `created_at` | `DATETIME(3)` | `NOT NULL` | `CURRENT_TIMESTAMP(3)` | Thời điểm tạo tài khoản |
@@ -194,6 +247,8 @@ erDiagram
 | `is_system` | `BOOLEAN` | `NOT NULL` | `FALSE` | `TRUE` nếu là môn học dùng chung toàn hệ thống (chỉ đọc nội dung) |
 | `name` | `VARCHAR(160)` | `NOT NULL` | — | Tên môn học (VD: Cơ sở dữ liệu PTIT) |
 | `code` | `VARCHAR(32)` | `NULL` | `NULL` | Mã học phần (VD: `INT1313`) |
+| `slug` | `VARCHAR(120)` | `NULL` | `NULL` | Định danh URL thân thiện của môn học dùng chung |
+| `department_prefix` | `VARCHAR(16)` | `NULL` | `NULL` | Tiền tố khoa/bộ môn (VD: `INT`, `BAS`) |
 | `exam_date` | `DATE` | `NOT NULL` | — | Ngày thi dự kiến |
 | `buffer_days` | `TINYINT UNSIGNED` | `NOT NULL` | `2` | Số ngày đệm làm đề tổng hợp trước thi (`0..7`) |
 | `severity_weight` | `DECIMAL(3,2)` | `NOT NULL` | `1.00` | Trọng số mức độ nghiêm trọng (`0.80..1.50`) |
@@ -224,6 +279,7 @@ erDiagram
 | `id` | `VARCHAR(36)` | `PRIMARY KEY` | — | UUID tài liệu |
 | `user_id` | `VARCHAR(36)` | `NOT NULL, FK -> users(id) ON DELETE CASCADE` | — | Chủ sở hữu |
 | `subject_id` | `VARCHAR(36)` | `NOT NULL, FK -> subjects(id) ON DELETE CASCADE` | — | Thuộc môn học nào |
+| `is_system` | `BOOLEAN` | `NOT NULL` | `FALSE` | `TRUE` nếu là tài liệu hệ thống dùng chung (Shared Catalog) |
 | `title` | `VARCHAR(255)` | `NOT NULL` | — | Tên tài liệu / tên file gốc |
 | `source_type` | `ENUM('pdf','image','docx','gdrive','html_dblab')` | `NOT NULL` | — | Nguồn nạp vào hệ thống |
 | `storage_key` | `VARCHAR(500)` | `NULL` | `NULL` | Khóa tệp trên UploadThing/Supabase Storage Free (nếu lưu ảnh gốc để hậu kiểm) |
@@ -244,6 +300,7 @@ erDiagram
 | `document_id` | `VARCHAR(36)` | `NOT NULL, FK -> documents(id) ON DELETE CASCADE` | — | Tài liệu gốc |
 | `subject_id` | `VARCHAR(36)` | `NOT NULL, FK -> subjects(id) ON DELETE CASCADE` | — | Phi chuẩn hóa giúp lọc nhanh Hybrid Search theo môn |
 | `user_id` | `VARCHAR(36)` | `NOT NULL, FK -> users(id) ON DELETE CASCADE` | — | Cô lập theo người dùng |
+| `is_system` | `BOOLEAN` | `NOT NULL` | `FALSE` | `TRUE` nếu là đoạn văn bản thuộc tài liệu hệ thống dùng chung |
 | `chunk_index` | `INT UNSIGNED` | `NOT NULL` | — | Thứ tự đoạn trong tài liệu |
 | `page_number` | `INT UNSIGNED` | `NOT NULL` | `1` | Số trang nguồn dùng để trích dẫn |
 | `heading_path` | `VARCHAR(500)` | `NULL` | `NULL` | Đường dẫn tiêu đề chương/mục (VD: `Chương 4 > ACID`) |
@@ -259,6 +316,7 @@ erDiagram
 | `user_id` | `VARCHAR(36)` | `NOT NULL, FK -> users(id) ON DELETE CASCADE` | — | Chủ sở hữu |
 | `subject_id` | `VARCHAR(36)` | `NOT NULL, FK -> subjects(id) ON DELETE CASCADE` | — | Môn học |
 | `document_id` | `VARCHAR(36)` | `NULL, FK -> documents(id) ON DELETE SET NULL` | — | Tài liệu sinh ra mục này (`NULL` nếu tạo thủ công) |
+| `is_system` | `BOOLEAN` | `NOT NULL` | `FALSE` | `TRUE` nếu là câu hỏi/bài tập thuộc kho dùng chung toàn hệ thống |
 | `item_type` | `ENUM('mcq','essay','sql')` | `NOT NULL` | — | Phân loại dạng bài |
 | `topic_tag` | `VARCHAR(120)` | `NOT NULL` | `'Chung'` | Thẻ chương/chủ đề (dùng cho Interleaved CBT và lọc bài) |
 | `taxonomy_tag` | `ENUM('01_modification','02_aggregation','03_grouping_having','04_pivoting','05_set_operations','06_relational_division','07_complex_join','08_filtering','09_retrieval','10_complex')` | `NULL` | `NULL` | Bắt buộc với `item_type = 'sql'`, chuẩn 10 nhóm kỹ thuật `db-pshit` |
@@ -285,6 +343,7 @@ erDiagram
 | `reps` | `INT UNSIGNED` | `NOT NULL` | `0` | Tổng số lượt đã ôn |
 | `lapses` | `INT UNSIGNED` | `NOT NULL` | `0` | Tổng số lần quên (`Again`), dùng phát hiện thẻ leech (`>= 2`) |
 | `consecutive_again` | `TINYINT UNSIGNED` | `NOT NULL` | `0` | Số lần trả lời sai liên tiếp gần nhất (kích hoạt Cổng Feynman khi `>= 2`) |
+| `learning_steps` | `TINYINT UNSIGNED` | `NOT NULL` | `0` | Chỉ số bước học/học lại hiện tại của thẻ trong `ts-fsrs` (bảo toàn qua các phiên) |
 | `last_review` | `DATETIME(3)` | `NULL` | `NULL` | Lần ôn gần nhất |
 | `created_at` | `DATETIME(3)` | `NOT NULL` | `CURRENT_TIMESTAMP(3)` | Ngày tạo |
 | `updated_at` | `DATETIME(3)` | `NOT NULL` | `CURRENT_TIMESTAMP(3)` | Ngày cập nhật |
@@ -334,6 +393,53 @@ erDiagram
 | `completed_mins` | `INT UNSIGNED` | `NOT NULL` | `0` | Tổng số phút thực tế đã hoàn thành trong ngày |
 | `created_at` | `DATETIME(3)` | `NOT NULL` | `CURRENT_TIMESTAMP(3)` | Thời điểm lập kế hoạch |
 | `updated_at` | `DATETIME(3)` | `NOT NULL` | `CURRENT_TIMESTAMP(3)` | Thời điểm cập nhật tiến độ |
+
+---
+
+### 3.3. Nhóm Bảng Báo cáo Chất lượng & Thi đấu Thử (Question Reports & Mock Contests)
+
+#### Bảng 9: `question_reports` (Báo lỗi câu hỏi từ người học)
+| Tên cột | Kiểu dữ liệu MySQL 8.0 | Ràng buộc | Mặc định | Mô tả |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `VARCHAR(36)` | `PRIMARY KEY` | — | UUID báo lỗi |
+| `user_id` | `VARCHAR(36)` | `NOT NULL, FK -> users(id) ON DELETE CASCADE` | — | Người gửi báo lỗi |
+| `study_item_id` | `VARCHAR(36)` | `NOT NULL, FK -> study_items(id) ON DELETE CASCADE` | — | Câu hỏi / bài tập bị báo lỗi |
+| `subject_id` | `VARCHAR(36)` | `NOT NULL, FK -> subjects(id) ON DELETE CASCADE` | — | Môn học chứa câu hỏi |
+| `reason` | `ENUM('wrong_answer','typo_formula','outdated','sql_test_bug','other')` | `NOT NULL` | — | Phân loại nguyên nhân báo lỗi |
+| `description` | `TEXT` | `NOT NULL` | — | Mô tả chi tiết từ người học |
+| `status` | `ENUM('open','reviewing','resolved','dismissed')` | `NOT NULL` | `'open'` | Trạng thái xử lý báo lỗi |
+| `created_at` | `DATETIME(3)` | `NOT NULL` | `CURRENT_TIMESTAMP(3)` | Thời điểm tạo báo lỗi |
+| `resolved_at` | `DATETIME(3)` | `NULL` | `NULL` | Thời điểm hoàn tất xử lý |
+
+#### Bảng 10: `mock_contests` (Phòng thi thử chia sẻ theo mã)
+| Tên cột | Kiểu dữ liệu MySQL 8.0 | Ràng buộc | Mặc định | Mô tả |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `VARCHAR(36)` | `PRIMARY KEY` | — | UUID phòng thi thử |
+| `creator_user_id` | `VARCHAR(36)` | `NOT NULL, FK -> users(id) ON DELETE CASCADE` | — | Người tạo phòng thi |
+| `subject_id` | `VARCHAR(36)` | `NOT NULL, FK -> subjects(id) ON DELETE CASCADE` | — | Môn thi |
+| `title` | `VARCHAR(160)` | `NOT NULL` | — | Tiêu đề kỳ thi thử |
+| `share_code` | `VARCHAR(16)` | `NOT NULL, UNIQUE` | — | Mã chia sẻ để tham gia phòng thi |
+| `item_ids` | `JSON` | `NOT NULL` | — | Danh sách `study_items.id` cố định của phòng thi |
+| `duration_mins` | `INT UNSIGNED` | `NOT NULL` | `45` | Thời lượng làm bài (phút) |
+| `shuffle_options` | `BOOLEAN` | `NOT NULL` | `TRUE` | Có trộn thứ tự đáp án trắc nghiệm hay không |
+| `starts_at` | `DATETIME(3)` | `NOT NULL` | `CURRENT_TIMESTAMP(3)` | Thời điểm mở phòng thi |
+| `ends_at` | `DATETIME(3)` | `NULL` | `NULL` | Thời điểm đóng phòng thi (`NULL` nếu không giới hạn) |
+| `is_public` | `BOOLEAN` | `NOT NULL` | `TRUE` | Hiển thị công khai trong danh sách phòng thi |
+| `created_at` | `DATETIME(3)` | `NOT NULL` | `CURRENT_TIMESTAMP(3)` | Thời điểm tạo |
+
+#### Bảng 11: `mock_contest_entries` (Bảng điểm & lượt tham gia thi thử)
+| Tên cột | Kiểu dữ liệu MySQL 8.0 | Ràng buộc | Mặc định | Mô tả |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `VARCHAR(36)` | `PRIMARY KEY` | — | UUID lượt tham gia |
+| `contest_id` | `VARCHAR(36)` | `NOT NULL, FK -> mock_contests(id) ON DELETE CASCADE` | — | Phòng thi thử |
+| `user_id` | `VARCHAR(36)` | `NOT NULL, FK -> users(id) ON DELETE CASCADE` | — | Thí sinh tham gia |
+| `exam_attempt_id` | `VARCHAR(36)` | `NOT NULL, FK -> exam_attempts(id) ON DELETE CASCADE` | — | Phiên làm bài `exam_attempts` tương ứng |
+| `score` | `DECIMAL(5,2)` | `NOT NULL` | `0.00` | Điểm số đạt được |
+| `correct_count` | `INT UNSIGNED` | `NOT NULL` | `0` | Số câu trả lời đúng |
+| `total_count` | `INT UNSIGNED` | `NOT NULL` | `0` | Tổng số câu của đề |
+| `time_spent_sec` | `INT UNSIGNED` | `NOT NULL` | `0` | Thời gian hoàn thành (giây) |
+| `submitted_at` | `DATETIME(3)` | `NULL` | `NULL` | Thời điểm nộp bài |
+| `created_at` | `DATETIME(3)` | `NOT NULL` | `CURRENT_TIMESTAMP(3)` | Thời điểm tham gia |
 
 ---
 
@@ -437,28 +543,57 @@ erDiagram
 ## 5. Chiến lược Đánh chỉ mục (Indexes) & Ràng buộc Duy nhất
 
 ```sql
--- 1. Chỉ mục toàn văn bắt buộc cho Hybrid Search RAG tiếng Việt trên MySQL 8.0
+-- 1. Chỉ mục cho nhóm bảng Xác thực & Người dùng (bổ sung ở PERF-P1)
+CREATE INDEX idx_users_mcp_token_hash ON users (mcp_token_hash);
+CREATE INDEX idx_sessions_user_id ON sessions (user_id);
+CREATE INDEX idx_accounts_user_provider ON accounts (user_id, provider_id);
+CREATE INDEX idx_verifications_identifier ON verifications (identifier);
+
+-- 2. Chỉ mục cho Shared Catalog (subjects, documents, document_chunks, study_items)
+CREATE INDEX idx_subjects_user_system ON subjects (user_id, is_system);
+CREATE INDEX idx_subjects_system ON subjects (is_system);
+CREATE INDEX idx_subjects_slug ON subjects (slug);
+CREATE INDEX idx_docs_system_subject ON documents (is_system, subject_id);
+CREATE INDEX idx_chunks_system_subject ON document_chunks (is_system, subject_id);
+CREATE INDEX idx_items_system_subject_type ON study_items (is_system, subject_id, item_type, is_verified);
+CREATE INDEX idx_items_system_type_verified_created ON study_items (is_system, item_type, is_verified, created_at);
+CREATE INDEX idx_items_user_type_verified_created ON study_items (user_id, item_type, is_verified, created_at);
+
+-- 3. Chỉ mục toàn văn bắt buộc cho Hybrid Search RAG tiếng Việt trên MySQL 8.0
 ALTER TABLE document_chunks
   ADD FULLTEXT INDEX idx_chunks_content_ft (content);
 
--- 2. Chỉ mục lọc nhanh chunk theo user và môn học
+-- 4. Chỉ mục lọc nhanh chunk theo user và môn học
 CREATE INDEX idx_chunks_user_subject ON document_chunks (user_id, subject_id, document_id);
 
--- 3. Chỉ mục chống nạp trùng tài liệu theo SHA-256 trên cùng user & môn
+-- 5. Chỉ mục chống nạp trùng tài liệu theo SHA-256 trên cùng user & môn
 CREATE UNIQUE INDEX uq_docs_user_subject_hash ON documents (user_id, subject_id, content_hash);
 
--- 4. Chỉ mục cho màn hình Hậu kiểm và lọc Ngân hàng câu hỏi / SQL Taxonomy
+-- 6. Chỉ mục cho màn hình Hậu kiểm và lọc Ngân hàng câu hỏi / SQL Taxonomy
 CREATE INDEX idx_items_user_subject_type ON study_items (user_id, subject_id, item_type, is_verified);
 CREATE INDEX idx_items_sql_taxonomy ON study_items (user_id, item_type, taxonomy_tag);
 
--- 5. Chỉ mục cho truy vấn hàng đợi thẻ đến hạn FSRS và phát hiện leech
+-- 7. Chỉ mục cho truy vấn hàng đợi thẻ đến hạn FSRS và liên kết study_items (idx_fsrs_study_item_id bổ sung ở PERF-P1)
 CREATE UNIQUE INDEX uq_fsrs_user_item ON fsrs_cards (user_id, study_item_id);
 CREATE INDEX idx_fsrs_user_due ON fsrs_cards (user_id, state, due);
+CREATE INDEX idx_fsrs_user_due_at ON fsrs_cards (user_id, due);
+CREATE INDEX idx_fsrs_study_item_id ON fsrs_cards (study_item_id);
 
--- 6. Chỉ mục nhật ký ôn tập phục vụ MCP get_weak_topics và biểu đồ lịch sử
+-- 8. Chỉ mục nhật ký ôn tập phục vụ MCP get_weak_topics và biểu đồ lịch sử
 CREATE INDEX idx_logs_user_card_time ON review_logs (user_id, card_id, reviewed_at);
+CREATE INDEX idx_logs_user_reviewed_at ON review_logs (user_id, reviewed_at);
 
--- 7. Chỉ mục lịch sử thi thử và kế hoạch ngày duy nhất theo user + ngày
+-- 9. Chỉ mục lịch sử thi thử và kế hoạch ngày duy nhất theo user + ngày
 CREATE INDEX idx_attempts_user_subject_mode ON exam_attempts (user_id, subject_id, mode, completed_at);
+CREATE INDEX idx_attempts_user_started ON exam_attempts (user_id, started_at);
+CREATE INDEX idx_attempts_user_mode_started ON exam_attempts (user_id, mode, started_at);
 CREATE UNIQUE INDEX uq_plan_user_date ON study_plans_daily (user_id, plan_date);
+
+-- 10. Chỉ mục cho Báo lỗi câu hỏi & Phòng thi thử
+CREATE INDEX idx_qreports_item_status ON question_reports (study_item_id, status);
+CREATE INDEX idx_qreports_user_created ON question_reports (user_id, created_at);
+CREATE INDEX idx_contests_subject_created ON mock_contests (subject_id, created_at);
+CREATE INDEX idx_contests_creator ON mock_contests (creator_user_id, created_at);
+CREATE UNIQUE INDEX uq_contest_user ON mock_contest_entries (contest_id, user_id);
+CREATE INDEX idx_contest_entries_rank ON mock_contest_entries (contest_id, score, time_spent_sec);
 ```

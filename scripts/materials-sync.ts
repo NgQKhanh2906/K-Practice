@@ -81,13 +81,16 @@ async function main() {
   }
 
   if (opts.compileOnly) {
+    if (!opts.upsertOnly) {
+      const { sandboxPool } = await import("../src/lib/db/sandbox-pool");
+      await sandboxPool.end().catch(() => undefined);
+    }
     return;
   }
 
-  const [{ appPool }, { sandboxPool }, { ensureSharedCatalogSchema, upsertCompiledCatalogFromDisk }] =
+  const [{ appPool }, { ensureSharedCatalogSchema, upsertCompiledCatalogFromDisk }] =
     await Promise.all([
       import("../src/lib/db"),
-      import("../src/lib/db/sandbox-pool"),
       import("../src/lib/catalog/bootstrap"),
     ]);
 
@@ -102,7 +105,12 @@ async function main() {
       `[UPSERT_DONE] subjects=${summary.subjectsUpserted}, documents=${summary.docsUpserted}, chunks=${summary.chunksUpserted}, study_items=${summary.itemsUpserted}, duplicates_skipped=${summary.duplicatesSkipped}`
     );
   } finally {
-    await Promise.allSettled([appPool.end(), sandboxPool.end()]);
+    const cleanupTasks: Array<Promise<unknown>> = [appPool.end()];
+    if (!opts.upsertOnly) {
+      const { sandboxPool } = await import("../src/lib/db/sandbox-pool");
+      cleanupTasks.push(sandboxPool.end());
+    }
+    await Promise.allSettled(cleanupTasks);
   }
 }
 

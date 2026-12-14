@@ -151,9 +151,15 @@ export async function POST(request: NextRequest) {
     });
 
     const modelNames = getGeminiModelNames();
+    const tutorModelOverride = process.env.GEMINI_MODEL_TUTOR?.trim() ?? "";
     const candidateModels = Array.from(
       new Set(
-        [modelNames.standard, modelNames.lite, GEMINI_TUTOR_MODEL]
+        [
+          tutorModelOverride,
+          modelNames.standard,
+          modelNames.lite,
+          GEMINI_TUTOR_MODEL,
+        ]
           .map((m) => m.trim())
           .filter(Boolean)
       )
