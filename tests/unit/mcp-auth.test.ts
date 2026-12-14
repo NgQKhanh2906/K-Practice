@@ -24,6 +24,7 @@ vi.mock("@/lib/rag/hybrid-search", () => ({
 }));
 
 import { POST } from "@/app/api/mcp/route";
+import { shouldSkipEnvValidation } from "@/lib/env";
 import {
   authenticateMcpBearerToken,
   extractBearerToken,
@@ -35,11 +36,13 @@ import {
 
 describe("MCP Bearer Auth & Schemas", () => {
   const originalEnvToken = process.env.MCP_SERVER_TOKEN;
+  const originalDefaultMcpUserId = process.env.MCP_DEFAULT_USER_ID;
 
   beforeEach(() => {
     mockSelectLimit.mockReset();
     mockSelectLimit.mockResolvedValue([]);
     delete process.env.MCP_SERVER_TOKEN;
+    delete process.env.MCP_DEFAULT_USER_ID;
   });
 
   afterEach(() => {
@@ -47,6 +50,11 @@ describe("MCP Bearer Auth & Schemas", () => {
       delete process.env.MCP_SERVER_TOKEN;
     } else {
       process.env.MCP_SERVER_TOKEN = originalEnvToken;
+    }
+    if (originalDefaultMcpUserId === undefined) {
+      delete process.env.MCP_DEFAULT_USER_ID;
+    } else {
+      process.env.MCP_DEFAULT_USER_ID = originalDefaultMcpUserId;
     }
   });
 
@@ -81,7 +89,7 @@ describe("MCP Bearer Auth & Schemas", () => {
       ).toBeNull();
     });
 
-    it("authenticates valid MCP_SERVER_TOKEN via timingSafeEqual and resolves demo/fallback user", async () => {
+    it("authenticates valid MCP_SERVER_TOKEN via timingSafeEqual and resolves demo user or fails closed", async () => {
       process.env.MCP_SERVER_TOKEN = "mcp_env_super_secret";
       mockSelectLimit.mockResolvedValueOnce([{ id: "user_demo_kpractice" }]);
 
@@ -93,15 +101,33 @@ describe("MCP Bearer Auth & Schemas", () => {
         source: "env",
       });
 
-      // Fallback when DB has no rows
-      mockSelectLimit.mockResolvedValueOnce([]).mockResolvedValueOnce([]);
+      // Fails closed when neither MCP_DEFAULT_USER_ID nor user_demo_kpractice exists
+      mockSelectLimit.mockResolvedValueOnce([]);
       const fallbackAuth = await authenticateMcpBearerToken(
         "Bearer mcp_env_super_secret"
       );
-      expect(fallbackAuth).toEqual({
-        userId: "user_demo_kpractice",
+      expect(fallbackAuth).toBeNull();
+
+      // Fails closed when DB query fails and MCP_DEFAULT_USER_ID is not set
+      mockSelectLimit.mockRejectedValueOnce(new Error("DB unavailable"));
+      const dbErrorAuth = await authenticateMcpBearerToken(
+        "Bearer mcp_env_super_secret"
+      );
+      expect(dbErrorAuth).toBeNull();
+    });
+
+    it("resolves MCP_DEFAULT_USER_ID directly when configured", async () => {
+      process.env.MCP_SERVER_TOKEN = "mcp_env_super_secret";
+      process.env.MCP_DEFAULT_USER_ID = "  user_custom_mcp_42  ";
+
+      const auth = await authenticateMcpBearerToken(
+        "Bearer mcp_env_super_secret"
+      );
+      expect(auth).toEqual({
+        userId: "user_custom_mcp_42",
         source: "env",
       });
+      expect(mockSelectLimit).not.toHaveBeenCalled();
     });
 
     it("authenticates personal user mcpTokenHash stored in DB", async () => {
@@ -276,6 +302,50 @@ describe("MCP Bearer Auth & Schemas", () => {
       expect(
         getDailyStudyPlanInputSchema.safeParse({ plan_date: "2026/12/01" })
           .success
+      ).toBe(false);
+    });
+  });
+
+  describe("shouldSkipEnvValidation", () => {
+    it("returns true in test environment", () => {
+      expect(shouldSkipEnvValidation({ NODE_ENV: "test" })).toBe(true);
+    });
+
+    it("returns false in production runtime even when SKIP_ENV_VALIDATION=true", () => {
+      expect(
+        shouldSkipEnvValidation({
+          NODE_ENV: "production",
+          SKIP_ENV_VALIDATION: "true",
+        })
+      ).toBe(false);
+    });
+
+    it("returns true in production build phase when SKIP_ENV_VALIDATION=true", () => {
+      expect(
+        shouldSkipEnvValidation({
+          NODE_ENV: "production",
+          SKIP_ENV_VALIDATION: "true",
+          NEXT_PHASE: "phase-production-build",
+        })
+      ).toBe(true);
+    });
+
+    it("returns true in development when SKIP_ENV_VALIDATION=true and false otherwise", () => {
+      expect(
+        shouldSkipEnvValidation({
+          NODE_ENV: "development",
+          SKIP_ENV_VALIDATION: "true",
+        })
+      ).toBe(true);
+      expect(
+        shouldSkipEnvValidation({
+          NODE_ENV: "development",
+        })
+      ).toBe(false);
+      expect(
+        shouldSkipEnvValidation({
+          NODE_ENV: "production",
+        })
       ).toBe(false);
     });
   });

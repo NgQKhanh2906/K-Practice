@@ -42,9 +42,7 @@ function isValidLatexMarkdown(text: string): boolean {
 
 const ARTIFACT_BATCH_DIR =
   process.env.GEMINI_BATCH_DIR ||
-  path.resolve(
-    "C:/Users/Nguyen Quoc Khanh/.gemini/antigravity/brain/47a04a0d-0d4e-4486-b291-3d1d6cd0c63d/gemini_batches"
-  );
+  path.resolve(process.cwd(), ".cache/gemini_batches");
 
 const DUPLICATE_MOVES: Array<{ from: string; to: string }> = [
   {
@@ -328,4 +326,7 @@ async function main() {
   console.log(`\nDONE prepare-materials: ${totalMarked} marked MCQs written to *.items.json, ${totalUnresolved} unresolved items exported to ${ARTIFACT_BATCH_DIR}`);
 }
 
-void main();
+main().catch((err) => {
+  console.error("[PREPARE_MATERIALS_ERROR]", err);
+  process.exitCode = 1;
+});

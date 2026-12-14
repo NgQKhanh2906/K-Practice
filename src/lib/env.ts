@@ -19,6 +19,7 @@ const envSchema = z.object({
   GEMINI_API_KEY_BACKUP: z.string().optional().default(""),
   GEMINI_MODEL_LITE: z.string().default("gemini-3.5-flash-lite"),
   GEMINI_MODEL_STANDARD: z.string().default("gemini-3.5-flash-lite"),
+  GEMINI_MODEL_TUTOR: z.string().optional().default(""),
   GEMINI_MODEL_EMBEDDING: z.string().default("gemini-embedding-001"),
   GEMINI_BATCH_COOLDOWN_MS: z.coerce.number().int().nonnegative().default(5000),
 
@@ -32,6 +33,7 @@ const envSchema = z.object({
   SUPABASE_SERVICE_ROLE_KEY: z.string().optional().default(""),
 
   MCP_SERVER_TOKEN: z.string().optional().default(""),
+  MCP_DEFAULT_USER_ID: z.string().optional().default(""),
   CRON_SECRET: z.string().optional().default(""),
 });
 
@@ -54,6 +56,7 @@ const fallbackEnv: AppEnv = {
   GEMINI_API_KEY_BACKUP: process.env.GEMINI_API_KEY_BACKUP || "",
   GEMINI_MODEL_LITE: process.env.GEMINI_MODEL_LITE || "gemini-3.5-flash-lite",
   GEMINI_MODEL_STANDARD: process.env.GEMINI_MODEL_STANDARD || "gemini-3.5-flash-lite",
+  GEMINI_MODEL_TUTOR: process.env.GEMINI_MODEL_TUTOR || "",
   GEMINI_MODEL_EMBEDDING: process.env.GEMINI_MODEL_EMBEDDING || "gemini-embedding-001",
   GEMINI_BATCH_COOLDOWN_MS: Number(process.env.GEMINI_BATCH_COOLDOWN_MS ?? 5000) || 5000,
   GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID || "",
@@ -64,12 +67,29 @@ const fallbackEnv: AppEnv = {
   SUPABASE_URL: process.env.SUPABASE_URL || "",
   SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY || "",
   MCP_SERVER_TOKEN: process.env.MCP_SERVER_TOKEN || "",
+  MCP_DEFAULT_USER_ID: process.env.MCP_DEFAULT_USER_ID || "",
   CRON_SECRET: process.env.CRON_SECRET || "",
 };
 
+export function shouldSkipEnvValidation(
+  sourceEnv: Record<string, string | undefined> = process.env
+): boolean {
+  if (sourceEnv.NODE_ENV === "test") {
+    return true;
+  }
+
+  if (sourceEnv.SKIP_ENV_VALIDATION !== "true") {
+    return false;
+  }
+
+  return (
+    sourceEnv.NODE_ENV !== "production" ||
+    sourceEnv.NEXT_PHASE === "phase-production-build"
+  );
+}
+
 function parseEnv(): AppEnv {
-  const skipValidation =
-    process.env.SKIP_ENV_VALIDATION === "true" || process.env.NODE_ENV === "test";
+  const skipValidation = shouldSkipEnvValidation(process.env);
 
   if (skipValidation) {
     const parsed = envSchema.safeParse({

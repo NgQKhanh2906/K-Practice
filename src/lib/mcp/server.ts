@@ -1,4 +1,4 @@
-import { and, asc, eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { createMcpHandler } from "mcp-handler";
 import { z } from "zod";
 import { hashTokenSha256, verifyTokenTimingSafe } from "@/lib/crypto";
@@ -77,7 +77,12 @@ export function extractBearerToken(
   return token && token.length > 0 ? token : null;
 }
 
-async function resolveDefaultMcpUserId(): Promise<string> {
+async function resolveDefaultMcpUserId(): Promise<string | null> {
+  const configuredUserId = process.env.MCP_DEFAULT_USER_ID?.trim();
+  if (configuredUserId) {
+    return configuredUserId;
+  }
+
   try {
     const demoRows = await appDb
       .select({ id: users.id })
@@ -89,15 +94,9 @@ async function resolveDefaultMcpUserId(): Promise<string> {
       return demoRows[0].id;
     }
 
-    const firstRows = await appDb
-      .select({ id: users.id })
-      .from(users)
-      .orderBy(asc(users.createdAt))
-      .limit(1);
-
-    return firstRows[0]?.id ?? FALLBACK_MCP_USER_ID;
+    return null;
   } catch {
-    return FALLBACK_MCP_USER_ID;
+    return null;
   }
 }
 
@@ -118,6 +117,9 @@ export async function authenticateMcpBearerToken(
     const expectedEnvHash = hashTokenSha256(envToken);
     if (verifyTokenTimingSafe(token, expectedEnvHash)) {
       const userId = await resolveDefaultMcpUserId();
+      if (!userId) {
+        return null;
+      }
       return { userId, source: "env" };
     }
   }
