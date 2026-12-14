@@ -60,6 +60,14 @@ export async function GET(_request: Request, context: RouteContext) {
       );
     }
 
+    if (!found.contest.isPublic && found.contest.creatorUserId !== userId) {
+      throw new AppError(
+        "FORBIDDEN",
+        "Phòng thi này ở chế độ riêng tư.",
+        403
+      );
+    }
+
     const entryRows = await appDb
       .select({
         entry: mockContestEntries,
@@ -136,6 +144,14 @@ export async function POST(_request: Request, context: RouteContext) {
         "NOT_FOUND",
         "Không tìm thấy phòng thi thử với mã này.",
         404
+      );
+    }
+
+    if (!contest.isPublic && contest.creatorUserId !== userId) {
+      throw new AppError(
+        "FORBIDDEN",
+        "Phòng thi này ở chế độ riêng tư.",
+        403
       );
     }
 

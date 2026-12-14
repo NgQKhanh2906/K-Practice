@@ -62,6 +62,7 @@ interface QuizBankBrowserProps {
   initialTotalPages: number;
   pageSize?: number;
   topicsBySubject: Record<string, string[]>;
+  defaultSubjectId?: string;
 }
 
 interface ApiStudyItemRow {
@@ -88,8 +89,11 @@ export function QuizBankBrowser({
   initialTotalPages,
   pageSize = 20,
   topicsBySubject,
+  defaultSubjectId,
 }: QuizBankBrowserProps) {
-  const [subjectFilter, setSubjectFilter] = React.useState<string>("all");
+  const [subjectFilter, setSubjectFilter] = React.useState<string>(
+    defaultSubjectId ?? "all"
+  );
   const [topicFilter, setTopicFilter] = React.useState<string>("all");
   const [verifiedFilter, setVerifiedFilter] = React.useState<string>("all");
   const [stateFilter, setStateFilter] = React.useState<string>("all");
@@ -109,6 +113,15 @@ export function QuizBankBrowser({
   const [expandedIds, setExpandedIds] = React.useState<Record<string, boolean>>(
     {}
   );
+
+  const prevDefaultSubjectIdRef = React.useRef(defaultSubjectId);
+  React.useEffect(() => {
+    if (prevDefaultSubjectIdRef.current === defaultSubjectId) return;
+    prevDefaultSubjectIdRef.current = defaultSubjectId;
+    setSubjectFilter(defaultSubjectId ?? "all");
+    setTopicFilter("all");
+    setPage(1);
+  }, [defaultSubjectId]);
 
   const subjectColorMap = React.useMemo(
     () => new Map(subjects.map((s) => [s.id, s.color])),

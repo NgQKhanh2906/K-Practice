@@ -344,6 +344,10 @@ export function CbtExamWorkspace({
     currentIndexRef.current = currentIndex;
   }, [currentIndex]);
 
+  const persistDraftNowRef = React.useRef<() => void>(() => {});
+  const draftHydratedRef = React.useRef(draftHydrated);
+  const isCompletedRef = React.useRef(isCompleted);
+
   const flushCurrentQuestionDuration = React.useCallback(() => {
     const nowMs = Date.now();
     const prevId = activeItemIdRef.current;
@@ -377,6 +381,20 @@ export function CbtExamWorkspace({
       // Ignore storage quota errors
     }
   }, [draftHydrated, draftKey, flushCurrentQuestionDuration, isCompleted]);
+
+  React.useEffect(() => {
+    persistDraftNowRef.current = persistDraftNow;
+    draftHydratedRef.current = draftHydrated;
+    isCompletedRef.current = isCompleted;
+  }, [draftHydrated, isCompleted, persistDraftNow]);
+
+  React.useEffect(() => {
+    return () => {
+      if (draftHydratedRef.current && !isCompletedRef.current) {
+        persistDraftNowRef.current();
+      }
+    };
+  }, []);
 
   // Hydrate draft from localStorage on mount when exam is still active
   React.useEffect(() => {
@@ -424,9 +442,13 @@ export function CbtExamWorkspace({
               questions[parsed.currentIndex]?.study_item_id;
           }
           if (typeof parsed.elapsedSec === "number" && parsed.elapsedSec >= 0) {
-            elapsedSecRef.current = parsed.elapsedSec;
-            setHydratedElapsedSec(parsed.elapsedSec);
-            setFinalTimeSpentSec(parsed.elapsedSec);
+            const resolvedElapsed = Math.max(
+              initialTimeSpentSec,
+              parsed.elapsedSec
+            );
+            elapsedSecRef.current = resolvedElapsed;
+            setHydratedElapsedSec(resolvedElapsed);
+            setFinalTimeSpentSec(resolvedElapsed);
           }
         }
       } catch {
@@ -440,7 +462,7 @@ export function CbtExamWorkspace({
     return () => {
       cancelled = true;
     };
-  }, [draftKey, initialCompleted, questions]);
+  }, [draftKey, initialCompleted, initialTimeSpentSec, questions]);
 
   // Debounced draft persistence on answer/question change + flush on tab hide/unload
   React.useEffect(() => {
@@ -1001,6 +1023,7 @@ export function CbtExamWorkspace({
             <Link
               href={mode === "interleaved" ? "/cbt" : "/quiz"}
               prefetch={false}
+              onClick={() => persistDraftNow()}
               className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-3.5 text-xs font-medium text-[var(--text-secondary)] transition-[background-color,color] duration-150 hover:bg-[var(--bg-surface-muted)] hover:text-[var(--text-primary)]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />

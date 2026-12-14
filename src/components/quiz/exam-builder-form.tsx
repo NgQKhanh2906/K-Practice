@@ -178,6 +178,17 @@ export function ExamBuilderForm({
   const [submitting, setSubmitting] = React.useState<boolean>(false);
   const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
 
+  const prevDefaultSubjectIdRef = React.useRef(defaultSubjectId);
+  React.useEffect(() => {
+    if (prevDefaultSubjectIdRef.current === defaultSubjectId) return;
+    prevDefaultSubjectIdRef.current = defaultSubjectId;
+    const nextId = defaultSubjectId ?? subjects[0]?.id ?? "";
+    setSubjectId(nextId);
+    const nextSubj = subjects.find((s) => s.id === nextId);
+    setSelectedTopics(nextSubj ? nextSubj.topics.map((t) => t.tag) : []);
+    setErrorMessage(null);
+  }, [defaultSubjectId, subjects]);
+
   const handleSubjectChange = (nextSubjectId: string) => {
     setSubjectId(nextSubjectId);
     const nextSubj = subjects.find((s) => s.id === nextSubjectId);
@@ -693,9 +704,11 @@ export function ExamBuilderForm({
 export function QuizStudioTabs({
   subjects,
   defaultMode = "chapter",
+  defaultSubjectId,
 }: {
   subjects: BuilderSubjectOption[];
   defaultMode?: QuizModeOption;
+  defaultSubjectId?: string;
 }) {
   const { toast } = useToast();
   const [activeTab, setActiveTab] = React.useState<"builder" | "history">(
@@ -760,7 +773,11 @@ export function QuizStudioTabs({
       </div>
 
       <TabsContent value="builder">
-        <ExamBuilderForm subjects={subjects} defaultMode={defaultMode} />
+        <ExamBuilderForm
+          subjects={subjects}
+          defaultMode={defaultMode}
+          defaultSubjectId={defaultSubjectId}
+        />
       </TabsContent>
 
       <TabsContent value="history">

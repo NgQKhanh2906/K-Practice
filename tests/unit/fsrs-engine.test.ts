@@ -225,4 +225,168 @@ describe("fsrs-engine - Retention, Sleep Window, Leech & Queues", () => {
     expect(isFeynmanLockActive(false, true)).toBe(false);
     expect(isFeynmanLockActive(true, true)).toBe(true);
   });
+
+  it("persists and advances learningSteps across intra-day steps until graduation", () => {
+    const now = new Date("2026-12-01T07:00:00.000Z"); // 14:00 (+07:00)
+    const baseCard: FsrsCardRecord = {
+      id: "card_steps",
+      userId: "user_1",
+      studyItemId: "item_steps",
+      state: "new",
+      due: now,
+      stability: 0,
+      difficulty: 0,
+      elapsedDays: 0,
+      scheduledDays: 0,
+      reps: 0,
+      lapses: 0,
+      consecutiveAgain: 0,
+      learningSteps: 0,
+      lastReview: null,
+    };
+
+    // Step 0 -> Good (3): stays in learning with 10m step (learningSteps = 1)
+    const firstGood = scheduleCardReview(baseCard, 3, {
+      daysLeft: 20,
+      now,
+    });
+    expect(firstGood.updatedCard.state).toBe("learning");
+    expect(firstGood.updatedCard.scheduledDays).toBe(0);
+    expect(firstGood.updatedCard.learningSteps).toBe(1);
+
+    // Step 1 -> Again (1): resets learningSteps back to 0
+    const stepOneNow = new Date(now.getTime() + 10 * 60_000);
+    const lapsedStep = scheduleCardReview(
+      {
+        ...baseCard,
+        ...firstGood.updatedCard,
+      },
+      1,
+      {
+        daysLeft: 20,
+        now: stepOneNow,
+      }
+    );
+    expect(lapsedStep.updatedCard.state).toBe("learning");
+    expect(lapsedStep.updatedCard.scheduledDays).toBe(0);
+    expect(lapsedStep.updatedCard.learningSteps).toBe(0);
+
+    // Step 0 -> Good (3) -> Step 1 -> Good (3): graduates to review with scheduledDays >= 1
+    const reGood = scheduleCardReview(
+      {
+        ...baseCard,
+        ...lapsedStep.updatedCard,
+      },
+      3,
+      {
+        daysLeft: 20,
+        now: new Date(stepOneNow.getTime() + 60_000),
+      }
+    );
+    expect(reGood.updatedCard.state).toBe("learning");
+    expect(reGood.updatedCard.learningSteps).toBe(1);
+
+    const graduated = scheduleCardReview(
+      {
+        ...baseCard,
+        ...reGood.updatedCard,
+      },
+      3,
+      {
+        daysLeft: 20,
+        now: new Date(stepOneNow.getTime() + 11 * 60_000),
+      }
+    );
+    expect(graduated.updatedCard.state).toBe("review");
+    expect(graduated.updatedCard.scheduledDays).toBeGreaterThanOrEqual(1);
+    expect(graduated.updatedCard.learningSteps).toBe(0);
+  });
+
+  it("does NOT shift intra-session 1m/10m cards at 23:30 (+07:00) to 08:00 next morning", () => {
+    // 23:30:00 (+07:00) on 2026-12-01 = 2026-12-01T16:30:00.000Z
+    const lateNightNow = new Date("2026-12-01T16:30:00.000Z");
+    const newCard: FsrsCardRecord = {
+      id: "card_night",
+      userId: "user_1",
+      studyItemId: "item_night",
+      state: "new",
+      due: lateNightNow,
+      stability: 0,
+      difficulty: 0,
+      elapsedDays: 0,
+      scheduledDays: 0,
+      reps: 0,
+      lapses: 0,
+      consecutiveAgain: 0,
+      learningSteps: 0,
+      lastReview: null,
+    };
+
+    const againRes = scheduleCardReview(newCard, 1, {
+      daysLeft: 20,
+      now: lateNightNow,
+    });
+    expect(againRes.updatedCard.scheduledDays).toBe(0);
+    expect(againRes.updatedCard.due.toISOString()).toBe(
+      "2026-12-01T16:31:00.000Z"
+    );
+
+    const goodRes = scheduleCardReview(newCard, 3, {
+      daysLeft: 20,
+      now: lateNightNow,
+    });
+    expect(goodRes.updatedCard.scheduledDays).toBe(0);
+    expect(goodRes.updatedCard.due.toISOString()).toBe(
+      "2026-12-01T16:40:00.000Z"
+    );
+
+    // Day-scale scheduled_days >= 1 still shifts out of the sleep window to 08:00 (+07:00)
+    const reviewCard: FsrsCardRecord = {
+      ...newCard,
+      state: "review",
+      stability: 5,
+      difficulty: 5,
+      elapsedDays: 5,
+      scheduledDays: 5,
+      reps: 3,
+      lastReview: new Date(lateNightNow.getTime() - 5 * 86_400_000),
+    };
+    const reviewRes = scheduleCardReview(reviewCard, 3, {
+      daysLeft: 30,
+      now: lateNightNow,
+    });
+    expect(reviewRes.updatedCard.scheduledDays).toBeGreaterThanOrEqual(1);
+    const vnHourAfterShift = new Date(
+      reviewRes.updatedCard.due.getTime() + 7 * 60 * 60 * 1000
+    ).getUTCHours();
+    expect(vnHourAfterShift).toBe(8);
+  });
+
+  it("treats new cards with future due as always due in partitionDueQueues", () => {
+    const now = new Date("2026-12-01T08:00:00.000Z");
+    const cards = [
+      {
+        id: "c_new_future",
+        state: "new" as const,
+        due: new Date("2026-12-05T08:00:00.000Z"),
+      },
+      {
+        id: "c_review_future",
+        state: "review" as const,
+        due: new Date("2026-12-02T08:00:00.000Z"),
+      },
+      {
+        id: "c_learning_due",
+        state: "learning" as const,
+        due: new Date("2026-12-01T07:55:00.000Z"),
+      },
+    ];
+
+    const queues = partitionDueQueues(cards, now);
+    expect(queues.learning_queue.map((c) => c.id)).toEqual([
+      "c_learning_due",
+      "c_new_future",
+    ]);
+    expect(queues.review_queue).toEqual([]);
+  });
 });

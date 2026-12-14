@@ -72,6 +72,7 @@ export async function POST(request: NextRequest) {
         reps: found.card.reps,
         lapses: found.card.lapses,
         consecutiveAgain: found.card.consecutiveAgain,
+        learningSteps: found.card.learningSteps ?? 0,
         lastReview: found.card.lastReview,
       },
       parsed.rating,
@@ -96,6 +97,7 @@ export async function POST(request: NextRequest) {
           reps: scheduleResult.updatedCard.reps,
           lapses: scheduleResult.updatedCard.lapses,
           consecutiveAgain: scheduleResult.updatedCard.consecutiveAgain,
+          learningSteps: scheduleResult.updatedCard.learningSteps,
           lastReview: scheduleResult.updatedCard.lastReview,
           updatedAt: now,
         })
@@ -141,6 +143,7 @@ export async function POST(request: NextRequest) {
         reps: scheduleResult.updatedCard.reps,
         lapses: scheduleResult.updatedCard.lapses,
         consecutive_again: scheduleResult.updatedCard.consecutiveAgain,
+        learning_steps: scheduleResult.updatedCard.learningSteps,
         last_review: scheduleResult.updatedCard.lastReview.toISOString(),
       },
       review_log_id: scheduleResult.reviewLog.id,

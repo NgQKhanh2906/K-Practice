@@ -33,6 +33,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { NumericInput } from "@/components/ui/numeric-input";
 import { Select } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/components/ui/toast";
@@ -243,6 +244,7 @@ export default function ContestsPage() {
               value={joinCode}
               onChange={(e) => setJoinCode(e.target.value)}
               placeholder="Nhập mã phòng..."
+              aria-label="Mã phòng thi"
               className="w-44 font-mono uppercase"
             />
             <Button type="submit" size="sm">
@@ -377,24 +379,24 @@ export default function ContestsPage() {
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
                 <Label htmlFor="contest-count">Số câu hỏi (5-100)</Label>
-                <Input
+                <NumericInput
                   id="contest-count"
-                  type="number"
                   min={5}
                   max={100}
+                  clampOnBlur
                   value={questionCount}
-                  onChange={(e) => setQuestionCount(e.target.value)}
+                  onValueChange={setQuestionCount}
                 />
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="contest-duration">Thời gian (phút)</Label>
-                <Input
+                <NumericInput
                   id="contest-duration"
-                  type="number"
                   min={5}
                   max={180}
+                  clampOnBlur
                   value={durationMins}
-                  onChange={(e) => setDurationMins(e.target.value)}
+                  onValueChange={setDurationMins}
                 />
               </div>
             </div>

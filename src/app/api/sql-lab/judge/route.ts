@@ -121,6 +121,7 @@ export async function POST(request: NextRequest) {
           reps: existingCard.reps,
           lapses: existingCard.lapses,
           consecutiveAgain: existingCard.consecutiveAgain,
+          learningSteps: existingCard.learningSteps ?? 0,
           lastReview: existingCard.lastReview,
         }
       : {
@@ -136,6 +137,7 @@ export async function POST(request: NextRequest) {
           reps: 0,
           lapses: 0,
           consecutiveAgain: 0,
+          learningSteps: 0,
           lastReview: null,
         };
 
@@ -177,6 +179,7 @@ export async function POST(request: NextRequest) {
           reps: scheduleResult.updatedCard.reps,
           lapses: scheduleResult.updatedCard.lapses,
           consecutiveAgain: scheduleResult.updatedCard.consecutiveAgain,
+          learningSteps: scheduleResult.updatedCard.learningSteps,
           lastReview: scheduleResult.updatedCard.lastReview,
           createdAt: now,
           updatedAt: now,
@@ -194,6 +197,7 @@ export async function POST(request: NextRequest) {
             reps: scheduleResult.updatedCard.reps,
             lapses: scheduleResult.updatedCard.lapses,
             consecutiveAgain: scheduleResult.updatedCard.consecutiveAgain,
+            learningSteps: scheduleResult.updatedCard.learningSteps,
             lastReview: scheduleResult.updatedCard.lastReview,
             updatedAt: now,
           })

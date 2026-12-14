@@ -499,6 +499,9 @@ export const fsrsCards = mysqlTable(
     consecutiveAgain: tinyint("consecutive_again", { unsigned: true })
       .notNull()
       .default(0),
+    learningSteps: tinyint("learning_steps", { unsigned: true })
+      .notNull()
+      .default(0),
     lastReview: datetime("last_review", { fsp: 3 }),
     createdAt: datetime("created_at", { fsp: 3 })
       .notNull()

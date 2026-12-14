@@ -28,11 +28,16 @@ export const dynamic = "force-dynamic";
 
 const QUIZ_BANK_PAGE_SIZE = 20;
 
-export default async function QuizPage() {
+interface QuizPageProps {
+  searchParams: Promise<{ subject_id?: string }>;
+}
+
+export default async function QuizPage({ searchParams }: QuizPageProps) {
   const session = await getServerSession();
   if (!session) {
     redirect("/login");
   }
+  const { subject_id: requestedSubjectId } = await searchParams;
   const userId = session.user.id;
   await ensureUserFsrsCards(userId);
 
@@ -170,6 +175,11 @@ export default async function QuizPage() {
 
   const totalMcqCount = Number(totalCountRows[0]?.total ?? bankItems.length);
   const totalPages = Math.max(1, Math.ceil(totalMcqCount / QUIZ_BANK_PAGE_SIZE));
+  const matchedSubjectId =
+    requestedSubjectId &&
+    builderSubjects.some((s) => s.id === requestedSubjectId)
+      ? requestedSubjectId
+      : undefined;
 
   return (
     <div className="space-y-6">
@@ -204,7 +214,11 @@ export default async function QuizPage() {
         />
       ) : (
         <>
-          <QuizStudioTabs subjects={builderSubjects} defaultMode="chapter" />
+          <QuizStudioTabs
+            subjects={builderSubjects}
+            defaultMode="chapter"
+            defaultSubjectId={matchedSubjectId}
+          />
 
           <QuizBankBrowser
             subjects={subjectRows.map((s) => ({
@@ -217,6 +231,7 @@ export default async function QuizPage() {
             initialTotalPages={totalPages}
             pageSize={QUIZ_BANK_PAGE_SIZE}
             topicsBySubject={topicsBySubject}
+            defaultSubjectId={matchedSubjectId}
           />
         </>
       )}
