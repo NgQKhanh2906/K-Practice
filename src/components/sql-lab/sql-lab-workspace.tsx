@@ -21,7 +21,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/components/ui/toast";
 import type { SqlContent, SqlTaxonomyTag } from "@/lib/db/schema";
-import { SQL_TAXONOMY_MAP } from "@/lib/sql-judge/taxonomy";
+import { SQL_TAXONOMY_MAP } from "@/lib/shared/sql-taxonomy";
+import { cn } from "@/lib/utils";
 import { AdaptiveSqlEditor } from "./adaptive-sql-editor";
 import { ParsonsSqlBuilder } from "./parsons-sql-builder";
 import {
@@ -65,8 +66,8 @@ const FSRS_STATE_LABELS: Record<SqlWorkspaceFsrsCard["state"], string> = {
 };
 
 function getDifficultyLabel(level: number): string {
-  if (level <= 1) return "Cơ bản";
-  if (level === 2) return "Trung bình";
+  if (level <= 2) return "Cơ bản";
+  if (level === 3) return "Trung bình";
   return "Nâng cao";
 }
 
@@ -547,22 +548,6 @@ export function SqlLabWorkspace({
             </span>
           </div>
 
-          {/* Mobile/Tablet Socratic Hint Toggle Area */}
-          {mobileHintOpen && (
-            <div className="xl:hidden">
-              <SocraticHintDrawer
-                studyItemId={studyItemId}
-                currentSql={activeSql}
-                isAccepted={isAccepted}
-                initialIsLeech={initialIsLeech}
-                feynmanLockedFromJudge={feynmanLockedFromJudge}
-                feynmanGateEnabled={feynmanGateEnabled}
-                referenceSql={acceptedReferenceSql || sqlContent.reference_sql}
-                explanation={acceptedExplanation || sqlContent.explanation}
-              />
-            </div>
-          )}
-
           {/* Output & Result Diff Table */}
           <ResultDiffTable
             mode={resultMode}
@@ -572,9 +557,14 @@ export function SqlLabWorkspace({
           />
         </div>
 
-        {/* Right Column: Socratic Hint Drawer (Always visible on Desktop >= 1280px) */}
-        <div className="hidden min-w-0 xl:block">
-          <div className="sticky top-20">
+        {/* Right Column: Socratic Hint Drawer (Persistent single instance across viewports) */}
+        <div
+          className={cn(
+            "min-w-0",
+            mobileHintOpen ? "block" : "hidden xl:block"
+          )}
+        >
+          <div className="xl:sticky xl:top-20">
             <SocraticHintDrawer
               studyItemId={studyItemId}
               currentSql={activeSql}

@@ -104,7 +104,7 @@ export default async function HomePage({
               alt="Logo K-Practice"
               width={36}
               height={36}
-              priority
+              loading="eager"
               className="h-8 w-8 shrink-0 object-contain sm:h-9 sm:w-9"
             />
             <span className="text-[15px] font-bold sm:text-base">
@@ -171,7 +171,7 @@ export default async function HomePage({
               src="/images/nature/hero-meadow-panorama.png"
               alt="Thung lũng thiên nhiên buổi sáng tươi sáng của K-Practice"
               fill
-              priority
+              preload
               sizes="(max-width: 1280px) 100vw, 1280px"
               className="object-cover object-bottom opacity-95"
             />

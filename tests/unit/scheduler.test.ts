@@ -282,4 +282,108 @@ describe("scheduler - Largest Remainder Method & FR-06.1 formulas", () => {
     expect(calculateDaysLeft("2026-12-12", now)).toBe(10);
     expect(calculateDaysLeft("2026-11-20", now)).toBe(0);
   });
+
+  it("omits compress_buffer when all active subjects have bufferDays === 0", () => {
+    const zeroBufferSubjects: SchedulerSubjectInput[] = [
+      {
+        subjectId: "subj_done_with_buf",
+        subjectName: "Môn đã xong có ngày đệm",
+        daysLeft: 30,
+        bufferDays: 3,
+        pendingUnits: 0,
+        unitMinutes: 4,
+        severityWeight: 0.8,
+        masteryScore: 1.0,
+      },
+      {
+        subjectId: "subj_a",
+        subjectName: "Môn A",
+        daysLeft: 5,
+        bufferDays: 0,
+        pendingUnits: 120,
+        unitMinutes: 5,
+        severityWeight: 1.4,
+        masteryScore: 0.2,
+      },
+      {
+        subjectId: "subj_b",
+        subjectName: "Môn B",
+        daysLeft: 8,
+        bufferDays: 0,
+        pendingUnits: 150,
+        unitMinutes: 4,
+        severityWeight: 1.1,
+        masteryScore: 0.3,
+      },
+    ];
+
+    const result = computeDailySchedule(zeroBufferSubjects, 120, {
+      planDate: "2026-12-01",
+    });
+
+    expect(result.overloadRatio).toBeGreaterThan(1.0);
+    const modes = result.recoveryOptions.map((o) => o.mode);
+    expect(modes).not.toContain("compress_buffer");
+    expect(modes).toEqual(["increase_budget", "core_80_20"]);
+  });
+
+  it("skips subjects with pendingUnits === 0 for core_80_20 recovery", () => {
+    const subjects: SchedulerSubjectInput[] = [
+      {
+        subjectId: "subj_empty_lowest",
+        subjectName: "Môn rỗng ưu tiên thấp",
+        daysLeft: 40,
+        bufferDays: 2,
+        pendingUnits: 0,
+        unitMinutes: 4,
+        severityWeight: 0.5,
+        masteryScore: 0.9,
+      },
+      {
+        subjectId: "subj_high",
+        subjectName: "Môn trọng số cao",
+        daysLeft: 6,
+        bufferDays: 1,
+        pendingUnits: 150,
+        unitMinutes: 5,
+        severityWeight: 1.5,
+        masteryScore: 0.2,
+      },
+      {
+        subjectId: "subj_low_active",
+        subjectName: "Môn đang học ưu tiên thấp",
+        daysLeft: 15,
+        bufferDays: 2,
+        pendingUnits: 180,
+        unitMinutes: 4,
+        severityWeight: 1.0,
+        masteryScore: 0.4,
+      },
+    ];
+
+    const baseline = computeDailySchedule(subjects, 120, {
+      planDate: "2026-12-01",
+    });
+    expect(baseline.overloadRatio).toBeGreaterThan(1.0);
+
+    const coreOption = baseline.recoveryOptions.find(
+      (o) => o.mode === "core_80_20"
+    );
+    expect(coreOption?.target_subject_id).toBe("subj_low_active");
+
+    const applied = computeDailySchedule(subjects, 120, {
+      planDate: "2026-12-01",
+      recoveryMode: "core_80_20",
+    });
+    const emptyAlloc = applied.allocations.find(
+      (a) => a.subject_id === "subj_empty_lowest"
+    );
+    const activeLowAlloc = applied.allocations.find(
+      (a) => a.subject_id === "subj_low_active"
+    );
+
+    expect(emptyAlloc?.is_core_80_20).toBe(false);
+    expect(activeLowAlloc?.is_core_80_20).toBe(true);
+    expect(activeLowAlloc?.pending_units).toBe(Math.round(180 * 0.8));
+  });
 });

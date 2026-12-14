@@ -114,14 +114,18 @@ export function findLowestPrioritySubject<
     severityWeight: number;
     daysLeft: number;
     bufferDays: number;
+    pendingUnits?: number;
   },
 >(items: T[], requirePositiveBuffer = false): T | null {
+  const activeItems = items.filter(
+    (item) => item.pendingUnits === undefined || item.pendingUnits > 0
+  );
   const candidates = requirePositiveBuffer
-    ? items.filter((item) => item.bufferDays > 0)
-    : items;
+    ? activeItems.filter((item) => item.bufferDays > 0)
+    : activeItems;
 
   if (candidates.length === 0) {
-    return items.length > 0 ? items[items.length - 1] : null;
+    return null;
   }
 
   const sorted = [...candidates].sort((a, b) => {
@@ -363,6 +367,7 @@ export function computeDailySchedule(
             severityWeight: b.severityWeight,
             daysLeft: b.daysLeft,
             bufferDays: b.bufferDays,
+            pendingUnits: b.pendingUnits,
           })),
           false
         )
@@ -450,6 +455,7 @@ export function computeDailySchedule(
         severityWeight: b.severityWeight,
         daysLeft: b.daysLeft,
         bufferDays: b.bufferDays,
+        pendingUnits: b.pendingUnits,
       })),
       true
     );
@@ -474,6 +480,7 @@ export function computeDailySchedule(
         severityWeight: b.severityWeight,
         daysLeft: b.daysLeft,
         bufferDays: b.bufferDays,
+        pendingUnits: b.pendingUnits,
       })),
       false
     );

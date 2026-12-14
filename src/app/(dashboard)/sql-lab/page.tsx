@@ -28,11 +28,9 @@ import type { SqlContent, SqlTaxonomyTag } from "@/lib/db/schema";
 import {
   SQL_TAXONOMY_LIST,
   SQL_TAXONOMY_MAP,
-} from "@/lib/sql-judge/taxonomy";
-import {
   detectSqlCommandVerb,
   type SqlCommandVerb,
-} from "@/lib/sql-judge/import-helpers";
+} from "@/lib/shared/sql-taxonomy";
 import { cn } from "@/lib/utils";
 
 interface SubjectOption {

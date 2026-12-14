@@ -47,6 +47,42 @@ export function CountdownCard({
   const accentColor = subject.color || "#2563EB";
   const quizHref = `/quiz?subject_id=${encodeURIComponent(subject.subject_id)}`;
 
+  const subjectSummary = (
+    <>
+      {indexLabel ? (
+        <span
+          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold text-white tabular-nums"
+          style={{ backgroundColor: accentColor }}
+        >
+          {indexLabel}
+        </span>
+      ) : (
+        <span
+          className="h-3 w-3 shrink-0 rounded-full"
+          style={{ backgroundColor: accentColor }}
+        />
+      )}
+
+      <span className="min-w-0 flex-1">
+        <span className="flex flex-wrap items-center gap-1.5">
+          <span className="truncate text-sm font-semibold text-[var(--text-primary)]">
+            {subject.subject_name}
+          </span>
+          {subject.code && (
+            <span className="rounded-full bg-[var(--bg-surface-muted)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--text-secondary)]">
+              {subject.code}
+            </span>
+          )}
+        </span>
+        {!isActive && (
+          <span className="mt-0.5 block font-mono text-xs text-[var(--text-secondary)] tabular-nums">
+            Còn {subject.days_left} ngày • Thành thạo {masteryPct}%
+          </span>
+        )}
+      </span>
+    </>
+  );
+
   return (
     <div
       className={cn(
@@ -57,57 +93,21 @@ export function CountdownCard({
         className
       )}
     >
-      <div
-        className="flex w-full items-center justify-between gap-2.5 px-4 py-3.5 md:px-5"
-        onClick={onSelect}
-        role={onSelect ? "button" : undefined}
-        tabIndex={onSelect ? 0 : undefined}
-        onKeyDown={
-          onSelect
-            ? (e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  onSelect();
-                }
-              }
-            : undefined
-        }
-        aria-expanded={onSelect ? isActive : undefined}
-      >
-        <div className="flex min-w-0 flex-1 items-center gap-2.5">
-          {indexLabel && (
-            <span
-              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold text-white tabular-nums"
-              style={{ backgroundColor: accentColor }}
-            >
-              {indexLabel}
-            </span>
-          )}
-          {!indexLabel && (
-            <span
-              className="h-3 w-3 shrink-0 rounded-full"
-              style={{ backgroundColor: accentColor }}
-            />
-          )}
-
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <h3 className="truncate text-sm font-semibold text-[var(--text-primary)]">
-                {subject.subject_name}
-              </h3>
-              {subject.code && (
-                <span className="rounded-full bg-[var(--bg-surface-muted)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--text-secondary)]">
-                  {subject.code}
-                </span>
-              )}
-            </div>
-            {!isActive && (
-              <p className="mt-0.5 font-mono text-xs text-[var(--text-secondary)] tabular-nums">
-                Còn {subject.days_left} ngày • Thành thạo {masteryPct}%
-              </p>
-            )}
+      <div className="flex w-full items-center justify-between gap-2.5 px-4 py-3.5 md:px-5">
+        {onSelect ? (
+          <button
+            type="button"
+            onClick={onSelect}
+            aria-expanded={isActive}
+            className="flex min-w-0 flex-1 items-center gap-2.5 rounded-[14px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]"
+          >
+            {subjectSummary}
+          </button>
+        ) : (
+          <div className="flex min-w-0 flex-1 items-center gap-2.5">
+            {subjectSummary}
           </div>
-        </div>
+        )}
 
         <div className="flex shrink-0 items-center gap-1.5">
           <Badge
@@ -120,7 +120,6 @@ export function CountdownCard({
           <Link
             href={quizHref}
             prefetch={false}
-            onClick={(e) => e.stopPropagation()}
             aria-label={`Ôn tập ${subject.subject_name}`}
             title={`Ôn tập ${subject.subject_name}`}
             className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--bg-surface-muted)] text-[var(--text-primary)] transition-[background-color,color,transform] duration-150 hover:bg-[var(--brand-primary)] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]"

@@ -131,7 +131,7 @@ export default function LoginPage() {
             alt="Logo K-Practice"
             width={36}
             height={36}
-            priority
+            loading="eager"
             className="h-9 w-9 shrink-0 object-contain"
           />
           <span className="text-base tracking-tight">K-Practice</span>
@@ -151,7 +151,7 @@ export default function LoginPage() {
               src="/images/nature/auth-valley-vista.png"
               alt="Thung lũng núi hồ thiên nhiên K-Practice"
               fill
-              priority
+              preload
               sizes="(max-width: 1024px) 0px, 420px"
               className="object-cover"
             />

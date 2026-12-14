@@ -49,6 +49,7 @@ export interface UpdatedFsrsCardFields {
   reps: number;
   lapses: number;
   consecutiveAgain: number;
+  learningSteps: number;
   lastReview: Date;
 }
 
@@ -235,7 +236,10 @@ export function scheduleCardReview(
   const result = scheduler.next(tsCard, now, grade);
   const nextCard = result.card;
 
-  const shiftedDue = shiftOutOfSleepWindow(nextCard.due);
+  const shiftedDue =
+    nextCard.scheduled_days >= 1
+      ? shiftOutOfSleepWindow(nextCard.due)
+      : new Date(nextCard.due.getTime());
   const nextState = FSRS_TO_STATE[nextCard.state];
   const nextConsecutiveAgain =
     rating === 1 ? card.consecutiveAgain + 1 : 0;
@@ -251,6 +255,7 @@ export function scheduleCardReview(
     reps: nextCard.reps,
     lapses: nextCard.lapses,
     consecutiveAgain: nextConsecutiveAgain,
+    learningSteps: Math.max(0, Math.round(nextCard.learning_steps ?? 0)),
     lastReview: now,
   };
 
@@ -278,7 +283,7 @@ export function scheduleCardReview(
 }
 
 /**
- * Partitions due cards (due <= now) into separate learning_queue (new/learning)
+ * Partitions due cards (new cards or due <= now) into separate learning_queue (new/learning)
  * and review_queue (review/relearning), ordered by due ascending.
  */
 export function partitionDueQueues<
@@ -287,6 +292,9 @@ export function partitionDueQueues<
   const nowMs = now.getTime();
   const dueCards = cards
     .filter((card) => {
+      if (card.state === "new") {
+        return true;
+      }
       const dueMs =
         card.due instanceof Date
           ? card.due.getTime()
@@ -298,6 +306,9 @@ export function partitionDueQueues<
         a.due instanceof Date ? a.due.getTime() : new Date(a.due).getTime();
       const bMs =
         b.due instanceof Date ? b.due.getTime() : new Date(b.due).getTime();
+      if (Number.isNaN(aMs) && Number.isNaN(bMs)) return 0;
+      if (Number.isNaN(aMs)) return 1;
+      if (Number.isNaN(bMs)) return -1;
       return aMs - bMs;
     });
 

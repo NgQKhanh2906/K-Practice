@@ -26,7 +26,7 @@ import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/components/ui/toast";
 import type { SqlTaxonomyTag } from "@/lib/db/schema";
-import { SQL_TAXONOMY_LIST } from "@/lib/sql-judge/taxonomy";
+import { SQL_TAXONOMY_LIST } from "@/lib/shared/sql-taxonomy";
 import { cn } from "@/lib/utils";
 
 export interface DblabSubjectOption {

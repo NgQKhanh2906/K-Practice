@@ -31,6 +31,15 @@ const createContestSchema = z.object({
   is_public: z.boolean().optional().default(true),
 });
 
+function isDuplicateEntryError(error: unknown, depth = 0): boolean {
+  if (!error || typeof error !== "object" || depth > 3) return false;
+  const errObj = error as { errno?: number; code?: string; cause?: unknown };
+  if (errObj.errno === 1062 || errObj.code === "ER_DUP_ENTRY") {
+    return true;
+  }
+  return errObj.cause ? isDuplicateEntryError(errObj.cause, depth + 1) : false;
+}
+
 function generateShareCode(): string {
   const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   let code = "KP";
@@ -139,17 +148,28 @@ export async function POST(request: NextRequest) {
       throw new AppError("NOT_FOUND", "Không tìm thấy môn học.", 404);
     }
 
+    if (parsed.is_public === true && !subject.isSystem) {
+      throw new AppError(
+        "VALIDATION_ERROR",
+        "Chỉ có thể tạo phòng thi công khai cho môn học dùng chung của hệ thống.",
+        400
+      );
+    }
+
+    const candidateConditions = [
+      visibleStudyItemsWhere(userId),
+      eq(studyItems.subjectId, subject.id),
+      eq(studyItems.itemType, "mcq"),
+      eq(studyItems.isVerified, true),
+    ];
+    if (parsed.is_public === true) {
+      candidateConditions.push(eq(studyItems.isSystem, true));
+    }
+
     const candidates = await appDb
       .select({ id: studyItems.id })
       .from(studyItems)
-      .where(
-        and(
-          visibleStudyItemsWhere(userId),
-          eq(studyItems.subjectId, subject.id),
-          eq(studyItems.itemType, "mcq"),
-          eq(studyItems.isVerified, true)
-        )
-      );
+      .where(and(...candidateConditions));
 
     if (candidates.length < 5) {
       throw new AppError(
@@ -164,22 +184,34 @@ export async function POST(request: NextRequest) {
       .map((c) => c.id);
 
     const id = crypto.randomUUID();
-    const shareCode = generateShareCode();
     const now = new Date();
+    const maxAttempts = 5;
+    let shareCode = "";
 
-    await appDb.insert(mockContests).values({
-      id,
-      creatorUserId: userId,
-      subjectId: subject.id,
-      title: parsed.title,
-      shareCode,
-      itemIds: pickedIds,
-      durationMins: parsed.duration_mins,
-      shuffleOptions: parsed.shuffle_options,
-      startsAt: now,
-      isPublic: parsed.is_public,
-      createdAt: now,
-    });
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      shareCode = generateShareCode();
+      try {
+        await appDb.insert(mockContests).values({
+          id,
+          creatorUserId: userId,
+          subjectId: subject.id,
+          title: parsed.title,
+          shareCode,
+          itemIds: pickedIds,
+          durationMins: parsed.duration_mins,
+          shuffleOptions: parsed.shuffle_options,
+          startsAt: now,
+          isPublic: parsed.is_public,
+          createdAt: now,
+        });
+        break;
+      } catch (insertError) {
+        if (isDuplicateEntryError(insertError) && attempt < maxAttempts) {
+          continue;
+        }
+        throw insertError;
+      }
+    }
 
     return ok(
       {

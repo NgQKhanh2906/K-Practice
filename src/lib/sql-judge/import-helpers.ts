@@ -1,37 +1,10 @@
 import type { ParsonsBlock } from "@/lib/db/schema";
+export {
+  detectSqlCommandVerb,
+  type SqlCommandVerb,
+} from "@/lib/shared/sql-taxonomy";
 
 export const MAX_DBLAB_HTML_BYTES = 2 * 1024 * 1024; // 2 MB
-
-export type SqlCommandVerb =
-  | "SELECT"
-  | "INSERT"
-  | "UPDATE"
-  | "DELETE"
-  | "CREATE"
-  | "ALTER"
-  | "OTHER";
-
-export function detectSqlCommandVerb(
-  sqlText: string | null | undefined,
-  gradingMode?: "dql" | "dml" | "ddl"
-): SqlCommandVerb {
-  const cleaned = (sqlText ?? "")
-    .replace(/--[^\n]*/g, " ")
-    .replace(/\/\*[\s\S]*?\*\//g, " ")
-    .trim()
-    .toUpperCase();
-
-  if (/^(WITH\b[\s\S]*\bSELECT\b|SELECT\b)/.test(cleaned)) return "SELECT";
-  if (/^INSERT\b/.test(cleaned)) return "INSERT";
-  if (/^UPDATE\b/.test(cleaned)) return "UPDATE";
-  if (/^DELETE\b/.test(cleaned)) return "DELETE";
-  if (/^CREATE\b/.test(cleaned)) return "CREATE";
-  if (/^ALTER\b/.test(cleaned)) return "ALTER";
-
-  if (gradingMode === "dql") return "SELECT";
-  if (gradingMode === "ddl") return "CREATE";
-  return "OTHER";
-}
 
 export function buildFadedTemplateFromSql(referenceSql: string): string {
   const lines = referenceSql

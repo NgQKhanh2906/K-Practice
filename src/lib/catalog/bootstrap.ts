@@ -80,6 +80,7 @@ export async function ensureSharedCatalogSchema(
            (TABLE_NAME IN ('subjects', 'documents', 'document_chunks', 'study_items') AND COLUMN_NAME = 'is_system')
            OR (TABLE_NAME = 'subjects' AND COLUMN_NAME IN ('slug', 'department_prefix'))
            OR (TABLE_NAME = 'users' AND COLUMN_NAME IN ('feynman_gate_enabled', 'class_code', 'leaderboard_opt_in'))
+           OR (TABLE_NAME = 'fsrs_cards' AND COLUMN_NAME = 'learning_steps')
          )`
     ),
     pool.query<RowDataPacket[]>(
@@ -177,6 +178,18 @@ export async function ensureSharedCatalogSchema(
     try {
       await pool.query(
         "ALTER TABLE `subjects` ADD COLUMN `department_prefix` varchar(16) NULL"
+      );
+    } catch (error) {
+      if (!isDuplicateSchemaError(error)) {
+        throw error;
+      }
+    }
+  }
+
+  if (!existingColumns.has("fsrs_cards:learning_steps")) {
+    try {
+      await pool.query(
+        "ALTER TABLE `fsrs_cards` ADD COLUMN `learning_steps` TINYINT UNSIGNED NOT NULL DEFAULT 0"
       );
     } catch (error) {
       if (!isDuplicateSchemaError(error)) {

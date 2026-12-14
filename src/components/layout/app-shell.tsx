@@ -83,12 +83,42 @@ export function AppShell({ user, children }: AppShellProps) {
   const [signingOut, setSigningOut] = React.useState(false);
   const [headerDocked, setHeaderDocked] = React.useState(false);
   const headerSentinelRef = React.useRef<HTMLDivElement>(null);
+  const mobileCloseButtonRef = React.useRef<HTMLButtonElement>(null);
 
   const mobileOpen = mobileOpenedPath === (pathname ?? "");
   const setMobileOpen = (open: boolean) => {
     setMobileOpenedPath(open ? (pathname ?? "") : null);
   };
   const isFullscreenCbt = pathname?.startsWith("/cbt/session") ?? false;
+
+  React.useEffect(() => {
+    if (!mobileOpen || isFullscreenCbt) return;
+
+    const previousActive =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    mobileCloseButtonRef.current?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setMobileOpenedPath(null);
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = prevOverflow;
+      if (previousActive && previousActive.isConnected) {
+        previousActive.focus();
+      }
+    };
+  }, [mobileOpen, isFullscreenCbt]);
 
   React.useEffect(() => {
     if (isFullscreenCbt) return;
@@ -299,16 +329,15 @@ export function AppShell({ user, children }: AppShellProps) {
                 <BrandMark />
                 <span className="font-bold">K-Practice</span>
               </Link>
-              <Button
+              <button
+                ref={mobileCloseButtonRef}
                 type="button"
-                variant="secondary"
-                size="icon"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Đóng menu"
-                className="h-8 w-8 rounded-full"
+                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-[var(--bg-surface-muted)] text-[var(--text-primary)] transition-[background-color,color,transform] duration-150 hover:bg-[#D5E9F7] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] focus-visible:ring-offset-2"
               >
-                <X className="h-4 w-4" />
-              </Button>
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
             </div>
 
             <div className="flex-1 overflow-y-auto">

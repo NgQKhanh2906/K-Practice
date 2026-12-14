@@ -7,6 +7,8 @@ import { cn } from "@/lib/utils";
 interface DialogContextValue {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  titleId: string;
+  descriptionId: string;
 }
 
 const DialogContext = React.createContext<DialogContextValue | null>(null);
@@ -18,6 +20,9 @@ export interface DialogProps {
 }
 
 export function Dialog({ open = false, onOpenChange, children }: DialogProps) {
+  const titleId = React.useId();
+  const descriptionId = React.useId();
+
   const handleOpenChange = React.useCallback(
     (next: boolean) => {
       onOpenChange?.(next);
@@ -25,8 +30,18 @@ export function Dialog({ open = false, onOpenChange, children }: DialogProps) {
     [onOpenChange]
   );
 
+  const value = React.useMemo(
+    () => ({
+      open,
+      onOpenChange: handleOpenChange,
+      titleId,
+      descriptionId,
+    }),
+    [open, handleOpenChange, titleId, descriptionId]
+  );
+
   return (
-    <DialogContext.Provider value={{ open, onOpenChange: handleOpenChange }}>
+    <DialogContext.Provider value={value}>
       {children}
     </DialogContext.Provider>
   );
@@ -53,23 +68,104 @@ export function DialogTrigger({
   );
 }
 
+const FOCUSABLE_SELECTOR = [
+  "a[href]",
+  "button:not([disabled])",
+  "textarea:not([disabled])",
+  "input:not([disabled])",
+  "select:not([disabled])",
+  '[tabindex]:not([tabindex="-1"])',
+].join(", ");
+
+function getFocusableElements(container: HTMLElement): HTMLElement[] {
+  return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+    (el) =>
+      !el.hasAttribute("disabled") &&
+      el.getAttribute("aria-hidden") !== "true" &&
+      window.getComputedStyle(el).display !== "none" &&
+      window.getComputedStyle(el).visibility !== "hidden"
+  );
+}
+
 export function DialogContent({
   className,
   children,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
   const ctx = React.useContext(DialogContext);
+  const open = Boolean(ctx?.open);
+  const onOpenChange = ctx?.onOpenChange;
+  const onOpenChangeRef = React.useRef(onOpenChange);
 
   React.useEffect(() => {
-    if (!ctx?.open) return;
+    onOpenChangeRef.current = onOpenChange;
+  }, [onOpenChange]);
+
+  const panelRef = React.useRef<HTMLDivElement>(null);
+  const previousFocusRef = React.useRef<HTMLElement | null>(null);
+
+  React.useEffect(() => {
+    if (!open) return;
+
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const panel = panelRef.current;
+    if (panel && !panel.contains(document.activeElement)) {
+      const focusables = getFocusableElements(panel);
+      if (focusables.length > 0) {
+        focusables[0].focus();
+      } else {
+        panel.focus();
+      }
+    }
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        ctx.onOpenChange(false);
+        event.preventDefault();
+        onOpenChangeRef.current?.(false);
+        return;
+      }
+
+      if (event.key === "Tab" && panelRef.current) {
+        const focusables = getFocusableElements(panelRef.current);
+        if (focusables.length === 0) {
+          event.preventDefault();
+          panelRef.current.focus();
+          return;
+        }
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement;
+
+        if (event.shiftKey) {
+          if (active === first || !panelRef.current.contains(active)) {
+            event.preventDefault();
+            last.focus();
+          }
+        } else if (active === last || !panelRef.current.contains(active)) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
+
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [ctx]);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = prevOverflow;
+      if (previousFocusRef.current && previousFocusRef.current.isConnected) {
+        previousFocusRef.current.focus();
+      }
+      previousFocusRef.current = null;
+    };
+  }, [open]);
 
   if (!ctx?.open) return null;
 
@@ -78,6 +174,8 @@ export function DialogContent({
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F2938]/40 p-4"
       role="dialog"
       aria-modal="true"
+      aria-labelledby={ctx.titleId}
+      aria-describedby={ctx.descriptionId}
       onClick={(e) => {
         if (e.target === e.currentTarget) {
           ctx.onOpenChange(false);
@@ -85,8 +183,10 @@ export function DialogContent({
       }}
     >
       <div
+        ref={panelRef}
+        tabIndex={-1}
         className={cn(
-          "relative w-full max-w-lg rounded-[28px] border border-[var(--border-default)] bg-[var(--bg-surface)] p-6 text-[var(--text-primary)] shadow-[var(--shadow-bento-float)]",
+          "relative w-full max-w-lg rounded-[28px] border border-[var(--border-default)] bg-[var(--bg-surface)] p-6 text-[var(--text-primary)] shadow-[var(--shadow-bento-float)] focus:outline-none",
           className
         )}
         {...props}
@@ -118,11 +218,14 @@ export function DialogHeader({
 }
 
 export function DialogTitle({
+  id,
   className,
   ...props
 }: React.HTMLAttributes<HTMLHeadingElement>) {
+  const ctx = React.useContext(DialogContext);
   return (
     <h2
+      id={id ?? ctx?.titleId}
       className={cn(
         "text-lg font-semibold leading-6 text-[var(--text-primary)]",
         className
@@ -133,11 +236,14 @@ export function DialogTitle({
 }
 
 export function DialogDescription({
+  id,
   className,
   ...props
 }: React.HTMLAttributes<HTMLParagraphElement>) {
+  const ctx = React.useContext(DialogContext);
   return (
     <p
+      id={id ?? ctx?.descriptionId}
       className={cn("text-sm text-[var(--text-secondary)]", className)}
       {...props}
     />

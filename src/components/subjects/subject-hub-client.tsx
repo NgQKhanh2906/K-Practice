@@ -33,7 +33,7 @@ import {
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/components/ui/toast";
-import { SQL_TAXONOMY_MAP } from "@/lib/sql-judge/taxonomy";
+import { SQL_TAXONOMY_MAP } from "@/lib/shared/sql-taxonomy";
 import type { SqlTaxonomyTag } from "@/lib/db/schema";
 import { cn } from "@/lib/utils";
 
