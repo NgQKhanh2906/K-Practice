@@ -560,12 +560,26 @@ async function extractItemsFromTextBatches(params: {
   return { items, usedAi: true };
 }
 
+function extractStableKeyPrefixFromArtifact(
+  artifact: CompiledDocumentArtifact
+): string | undefined {
+  for (const item of artifact.items ?? []) {
+    if (typeof item.external_key !== "string") continue;
+    const match = item.external_key.match(/^(.+):(?:mcq|essay|sql):\d+$/);
+    if (match?.[1]) {
+      return match[1];
+    }
+  }
+  return undefined;
+}
+
 async function compileSingleFile(params: {
   subjectName: string;
   subjectSlug: string;
   relativePath: string;
   absolutePath: string;
   ext: string;
+  existingKeyPrefix?: string;
   keyChain: string[];
   useAi: boolean;
   verifySqlSandbox: boolean;
@@ -575,7 +589,10 @@ async function compileSingleFile(params: {
   const buffer = await fs.readFile(params.absolutePath);
   const contentHash = crypto.createHash("sha256").update(buffer).digest("hex");
   const title = path.basename(params.relativePath, params.ext);
-  const keyPrefix = `${params.subjectSlug}:${params.relativePath}:${contentHash.slice(0, 12)}`;
+  const keyPrefix =
+    params.ext === ".json" && params.existingKeyPrefix
+      ? params.existingKeyPrefix
+      : `${params.subjectSlug}:${params.relativePath}:${contentHash.slice(0, 12)}`;
 
   let sourceType: CompiledDocumentArtifact["source_type"] = "pdf";
   let rawMarkdown = "";
@@ -922,6 +939,9 @@ async function compileSingleFile(params: {
         if (!isValidLatexMarkdown(entry.question_markdown)) {
           throw new Error(`Lỗi cú pháp LaTeX trong câu MCQ #${idx + 1}.`);
         }
+        if (!isValidLatexMarkdown(entry.explanation)) {
+          throw new Error(`Lỗi cú pháp LaTeX trong lời giải thích câu MCQ #${idx + 1}.`);
+        }
         const correctIdx =
           entry.correct_answer < entry.options.length ? entry.correct_answer : 0;
         items.push({
@@ -1134,6 +1154,20 @@ export async function compileMaterialsDirectory(
         }
       }
 
+      let existingKeyPrefix: string | undefined;
+      if (cached && fileInfo.ext === ".json") {
+        try {
+          const prevRaw = await fs.readFile(
+            path.join(subjOutDir, cached.artifact_file),
+            "utf8"
+          );
+          const prevArtifact = JSON.parse(prevRaw) as CompiledDocumentArtifact;
+          existingKeyPrefix = extractStableKeyPrefixFromArtifact(prevArtifact);
+        } catch {
+          // Previous artifact missing or unreadable; fall back to new keyPrefix
+        }
+      }
+
       log.log(`[COMPILE] ${folder.name} -> ${fileInfo.relativePath}`);
       const artifact = await compileSingleFile({
         subjectName: folder.name,
@@ -1141,6 +1175,7 @@ export async function compileMaterialsDirectory(
         relativePath: fileInfo.relativePath,
         absolutePath: fileInfo.absolutePath,
         ext: fileInfo.ext,
+        existingKeyPrefix,
         keyChain,
         useAi: folder.skipAutoExtractItems ? false : useAi,
         verifySqlSandbox,
@@ -1170,6 +1205,12 @@ export async function compileMaterialsDirectory(
         JSON.stringify(manifest, null, 2),
         "utf8"
       );
+
+      if (cached && cached.artifact_file !== artifactFilename) {
+        await fs
+          .unlink(path.join(subjOutDir, cached.artifact_file))
+          .catch(() => undefined);
+      }
 
       summary.filesCompiled += 1;
       summary.totalChunks += artifact.chunks.length;

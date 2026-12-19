@@ -151,4 +151,119 @@ describe("materials compiler", () => {
     expect(secondRun.filesCompiled).toBe(0);
     expect(secondRun.filesSkippedFromCache).toBe(2);
   }, 15_000);
+
+  it("preserves external_key and removes old artifact when updating curated JSON explanations", async () => {
+    const root = await makeTempDir();
+    const subjDir = path.join(root, "Mạng máy tính");
+    await fs.mkdir(subjDir, { recursive: true });
+    const itemsFile = path.join(subjDir, "demo.items.json");
+
+    await fs.writeFile(
+      itemsFile,
+      JSON.stringify([
+        {
+          item_type: "mcq",
+          topic_tag: "Subnetting",
+          difficulty_level: 2,
+          question_markdown: "Mạng `/27` có bao nhiêu bit host?",
+          options: ["5", "6", "7", "8"],
+          correct_answer: 0,
+          explanation: "Giải thích ngắn ban đầu.",
+        },
+      ]),
+      "utf8"
+    );
+
+    await compileMaterialsDirectory({
+      materialsRoot: root,
+      useAi: false,
+      verifySqlSandbox: false,
+      logger: { log: () => {}, warn: () => {}, error: () => {} },
+    });
+
+    const subjOutDir = path.join(root, ".compiled", "mang-may-tinh");
+    const manifestPath = path.join(subjOutDir, "manifest.json");
+    const firstManifest = JSON.parse(
+      await fs.readFile(manifestPath, "utf8")
+    ) as SubjectCompiledManifest;
+    const firstArtifactName = firstManifest.files["demo.items.json"].artifact_file;
+    const firstArtifact = JSON.parse(
+      await fs.readFile(path.join(subjOutDir, firstArtifactName), "utf8")
+    ) as { items: Array<{ external_key: string; content_json: { explanation: string } }> };
+    const firstKey = firstArtifact.items[0].external_key;
+    const firstUuid = deterministicUuid(`item:${firstKey}`);
+
+    await fs.writeFile(
+      itemsFile,
+      JSON.stringify([
+        {
+          item_type: "mcq",
+          topic_tag: "Subnetting",
+          difficulty_level: 2,
+          question_markdown: "Mạng `/27` có bao nhiêu bit host?",
+          options: ["5", "6", "7", "8"],
+          correct_answer: 0,
+          explanation: "Còn lại $32 - 27 = 5$ bit cho phần host.",
+        },
+      ]),
+      "utf8"
+    );
+
+    const recompile = await compileMaterialsDirectory({
+      materialsRoot: root,
+      useAi: false,
+      verifySqlSandbox: false,
+      logger: { log: () => {}, warn: () => {}, error: () => {} },
+    });
+    expect(recompile.filesCompiled).toBe(1);
+
+    const secondManifest = JSON.parse(
+      await fs.readFile(manifestPath, "utf8")
+    ) as SubjectCompiledManifest;
+    const secondArtifactName = secondManifest.files["demo.items.json"].artifact_file;
+    expect(secondArtifactName).not.toBe(firstArtifactName);
+
+    const dirEntries = await fs.readdir(subjOutDir);
+    expect(dirEntries).not.toContain(firstArtifactName);
+    expect(dirEntries).toContain(secondArtifactName);
+
+    const secondArtifact = JSON.parse(
+      await fs.readFile(path.join(subjOutDir, secondArtifactName), "utf8")
+    ) as { items: Array<{ external_key: string; content_json: { explanation: string } }> };
+    expect(secondArtifact.items[0].external_key).toBe(firstKey);
+    expect(deterministicUuid(`item:${secondArtifact.items[0].external_key}`)).toBe(firstUuid);
+    expect(secondArtifact.items[0].content_json.explanation).toBe(
+      "Còn lại $32 - 27 = 5$ bit cho phần host."
+    );
+  }, 15_000);
+
+  it("rejects malformed LaTeX inside MCQ explanation when compiling curated JSON", async () => {
+    const root = await makeTempDir();
+    const subjDir = path.join(root, "Mạng máy tính");
+    await fs.mkdir(subjDir, { recursive: true });
+    await fs.writeFile(
+      path.join(subjDir, "bad-exp.items.json"),
+      JSON.stringify([
+        {
+          item_type: "mcq",
+          topic_tag: "Test",
+          difficulty_level: 1,
+          question_markdown: "Câu hỏi hợp lệ?",
+          options: ["A", "B"],
+          correct_answer: 0,
+          explanation: "Lỗi công thức $\\frac{1}{2$",
+        },
+      ]),
+      "utf8"
+    );
+
+    await expect(
+      compileMaterialsDirectory({
+        materialsRoot: root,
+        useAi: false,
+        verifySqlSandbox: false,
+        logger: { log: () => {}, warn: () => {}, error: () => {} },
+      })
+    ).rejects.toThrow(/LaTeX/i);
+  }, 15_000);
 });

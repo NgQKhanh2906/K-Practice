@@ -2,7 +2,7 @@
   "relative_path": "mmt-ngan-hang-2.items.json",
   "title": "mmt-ngan-hang-2.items",
   "source_type": "docx",
-  "content_hash": "b90982db37d214b096c1f12f34ae60cf39b947267194903e2cbfcb05d36ad6bb",
+  "content_hash": "c8739eb2b4f7eac82a03603c882aefa40533683661af48224dcae1df2a0a71ba",
   "total_pages": 1,
   "raw_markdown": "<!-- PAGE:1 -->\n# Bộ câu hỏi biên soạn: mmt-ngan-hang-2.items\n- [MCQ] Trường Length trong phần tiêu đề của gói tin IP của một ứng dụng web có giá trị là 1000 byte. Vậy tổng chiều dài thực tối đa có thể có của thông điệp ứng dụng web là:\n- [MCQ] Tầng mạng chịu trách nhiệm:\n- [MCQ] Trễ truyền (transmission delay) phụ thuộc vào:\n- [MCQ] Mục đích của giao thức ICMP là:\n- [MCQ] Trường \"receive window\" trong phần tiêu đề (header) của TCP segment liên quan đến:\n- [MCQ] Địa chỉ nào dưới đây là địa chỉ MAC?\n- [MCQ] Đơn vị dữ liệu ở tầng Liên kết dữ liệu là:\n- [MCQ] Gói tin TCP yêu cầu kết nối sẽ có giá trị của các cờ là:\n- [MCQ] Có thể thông qua các mạng truy nhập nào để kết nối các hệ thống đầu cuối với mạng Internet?\n- [MCQ] Giả sử tất cả các máy tính thuê bao Internet của một ISP A khi truy cập vào website nhalaxanh.com đều bị chuyển hướng sang một trang web khác. Các máy tính thuê bao các ISP khác không gặp tình huống này. Nguyên nhân gây ra lỗi lớn nhất sẽ là:\n- [MCQ] Giả sử trường Length của một gói dữ liệu UDP có giá trị 1024. Phần dữ liệu thực sự sẽ có kích thước là:\n- [MCQ] Quan sát một người đang truy nhập một trang web, thấy người này gõ đường dẫn như sau: `http://www.minhminh.net:3333`. Hãy cho biết TCP port mà máy chủ web sử dụng:\n- [MCQ] Quá trình chuyển tiếp các gói tin (hay các đoạn dữ liệu) trên mạng được thực hiện thông qua các thiết bị:\n- [MCQ] Giả sử 3 trường dữ liệu đầu tiên trong một bản ghi DNS là `(rice.com, 126.6.8.16, A)`. Hãy chọn câu trả lời đúng:\n- [MCQ] Các giao thức trích xuất thư từ mail server:\n- [MCQ] Quá trình cho phép host tự động xin cấp phát địa chỉ IP từ DHCP server khi kết nối vào mạng theo trình tự các bước như sau:\n- [MCQ] MTU (Maximum Transfer Unit) là:\n- [MCQ] Giả sử thực thể tầng giao vận TCP A cần gửi 1500 byte cho thực thể giao vận TCP B. Gói thứ nhất chứa 1000 byte dữ liệu, trường Sequence Number của gói này là 200. Trường Sequence Number của gói thứ hai sẽ là:\n- [MCQ] Địa chỉ IP nào sau đây cùng địa chỉ mạng con (subnet) với địa chỉ IP `192.168.1.10/24`?\n- [MCQ] Web là ứng dụng hoạt động theo mô hình client/server, trong đó client là trình duyệt web, có nhiệm vụ:\n- [MCQ] Việc cập nhật thông tin bảng chuyển tiếp trong các bộ chuyển mạch (switch):\n- [MCQ] Trong cấu trúc khung (frame) của Ethernet, trường địa chỉ nguồn và địa chỉ đích là:\n- [MCQ] Bộ chuyển mạch (switch) hoạt động tại tầng nào trong mô hình TCP/IP?\n- [MCQ] Điều gì xảy ra khi máy tính A gửi quảng bá (broadcast) thông điệp ARP request đi tìm địa chỉ MAC của máy tính B trên cùng một mạng?\n- [MCQ] Cấu trúc chung của mạng Internet là:\n- [MCQ] Các trường nào trong phần tiêu đề IPv4 có liên quan đến việc phân mảnh/tập hợp lại gói tin?\n- [MCQ] Liên kết truyền thông trên mạng bao gồm:\n- [MCQ] DHCP server định dạng thông điệp DHCP ACK để gửi các thông tin về cho client yêu cầu bao gồm:\n- [MCQ] Đâu là các trường dữ liệu trong mỗi bảng ARP?\n- [MCQ] Trong giải thuật định tuyến trạng thái đường (Link state):\n- [MCQ] Thông điệp HTTP yêu cầu có định dạng tổng quát như sau:\n- [MCQ] HTTP client khởi tạo kết nối TCP với HTTP server trên cổng số:\n- [MCQ] Trong IPv4, lớp B có số NetIDs/HostIDs sử dụng tương ứng là:\n- [MCQ] Trễ xử lý tại nút mạng phụ thuộc vào:\n- [MCQ] Sau khi thực thể TCP gửi đi gói SYN segment với trường Sequence Number = 100, nó nhận được gói SYN-ACK với trường Sequence Number = 200. Trường Acknowledgment Number của gói SYN-ACK này sẽ là:\n- [MCQ] TCP socket được xác định bởi:\n- [MCQ] Nếu tốc độ đi đến liên kết vượt quá tốc độ truyền của liên kết trong một khoảng thời gian thì có hiện tượng gì xảy ra?\n- [MCQ] Thứ tự các tầng từ thấp đến cao trong mô hình TCP/IP:\n- [MCQ] Cấu trúc định dạng của địa chỉ IPv4 lớp A là:\n- [MCQ] Kết nối mạng có giá trị MTU (Maximum Transfer Unit) là 2024 byte. Kích thước gói dữ liệu lớn nhất có thể truyền qua kết nối này là:\n- [MCQ] Trong kiến trúc ứng dụng dạng Client/Server:\n- [MCQ] Ứng dụng nào sau đây được xây dựng theo mô hình client/server?\n- [MCQ] Trong kiến trúc ứng dụng dạng P2P (peer-to-peer):\n- [MCQ] Các phương pháp truy nhập đường truyền phân chia kênh cố định:\n- [MCQ] Khi phát hiện ra có hiện tượng mất mát do timeout, để tránh tắc nghẽn, TCP thực hiện:\n- [MCQ] Các ứng dụng nào sau đây dùng giao thức UDP tại tầng giao vận?\n- [MCQ] Trường Hop Limit trong phần tiêu đề gói tin IPv6 có ý nghĩa là:\n- [MCQ] IPv6 có không gian địa chỉ bao gồm:\n- [MCQ] Trường số thứ tự (sequence number) trong phần tiêu đề của TCP segment là:\n- [MCQ] Trong phân kênh hướng không kết nối, các gói tin nào sẽ được định hướng tới cùng socket tại đích?\n- [MCQ] Khi thực thể TCP gửi đi một SYNACK segment với trường Acknowledgement Number = 110, điều này có nghĩa là:\n- [MCQ] Giao thức OSPF sử dụng thuật toán tìm đường đi nào?\n- [MCQ] Giả sử cần truyền một gói tin có độ dài là $L = 18\\text{ Mb}$ trên 2 liên kết liền nhau, thông qua một bộ định tuyến, có tốc độ $R = 1.5\\text{ Mbps}$. Trễ truyền từ đầu cuối này đến đầu cuối kia là:\n- [MCQ] Giao thức nào dùng để chuyển đổi từ địa chỉ IP sang địa chỉ vật lý MAC?\n- [MCQ] Định danh (identifier) của tiến trình bao gồm:\n- [MCQ] Điều khiển luồng nghĩa là:\n- [MCQ] CSMA/CD là kiểu truy nhập đường truyền nào trong các kiểu sau đây?\n- [MCQ] Trường Checksum trong UDP segment có độ dài:\n- [MCQ] Bảng chuyển tiếp tại bộ định tuyến xác định:\n- [MCQ] Trên Internet, thư điện tử được gửi từ máy nguồn bằng cách thiết lập một kết nối TCP đến một cổng (port) cụ thể trên máy đích. Cổng đó là:",
   "chunks": [
@@ -73,6 +73,69 @@
   ],
   "items": [
     {
+      "external_key": "mang-may-tinh:mmt-ngan-hang-2.items.json:b90982db37d2:mcq:54",
+      "item_type": "mcq",
+      "topic_tag": "Đề thi Mạng máy tính (Mã 357)",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 6,
+      "content_json": {
+        "question_markdown": "Định danh (identifier) của tiến trình bao gồm:",
+        "options": [
+          "Địa chỉ IP của host",
+          "Địa chỉ IP và số hiệu cổng liên kết với tiến trình trên host",
+          "Địa chỉ IP nguồn và địa chỉ IP đích",
+          "Địa chỉ IP nguồn, số hiệu cổng nguồn, địa chỉ IP đích, số hiệu cổng đích"
+        ],
+        "correct_answer": 1,
+        "explanation": "Trong truyền thông mạng, địa chỉ IP chỉ định danh được máy chủ (host) trên Internet, nhưng trên một host có thể chạy đồng thời nhiều tiến trình khác nhau. Vì vậy, định danh (identifier) duy nhất của một tiến trình nhận thông điệp phải kết hợp cả địa chỉ IP của host và số hiệu cổng (port number) gắn với tiến trình đó. Bộ 4 giá trị ở phương án D là định danh của một kết nối TCP socket, không phải một tiến trình đơn lẻ.",
+        "source_page": 6
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-ngan-hang-2.items.json:b90982db37d2:mcq:7",
+      "item_type": "mcq",
+      "topic_tag": "Đề thi Mạng máy tính (Mã 357)",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "question_markdown": "Gói tin TCP yêu cầu kết nối sẽ có giá trị của các cờ là:",
+        "options": [
+          "RST=1, SYN=1",
+          "FIN=1, SYN=0",
+          "ACK=1, SYN=1",
+          "ACK=0, SYN=1"
+        ],
+        "correct_answer": 3,
+        "explanation": "Quá trình thiết lập kết nối TCP dùng cơ chế bắt tay 3 bước (3-way handshake). Ở bước đầu tiên, client gửi gói tin yêu cầu kết nối với cờ `SYN=1` và `ACK=0` để đồng bộ số thứ tự ban đầu (ISN) với server. Tổ hợp `ACK=1, SYN=1` là gói phản hồi ở bước thứ hai từ server (SYN-ACK), còn cờ `FIN=1` dùng trong quá trình đóng kết nối, và `RST=1` dùng để hủy kết nối đột ngột.",
+        "source_page": 1
+      }
+    },
+    {
+      "external_key": "mang-may-tinh:mmt-ngan-hang-2.items.json:b90982db37d2:mcq:53",
+      "item_type": "mcq",
+      "topic_tag": "Đề thi Mạng máy tính (Mã 357)",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 6,
+      "content_json": {
+        "question_markdown": "Giao thức nào dùng để chuyển đổi từ địa chỉ IP sang địa chỉ vật lý MAC?",
+        "options": [
+          "IP",
+          "TCP",
+          "ICMP",
+          "ARP"
+        ],
+        "correct_answer": 3,
+        "explanation": "Trong mạng cục bộ (LAN), khi một host hoặc router cần gửi Frame đến máy kế tiếp và đã biết địa chỉ IPv4 nhưng chưa biết địa chỉ vật lý MAC, nó dùng giao thức ARP (Address Resolution Protocol) để phát quảng bá truy vấn và ánh xạ từ IP sang MAC. ICMP là giao thức báo lỗi và chẩn đoán mạng (như lệnh ping), không làm nhiệm vụ phân giải địa chỉ.",
+        "source_page": 6
+      }
+    },
+    {
       "external_key": "mang-may-tinh:mmt-ngan-hang-2.items.json:b90982db37d2:mcq:0",
       "item_type": "mcq",
       "topic_tag": "Đề thi Mạng máy tính (Mã 357)",
@@ -89,7 +152,7 @@
           "968 byte"
         ],
         "correct_answer": 1,
-        "explanation": "Tổng gói IP dài 1000 byte; trừ tối thiểu 20 byte IP header và 20 byte TCP header (ứng dụng web dùng TCP) còn lại tối đa 960 byte dữ liệu ứng dụng.",
+        "explanation": "Gói tin IP chứa toàn bộ tiêu đề tầng mạng, tiêu đề tầng giao vận và dữ liệu ứng dụng. Theo chuẩn, tiêu đề IPv4 tối thiểu là $20$ byte và ứng dụng web dùng giao thức TCP có tiêu đề tối thiểu $20$ byte (khi không có trường Options). Do đó, phần dữ liệu ứng dụng tối đa là $1000 - 20 - 20 = 960$ byte. Phương án `968 byte` sai do nhầm TCP với UDP (tiêu đề $8$ byte), còn `1040` và `1080` sai do cộng nhầm tiêu đề.",
         "source_page": 1
       }
     },
@@ -110,7 +173,7 @@
           "Dựa trên địa chỉ IP đích có trong gói tin để quyết định chọn đường thích hợp cho gói tin"
         ],
         "correct_answer": 3,
-        "explanation": "Tầng mạng thực hiện định tuyến và chuyển tiếp gói tin dựa trên địa chỉ IP đích.",
+        "explanation": "Trong mô hình TCP/IP và OSI, tầng mạng (Network Layer) đảm nhận chức năng định tuyến và chuyển tiếp gói tin (datagram) từ mạng nguồn đến mạng đích dựa vào địa chỉ IP đích ghi trong tiêu đề gói tin. Phương án chia gói thành khung (Frame) thuộc tầng Liên kết dữ liệu (tầng 2), còn việc phát hiện mất gói và truyền lại là nhiệm vụ bảo đảm độ tin cậy của tầng Giao vận (TCP).",
         "source_page": 1
       }
     },
@@ -131,7 +194,7 @@
           "Chiều dài của gói tin và băng thông của liên kết"
         ],
         "correct_answer": 3,
-        "explanation": "Trễ truyền tải $d_{trans} = L/R$, phụ thuộc vào độ dài gói tin $L$ và tốc độ (băng thông) liên kết $R$.",
+        "explanation": "Trễ truyền tải (transmission delay) là thời gian đẩy toàn bộ các bit của một gói tin lên đường truyền vật lý, tính theo công thức $d_{\\text{trans}} = L/R$, trong đó $L$ là chiều dài gói tin (bit) và $R$ là băng thông liên kết (bps). Cần phân biệt với trễ lan truyền (phụ thuộc chiều dài liên kết), trễ xử lý (kiểm tra lỗi, chọn cổng ra) và trễ hàng đợi (mức độ tắc nghẽn router).",
         "source_page": 1
       }
     },
@@ -152,7 +215,7 @@
           "Báo cáo lỗi trong quá trình truyền thông tin tại tầng mạng"
         ],
         "correct_answer": 3,
-        "explanation": "ICMP dùng để báo cáo lỗi và chẩn đoán tình trạng truyền gói tin ở tầng mạng.",
+        "explanation": "ICMP (Internet Control Message Protocol) là giao thức phụ trợ ở tầng mạng, dùng để báo cáo lỗi truyền dẫn (như không tới được đích, hết TTL) và gửi thông điệp điều khiển, chẩn đoán mạng (được công cụ `ping`, `traceroute` sử dụng). ICMP không thực hiện định tuyến gói tin vì đó là nhiệm vụ của các giao thức định tuyến như OSPF, RIP hay BGP, và cũng không trao đổi dữ liệu người dùng.",
         "source_page": 1
       }
     },
@@ -173,7 +236,7 @@
           "Kích thước bộ đệm của bên nhận"
         ],
         "correct_answer": 0,
-        "explanation": "Receive window (`rwnd`) cho biết dung lượng bộ đệm còn trống mà bên nhận sẵn sàng tiếp nhận.",
+        "explanation": "Trường `receive window` (`rwnd`) trong tiêu đề TCP phục vụ cơ chế điều khiển luồng (flow control), giúp bên nhận thông báo cho bên gửi biết dung lượng bộ đệm còn trống hiện tại, tức lượng byte tối đa bên nhận có thể tiếp nhận thêm mà không bị tràn. Không nên nhầm với tổng kích thước bộ đệm bên nhận (vì một phần bộ đệm có thể đang chứa dữ liệu chờ ứng dụng đọc) hay bộ đệm bên gửi.",
         "source_page": 1
       }
     },
@@ -194,7 +257,7 @@
           "19-22-01-63-25"
         ],
         "correct_answer": 2,
-        "explanation": "Địa chỉ MAC gồm 48 bit biểu diễn bởi 6 cặp số hệ thập lục phân (0-9, A-F): `00-00-12-34-FE-AA`.",
+        "explanation": "Địa chỉ MAC (Media Access Control) ở tầng Liên kết dữ liệu dài $48$ bit ($6$ byte), thường biểu diễn bằng $6$ cặp ký tự hệ thập lục phân (`0`–`9`, `A`–`F`), nên `00-00-12-34-FE-AA` là hợp lệ. Phương án `192.201.63.251` là địa chỉ IPv4, `0000.1234.FEG` sai vì chứa ký tự `G` không thuộc hệ cơ số 16 và thiếu độ dài, còn `19-22-01-63-25` chỉ có $5$ byte ($40$ bit).",
         "source_page": 1
       }
     },
@@ -215,28 +278,7 @@
           "Datagram"
         ],
         "correct_answer": 2,
-        "explanation": "Ở tầng Liên kết dữ liệu, đơn vị dữ liệu gọi là Frame (khung).",
-        "source_page": 1
-      }
-    },
-    {
-      "external_key": "mang-may-tinh:mmt-ngan-hang-2.items.json:b90982db37d2:mcq:7",
-      "item_type": "mcq",
-      "topic_tag": "Đề thi Mạng máy tính (Mã 357)",
-      "taxonomy_tag": null,
-      "difficulty_level": 1,
-      "confidence_score": 1,
-      "source_page": 1,
-      "content_json": {
-        "question_markdown": "Gói tin TCP yêu cầu kết nối sẽ có giá trị của các cờ là:",
-        "options": [
-          "RST=1, SYN=1",
-          "FIN=1, SYN=0",
-          "ACK=1, SYN=1",
-          "ACK=0, SYN=1"
-        ],
-        "correct_answer": 3,
-        "explanation": "Bước 1 trong bắt tay 3 bước TCP gửi gói SYN với `SYN=1` và `ACK=0`.",
+        "explanation": "Trong mô hình phân tầng TCP/IP, mỗi tầng đóng gói dữ liệu thành một đơn vị dữ liệu giao thức (PDU) riêng: tầng Ứng dụng là Message, tầng Giao vận là Segment, tầng Mạng là Datagram (gói tin), và tầng Liên kết dữ liệu (Data Link Layer) là Frame (khung). Frame bổ sung thêm tiêu đề MAC (và trailer kiểm tra lỗi như CRC trong Ethernet) để truyền qua từng liên kết cụ thể.",
         "source_page": 1
       }
     },
@@ -257,7 +299,7 @@
           "Mạng truy nhập di động"
         ],
         "correct_answer": 2,
-        "explanation": "Các mạng truy nhập phổ biến gồm mạng khu dân cư, mạng tổ chức, mạng di động và các hệ thống mạng cáp.",
+        "explanation": "Mạng truy nhập (access network) là lớp mạng kết nối trực tiếp các thiết bị đầu cuối (end systems) tới router biên đầu tiên của Internet. Theo giáo trình chuẩn, có thể truy nhập qua mạng khu dân cư (DSL, FTTH), mạng của tổ chức/doanh nghiệp (Ethernet, Wi-Fi), mạng di động (3G/4G/5G) và các hệ thống mạng cáp. Các phương án còn lại đều liệt kê thiếu ít nhất một loại mạng truy nhập này.",
         "source_page": 1
       }
     },
@@ -278,7 +320,7 @@
           "Website nhalaxanh.com bị lỗi"
         ],
         "correct_answer": 2,
-        "explanation": "Chỉ thuê bao dùng DNS cục bộ của ISP A bị phân giải sai sang địa chỉ khác -> DNS server của ISP A bị lỗi hoặc bị đầu độc cache.",
+        "explanation": "Khi mọi thuê bao của riêng ISP A truy cập `nhalaxanh.com` đều bị chuyển hướng sang trang khác trong khi thuê bao ISP khác vẫn bình thường, nguyên nhân nhiều khả năng nhất nằm ở DNS server cục bộ của ISP A bị lỗi cấu hình hoặc nhiễm độc bộ nhớ đệm (DNS cache poisoning), trả về IP sai cho tên miền đó. Nếu do website gốc bị lỗi hoặc máy tính nhiễm virus cục bộ thì phạm vi ảnh hưởng sẽ không khớp hiện tượng này.",
         "source_page": 2
       }
     },
@@ -299,7 +341,7 @@
           "1016 byte"
         ],
         "correct_answer": 3,
-        "explanation": "Header UDP cố định 8 byte, nên phần dữ liệu thực sự = 1024 - 8 = 1016 byte.",
+        "explanation": "Gói tin UDP (User Datagram Protocol) ở tầng Giao vận có phần tiêu đề cố định dài $8$ byte (gồm $4$ trường mỗi trường $2$ byte: Source Port, Destination Port, Length, Checksum). Do trường Length tính tổng cả tiêu đề lẫn dữ liệu, phần dữ liệu thực sự (payload) là $1024 - 8 = 1016$ byte. Đáp án `1024 byte` sai do quên trừ header, còn `1032 byte` sai do cộng nhầm thay vì trừ.",
         "source_page": 2
       }
     },
@@ -320,7 +362,7 @@
           "Port tùy ý"
         ],
         "correct_answer": 0,
-        "explanation": "Đáp án theo đề là port 3333 được cấu hình riêng cho máy chủ web này (không dùng port mặc định 80).",
+        "explanation": "Giao thức HTTP của máy chủ web dùng số hiệu cổng mặc định (well-known port) là `80`. Khi URL ghi rõ `:3333` ở cuối (`http://www.minhminh.net:3333`), trình duyệt sẽ kết nối tới TCP port `3333` nằm trong dải Registered Port (`1024`–`49151`). Theo quy ước đề thi ngân hàng PTIT, `3333` được hiểu là port cấu hình dành riêng cho máy chủ web này để thay thế cổng mặc định `80`.",
         "source_page": 2
       }
     },
@@ -341,7 +383,7 @@
           "Bộ định tuyến (router)"
         ],
         "correct_answer": 2,
-        "explanation": "Các thiết bị chuyển mạch gói trên mạng gồm bộ định tuyến (router) và bộ chuyển mạch (switch).",
+        "explanation": "Trên mạng chuyển mạch gói, việc chuyển tiếp các gói tin và khung dữ liệu qua các chặng trung gian do hai thiết bị chính đảm nhiệm là bộ chuyển mạch (`switch`) ở tầng Liên kết dữ liệu (chuyển tiếp Frame theo địa chỉ MAC) và bộ định tuyến (`router`) ở tầng Mạng (chuyển tiếp Datagram theo địa chỉ IP). Máy chủ (`server`) là hệ thống đầu cuối tạo hoặc tiêu thụ dữ liệu, không phải thiết bị chuyển tiếp trung gian.",
         "source_page": 2
       }
     },
@@ -362,7 +404,7 @@
           "`rice.com` là tên máy, `126.6.8.16` là địa chỉ IP của server có thẩm quyền với máy này"
         ],
         "correct_answer": 2,
-        "explanation": "Bản ghi DNS kiểu `A` ánh xạ trực tiếp tên máy (hostname) sang địa chỉ IPv4 của máy đó.",
+        "explanation": "Mỗi bản ghi tài nguyên DNS (Resource Record) có cấu trúc cơ bản `(Name, Value, Type, TTL)`. Khi `Type` là `A` (Address), bản ghi dùng để ánh xạ trực tiếp từ tên máy (hostname) là `rice.com` sang địa chỉ IPv4 `126.6.8.16` của chính máy đó. Phương án nêu IP của máy chủ có thẩm quyền là nhầm sang bản ghi `NS`, còn phương án nêu bí danh là nhầm sang bản ghi `CNAME`.",
         "source_page": 2
       }
     },
@@ -383,7 +425,7 @@
           "HTTP, SMTP, POP"
         ],
         "correct_answer": 2,
-        "explanation": "POP3, IMAP và HTTP (webmail) dùng để truy cập/lấy thư từ mail server; SMTP chỉ dùng để gửi/đẩy thư (trong ảnh gốc đánh dấu nhầm A).",
+        "explanation": "Trong hệ thống thư điện tử, cần tách biệt giao thức gửi thư và giao thức trích xuất thư. `SMTP` là giao thức đẩy (push) dùng để chuyển thư từ máy gửi lên mail server và giữa các mail server với nhau. Để người dùng đọc và lấy thư về từ mail server, ta dùng các giao thức truy nhập/trích xuất (pull) gồm `POP3`, `IMAP` hoặc `HTTP` (đối với webmail). Vì vậy mọi phương án có `SMTP` đều sai.",
         "source_page": 2
       }
     },
@@ -404,7 +446,7 @@
           "(1) Host broadcasts thông điệp \"DHCP discover\" -> (2) DHCP server đáp ứng với \"DHCP offer\" -> (3) Host gửi thông điệp \"DHCP request\" -> (4) DHCP server gửi \"DHCP ack\""
         ],
         "correct_answer": 3,
-        "explanation": "Quy trình 4 bước chuẩn của DHCP là DORA: Discover -> Offer -> Request -> ACK.",
+        "explanation": "DHCP tự động cấp phát cấu hình mạng cho host mới theo trình tự 4 bước chuẩn **DORA**: (1) `DHCP Discover` (host gửi broadcast tìm server), (2) `DHCP Offer` (server phản hồi đề nghị một địa chỉ IP), (3) `DHCP Request` (host gửi yêu cầu xác nhận chọn đề nghị đó), (4) `DHCP ACK` (server xác nhận cấp phát chính thức). Các phương án khác đều đảo ngược trình tự logic giữa bước tìm kiếm, chào giá và xác nhận.",
         "source_page": 2
       }
     },
@@ -425,7 +467,7 @@
           "Kích thước khung (frame) lớn nhất có thể được truyền trên một liên kết"
         ],
         "correct_answer": 3,
-        "explanation": "MTU là kích thước tối đa của đơn vị truyền trên một liên kết tầng Liên kết dữ liệu (trong ảnh gốc khoanh nhầm C).",
+        "explanation": "MTU (Maximum Transfer Unit hay Maximum Transmission Unit) là kích thước khung dữ liệu (frame) tối đa có thể truyền qua một liên kết vật lý tại tầng Liên kết dữ liệu (ví dụ Ethernet chuẩn có MTU tải trọng thường là `1500` byte). Cần phân biệt với kích thước truyền từ nguồn đến đích (vì đường đi qua nhiều liên kết khác MTU phải xét Path MTU) và không phải kích thước bộ đệm bên nhận.",
         "source_page": 2
       }
     },
@@ -446,7 +488,7 @@
           "2500"
         ],
         "correct_answer": 0,
-        "explanation": "Gói 1 mang 1000 byte từ 200 đến 1199, nên byte đầu tiên của gói 2 có số thứ tự là 200 + 1000 = 1200.",
+        "explanation": "TCP đánh số thứ tự (Sequence Number) theo từng byte trong luồng dữ liệu. Gói thứ nhất bắt đầu ở byte số $200$ và chứa $1000$ byte dữ liệu, tức bao gồm các byte từ $200$ đến $1199$. Do đó, byte đầu tiên của gói thứ hai có số thứ tự là $200 + 1000 = 1200$. Đáp án `1201` là lỗi phổ biến do cộng dư $1$ (off-by-one), còn `1700` sai do lấy nhầm tổng $1500$ byte cộng vào $200$.",
         "source_page": 2
       }
     },
@@ -467,7 +509,7 @@
           "192.168.15.12/24"
         ],
         "correct_answer": 0,
-        "explanation": "Prefix `/24` có NetID là `192.168.1.0`, `192.168.1.30/24` cùng subnet và hợp lệ (octet `256` không hợp lệ).",
+        "explanation": "Với độ dài tiền tố `/24` (tương ứng Subnet Mask `255.255.255.0`), $24$ bit đầu hay $3$ octet đầu xác định địa chỉ mạng con (NetID) là `192.168.1.0`. Do đó `192.168.1.30/24` thuộc cùng subnet và hợp lệ. Đáp án `192.168.1.256/24` sai vì mỗi octet $8$ bit chỉ nhận giá trị trong đoạn từ $0$ đến $255$, còn `192.168.10.5/24` và `192.168.15.12/24` khác octet thứ ba nên thuộc các subnet khác.",
         "source_page": 3
       }
     },
@@ -488,7 +530,7 @@
           "Hiển thị các đối tượng web"
         ],
         "correct_answer": 2,
-        "explanation": "Trình duyệt web (HTTP client) gửi HTTP request, nhận HTTP response và phân tích hiển thị các đối tượng web.",
+        "explanation": "Trong mô hình client/server của Web, trình duyệt (web browser) đóng vai trò HTTP client và đảm nhiệm trọn vẹn 3 nhiệm vụ: gửi thông điệp yêu cầu HTTP (HTTP request) tới máy chủ web, nhận thông điệp phản hồi HTTP (HTTP response) trả về, sau đó phân tích mã nguồn (HTML, CSS, ảnh...) để hiển thị đối tượng web cho người dùng. Phương án chỉ gửi phản hồi là vai trò của web server, các đáp án còn lại đều mô tả thiếu.",
         "source_page": 3
       }
     },
@@ -509,7 +551,7 @@
           "Một phần tự động bởi bộ chuyển mạch và một phần được thực hiện bởi người quản trị mạng"
         ],
         "correct_answer": 1,
-        "explanation": "Switch tầng 2 tự học (self-learning) địa chỉ MAC nguồn của các frame đi qua từng cổng để cập nhật bảng chuyển mạch tự động.",
+        "explanation": "Bộ chuyển mạch (`switch`) tầng 2 hoạt động theo nguyên lý cắm-và-chạy (plug-and-play) nhờ cơ chế tự học (self-learning). Mỗi khi một Frame đi tới cổng của switch, thiết bị tự đọc địa chỉ MAC nguồn rồi lưu ánh xạ `(MAC nguồn, cổng vào, thời gian sống)` vào bảng chuyển tiếp (switch table) mà không cần người quản trị hay người dùng nhập tay. Các mục không còn hoạt động sẽ tự xóa khi hết hạn.",
         "source_page": 3
       }
     },
@@ -530,7 +572,7 @@
           "Một địa chỉ là IPv4, một địa chỉ là IPv6"
         ],
         "correct_answer": 0,
-        "explanation": "Ethernet hoạt động ở tầng Liên kết dữ liệu nên dùng địa chỉ MAC 48-bit.",
+        "explanation": "Ethernet là giao thức phổ biến ở tầng Liên kết dữ liệu (Data Link Layer), phục vụ chuyển tiếp Frame giữa hai card mạng trực tiếp trong cùng một mạng LAN. Do đó, trường địa chỉ nguồn (Source Address) và địa chỉ đích (Destination Address) trong tiêu đề Ethernet Frame đều là địa chỉ vật lý `MAC` $48$ bit. Địa chỉ IPv4/IPv6 nằm ở tiêu đề gói tin tầng Mạng được đóng gói bên trong phần dữ liệu của Frame.",
         "source_page": 3
       }
     },
@@ -551,7 +593,7 @@
           "Tầng ứng dụng (Application Layer)"
         ],
         "correct_answer": 1,
-        "explanation": "Switch truyền thống xử lý frame và địa chỉ MAC tại tầng Liên kết dữ liệu.",
+        "explanation": "Bộ chuyển mạch (`switch`) truyền thống đọc tiêu đề Frame Ethernet và ra quyết định chuyển tiếp dựa trên địa chỉ MAC, nên hoạt động tại tầng Liên kết dữ liệu (Data Link Layer, tầng 2). Để phân biệt: bộ định tuyến (`router`) xử lý địa chỉ IP tại tầng Mạng (Network Layer), còn tầng Giao vận (Transport Layer) làm việc với Segment/Datagram và số hiệu cổng (Port).",
         "source_page": 3
       }
     },
@@ -572,7 +614,7 @@
           "Máy chủ DNS sẽ trả lời A với địa chỉ MAC của B"
         ],
         "correct_answer": 0,
-        "explanation": "ARP Request gửi broadcast trong LAN, mọi host nhận nhưng chỉ host có IP khớp mới gửi ARP Reply unicast về A.",
+        "explanation": "Khi cần tìm địa chỉ MAC ứng với IP của B trong cùng LAN, máy A gửi `ARP Request` tới địa chỉ broadcast `FF-FF-FF-FF-FF-FF`. Mọi thiết bị trong cùng miền quảng bá đều nhận và kiểm tra IP đích trong gói, nhưng chỉ máy B có địa chỉ IP khớp mới gửi lại `ARP Reply` dạng unicast chứa MAC của mình cho A. Router mặc định không chuyển tiếp broadcast ARP sang mạng khác, còn DNS chỉ phân giải tên miền sang IP.",
         "source_page": 3
       }
     },
@@ -593,7 +635,7 @@
           "Tất cả các phần tử của mạng được kết nối ngang hàng với nhau"
         ],
         "correct_answer": 1,
-        "explanation": "Internet là mạng của các mạng gồm nhiều ISP kết nối phân cấp (Access, Regional, Tier-1 ISP).",
+        "explanation": "Internet được thiết kế như một mạng của các mạng (network of networks), trong đó rất nhiều nhà cung cấp dịch vụ (ISP) kết nối với nhau theo cấu trúc phân cấp gồm Access ISP, Regional ISP và Tier-1 ISP (kèm các kết nối ngang hàng peering tại IXP). Không phải mọi ISP đều nối ngang hàng trực tiếp với nhau, và cấu trúc kết nối mạng cũng không phân cấp theo cấp hành chính của cơ quan đăng ký.",
         "source_page": 3
       }
     },
@@ -614,7 +656,7 @@
           "Địa chỉ nguồn (source IP address), cờ (flags), vị trí tương đối của đoạn (fragment offset)"
         ],
         "correct_answer": 0,
-        "explanation": "Ba trường phục vụ phân mảnh trong IPv4 header là Identification, Flags và Fragment Offset.",
+        "explanation": "Khi gói tin IPv4 vượt quá MTU của một liên kết, router phải phân mảnh gói tin đó và ghi thông tin vào 3 trường của tiêu đề IPv4: `Identification` (mã định danh chung cho các mảnh cùng gói gốc), `Flags` (cờ báo có cho phân mảnh hay còn mảnh tiếp theo `MF`), và `Fragment Offset` (vị trí tương đối của mảnh theo bội số $8$ byte) để đích ghép lại chính xác. Địa chỉ IP và trường Length không dùng để định vị mảnh.",
         "source_page": 3
       }
     },
@@ -635,7 +677,7 @@
           "Các loại liên kết không dây (sóng radio, sóng vệ tinh)"
         ],
         "correct_answer": 2,
-        "explanation": "Liên kết truyền thông gồm hai nhóm phương tiện vật lý là hữu tuyến (cáp đồng, cáp quang) và vô tuyến (radio, vệ tinh).",
+        "explanation": "Liên kết truyền thông (communication links) là các môi trường truyền dẫn vật lý nối giữa các nút mạng để truyền tín hiệu bit, chia thành hai nhóm: hữu tuyến (cáp đồng xoắn đôi, cáp đồng trục, cáp quang) và vô tuyến (sóng radio, vi ba, vệ tinh). Phương án đầu tiên sai vì gộp thêm bộ định tuyến (`router`) và bộ chuyển mạch (`switch`), đây là các thiết bị chuyển mạch gói chứ không phải liên kết truyền thông.",
         "source_page": 3
       }
     },
@@ -656,7 +698,7 @@
           "Địa chỉ IP của client, địa chỉ IP của bộ định tuyến đầu tiên mà client tiếp xúc"
         ],
         "correct_answer": 1,
-        "explanation": "DHCP ACK thường cấp cho client đủ bộ thông tin cấu hình gồm IP được gán, Subnet Mask, Default Gateway (router đầu tiên) và tên/IP máy chủ DNS (trong ảnh gốc khoanh thiếu mục DNS).",
+        "explanation": "Khi cấp phát địa chỉ động qua DHCP, ngoài địa chỉ IP dành cho client và mặt nạ mạng (Subnet Mask), thông điệp `DHCP ACK` còn cung cấp đầy đủ các tham số tối thiểu để máy kết nối ra Internet gồm địa chỉ IP của bộ định tuyến đầu tiên (default gateway) và tên cùng địa chỉ IP của máy chủ DNS cục bộ. Các phương án còn lại đều thiếu ít nhất một trong ba thành phần cấu hình cốt lõi này.",
         "source_page": 4
       }
     },
@@ -677,7 +719,7 @@
           "(địa chỉ IP, địa chỉ MAC)"
         ],
         "correct_answer": 2,
-        "explanation": "Mỗi mục trong bảng ARP lưu bộ 3: địa chỉ IP, địa chỉ MAC tương ứng và thời gian sống TTL (câu gốc không đánh dấu).",
+        "explanation": "Mỗi mục (entry) trong bảng ánh xạ ARP của host hoặc router gồm bộ ba trường `(IP address, MAC address, TTL)`, cho biết địa chỉ IP nào tương ứng với địa chỉ MAC nào trong cùng LAN và thời gian sống `TTL` (Time To Live) trước khi mục đó bị xóa để làm mới. Phương án thiếu `TTL` là chưa đầy đủ, còn phương án ghi \"địa chỉ IP nguồn\" là sai bản chất vì bảng lưu địa chỉ IP của các máy đích/lân cận trong mạng.",
         "source_page": 4
       }
     },
@@ -698,7 +740,7 @@
           "Mỗi nút chỉ biết thông tin về các nút trên đường đi hướng tới đích"
         ],
         "correct_answer": 2,
-        "explanation": "Nhờ flooding LSA, mọi router trong thuật toán Link State đều nắm toàn bộ topology mạng và trọng số các liên kết.",
+        "explanation": "Trong giải thuật định tuyến trạng thái đường (Link State, ví dụ OSPF dùng Dijkstra), mọi router đều quảng bá gói tin trạng thái liên kết (LSA) cho toàn mạng. Nhờ đó, tất cả các nút đều nắm được đầy đủ sơ đồ cấu trúc mạng (topology) và chi phí (cost) của mọi liên kết để tự tính đường đi ngắn nhất. Phương án chỉ biết thông tin các nút lân cận là đặc trưng của thuật toán Distance Vector (như RIP).",
         "source_page": 4
       }
     },
@@ -719,7 +761,7 @@
           "Dòng yêu cầu (request line), các dòng tiêu đề (header lines) và phần thân (entity body)"
         ],
         "correct_answer": 3,
-        "explanation": "Cấu trúc HTTP Request gồm Request line, Header lines, một dòng trống (CRLF) và Entity body.",
+        "explanation": "Ở tầng Ứng dụng, thông điệp HTTP Request theo định dạng chuẩn gồm ba phần chính: dòng yêu cầu (`request line` chứa method, URL, phiên bản HTTP), các dòng tiêu đề (`header lines` chứa siêu dữ liệu) và phần thân (`entity body`, cách tiêu đề bằng một dòng trống `CRLF`). Phương án A sai vì thêm trường \"mã lệnh\" tách rời và thuật ngữ \"chấm lệnh\" không chuẩn; các phương án B và C thiếu thành phần bắt buộc.",
         "source_page": 4
       }
     },
@@ -740,7 +782,7 @@
           "25"
         ],
         "correct_answer": 0,
-        "explanation": "Cổng mặc định chuẩn của HTTP là 80.",
+        "explanation": "Trong mô hình Client/Server của tầng Ứng dụng, HTTP là giao thức hoạt động trên nền kết nối TCP để đảm bảo truyền tải tin cậy, sử dụng cổng mặc định chuẩn (well-known port) là `80` (còn HTTPS dùng cổng `443`). Cổng `25` là cổng mặc định của SMTP dùng để gửi thư điện tử, còn `404` là mã trạng thái HTTP (Not Found) chứ không phải số hiệu cổng TCP.",
         "source_page": 4
       }
     },
@@ -761,7 +803,7 @@
           "$2^{11}/2^{21}-2$"
         ],
         "correct_answer": 1,
-        "explanation": "Lớp B có 2 bit đầu cố định (`10`), còn 14 bit cho NetID ($2^{14}$ mạng) và 16 bit cho HostID ($2^{16}-2$ host).",
+        "explanation": "Địa chỉ IPv4 dài 32 bit được chia theo lớp dựa vào các bit đầu của octet thứ nhất. Với lớp B, 2 bit đầu cố định là `10`, phần NetID chiếm tổng cộng 16 bit đầu nên còn $16 - 2 = 14$ bit thay đổi, tạo ra $2^{14}$ mạng. Phần HostID chiếm 16 bit cuối, trừ 2 địa chỉ dành riêng (địa chỉ mạng và broadcast) còn $2^{16} - 2$ host. Lớp A mới dùng 24 bit cho HostID và lớp C dùng 24 bit cho NetID.",
         "source_page": 4
       }
     },
@@ -782,28 +824,7 @@
           "Mức độ tắc nghẽn của bộ định tuyến"
         ],
         "correct_answer": 1,
-        "explanation": "Trễ xử lý (processing delay) là thời gian kiểm tra lỗi bit ở header và tra bảng xác định cổng ra.",
-        "source_page": 4
-      }
-    },
-    {
-      "external_key": "mang-may-tinh:mmt-ngan-hang-2.items.json:b90982db37d2:mcq:34",
-      "item_type": "mcq",
-      "topic_tag": "Đề thi Mạng máy tính (Mã 357)",
-      "taxonomy_tag": null,
-      "difficulty_level": 2,
-      "confidence_score": 1,
-      "source_page": 4,
-      "content_json": {
-        "question_markdown": "Sau khi thực thể TCP gửi đi gói SYN segment với trường Sequence Number = 100, nó nhận được gói SYN-ACK với trường Sequence Number = 200. Trường Acknowledgment Number của gói SYN-ACK này sẽ là:",
-        "options": [
-          "100",
-          "101",
-          "200",
-          "201"
-        ],
-        "correct_answer": 1,
-        "explanation": "Gói SYN chiếm 1 số thứ tự ảo nên bên nhận kỳ vọng byte tiếp theo `ACK = 100 + 1 = 101` (ảnh gốc khoanh nhầm D).",
+        "explanation": "Tại mỗi bộ định tuyến (router), tổng trễ nút mạng gồm bốn thành phần: trễ xử lý, trễ xếp hàng, trễ truyền và trễ lan truyền. Trễ xử lý ($d_{proc}$) là thời gian router kiểm tra lỗi bit trong header và tra bảng chuyển tiếp để xác định cổng ra cho gói tin. Phương án A mô tả trễ truyền ($L/R$), C là trễ lan truyền ($d/s$), còn D mô tả trễ xếp hàng (queuing delay).",
         "source_page": 4
       }
     },
@@ -824,7 +845,7 @@
           "Địa chỉ IP nguồn, số port nguồn, địa chỉ IP đích"
         ],
         "correct_answer": 2,
-        "explanation": "Mỗi kết nối TCP socket được định danh duy nhất bởi bộ 4: `(Source IP, Source Port, Dest IP, Dest Port)`.",
+        "explanation": "Tại tầng Giao vận, TCP thực hiện phân kênh hướng kết nối (connection-oriented demultiplexing) để phân biệt chính xác từng luồng dữ liệu đồng thời từ nhiều client khác nhau tới cùng một server. Vì vậy, mỗi TCP socket được định danh duy nhất bởi bộ 4 thông số: (`Source IP`, `Source Port`, `Destination IP`, `Destination Port`). Phương án B chỉ đủ nếu là phân kênh trên giao thức UDP không kết nối.",
         "source_page": 4
       }
     },
@@ -845,7 +866,7 @@
           "Các gói tin sẽ phải xếp hàng chờ đợi để được truyền, và nếu bộ nhớ đệm bị đầy thì có gói tin có thể bị mất"
         ],
         "correct_answer": 3,
-        "explanation": "Gói tin đến nhanh hơn tốc độ đẩy sẽ tích tụ trong hàng đợi (queue), nếu tràn bộ đệm sẽ bị hủy (packet loss).",
+        "explanation": "Tại bộ định tuyến, mỗi liên kết ra chỉ có thể truyền dữ liệu với tốc độ tối đa bằng băng thông của nó. Khi tốc độ gói tin đến vượt quá tốc độ truyền trong một khoảng thời gian, các gói đến sau phải nằm trong hàng đợi (output buffer) chờ đến lượt; nếu tình trạng kéo dài khiến bộ đệm đầy, gói mới đến sẽ bị hủy gây mất gói (packet loss). Gói tin không bị mất ngay lập tức nếu bộ đệm vẫn còn chỗ trống.",
         "source_page": 4
       }
     },
@@ -866,7 +887,7 @@
           "Vật lý, Liên kết dữ liệu, Giao vận, Ứng dụng, Mạng"
         ],
         "correct_answer": 1,
-        "explanation": "Mô hình TCP/IP 5 tầng từ thấp đến cao: Vật lý -> Liên kết dữ liệu -> Mạng -> Giao vận -> Ứng dụng.",
+        "explanation": "Theo giáo trình Mạng máy tính chuẩn (Kurose-Ross và PTIT), ngăn xếp giao thức Internet TCP/IP 5 tầng sắp xếp từ dưới lên trên là: Vật lý (Physical), Liên kết dữ liệu (Data Link), Mạng (Network), Giao vận (Transport) và Ứng dụng (Application). Tầng dưới cung cấp dịch vụ cho tầng kề trên, còn dữ liệu khi gửi sẽ được đóng gói (encapsulation) từ trên xuống. Các phương án còn lại đều đảo sai thứ tự các tầng.",
         "source_page": 4
       }
     },
@@ -887,7 +908,7 @@
           "Bit 1-2: 10, bit 3-16: NetID, 17-32: HostID"
         ],
         "correct_answer": 1,
-        "explanation": "Lớp A bắt đầu bằng bit `0`, bit 2-8 là NetID (tổng 8 bit), bit 9-32 là HostID (24 bit).",
+        "explanation": "Địa chỉ IPv4 có độ dài 32 bit (từ bit 1 đến bit 32). Với lớp A, bit đầu tiên (bit 1) luôn cố định bằng `0`, 7 bit tiếp theo (bit 2 đến 8) thuộc phần định danh mạng NetID, và 24 bit còn lại (bit 9 đến 32) thuộc phần định danh máy trạm HostID. Phương án D (bắt đầu bằng `10`, HostID từ bit 17 đến 32) là cấu trúc của địa chỉ lớp B; còn A và C không khớp định dạng chuẩn nào.",
         "source_page": 5
       }
     },
@@ -908,7 +929,7 @@
           "2032 byte"
         ],
         "correct_answer": 2,
-        "explanation": "MTU = 2024 byte quy định kích thước tối đa của toàn bộ gói tin tầng Mạng truyền trực tiếp trong payload một frame trên liên kết.",
+        "explanation": "MTU (Maximum Transmission Unit) là kích thước tối đa của toàn bộ gói tin tầng Mạng (gồm cả phần tiêu đề IP và dữ liệu bên trong) có thể đặt vừa trong phần payload của một Frame ở tầng Liên kết dữ liệu. Với `MTU = 2024` byte, kích thước gói tin lớn nhất truyền trực tiếp không cần phân mảnh (fragmentation) là `2024` byte. Phương án D (`2032` byte) vượt quá MTU nên bắt buộc phải bị phân mảnh hoặc loại bỏ.",
         "source_page": 5
       }
     },
@@ -929,7 +950,7 @@
           "Server có địa chỉ IP cố định nhưng không phải thường xuyên hoạt động, client có địa chỉ IP không cố định và có thể truyền thông với server hoặc các client khác"
         ],
         "correct_answer": 1,
-        "explanation": "Trong Client/Server, Server trực tuyến liên tục với IP cố định; các Client không giao tiếp trực tiếp với nhau mà chỉ giao tiếp qua Server.",
+        "explanation": "Trong kiến trúc Client/Server ở tầng Ứng dụng, Server đóng vai trò máy phục vụ luôn trực tuyến (always-on) và sở hữu địa chỉ IP cố định để các Client có thể tìm thấy bất kỳ lúc nào. Các Client có thể kết nối gián đoạn, địa chỉ IP thay đổi động và chỉ giao tiếp với Server chứ không liên lạc trực tiếp với nhau. Các phương án A và D sai ở chỗ cho phép Client giao tiếp trực tiếp với Client khác (đặc trưng của P2P).",
         "source_page": 5
       }
     },
@@ -950,7 +971,7 @@
           "KaZaA"
         ],
         "correct_answer": 1,
-        "explanation": "Email và Web dùng kiến trúc Client/Server; BitTorrent, KaZaA và Skype (giai đoạn đầu) dùng P2P/Hybrid.",
+        "explanation": "Email (dùng SMTP, POP3/IMAP) và Web (dùng HTTP/HTTPS) là hai ứng dụng điển hình xây dựng theo mô hình Client/Server, nơi trình duyệt hoặc mail client luôn gửi yêu cầu tới máy chủ trung tâm. Ngược lại, BitTorrent và KaZaA là các ứng dụng chia sẻ tệp thuần P2P, còn Skype (trong giáo trình cổ điển) dùng mô hình lai P2P/Hybrid kết hợp supernode để định tuyến cuộc gọi.",
         "source_page": 5
       }
     },
@@ -971,7 +992,7 @@
           "Các peer không kết nối liên tục và có thể thay đổi địa chỉ IP, mỗi peer yêu cầu dịch vụ từ một peer nào đó và cung cấp dịch vụ cho các peer khác"
         ],
         "correct_answer": 3,
-        "explanation": "Mỗi nút P2P kết nối không liên tục, IP có thể đổi, và đóng cả hai vai trò nhận và cung cấp dịch vụ cho các peer khác.",
+        "explanation": "Khác với Client/Server, kiến trúc mạng ngang hàng P2P (Peer-to-Peer) không phụ thuộc vào máy chủ luôn trực tuyến. Các nút (peer) có thể bật/tắt tùy ý và thay đổi địa chỉ IP liên tục; đồng thời mỗi peer vừa đóng vai trò yêu cầu dịch vụ (như client) vừa cung cấp tài nguyên cho các peer khác (như server). Các phương án B và C sai vì gán đặc tính cố định của server cho peer; phương án A thiếu vai trò cung cấp dịch vụ.",
         "source_page": 5
       }
     },
@@ -992,7 +1013,7 @@
           "CSMA, CSMA/CD, CSMA/CA"
         ],
         "correct_answer": 2,
-        "explanation": "TDMA và FDMA thuộc nhóm phân chia kênh cố định; ALOHA/CSMA thuộc truy nhập ngẫu nhiên.",
+        "explanation": "Ở tầng Liên kết dữ liệu, các giao thức đa truy nhập chia làm ba nhóm: phân chia kênh truyền (channel partitioning), truy nhập ngẫu nhiên (random access) và luân phiên (taking-turns). TDMA (chia theo khe thời gian) và FDMA (chia theo dải tần số) thuộc nhóm phân chia kênh cố định. ALOHA, CSMA, CSMA/CD và CSMA/CA đều thuộc nhóm truy nhập ngẫu nhiên, nên A, B và D đều sai.",
         "source_page": 5
       }
     },
@@ -1013,7 +1034,7 @@
           "Thiết lập lại giá trị kích thước cửa sổ bằng 1/2 MSS (kích thước đoạn lớn nhất)"
         ],
         "correct_answer": 1,
-        "explanation": "Khi xảy ra Timeout, TCP giảm cửa sổ tắc nghẽn `cwnd` về `1 MSS` và quay lại Slow Start.",
+        "explanation": "Trong cơ chế kiểm soát tắc nghẽn (congestion control) của TCP, khi xảy ra sự kiện mất gói nghiêm trọng do hết thời gian chờ (timeout), TCP giảm ngưỡng `ssthresh` bằng một nửa giá trị `cwnd` hiện tại và đưa cửa sổ tắc nghẽn `cwnd` về đúng `1 MSS` để quay lại pha Slow Start. Phương án C (giảm `cwnd` còn một nửa) là phản ứng của TCP Reno khi phát hiện mất gói nhẹ hơn thông qua 3 gói ACK trùng lặp (3 duplicate ACKs).",
         "source_page": 5
       }
     },
@@ -1034,7 +1055,7 @@
           "Web, DNS, điện thoại Internet"
         ],
         "correct_answer": 0,
-        "explanation": "Các ứng dụng đa phương tiện thời gian thực ưu tiên độ trễ thấp nên thường chạy trên UDP.",
+        "explanation": "Các ứng dụng đa phương tiện thời gian thực như hội thảo từ xa, điện thoại Internet (VoIP) và streaming media nhạy cảm với độ trễ nhưng chấp nhận mất mát nhỏ, nên ưu tiên dùng UDP tại tầng Giao vận để tránh trễ truyền lại và kiểm soát tắc nghẽn của TCP. Ngược lại, Web (HTTP), truyền file (FTP), Email (SMTP/POP3) và Telnet đều đòi hỏi truyền dữ liệu tin cậy tuyệt đối nên bắt buộc chạy trên TCP.",
         "source_page": 5
       }
     },
@@ -1055,7 +1076,7 @@
           "Số bước (hop) tối thiểu còn lại, được giảm dần tại mỗi bộ định tuyến"
         ],
         "correct_answer": 2,
-        "explanation": "Hop Limit tương tự TTL trong IPv4, biểu thị số bước nhảy tối đa còn lại và bị giảm 1 ở mỗi router.",
+        "explanation": "Trong tiêu đề gói tin IPv6, trường `Hop Limit` (8 bit) có chức năng tương đương trường `TTL` (Time to Live) của IPv4. Nó biểu thị số bước nhảy (router) tối đa mà gói tin còn được phép đi qua và bị giảm đi 1 đơn vị tại mỗi bộ định tuyến; khi giá trị về 0, gói tin sẽ bị hủy nhằm ngăn chặn vòng lặp định tuyến vô hạn. Phương án A và B sai vì trường này chỉ giảm chứ không tăng dần.",
         "source_page": 5
       }
     },
@@ -1076,7 +1097,7 @@
           "128 bit"
         ],
         "correct_answer": 3,
-        "explanation": "Địa chỉ IPv6 có độ dài 128 bit (trong ảnh gốc đánh dấu nhầm C).",
+        "explanation": "IPv6 ra đời nhằm giải quyết triệt để tình trạng cạn kiệt địa chỉ của IPv4, nên mở rộng độ dài không gian địa chỉ lên `128 bit` (cho phép tạo khoảng $2^{128}$ địa chỉ, thường biểu diễn dưới dạng 8 nhóm số thập lục phân). Giá trị `32 bit` là độ dài của địa chỉ IPv4, còn `64 bit` thường là phần interface ID mặc định trong một địa chỉ unicast IPv6 chứ không phải toàn bộ địa chỉ.",
         "source_page": 5
       }
     },
@@ -1097,7 +1118,7 @@
           "Số ACK tích lũy"
         ],
         "correct_answer": 0,
-        "explanation": "Sequence Number là số thứ tự trong luồng byte của byte dữ liệu đầu tiên thuộc segment hiện tại; đáp án C là mô tả của Acknowledgment Number (trong ảnh gốc đánh dấu nhầm C).",
+        "explanation": "TCP xem dữ liệu như một luồng byte có thứ tự liên tục chứ không đếm theo số lượng gói tin. Do đó, trường Sequence Number (32 bit) trong tiêu đề TCP segment ghi lại số thứ tự trong luồng byte của byte dữ liệu đầu tiên nằm trong segment đó. Phương án B sai vì TCP không đánh số segment từ 1 đến N; phương án C là định nghĩa của trường Acknowledgment Number (ACK).",
         "source_page": 6
       }
     },
@@ -1118,7 +1139,7 @@
           "Tất cả các gói tin có cùng số hiệu cổng đích"
         ],
         "correct_answer": 3,
-        "explanation": "Socket UDP định danh bởi `(Dest IP, Dest Port)`, nên mọi gói tới cùng IP đích và cổng đích đều vào chung một socket.",
+        "explanation": "Tại tầng Giao vận, phân kênh hướng không kết nối (connectionless demultiplexing) dùng cho UDP chỉ dựa vào cặp `(Destination IP, Destination Port)`. Do đó, trên cùng một host đích, mọi datagram UDP có cùng số hiệu cổng đích đều được chuyển vào cùng một socket, bất kể IP nguồn hay cổng nguồn khác nhau. Yêu cầu trùng cả IP nguồn và cổng nguồn (như A hoặc C) là đặc điểm của phân kênh hướng kết nối trên TCP.",
         "source_page": 6
       }
     },
@@ -1139,7 +1160,7 @@
           "Nó hy vọng nhận được dữ liệu bằng byte có số thứ tự 110"
         ],
         "correct_answer": 3,
-        "explanation": "ACK = 110 báo đã nhận đủ đến byte 109 và đang mong đợi byte tiếp theo có số thứ tự 110.",
+        "explanation": "Cơ chế báo nhận của TCP mang tính tích lũy (cumulative ACK): giá trị trong trường Acknowledgment Number chính là số thứ tự của byte tiếp theo mà bên gửi gói tin đang mong đợi nhận được từ đối phương. Do đó, `ACK = 110` cho biết bên này đã nhận đầy đủ đến byte 109 và đang chờ byte có số thứ tự `110`. Phương án A sai vì đó là ý nghĩa của trường Sequence Number; B và C nhầm số thứ tự với kích thước byte.",
         "source_page": 6
       }
     },
@@ -1160,7 +1181,7 @@
           "Flooding"
         ],
         "correct_answer": 1,
-        "explanation": "OSPF là giao thức định tuyến nội miền dựa trên thuật toán Link State (Dijkstra).",
+        "explanation": "OSPF (Open Shortest Path First) là giao thức định tuyến nội miền (intra-AS) sử dụng thuật toán trạng thái liên kết (Link State), trong đó mỗi router phát tán thông tin liên kết cho toàn mạng rồi tự chạy thuật toán Dijkstra để tìm đường ngắn nhất. Ngược lại, thuật toán Distance Vector (dựa trên Bellman-Ford) được sử dụng bởi giao thức RIP.",
         "source_page": 6
       }
     },
@@ -1181,49 +1202,7 @@
           "18s"
         ],
         "correct_answer": 0,
-        "explanation": "Gói 18 Mb trên mỗi chặng 1.5 Mbps mất 18/1.5 = 12s; lưu ý theo công thức chuẩn qua 2 chặng store-and-forward tổng trễ là $2 \\times L/R = 24\\text{ s}$, trong bộ đề này đánh dấu A (12s cho một chặng).",
-        "source_page": 6
-      }
-    },
-    {
-      "external_key": "mang-may-tinh:mmt-ngan-hang-2.items.json:b90982db37d2:mcq:53",
-      "item_type": "mcq",
-      "topic_tag": "Đề thi Mạng máy tính (Mã 357)",
-      "taxonomy_tag": null,
-      "difficulty_level": 1,
-      "confidence_score": 1,
-      "source_page": 6,
-      "content_json": {
-        "question_markdown": "Giao thức nào dùng để chuyển đổi từ địa chỉ IP sang địa chỉ vật lý MAC?",
-        "options": [
-          "IP",
-          "TCP",
-          "ICMP",
-          "ARP"
-        ],
-        "correct_answer": 3,
-        "explanation": "ARP (Address Resolution Protocol) thực hiện phân giải từ IPv4 sang địa chỉ MAC.",
-        "source_page": 6
-      }
-    },
-    {
-      "external_key": "mang-may-tinh:mmt-ngan-hang-2.items.json:b90982db37d2:mcq:54",
-      "item_type": "mcq",
-      "topic_tag": "Đề thi Mạng máy tính (Mã 357)",
-      "taxonomy_tag": null,
-      "difficulty_level": 1,
-      "confidence_score": 1,
-      "source_page": 6,
-      "content_json": {
-        "question_markdown": "Định danh (identifier) của tiến trình bao gồm:",
-        "options": [
-          "Địa chỉ IP của host",
-          "Địa chỉ IP và số hiệu cổng liên kết với tiến trình trên host",
-          "Địa chỉ IP nguồn và địa chỉ IP đích",
-          "Địa chỉ IP nguồn, số hiệu cổng nguồn, địa chỉ IP đích, số hiệu cổng đích"
-        ],
-        "correct_answer": 1,
-        "explanation": "Để định danh tiến trình nhận thông điệp trên mạng cần cả địa chỉ IP của host và số hiệu cổng (Port).",
+        "explanation": "Thời gian trễ truyền (transmission delay) của gói tin $L = 18\\text{ Mb}$ trên một liên kết có tốc độ $R = 1.5\\text{ Mbps}$ là $d_{trans} = \\frac{L}{R} = \\frac{18}{1.5} = 12\\text{ s}$. Theo mô hình store-and-forward chuẩn qua 2 liên kết nối tiếp, tổng trễ đầu cuối là $2 \\times \\frac{L}{R} = 24\\text{ s}$, nhưng đề thi gốc (mã 357) không có phương án 24s nên giữ nguyên đáp án A (`12s`, tính cho một chặng truyền).",
         "source_page": 6
       }
     },
@@ -1244,7 +1223,7 @@
           "Bên nhận điều khiển bên gửi sẽ không làm tràn bộ đệm của bên nhận do việc gửi quá nhanh và quá nhiều dữ liệu"
         ],
         "correct_answer": 3,
-        "explanation": "Flow control giúp điều tiết tốc độ phát của bên gửi phù hợp với dung lượng trống ở bộ đệm bên nhận.",
+        "explanation": "Điều khiển luồng (flow control) là dịch vụ đối chiếu tốc độ gửi của bên phát với tốc độ đọc dữ liệu của ứng dụng bên thu, nhằm tránh làm tràn bộ đệm nhận (receive buffer). Trong TCP, bên nhận thông báo dung lượng trống còn lại qua trường Receive Window (`rwnd`) để điều tiết bên gửi. Không nên nhầm với điều khiển tắc nghẽn (congestion control), vốn nhằm tránh làm quá tải các router trên mạng.",
         "source_page": 6
       }
     },
@@ -1265,7 +1244,7 @@
           "Phân chia kênh truyền (channel partitioning)"
         ],
         "correct_answer": 1,
-        "explanation": "CSMA/CD thuộc nhóm giao thức đa truy nhập ngẫu nhiên (Random Access).",
+        "explanation": "CSMA/CD (Carrier Sense Multiple Access with Collision Detection), được dùng phổ biến trong Ethernet chia sẻ môi trường, thuộc nhóm truy nhập ngẫu nhiên (random access): các nút lắng nghe đường truyền trước khi phát và xử lý va chạm bằng cách ngừng phát rồi lùi thời gian ngẫu nhiên. Nó không chia sẵn kênh cố định như TDMA/FDMA, cũng không cấp quyền theo lượt như polling hay token passing.",
         "source_page": 6
       }
     },
@@ -1286,7 +1265,7 @@
           "4 bit"
         ],
         "correct_answer": 0,
-        "explanation": "Header UDP gồm 4 trường, mỗi trường có độ dài 16 bit (Source Port, Dest Port, Length, Checksum).",
+        "explanation": "Tiêu đề (header) của một UDP segment có kích thước cố định rất gọn là 8 byte (64 bit), chia đều cho 4 trường: `Source Port`, `Destination Port`, `Length` và `Checksum`. Vì vậy, mỗi trường trong đó (kể cả `Checksum`) đều có độ dài chính xác là `16 bit` (2 byte). Con số `32 bit` là độ dài của các trường Sequence Number hoặc Acknowledgment Number trong header TCP.",
         "source_page": 6
       }
     },
@@ -1307,7 +1286,7 @@
           "Đường đi từ đầu cuối này đến đầu cuối kia trên mạng"
         ],
         "correct_answer": 2,
-        "explanation": "Bảng chuyển tiếp (forwarding table) tại từng router ánh xạ prefix địa chỉ đích sang cổng ra phù hợp tại chính router đó (trong ảnh gốc đánh dấu nhầm D).",
+        "explanation": "Cần phân biệt rõ giữa chuyển tiếp (forwarding) và định tuyến (routing). Chuyển tiếp là thao tác cục bộ tại từng router: dựa vào bảng chuyển tiếp (forwarding table) để ánh xạ địa chỉ đích của gói tin đến cổng đầu ra (output link) phù hợp ngay tại router đó. Phương án D (xác định toàn bộ đường đi từ đầu cuối này đến đầu cuối kia) mới là nhiệm vụ của các thuật toán định tuyến.",
         "source_page": 6
       }
     },
@@ -1328,11 +1307,11 @@
           "80"
         ],
         "correct_answer": 0,
-        "explanation": "Giao thức SMTP dùng để gửi thư điện tử mặc định hoạt động trên cổng TCP 25.",
+        "explanation": "Trên Internet, việc gửi thư điện tử từ máy nguồn đến máy chủ thư (hoặc giữa các máy chủ thư) sử dụng giao thức SMTP (Simple Mail Transfer Protocol), thiết lập kết nối TCP tới cổng mặc định `25`. Cần tránh nhầm với cổng `110` của giao thức POP3 (dùng để nhận/tải thư về máy client), cổng `80` của giao thức HTTP, và `404` chỉ là mã lỗi HTTP chứ không phải cổng dịch vụ.",
         "source_page": 6
       }
     }
   ],
-  "compiled_at": "2026-12-04T10:43:14.397Z",
+  "compiled_at": "2026-12-19T15:32:41.392Z",
   "used_ai": false
 }
