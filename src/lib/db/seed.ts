@@ -263,7 +263,7 @@ async function seed(appDb: AppDatabase, appPool: mysql.Pool) {
     ],
     correct_answer: 0,
     explanation:
-      "Mượn $27 - 24 = 3$ bit làm subnet nên có $2^3 = 8$ mạng con. Còn lại $32 - 27 = 5$ bit làm host, trừ 2 địa chỉ (Network ID và Broadcast) nên mỗi subnet có $2^5 - 2 = 30$ host.",
+      "Từ mạng `/24` chia thành mạng con `/27`, ta mượn thêm $27 - 24 = 3$ bit cho phần subnet nên tạo được tối đa $2^3 = 8$ mạng con. Số bit còn lại cho phần host là $32 - 27 = 5$ bit, nhưng luôn phải trừ 2 địa chỉ đặc biệt (Network ID và Broadcast) nên mỗi mạng con có $2^5 - 2 = 30$ host khả dụng. Phương án 32 host sai vì quên trừ 2 địa chỉ đặc biệt, còn 16 mạng con ứng với mặt nạ `/28`.",
     source_page: 18,
   };
 
