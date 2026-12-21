@@ -2,7 +2,7 @@
   "relative_path": "csdl-250-resolved.items.json",
   "title": "csdl-250-resolved.items",
   "source_type": "docx",
-  "content_hash": "47aa94e17dc5bea396257151505e98b9a0d31b7e5ed18d8a9d0183084ff8d8de",
+  "content_hash": "29a541404617da4be3075cd3b65a9b1410a361b204ddc2a0c62259c3e488d1c2",
   "total_pages": 1,
   "raw_markdown": "<!-- PAGE:1 -->\n# Bộ câu hỏi biên soạn: csdl-250-resolved.items\n- [MCQ] Cho lược đồ CSDL: `NhanVien(MaNV, HoNV, TenNV, DiaChi, ThanhPho)`, `KhachHang(MaKH, TenKH, DiaChi, ThanhPho, SoDu, GioiHanTinDung)`, `HoaDon(MaHD, NgayLapHoaDon, MaKH, MaNV)`, `ChiTietHoaDon(MaHD, MaSP, SoLuong, GiaBan)`, `SanPham(MaSP, MoTa, NhomHang, KhoHang, GiaGoc)`. Liệt kê các sản phẩm có giá lớn hơn giá trung bình của các sản phẩm?\n- [MCQ] Cho mô hình thực thể kết hợp (Mô hình ER giữa Học Viên và Môn học với quan hệ nhiều-nhiều). Hãy chuyển từ mô hình ER sang lược đồ Cơ sở dữ liệu?\n- [MCQ] Các mối kết hợp có trong mô hình ER quản lý nhân viên - dự án (gồm thực thể NHÂN VIÊN, DỰ ÁN, PHÒNG BAN, LĨNH VỰC) là:\n- [MCQ] Cho bảng `NhanVien(MaNV, TenNV, Luong, NgayBatDauVaoLam)`. Tạo câu truy vấn SQL để tìm nhân viên có lương cao nhất.\n- [MCQ] Cho bảng `NhanVien(MaNV, TenNV, Luong, NgayBatDauVaoLam)`. Tạo câu truy vấn SQL để tìm tất cả các nhân viên bắt đầu vào làm việc trong năm 2005?\n- [MCQ] Cho bảng `NhanVien(MaNV, TenNV, Luong, NgayBatDauVaoLam)`. Tạo câu truy vấn SQL để tìm tất cả các nhân viên mà có ký tự đầu của tên là 'S'?\n- [MCQ] Cho 2 bảng: `PhongBan(MaPB, TenPB, TruongPhong, DonVi, ViTri)`, `NhanVien(MaNV, HoTen, MaPB, CongViec, NamSinh, Luong)`. Tạo truy vấn để liệt kê danh sách các phòng ban và họ tên trưởng phòng của phòng ban đó gồm `MaPB, MaNV, HoTen`.\n- [MCQ] Cho bảng `SanPham(MaSP, MoTa, NhomHang, KhoHang, GiaGoc, SoLuongTon)`. Liệt kê danh sách các sản phẩm chứa trong kho số 3 và có Số Lượng Tồn lớn hơn 30?\n- [MCQ] Cho CSDL: `SinhVien(MaSV, TenSV, DiaChi, MaKhoaHoc)`, `KetQua(MaSV, MaMH, Diem)`, `MonHoc(MaMH, TenMH)`. Câu truy vấn `SELECT TenMH, count(*) FROM MonHoc s, KetQua k WHERE s.MaMH=k.MaMH And Diem>40 And k.MaMH in (Select MaMH From KetQua Group by MaMH Having count(*)>5) GROUP BY TenMH` trả về gì?\n- [MCQ] Cho hai quan hệ $C(N, W)$ và $A(W, D)$ và hai truy vấn: $P$: `SELECT N FROM C, A WHERE C.W=A.W;` và $T$: `SELECT N FROM C WHERE W in (SELECT W From A);`. Phát biểu nào đúng?\n- [MCQ] Cho lược đồ `SinhVien(MaSV, ..., MaLop)`, `Lop(MaLop, TenLop, ...)`. Tạo query tính sĩ số thực trên từng lớp gồm `MaLop, TenLop, SiSo`?\n- [MCQ] Cho `SinhVien(MaSV, HoSV, TenSV, ...)` và `KetQua(MaSV, MaMH, LanThi, Diem)`. Liệt kê danh sách các sinh viên gồm `(MaSV, HoSV, TenSV)` đăng ký ít nhất là 3 môn học.\n- [MCQ] Cho `NhaCungCap(MaNCC, TenNCC, ThanhPho)`, `HangHoa(MaHang, TenHang, MauSac)`, `CungUng(MaNCC, MaHang, SoLuong)`. Liệt kê `MaHang, TenHang` và số nhà cung cấp đến từ Atlanta cung cấp sản phẩm có số lượng > 100?\n- [MCQ] Cho lược đồ quan hệ $Q(A,B,C,D)$ và tập phụ thuộc hàm $F=\\{AB\\to C, B\\to D, BC\\to A\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?\n- [MCQ] Cho lược đồ quan hệ $Q(A,B,C,D)$ và tập phụ thuộc hàm $F=\\{AB\\to C, D\\to B, C\\to ABD\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?\n- [MCQ] Cho lược đồ quan hệ $Q(A,B,C,D,E,G)$ và tập phụ thuộc hàm $F=\\{A\\to BC, C\\to DE, E\\to G\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?\n- [MCQ] Cho lược đồ quan hệ $Q(A,B,C,D,E,G,H)$ và tập phụ thuộc hàm $F=\\{A\\to BC, D\\to E, H\\to G\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?\n- [MCQ] Cho lược đồ quan hệ $Q(A,B,C,D,E,G,H)$ và tập phụ thuộc hàm $F=\\{C\\to AB, D\\to E, B\\to G\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?\n- [MCQ] Cho lược đồ quan hệ $Q(A,B,C,D,E,I)$ và tập phụ thuộc hàm $F=\\{ACD\\to EBI, CE\\to AD\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?\n- [MCQ] Cho lược đồ quan hệ $Q(C,S,Z)$ và tập phụ thuộc hàm $F=\\{CS\\to Z, Z\\to C\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?\n- [MCQ] Cho mô hình ER quản lý đăng ký môn học (sinh viên đăng ký nhiều môn, có thuộc tính ngày nhập học trên Học Viên). Chuyển sang lược đồ CSDL tương ứng?\n- [MCQ] Để tạo bảng CSDL ta sử dụng lệnh:\n- [MCQ] Giả sử bảng `Employee` có $n$ dòng dữ liệu ($n>1$). Kết quả truy vấn `SELECT e1.name, e2.name FROM employee e1, employee e2` có bao nhiêu dòng?\n- [MCQ] Hai thực thể kết hợp với nhau theo mối kết hợp 1-n (không phát sinh thuộc tính trong mối kết hợp) thì khi chuyển sang quan hệ số quan hệ sẽ là?\n- [MCQ] Hai thực thể kết hợp với nhau theo mối kết hợp n-n thì khi chuyển sang quan hệ số quan hệ sẽ là?\n- [MCQ] Chuyển mô hình thực thể kết hợp (Học Viên - Phiếu Ghi Danh có thuộc tính Ngày nhập học - Môn học) sang lược đồ Cơ sở dữ liệu?\n- [MCQ] Khi chuyển mô hình ERD quản lý nhân viên - dự án (NHÂN VIÊN, PHÒNG BAN, DỰ ÁN, LĨNH VỰC, với 2 mối kết hợp n-n) sang mô hình quan hệ thì số quan hệ là bao nhiêu?\n- [MCQ] Khi chuyển sang mô hình quan hệ mối kết hợp giữa NHÂN VIÊN và DỰ ÁN (tham gia n-n) thì sẽ có số quan hệ là?\n- [MCQ] Khi chuyển sang mô hình quan hệ toàn bộ mô hình ERD con gồm 3 thực thể và 1 mối kết hợp n-n ở trên thì số quan hệ là:\n- [MCQ] Ký tự nào sau đây được dùng để thay thế cho tất cả các cột trong mệnh đề SELECT?\n- [MCQ] Mệnh đề gì để giới hạn giá trị đã thống kê của một cột nào đó cho lớn hơn một giá trị cho trước?\n- [MCQ] Mệnh đề nào sau đây được dùng để đặt điều kiện chọn nhóm trong câu lệnh truy vấn dữ liệu?\n- [MCQ] Mệnh đề SELECT trong ngôn ngữ truy vấn dữ liệu SQL có tác dụng:\n- [MCQ] Mệnh đề WHERE trong ngôn ngữ truy vấn dữ liệu SQL có tác dụng:\n- [MCQ] Mô hình chuẩn để thiết kế hệ thống thông tin là mô hình nào sau đây?\n- [MCQ] Mối kết hợp \"Quản lý trực tiếp\" (nhân viên quản lý nhân viên) được gọi là:\n- [MCQ] Mối kết hợp \"Quản lý trực tiếp\" (một nhân viên quản lý nhiều nhân viên khác, mỗi nhân viên có tối đa một người quản lý) trong sơ đồ ER là mối kết hợp:\n- [MCQ] Mối kết hợp \"Quản lý\" (giữa Nhân viên và Phòng ban) trong sơ đồ ER là mối kết hợp:\n- [MCQ] Mối kết hợp \"Tham gia\" (giữa Nhân viên và Dự án) là mối kết hợp:\n- [MCQ] Mối kết hợp \"Thuộc\" (giữa Nhân viên và Phòng ban) là mối kết hợp:\n- [MCQ] Mối kết hợp giữa hai thực thể NHÂN VIÊN và LĨNH VỰC trong sơ đồ ER là mối kết hợp:\n- [MCQ] Mối kết hợp giữa SÁCH và TÁC GIẢ là mối kết hợp gì?\n- [MCQ] Một cột không là khóa chính trong lược đồ quan hệ này mà là khóa chính trong lược đồ quan hệ khác gọi là:\n- [MCQ] Một cột không phải là cột khóa nếu nó:\n- [MCQ] Một lược đồ quan hệ (đã đạt 1NF) có khóa là một thuộc tính đơn thì ít nhất là đạt chuẩn:\n- [MCQ] Một lược đồ quan hệ mà các thuộc tính đều mang giá trị đơn (nguyên tố) thì sẽ đạt chuẩn:\n- [MCQ] Một lược đồ quan hệ (đạt 1NF) mà các thuộc tính không khóa đều phụ thuộc đầy đủ vào khóa thì sẽ đạt chuẩn:\n- [MCQ] Một lược đồ quan hệ (đạt 2NF) mà các thuộc tính không khóa không phụ thuộc bắc cầu vào khóa thì sẽ đạt chuẩn:\n- [MCQ] Một số mô hình dữ liệu sử dụng cho hệ thống cơ sở dữ liệu là?\n- [MCQ] Một thuộc tính nguyên tố (prime attribute / thuộc tính khóa) theo ngân hàng câu hỏi này là thuộc tính mà:\n- [MCQ] Một truy vấn làm thay đổi dữ liệu là một truy vấn:\n- [MCQ] Nếu lược đồ $R(A,B,C)$ có phụ thuộc hàm $A\\to B$ và $B\\to C$. Thuộc tính nào mang ý nghĩa quyết định (khóa)?\n- [MCQ] Nếu một lược đồ quan hệ có 5 thuộc tính, khóa duy nhất của lược đồ gồm 3 thuộc tính. Khi đó ta sẽ có bao nhiêu siêu khóa?\n- [MCQ] Cho `SinhVien(MaSV, HoSV, TenSV, DiaChi, ThanhPho, MaVung)`. Liệt kê tất cả thông tin sinh viên có mã sinh viên từ 1100 đến 1200?\n- [MCQ] Sự thể hiện (bảng hai chiều) của lược đồ quan hệ Q tại thời điểm bất kỳ gọi là:\n- [MCQ] Tập tất cả các thuộc tính của đối tượng cùng với các mối liên hệ giữa chúng gọi là:\n- [MCQ] Trong câu lệnh truy vấn dữ liệu SQL, để đặt bí danh (alias) cho bảng, cột ta sử dụng từ khóa gì?\n- [MCQ] Xét lược đồ quan hệ $R = (I,A,N,G,X)$ với tập phụ thuộc hàm $F = \\{IA \\to NGX, I \\to X\\}$. Khóa của $R$ là:\n- [MCQ] Xét lược đồ quan hệ $R(A,B,C,D)$ với tập phụ thuộc hàm $F=\\{A\\to BC, B\\to D\\}$, khóa $K=\\{A\\}$. Dạng chuẩn cao nhất của $R$ là:\n- [MCQ] Xét lược đồ quan hệ $R(A,B,C,D)$ với tập phụ thuộc hàm $F=\\{A\\to BCD\\}$, khóa $K=\\{A\\}$. $R$ đạt ít nhất tới dạng chuẩn nào sau đây (theo đáp án trang 49)?\n- [MCQ] Xét quan hệ $R(A,B,C,D,E,F,H)$ với $F=\\{A\\to D, AE\\to H, DF\\to BC, E\\to C, H\\to E\\}$. Phân rã $R$ thành $(AD)$, $(EC)$, $(ABEFH)$. Phép phân rã đạt chuẩn nào?\n- [MCQ] Xét quan hệ `student(sno, sname, cname, cno)` có các khóa `(sno, cno)` và `(sname, cname)`. Xác định dạng chuẩn cao nhất của `student`?\n- [MCQ] Xét $R(A,B,C,D)$ có khóa chính là $A$, đạt 2NF nhưng không đạt 3NF. Phụ thuộc hàm nào sau đây là không đúng?\n- [MCQ] Xét $R(K,O,U,F,T)$ với tập phụ thuộc hàm $F=\\{K\\to FT, F\\to OU, KU\\to O\\}$. Xác định dạng chuẩn của $R$?\n- [MCQ] Cho `NhanVien(MaNV, HoTenNV, Luong, MaPB, MaTruongPhong, NgaySinh)` và tập phụ thuộc hàm $\\{MaNV \\to HoTenNV, Luong, MaPB, MaTruongPhong, NgaySinh; MaPB \\to MaTruongPhong\\}$. Xác định dạng chuẩn cao nhất của bảng nhân viên.\n- [MCQ] Cho lược đồ quan hệ $R(A,B,C,D)$ và tập phụ thuộc hàm $F=\\{AB\\to C, D\\to B, C\\to ABD\\}$. Xác định dạng chuẩn cao nhất của lược đồ quan hệ $R$.\n- [MCQ] Cho lược đồ quan hệ $R(A,B,C,D,E,H)$ và tập phụ thuộc hàm $F=\\{A\\to E, C\\to D, E\\to DH\\}$. Xác định dạng chuẩn cao nhất của lược đồ quan hệ $R$.\n- [MCQ] Cho lược đồ quan hệ $R(A,B,C,D,E,I)$ và tập phụ thuộc hàm $F=\\{ACD\\to EBI, CE\\to AD\\}$. Xác định dạng chuẩn cao nhất của lược đồ quan hệ $R$.\n- [MCQ] Cho lược đồ quan hệ $R(C,F,O,A,K)$ và tập phụ thuộc hàm $T=\\{C\\to AK, A\\to FO, CO\\to F\\}$. Xác định dạng chuẩn cao nhất của lược đồ quan hệ $R$.\n- [MCQ] Cho lược đồ quan hệ $R(G,M,V,N,H,P)$ và tập phụ thuộc hàm $F=\\{G\\to M, G\\to N, G\\to H, G\\to P, M\\to V, NHP\\to M\\}$. Xác định dạng chuẩn cao nhất của lược đồ quan hệ $R$.\n- [MCQ] Cho lược đồ quan hệ $R(N,G,P,M)$ và tập phụ thuộc hàm $F=\\{NGP\\to M, M\\to P\\}$. Xác định dạng chuẩn cao nhất của lược đồ quan hệ $R$.\n- [MCQ] Cho lược đồ quan hệ $R(S,G,F,Y,N)$ và tập phụ thuộc hàm $T=\\{S\\to G, G\\to F, GF\\to S, S\\to Y, S\\to N, N\\to S\\}$. Tập thuộc tính nào sau đây không phải là khóa?",
   "chunks": [
@@ -465,6 +465,48 @@
       }
     },
     {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:47aa94e17dc5:mcq:16",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 22,
+      "content_json": {
+        "question_markdown": "Cho lược đồ quan hệ $Q(A,B,C,D,E,G,H)$ và tập phụ thuộc hàm $F=\\{A\\to BC, D\\to E, H\\to G\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?",
+        "options": [
+          "Dạng chuẩn 1 (1NF)",
+          "Dạng chuẩn 2 (2NF)",
+          "Dạng chuẩn 3 (3NF)",
+          "Dạng chuẩn Boyce-Codd (BCNF)"
+        ],
+        "correct_answer": 0,
+        "explanation": "Khóa duy nhất là $\\{A,D,H\\}$; các phụ thuộc $A \\to BC$, $D \\to E$, $H \\to G$ là phụ thuộc bộ phận vào khóa -> chỉ đạt 1NF.",
+        "source_page": 22
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:47aa94e17dc5:mcq:17",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 22,
+      "content_json": {
+        "question_markdown": "Cho lược đồ quan hệ $Q(A,B,C,D,E,G,H)$ và tập phụ thuộc hàm $F=\\{C\\to AB, D\\to E, B\\to G\\}$. Hỏi $Q$ đạt dạng chuẩn cao nhất nào?",
+        "options": [
+          "Dạng chuẩn 1 (1NF)",
+          "Dạng chuẩn 2 (2NF)",
+          "Dạng chuẩn 3 (3NF)",
+          "Dạng chuẩn Boyce-Codd (BCNF)"
+        ],
+        "correct_answer": 0,
+        "explanation": "Khóa duy nhất là $\\{C,D,H\\}$; phụ thuộc $C \\to AB$ và $D \\to E$ phụ thuộc vào bộ phận của khóa -> chỉ đạt 1NF.",
+        "source_page": 22
+      }
+    },
+    {
       "external_key": "co-so-du-lieu:csdl-250-resolved.items.json:47aa94e17dc5:mcq:18",
       "item_type": "mcq",
       "topic_tag": "Cơ sở dữ liệu tổng hợp",
@@ -544,7 +586,7 @@
           "Lựa chọn khác"
         ],
         "correct_answer": 1,
-        "explanation": "Lệnh `CREATE TABLE` dùng để tạo bảng mới trong SQL.",
+        "explanation": "Lệnh `CREATE TABLE` thuộc nhóm DDL (Data Definition Language) dùng để tạo một bảng mới trong cơ sở dữ liệu cùng danh sách cột, kiểu dữ liệu và ràng buộc. Trong khi đó `CREATE DATABASE` dùng để tạo cả cơ sở dữ liệu, còn `ALTER TABLE` dùng để chỉnh sửa cấu trúc bảng đã tồn tại.",
         "source_page": 26
       }
     },
@@ -691,7 +733,7 @@
           "5"
         ],
         "correct_answer": 2,
-        "explanation": "Xác nhận chữ đỏ `4` trang 30.",
+        "explanation": "Mô hình con gồm 3 thực thể và 1 mối kết hợp nhiều-nhiều (`n-n`). Khi ánh xạ sang mô hình quan hệ, 3 thực thể tạo thành 3 bảng và mối kết hợp `n-n` bắt buộc tách thêm 1 bảng trung gian, nên tổng cộng có $3 + 1 = 4$ quan hệ.",
         "source_page": 30
       }
     },
@@ -712,7 +754,7 @@
           "*"
         ],
         "correct_answer": 3,
-        "explanation": "Dấu `*` (`SELECT *`) chọn toàn bộ các cột trong bảng.",
+        "explanation": "Trong câu lệnh `SELECT`, ký tự đại diện `*` (`SELECT *`) được dùng để lấy toàn bộ các cột của bảng nguồn theo đúng thứ tự định nghĩa lược đồ. Trong môi trường thực tế nên liệt kê tường minh tên cột thay vì `*` để tránh truyền dư dữ liệu.",
         "source_page": 32
       }
     },
@@ -796,7 +838,7 @@
           "Lựa chọn khác"
         ],
         "correct_answer": 1,
-        "explanation": "Mệnh đề `WHERE` thiết lập điều kiện lọc bản ghi thỏa mãn.",
+        "explanation": "Mệnh đề `WHERE` thiết lập điều kiện lọc trên từng bản ghi (hàng) của bảng nguồn trước khi thực hiện gom nhóm hay sắp xếp. Khác với `SELECT` dùng để chọn cột trả về và `HAVING` dùng để lọc nhóm sau `GROUP BY`.",
         "source_page": 34
       }
     },
@@ -880,7 +922,7 @@
           "1-n"
         ],
         "correct_answer": 3,
-        "explanation": "Xác nhận chữ đỏ `1-n` trên trang 36.",
+        "explanation": "Theo ngữ nghĩa sơ đồ ER trong bài toán (một nhân viên có thể phụ trách quản lý nhiều phòng ban hoặc bản PDF gốc chốt tỷ số `1-n` trên trang 36), mối kết hợp \"Quản lý\" được xếp là quan hệ `1-n`. Lưu ý: trong một số đề bài thực tế khác nếu quy định mỗi trưởng phòng chỉ quản lý đúng 1 phòng ban thì sẽ là quan hệ `1-1`.",
         "source_page": 35
       }
     },
@@ -1599,6 +1641,6 @@
       }
     }
   ],
-  "compiled_at": "2026-12-04T10:43:12.524Z",
+  "compiled_at": "2026-12-21T18:55:39.597Z",
   "used_ai": false
 }

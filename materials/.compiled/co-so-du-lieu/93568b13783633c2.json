@@ -2,9 +2,9 @@
   "relative_path": "csdl-250-marked.items.json",
   "title": "csdl-250-marked.items",
   "source_type": "docx",
-  "content_hash": "172ff43d766dd47935554366ed480459c094db59367aa3c5d9e46287ed59736c",
+  "content_hash": "93568b13783633c231bfe0927d8c46ec3d072a64d1f96130b4d2dc8dcf928c33",
   "total_pages": 1,
-  "raw_markdown": "<!-- PAGE:1 -->\n# Bộ câu hỏi biên soạn: csdl-250-marked.items\n- [MCQ] Cho lược đồ Cơ Sở Dữ liệu sau: NhanVien ( MaNV, HoNV, TenNV, DiaChi, ThanhPho ) KhachHang( MaKH, TenKH, DiaChi, ThanhPho, SoDu, GioiHanTinDung) HoaDon( MaHD, NgayLapHoaDon, MaKH, MaNV) ChiTietHoaDon (MaHD, MaSP, SoLuong,GiaBan ) SanPham(MaSP,MoTa, NhomHang, KhoHang,GiaGoc) Dựa vào lược đồ Cơ Sở Dữ liệu trên, Tạo câu truy vấn để liệt kê danh sách các sản phẩm có giá từ 50000 đến 100000?\n- [MCQ] Cho lược đồ Cơ sở dữ liệu sau: SINHVIEN(MaSV, HoSV, TenSV, Phai, NgaySinh, DiaChi, DienThoai, MaLop) LOP(MaLop, TenLop, MaKhoa, GVCN) KETQUA(MaSV, MaMH, LanThi, Diem) MONHOC(MaMH, TenMH, SoTinChi) Liệt kê danh sách các sinh viên gồm (MaSV, HoSV, TenSV) có điểm thi môn CSDL cao nhất?\n- [MCQ] _____ của một thực thể trở thành các cột trong một bảng cơ sở dữ liệu.\n- [MCQ] _____ là sự ngăn chặn người dùng không có quyền được truy cập cơ sở dữ liệu.\n- [MCQ] _____ phổ biến bao gồm Access, Oracle, DB2, và SQL Server.\n- [MCQ] Ba loại quan hệ 2 ngôi là:\n- [MCQ] Bạn đang thiết kế một mô hình cơ sở dữ liệu để quản lý sinh viên. Mỗi sinh viên có thể học nhiều hơn một lớp, mỗi lớp có nhiều sinh viên nhưng chỉ được 1 giáo viên dạy. Bạn có 3 thực thể Lớp, Sinh viên, giáo viên trong cơ sở dữ liệu. Dạng quan hệ nào sau đây phải có trong quan hệ giữa Sinh viên và lớp học?\n- [MCQ] Các bảng tính, tài liệu, và trang Web được lưu trong _____.\n- [MCQ] Các bộ dữ liệu trong một quan hệ phải có tính chất:\n- [MCQ] Các yếu tố cơ bản nào được sử dụng trong mô hình E-R?\n- [MCQ] Các yếu tố liên quan đến thuộc tính của đối tượng là?\n- [MCQ] Cách nhanh nhất để xác định số dòng trong một bảng là:\n- [MCQ] Câu lệnh nào sau đây sẽ tước quyền của người dùng đối với cơ sở dữ liệu?\n- [MCQ] Câu lệnh SQL sau đây làm gì? Select * From Customer Where Cust_Type = \"Best\"\n- [MCQ] Câu lệnh truy vấn nào sau đây cho kết quả là cột ProductID trong Table Oder_detail, mỗi ProductID chỉ hiễn thị một lần?\n- [MCQ] Câu lệnh truy vấn nào sau đây dùng để xác định các Productname có ProductID là 10, 11 hoặc 42?\n- [MCQ] Câu lệnh truy vấn nào sau đây dùng để xác định standard prices nhỏ nhất trong table product_v\n- [MCQ] Câu lệnh truy vấn nào sau đây là sai cú pháp?\n- [MCQ] Câu lệnh truy vấn nào sau đây là sai?\n- [MCQ] Câu nào dưới đây đúng?\n- [MCQ] Câu nào sau đây dùng để xoá bảng KhachHang ra khỏi một lược đồ cơ sở dữ liệu?\n- [MCQ] Cấu trúc của một mô hình quan hệ được định nghĩa bởi:\n- [MCQ] Câu truy vấn nào sau đây chứa một lỗi?\n- [MCQ] Cho lược đồ quan hệ D(H, K, I, Y, Z) và tập phụ thuộc hàm C={H K->I Z, K->Y , Y->H }. Phụ thuộc hàm nào sau đây không được suy diễn từ C:\n- [MCQ] Cho bảng SanPham(MaSP, TenSP, DonGia) có khóa chính là [MaSP]. Tạo câu truy vấn để xem giá thấp nhất trong bảng SanPham là bao nhiêu?\n- [MCQ] Cho bảng sau: DonHang(MaDH,MaSP,SoLuong,GiaBan) Để tạo khoá chính cho bảng Donhang (khoá chính gồm 2 Field là MaDH và MaSP). Câu nào sau đây là đúng?\n- [MCQ] Cho bảng sau: SanPham(MaSP,MoTa, NhomHang, KhoHang,GiaGoc, SoLuongTon) Cho biết có bao nhiêu sản phẩm thuộc nhóm hàng 'HW'?\n- [MCQ] Cho bảng sau: SanPham(MaSP,MoTa, NhomHang, KhoHang,GiaGoc, SoLuongTon) Liệt kê danh sách các sản phẩm không chưá trong kho số 3?\n- [MCQ] Cho bảng sau: SinhVien(MaSV,MaKhoaHoc,SoDu) Liệt kê danh sách các sinh viên có số dư trong tài khoản lớn hơn bằng 100000 và nhỏ hơn bằng 500000?\n- [MCQ] Cho bảng SinhVien(MaSV,TenSV,ChuyenNganh) với khóa chính là [Masv, ChuyenNganh]. Các sinh viên có thể học nhiều chuyên ngành khác nhau. Tạo câu truy vấn liệt kê danh sách các sinh viên không thuộc chuyên ngành CNTT.\n- [MCQ] Cho bảng SinhVien(MaSV,TenSV,ThanhPho,ChuyenNganh) với khóa chính là [Masv, ChuyenNganh]. Các sinh viên có thể học nhiều chuyên ngành khác nhau. Cho câu lệnh SELECT của SQL sau: Select MaSV, ChuyenNganh From SinhVien GROUP BY MaSV, ChuyenNganh HAVING ThanhPho='VungTau' Chọn câu trả lời đúng?\n- [MCQ] Cho bảng T(P,O,C) và các phụ thuộc hàm sau: P->O, P->C, C->O. Loại phụ thuộc hàm tồn tại trong lược đồ CSDL trên:\n- [MCQ] Cho bảng TT {Q , I , C , E , B } và tập phụ thuộc hàm sau:Q -> E,B; E -> I,C; Q,C -> I; Bao đóng của {I E B} là:\n- [MCQ] Cho bảng TT {Q , K , J , U , H } và tập phụ thuộc hàm sau: Q -> U,H; U -> K,J; Q,J -> K; Bao đóng của {Q U} là:\n- [MCQ] Cho bảng TT {V , S , J , A , E , D , N } và tập phụ thuộc hàm sau: V, S -> D, N; E -> V , S, J; J, D -> A, N; A, N,J -> D; V, N, S -> E; Bao đóng của {V S} là:\n- [MCQ] Cho bảng Z(U, B, Q, T, A) và tập phụ thuộc hàm sau: H={ U->B Q; Q T->A; U Q-A; B->T; A->U B } Có 4 khóa dự tuyển trong Z là:\n- [MCQ] Cho bảng: NhanVien MaNV TenNV 1 An 2 Hoa Cho câu truy vấn sau SELECT * FROM NhanVien, thứ tự các dòng trả về sẽ dựa trên?\n- [MCQ] Cho biết kết quả của câu truy vấn bằng SQL sau ? Select customer_name, telephone from customers where city in (‘Boston’,’New York’,’Denver’);\n- [MCQ] Cho biết kết quả của câu truy vấn bằng SQL sau ? Select item_no, description from item where weight > 100 and weight < 200;\n- [MCQ] Cho biết kết quả của câu truy vấn bằng SQL sau ? Select min(MoTaSanPham) from SanPham;\n- [MCQ] Cho biết kết quả của câu truy vấn bằng SQL sau ? Select sum(DonGia) as TongDonGia from SanPham where LoaiSanPham = ‘Cotton’;\n- [MCQ] Cho các bảng sau: SinhVien(MaSV,TenSV,DiaChi,MaKhoaHoc) KetQua(MaSV,MaMH,Diem) MonHoc(MaMH,TenMH) Cho câu truy vấn SQL sau: SELECT TenSV, AVG(Diem) FROM SinhVien s,KetQua k WHERE s.MaSV=k.MaSV GROUP BY TenSV HAVING avg(Diem) >70 Kết quả nào sau đây là đúng cho câu truy vấn trên?\n- [MCQ] Cho các bảng sau: KhachHang (MaKH, TenKH, ThanhPho) SanPham(MaSP, TenSP, SoLuong, DonGia) DaiLy (MaDL, TenDL, ThanhPho, HueHong) DatHang (MaDH, NgayDH, MaKH, MaDL, MaSP, SoLuong, ThanhTien). Chọn câu lệnh SQL để giải quyết câu truy vấn sau: Tăng giá cuả mỗi sản phẩm trong bảng SanPham lên 10% cho tất cả các sản phẩm mà khách hàng 'C01' đặt mua.\n- [MCQ] Cho các bảng sau: KhachHang (MaKH, TenKH, ThanhPho) SanPham(MaSP, TenSP, SoLuong, DonGia) DaiLy (MaDL, TenDL, ThanhPho, HueHong) DatHang (MaDH, NgayDH, MaKH, MaDL, MaSP, SoLuong, ThanhTien) Chọn câu lệnh SQL để giải quyết câu query sau. Liệt kê danh sách tên các khách hàng đặt mua sản phẩm 'P02' hoặc đặt mua thông qua đaị lý 'A04'.\n- [MCQ] Cho các lựơc đồ quan hệ sau: NhaCungCap(MaNCC,TenNCC,ThanhPho) SanPham(MaSP,TenSP,Mau) CungCap(MaNCC,MaSP,SoLuong) Hãy cho biết ý nghĩa của lệnh truy vấn sau: Select TenNCC From NhaCungCap X Where Not Exists (Select * From CungCap Y Where X.MaNCC = Y.MaNCC)\n- [MCQ] Cho các phụ thuộc hàm (H I -> D, D -> P) của lược đồ quan hệ N(H I D P), phụ thuộc hàm H -> P có thể được suy ra nhờ vào:\n- [MCQ] Cho các phụ thuộc hàm sau F= (Z Q -> A N C, Z -> C), của lược đồ quan hệ B = (Z,Q,A,N,C) ta có thể suy ra:\n- [MCQ] Cho các phụ thuộc hàm{B Q -> L, L -> H} của lược đồ quan hệ S(B Q L H), phụ thuộc hàm B -> H có thể được suy ra nhờ vào:\n- [MCQ] Cho CSDL gồm các bảng sau: SinhVien(MaSV,TenSV,DiaChi,MaKhoaHoc) KetQua(MaSV,MaMH,Diem) MonHoc(MaMH,TenMH) Cho câu truy vấn SQL sau: SELECT TenMH FROM MonHoc s,KetQua k WHERE s.MaMH=k.MaMH GROUP BY TenMH HAVING Diem >70 Chọn câu trả lời đúng?\n- [MCQ] Cho CSDL gồm các bảng sau: KhachHang(MaKH, TenKH, ThanhPho) SanPham(MaSP, TenSP, SoLuong, DonGia) DaiLy (MaDL, TenDL, ThanhPho, HueHong) DatHang (MaDH, NgayDH, MaKH, MaDL, MaSP, SoLuong, ThanhTien) Chọn câu lệnh SQL để giải quyết câu truy vấn sau: Liệt kê danh sách tên các khách hàng mua sản phẩm 'P02'\n- [MCQ] Cho CSDL gồm các bảng sau: SinhVien(MaSV,TenSV,DiaChi,MaKhoaHoc) KetQua(MaSV,MaMH,Diem) MonHoc(MaMH,TenMH) Cho 2 câu truy vấn SQL sau: SELECT MaSV FROM SinhVien WHERE MaSV not in (Select MaSV from KetQua where MaMH='CSDL') SELECT MaSV FROM SinhVien s WHERE not exists (Select MaSV from KetQua d where MaMH='CSDL' and s.masv=d.masv) Chọn câu trả lời đúng?\n- [MCQ] Cho CSDL gồm các bảng sau: SinhVien(MaSV,TenSV,DiaChi,MaKhoaHoc) KetQua(MaSV,MaMH,Diem) MonHoc(MaMH,TenMH) Cho câu truy vấn SQL sau: SELECT TenSV FROM SinhVien s,KetQua k WHERE s.MaSV =k.MaSV and Diem is null Chọn câu trả lời đúng?\n- [MCQ] Cho CSDL gồm các bảng sau: SinhVien(MaSV,TenSV,DiaChi,MaKhoaHoc) KetQua(MaSV,MaMH,Diem) MonHoc(MaMH,TenMH) Cho câu truy vấn SQL sau: SELECT TenSV,Avg(Diem) FROM SinhVien s,KetQua k WHERE s.MaSV =k.MaSV Chọn câu trả lời đúng?\n- [MCQ] Cho CSDL gồm các bảng: SinhVien(MaSV,TenSV,DiaChi,MaKhoaHoc) KetQua(MaSV,MaMH,Diem) MonHoc(MaMH,TenMH) Cho 2 câu truy vấn SQL sau: SELECT MaSV FROM SinhVien WHERE MaSV not in (Select MaSV from KetQua where MaMH='CSDL') SELECT MaSV FROM SinhVien WHERE not exists (Select MaSV from KetQua where MaMH='CSDL' ) Chọn câu trả lời đúng?\n- [MCQ] Cho lược đồ B(P, Z, X, E) đạt BCNF, có khóa chính là P. Phụ thuộc hàm nào sau đây không là của B?\n- [MCQ] Cho lược đồ Cơ Sở Dữ liệu sau: NhanVien ( MaNV, HoNV, TenNV, DiaChi, ThanhPho ) KhachHang( MaKH, TenKH, DiaChi, ThanhPho, SoDu, GioiHanTinDung) HoaDon( MaHD, NgayLapHoaDon, MaKH, MaNV) ChiTietHoaDon (MaHD, MaSP, SoLuong,GiaBan ) SanPham(MaSP,MoTa, NhomHang, KhoHang,GiaGoc) Dựa vào lược đồ Cơ Sở Dữ liệu trên,Hãy liệt kê tất cả các thông tin Khách hàng có giới hạn tín dụng là 7500.\n- [MCQ] Cho lược đồ Cơ sở dữ liệu sau: SinhVien(MaSV, HoSV, TenSV, Phai, NgaySinh, DiaChi, DienThoai, MaLop) Lop(MaLop, TenLop, MaKhoa, GVCN) KetQua(MaSV, MaMH, LanThi, Diem) MonHoc(MaMH, TenMH, SoTinChi) Liệt kê danh sách các sinh viên có điểm điểm trung bình cao nhất. Danh sách gồm (MaSV, HoSV, TenSV,DiemTrungBinh)?\n- [MCQ] Cho lược đồ CSDL gồm các bảng sau: KhachHang(MaKH, TenKH, ThanhPho) SanPham(MaSP, TenSP, SoLuong, DonGia) DaiLy (MaDL, TenDL, ThanhPho, HueHong) DatHang(MaDH, NgayDH, MaKH, MaDL, MaSP, SoLuong, ThanhTien) Chọn câu lệnh SQL để giải quyết câu truy vấn sau. Liệt kê tên các sản phẩm mà có từ hai khách hàng trở lên đặt hàng.\n- [MCQ] Cho lược đồ CSDL sau: NhanVien ( MaNV, HoNV, TenNV, DiaChi, ThanhPho ) KhachHang( MaKH, TenKH, DiaChi, ThanhPho, SoDu, GioiHanTinDung) HoaDon( MaHD, NgayLapHoaDon, MaKH, MaNV) ChiTietHoaDon (MaHD, MaSP, SoLuong,GiaBan ) SanPham(MaSP,MoTa, NhomHang, KhoHang,GiaGoc) Dựa vào lược đồ Cơ Sở Dữ liệu trên, Liệt kê ra sản phẩm có giá lớn nhất?\n- [MCQ] Cho lược đồ quan hệ R(patient, consultant, hospital, address, date, time) với Khoa chính: (patient, consultant). Xác định dạng chuẩn cao nhất của R?\n- [MCQ] Cho lược đồ quan hệ gồm: NhaCungCap(MaNCC,TenNCC,ThanhPho) HangHoa(MaHang,TenHang,MauSac) CungUng(MaNCC,MaHang,SoLuong) Tạo câu truy vấn SQL để tìm các sản phẩm được cung ứng bởi tất cả các nhà cung cấp.\n- [MCQ] Cho lược đồ quan hệ gồm: NhaCungCap(MaNCC,TenNCC,ThanhPho) HangHoa(MaHang,TenHang,MauSac) CungUng(MaNCC,MaHang,SoLuong) Tạo câu truy vấn SQL để tính tổng số lượng của từng sản phẩm đã cung ứng?\n- [MCQ] Cho lược đồ quan hệ gồm: PhongBan(MaPB,TenPB,NganSach) NhanVien(MaNV,TenNV,ThanhPho,Luong,MaPB) Sùng SQL để tạo câu truy vấn sau: Liệt kê tên các phòng ban có ngân sách ít hơn tổng tiền lương cuả các nhân viên làm việc trong phòng ban đó?\n- [MCQ] Cho lược đồ quan hệ Q(A,B,C,D) và tập phụ thuộc hàm F={AB->CD, B->C,C->D}. Phụ thuộc hàm nào là dư thưà?\n- [MCQ] Cho lược đồ quan hệ R và tập các phụ thuộc hàm F={AB->E, AG->I, BE->I, E->G, GI->H}. Phụ thuộc hàm nào sau đây được suy ra từ F?\n- [MCQ] Cho lược đồ quan hệ R(A,B,C,D) và tập phụ thuộc hàm F={A->BC, B->D,AB->D}. Phụ thuộc hàm nào là dư thưà?\n- [MCQ] Cho lược đồ quan hệ R(B,K,Q,A,O) với tập phụ thuộc hàm F={BK->QO, K->A, A- >B}. Phụ thuộc hàm nào sau đây không được dẫn xuất ra từ F?\n- [MCQ] Cho lược đồ quan hệ R(Emp#,Dept#,City) và khóa K(Emp#,Dept#), tập phụ thuộc hàm F: F = {Emp# -> City, Emp# -> Dept#, Dept# -> City, Emp#,Dept# -> City}, Tập phụ thuộc hàm nào sau đây là phủ tối thiểu của F?\n- [MCQ] Cho lược đồ quan hệ R(I,V,H,P,O,F,M) với tập phụ thuộc hàm F={IV->FM, O->IVH, HF->PM, HPM->F, IVM->O}. Bao đóng của {I V} là:\n- [MCQ] Cho lược đồ quan hệ R(J, F, Z, G) với tập phụ thuộc hàm F={J F->Z G, F Z->J G}. Bao đóng của {J F} là:\n- [MCQ] Cho lược đồ quan hệ R(N,W,R,B,C) với tập phụ thuộc hàm F={N->W, W->R, N->B, C->N, B->C}. Tập thuộc tính nào sau đây không phải là khóa?\n- [MCQ] Cho lược đồ quan hệ R(P, G, I, F, O) với tập phụ thuộc hàm F={P->G, G->I, GI->P, P->F, O->P, F->O}. Tập thuộc tính nào sau đây không phải là khóa?\n- [MCQ] Cho lược đồ quan hệ R(V,Z,W,Y,F) với tập phụ thuộc hàm F={UX->VB, X->N, N->U}. Phụ thuộc hàm nào sau đây không được suy diễn từ F:\n- [MCQ] Cho lược đồ quan hệ R(W,B,F,K,A) với tập phụ thuộc hàm F={WB->F, FK->A, F->W, A->K}. Bao đóng của tập thuộc tính {W, B, A} đối với F là:\n- [MCQ] Cho lược đồ quan hệ sau: Sach(TenSach,TacGia,NamXB,NhaXB) Chúng ta có thể suy ra phụ thuộc hàm:\n- [MCQ] Cho quan hệ student(sno, sname, cname, cno) với tập các khóa của student K={ (sno, cno),(sname, cname)}. Xác định dạng chuẩn cao nhất của student:\n- [MCQ] Cho quan hệ (A,B,C), nếu A -> B, A -> C, và B -> C , câu nào sau đây đúng?\n- [MCQ] Cho quan hệ CungUng(MaNCC,MaHang,SoLuong) câu truy vấn SQL nào sao đây tương đương với phép chiếu (project) trong đại số quan hệ dựa trên cột MaNCC?\n- [MCQ] Cho quan hệ CungUng(MaNCC,MaHang,SoLuong) Câu truy vấn SQL nào sao đây tương ứng với phép chiếu (project) và phép chọn (selection) trong đại số quan hệ ?\n- [MCQ] Cho quan hệ R([F,Z],C,K,S) ít nhất là đạt dạng chuẩn 3. Phụ thuộc hàm nào sau đây bị vi phạm?\n- [MCQ] Để giới hạn số dòng bị trùng trong câu truy vấn, Từ khóa nào nào sao đây được sử dụng trong câu lệnh Select?\n- [MCQ] Để lấy tất cả các dòng trong hai Table A và B ta dùng toán tử?\n- [MCQ] Để sửa đổi cấu trúc của bảng ta sử dụng lệnh:\n- [MCQ] Để thay đổi dữ liệu hiện thời trong một bảng, bạn sẽ sử dụng lệnh _____.\n- [MCQ] Đếm (Count), Tổng (Sum), Trung bình (Avg), Tối đa (Max), và Tối thiểu (Min) là một số trong các hàm thống kê (statistics) sẵn có hoặc các hàm _____ có thể được sử dụng trong một truy vấn.\n- [MCQ] Điều kiện nào sau đây trong một quan hệ luôn luôn đạt dạng chuẩn 2 (2NF)\n- [MCQ] Điều kiện để 2 bảng có thể kết (join) với nhau là:\n- [MCQ] Dữ liệu mô tả đầy đủ về một đối tượng gọi là?\n- [MCQ] Gỉa sử lược đồ quan hệ R(A,B,C,D) đạt 3NF. Phụ thuộc hàm nào sau đây là không thuộc tâp phụ thuộc hàm F của R?\n- [MCQ] Gỉa sử quan hệ R([K, W], U ,I, Z) đạt 3NF. Phụ thuộc hàm nào sau đây là sai?\n- [MCQ] Hàm dùng để tính tổng các giá trị của cột kiểu number là:\n- [MCQ] Hàm nào sau đây dùng để tính tổng các giá trị của cột thuộc kiểu number?\n- [MCQ] Họ tên, ngày sinh, số CMND của một người là ví dụ cho:\n- [MCQ] Khi hai hoặc nhiều bảng kết với nhau thì có bao nhiêu lần từ khóa WHERE được dùng?\n- [MCQ] Khi mỗi một thuộc tính không khoá đều được xác định bởi cả khoá chính, thì quan hệ này ít nhất cũng thuộc dạng chuẩn sau:\n- [MCQ] Khi ta nói đến một quan hệ gồm có n-bộ (tuple), n ở đây có nghĩa là:\n- [MCQ] Khi tạo một khóa ngoại, chúng ta cũng tạo một?\n- [MCQ] Khi thực hiện câu lệnh SQL để xóa cấu trúc của một bảng, điều gì xảy ra đối với dữ liệu chứa trong bảng đó?\n- [MCQ] Khoá _____ của một bảng là cột hoặc một tập hợp các cột mà các cột này chỉ xác định một dòng đã cho trong bảng đó.\n- [MCQ] Khoá được định nghiã trên một thuộc tính hoặc một tập thuộc tính như sau:\n- [MCQ] Không có mệnh đề Where trong một câu lệnh Delete có ảnh hưởng gì?\n- [MCQ] Ký hiệu X->Y được đọc là?\n- [MCQ] Lệnh nào sau đây được dùng để thiết lập khóa ngoại:\n- [MCQ] Cho bảng NhanVien(MaNV, HoTenNV, MaPB, Luong). Liệt kê danh sách tất cả các nhân viên và được sắp xếp giảm dần theo lương?\n- [MCQ] Lược đồ ER giúp chúng ta trong việc?\n- [MCQ] Lược đồ quan hệ (Relation Schema) là:\n- [MCQ] Lược đồ quan hệ R đạt dạng chuẩn 3 nếu:\n- [MCQ] Mệnh đề FROM trong ngôn ngữ truy vấn dữ liệu SQL có tác dụng:\n- [MCQ] Mệnh đề nào sau đây được dùng để nhập dữ liệu vào bảng publishers\n- [MCQ] Mệnh đề nào trong câu truy vấn giới hạn số cột sẽ trả về?\n- [MCQ] Mệnh đề Order By trong câu lệnh SQL dùng để sắp sếp dữ liệu kết quả truy vấn. Ta có những phương pháp sắp xếp nào?\n- [MCQ] Mô hình dữ liệu sử dụng trong các hệ quản trị cơ sở dữ liệu là mô hình nào?\n- [MCQ] Mối kết hợp giữa hai thực thể SINH VIÊN và MÔN HỌC được diễn giải như sau: mỗi sinh viên phải đăng ký ít nhất một môn học và có thể đăng ký nhiều môn. Mỗi môn học có thể có nhiều sinh viên đăng ký, nhưng có thể không có sinh viên nào đăng ký. Như vậy mối kết hợp giữa SINH VIÊN và MÔN HỌC là ?\n- [MCQ] Một lược đồ quan hệ đạt BCNF thì sẽ đạt chuẩn:\n- [MCQ] Một _____ có thể gán các mật khẩu cho những người dùng có quyền, và chỉ những người dùng đó mới có thể truy cập cơ sở dữ liệu khi nhập mật khẩu được chấp nhận.\n- [MCQ] Một bảng có một khoá duy nhất (unique key). Một câu truy vấn thực hiện một phép kết bằng trên bảng này với chính nó thông qua khoá này. Bảng này có n dòng. Một dòng có giá trị khoá là rỗng (null). Kết quả cuả câu truy vấn trả về bao nhiêu dòng?\n- [MCQ] Một bảng có một khoá duy nhất. Một câu truy vấn thực hiện thao tác kết trên bảng sử dụng khoá này. Bảng có n hàng. Một hàng có 1 giá trị cuả khoá là rỗng ('null') . Query trả về kết quả là bao nhiêu dòng?\n- [MCQ] Một bảng đạt dạng chuẩn 1 (1NF):\n- [MCQ] Một bảng đạt dạng chuẩn 3 (3NF):\n- [MCQ] Một bảng đạt dạng chuẩn BC (BCNF) nếu:\n- [MCQ] Một bảng đạt dạng chuẩn thứ nhất (1NF) nếu _____.\n- [MCQ] Một bảng mà không có sự lặp lại ở một nhóm trị, với khoá chính chỉ có một thuộc tính, và có một phụ thuộc bắc cầu vi phạm. Vậy bảng này ở dạng chuẩn nào?\n- [MCQ] Một cơ sở dữ liệu có _____ nếu dữ liệu trong nó thoả mãn tất cả các ràng buộc về tính nguyên vẹn nhất định.\n- [MCQ] Một field dùng để định danh 1 dòng dữ liệu trong bảng gọi là?\n- [MCQ] Một giá trị 'null' được gán vào một thuộc tính nào đó hàm ý là:\n- [MCQ] Một hệ quản trị cơ sở dữ liệu là phần mềm:\n- [MCQ] Một kết hợp giữa các thực thể được gọi là một _____.\n- [MCQ] Một khoá tối tiểu mà có thể thay thế cho khoá chính của một bảng được gọi là gì?\n- [MCQ] Một loại query được đặc trong mệnh đề WHERE hoặc HAVING cuả một câu Query khác được gọi là:\n- [MCQ] Một lược đồ quan hệ đạt 2NF thì sẽ đạt chuẩn:\n- [MCQ] Một lược đồ quan hệ đạt 3NF thì sẽ đạt chuẩn:\n- [MCQ] Một lược đồ quan hệ gồm:\n- [MCQ] Một nhân viên quản lý một nhân viên khác là ví dụ tốt nhất của?\n- [MCQ] Một nhược điểm của một hệ thống cơ sở dữ liệu là _____.\n- [MCQ] Nếu có các phụ thuộc hàm sau (A->B, B->C) trong lược đồ CSDL R(A,B) và S(B,C) thì phép kết giữa R và S sẽ:\n- [MCQ] Nếu không có thuộc tính không khóa nào là không phụ thuộc vào một phần của khóa chính, thì quan hệ đó phải ở dạng chuẩn:\n- [MCQ] Nếu NK->ME là một phụ thuộc hàm của lược đồ quan hệ H(N,K,M,E), thì:\n- [MCQ] Nếu quan hệ R được phân rã thành {R1, R2, R3, …,Rn} và sự phân rã này bảo toàn thông tin thì:\n- [MCQ] Người sử dụng có thể hiểu được một cơ sở dữ liệu thông qua một tập hợp các bảng, đó gọi là mô hình gì?\n- [MCQ] Nguyên tắc chỉ đạo trong thiết kế CSDL là:\n- [MCQ] Nguyên tắc chỉ đạo trong việc chuẩn hoá CSDL:\n- [MCQ] Những đặc tính cơ bản để phân biệt DBMS với các hệ thống lập trình khác?\n- [MCQ] Nơi có thể lưu trữ dữ liệu của các ứng dụng. Trong hệ thống CSDL gọi là:\n- [MCQ] Phát biểu nào sau đây không phải là một lược đồ quan hệ?\n- [MCQ] Phép toán nào sau đây trong đại số quan hệ yêu cầu tất cả các bảng phải có cùng tập thuộc tính?\n- [MCQ] Phép toán nào trong đại số học (algebra) bao gồm từ OVER, tiếp đó là một danh sách các cột?\n- [MCQ] Phép toán nào trong đại số học quan hệ lấy một tập hợp con dọc của một bảng?\n- [MCQ] Phép toán nào trong đại số quan hệ được sử dụng để lấy một tập kết hợp gồm mọi dòng trong bảng thứ nhất với mọi dòng trong bảng thứ hai.\n- [MCQ] Quan hệ (Relation), bộ (Tuple), thuộc tính (Attribute) thì đồng nghĩa tương ứng theo thứ tự sau:\n- [MCQ] Quan hệ nhiều-nhiều (n-n) trong lược đồ ERD có thể được trình bày trong mô hình quan hệ bởi:\n- [MCQ] Ràng buộc CHECK có thể được cài đặt trong câu lệnh nào sau đây?\n- [MCQ] Ràng buộc tòan vẹn nào sao đây sẽ tự động tạo ra một chỉ mục (index) khi được định nghĩa?\n- [MCQ] SinhVien (MaSV, HoSV, TenSV, DiaChi, ThanhPho,MaVung) Dựa vào lược đồ quan hệ trên, Liệt kê danh sách các sinh viên có tên bắt đầu là N?\n- [MCQ] SinhVien (MaSV, HoSV, TenSV, DiaChi, ThanhPho,MaVung) Dựa vào lược đồ quan hệ trên, thay đổi mã vùng cuả của sinh viên ở Tp.HCM thành 08?\n- [MCQ] Sự phân biệt giữa dữ liệu và thông tin nào sau đây là chính xác nhất?\n- [MCQ] Tạo lập một Cơ Sở dữ liệu là quá trình:\n- [MCQ] Tất cả các hàm sau đây được xây dựng sẳn trong SQL, ngoại trừ:\n- [MCQ] Phép toán nào sau đây, chỉ có hiệu lực khi thực hiện trên các quan hệ trong cùng lược đồ CSDL\n- [MCQ] Thuộc tính mà xác định duy nhất một bộ trong một quan hệ được gọi là:\n- [MCQ] Phép toán nào sau đây dùng để lấy các dòng dữ liệu có trong cả hai Table A và B.\n- [MCQ] Trong câu lệnh truy vấn dữ liệu, mệnh đề nào dùng để giới hạn số cột?\n- [MCQ] Trong lệnh cập nhật dữ liệu, nếu ta không dùng mệnh đề WHERE thì:\n- [MCQ] Trong mô hình dữ liệu quan hệ, các đặc trưng riêng của đối tượng được gọi là?\n- [MCQ] Trong SQL để định nghĩa một số DECIMAL có tối đa 7 số, có 4 chữ số thập phân. Ta khai báo:\n- [MCQ] Trong SQL, tên bảng (Table Name) phải duy nhất _______________________________.\n- [MCQ] Xét hai quan hệ R và S. Hãy cho biết kết quả của lệnh truy vấn sau: Select A From R Where B = ANY (Select B From S) R A B C ----------- a1 b1 c1 a1 b2 c2 a2 b1 c1 a2 b3 c2 a2 b3 c3 a4 b3 c3 S B C --------- b1 c1 b2 c2 b4 c3 b5 c2\n- [MCQ] Xét lược đồ quan hệ R(T,V,X,P,K) với tập phụ hàm F={T V - >X, X P - >K, X - >T, K ->P} .Bao đóng của tậpf {T, V, K} là:\n- [MCQ] Xét quan hệ R với tâp thuộc tính B C V K M. Với tập phụ thuộc hàm: B->C, C V->M và M K->B. Hãy xác định tất cả các khóa của R.\n- [MCQ] Xét R(A,B,C) với tập phụ thuộc hàm F={A->BC; A->C; B->C}. Phụ thuộc hàm nào trrong F là dư thừa?\n- [MCQ] Xét R(E,J,C,Q,G). Phụ thuộc hàm sau đây trong tập F= {E -> J; E Q -> C; Q J -> G; J -> C} là dư thừa:\n- [MCQ] Xét R(K,G,B,H,Z,C) Với tập phụ thuộc hàm F={K -> G, K -> B, B H -> Z, B H -> C, G -> Z}. Phụ thuộc hàm nào sau đây không được suy ra từ F?\n- [MCQ] Cho lược đồ quan hệ R(B,F,D,H,I) và tập phụ thuộc hàm T={B->HI,H->FD,BD->F}. Tìm bao đóng cuả tập thuộc tính {BH}.\n- [MCQ] Cho lược đồ quan hệ R(B,P,V,L,H) và tập phụ thuộc hàm F={B->P, P->V, PV->B,B- >L,H->B, L->H}. Tập thuộc tính nào sau đây không phải là khoá?\n- [MCQ] Cho lược đồ quan hệ R(C,A,M,I,Z) và tập phụ thuộc hàm T={C->IZ,I->AM,CM->A}. Tìm bao đóng cuả tập thuộc tính {AIZ}.\n- [MCQ] Cho lược đồ quan hệ R(E,S,J,W,N) và tập phụ thuộc hàm F={ES->JN, S->W, W- >E}. Phụ thuộc hàm nào sau đây không được suy diễn ra từ tập F?\n- [MCQ] Cho lược đồ quan hệ R(F,B,K,C,I) và tập phụ thuộc hàm T={FB->KI, B->C, C->F}. Phụ thuộc hàm nào sau đây không được suy diễn ra từ tập T?\n- [MCQ] Cho lược đồ quan hệ R(I,Q,N,C,H) và tập phụ thuộc hàm F={IQ->NH, Q->C, C->I}. Phụ thuộc hàm nào sau đây không được suy diễn ra từ tập F?\n- [MCQ] SQL cung cấp một số các hàm thống kê theo nhóm. Hàm nào sau đây không có trong SQL?",
+  "raw_markdown": "<!-- PAGE:1 -->\n# Bộ câu hỏi biên soạn: csdl-250-marked.items\n- [MCQ] Cho lược đồ Cơ Sở Dữ liệu sau: NhanVien ( MaNV, HoNV, TenNV, DiaChi, ThanhPho ) KhachHang( MaKH, TenKH, DiaChi, ThanhPho, SoDu, GioiHanTinDung) HoaDon( MaHD, NgayLapHoaDon, MaKH, MaNV) ChiTietHoaDon (MaHD, MaSP, SoLuong,GiaBan ) SanPham(MaSP,MoTa, NhomHang, KhoHang,GiaGoc) Dựa vào lược đồ Cơ Sở Dữ liệu trên, Tạo câu truy vấn để liệt kê danh sách các sản phẩm có giá từ 50000 đến 100000?\n- [MCQ] Cho lược đồ Cơ sở dữ liệu sau: SINHVIEN(MaSV, HoSV, TenSV, Phai, NgaySinh, DiaChi, DienThoai, MaLop) LOP(MaLop, TenLop, MaKhoa, GVCN) KETQUA(MaSV, MaMH, LanThi, Diem) MONHOC(MaMH, TenMH, SoTinChi) Liệt kê danh sách các sinh viên gồm (MaSV, HoSV, TenSV) có điểm thi môn CSDL cao nhất?\n- [MCQ] _____ của một thực thể trở thành các cột trong một bảng cơ sở dữ liệu.\n- [MCQ] _____ là sự ngăn chặn người dùng không có quyền được truy cập cơ sở dữ liệu.\n- [MCQ] _____ phổ biến bao gồm Access, Oracle, DB2, và SQL Server.\n- [MCQ] Ba loại quan hệ 2 ngôi là:\n- [MCQ] Bạn đang thiết kế một mô hình cơ sở dữ liệu để quản lý sinh viên. Mỗi sinh viên có thể học nhiều hơn một lớp, mỗi lớp có nhiều sinh viên nhưng chỉ được 1 giáo viên dạy. Bạn có 3 thực thể Lớp, Sinh viên, giáo viên trong cơ sở dữ liệu. Dạng quan hệ nào sau đây phải có trong quan hệ giữa Sinh viên và lớp học?\n- [MCQ] Các bảng tính, tài liệu, và trang Web được lưu trong _____.\n- [MCQ] Các bộ dữ liệu trong một quan hệ phải có tính chất:\n- [MCQ] Các yếu tố cơ bản nào được sử dụng trong mô hình E-R?\n- [MCQ] Các yếu tố liên quan đến thuộc tính của đối tượng là?\n- [MCQ] Cách nhanh nhất để xác định số dòng trong một bảng là:\n- [MCQ] Câu lệnh nào sau đây sẽ tước quyền của người dùng đối với cơ sở dữ liệu?\n- [MCQ] Câu lệnh SQL sau đây làm gì? Select * From Customer Where Cust_Type = \"Best\"\n- [MCQ] Câu lệnh truy vấn nào sau đây cho kết quả là cột ProductID trong Table Oder_detail, mỗi ProductID chỉ hiễn thị một lần?\n- [MCQ] Câu lệnh truy vấn nào sau đây dùng để xác định các Productname có ProductID là 10, 11 hoặc 42?\n- [MCQ] Câu lệnh truy vấn nào sau đây dùng để xác định standard prices nhỏ nhất trong table product_v\n- [MCQ] Câu lệnh truy vấn nào sau đây là sai cú pháp?\n- [MCQ] Câu lệnh truy vấn nào sau đây là sai?\n- [MCQ] Câu nào dưới đây đúng?\n- [MCQ] Câu nào sau đây dùng để xoá bảng KhachHang ra khỏi một lược đồ cơ sở dữ liệu?\n- [MCQ] Cấu trúc của một mô hình quan hệ được định nghĩa bởi:\n- [MCQ] Câu truy vấn nào sau đây chứa một lỗi?\n- [MCQ] Cho lược đồ quan hệ D(H, K, I, Y, Z) và tập phụ thuộc hàm C={H K->I Z, K->Y , Y->H }. Phụ thuộc hàm nào sau đây không được suy diễn từ C:\n- [MCQ] Cho bảng SanPham(MaSP, TenSP, DonGia) có khóa chính là [MaSP]. Tạo câu truy vấn để xem giá thấp nhất trong bảng SanPham là bao nhiêu?\n- [MCQ] Cho bảng sau: DonHang(MaDH,MaSP,SoLuong,GiaBan) Để tạo khoá chính cho bảng Donhang (khoá chính gồm 2 Field là MaDH và MaSP). Câu nào sau đây là đúng?\n- [MCQ] Cho bảng sau: SanPham(MaSP,MoTa, NhomHang, KhoHang,GiaGoc, SoLuongTon) Cho biết có bao nhiêu sản phẩm thuộc nhóm hàng 'HW'?\n- [MCQ] Cho bảng sau: SanPham(MaSP,MoTa, NhomHang, KhoHang,GiaGoc, SoLuongTon) Liệt kê danh sách các sản phẩm không chưá trong kho số 3?\n- [MCQ] Cho bảng sau: SinhVien(MaSV,MaKhoaHoc,SoDu) Liệt kê danh sách các sinh viên có số dư trong tài khoản lớn hơn bằng 100000 và nhỏ hơn bằng 500000?\n- [MCQ] Cho bảng SinhVien(MaSV,TenSV,ChuyenNganh) với khóa chính là [Masv, ChuyenNganh]. Các sinh viên có thể học nhiều chuyên ngành khác nhau. Tạo câu truy vấn liệt kê danh sách các sinh viên không thuộc chuyên ngành CNTT.\n- [MCQ] Cho bảng SinhVien(MaSV,TenSV,ThanhPho,ChuyenNganh) với khóa chính là [Masv, ChuyenNganh]. Các sinh viên có thể học nhiều chuyên ngành khác nhau. Cho câu lệnh SELECT của SQL sau: Select MaSV, ChuyenNganh From SinhVien GROUP BY MaSV, ChuyenNganh HAVING ThanhPho='VungTau' Chọn câu trả lời đúng?\n- [MCQ] Cho bảng T(P,O,C) và các phụ thuộc hàm sau: P->O, P->C, C->O. Loại phụ thuộc hàm tồn tại trong lược đồ CSDL trên:\n- [MCQ] Cho bảng TT {Q , I , C , E , B } và tập phụ thuộc hàm sau:Q -> E,B; E -> I,C; Q,C -> I; Bao đóng của {I E B} là:\n- [MCQ] Cho bảng TT {Q , K , J , U , H } và tập phụ thuộc hàm sau: Q -> U,H; U -> K,J; Q,J -> K; Bao đóng của {Q U} là:\n- [MCQ] Cho bảng TT {V , S , J , A , E , D , N } và tập phụ thuộc hàm sau: V, S -> D, N; E -> V , S, J; J, D -> A, N; A, N,J -> D; V, N, S -> E; Bao đóng của {V S} là:\n- [MCQ] Cho bảng Z(U, B, Q, T, A) và tập phụ thuộc hàm sau: H={ U->B Q; Q T->A; U Q->A; B->T; A->U B } Có 4 khóa dự tuyển trong Z là:\n- [MCQ] Cho bảng: NhanVien MaNV TenNV 1 An 2 Hoa Cho câu truy vấn sau SELECT * FROM NhanVien, thứ tự các dòng trả về sẽ dựa trên?\n- [MCQ] Cho biết kết quả của câu truy vấn bằng SQL sau ? Select customer_name, telephone from customers where city in (‘Boston’,’New York’,’Denver’);\n- [MCQ] Cho biết kết quả của câu truy vấn bằng SQL sau ? Select item_no, description from item where weight > 100 and weight < 200;\n- [MCQ] Cho biết kết quả của câu truy vấn bằng SQL sau ? Select min(MoTaSanPham) from SanPham;\n- [MCQ] Cho biết kết quả của câu truy vấn bằng SQL sau ? Select sum(DonGia) as TongDonGia from SanPham where LoaiSanPham = ‘Cotton’;\n- [MCQ] Cho các bảng sau: SinhVien(MaSV,TenSV,DiaChi,MaKhoaHoc) KetQua(MaSV,MaMH,Diem) MonHoc(MaMH,TenMH) Cho câu truy vấn SQL sau: SELECT TenSV, AVG(Diem) FROM SinhVien s,KetQua k WHERE s.MaSV=k.MaSV GROUP BY TenSV HAVING avg(Diem) >70 Kết quả nào sau đây là đúng cho câu truy vấn trên?\n- [MCQ] Cho các bảng sau: KhachHang (MaKH, TenKH, ThanhPho) SanPham(MaSP, TenSP, SoLuong, DonGia) DaiLy (MaDL, TenDL, ThanhPho, HueHong) DatHang (MaDH, NgayDH, MaKH, MaDL, MaSP, SoLuong, ThanhTien). Chọn câu lệnh SQL để giải quyết câu truy vấn sau: Tăng giá cuả mỗi sản phẩm trong bảng SanPham lên 10% cho tất cả các sản phẩm mà khách hàng 'C01' đặt mua.\n- [MCQ] Cho các bảng sau: KhachHang (MaKH, TenKH, ThanhPho) SanPham(MaSP, TenSP, SoLuong, DonGia) DaiLy (MaDL, TenDL, ThanhPho, HueHong) DatHang (MaDH, NgayDH, MaKH, MaDL, MaSP, SoLuong, ThanhTien) Chọn câu lệnh SQL để giải quyết câu query sau. Liệt kê danh sách tên các khách hàng đặt mua sản phẩm 'P02' hoặc đặt mua thông qua đaị lý 'A04'.\n- [MCQ] Cho các lựơc đồ quan hệ sau: NhaCungCap(MaNCC,TenNCC,ThanhPho) SanPham(MaSP,TenSP,Mau) CungCap(MaNCC,MaSP,SoLuong) Hãy cho biết ý nghĩa của lệnh truy vấn sau: Select TenNCC From NhaCungCap X Where Not Exists (Select * From CungCap Y Where X.MaNCC = Y.MaNCC)\n- [MCQ] Cho các phụ thuộc hàm (H I -> D, D -> P) của lược đồ quan hệ N(H I D P), phụ thuộc hàm H -> P có thể được suy ra nhờ vào:\n- [MCQ] Cho các phụ thuộc hàm sau F= (Z Q -> A N C, Z -> C), của lược đồ quan hệ B = (Z,Q,A,N,C) ta có thể suy ra:\n- [MCQ] Cho các phụ thuộc hàm{B Q -> L, L -> H} của lược đồ quan hệ S(B Q L H), phụ thuộc hàm B -> H có thể được suy ra nhờ vào:\n- [MCQ] Cho CSDL gồm các bảng sau: SinhVien(MaSV,TenSV,DiaChi,MaKhoaHoc) KetQua(MaSV,MaMH,Diem) MonHoc(MaMH,TenMH) Cho câu truy vấn SQL sau: SELECT TenMH FROM MonHoc s,KetQua k WHERE s.MaMH=k.MaMH GROUP BY TenMH HAVING Diem >70 Chọn câu trả lời đúng?\n- [MCQ] Cho CSDL gồm các bảng sau: KhachHang(MaKH, TenKH, ThanhPho) SanPham(MaSP, TenSP, SoLuong, DonGia) DaiLy (MaDL, TenDL, ThanhPho, HueHong) DatHang (MaDH, NgayDH, MaKH, MaDL, MaSP, SoLuong, ThanhTien) Chọn câu lệnh SQL để giải quyết câu truy vấn sau: Liệt kê danh sách tên các khách hàng mua sản phẩm 'P02'\n- [MCQ] Cho CSDL gồm các bảng sau: SinhVien(MaSV,TenSV,DiaChi,MaKhoaHoc) KetQua(MaSV,MaMH,Diem) MonHoc(MaMH,TenMH) Cho 2 câu truy vấn SQL sau: SELECT MaSV FROM SinhVien WHERE MaSV not in (Select MaSV from KetQua where MaMH='CSDL') SELECT MaSV FROM SinhVien s WHERE not exists (Select MaSV from KetQua d where MaMH='CSDL' and s.masv=d.masv) Chọn câu trả lời đúng?\n- [MCQ] Cho CSDL gồm các bảng sau: SinhVien(MaSV,TenSV,DiaChi,MaKhoaHoc) KetQua(MaSV,MaMH,Diem) MonHoc(MaMH,TenMH) Cho câu truy vấn SQL sau: SELECT TenSV FROM SinhVien s,KetQua k WHERE s.MaSV =k.MaSV and Diem is null Chọn câu trả lời đúng?\n- [MCQ] Cho CSDL gồm các bảng sau: SinhVien(MaSV,TenSV,DiaChi,MaKhoaHoc) KetQua(MaSV,MaMH,Diem) MonHoc(MaMH,TenMH) Cho câu truy vấn SQL sau: SELECT TenSV,Avg(Diem) FROM SinhVien s,KetQua k WHERE s.MaSV =k.MaSV Chọn câu trả lời đúng?\n- [MCQ] Cho CSDL gồm các bảng: SinhVien(MaSV,TenSV,DiaChi,MaKhoaHoc) KetQua(MaSV,MaMH,Diem) MonHoc(MaMH,TenMH) Cho 2 câu truy vấn SQL sau: SELECT MaSV FROM SinhVien WHERE MaSV not in (Select MaSV from KetQua where MaMH='CSDL') SELECT MaSV FROM SinhVien WHERE not exists (Select MaSV from KetQua where MaMH='CSDL' ) Chọn câu trả lời đúng?\n- [MCQ] Cho lược đồ B(P, Z, X, E) đạt BCNF, có khóa chính là P. Phụ thuộc hàm nào sau đây không là của B?\n- [MCQ] Cho lược đồ Cơ Sở Dữ liệu sau: NhanVien ( MaNV, HoNV, TenNV, DiaChi, ThanhPho ) KhachHang( MaKH, TenKH, DiaChi, ThanhPho, SoDu, GioiHanTinDung) HoaDon( MaHD, NgayLapHoaDon, MaKH, MaNV) ChiTietHoaDon (MaHD, MaSP, SoLuong,GiaBan ) SanPham(MaSP,MoTa, NhomHang, KhoHang,GiaGoc) Dựa vào lược đồ Cơ Sở Dữ liệu trên,Hãy liệt kê tất cả các thông tin Khách hàng có giới hạn tín dụng là 7500.\n- [MCQ] Cho lược đồ Cơ sở dữ liệu sau: SinhVien(MaSV, HoSV, TenSV, Phai, NgaySinh, DiaChi, DienThoai, MaLop) Lop(MaLop, TenLop, MaKhoa, GVCN) KetQua(MaSV, MaMH, LanThi, Diem) MonHoc(MaMH, TenMH, SoTinChi) Liệt kê danh sách các sinh viên có điểm điểm trung bình cao nhất. Danh sách gồm (MaSV, HoSV, TenSV,DiemTrungBinh)?\n- [MCQ] Cho lược đồ CSDL gồm các bảng sau: KhachHang(MaKH, TenKH, ThanhPho) SanPham(MaSP, TenSP, SoLuong, DonGia) DaiLy (MaDL, TenDL, ThanhPho, HueHong) DatHang(MaDH, NgayDH, MaKH, MaDL, MaSP, SoLuong, ThanhTien) Chọn câu lệnh SQL để giải quyết câu truy vấn sau. Liệt kê tên các sản phẩm mà có từ hai khách hàng trở lên đặt hàng.\n- [MCQ] Cho lược đồ CSDL sau: NhanVien ( MaNV, HoNV, TenNV, DiaChi, ThanhPho ) KhachHang( MaKH, TenKH, DiaChi, ThanhPho, SoDu, GioiHanTinDung) HoaDon( MaHD, NgayLapHoaDon, MaKH, MaNV) ChiTietHoaDon (MaHD, MaSP, SoLuong,GiaBan ) SanPham(MaSP,MoTa, NhomHang, KhoHang,GiaGoc) Dựa vào lược đồ Cơ Sở Dữ liệu trên, Liệt kê ra sản phẩm có giá lớn nhất?\n- [MCQ] Cho lược đồ quan hệ R(patient, consultant, hospital, address, date, time) với Khoa chính: (patient, consultant). Xác định dạng chuẩn cao nhất của R?\n- [MCQ] Cho lược đồ quan hệ gồm: NhaCungCap(MaNCC,TenNCC,ThanhPho) HangHoa(MaHang,TenHang,MauSac) CungUng(MaNCC,MaHang,SoLuong) Tạo câu truy vấn SQL để tìm các sản phẩm được cung ứng bởi tất cả các nhà cung cấp.\n- [MCQ] Cho lược đồ quan hệ gồm: NhaCungCap(MaNCC,TenNCC,ThanhPho) HangHoa(MaHang,TenHang,MauSac) CungUng(MaNCC,MaHang,SoLuong) Tạo câu truy vấn SQL để tính tổng số lượng của từng sản phẩm đã cung ứng?\n- [MCQ] Cho lược đồ quan hệ gồm: PhongBan(MaPB,TenPB,NganSach) NhanVien(MaNV,TenNV,ThanhPho,Luong,MaPB) Sùng SQL để tạo câu truy vấn sau: Liệt kê tên các phòng ban có ngân sách ít hơn tổng tiền lương cuả các nhân viên làm việc trong phòng ban đó?\n- [MCQ] Cho lược đồ quan hệ Q(A,B,C,D) và tập phụ thuộc hàm F={AB->CD, B->C,C->D}. Phụ thuộc hàm nào là dư thưà?\n- [MCQ] Cho lược đồ quan hệ R và tập các phụ thuộc hàm F={AB->E, AG->I, BE->I, E->G, GI->H}. Phụ thuộc hàm nào sau đây được suy ra từ F?\n- [MCQ] Cho lược đồ quan hệ R(A,B,C,D) và tập phụ thuộc hàm F={A->BC, B->D,AB->D}. Phụ thuộc hàm nào là dư thưà?\n- [MCQ] Cho lược đồ quan hệ R(B,K,Q,A,O) với tập phụ thuộc hàm F={BK->QO, K->A, A- >B}. Phụ thuộc hàm nào sau đây không được dẫn xuất ra từ F?\n- [MCQ] Cho lược đồ quan hệ R(Emp#,Dept#,City) và khóa K(Emp#,Dept#), tập phụ thuộc hàm F: F = {Emp# -> City, Emp# -> Dept#, Dept# -> City, Emp#,Dept# -> City}, Tập phụ thuộc hàm nào sau đây là phủ tối thiểu của F?\n- [MCQ] Cho lược đồ quan hệ R(I,V,H,P,O,F,M) với tập phụ thuộc hàm F={IV->FM, O->IVH, HF->PM, HPM->F, IVM->O}. Bao đóng của {I V} là:\n- [MCQ] Cho lược đồ quan hệ R(J, F, Z, G) với tập phụ thuộc hàm F={J F->Z G, F Z->J G}. Bao đóng của {J F} là:\n- [MCQ] Cho lược đồ quan hệ R(N,W,R,B,C) với tập phụ thuộc hàm F={N->W, W->R, N->B, C->N, B->C}. Tập thuộc tính nào sau đây không phải là khóa?\n- [MCQ] Cho lược đồ quan hệ R(P, G, I, F, O) với tập phụ thuộc hàm F={P->G, G->I, GI->P, P->F, O->P, F->O}. Tập thuộc tính nào sau đây không phải là khóa?\n- [MCQ] Cho lược đồ quan hệ R(V,Z,W,Y,F) với tập phụ thuộc hàm F={UX->VB, X->N, N->U}. Phụ thuộc hàm nào sau đây không được suy diễn từ F:\n- [MCQ] Cho lược đồ quan hệ R(W,B,F,K,A) với tập phụ thuộc hàm F={WB->F, FK->A, F->W, A->K}. Bao đóng của tập thuộc tính {W, B, A} đối với F là:\n- [MCQ] Cho lược đồ quan hệ sau: Sach(TenSach,TacGia,NamXB,NhaXB) Chúng ta có thể suy ra phụ thuộc hàm:\n- [MCQ] Cho quan hệ student(sno, sname, cname, cno) với tập các khóa của student K={ (sno, cno),(sname, cname)}. Xác định dạng chuẩn cao nhất của student:\n- [MCQ] Cho quan hệ (A,B,C), nếu A -> B, A -> C, và B -> C , câu nào sau đây đúng?\n- [MCQ] Cho quan hệ CungUng(MaNCC,MaHang,SoLuong) câu truy vấn SQL nào sao đây tương đương với phép chiếu (project) trong đại số quan hệ dựa trên cột MaNCC?\n- [MCQ] Cho quan hệ CungUng(MaNCC,MaHang,SoLuong) Câu truy vấn SQL nào sao đây tương ứng với phép chiếu (project) và phép chọn (selection) trong đại số quan hệ ?\n- [MCQ] Cho quan hệ R([F,Z],C,K,S) ít nhất là đạt dạng chuẩn 3. Phụ thuộc hàm nào sau đây bị vi phạm?\n- [MCQ] Để giới hạn số dòng bị trùng trong câu truy vấn, Từ khóa nào nào sao đây được sử dụng trong câu lệnh Select?\n- [MCQ] Để lấy tất cả các dòng trong hai Table A và B ta dùng toán tử?\n- [MCQ] Để sửa đổi cấu trúc của bảng ta sử dụng lệnh:\n- [MCQ] Để thay đổi dữ liệu hiện thời trong một bảng, bạn sẽ sử dụng lệnh _____.\n- [MCQ] Đếm (Count), Tổng (Sum), Trung bình (Avg), Tối đa (Max), và Tối thiểu (Min) là một số trong các hàm thống kê (statistics) sẵn có hoặc các hàm _____ có thể được sử dụng trong một truy vấn.\n- [MCQ] Điều kiện nào sau đây trong một quan hệ luôn luôn đạt dạng chuẩn 2 (2NF)\n- [MCQ] Điều kiện để 2 bảng có thể kết (join) với nhau là:\n- [MCQ] Dữ liệu mô tả đầy đủ về một đối tượng gọi là?\n- [MCQ] Gỉa sử lược đồ quan hệ R(A,B,C,D) đạt 3NF. Phụ thuộc hàm nào sau đây là không thuộc tâp phụ thuộc hàm F của R?\n- [MCQ] Gỉa sử quan hệ R([K, W], U ,I, Z) đạt 3NF. Phụ thuộc hàm nào sau đây là sai?\n- [MCQ] Hàm dùng để tính tổng các giá trị của cột kiểu number là:\n- [MCQ] Hàm nào sau đây dùng để tính tổng các giá trị của cột thuộc kiểu number?\n- [MCQ] Họ tên, ngày sinh, số CMND của một người là ví dụ cho:\n- [MCQ] Khi hai hoặc nhiều bảng kết với nhau thì có bao nhiêu lần từ khóa WHERE được dùng?\n- [MCQ] Khi mỗi một thuộc tính không khoá đều được xác định bởi cả khoá chính, thì quan hệ này ít nhất cũng thuộc dạng chuẩn sau:\n- [MCQ] Khi ta nói đến một quan hệ gồm có n-bộ (tuple), n ở đây có nghĩa là:\n- [MCQ] Khi tạo một khóa ngoại, chúng ta cũng tạo một?\n- [MCQ] Khi thực hiện câu lệnh SQL để xóa cấu trúc của một bảng, điều gì xảy ra đối với dữ liệu chứa trong bảng đó?\n- [MCQ] Khoá _____ của một bảng là cột hoặc một tập hợp các cột mà các cột này chỉ xác định một dòng đã cho trong bảng đó.\n- [MCQ] Khoá được định nghiã trên một thuộc tính hoặc một tập thuộc tính như sau:\n- [MCQ] Không có mệnh đề Where trong một câu lệnh Delete có ảnh hưởng gì?\n- [MCQ] Ký hiệu X->Y được đọc là?\n- [MCQ] Lệnh nào sau đây được dùng để thiết lập khóa ngoại:\n- [MCQ] Cho bảng NhanVien(MaNV, HoTenNV, MaPB, Luong). Liệt kê danh sách tất cả các nhân viên và được sắp xếp giảm dần theo lương?\n- [MCQ] Lược đồ ER giúp chúng ta trong việc?\n- [MCQ] Lược đồ quan hệ (Relation Schema) là:\n- [MCQ] Lược đồ quan hệ R đạt dạng chuẩn 3 nếu:\n- [MCQ] Mệnh đề FROM trong ngôn ngữ truy vấn dữ liệu SQL có tác dụng:\n- [MCQ] Mệnh đề nào sau đây được dùng để nhập dữ liệu vào bảng publishers\n- [MCQ] Mệnh đề nào trong câu truy vấn giới hạn số cột sẽ trả về?\n- [MCQ] Mệnh đề Order By trong câu lệnh SQL dùng để sắp sếp dữ liệu kết quả truy vấn. Ta có những phương pháp sắp xếp nào?\n- [MCQ] Mô hình dữ liệu sử dụng trong các hệ quản trị cơ sở dữ liệu là mô hình nào?\n- [MCQ] Mối kết hợp giữa hai thực thể SINH VIÊN và MÔN HỌC được diễn giải như sau: mỗi sinh viên phải đăng ký ít nhất một môn học và có thể đăng ký nhiều môn. Mỗi môn học có thể có nhiều sinh viên đăng ký, nhưng có thể không có sinh viên nào đăng ký. Như vậy mối kết hợp giữa SINH VIÊN và MÔN HỌC là ?\n- [MCQ] Một lược đồ quan hệ đạt BCNF thì sẽ đạt chuẩn:\n- [MCQ] Một _____ có thể gán các mật khẩu cho những người dùng có quyền, và chỉ những người dùng đó mới có thể truy cập cơ sở dữ liệu khi nhập mật khẩu được chấp nhận.\n- [MCQ] Một bảng có một khoá duy nhất (unique key). Một câu truy vấn thực hiện một phép kết bằng trên bảng này với chính nó thông qua khoá này. Bảng này có n dòng. Một dòng có giá trị khoá là rỗng (null). Kết quả cuả câu truy vấn trả về bao nhiêu dòng?\n- [MCQ] Một bảng có một khoá duy nhất. Một câu truy vấn thực hiện thao tác kết trên bảng sử dụng khoá này. Bảng có n hàng. Một hàng có 1 giá trị cuả khoá là rỗng ('null') . Query trả về kết quả là bao nhiêu dòng?\n- [MCQ] Một bảng đạt dạng chuẩn 1 (1NF):\n- [MCQ] Một bảng đạt dạng chuẩn 3 (3NF):\n- [MCQ] Một bảng đạt dạng chuẩn BC (BCNF) nếu:\n- [MCQ] Một bảng đạt dạng chuẩn thứ nhất (1NF) nếu _____.\n- [MCQ] Một bảng mà không có sự lặp lại ở một nhóm trị, với khoá chính chỉ có một thuộc tính, và có một phụ thuộc bắc cầu vi phạm. Vậy bảng này ở dạng chuẩn nào?\n- [MCQ] Một cơ sở dữ liệu có _____ nếu dữ liệu trong nó thoả mãn tất cả các ràng buộc về tính nguyên vẹn nhất định.\n- [MCQ] Một field dùng để định danh 1 dòng dữ liệu trong bảng gọi là?\n- [MCQ] Một giá trị 'null' được gán vào một thuộc tính nào đó hàm ý là:\n- [MCQ] Một hệ quản trị cơ sở dữ liệu là phần mềm:\n- [MCQ] Một kết hợp giữa các thực thể được gọi là một _____.\n- [MCQ] Một khoá tối tiểu mà có thể thay thế cho khoá chính của một bảng được gọi là gì?\n- [MCQ] Một loại query được đặc trong mệnh đề WHERE hoặc HAVING cuả một câu Query khác được gọi là:\n- [MCQ] Một lược đồ quan hệ đạt 2NF thì sẽ đạt chuẩn:\n- [MCQ] Một lược đồ quan hệ đạt 3NF thì sẽ đạt chuẩn:\n- [MCQ] Một lược đồ quan hệ gồm:\n- [MCQ] Một nhân viên quản lý một nhân viên khác là ví dụ tốt nhất của?\n- [MCQ] Một nhược điểm của một hệ thống cơ sở dữ liệu là _____.\n- [MCQ] Nếu có các phụ thuộc hàm sau ($A \\to B$, $B \\to C$) trong lược đồ CSDL $R(A,B)$ và $S(B,C)$ thì phép kết giữa $R$ và $S$ sẽ:\n- [MCQ] Nếu không có thuộc tính không khóa nào là không phụ thuộc vào một phần của khóa chính, thì quan hệ đó phải ở dạng chuẩn:\n- [MCQ] Nếu $NK \\to ME$ là một phụ thuộc hàm của lược đồ quan hệ $H(N,K,M,E)$, thì:\n- [MCQ] Nếu quan hệ $R$ được phân rã thành $\\{R_1, R_2, R_3, \\dots, R_n\\}$ và sự phân rã này bảo toàn thông tin thì:\n- [MCQ] Người sử dụng có thể hiểu được một cơ sở dữ liệu thông qua một tập hợp các bảng, đó gọi là mô hình gì?\n- [MCQ] Nguyên tắc chỉ đạo trong thiết kế CSDL là:\n- [MCQ] Nguyên tắc chỉ đạo trong việc chuẩn hoá CSDL:\n- [MCQ] Những đặc tính cơ bản để phân biệt DBMS với các hệ thống lập trình khác?\n- [MCQ] Nơi có thể lưu trữ dữ liệu của các ứng dụng. Trong hệ thống CSDL gọi là:\n- [MCQ] Phát biểu nào sau đây không phải là một lược đồ quan hệ?\n- [MCQ] Phép toán nào sau đây trong đại số quan hệ yêu cầu tất cả các bảng phải có cùng tập thuộc tính?\n- [MCQ] Phép toán nào trong đại số học (algebra) bao gồm từ OVER, tiếp đó là một danh sách các cột?\n- [MCQ] Phép toán nào trong đại số học quan hệ lấy một tập hợp con dọc của một bảng?\n- [MCQ] Phép toán nào trong đại số quan hệ được sử dụng để lấy một tập kết hợp gồm mọi dòng trong bảng thứ nhất với mọi dòng trong bảng thứ hai.\n- [MCQ] Quan hệ (Relation), bộ (Tuple), thuộc tính (Attribute) thì đồng nghĩa tương ứng theo thứ tự sau:\n- [MCQ] Quan hệ nhiều-nhiều (n-n) trong lược đồ ERD có thể được trình bày trong mô hình quan hệ bởi:\n- [MCQ] Ràng buộc CHECK có thể được cài đặt trong câu lệnh nào sau đây?\n- [MCQ] Ràng buộc tòan vẹn nào sao đây sẽ tự động tạo ra một chỉ mục (index) khi được định nghĩa?\n- [MCQ] SinhVien (MaSV, HoSV, TenSV, DiaChi, ThanhPho,MaVung) Dựa vào lược đồ quan hệ trên, Liệt kê danh sách các sinh viên có tên bắt đầu là N?\n- [MCQ] SinhVien (MaSV, HoSV, TenSV, DiaChi, ThanhPho,MaVung) Dựa vào lược đồ quan hệ trên, thay đổi mã vùng cuả của sinh viên ở Tp.HCM thành 08?\n- [MCQ] Sự phân biệt giữa dữ liệu và thông tin nào sau đây là chính xác nhất?\n- [MCQ] Tạo lập một Cơ Sở dữ liệu là quá trình:\n- [MCQ] Tất cả các hàm sau đây được xây dựng sẳn trong SQL, ngoại trừ:\n- [MCQ] Phép toán nào sau đây, chỉ có hiệu lực khi thực hiện trên các quan hệ trong cùng lược đồ CSDL\n- [MCQ] Thuộc tính mà xác định duy nhất một bộ trong một quan hệ được gọi là:\n- [MCQ] Phép toán nào sau đây dùng để lấy các dòng dữ liệu có trong cả hai Table A và B.\n- [MCQ] Trong câu lệnh truy vấn dữ liệu, mệnh đề nào dùng để giới hạn số cột?\n- [MCQ] Trong lệnh cập nhật dữ liệu, nếu ta không dùng mệnh đề WHERE thì:\n- [MCQ] Trong mô hình dữ liệu quan hệ, các đặc trưng riêng của đối tượng được gọi là?\n- [MCQ] Trong SQL để định nghĩa một số DECIMAL có tối đa 7 số, có 4 chữ số thập phân. Ta khai báo:\n- [MCQ] Trong SQL, tên bảng (Table Name) phải duy nhất _______________________________.\n- [MCQ] Xét hai quan hệ R và S. Hãy cho biết kết quả của lệnh truy vấn sau: Select A From R Where B = ANY (Select B From S) R A B C ----------- a1 b1 c1 a1 b2 c2 a2 b1 c1 a2 b3 c2 a2 b3 c3 a4 b3 c3 S B C --------- b1 c1 b2 c2 b4 c3 b5 c2\n- [MCQ] Xét lược đồ quan hệ $R(T,V,X,P,K)$ với tập phụ thuộc hàm $F = \\{TV \\to X,\\ XP \\to K,\\ X \\to T,\\ K \\to P\\}$. Bao đóng của tập $\\{T, V, K\\}$ là:\n- [MCQ] Xét quan hệ $R$ với tập thuộc tính $\\{B, C, V, K, M\\}$ và tập phụ thuộc hàm $F = \\{B \\to C,\\ CV \\to M,\\ MK \\to B\\}$. Hãy xác định tất cả các khóa của $R$.\n- [MCQ] Xét $R(A,B,C)$ với tập phụ thuộc hàm $F = \\{A \\to BC;\\ A \\to C;\\ B \\to C\\}$. Phụ thuộc hàm nào trong $F$ là dư thừa?\n- [MCQ] Xét $R(E,J,C,Q,G)$. Phụ thuộc hàm nào sau đây trong tập $F = \\{E \\to J;\\ EQ \\to C;\\ QJ \\to G;\\ J \\to C\\}$ là dư thừa?\n- [MCQ] Xét $R(K,G,B,H,Z,C)$ với tập phụ thuộc hàm $F = \\{K \\to G,\\ K \\to B,\\ BH \\to Z,\\ BH \\to C,\\ G \\to Z\\}$. Phụ thuộc hàm nào sau đây không được suy ra từ $F$?\n- [MCQ] Cho lược đồ quan hệ $R(B,F,D,H,I)$ và tập phụ thuộc hàm $T = \\{B \\to HI,\\ H \\to FD,\\ BD \\to F\\}$. Tìm bao đóng của tập thuộc tính $\\{B, H\\}$.\n- [MCQ] Cho lược đồ quan hệ $R(B,P,V,L,H)$ và tập phụ thuộc hàm $F = \\{B \\to P,\\ P \\to V,\\ PV \\to B,\\ B \\to L,\\ H \\to B,\\ L \\to H\\}$. Tập thuộc tính nào sau đây không phải là khóa?\n- [MCQ] Cho lược đồ quan hệ $R(C,A,M,I,Z)$ và tập phụ thuộc hàm $T = \\{C \\to IZ,\\ I \\to AM,\\ CM \\to A\\}$. Tìm bao đóng của tập thuộc tính $\\{A, I, Z\\}$.\n- [MCQ] Cho lược đồ quan hệ $R(E,S,J,W,N)$ và tập phụ thuộc hàm $F = \\{ES \\to JN,\\ S \\to W,\\ W \\to E\\}$. Phụ thuộc hàm nào sau đây không được suy diễn ra từ tập $F$?\n- [MCQ] Cho lược đồ quan hệ $R(F,B,K,C,I)$ và tập phụ thuộc hàm $T = \\{FB \\to KI,\\ B \\to C,\\ C \\to F\\}$. Phụ thuộc hàm nào sau đây không được suy diễn ra từ tập $T$?\n- [MCQ] Cho lược đồ quan hệ $R(I,Q,N,C,H)$ và tập phụ thuộc hàm $F = \\{IQ \\to NH,\\ Q \\to C,\\ C \\to I\\}$. Phụ thuộc hàm nào sau đây không được suy diễn ra từ tập $F$?\n- [MCQ] SQL cung cấp một số các hàm thống kê theo nhóm. Hàm nào sau đây không có trong SQL?",
   "chunks": [
     {
       "chunk_index": 0,
@@ -58,7 +58,7 @@
       "chunk_index": 6,
       "page_number": 1,
       "heading_path": "Bộ câu hỏi biên soạn: csdl-250-marked.items",
-      "content": "và các phụ thuộc hàm sau: P->O, P->C, C->O. Loại phụ thuộc hàm tồn tại trong lược đồ CSDL trên:\n- [MCQ] Cho bảng TT {Q , I , C , E , B } và tập phụ thuộc hàm sau:Q -> E,B; E -> I,C; Q,C -> I; Bao đóng của {I E B} là:\n- [MCQ] Cho bảng TT {Q , K , J , U , H } và tập phụ thuộc hàm sau: Q -> U,H; U -> K,J; Q,J -> K; Bao đóng của {Q U} là:\n- [MCQ] Cho bảng TT {V , S , J , A , E , D , N } và tập phụ thuộc hàm sau: V, S -> D, N; E -> V , S, J; J, D -> A, N; A, N,J -> D; V, N, S -> E; Bao đóng của {V S} là:\n- [MCQ] Cho bảng Z(U, B, Q, T, A) và tập phụ thuộc hàm sau: H={ U->B Q; Q T->A; U Q-A; B->T; A->U B } Có 4 khóa dự tuyển trong Z là:\n- [MCQ] Cho bảng: NhanVien MaNV TenNV 1 An 2 Hoa Cho câu truy vấn sau SELECT * FROM NhanVien, thứ tự các dòng trả về sẽ dựa trên?",
+      "content": "và các phụ thuộc hàm sau: P->O, P->C, C->O. Loại phụ thuộc hàm tồn tại trong lược đồ CSDL trên:\n- [MCQ] Cho bảng TT {Q , I , C , E , B } và tập phụ thuộc hàm sau:Q -> E,B; E -> I,C; Q,C -> I; Bao đóng của {I E B} là:\n- [MCQ] Cho bảng TT {Q , K , J , U , H } và tập phụ thuộc hàm sau: Q -> U,H; U -> K,J; Q,J -> K; Bao đóng của {Q U} là:\n- [MCQ] Cho bảng TT {V , S , J , A , E , D , N } và tập phụ thuộc hàm sau: V, S -> D, N; E -> V , S, J; J, D -> A, N; A, N,J -> D; V, N, S -> E; Bao đóng của {V S} là:\n- [MCQ] Cho bảng Z(U, B, Q, T, A) và tập phụ thuộc hàm sau: H={ U->B Q; Q T->A; U Q->A; B->T; A->U B } Có 4 khóa dự tuyển trong Z là:\n- [MCQ] Cho bảng: NhanVien MaNV TenNV 1 An 2 Hoa Cho câu truy vấn sau SELECT * FROM NhanVien, thứ tự các dòng trả về sẽ dựa trên?",
       "token_count": 192,
       "embedding": null
     },
@@ -234,64 +234,72 @@
       "chunk_index": 28,
       "page_number": 1,
       "heading_path": "Bộ câu hỏi biên soạn: csdl-250-marked.items",
-      "content": "một _____.\n- [MCQ] Một khoá tối tiểu mà có thể thay thế cho khoá chính của một bảng được gọi là gì?\n- [MCQ] Một loại query được đặc trong mệnh đề WHERE hoặc HAVING cuả một câu Query khác được gọi là:\n- [MCQ] Một lược đồ quan hệ đạt 2NF thì sẽ đạt chuẩn:\n- [MCQ] Một lược đồ quan hệ đạt 3NF thì sẽ đạt chuẩn:\n- [MCQ] Một lược đồ quan hệ gồm:\n- [MCQ] Một nhân viên quản lý một nhân viên khác là ví dụ tốt nhất của?\n- [MCQ] Một nhược điểm của một hệ thống cơ sở dữ liệu là _____.\n- [MCQ] Nếu có các phụ thuộc hàm sau (A->B, B->C) trong lược đồ CSDL R(A,B) và S(B,C) thì phép kết giữa R và S sẽ:\n- [MCQ] Nếu không có thuộc tính không khóa nào là không phụ thuộc vào một phần của khóa chính, thì quan hệ đó phải ở dạng chuẩn:\n- [MCQ] Nếu NK->ME là một phụ thuộc hàm của lược đồ quan hệ H(N,K,M,E), thì:",
-      "token_count": 200,
+      "content": "một _____.\n- [MCQ] Một khoá tối tiểu mà có thể thay thế cho khoá chính của một bảng được gọi là gì?\n- [MCQ] Một loại query được đặc trong mệnh đề WHERE hoặc HAVING cuả một câu Query khác được gọi là:\n- [MCQ] Một lược đồ quan hệ đạt 2NF thì sẽ đạt chuẩn:\n- [MCQ] Một lược đồ quan hệ đạt 3NF thì sẽ đạt chuẩn:\n- [MCQ] Một lược đồ quan hệ gồm:\n- [MCQ] Một nhân viên quản lý một nhân viên khác là ví dụ tốt nhất của?\n- [MCQ] Một nhược điểm của một hệ thống cơ sở dữ liệu là _____.\n- [MCQ] Nếu có các phụ thuộc hàm sau ($A \\to B$, $B \\to C$) trong lược đồ CSDL $R(A,B)$ và $S(B,C)$ thì phép kết giữa $R$ và $S$ sẽ:\n- [MCQ] Nếu không có thuộc tính không khóa nào là không phụ thuộc vào một phần của khóa chính, thì quan hệ đó phải ở dạng chuẩn:",
+      "token_count": 185,
       "embedding": null
     },
     {
       "chunk_index": 29,
       "page_number": 1,
       "heading_path": "Bộ câu hỏi biên soạn: csdl-250-marked.items",
-      "content": "đó phải ở dạng chuẩn:\n- [MCQ] Nếu NK->ME là một phụ thuộc hàm của lược đồ quan hệ H(N,K,M,E), thì:\n- [MCQ] Nếu quan hệ R được phân rã thành {R1, R2, R3, …,Rn} và sự phân rã này bảo toàn thông tin thì:\n- [MCQ] Người sử dụng có thể hiểu được một cơ sở dữ liệu thông qua một tập hợp các bảng, đó gọi là mô hình gì?\n- [MCQ] Nguyên tắc chỉ đạo trong thiết kế CSDL là:\n- [MCQ] Nguyên tắc chỉ đạo trong việc chuẩn hoá CSDL:\n- [MCQ] Những đặc tính cơ bản để phân biệt DBMS với các hệ thống lập trình khác?\n- [MCQ] Nơi có thể lưu trữ dữ liệu của các ứng dụng. Trong hệ thống CSDL gọi là:\n- [MCQ] Phát biểu nào sau đây không phải là một lược đồ quan hệ?\n- [MCQ] Phép toán nào sau đây trong đại số quan hệ yêu cầu tất cả các bảng phải có cùng tập thuộc tính?",
-      "token_count": 187,
+      "content": "không khóa nào là không phụ thuộc vào một phần của khóa chính, thì quan hệ đó phải ở dạng chuẩn:\n- [MCQ] Nếu $NK \\to ME$ là một phụ thuộc hàm của lược đồ quan hệ $H(N,K,M,E)$, thì:\n- [MCQ] Nếu quan hệ $R$ được phân rã thành $\\{R_1, R_2, R_3, \\dots, R_n\\}$ và sự phân rã này bảo toàn thông tin thì:\n- [MCQ] Người sử dụng có thể hiểu được một cơ sở dữ liệu thông qua một tập hợp các bảng, đó gọi là mô hình gì?\n- [MCQ] Nguyên tắc chỉ đạo trong thiết kế CSDL là:\n- [MCQ] Nguyên tắc chỉ đạo trong việc chuẩn hoá CSDL:\n- [MCQ] Những đặc tính cơ bản để phân biệt DBMS với các hệ thống lập trình khác?\n- [MCQ] Nơi có thể lưu trữ dữ liệu của các ứng dụng. Trong hệ thống CSDL gọi là:\n- [MCQ] Phát biểu nào sau đây không phải là một lược đồ quan hệ?",
+      "token_count": 185,
       "embedding": null
     },
     {
       "chunk_index": 30,
       "page_number": 1,
       "heading_path": "Bộ câu hỏi biên soạn: csdl-250-marked.items",
-      "content": "Phép toán nào sau đây trong đại số quan hệ yêu cầu tất cả các bảng phải có cùng tập thuộc tính?\n- [MCQ] Phép toán nào trong đại số học (algebra) bao gồm từ OVER, tiếp đó là một danh sách các cột?\n- [MCQ] Phép toán nào trong đại số học quan hệ lấy một tập hợp con dọc của một bảng?\n- [MCQ] Phép toán nào trong đại số quan hệ được sử dụng để lấy một tập kết hợp gồm mọi dòng trong bảng thứ nhất với mọi dòng trong bảng thứ hai.\n- [MCQ] Quan hệ (Relation), bộ (Tuple), thuộc tính (Attribute) thì đồng nghĩa tương ứng theo thứ tự sau:\n- [MCQ] Quan hệ nhiều-nhiều (n-n) trong lược đồ ERD có thể được trình bày trong mô hình quan hệ bởi:\n- [MCQ] Ràng buộc CHECK có thể được cài đặt trong câu lệnh nào sau đây?",
-      "token_count": 176,
+      "content": "dụng. Trong hệ thống CSDL gọi là:\n- [MCQ] Phát biểu nào sau đây không phải là một lược đồ quan hệ?\n- [MCQ] Phép toán nào sau đây trong đại số quan hệ yêu cầu tất cả các bảng phải có cùng tập thuộc tính?\n- [MCQ] Phép toán nào trong đại số học (algebra) bao gồm từ OVER, tiếp đó là một danh sách các cột?\n- [MCQ] Phép toán nào trong đại số học quan hệ lấy một tập hợp con dọc của một bảng?\n- [MCQ] Phép toán nào trong đại số quan hệ được sử dụng để lấy một tập kết hợp gồm mọi dòng trong bảng thứ nhất với mọi dòng trong bảng thứ hai.\n- [MCQ] Quan hệ (Relation), bộ (Tuple), thuộc tính (Attribute) thì đồng nghĩa tương ứng theo thứ tự sau:\n- [MCQ] Quan hệ nhiều-nhiều (n-n) trong lược đồ ERD có thể được trình bày trong mô hình quan hệ bởi:",
+      "token_count": 185,
       "embedding": null
     },
     {
       "chunk_index": 31,
       "page_number": 1,
       "heading_path": "Bộ câu hỏi biên soạn: csdl-250-marked.items",
-      "content": "trong mô hình quan hệ bởi:\n- [MCQ] Ràng buộc CHECK có thể được cài đặt trong câu lệnh nào sau đây?\n- [MCQ] Ràng buộc tòan vẹn nào sao đây sẽ tự động tạo ra một chỉ mục (index) khi được định nghĩa?\n- [MCQ] SinhVien (MaSV, HoSV, TenSV, DiaChi, ThanhPho,MaVung) Dựa vào lược đồ quan hệ trên, Liệt kê danh sách các sinh viên có tên bắt đầu là N?\n- [MCQ] SinhVien (MaSV, HoSV, TenSV, DiaChi, ThanhPho,MaVung) Dựa vào lược đồ quan hệ trên, thay đổi mã vùng cuả của sinh viên ở Tp.HCM thành 08?\n- [MCQ] Sự phân biệt giữa dữ liệu và thông tin nào sau đây là chính xác nhất?\n- [MCQ] Tạo lập một Cơ Sở dữ liệu là quá trình:\n- [MCQ] Tất cả các hàm sau đây được xây dựng sẳn trong SQL, ngoại trừ:\n- [MCQ] Phép toán nào sau đây, chỉ có hiệu lực khi thực hiện trên các quan hệ trong cùng lược đồ CSDL",
-      "token_count": 197,
+      "content": "[MCQ] Quan hệ nhiều-nhiều (n-n) trong lược đồ ERD có thể được trình bày trong mô hình quan hệ bởi:\n- [MCQ] Ràng buộc CHECK có thể được cài đặt trong câu lệnh nào sau đây?\n- [MCQ] Ràng buộc tòan vẹn nào sao đây sẽ tự động tạo ra một chỉ mục (index) khi được định nghĩa?\n- [MCQ] SinhVien (MaSV, HoSV, TenSV, DiaChi, ThanhPho,MaVung) Dựa vào lược đồ quan hệ trên, Liệt kê danh sách các sinh viên có tên bắt đầu là N?\n- [MCQ] SinhVien (MaSV, HoSV, TenSV, DiaChi, ThanhPho,MaVung) Dựa vào lược đồ quan hệ trên, thay đổi mã vùng cuả của sinh viên ở Tp.HCM thành 08?\n- [MCQ] Sự phân biệt giữa dữ liệu và thông tin nào sau đây là chính xác nhất?\n- [MCQ] Tạo lập một Cơ Sở dữ liệu là quá trình:\n- [MCQ] Tất cả các hàm sau đây được xây dựng sẳn trong SQL, ngoại trừ:",
+      "token_count": 189,
       "embedding": null
     },
     {
       "chunk_index": 32,
       "page_number": 1,
       "heading_path": "Bộ câu hỏi biên soạn: csdl-250-marked.items",
-      "content": "[MCQ] Phép toán nào sau đây, chỉ có hiệu lực khi thực hiện trên các quan hệ trong cùng lược đồ CSDL\n- [MCQ] Thuộc tính mà xác định duy nhất một bộ trong một quan hệ được gọi là:\n- [MCQ] Phép toán nào sau đây dùng để lấy các dòng dữ liệu có trong cả hai Table A và B.\n- [MCQ] Trong câu lệnh truy vấn dữ liệu, mệnh đề nào dùng để giới hạn số cột?\n- [MCQ] Trong lệnh cập nhật dữ liệu, nếu ta không dùng mệnh đề WHERE thì:\n- [MCQ] Trong mô hình dữ liệu quan hệ, các đặc trưng riêng của đối tượng được gọi là?\n- [MCQ] Trong SQL để định nghĩa một số DECIMAL có tối đa 7 số, có 4 chữ số thập phân. Ta khai báo:\n- [MCQ] Trong SQL, tên bảng (Table Name) phải duy nhất _______________________________.",
-      "token_count": 173,
+      "content": "Cơ Sở dữ liệu là quá trình:\n- [MCQ] Tất cả các hàm sau đây được xây dựng sẳn trong SQL, ngoại trừ:\n- [MCQ] Phép toán nào sau đây, chỉ có hiệu lực khi thực hiện trên các quan hệ trong cùng lược đồ CSDL\n- [MCQ] Thuộc tính mà xác định duy nhất một bộ trong một quan hệ được gọi là:\n- [MCQ] Phép toán nào sau đây dùng để lấy các dòng dữ liệu có trong cả hai Table A và B.\n- [MCQ] Trong câu lệnh truy vấn dữ liệu, mệnh đề nào dùng để giới hạn số cột?\n- [MCQ] Trong lệnh cập nhật dữ liệu, nếu ta không dùng mệnh đề WHERE thì:\n- [MCQ] Trong mô hình dữ liệu quan hệ, các đặc trưng riêng của đối tượng được gọi là?\n- [MCQ] Trong SQL để định nghĩa một số DECIMAL có tối đa 7 số, có 4 chữ số thập phân. Ta khai báo:\n- [MCQ] Trong SQL, tên bảng (Table Name) phải duy nhất _______________________________.",
+      "token_count": 198,
       "embedding": null
     },
     {
       "chunk_index": 33,
       "page_number": 1,
       "heading_path": "Bộ câu hỏi biên soạn: csdl-250-marked.items",
-      "content": "khai báo:\n- [MCQ] Trong SQL, tên bảng (Table Name) phải duy nhất _______________________________.\n- [MCQ] Xét hai quan hệ R và S. Hãy cho biết kết quả của lệnh truy vấn sau: Select A From R Where B = ANY (Select B From S) R A B C ----------- a1 b1 c1 a1 b2 c2 a2 b1 c1 a2 b3 c2 a2 b3 c3 a4 b3 c3 S B C --------- b1 c1 b2 c2 b4 c3 b5 c2\n- [MCQ] Xét lược đồ quan hệ R(T,V,X,P,K) với tập phụ hàm F={T V - >X, X P - >K, X - >T, K ->P} .Bao đóng của tậpf {T, V, K} là:\n- [MCQ] Xét quan hệ R với tâp thuộc tính B C V K M. Với tập phụ thuộc hàm: B->C, C V->M và M K->B. Hãy xác định tất cả các khóa của R.\n- [MCQ] Xét R(A,B,C) với tập phụ thuộc hàm F={A->BC; A->C; B->C}. Phụ thuộc hàm nào trrong F là dư thừa?",
-      "token_count": 176,
+      "content": "khai báo:\n- [MCQ] Trong SQL, tên bảng (Table Name) phải duy nhất _______________________________.\n- [MCQ] Xét hai quan hệ R và S. Hãy cho biết kết quả của lệnh truy vấn sau: Select A From R Where B = ANY (Select B From S) R A B C ----------- a1 b1 c1 a1 b2 c2 a2 b1 c1 a2 b3 c2 a2 b3 c3 a4 b3 c3 S B C --------- b1 c1 b2 c2 b4 c3 b5 c2\n- [MCQ] Xét lược đồ quan hệ $R(T,V,X,P,K)$ với tập phụ thuộc hàm $F = \\{TV \\to X,\\ XP \\to K,\\ X \\to T,\\ K \\to P\\}$. Bao đóng của tập $\\{T, V, K\\}$ là:\n- [MCQ] Xét quan hệ $R$ với tập thuộc tính $\\{B, C, V, K, M\\}$ và tập phụ thuộc hàm $F = \\{B \\to C,\\ CV \\to M,\\ MK \\to B\\}$. Hãy xác định tất cả các khóa của $R$.\n- [MCQ] Xét $R(A,B,C)$ với tập phụ thuộc hàm $F = \\{A \\to BC;\\ A \\to C;\\ B \\to C\\}$. Phụ thuộc hàm nào trong $F$ là dư thừa?",
+      "token_count": 194,
       "embedding": null
     },
     {
       "chunk_index": 34,
       "page_number": 1,
       "heading_path": "Bộ câu hỏi biên soạn: csdl-250-marked.items",
-      "content": "Xét R(A,B,C) với tập phụ thuộc hàm F={A->BC; A->C; B->C}. Phụ thuộc hàm nào trrong F là dư thừa?\n- [MCQ] Xét R(E,J,C,Q,G). Phụ thuộc hàm sau đây trong tập F= {E -> J; E Q -> C; Q J -> G; J -> C} là dư thừa:\n- [MCQ] Xét R(K,G,B,H,Z,C) Với tập phụ thuộc hàm F={K -> G, K -> B, B H -> Z, B H -> C, G -> Z}. Phụ thuộc hàm nào sau đây không được suy ra từ F?\n- [MCQ] Cho lược đồ quan hệ R(B,F,D,H,I) và tập phụ thuộc hàm T={B->HI,H->FD,BD->F}. Tìm bao đóng cuả tập thuộc tính {BH}.\n- [MCQ] Cho lược đồ quan hệ R(B,P,V,L,H) và tập phụ thuộc hàm F={B->P, P->V, PV->B,B- >L,H->B, L->H}. Tập thuộc tính nào sau đây không phải là khoá?\n- [MCQ] Cho lược đồ quan hệ R(C,A,M,I,Z) và tập phụ thuộc hàm T={C->IZ,I->AM,CM->A}. Tìm bao đóng cuả tập thuộc tính {AIZ}.",
-      "token_count": 188,
+      "content": "tập phụ thuộc hàm $F = \\{A \\to BC;\\ A \\to C;\\ B \\to C\\}$. Phụ thuộc hàm nào trong $F$ là dư thừa?\n- [MCQ] Xét $R(E,J,C,Q,G)$. Phụ thuộc hàm nào sau đây trong tập $F = \\{E \\to J;\\ EQ \\to C;\\ QJ \\to G;\\ J \\to C\\}$ là dư thừa?\n- [MCQ] Xét $R(K,G,B,H,Z,C)$ với tập phụ thuộc hàm $F = \\{K \\to G,\\ K \\to B,\\ BH \\to Z,\\ BH \\to C,\\ G \\to Z\\}$. Phụ thuộc hàm nào sau đây không được suy ra từ $F$?\n- [MCQ] Cho lược đồ quan hệ $R(B,F,D,H,I)$ và tập phụ thuộc hàm $T = \\{B \\to HI,\\ H \\to FD,\\ BD \\to F\\}$. Tìm bao đóng của tập thuộc tính $\\{B, H\\}$.\n- [MCQ] Cho lược đồ quan hệ $R(B,P,V,L,H)$ và tập phụ thuộc hàm $F = \\{B \\to P,\\ P \\to V,\\ PV \\to B,\\ B \\to L,\\ H \\to B,\\ L \\to H\\}$. Tập thuộc tính nào sau đây không phải là khóa?",
+      "token_count": 180,
       "embedding": null
     },
     {
       "chunk_index": 35,
       "page_number": 1,
       "heading_path": "Bộ câu hỏi biên soạn: csdl-250-marked.items",
-      "content": "hệ R(C,A,M,I,Z) và tập phụ thuộc hàm T={C->IZ,I->AM,CM->A}. Tìm bao đóng cuả tập thuộc tính {AIZ}.\n- [MCQ] Cho lược đồ quan hệ R(E,S,J,W,N) và tập phụ thuộc hàm F={ES->JN, S->W, W- >E}. Phụ thuộc hàm nào sau đây không được suy diễn ra từ tập F?\n- [MCQ] Cho lược đồ quan hệ R(F,B,K,C,I) và tập phụ thuộc hàm T={FB->KI, B->C, C->F}. Phụ thuộc hàm nào sau đây không được suy diễn ra từ tập T?\n- [MCQ] Cho lược đồ quan hệ R(I,Q,N,C,H) và tập phụ thuộc hàm F={IQ->NH, Q->C, C->I}. Phụ thuộc hàm nào sau đây không được suy diễn ra từ tập F?\n- [MCQ] SQL cung cấp một số các hàm thống kê theo nhóm. Hàm nào sau đây không có trong SQL?",
-      "token_count": 157,
+      "content": "P \\to V,\\ PV \\to B,\\ B \\to L,\\ H \\to B,\\ L \\to H\\}$. Tập thuộc tính nào sau đây không phải là khóa?\n- [MCQ] Cho lược đồ quan hệ $R(C,A,M,I,Z)$ và tập phụ thuộc hàm $T = \\{C \\to IZ,\\ I \\to AM,\\ CM \\to A\\}$. Tìm bao đóng của tập thuộc tính $\\{A, I, Z\\}$.\n- [MCQ] Cho lược đồ quan hệ $R(E,S,J,W,N)$ và tập phụ thuộc hàm $F = \\{ES \\to JN,\\ S \\to W,\\ W \\to E\\}$. Phụ thuộc hàm nào sau đây không được suy diễn ra từ tập $F$?\n- [MCQ] Cho lược đồ quan hệ $R(F,B,K,C,I)$ và tập phụ thuộc hàm $T = \\{FB \\to KI,\\ B \\to C,\\ C \\to F\\}$. Phụ thuộc hàm nào sau đây không được suy diễn ra từ tập $T$?\n- [MCQ] Cho lược đồ quan hệ $R(I,Q,N,C,H)$ và tập phụ thuộc hàm $F = \\{IQ \\to NH,\\ Q \\to C,\\ C \\to I\\}$. Phụ thuộc hàm nào sau đây không được suy diễn ra từ tập $F$?",
+      "token_count": 188,
+      "embedding": null
+    },
+    {
+      "chunk_index": 36,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-250-marked.items",
+      "content": "= \\{IQ \\to NH,\\ Q \\to C,\\ C \\to I\\}$. Phụ thuộc hàm nào sau đây không được suy diễn ra từ tập $F$?\n- [MCQ] SQL cung cấp một số các hàm thống kê theo nhóm. Hàm nào sau đây không có trong SQL?",
+      "token_count": 48,
       "embedding": null
     }
   ],
@@ -313,7 +321,7 @@
           "Select * From SanPham Where GiaGoc in(50000,100000)"
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Toán tử `BETWEEN 50000 AND 100000` lọc chính xác các sản phẩm có giá trị `GiaGoc` nằm trong đoạn kín $[50000, 100000]$ (tương đương `GiaGoc >= 50000 AND GiaGoc <= 100000`). Phương án đầu chỉ chặn dưới và phương án hai chỉ chặn trên nên lấy thừa dữ liệu, còn `IN (50000, 100000)` chỉ khớp đúng hai giá trị rời rạc là 50000 và 100000.",
         "source_page": 1
       }
     },
@@ -334,7 +342,7 @@
           "Tất cả các phương án trên."
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Cả ba câu truy vấn (theo cú pháp SQL Server) đều trả về toàn bộ sinh viên đồng hạng điểm cao nhất môn `CSDL`: phương án 1 dùng `>= ALL`, phương án 2 so sánh bằng `MAX(Diem)`, và phương án 3 dùng `TOP 1 WITH TIES ... ORDER BY Diem DESC`. Lưu ý thực tế cần tránh giá trị `NULL` ở cột `Diem` vì toán tử `>= ALL` sẽ trả về tập rỗng nếu truy vấn con chứa `NULL`.",
         "source_page": 1
       }
     },
@@ -355,7 +363,7 @@
           "Các biểu đồ E-R"
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Khi ánh xạ mô hình ER sang mô hình quan hệ (relational model), mỗi thực thể (entity) tương ứng một bảng (relation) và các thuộc tính (attribute) của thực thể trở thành các cột của bảng đó. Các bộ (tuple) tương ứng với các dòng dữ liệu (thực thể cụ thể), không phải các cột.",
         "source_page": 2
       }
     },
@@ -376,7 +384,7 @@
           "Bảo mật"
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Bảo mật cơ sở dữ liệu (Database Security) là cơ chế xác thực và phân quyền nhằm ngăn chặn người dùng trái phép truy cập hoặc thao tác lên dữ liệu. Các phương án còn lại là những khái niệm khác: tính độc lập dữ liệu (Data Independence) tách biệt mức logic và vật lý, ràng buộc toàn vẹn (Integrity Constraint) đảm bảo dữ liệu hợp lệ, và dư thừa (Redundancy) là tình trạng lặp lại dữ liệu.",
         "source_page": 3
       }
     },
@@ -397,7 +405,7 @@
           "Các DBMS"
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Microsoft Access, Oracle, IBM DB2 và SQL Server đều là các hệ quản trị cơ sở dữ liệu (DBMS - Database Management System) dùng để định nghĩa, lưu trữ, truy vấn và bảo mật dữ liệu. DBA là người quản trị cơ sở dữ liệu, còn biểu đồ ER là công cụ mô hình hóa mức khái niệm.",
         "source_page": 3
       }
     },
@@ -418,7 +426,7 @@
           "Tất cả đều sai."
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Trong mô hình ER, bản số (cardinality) của mối kết hợp hai ngôi (binary relationship) giữa hai tập thực thể được chia thành ba loại cơ bản là một-một ($1:1$), một-nhiều ($1:N$) và nhiều-nhiều ($N:M$). Các phương án khác mô tả khái niệm lập trình hướng đối tượng hoặc chỉ mục, không phải loại quan hệ hai ngôi.",
         "source_page": 3
       }
     },
@@ -439,7 +447,7 @@
           "Không - Nhiều"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Vì một sinh viên có thể học nhiều lớp và mỗi lớp có nhiều sinh viên nên mối kết hợp giữa `SinhVien` và `Lop` có bản số nhiều-nhiều ($N:M$). Thông tin mỗi lớp chỉ có một giáo viên dạy là ràng buộc của mối kết hợp giữa `GiaoVien` và `Lop` ($1:N$), không ảnh hưởng đến quan hệ giữa sinh viên và lớp.",
         "source_page": 3
       }
     },
@@ -460,7 +468,7 @@
           "Các thuộc tính"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Các bảng tính, tài liệu văn bản và trang Web là dữ liệu phi cấu trúc hoặc bán cấu trúc thường được lưu trữ dưới dạng các tệp tin (files) trên hệ thống tệp. Thực thể và thuộc tính là thành phần của mô hình dữ liệu khái niệm, còn cơ sở dữ liệu thường dùng để lưu trữ và quản lý dữ liệu có cấu trúc theo lược đồ.",
         "source_page": 3
       }
     },
@@ -481,7 +489,7 @@
           "Tất cả các phương án trên."
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Theo định nghĩa toán học của mô hình quan hệ, một quan hệ là một tập hợp (set) các bộ (tuple) nên không tồn tại hai bộ trùng hệt nhau hoàn toàn; tức là hai bộ bất kỳ phải khác nhau ít nhất trên giá trị của một thuộc tính. Hệ quả trực tiếp là mỗi quan hệ luôn tồn tại ít nhất một siêu khóa và khóa (Key) để phân biệt duy nhất từng bộ.",
         "source_page": 3
       }
     },
@@ -502,7 +510,7 @@
           "Tất cả các phương án trên."
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Mô hình thực thể - kết hợp (E-R Model) được cấu thành từ ba thành phần cơ bản: tập thực thể (Entity), các thuộc tính (Attribute) mô tả đặc trưng của thực thể, và các mối kết hợp (Relationship) biểu diễn sự liên kết giữa các thực thể. Thiếu bất kỳ yếu tố nào cũng không thể biểu diễn đầy đủ cấu trúc dữ liệu của bài toán.",
         "source_page": 4
       }
     },
@@ -523,7 +531,7 @@
           "Tất cả các phương án trên."
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Mỗi thuộc tính (Attribute) của đối tượng được xác định bởi tên gọi phân biệt trong cùng thực thể, kiểu dữ liệu (Data Type) phục vụ lưu trữ, và miền giá trị (Domain) quy định tập hợp các giá trị hợp lệ mà thuộc tính có thể nhận. Vì cả ba yếu tố đều cần thiết để đặc tả đầy đủ một thuộc tính nên đáp án đúng là tất cả các phương án trên.",
         "source_page": 4
       }
     },
@@ -543,8 +551,8 @@
           "Sử dụng hàm count để đếm trong câu truy vấn.",
           "Dựa vào thuộc tính trong bảng."
         ],
-        "correct_answer": 1,
-        "explanation": "",
+        "correct_answer": 2,
+        "explanation": "Trong SQL, hàm tổng hợp `COUNT(*)` là cách chuẩn và chính xác để đếm tổng số dòng thực tế trong bảng (các DBMS hiện đại tối ưu thao tác này qua chỉ mục). Dùng giá trị `ID` lớn nhất (`MAX(ID)`) là sai nghiêm trọng vì số lượng dòng thực sẽ bị lệch khi có bản ghi bị xóa, giao dịch bị rollback gây khuyết `ID`, hoặc bảng không dùng khóa số nguyên tự tăng. (Đính chính: bản PDF gốc tô nhầm phương án \"Dựa vào số lớn nhất của ID có trong bảng.\").",
         "source_page": 4
       }
     },
@@ -565,7 +573,7 @@
           "REVOKE"
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Trong nhóm ngôn ngữ điều khiển dữ liệu (DCL - Data Control Language), lệnh `REVOKE` dùng để thu hồi quyền truy cập hoặc thao tác đã cấp cho người dùng trên đối tượng cơ sở dữ liệu. Ngược lại, `GRANT` dùng để cấp quyền, còn `SELECT` là lệnh truy vấn (DQL) và `INDEX` liên quan đến cấu trúc chỉ mục.",
         "source_page": 4
       }
     },
@@ -586,7 +594,7 @@
           "Danh sách gồm tất cả các cột trong bảng Customer mà mỗi dòng đều có nhãn khách hàng là \"*\"."
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Ký tự đại diện `*` trong mệnh đề `SELECT *` yêu cầu lấy toàn bộ các cột của bảng `Customer`, còn điều kiện `WHERE Cust_Type = \"Best\"` lọc giữ lại các dòng có giá trị cột `Cust_Type` bằng `\"Best\"`. Lưu ý chuẩn ANSI SQL dùng dấu nháy đơn `'Best'` cho chuỗi ký tự, và việc phân biệt chữ hoa/thường phụ thuộc vào collation của DBMS.",
         "source_page": 5
       }
     },
@@ -607,7 +615,7 @@
           "SELECT ProductID FROM order_details ONLY ONCE"
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Từ khóa `DISTINCT` theo chuẩn ANSI SQL được đặt ngay sau `SELECT` để loại bỏ các giá trị trùng lặp, đảm bảo mỗi `ProductID` chỉ xuất hiện một lần trong kết quả. Từ khóa `UNIQUE` chỉ là cú pháp riêng mang tính kế thừa của Oracle, còn `ONLY ONCE` không tồn tại trong SQL.",
         "source_page": 5
       }
     },
@@ -628,7 +636,7 @@
           "SELECT ProductName FROM products WHERE ProductID IN 10 OR 11 OR 42"
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Toán tử `IN (10, 11, 42)` kiểm tra xem `ProductID` có nằm trong tập giá trị liệt kê hay không, tương đương với `ProductID = 10 OR ProductID = 11 OR ProductID = 42`. Các phương án còn lại đều sai cú pháp SQL vì `=` không so sánh được với danh sách nhiều giá trị, `IS` chỉ dùng cho `NULL` hoặc giá trị logic, và `IN` bắt buộc có dấu ngoặc đơn bao quanh tập hợp.",
         "source_page": 5
       }
     },
@@ -649,7 +657,7 @@
           "select min(standard_price) from product_v where standard_price = min(standard_price)"
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Hàm tổng hợp `MIN(standard_price)` đặt trong mệnh đề `SELECT` trả về giá trị nhỏ nhất của cột `standard_price` trên bảng `product_v`. Các phương án còn lại sai cú pháp SQL vì không được gọi hàm tổng hợp trong `FROM` và không được gọi trực tiếp hàm tổng hợp trong mệnh đề `WHERE`.",
         "source_page": 5
       }
     },
@@ -670,7 +678,7 @@
           "SELECT ProductName FROM products WHERE UnitPrice < 10 AND UnitsInStock > 5"
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Phương án này sai cú pháp vì trong mệnh đề `WHERE` không được dùng dấu phẩy `,` để nối hai biểu thức điều kiện logic; thay vào đó phải dùng toán tử logic `AND` hoặc `OR` như ở ba phương án còn lại.",
         "source_page": 5
       }
     },
@@ -691,7 +699,7 @@
           "SELECT empid WHERE empid = 56949 AND lastname = 'SMITH'"
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Câu truy vấn `SELECT empid WHERE empid = 56949 AND lastname = 'SMITH'` sai cú pháp vì thiếu mệnh đề `FROM <tên_bảng>` để xác định nguồn dữ liệu cho các cột `empid` và `lastname`. Ba phương án còn lại đều đầy đủ thành phần và hợp lệ trong SQL.",
         "source_page": 5
       }
     },
@@ -712,7 +720,7 @@
           "Thường có thể loại bỏ tình trạng dư thừa."
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Trong hệ thống xử lý hướng tệp (file-processing system) truyền thống, mỗi ứng dụng tự quản lý tập file riêng biệt nên dữ liệu bị phân mảnh, dư thừa và khó tích hợp. Ba phương án còn lại trái với mục tiêu của DBMS là hỗ trợ chia sẻ, kiểm soát dư thừa và đồng bộ thông tin giữa nhiều người dùng có quyền.",
         "source_page": 6
       }
     },
@@ -733,7 +741,7 @@
           "Remove table KhachHang"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Trong nhóm ngôn ngữ định nghĩa dữ liệu (DDL), lệnh `DROP TABLE KhachHang` xóa cả cấu trúc định nghĩa bảng lẫn toàn bộ dữ liệu bên trong khỏi lược đồ cơ sở dữ liệu. `DELETE` là lệnh DML chỉ dùng để xóa dòng dữ liệu (cú pháp đúng là `DELETE FROM KhachHang`), còn `REMOVE TABLE` không phải từ khóa SQL hợp lệ.",
         "source_page": 6
       }
     },
@@ -754,7 +762,7 @@
           "Tất cả đều đúng."
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Trong lý thuyết cơ sở dữ liệu, cấu trúc mô hình quan hệ có thể được biểu đạt qua ba bộ thuật ngữ tương đương nhau: thuật ngữ lý thuyết (quan hệ, bộ, thuộc tính), thuật ngữ bảng trong SQL (bảng, dòng, cột) và thuật ngữ hệ thống tệp vật lý (tập tin, mẫu tin, trường). Do đó cả ba phương án đều đúng.",
         "source_page": 6
       }
     },
@@ -775,7 +783,7 @@
           "SELECT empid FROM emp;"
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Câu lệnh `SELECT empid WHERE empid = 56949 AND lastname = 'SMITH';` thiếu mệnh đề `FROM emp` nên hệ quản trị không biết cần truy vấn cột `empid` và `lastname` từ bảng nào. Ba câu truy vấn còn lại đều hợp lệ theo cú pháp chuẩn SQL.",
         "source_page": 6
       }
     },
@@ -796,7 +804,7 @@
           "K->H"
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Tính bao đóng trên tập $C = \\{HK \\to IZ,\\ K \\to Y,\\ Y \\to H\\}$: ta có $\\{H,Y\\}^+_C = \\{H,Y\\}$ không chứa $I, Z$ nên $HY \\to IZ$ không suy diễn được từ $C$. Ngược lại, $\\{K,Z\\}^+_C = \\{K,Z,Y,H,I\\}$ (suy ra $KZ \\to HI$), $\\{H,K\\}^+_C = \\{H,K,Y,I,Z\\}$ (suy ra $HK \\to YH$), và $\\{K\\}^+_C = \\{K,Y,H\\}$ (suy ra $K \\to H$).",
         "source_page": 6
       }
     },
@@ -817,7 +825,7 @@
           "Select DonGia from SanPham where DonGia = min(DonGia);"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Để lấy giá trị đơn giá thấp nhất trong bảng `SanPham`, cú pháp chuẩn SQL là đặt hàm tổng hợp `MIN(DonGia)` trong mệnh đề `SELECT`. Ba phương án còn lại đều gây lỗi cú pháp vì không được đặt hàm tổng hợp `MIN` trực tiếp trong mệnh đề `WHERE`.",
         "source_page": 8
       }
     },
@@ -838,7 +846,7 @@
           "Alter table DonHang Add Key (MaDH,MaSP)"
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Cú pháp chuẩn SQL để thêm khóa chính tổ hợp (Composite Primary Key) gồm nhiều cột là `ALTER TABLE <ten_bang> ADD PRIMARY KEY (<cot_1>, <cot_2>)`. Phương án 2 đưa nhầm tên bảng vào danh sách cột khóa, còn hai phương án sau thiếu từ khóa `PRIMARY KEY` đầy đủ.",
         "source_page": 8
       }
     },
@@ -859,7 +867,7 @@
           "Select Count * From SanPham Where NhomHang='HW'"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Hàm `COUNT(*)` đếm số dòng (tức số sản phẩm) thỏa mãn điều kiện `WHERE NhomHang = 'HW'`. Hàm `SUM(MaSP)` dùng để tính tổng số học chứ không đếm bản ghi, còn hai phương án cuối sai cú pháp vì hàm `COUNT` bắt buộc phải có cặp ngoặc đơn `()`.",
         "source_page": 8
       }
     },
@@ -880,7 +888,7 @@
           "Select * From SanPham here KhoHang not in 3"
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Cả toán tử `<>` (chuẩn ANSI SQL) và `!=` (được hỗ trợ trên đa số DBMS như SQL Server, MySQL, Oracle, PostgreSQL) đều biểu diễn phép so sánh khác `3`. Phương án cuối sai cú pháp vì gõ nhầm từ khóa `here` thay cho `WHERE` và thiếu ngoặc đơn sau `NOT IN`.",
         "source_page": 9
       }
     },
@@ -901,7 +909,7 @@
           "Select * From SinhVien Where SoDu Having 100000 and 500000"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Toán tử `BETWEEN 100000 AND 500000` lọc các bản ghi có `SoDu` nằm trong đoạn kín $[100000, 500000]$ (bao gồm cả hai đầu mút). Các phương án còn lại đều sai cú pháp: `LIKE` chỉ dùng so khớp mẫu chuỗi, `IN` cần danh sách trong ngoặc đơn, và `HAVING` không đứng thay toán tử so sánh trong `WHERE`.",
         "source_page": 9
       }
     },
@@ -922,7 +930,7 @@
           "SELECT * FROM SinhVien WHERE MaSV NOT IN (SELECT MaSV FROM SinhVien Having ChuyenNganh = 'CNTT')"
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Vì một sinh viên có thể đăng ký nhiều chuyên ngành nên nếu chỉ lọc `ChuyenNganh <> 'CNTT'` sẽ vẫn lẫn các sinh viên vừa học CNTT vừa học ngành khác. Sử dụng truy vấn con `WHERE MaSV NOT IN (SELECT MaSV FROM SinhVien WHERE ChuyenNganh = 'CNTT')` loại bỏ triệt để mọi sinh viên có tham gia chuyên ngành CNTT (hai phương án `HAVING` đều sai ngữ pháp vì thiếu `GROUP BY` hoặc đặt sai vị trí điều kiện lọc dòng).",
         "source_page": 9
       }
     },
@@ -943,7 +951,7 @@
           "Trả về 1 dòng gồm MaSV, ChuyenNganh của sinh viên có thành phố là VungTau."
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Câu truy vấn bị lỗi cú pháp vì cột `ThanhPho` xuất hiện trong mệnh đề `HAVING` nhưng không nằm trong danh sách `GROUP BY` và cũng không được bọc trong hàm tổng hợp nào. Khi lọc theo giá trị cột trước khi gom nhóm, phải đặt điều kiện `ThanhPho = 'VungTau'` ở mệnh đề `WHERE`.",
         "source_page": 9
       }
     },
@@ -964,7 +972,7 @@
           "Phụ thuộc hàm hiển nhiên."
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Từ $P \\to O$ và $P \\to C$, bao đóng $\\{P\\}^+ = \\{P, O, C\\}$ nên khóa duy nhất là $P$ (chỉ gồm một thuộc tính, do đó không có phụ thuộc bộ phận). Vì có $P \\to C$ và $C \\to O$ (với $C$ không phải siêu khóa và không có $C \\to P$), thuộc tính $O$ phụ thuộc bắc cầu (Transitive Dependency) vào khóa $P$ thông qua $C$.",
         "source_page": 10
       }
     },
@@ -985,7 +993,7 @@
           "{Q I C E}"
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Khởi tạo $X = \\{I, E, B\\}$. Áp dụng phụ thuộc hàm $E \\to I, C$, ta bổ sung được $C$ nên $X = \\{I, C, E, B\\}$. Hai phụ thuộc hàm còn lại ($Q \\to E, B$ và $Q, C \\to I$) đều cần $Q$ ở vế trái nhưng $Q \\notin X$, nên thuật toán dừng tại bao đóng $\\{I, C, E, B\\}$.",
         "source_page": 10
       }
     },
@@ -1006,7 +1014,7 @@
           "{Q K J U}"
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Khởi tạo $X = \\{Q, U\\}$. Áp dụng $Q \\to U, H$ ta thu được $H$, sau đó áp dụng $U \\to K, J$ ta thu được thêm $K$ và $J$, nên $X = \\{Q, K, J, U, H\\}$. Đây đã là toàn bộ tập thuộc tính của lược đồ `TT`, nên $\\{Q, U\\}$ cũng là một siêu khóa.",
         "source_page": 10
       }
     },
@@ -1027,7 +1035,7 @@
           "{V J A N E D}"
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Khởi tạo $X = \\{V, S\\}$. Lần lượt áp dụng các phụ thuộc hàm: $V, S \\to D, N$ được $\\{V, S, D, N\\}$; $V, N, S \\to E$ được $\\{V, S, D, N, E\\}$; $E \\to V, S, J$ được $\\{V, S, D, N, E, J\\}$; và $J, D \\to A, N$ được toàn bộ 7 thuộc tính $\\{V, S, J, A, N, E, D\\}$.",
         "source_page": 10
       }
     },
@@ -1040,7 +1048,7 @@
       "confidence_score": 1,
       "source_page": 10,
       "content_json": {
-        "question_markdown": "Cho bảng Z(U, B, Q, T, A) và tập phụ thuộc hàm sau: H={ U->B Q; Q T->A; U Q-A; B->T; A->U B } Có 4 khóa dự tuyển trong Z là:",
+        "question_markdown": "Cho bảng Z(U, B, Q, T, A) và tập phụ thuộc hàm sau: H={ U->B Q; Q T->A; U Q->A; B->T; A->U B } Có 4 khóa dự tuyển trong Z là:",
         "options": [
           "U; BQ; Q T; A",
           "T; Q U; T U; Q",
@@ -1048,7 +1056,7 @@
           "T; B Q U; Q T ; U A"
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Tính bao đóng trên $H = \\{U \\to BQ,\\ QT \\to A,\\ UQ \\to A,\\ B \\to T,\\ A \\to UB\\}$: $\\{U\\}^+ = \\{U,B,Q,A,T\\}$, $\\{BQ\\}^+ = \\{B,Q,T,A,U\\}$ (với $\\{B\\}^+ = \\{B,T\\}$ và $\\{Q\\}^+ = \\{Q\\}$), $\\{QT\\}^+ = \\{Q,T,A,U,B\\}$ (với $\\{Q\\}^+ = \\{Q\\}$ và $\\{T\\}^+ = \\{T\\}$), và $\\{A\\}^+ = \\{A,U,B,Q,T\\}$. Cả bốn tập đều tối tiểu và bao phủ toàn bộ $Z$, còn $\\{BT\\}^+ = \\{B,T\\} \\neq Z$ nên đúng có 4 Candidate Key là $U, BQ, QT, A$.",
         "source_page": 10
       }
     },
@@ -1068,8 +1076,8 @@
           "Theo giá trị của cột MaNV, rồi đến cột TenNV",
           "Dựa vào thứ tự của các dòng khi chèn vào bảng, dòng nào chèn trước sẽ xếp trước."
         ],
-        "correct_answer": 1,
-        "explanation": "",
+        "correct_answer": 0,
+        "explanation": "Trong mô hình quan hệ và chuẩn SQL, bảng là một tập hợp không có thứ tự (unordered set) nên câu lệnh `SELECT * FROM NhanVien` không kèm `ORDER BY` không đảm bảo bất kỳ thứ tự trả về nào cho các dòng. Ngay cả khi DBMS lưu trữ vật lý theo chỉ mục cụm (Clustered Index) của Primary Key, thứ tự đầu ra vẫn có thể thay đổi tùy kế hoạch thực thi, và đề bài cũng không khai báo khóa chính cho bảng `NhanVien`. (Đính chính: bản PDF gốc tô nhầm phương án \"Thứ tự dựa trên khóa chính.\").",
         "source_page": 10
       }
     },
@@ -1090,7 +1098,7 @@
           "Danh sách các customer_name và telephone của tất cả các khách hàng đang sống ở Boston và New York và Denver."
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Mệnh đề `SELECT customer_name, telephone` chỉ chiếu ra hai cột này, còn điều kiện `city IN ('Boston', 'New York', 'Denver')` lọc các khách hàng sống tại một trong ba thành phố trên (tương đương dùng toán tử `OR`, không phải `AND` vì một cột `city` trên một dòng chỉ mang một giá trị đơn).",
         "source_page": 11
       }
     },
@@ -1111,7 +1119,7 @@
           "Danh sách các item_no và description của tất cả các món mà có trọng lượng từ 101 đến 199.."
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Câu truy vấn chọn hai cột `item_no` và `description` với điều kiện khoảng mở $100 < \\text{weight} < 200$. Với dữ liệu trọng lượng là số nguyên, khoảng này tương ứng các giá trị từ 101 đến 199 (phương án 2 bị loại vì thiếu cột `description`).",
         "source_page": 11
       }
     },
@@ -1132,7 +1140,7 @@
           "Trả về dòng có ký tự chữ cái đầu tiên theo thứ tự abc của cột MoTaSanPham trong bảng SanPham."
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Hàm `MIN()` áp dụng được trên cột kiểu chuỗi ký tự (`MoTaSanPham`) để lấy chuỗi đứng đầu theo thứ tự bảng chữ cái/bộ sắp xếp (collation), không gây lỗi. Lưu ý về mặt kỹ thuật, `MIN(MoTaSanPham)` chỉ trả về một giá trị chuỗi đơn chứ không trả về toàn bộ dòng (về diễn đạt, phương án 0 cũng đúng nhưng đáp án gốc chọn phương án 3 để nhấn mạnh quy tắc sắp xếp ABC trên kiểu chuỗi).",
         "source_page": 11
       }
     },
@@ -1153,7 +1161,7 @@
           "Trả về đơn giá của sản phẩm đầu tiên mà có lọai sản phẩm là \"Cotton\" trong bảng SanPham."
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Mệnh đề `WHERE LoaiSanPham = 'Cotton'` lọc giữ lại các sản phẩm loại Cotton trước, sau đó hàm `SUM(DonGia)` tính tổng giá trị cột `DonGia` của nhóm sản phẩm đó và đặt bí danh cột kết quả là `TongDonGia`. Nếu bỏ mệnh đề `WHERE` thì kết quả mới là tổng đơn giá toàn bảng.",
         "source_page": 11
       }
     },
@@ -1174,7 +1182,7 @@
           "Tất cả đều sai."
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Câu lệnh nối `SinhVien` và `KetQua` qua `MaSV`, gom nhóm theo `TenSV`, lọc các nhóm có `AVG(Diem) > 70` bằng `HAVING` rồi xuất `TenSV` và điểm trung bình tương ứng (lưu ý thực tế nên `GROUP BY s.MaSV, s.TenSV` để tránh gộp nhầm hai sinh viên trùng tên). Đây là phương án mô tả sát nhất ý nghĩa truy vấn vì các phương án còn lại đều phủ nhận cú pháp hợp lệ hoặc thiếu điều kiện `> 70`.",
         "source_page": 12
       }
     },
@@ -1195,7 +1203,7 @@
           "Update SanPham set DonGia = 0.1 * DonGia where MaSP in (select MaSP from DatHang where MaKH = 'C01');"
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Tăng giá lên 10% nghĩa là giá mới bằng `1.1 * DonGia`, và truy vấn con `WHERE MaSP IN (SELECT MaSP FROM DatHang WHERE MaKH = 'C01')` chọn đúng các mã sản phẩm do khách hàng `'C01'` đặt mua. Phương án cuối dùng `0.1 * DonGia` sẽ giảm giá xuống còn 10% (giảm 90%), còn hai phương án đầu sai cú pháp `UPDATE` chuẩn SQL.",
         "source_page": 12
       }
     },
@@ -1216,7 +1224,7 @@
           "Select TenKH from KhachHang c, DatHang o1, DatHang o2 where MaSP = 'P02' and MaDL = 'A04';"
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Điều kiện `MaSP = 'P02' OR MaDL = 'A04'` trong truy vấn con lấy ra mọi `MaKH` đã đặt sản phẩm `'P02'` hoặc đặt qua đại lý `'A04'`, sau đó truy vấn ngoài trả về `TenKH` tương ứng. Ba phương án còn lại đều dùng logic `AND` (hoặc thiếu điều kiện nối bảng ở phương án cuối) nên làm sai yêu cầu phép tuyển (OR).",
         "source_page": 12
       }
     },
@@ -1237,7 +1245,7 @@
           "Không có phương án nào."
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Mệnh đề `NOT EXISTS` kết hợp điều kiện tương quan `X.MaNCC = Y.MaNCC` kiểm tra xem nhà cung cấp `X` có xuất hiện dòng nào trong bảng `CungCap` hay không. Nếu không tồn tại bất kỳ dòng nào tương ứng, tên nhà cung cấp đó được trả về, nghĩa là nhà cung cấp chưa cung cấp sản phẩm nào.",
         "source_page": 13
       }
     },
@@ -1258,7 +1266,7 @@
           "Tất cả điều sai."
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Từ $HI \\to D$ và $D \\to P$, theo luật bắc cầu (Transitivity) chỉ suy ra được $HI \\to P$. Tính bao đóng $\\{H\\}^+ = \\{H\\}$ không chứa $P$ nên không thể suy diễn $H \\to P$ bằng bất kỳ tiên đề Armstrong nào (phản xạ, tăng trưởng hay bắc cầu).",
         "source_page": 13
       }
     },
@@ -1279,7 +1287,28 @@
           "Z Q là khóa của lược đồ quan hệ B"
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Với $F = \\{ZQ \\to ANC,\\ Z \\to C\\}$ trên $B(Z,Q,A,N,C)$, ta có $\\{Z, Q\\}^+ = \\{Z, Q, A, N, C\\} = B$, còn hai tập con thực sự là $\\{Z\\}^+ = \\{Z, C\\} \\neq B$ và $\\{Q\\}^+ = \\{Q\\} \\neq B$. Do đó $ZQ$ là tập tối tiểu xác định toàn bộ thuộc tính nên là khóa dự tuyển duy nhất của $B$.",
+        "source_page": 13
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:47",
+      "item_type": "mcq",
+      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 13,
+      "content_json": {
+        "question_markdown": "Cho các phụ thuộc hàm{B Q -> L, L -> H} của lược đồ quan hệ S(B Q L H), phụ thuộc hàm B -> H có thể được suy ra nhờ vào:",
+        "options": [
+          "Luật phản xạ",
+          "Luật thêm vào",
+          "Luật bắc cầu",
+          "Tất cả điều sai."
+        ],
+        "correct_answer": 3,
+        "explanation": "Với $\\{BQ \\to L,\\ L \\to H\\}$, luật bắc cầu chỉ cho phép suy ra $BQ \\to H$. Vì bao đóng $\\{B\\}^+ = \\{B\\}$ không chứa $H$, không thể suy ra phụ thuộc hàm $B \\to H$ từ tập đã cho nên cả ba phương án đầu đều sai.",
         "source_page": 13
       }
     },
@@ -1300,7 +1329,7 @@
           "Câu truy vấn trên trả về danh sách tất cả các tên môn học mà sinh viên học có điểm trung bình lớn hơn 70."
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Câu truy vấn bị lỗi cú pháp vì cột `Diem` xuất hiện trong mệnh đề `HAVING` nhưng không nằm trong `GROUP BY` và không được đặt trong hàm tổng hợp (như `AVG(Diem) > 70` hay `MIN(Diem) > 70`). Nếu muốn lọc từng bản ghi điểm trước khi gom nhóm thì phải đặt `Diem > 70` ở mệnh đề `WHERE`.",
         "source_page": 14
       }
     },
@@ -1321,7 +1350,7 @@
           "Select TenKH from SanPham where MaSP = 'P02';"
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Phương án này thực hiện phép nối bằng (Equi-Join) đúng giữa `KhachHang` và `DatHang` qua điều kiện `c.MaKH = o.MaKH` kết hợp lọc `o.MaSP = 'P02'`. Phương án 1 thiếu điều kiện nối nên tạo tích Đề-các (Cartesian Product), phương án 2 thiếu bảng `DatHang` trong `FROM`, và phương án 4 chọn nhầm cột `TenKH` từ bảng `SanPham`.",
         "source_page": 14
       }
     },
@@ -1342,7 +1371,7 @@
           "Câu truy vấn thứ hai bị lỗi."
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Cả `NOT IN` và `NOT EXISTS` có điều kiện tương quan `s.MaSV = d.MaSV` đều thực hiện phép hiệu (anti-join) nhằm tìm các sinh viên chưa có điểm môn `'CSDL'`. Lưu ý trong thực tế hai câu chỉ tương đương hoàn toàn khi cột `KetQua.MaSV` không chứa giá trị `NULL` (điều kiện luôn đảm bảo nếu `MaSV` là khóa ngoại bắt buộc `NOT NULL` hoặc nằm trong khóa chính).",
         "source_page": 14
       }
     },
@@ -1363,7 +1392,7 @@
           "Câu truy vấn trên trả về danh sách các tên sinh viên mà chưa có cho điểm tất cả các môn học nào đó."
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Điều kiện nối `s.MaSV = k.MaSV` ghép từng sinh viên với các bản ghi đăng ký/kết quả của họ, và `Diem IS NULL` giữ lại những bản ghi chưa có điểm (ít nhất một môn). Vì vậy kết quả là tên các sinh viên chưa có điểm của một hoặc vài môn học nào đó (không nhất thiết là chưa có điểm toàn bộ các môn).",
         "source_page": 15
       }
     },
@@ -1384,7 +1413,7 @@
           "Tất cả đều sai."
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Câu truy vấn bị lỗi vì danh sách `SELECT` kết hợp một cột không tổng hợp (`TenSV`) với hàm tổng hợp (`AVG(Diem)`) nhưng lại thiếu mệnh đề `GROUP BY TenSV` (tốt hơn là `GROUP BY s.MaSV, s.TenSV`). Trong chuẩn SQL, mọi cột đứng ngoài hàm tổng hợp trong `SELECT` bắt buộc phải được liệt kê trong `GROUP BY`.",
         "source_page": 15
       }
     },
@@ -1405,7 +1434,7 @@
           "Câu truy vấn thứ hai bị lỗi, không thể thực thi được."
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Ở câu truy vấn thứ hai, truy vấn con `SELECT MaSV FROM KetQua WHERE MaMH = 'CSDL'` không có điều kiện tương quan với bảng `SinhVien` bên ngoài: chỉ cần có ít nhất một dòng `'CSDL'` trong `KetQua`, `NOT EXISTS` sẽ luôn sai và câu hai trả về 0 dòng. Trong khi đó câu một vẫn trả về danh sách các sinh viên chưa học môn `'CSDL'`, nên ở trường hợp thông thường câu một trả về nhiều bộ hơn câu hai (ngoại lệ là khi chưa ai hoặc tất cả sinh viên đều đã học `'CSDL'`, hai câu cùng số bộ).",
         "source_page": 15
       }
     },
@@ -1426,7 +1455,7 @@
           "{P} --> {P}"
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Theo định nghĩa dạng chuẩn Boyce-Codd (BCNF), với mọi phụ thuộc hàm không hiển nhiên $X \\to Y$ trên $B$, vế trái $X$ bắt buộc phải là siêu khóa (Superkey). Các phụ thuộc $\\{Z\\} \\to \\{Z\\}$ và $\\{P\\} \\to \\{P\\}$ là hiển nhiên, $\\{P\\} \\to \\{Z, X, E\\}$ có vế trái là khóa chính $P$, còn $\\{E\\} \\to \\{Z\\}$ là phụ thuộc không hiển nhiên với $E$ không được cho là siêu khóa nên vi phạm BCNF.",
         "source_page": 17
       }
     },
@@ -1447,7 +1476,7 @@
           "SELECT MaKH WHERE GioiHanTinDung=7500"
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Để lấy tất cả thông tin khách hàng thỏa điều kiện giới hạn tín dụng bằng 7500, cần dùng `SELECT * FROM KhachHang WHERE GioiHanTinDung = 7500`. Ba phương án còn lại đều thiếu mệnh đề `FROM` và sai cột/bảng cần chọn.",
         "source_page": 17
       }
     },
@@ -1468,7 +1497,7 @@
           "Select K.MaSV, HoSV, TenSV,DiemTrungBinh=Avg(Diem) From SinhVien S, KetQua K Where S.MASV=K.MASV Group by K.MaSV, HoSV, TenSV Having avg(diem)>=ALL(Select Avg(Diem) From KetQua Group by MaSV )"
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Phương án này gom nhóm đúng theo `K.MaSV, HoSV, TenSV` (tránh gộp nhầm người trùng tên) và dùng `HAVING AVG(Diem) >= ALL (SELECT AVG(Diem) FROM KetQua GROUP BY MaSV)` để lấy tất cả sinh viên đồng hạng điểm trung bình cao nhất. Phương án 1 dùng `TOP 1` thiếu `ORDER BY` và `WITH TIES`, còn phương án 2 và 3 đặt sai bí danh và hàm tổng hợp trong `WHERE`.",
         "source_page": 17
       }
     },
@@ -1489,7 +1518,7 @@
           "Select distinct TenSP from SanPham p, DatHang o1, DatHang o2 where p.MaSP = o1.MaSP and p.MaSP = o2.MaSP and o1.MaKH <> o2.MaKH;"
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Tự nối (Self-Join) bảng `DatHang` thành hai bí danh `o1` và `o2` trên cùng mã sản phẩm (`o1.MaSP = o2.MaSP`) kèm điều kiện hai khách hàng khác nhau (`o1.MaKH <> o2.MaKH`) đảm bảo sản phẩm được ít nhất hai khách hàng khác nhau đặt mua; `DISTINCT` loại bỏ tên trùng lặp. Phương án 1 vô nghiệm vì một dòng không thể đồng thời mang hai mã khách hàng, phương án 2 gán cứng `'c01'` và `'c02'`, còn phương án 3 thiếu điều kiện `o1.MaKH <> o2.MaKH`.",
         "source_page": 19
       }
     },
@@ -1510,7 +1539,7 @@
           "Tất cả các phương án trên là đúng."
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Truy vấn con `(SELECT MAX(GiaGoc) FROM SanPham)` tính giá cao nhất trước, sau đó truy vấn ngoài lọc tất cả sản phẩm có `GiaGoc` bằng giá trị đó (giữ được cả trường hợp nhiều sản phẩm đồng giá cao nhất). Phương án 1 sai cú pháp vì gọi `MAX` trực tiếp trong `WHERE`, còn phương án 3 sắp xếp tăng dần mặc định nên trả về sản phẩm giá thấp nhất thay vì lớn nhất.",
         "source_page": 19
       }
     },
@@ -1531,7 +1560,7 @@
           "Dạng chuẩn Boyee-Codd (BCNF)"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Do đề không liệt kê tập phụ thuộc hàm tường minh, theo ngữ nghĩa phổ biến của lược đồ lịch khám này, khóa chính `(patient, consultant)` xác định toàn bộ lịch khám (`hospital, date, time`) nên không có phụ thuộc bộ phận (đạt 2NF), nhưng tồn tại phụ thuộc bắc cầu `hospital -> address` làm vi phạm 3NF. Lưu ý rằng nếu giả định thêm quy tắc nghiệp vụ mỗi `consultant` chỉ làm việc tại một `hospital` (`consultant -> hospital`), lược đồ sẽ có phụ thuộc bộ phận và khi đó dạng chuẩn cao nhất chỉ là 1NF.",
         "source_page": 19
       }
     },
@@ -1552,7 +1581,7 @@
           "Select MaHang From CungUng Group By MaHang Having Count(*) = (Select Count(*) From NhaCungCap)"
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Phép chia trong đại số quan hệ (sản phẩm được cung ứng bởi tất cả nhà cung cấp) trong SQL được biểu diễn bằng cách gom nhóm `CungUng` theo `MaHang` và đếm số nhà cung cấp bằng với tổng số dòng trong `NhaCungCap`, tức `Having Count(*) = (Select Count(*) From NhaCungCap)`. Lưu ý cách dùng `Count(*)` giả định cặp `(MaNCC, MaHang)` là khóa chính không trùng lặp (nếu có thể trùng thì nên dùng `Count(Distinct MaNCC)`). Phương án `Max(Count(*))` chỉ tìm sản phẩm có nhiều nhà cung cấp nhất (và cú pháp lồng hàm gộp này không hợp lệ trong chuẩn SQL/MySQL), còn phép kết `HangHoa` với `CungUng` chỉ trả về sản phẩm có ít nhất một nhà cung cấp.",
         "source_page": 20
       }
     },
@@ -1573,7 +1602,7 @@
           "Select sum(SoLuong) From CungUng;"
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Để tính tổng số lượng của từng sản phẩm đã cung ứng, cần gom nhóm các dòng trong `CungUng` theo `MaHang` bằng `Group By MaHang` và dùng hàm gộp `sum(SoLuong)`. Phương án gom nhóm theo `MaNCC, MaHang` cho tổng theo từng cặp nhà cung cấp và sản phẩm chứ không phải từng sản phẩm. Các phương án thiếu `Group By` chỉ liệt kê từng dòng riêng lẻ hoặc tính tổng toàn bộ bảng.",
         "source_page": 21
       }
     },
@@ -1594,7 +1623,7 @@
           "Select TenPB From PhongBan P, NhanVien N Where N.MaPB=P.MaPB AND NganSach <(Select sum(Luong) From NhanVien Group By MaPB)"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Truy vấn con tương quan `Select TenPB From PhongBan P Where NganSach < (Select sum(Luong) From NhanVien N Where N.MaPB = P.MaPB)` tính đúng tổng lương nhân viên thuộc đúng phòng ban `P` đang xét rồi so sánh với `NganSach` của phòng đó. Phương án đầu chỉ so sánh ngân sách với lương từng nhân viên riêng lẻ, còn phương án thứ ba so sánh với tổng lương toàn công ty. Phương án cuối sai cú pháp/ngữ nghĩa vì truy vấn con có `Group By MaPB` trả về nhiều dòng nên không thể dùng trực tiếp với toán tử `<`.",
         "source_page": 21
       }
     },
@@ -1615,7 +1644,7 @@
           "Không có phụ thuộc hàm dư thưà."
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Kiểm tra tính dư thừa của $AB \\to CD$ bằng cách loại bỏ nó, ta được $F' = \\{B \\to C, C \\to D\\}$. Tính bao đóng $(AB)^+_{F'}$: từ $\\{A, B\\}$ áp dụng $B \\to C$ được $\\{A, B, C\\}$, áp dụng $C \\to D$ được $\\{A, B, C, D\\} \\supseteq \\{C, D\\}$, suy ra $AB \\to CD$ được dẫn xuất từ $F'$ nên là dư thừa. Trong khi đó, loại $B \\to C$ cho $B^+ = \\{B\\}$ không chứa $C$, và loại $C \\to D$ cho $C^+ = \\{C\\}$ không chứa $D$, nên cả hai không dư thừa.",
         "source_page": 21
       }
     },
@@ -1636,7 +1665,7 @@
           "A->I"
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Tính bao đóng $(AB)^+$ theo tập $F$: từ $\\{A, B\\}$ áp dụng $AB \\to E$ thu được $\\{A, B, E\\}$; áp dụng $E \\to G$ thu được $\\{A, B, E, G\\}$; áp dụng $BE \\to I$ thu được $\\{A, B, E, G, I\\}$; áp dụng $GI \\to H$ thu được $\\{A, B, E, G, I, H\\}$. Vì $G, H \\in (AB)^+$ nên phụ thuộc hàm $AB \\to GH$ được suy ra từ $F$. Các phương án còn lại đều sai vì $A^+ = \\{A\\}$ và $B^+ = \\{B\\}$ nên không suy ra được $G$ hay $I$.",
         "source_page": 22
       }
     },
@@ -1657,7 +1686,7 @@
           "Không có phụ thuộc hàm dư thưà."
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Loại bỏ $AB \\to D$ khỏi $F$, ta còn $F' = \\{A \\to BC, B \\to D\\}$. Tính bao đóng $(AB)^+_{F'}$: từ $\\{A, B\\}$ áp dụng $A \\to BC$ và $B \\to D$ thu được $\\{A, B, C, D\\} \\supseteq \\{D\\}$, do đó $AB \\to D$ là dư thừa (có thể suy ra trực tiếp từ $B \\to D$ bằng luật gia tăng). Loại $A \\to BC$ thì $A^+ = \\{A\\}$, loại $B \\to D$ thì $B^+ = \\{B\\}$, nên hai phụ thuộc hàm này không dư thừa.",
         "source_page": 22
       }
     },
@@ -1678,7 +1707,7 @@
           "K->B"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Tính bao đóng $B^+$ theo $F = \\{BK \\to QO, K \\to A, A \\to B\\}$ chỉ thu được $B^+ = \\{B\\}$ (không chứa $K, Q, O$), nên $B \\to KQO$ không được dẫn xuất từ $F$. Kiểm tra các phương án còn lại: $K^+ = \\{K, A, B, Q, O\\}$ nên cả $K \\to AQO$ và $K \\to B$ đều suy ra được từ $F$. Lưu ý riêng với đề in gốc, $A^+ = \\{A, B\\}$ nên $A \\to QO$ thực tế cũng không dẫn xuất được từ $F$, khả năng do bản PDF gốc có lỗi chép đề; phương án `B->KQO` vẫn chắc chắn không suy ra được.",
         "source_page": 23
       }
     },
@@ -1699,7 +1728,7 @@
           "{Emp# -> City, Emp# -> Dept#}"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Để tìm phủ tối thiểu của $F = \\{\\text{Emp\\#} \\to \\text{City}, \\text{Emp\\#} \\to \\text{Dept\\#}, \\text{Dept\\#} \\to \\text{City}, \\text{Emp\\#},\\text{Dept\\#} \\to \\text{City}\\}$, trước hết loại phụ thuộc hàm dư thừa $\\text{Emp\\#},\\text{Dept\\#} \\to \\text{City}$ do có $\\text{Dept\\#} \\to \\text{City}$ (hoặc $\\text{Emp\\#} \\to \\text{City}$). Tiếp theo, $\\text{Emp\\#} \\to \\text{City}$ là dư thừa vì suy ra được theo tính bắc cầu từ $\\text{Emp\\#} \\to \\text{Dept\\#}$ và $\\text{Dept\\#} \\to \\text{City}$. Phủ tối thiểu thu được là $\\{\\text{Emp\\#} \\to \\text{Dept\\#}, \\text{Dept\\#} \\to \\text{City}\\}$; các tập còn lại hoặc còn dư thừa, hoặc không bảo toàn phụ thuộc $\\text{Emp\\#} \\to \\text{Dept\\#}$ hay $\\text{Dept\\#} \\to \\text{City}$.",
         "source_page": 23
       }
     },
@@ -1720,7 +1749,7 @@
           "{I V H P M O}"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Bắt đầu với $X_0 = \\{I, V\\}$. Áp dụng $IV \\to FM$ được $\\{I, V, F, M\\}$; áp dụng $IVM \\to O$ được $\\{I, V, F, M, O\\}$; áp dụng $O \\to IVH$ được $\\{I, V, F, M, O, H\\}$; cuối cùng áp dụng $HF \\to PM$ được $\\{I, V, H, P, M, O, F\\}$. Bao đóng chứa đủ cả 7 thuộc tính của $R$, loại bỏ các phương án bị thiếu $V$, $P$ hoặc $F$.",
         "source_page": 23
       }
     },
@@ -1741,7 +1770,7 @@
           "{F Z J G}"
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Bắt đầu với $X_0 = \\{J, F\\}$. Áp dụng ngay phụ thuộc hàm $JF \\to ZG$ trong $F$, ta thu được bao đóng $\\{J, F\\}^+ = \\{J, F, Z, G\\}$ (viết theo thứ tự khác là $\\{F, Z, J, G\\}$). Các phương án còn lại đều bị thiếu ít nhất một thuộc tính của quan hệ $R(J, F, Z, G)$.",
         "source_page": 23
       }
     },
@@ -1762,7 +1791,7 @@
           "C"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Kiểm tra bao đóng từng tập: $N^+ = \\{N, W, R, B, C\\}$, $C^+ = \\{C, N, W, R, B\\}$ và $B^+ = \\{B, C, N, W, R\\}$ nên $N, C, B$ đều là khóa dự tuyển (đều xác định toàn bộ $R$). Riêng $\\{W, R\\}^+ = \\{W, R\\} \\neq \\{N, W, R, B, C\\}$ nên `W, R` không phải là khóa.",
         "source_page": 23
       }
     },
@@ -1783,7 +1812,7 @@
           "O"
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Tính bao đóng các phương án: $P^+ = \\{P, G, I, F, O\\}$, $F^+ = \\{F, O, P, G, I\\}$, $O^+ = \\{O, P, G, I, F\\}$ đều là khóa tối tiểu (khóa dự tuyển) vì chỉ gồm 1 thuộc tính. Đối với $\\{G, I\\}$, dù $\\{G, I\\}^+ = R$ nhưng xét tập con thực sự $\\{G\\}$ ta có $G^+ = \\{G, I, P, F, O\\} = R$ (nhờ $G \\to I$, $GI \\to P$, $P \\to F$, $F \\to O$). Do đó $\\{G, I\\}$ chỉ là siêu khóa chứ không phải khóa tối tiểu (khóa dự tuyển) vì dư thừa thuộc tính $I$.",
         "source_page": 23
       }
     },
@@ -1804,7 +1833,7 @@
           "Z->F"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Phụ thuộc hàm `VZ -> V` luôn được suy diễn theo tiên đề phản xạ của Armstrong (phụ thuộc hàm hiển nhiên) vì $V \\subseteq VZ$. Trong khi đó, `VY -> WZ` là phụ thuộc hàm không hiển nhiên nên không thể suy ra từ $F$. Lưu ý đề in gốc có sự không khớp tập thuộc tính giữa $R(V, Z, W, Y, F)$ và $F = \\{UX \\to VB, X \\to N, N \\to U\\}$, khiến hai phương án `ZW -> YF` và `Z -> F` cũng không thể suy diễn được từ $F$ đã cho.",
         "source_page": 24
       }
     },
@@ -1825,7 +1854,7 @@
           "{W B A F}"
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Tính bao đóng của $\\{W, B, A\\}$ đối với $F = \\{WB \\to F, FK \\to A, F \\to W, A \\to K\\}$: bắt đầu từ $\\{W, B, A\\}$, áp dụng $WB \\to F$ được $\\{W, B, A, F\\}$, tiếp tục áp dụng $A \\to K$ được $\\{W, B, A, F, K\\}$. Do đó bao đóng chứa toàn bộ 5 thuộc tính là $\\{W, B, F, K, A\\}$, loại bỏ các phương án thiếu $F$ hoặc $K$.",
         "source_page": 24
       }
     },
@@ -1846,7 +1875,7 @@
           "NamXB -> NhaXB"
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Phụ thuộc hàm `TacGia, NhaXB -> NhaXB` là phụ thuộc hàm hiển nhiên (trivial FD) vì vế phải là tập con của vế trái, luôn đúng với mọi quan hệ theo tiên đề phản xạ của Armstrong. Các phụ thuộc còn lại không được đảm bảo về mặt ngữ nghĩa: một tác giả có thể hợp tác với nhiều nhà xuất bản, tên sách không nhất định xác định duy nhất tác giả, và năm xuất bản không xác định nhà xuất bản.",
         "source_page": 24
       }
     },
@@ -1867,7 +1896,7 @@
           "3NF"
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Từ tập khóa dự tuyển $K = \\{(sno, cno), (sname, cname)\\}$, toàn bộ 4 thuộc tính của `student` đều là thuộc tính khóa (prime attributes). Vì không có thuộc tính không khóa nên quan hệ đương nhiên đạt 2NF và đạt 3NF (mọi phụ thuộc hàm không hiển nhiên $X \\to A$ đều có $A$ là thuộc tính khóa). Tuy nhiên, theo ngữ nghĩa tự nhiên tồn tại các phụ thuộc như $sno \\to sname$ hoặc $cno \\to cname$ có vế trái không phải siêu khóa, làm vi phạm BCNF; vì vậy dạng chuẩn cao nhất là 3NF.",
         "source_page": 25
       }
     },
@@ -1888,7 +1917,7 @@
           "Quan hệ giữa A và B là 1 khóa chính"
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Với quan hệ $R(A, B, C)$ và $F = \\{A \\to B, A \\to C, B \\to C\\}$, tính bao đóng thu được $A^+ = \\{A, B, C\\}$, $B^+ = \\{B, C\\}$ và $C^+ = \\{C\\}$. Do đó $A$ là khóa dự tuyển duy nhất (chỉ gồm 1 thuộc tính), nên $B$ không phải khóa chính, $C$ không phải định danh và cặp $AB$ chỉ là siêu khóa dư thừa chứ không phải khóa chính. Về dạng chuẩn, vì mọi khóa đều đơn thuộc tính nên không tồn tại phụ thuộc bộ phận, tức $R$ đạt 2NF nhưng không đạt 3NF (do phụ thuộc bắc cầu $A \\to B \\to C$). Lưu ý kỹ thuật: cả 4 phương án in trong đề gốc đều không đúng chặt chẽ về mặt lý thuyết; bản PDF gốc chọn phương án đầu nhiều khả năng do lỗi dịch/in nhầm cụm \"không ở dạng chuẩn 3NF\" thành \"không ở dạng chuẩn 2NF\".",
         "source_page": 25
       }
     },
@@ -1909,7 +1938,7 @@
           "Select Distinct MaNCC From CungUng;"
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Trong đại số quan hệ, kết quả của phép chiếu $\\pi_{\\text{MaNCC}}(\\text{CungUng})$ là một tập hợp (set) nên không chứa các bộ trùng lặp. Trong SQL, cần thêm từ khóa `Distinct` (`Select Distinct MaNCC From CungUng;`) để khử trùng lặp thì mới tương đương chính xác với phép chiếu. Các phương án thiếu `Distinct` trả về đa tập (bag) có thể lặp dòng, còn `Select *` lấy toàn bộ cột.",
         "source_page": 25
       }
     },
@@ -1930,7 +1959,7 @@
           "Select Distinct MaNCC From CungUng Where SoLuong> 35;"
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Câu truy vấn `Select Distinct MaNCC From CungUng Where SoLuong > 35;` kết hợp trực tiếp phép chọn $\\sigma_{\\text{SoLuong} > 35}$ (mệnh đề `Where`) và phép chiếu $\\pi_{\\text{MaNCC}}$ (mệnh đề `Select Distinct`). Phương án đầu chỉ có phép chiếu, phương án thứ hai không có cả hai, còn phương án thứ ba sử dụng thêm phép tự kết (self-join) hai bản sao của bảng `CungUng`.",
         "source_page": 25
       }
     },
@@ -1951,7 +1980,7 @@
           "FZ->K"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Quan hệ $R([F, Z], C, K, S)$ có khóa chính là $\\{F, Z\\}$, nên $C, K, S$ là các thuộc tính không khóa. Phụ thuộc hàm $CK \\to S$ có vế trái gồm toàn thuộc tính không khóa và vế phải là thuộc tính không khóa, tạo ra phụ thuộc bắc cầu làm vi phạm 3NF. Hai phụ thuộc $FZ \\to C$ và $FZ \\to K$ hợp lệ vì vế trái là siêu khóa (lưu ý thêm nếu $FC$ không phải siêu khóa thì $FC \\to S$ cũng vi phạm 3NF, nhưng $CK \\to S$ là dạng vi phạm kinh điển nhất giữa các thuộc tính không khóa).",
         "source_page": 25
       }
     },
@@ -1972,7 +2001,7 @@
           "Specific"
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Từ khóa `Distinct` đặt ngay sau `Select` dùng để loại bỏ các dòng trùng lặp trong tập kết quả truy vấn. `Check` và `Alter` thuộc nhóm định nghĩa ràng buộc/cấu trúc bảng (DDL), còn `Specific` không phải từ khóa loại trùng dòng trong SQL.",
         "source_page": 26
       }
     },
@@ -1993,7 +2022,7 @@
           "difference"
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Toán tử `union` (phép hợp) dùng để gộp tất cả các dòng thuộc bảng A hoặc bảng B (loại bỏ trùng lặp đối với `UNION` chuẩn). `product` là tích Descartes, `intersection` chỉ lấy các dòng chung của cả hai bảng, và `difference` chỉ lấy các dòng có ở A nhưng không có ở B.",
         "source_page": 26
       }
     },
@@ -2014,7 +2043,7 @@
           "Lựa chọn khác"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Trong SQL (nhóm lệnh DDL), câu lệnh `ALTER TABLE` dùng để sửa đổi cấu trúc bảng như thêm, xóa hoặc thay đổi kiểu dữ liệu của cột và ràng buộc. `ALTER DATABASE` chỉ sửa thuộc tính mức cơ sở dữ liệu, còn `ALTER COLUMN` không phải câu lệnh độc lập mà chỉ là mệnh đề con bên trong `ALTER TABLE`.",
         "source_page": 26
       }
     },
@@ -2035,7 +2064,7 @@
           "UPDATE"
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Câu lệnh DML `UPDATE` dùng để cập nhật, thay đổi giá trị dữ liệu của các dòng hiện có trong bảng. `DELETE` dùng để xóa dòng, `SELECT` dùng để truy vấn dữ liệu, và `CHANGE` không phải câu lệnh DML chuẩn để sửa dữ liệu.",
         "source_page": 26
       }
     },
@@ -2056,7 +2085,7 @@
           "Aggregate (gộp nhóm)"
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "`Count`, `Sum`, `Avg`, `Max`, `Min` là các hàm gộp nhóm (`Aggregate` functions), nhận một tập nhiều dòng và trả về một giá trị thống kê tổng hợp duy nhất. Các thuật ngữ còn lại (`Accumulated`, `Allowed`, `Primary`) không phải tên phân loại hàm này trong SQL.",
         "source_page": 26
       }
     },
@@ -2077,7 +2106,7 @@
           "Nếu tất cả các phụ thuộc hàm là riêng phần."
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Một quan hệ (đã ở 1NF) vi phạm 2NF khi tồn tại thuộc tính không khóa phụ thuộc bộ phận vào một tập con thực sự của khóa dự tuyển. Nếu mọi khóa dự tuyển đều chỉ gồm một thuộc tính duy nhất thì không có tập con thực sự khác rỗng, nên quan hệ luôn đạt 2NF. Việc chỉ có một khóa nhưng là khóa ghép vẫn có thể vi phạm 2NF, còn có phụ thuộc bắc cầu là điều kiện liên quan đến 3NF.",
         "source_page": 26
       }
     },
@@ -2098,7 +2127,7 @@
           "Hai bảng phải có khóa chính."
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Để kết (join) hai bảng theo điều kiện logic thông thường (như natural join hoặc equi-join qua khóa ngoại), hai bảng phải có chung ít nhất một cột liên kết (chính xác hơn là các cột cùng miền giá trị có thể so sánh với nhau). Hai bảng không cần phải có cùng số cột (đó là yêu cầu của phép hợp `UNION`), và không bắt buộc cả hai đều phải có khóa chính để thực hiện phép kết.",
         "source_page": 27
       }
     },
@@ -2119,7 +2148,7 @@
           "Lựa chọn khác"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Một bộ dữ liệu (`tuple` hay bản ghi/dòng) chứa đầy đủ giá trị của các thuộc tính mô tả một đối tượng (thực thể) cụ thể trong bảng. `Quan hệ` là tập hợp các bộ (toàn bộ bảng), còn `Lược đồ quan hệ` chỉ mô tả cấu trúc gồm tên quan hệ và danh sách các thuộc tính.",
         "source_page": 27
       }
     },
@@ -2140,7 +2169,7 @@
           "Cả 3 lựa chọn trên"
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Vì đề bài không chỉ rõ khóa chính của $R(A, B, C, D)$ nên không thể phân biệt riêng lẻ $BC \\to D$ hay $C \\to D$ có vi phạm 3NF hay không; trong khi đó $C \\to C$ là phụ thuộc hàm hiển nhiên (luôn đúng trong bao đóng $F^+$ nhưng thường không đưa vào tập phủ tối thiểu $F$). Bản PDF gốc đánh dấu phương án \"Cả 3 lựa chọn trên\" khi giả định đề gốc có khóa khác hoặc loại bỏ cả ba khỏi tập $F$ cụ thể; cần lưu ý đây là câu hỏi bị thiếu giả thiết khóa.",
         "source_page": 27
       }
     },
@@ -2161,7 +2190,7 @@
           "K, W->I"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Quan hệ $R([K, W], U, I, Z)$ có khóa chính là $\\{K, W\\}$ nên $U, I, Z$ đều là thuộc tính không khóa. Phụ thuộc hàm `U, I -> Z` có vế trái không phải siêu khóa và vế phải là thuộc tính không khóa, tạo ra phụ thuộc bắc cầu nên vi phạm 3NF. Hai phụ thuộc `K, W -> U` và `K, W -> I` hoàn toàn hợp lệ vì vế trái là khóa chính.",
         "source_page": 27
       }
     },
@@ -2182,7 +2211,7 @@
           "SUM"
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Trong chuẩn SQL, hàm gộp dùng để tính tổng các giá trị số của một cột là `SUM`. Các từ khóa `ADD`, `TOTAL` và `AVERAGE` không phải hàm gộp chuẩn trong SQL (hàm tính trung bình chuẩn là `AVG`).",
         "source_page": 28
       }
     },
@@ -2203,7 +2232,7 @@
           "AVERAGE"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Trong SQL, hàm gộp dùng để tính tổng các giá trị thuộc cột kiểu số (numeric) là `SUM`. Các tên `TOTAL`, `ADD` và `AVERAGE` không phải hàm tổng hợp chuẩn (hàm trung bình trong SQL là `AVG`).",
         "source_page": 28
       }
     },
@@ -2224,7 +2253,7 @@
           "Lựa chọn khác"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Họ tên, ngày sinh và số CMND là các đặc trưng mô tả thông tin cho một đối tượng người, nên trong mô hình ER và mô hình quan hệ chúng là các `Thuộc tính` (attributes). Một con người cụ thể mới là một thực thể (entity), còn mối liên kết giữa các thực thể mới là quan hệ.",
         "source_page": 29
       }
     },
@@ -2245,7 +2274,7 @@
           "Tất cả đều sai."
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Trong một câu truy vấn `SELECT` đơn (không chứa truy vấn con) dù kết hai hay nhiều bảng, chỉ sử dụng đúng một từ khóa `WHERE`. Các điều kiện kết và lọc khác nhau được nối với nhau bên trong cùng mệnh đề `WHERE` bằng toán tử logic `AND` hoặc `OR`.",
         "source_page": 31
       }
     },
@@ -2266,7 +2295,7 @@
           "Dạng chuẩn Boyee-Codd (BCNF)"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Theo định nghĩa, một quan hệ đạt 1NF và có mọi thuộc tính không khóa đều phụ thuộc hàm đầy đủ vào toàn bộ khóa chính (không có phụ thuộc bộ phận) thì đạt ít nhất dạng chuẩn 2 (2NF). Để đạt 3NF cần loại thêm phụ thuộc bắc cầu, còn BCNF yêu cầu mọi vế trái của phụ thuộc hàm không hiển nhiên đều phải là siêu khóa.",
         "source_page": 31
       }
     },
@@ -2286,8 +2315,8 @@
           "Số thuộc tính trong quan hệ.",
           "Số quan hệ trong Cơ sở dữ liệu."
         ],
-        "correct_answer": 0,
-        "explanation": "",
+        "correct_answer": 2,
+        "explanation": "Trong mô hình quan hệ, một `n-bộ` (n-tuple) là một bộ có thứ tự gồm $n$ thành phần giá trị tương ứng với $n$ thuộc tính của quan hệ, do đó $n$ biểu thị bậc (degree) hay số thuộc tính trong quan hệ. Số bộ (số dòng) trong quan hệ được gọi là lực lượng (cardinality), không phải ý nghĩa của $n$ trong thuật ngữ `n-bộ`. (Đính chính: bản PDF gốc tô nhầm phương án \"Số bộ trong quan hệ.\").",
         "source_page": 31
       }
     },
@@ -2308,7 +2337,7 @@
           "ràng buộc khóa chính"
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Khóa ngoại (foreign key) dùng để liên kết giá trị giữa bảng con và khóa chính/duy nhất của bảng cha, do đó khi tạo khóa ngoại hệ quản trị CSDL đồng thời thiết lập một ràng buộc tham chiếu khóa ngoại (referential integrity constraint). Nó không tạo ra ràng buộc kiểu con hay ràng buộc khóa chính mới trên bảng con.",
         "source_page": 31
       }
     },
@@ -2329,7 +2358,7 @@
           "Dữ liệu trong bảng đó cũng bị xóa theo."
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Khi thực thi lệnh DDL `DROP TABLE` để xóa cấu trúc một bảng, toàn bộ dữ liệu đang lưu trữ bên trong bảng đó (cùng chỉ mục và ràng buộc gắn với bảng) cũng bị xóa theo vĩnh viễn. Dữ liệu không được chuyển sang bảng cha hay bảng con, và SQL không bắt buộc xóa hết dữ liệu trước mới được `DROP TABLE` (trừ trường hợp bị ràng buộc khóa ngoại từ bảng khác tham chiếu tới).",
         "source_page": 31
       }
     },
@@ -2350,7 +2379,7 @@
           "Minor (nhỏ)"
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Khóa chính (`Primary key`) là một cột hoặc tập cột có giá trị duy nhất và không `NULL` dùng để xác định duy nhất từng dòng trong bảng. Khóa ngoại (`Foreign key`) dùng để tham chiếu sang bảng khác chứ không đảm bảo tính duy nhất trong bảng hiện tại, còn `Minor` không phải thuật ngữ khóa chuẩn.",
         "source_page": 31
       }
     },
@@ -2371,7 +2400,7 @@
           "Nó xác định giá trị cuả tất cả các thuộc tính còn lại trong bảng."
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Định nghĩa đầy đủ của khóa dự tuyển (khóa tối tiểu) gồm hai điều kiện: là tập thuộc tính xác định được tất cả các thuộc tính còn lại (bao đóng bằng toàn bộ lược đồ) và phải nhỏ nhất (bỏ bất kỳ thuộc tính nào ra thì không còn xác định đủ). Các phương án chỉ nêu tính nhỏ nhất hoặc chỉ nêu khả năng xác định toàn bộ thuộc tính đều thiếu một nửa điều kiện (phương án cuối là định nghĩa siêu khóa).",
         "source_page": 31
       }
     },
@@ -2392,7 +2421,7 @@
           "Câu lệnh Delete sẽ lỗi do sai cú pháp."
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Câu lệnh `DELETE FROM TenBang;` không có mệnh đề `WHERE` hoàn toàn hợp lệ về cú pháp và sẽ xóa tất cả các dòng (mẩu tin) hiện có trong bảng đó (nhưng vẫn giữ nguyên cấu trúc bảng). Hệ quản trị CSDL không báo lỗi cú pháp và cũng không nhắc người dùng nhập điều kiện.",
         "source_page": 32
       }
     },
@@ -2413,7 +2442,7 @@
           "Lựa chọn khác"
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Trong lý thuyết thiết kế CSDL, phụ thuộc hàm ký hiệu $X \\to Y$ được đọc theo cả hai cách tương đương: \"$X$ xác định (hàm) $Y$\" hoặc \"$Y$ phụ thuộc (hàm) vào $X$\". Do đó phương án kết hợp cả hai cách đọc là đầy đủ nhất.",
         "source_page": 32
       }
     },
@@ -2434,7 +2463,7 @@
           "Alter table NhanVien add foreign key (MaPB) references PhongBan(MaPB)"
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Cú pháp SQL chuẩn để bổ sung ràng buộc khóa ngoại cho bảng đã tồn tại là `ALTER TABLE TenBangCon ADD FOREIGN KEY (CotKhoaNgoai) REFERENCES TenBangCha(CotKhoaChinh)`, khớp với `Alter table NhanVien add foreign key (MaPB) references PhongBan(MaPB)`. Các phương án còn lại sai cú pháp SQL (`Add foreign key ... to table`, `Insert ... into table`, hoặc thiếu bảng đích `PhongBan(MaPB)`).",
         "source_page": 32
       }
     },
@@ -2455,7 +2484,7 @@
           "SELECT * FROM NhanVien ORDER BY Luong;"
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Để sắp xếp kết quả truy vấn theo thứ tự lương giảm dần trong SQL, ta dùng mệnh đề `ORDER BY Luong DESC`. Phương án `ORDER BY Luong` mặc định sắp xếp tăng dần (`ASC`), còn `SORT BY ... DESCENDING` và `IN ORDER OF` đều sai cú pháp SQL chuẩn.",
         "source_page": 32
       }
     },
@@ -2476,7 +2505,7 @@
           "Thiết kế thủ tục"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Lược đồ thực thể - kết hợp (ER diagram) là công cụ mô hình hóa ở mức khái niệm nhằm phục vụ việc thiết kế cơ sở dữ liệu (xác định thực thể, thuộc tính và mối kết hợp trước khi chuyển sang lược đồ quan hệ). Nó không dùng để thiết kế hàm, mô-đun hay thủ tục chương trình.",
         "source_page": 32
       }
     },
@@ -2497,7 +2526,7 @@
           "Mô hình thực thể kết hợp."
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Lược đồ quan hệ (Relation Schema) mô tả cấu trúc tĩnh của một quan hệ, tức tên và tập hợp các thuộc tính cần quản lý của đối tượng cùng các ràng buộc/phụ thuộc giữa chúng. Tập hợp các bộ là thể hiện dữ liệu (relation instance), còn mô hình thực thể kết hợp là lược đồ ER ở mức khái niệm.",
         "source_page": 32
       }
     },
@@ -2518,7 +2547,7 @@
           "R chứa chỉ 3 khoá."
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Theo định nghĩa cổ điển, lược đồ quan hệ $R$ đạt dạng chuẩn 3 (3NF) khi và chỉ khi $R$ đạt 2NF và không tồn tại thuộc tính không khóa nào phụ thuộc bắc cầu vào khóa chính. Phương án thứ hai mới chỉ nêu điều kiện của 2NF, phương án thứ ba là điều kiện cơ bản về miền giá trị, và phương án cuối hoàn toàn sai.",
         "source_page": 33
       }
     },
@@ -2539,7 +2568,7 @@
           "Lựa chọn khác"
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Trong câu truy vấn SQL, mệnh đề `FROM` xác định nguồn dữ liệu (các bảng, khung nhìn hoặc truy vấn con) sẽ được đọc để thực hiện truy vấn. Việc giới hạn dòng thuộc mệnh đề `LIMIT`/`TOP` hoặc lọc theo điều kiện ở `WHERE`, không phải `FROM`.",
         "source_page": 33
       }
     },
@@ -2560,7 +2589,7 @@
           "insert into publishers tuples ('0010', 'Pragmatics', '4 4th ln.', 'Chicago', 'IL')"
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Cú pháp chuẩn của SQL để chèn một dòng mới vào bảng là `INSERT INTO TenBang VALUES (giá_trị_1, giá_trị_2, ...)`. Các từ khóa `data`, `entities` và `tuples` đều sai cú pháp chuẩn của lệnh `INSERT`.",
         "source_page": 33
       }
     },
@@ -2581,7 +2610,7 @@
           "WHERE"
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Mệnh đề `SELECT` liệt kê các cột hoặc biểu thức sẽ xuất hiện trong kết quả, tức thực hiện phép chiếu để giới hạn số cột trả về. `FROM` chỉ định bảng nguồn, `WHERE` giới hạn số dòng theo điều kiện, và `ORDER BY` chỉ sắp xếp thứ tự dòng.",
         "source_page": 33
       }
     },
@@ -2602,7 +2631,7 @@
           "Lựa chọn khác"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Trong mệnh đề `ORDER BY` của SQL, hai từ khóa chuẩn để chọn chiều sắp xếp là `ASC` (tăng dần - Ascending, là mặc định) và `DESC` (giảm dần - Descending). Các cặp `ACS/DECS` và `ABS/DESC` đều sai chính tả từ khóa.",
         "source_page": 33
       }
     },
@@ -2623,7 +2652,7 @@
           "Lựa chọn khác"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Các hệ quản trị cơ sở dữ liệu quan hệ phổ biến (RDBMS như MySQL, PostgreSQL, SQL Server, Oracle) triển khai trực tiếp mô hình dữ liệu quan hệ (tổ chức thành các bảng/quan hệ). Mô hình thực thể - mối kết hợp (ER) chỉ là công cụ ở pha phân tích thiết kế mức khái niệm, sau đó phải ánh xạ sang mô hình quan hệ để cài đặt.",
         "source_page": 34
       }
     },
@@ -2644,7 +2673,7 @@
           "0-n"
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Một sinh viên có thể đăng ký nhiều môn học (bản số tối đa là `n`, tối thiểu `1`) và ngược lại một môn học có thể có nhiều sinh viên đăng ký (bản số tối đa là `n`, tối thiểu `0`). Xét theo bản số tối đa ở hai phía, mối kết hợp giữa `SINH VIÊN` và `MÔN HỌC` là nhiều-nhiều (`n-n`).",
         "source_page": 37
       }
     },
@@ -2665,7 +2694,7 @@
           "Lựa chọn khác"
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Dạng chuẩn Boyce-Codd (BCNF) là dạng chuẩn mạnh hơn và chặt hơn 3NF, do đó mọi lược đồ đạt BCNF đều đương nhiên thỏa mãn cả BCNF lẫn 3NF (và đồng thời thỏa 2NF, 1NF). Chọn riêng lẻ chỉ một trong hai phương án đầu đều chưa đầy đủ.",
         "source_page": 38
       }
     },
@@ -2686,7 +2715,7 @@
           "biểu đồ E-R"
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Người quản trị cơ sở dữ liệu (`DBA` - Database Administrator) chịu trách nhiệm quản lý bảo mật, cấp phát tài khoản, mật khẩu và phân quyền truy cập CSDL cho người dùng. Người thiết kế CSDL tập trung vào cấu trúc dữ liệu, còn Switchboard và biểu đồ ER không phải vai trò quản trị quyền truy cập.",
         "source_page": 38
       }
     },
@@ -2707,7 +2736,7 @@
           "n dòng"
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Trong SQL, giá trị `NULL` đại diện cho giá trị chưa biết và mọi phép so sánh bằng `NULL = NULL` đều trả về `UNKNOWN` (không phải `TRUE`). Khi tự kết bằng (equi-join) bảng có $n$ dòng (1 dòng có khóa `NULL` và $n - 1$ dòng khóa duy nhất khác `NULL`) với chính nó qua khóa đó, dòng chứa `NULL` không khớp với chính nó nên kết quả trả về đúng $n - 1$ dòng, tức ít hơn $n$ dòng.",
         "source_page": 38
       }
     },
@@ -2728,7 +2757,7 @@
           "Nhiều hơn n dòng."
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Tương tự nguyên lý logic ba giá trị trong SQL, phép so sánh `NULL = NULL` luôn cho kết quả `UNKNOWN` thay vì `TRUE`, nên hàng có giá trị khóa `NULL` sẽ bị loại khỏi phép kết bằng (inner/equi-join). Với $n - 1$ hàng có khóa duy nhất khác `NULL` khớp 1-1 với chính nó, truy vấn trả về $n - 1$ dòng (ít hơn $n$ dòng).",
         "source_page": 39
       }
     },
@@ -2749,7 +2778,7 @@
           "Không rỗng và chỉ chứa các trị nguyên tố."
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Một bảng đạt dạng chuẩn 1 (1NF) khi mọi thuộc tính của mọi bộ đều mang giá trị đơn (nguyên tố) và không có sự lặp lại các thuộc tính hoặc nhóm trị (repeating groups). Các phương án yêu cầu \"không rỗng\" (NOT NULL) là sai vì 1NF không cấm giá trị `NULL` ở các thuộc tính không khóa.",
         "source_page": 39
       }
     },
@@ -2770,7 +2799,7 @@
           "Tất cả các thuộc tính không khoá đều phụ thuộc đầy đủ vào khoá chính"
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Dạng chuẩn 3 (3NF) mang tính kế thừa bao hàm cả 1NF và 2NF: phải có giá trị đơn ở mọi thuộc tính (1NF), mọi thuộc tính không khóa phụ thuộc đầy đủ vào khóa chính (2NF), và không có thuộc tính không khóa nào phụ thuộc bắc cầu vào khóa chính (3NF). Do đó tất cả các lựa chọn nêu ra đều đúng.",
         "source_page": 39
       }
     },
@@ -2791,7 +2820,7 @@
           "Mỗi phụ thuộc hàm đều có phiá bên trái cuả phụ thuộc hàm là siêu khoá."
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Theo định nghĩa dạng chuẩn Boyce-Codd (BCNF), một bảng đạt BCNF khi với mọi phụ thuộc hàm không hiển nhiên $X \\to Y$ trên bảng thì vế trái $X$ (định thức) đều là siêu khóa. Việc chỉ đạt 2NF, 3NF hoặc không có phụ thuộc bắc cầu chưa đủ để đảm bảo BCNF (ví dụ trường hợp thuộc tính khóa phụ thuộc hàm vào thuộc tính không phải siêu khóa).",
         "source_page": 39
       }
     },
@@ -2812,7 +2841,7 @@
           "Nó không chứa các khoá dự tuyển."
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Theo định nghĩa chuẩn hóa, một lược đồ quan hệ đạt dạng chuẩn 1 (1NF) khi mọi thuộc tính đều mang giá trị nguyên tố (atomic) và bảng không chứa các nhóm thuộc tính lặp. Các phương án còn lại sai vì bảng đạt 1NF vẫn cần có khóa chính, có thể có khóa dự tuyển và khóa ngoại bình thường.",
         "source_page": 39
       }
     },
@@ -2833,7 +2862,7 @@
           "Dạng chuẩn Boyce-Codd (BCNF)"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Bảng không có nhóm lặp nên đạt 1NF; khóa chính chỉ gồm 1 thuộc tính nên không thể xảy ra phụ thuộc bộ phận vào một phần khóa, suy ra bảng đạt 2NF. Tuy nhiên, vì tồn tại phụ thuộc bắc cầu vi phạm nên bảng chưa đạt 3NF (và do đó cũng không đạt BCNF).",
         "source_page": 39
       }
     },
@@ -2854,7 +2883,7 @@
           "Thiết kế cơ sở dữ liệu"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Tính nguyên vẹn (data integrity) bảo đảm dữ liệu lưu trữ trong CSDL chính xác, nhất quán và thỏa mãn toàn bộ các ràng buộc toàn vẹn như khóa chính, khóa ngoại và miền giá trị. Tình trạng dư thừa và độc lập dữ liệu là hai khái niệm khác (dư thừa là lặp dữ liệu không cần thiết, còn độc lập dữ liệu là tách biệt ứng dụng với cấu trúc lưu trữ).",
         "source_page": 39
       }
     },
@@ -2875,7 +2904,7 @@
           "Tiêu đề"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Khóa chính (primary key) là thuộc tính hoặc tập thuộc tính dùng để định danh duy nhất mỗi bộ (dòng dữ liệu) trong bảng và không nhận giá trị `NULL`. Các phương án còn lại như định danh query, dòng hay tiêu đề không phải thuật ngữ chỉ trường định danh bản ghi.",
         "source_page": 40
       }
     },
@@ -2896,7 +2925,7 @@
           "Giá trị cuả thuộc tính này chỉ có người thiết kế CSDL mới biết."
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Trong CSDL quan hệ, giá trị `NULL` biểu thị dữ liệu chưa biết, không áp dụng hoặc chưa quan trọng tại thời điểm hiện tại (khác với số `0` hay chuỗi rỗng). Khóa chính tuyệt đối không được chứa `NULL`, và `NULL` cũng không có nghĩa là ràng buộc CSDL hay chỉ người thiết kế mới biết.",
         "source_page": 40
       }
     },
@@ -2917,7 +2946,7 @@
           "Cung cấp miền giá trị để lưu trữ dữ liệu."
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Hệ quản trị CSDL (DBMS) là hệ thống phần mềm tích hợp nhiều chức năng: quản lý từ điển dữ liệu (metadata), kiểm soát miền giá trị và lưu trữ, đồng thời cung cấp các dịch vụ xử lý, sao lưu và phục hồi dữ liệu khi có sự cố. Vì cả ba mô tả đều phản ánh vai trò cốt lõi của DBMS nên chọn phương án tất cả đều đúng.",
         "source_page": 40
       }
     },
@@ -2938,7 +2967,7 @@
           "File dữ liệu"
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Trong mô hình thực thể kết hợp (ERD), sự kết hợp hoặc liên kết giữa các tập thực thể được gọi là mối quan hệ (relationship). Ràng buộc nguyên vẹn là luật kiểm tra tính đúng đắn dữ liệu, còn cơ sở dữ liệu và file dữ liệu dùng để chỉ tập hợp lưu trữ.",
         "source_page": 40
       }
     },
@@ -2959,7 +2988,7 @@
           "Thuộc tính khoá."
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Khóa dự tuyển (candidate key) là siêu khóa tối tiểu (không chứa tập con thực sự nào là khóa) có khả năng định danh duy nhất mỗi bộ và có thể được chọn làm khóa chính của bảng. Khóa ngoại dùng để tham chiếu sang bảng khác, còn thuộc tính khóa chỉ là một thuộc tính đơn lẻ nằm trong khóa dự tuyển.",
         "source_page": 40
       }
     },
@@ -2980,7 +3009,7 @@
           "superquery."
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Trong SQL, câu truy vấn lồng bên trong mệnh đề `WHERE`, `HAVING` (hoặc `FROM`) của một câu truy vấn khác được gọi là truy vấn con (subquery). Các thuật ngữ master query, multi-query hay superquery không phải tên chuẩn chỉ câu truy vấn lồng này.",
         "source_page": 41
       }
     },
@@ -3001,7 +3030,7 @@
           "Các lựa chọn trên đều đúng"
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Hệ thống dạng chuẩn có quan hệ bao hàm chặt $BCNF \\subset 3NF \\subset 2NF \\subset 1NF$. Do đó, một lược đồ đạt 2NF chắc chắn đã thỏa mãn 1NF, nhưng không đương nhiên đạt 3NF hay BCNF vì vẫn có thể tồn tại phụ thuộc bắc cầu.",
         "source_page": 41
       }
     },
@@ -3022,7 +3051,7 @@
           "Lựa chọn khác"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Theo thứ tự phân cấp $BCNF \\subset 3NF \\subset 2NF \\subset 1NF$, mọi lược đồ đạt dạng chuẩn 3 (3NF) đều phải thỏa mãn điều kiện của dạng chuẩn 2 (2NF) trước đó. Ngược lại, 3NF chưa đủ mạnh để bảo đảm đạt BCNF (khi có phụ thuộc hàm $X \\to A$ với $A$ là thuộc tính khóa nhưng $X$ không phải siêu khóa).",
         "source_page": 41
       }
     },
@@ -3043,7 +3072,7 @@
           "Lựa chọn khác"
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Một lược đồ quan hệ (relation schema) có dạng $R(A_1, A_2, \\dots, A_n)$, bao gồm tên lược đồ $R$ và tập hợp các thuộc tính kèm miền giá trị tương ứng. Tập hợp các bộ dữ liệu là trạng thái hay thể hiện của quan hệ (relation instance), không phải lược đồ.",
         "source_page": 41
       }
     },
@@ -3064,7 +3093,7 @@
           "Quan hệ hai ngôi"
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Mối liên kết giữa một nhân viên với một nhân viên khác chỉ tham gia đúng một tập thực thể `NhanVien` nên được gọi là quan hệ một ngôi (unary / recursive relationship). Quan hệ hai ngôi cần hai tập thực thể khác nhau, còn quan hệ ba ngôi cần ba tập thực thể.",
         "source_page": 42
       }
     },
@@ -3085,7 +3114,7 @@
           "Năng suất giảm"
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Do hệ thống CSDL phải lưu trữ thêm siêu dữ liệu (metadata), chỉ mục (index), nhật ký giao tác (log) và cấu trúc ràng buộc của DBMS nên dung lượng file thường lớn hơn so với hệ thống tập tin thuần túy. Ba phương án còn lại sai vì CSDL giúp tăng tính độc lập dữ liệu, bảo đảm tính nguyên vẹn và nâng cao năng suất khai thác.",
         "source_page": 42
       }
     },
@@ -3098,7 +3127,7 @@
       "confidence_score": 1,
       "source_page": 42,
       "content_json": {
-        "question_markdown": "Nếu có các phụ thuộc hàm sau (A->B, B->C) trong lược đồ CSDL R(A,B) và S(B,C) thì phép kết giữa R và S sẽ:",
+        "question_markdown": "Nếu có các phụ thuộc hàm sau ($A \\to B$, $B \\to C$) trong lược đồ CSDL $R(A,B)$ và $S(B,C)$ thì phép kết giữa $R$ và $S$ sẽ:",
         "options": [
           "Không bảo toàn thông tin.",
           "Mất dữ liệu.",
@@ -3106,7 +3135,7 @@
           "Tất cả đều sai."
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Theo định lý kiểm tra phép phân rã bảo toàn thông tin cho hai lược đồ con, $R \\bowtie S$ bảo toàn thông tin khi $(R \\cap S) \\to R$ hoặc $(R \\cap S) \\to S$. Ở đây $R \\cap S = \\{B\\}$ và từ phụ thuộc hàm $B \\to C$ ta có $\\{B\\}^+ = \\{B, C\\} = S$, nên phép kết tự nhiên giữa $R$ và $S$ chắc chắn bảo toàn thông tin.",
         "source_page": 42
       }
     },
@@ -3127,7 +3156,7 @@
           "Tất cả các câu đều sai."
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Câu hỏi mô tả điều kiện của dạng chuẩn 2 (2NF): quan hệ đạt 1NF và mọi thuộc tính không khóa đều phụ thuộc hàm đầy đủ vào toàn bộ khóa chính, không phụ thuộc bộ phận vào một phần khóa (lưu ý câu gốc dịch máy bị lặp từ phủ định). Để đạt 3NF cần loại bỏ thêm phụ thuộc bắc cầu giữa các thuộc tính không khóa.",
         "source_page": 42
       }
     },
@@ -3140,7 +3169,7 @@
       "confidence_score": 1,
       "source_page": 43,
       "content_json": {
-        "question_markdown": "Nếu NK->ME là một phụ thuộc hàm của lược đồ quan hệ H(N,K,M,E), thì:",
+        "question_markdown": "Nếu $NK \\to ME$ là một phụ thuộc hàm của lược đồ quan hệ $H(N,K,M,E)$, thì:",
         "options": [
           "NK là khóa của H",
           "NK là khóa chính của H.",
@@ -3148,7 +3177,7 @@
           "Tất cả các câu đều đúng."
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Từ định nghĩa phụ thuộc hàm $NK \\to ME$ trên $H(N,K,M,E)$, ta có $\\{NK\\}^+ = \\{N, K, M, E\\}$ nên hai bộ phân biệt trong $H$ không thể có cùng cặp giá trị $(N, K)$ (vì nếu trùng $(N, K)$ thì buộc trùng cả $(M, E)$). Hai phương án gọi $NK$ là khóa hoặc khóa chính không chắc chắn đúng vì đề bài chưa loại trừ khả năng tồn tại phụ thuộc $N \\to KME$ hay có khóa dự tuyển khác được chọn làm khóa chính.",
         "source_page": 43
       }
     },
@@ -3161,15 +3190,15 @@
       "confidence_score": 1,
       "source_page": 43,
       "content_json": {
-        "question_markdown": "Nếu quan hệ R được phân rã thành {R1, R2, R3, …,Rn} và sự phân rã này bảo toàn thông tin thì:",
+        "question_markdown": "Nếu quan hệ $R$ được phân rã thành $\\{R_1, R_2, R_3, \\dots, R_n\\}$ và sự phân rã này bảo toàn thông tin thì:",
         "options": [
           "Phép kết tự nhiên giữa R1, R2, ..., Rn sẽ trả về số bộ bằng với số bộ của quan hệ R ban đầu.",
           "Mỗi quan hệ R1, R2, ...,Rn đều đạt dạng chuẩn 3NF.",
           "Phép kết tự nhiên giữa R1, R2, ..., Rn sẽ trả về số bộ nhiều hơn số bộ của quan hệ R ban đầu.",
           "Không có câu nào đúng."
         ],
-        "correct_answer": 2,
-        "explanation": "",
+        "correct_answer": 0,
+        "explanation": "Theo định nghĩa, phân rã bảo toàn thông tin (lossless-join decomposition) thỏa mãn đẳng thức $R = \\pi_{R_1}(R) \\bowtie \\pi_{R_2}(R) \\bowtie \\dots \\bowtie \\pi_{R_n}(R)$, nên kết quả phép kết tự nhiên chứa đúng các bộ và số bộ bằng với quan hệ $R$ ban đầu. Nếu phép kết sinh ra nhiều bộ hơn (bộ giả - spurious tuples) thì đó là phân rã mất mát thông tin, và bảo toàn thông tin cũng không bảo đảm mọi $R_i$ đạt 3NF. (Đính chính: bản PDF gốc tô nhầm phương án \"Phép kết tự nhiên giữa R1, R2, ..., Rn sẽ trả về số bộ nhiều hơn số bộ của quan hệ R ban đầu.\").",
         "source_page": 43
       }
     },
@@ -3190,7 +3219,7 @@
           "Hướng đối tượng"
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Mô hình dữ liệu quan hệ (relational model) tổ chức và biểu diễn toàn bộ dữ liệu cho người dùng dưới dạng tập hợp các bảng hai chiều (quan hệ) gồm các dòng và cột. Mô hình phân cấp dùng cấu trúc cây, mô hình mạng dùng đồ thị bản ghi, còn hướng đối tượng tổ chức theo lớp và đối tượng.",
         "source_page": 43
       }
     },
@@ -3211,7 +3240,7 @@
           "Tất cả điều đúng."
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Thiết kế CSDL tốt hướng tới việc giảm thiểu dư thừa dữ liệu để tiết kiệm bộ nhớ và tránh mâu thuẫn, qua đó hạn chế các bất thường khi thêm (insertion anomaly), xóa (deletion anomaly) và cập nhật (update anomaly). Vì cả ba mục tiêu đều gắn chặt với nhau nên đáp án đúng là tất cả đều đúng.",
         "source_page": 43
       }
     },
@@ -3232,7 +3261,7 @@
           "Tất cả điều đúng."
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Chuẩn hóa CSDL là quá trình phân rã lược đồ quan hệ theo các dạng chuẩn (1NF, 2NF, 3NF, BCNF) nhằm loại bỏ dư thừa dữ liệu không cần thiết và ngăn chặn bất thường khi thêm, xóa hoặc cập nhật dữ liệu. Do đó cả ba phương án nêu trên đều là nguyên tắc chỉ đạo đúng.",
         "source_page": 43
       }
     },
@@ -3253,7 +3282,7 @@
           "Tất cả các phương án trên."
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Khác với chương trình quản lý file thông thường, một DBMS cung cấp đầy đủ các cơ chế chuyên biệt gồm quản lý dữ liệu tập trung, ngôn ngữ truy xuất dữ liệu hiệu quả (như SQL) và quản lý giao tác (transaction management) bảo đảm tính chất ACID. Vì vậy đáp án đúng là tất cả các phương án trên.",
         "source_page": 44
       }
     },
@@ -3274,7 +3303,7 @@
           "Hard drive"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Cơ sở dữ liệu (Database) là tập hợp dữ liệu có tổ chức của các ứng dụng được lưu trữ để khai thác lâu dài. DBMS là phần mềm quản trị CSDL, còn CPU và hard drive chỉ là các thành phần phần cứng máy tính.",
         "source_page": 44
       }
     },
@@ -3295,7 +3324,7 @@
           "W(A)"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Trong mô hình quan hệ phẳng (1NF), mỗi thuộc tính chỉ mang giá trị nguyên tố và không cho phép lồng lược đồ con bên trong thuộc tính khác. Biểu thức `Z(J, K(L, M))` chứa cấu trúc lồng `K(L, M)` nên không phải là một lược đồ quan hệ hợp lệ; ba biểu thức còn lại đều ở dạng phẳng chuẩn.",
         "source_page": 44
       }
     },
@@ -3316,7 +3345,7 @@
           "Phép hợp (Union), Phép giao (Intersection), Phép trừ (Minus)."
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Các phép toán tập hợp trong đại số quan hệ gồm phép hợp ($\\cup$), phép giao ($\\cap$) và phép trừ ($-$) đòi hỏi hai quan hệ tham gia phải khả hợp (union-compatible), tức có cùng tập thuộc tính (cùng số lượng và miền giá trị tương ứng). Phép kết, phép chiếu hay phép chia không yêu cầu hai bảng có cùng tập thuộc tính.",
         "source_page": 44
       }
     },
@@ -3337,7 +3366,7 @@
           "Union (Phép hợp)"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Trong một số giáo trình đại số quan hệ cổ điển (theo ký pháp C. J. Date / Kroenke), phép chiếu (projection) được viết với cú pháp chứa từ khóa `OVER` theo sau là danh sách các cột cần giữ lại, ví dụ `PROJECT R OVER (A, B)`. Các phép toán `INTERSECT`, `UNION` hay lệnh `DELETE` không sử dụng từ khóa `OVER` để chỉ định tập cột chiếu.",
         "source_page": 44
       }
     },
@@ -3358,7 +3387,7 @@
           "PROJECT (Phép chiếu)"
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Phép chiếu (`PROJECT`, ký hiệu $\\pi$) lấy ra một tập hợp con các cột mong muốn của bảng, tức cắt theo chiều dọc. Ngược lại, phép chọn (`SELECT`, ký hiệu $\\sigma$) lọc các dòng thỏa điều kiện (tập con ngang), còn `DELETE` và `PROGRAM` không phải phép toán chiếu.",
         "source_page": 44
       }
     },
@@ -3379,7 +3408,7 @@
           "Intersection (Phép giao)"
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Phép tích Descartes (Cartesian Product, ký hiệu $R \\times S$) ghép mọi dòng của bảng thứ nhất với mọi dòng của bảng thứ hai, tạo ra bảng kết quả có số dòng bằng $|R| \\times |S|$. Các phép hợp, giao và trừ là phép toán tập hợp chỉ áp dụng trên các bảng khả hợp chứ không nhân chéo mọi cặp dòng.",
         "source_page": 44
       }
     },
@@ -3400,7 +3429,7 @@
           "Dòng(row), cột(column) và giá trị (Value)."
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Theo bảng thuật ngữ tương đương giữa lý thuyết quan hệ và xử lý tập tin cổ điển: Quan hệ (Relation) tương ứng Tập tin (File) hoặc Bảng (Table), Bộ (Tuple) tương ứng Mẫu tin (Record) hoặc Dòng (Row), và Thuộc tính (Attribute) tương ứng Trường (Field) hoặc Cột (Column). Phương án đầu tiên bị sai vì đảo ngược thứ tự cột và dòng.",
         "source_page": 45
       }
     },
@@ -3421,7 +3450,7 @@
           "Một quan hệ với hai khoá ngoại."
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Khi chuyển đổi mối quan hệ nhiều-nhiều ($n\\text{-}n$) từ ERD sang mô hình quan hệ, ta bắt buộc tạo một quan hệ trung gian (bảng kết hợp) mới chứa ít nhất hai khóa ngoại tham chiếu đến khóa chính của hai bảng thực thể gốc. Không thể biểu diễn quan hệ $n\\text{-}n$ chỉ bằng một khóa chính, một thuộc tính đơn hay một miền giá trị.",
         "source_page": 45
       }
     },
@@ -3442,7 +3471,7 @@
           "Drop table"
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Trong SQL, ràng buộc toàn vẹn miền giá trị `CHECK` có thể được khai báo trực tiếp khi tạo bảng bằng lệnh `CREATE TABLE` hoặc bổ sung sau này bằng lệnh `ALTER TABLE ... ADD CONSTRAINT ... CHECK (...)`. Lệnh `DROP TABLE` chỉ dùng để xóa bảng nên không cài đặt ràng buộc.",
         "source_page": 45
       }
     },
@@ -3463,7 +3492,7 @@
           "Ràng buộc NOT NULL"
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Khi định nghĩa ràng buộc khóa chính (`PRIMARY KEY`), hệ quản trị CSDL tự động tạo ra một chỉ mục duy nhất (unique index, thường là clustered index trong SQL Server/InnoDB) để kiểm tra nhanh tính không trùng lặp và tăng tốc truy vấn. Ràng buộc `NOT NULL` hay `CHECK` không tạo index, còn `FOREIGN KEY` không mặc định tạo index trên mọi DBMS chuẩn.",
         "source_page": 45
       }
     },
@@ -3484,7 +3513,7 @@
           "Tất cả các phương án trên."
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Cả ba câu lệnh SQL đều trả về đúng các sinh viên có `TenSV` bắt đầu bằng ký tự `'N'`: dùng toán tử `LIKE 'N%'`, hàm chuỗi `LEFT(TenSV, 1) = 'N'`, hoặc dùng truy vấn con `IN` lọc cùng điều kiện `LIKE 'N%'`. Vì cả ba đều cho kết quả tương đương nên chọn tất cả các phương án trên.",
         "source_page": 45
       }
     },
@@ -3505,7 +3534,7 @@
           "Tất cả các phương án trên."
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Cú pháp chuẩn của câu lệnh cập nhật dữ liệu trong SQL là `UPDATE <tên_bảng> SET <cột> = <giá_trị> WHERE <điều_kiện>`. Phương án `Update SinhVien Set MaVung='08' Where ThanhPho='Tp.HCM'` đúng cú pháp; hai phương án còn lại bị sai do thiếu tên bảng sau `UPDATE` hoặc thiếu mệnh đề `SET`.",
         "source_page": 46
       }
     },
@@ -3526,7 +3555,7 @@
           "Lựa chọn khác"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Dữ liệu (data) là các sự kiện, con số hoặc ký tự thô được ghi nhận và lưu trữ trong hệ thống; thông tin (information) là dữ liệu đã được xử lý, tổng hợp và đặt trong ngữ cảnh để mang lại ý nghĩa hỗ trợ ra quyết định. Hai khái niệm này có vai trò khác nhau rõ rệt nên không thể xem là giống hệt nhau.",
         "source_page": 46
       }
     },
@@ -3547,7 +3576,7 @@
           "Truy vấn Cơ Sở dữ liệu"
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Tạo lập một cơ sở dữ liệu là quá trình thiết kế CSDL (database design), bao gồm xác định cấu trúc bảng, thuộc tính, khóa và các ràng buộc toàn vẹn. Quá trình xử lý và truy vấn CSDL chỉ diễn ra sau khi CSDL đã được thiết kế và xây dựng xong.",
         "source_page": 46
       }
     },
@@ -3568,7 +3597,7 @@
           "MIN"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Các hàm gộp (aggregate functions) chuẩn trong SQL gồm `COUNT`, `SUM`, `AVG`, `MIN` và `MAX`. SQL không có hàm dựng sẵn nào tên là `TOTAL`; để tính tổng giá trị cột ta phải sử dụng hàm `SUM`.",
         "source_page": 47
       }
     },
@@ -3589,7 +3618,7 @@
           "Cartesian product (Tích Descartes)"
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Phép giao (`Intersection`, $\\cap$) yêu cầu hai quan hệ tham gia phải có cùng lược đồ thuộc tính (tính khả hợp). Ngược lại, phép kết bằng (`Equi-Join`) và tích Descartes (`Cartesian product`) đều thực hiện được trên các quan hệ có lược đồ thuộc tính khác nhau.",
         "source_page": 47
       }
     },
@@ -3610,7 +3639,7 @@
           "Khoá dự tuyển."
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Cả khóa dự tuyển (candidate key) và khóa chính (primary key, vốn là một khóa dự tuyển được chọn đại diện) đều có tính chất xác định duy nhất một bộ trong quan hệ. Khóa ngoại (foreign key) dùng để liên kết tham chiếu sang khóa của bảng khác nên giá trị của nó có thể lặp lại.",
         "source_page": 47
       }
     },
@@ -3631,7 +3660,7 @@
           "difference (Phép trừ)"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Phép giao (`Intersection`, ký hiệu $A \\cap B$) trả về các bộ dữ liệu xuất hiện đồng thời trong cả hai bảng $A$ và $B$. Phép hợp lấy dòng thuộc $A$ hoặc $B$, phép trừ ($A - B$) lấy dòng chỉ có trong $A$, còn phép tích ghép mọi cặp dòng giữa hai bảng.",
         "source_page": 47
       }
     },
@@ -3652,7 +3681,7 @@
           "Having"
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Trong câu truy vấn SQL, mệnh đề `SELECT` thực hiện phép chiếu để giới hạn và chọn ra các cột cần hiển thị trong kết quả. Mệnh đề `FROM` chỉ định nguồn bảng, còn `WHERE` và `HAVING` dùng để lọc dòng và lọc nhóm dữ liệu.",
         "source_page": 47
       }
     },
@@ -3673,7 +3702,7 @@
           "Tất cả các dòng sẽ được cập nhật"
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Trong câu lệnh `UPDATE`, mệnh đề `WHERE` có nhiệm vụ lọc những dòng thỏa mãn điều kiện cần sửa. Nếu bỏ qua `WHERE`, hệ quản trị CSDL sẽ áp dụng thay đổi ở mệnh đề `SET` lên toàn bộ tất cả các dòng đang có trong bảng.",
         "source_page": 47
       }
     },
@@ -3694,7 +3723,7 @@
           "Lựa chọn khác"
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Trong mô hình dữ liệu quan hệ, mỗi đặc trưng hay tính chất riêng mô tả một đối tượng (thực thể) được biểu diễn bởi một thuộc tính (attribute), tương ứng với một cột của bảng. Quan hệ là tên gọi của cả bảng dữ liệu biểu diễn tập thực thể hoặc liên kết.",
         "source_page": 48
       }
     },
@@ -3715,7 +3744,7 @@
           "DECIMAL (8,3)"
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Kiểu dữ liệu `DECIMAL(p, s)` trong SQL quy định `p` là tổng số chữ số tối đa (precision) và `s` là số chữ số phần thập phân sau dấu phẩy (scale). Do số cần lưu tối đa 7 chữ số với 4 chữ số thập phân nên khai báo đúng là `DECIMAL(7,4)` (còn lại 3 chữ số cho phần nguyên); `DECIMAL(7,3)` chỉ có 3 chữ số thập phân.",
         "source_page": 48
       }
     },
@@ -3736,7 +3765,7 @@
           "trong tất cả các bảng mà được tạo ra bởi một người sử dụng nào đó."
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Trong SQL, tên bảng phải là duy nhất trong phạm vi một cơ sở dữ liệu (hoặc một schema cụ thể trong CSDL). Hai cơ sở dữ liệu khác nhau trên cùng một hệ quản trị hoàn toàn có thể đặt các bảng có trùng tên với nhau.",
         "source_page": 48
       }
     },
@@ -3757,7 +3786,7 @@
           "Một bảng gồm 1 cột A có 5 dòng (a1), (a1), (a2), (a2) và (a2)"
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Truy vấn con `SELECT B FROM S` trả về tập giá trị $\\{b_1, b_2, b_4, b_5\\}$. Khi duyệt bảng $R$ với điều kiện `B = ANY (...)`, ba dòng thỏa mãn là $(a_1, b_1, c_1)$, $(a_1, b_2, c_2)$ và $(a_2, b_1, c_1)$; do câu lệnh không có `DISTINCT` nên kết quả gồm 1 cột `A` và 3 dòng `(a1), (a1), (a2)`.",
         "source_page": 48
       }
     },
@@ -3770,7 +3799,7 @@
       "confidence_score": 1,
       "source_page": 48,
       "content_json": {
-        "question_markdown": "Xét lược đồ quan hệ R(T,V,X,P,K) với tập phụ hàm F={T V - >X, X P - >K, X - >T, K ->P} .Bao đóng của tậpf {T, V, K} là:",
+        "question_markdown": "Xét lược đồ quan hệ $R(T,V,X,P,K)$ với tập phụ thuộc hàm $F = \\{TV \\to X,\\ XP \\to K,\\ X \\to T,\\ K \\to P\\}$. Bao đóng của tập $\\{T, V, K\\}$ là:",
         "options": [
           "{T V K P}",
           "{T V X P K}",
@@ -3778,7 +3807,7 @@
           "{T V K}"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Khởi tạo $X_0 = \\{T, V, K\\}$. Áp dụng $TV \\to X$ ta thu được $X_1 = \\{T, V, K, X\\}$; tiếp tục áp dụng $K \\to P$ ta thu được $X_2 = \\{T, V, X, P, K\\} = R$. Như vậy bao đóng $\\{T, V, K\\}^+ = \\{T, V, X, P, K\\}$, nên ba phương án còn lại đều bị thiếu thuộc tính.",
         "source_page": 48
       }
     },
@@ -3791,7 +3820,7 @@
       "confidence_score": 1,
       "source_page": 49,
       "content_json": {
-        "question_markdown": "Xét quan hệ R với tâp thuộc tính B C V K M. Với tập phụ thuộc hàm: B->C, C V->M và M K->B. Hãy xác định tất cả các khóa của R.",
+        "question_markdown": "Xét quan hệ $R$ với tập thuộc tính $\\{B, C, V, K, M\\}$ và tập phụ thuộc hàm $F = \\{B \\to C,\\ CV \\to M,\\ MK \\to B\\}$. Hãy xác định tất cả các khóa của $R$.",
         "options": [
           "B V K, C V K và V K M",
           "B V M, C V K và V K M",
@@ -3799,7 +3828,7 @@
           "B V, C K và V M"
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Tập thuộc tính không xuất hiện ở vế phải là $N = \\{V, K\\}$ nên mọi khóa đều phải chứa $VK$, nhưng $\\{VK\\}^+ = \\{V, K\\} \\neq R$. Lần lượt thêm từng thuộc tính trung gian: $\\{BVK\\}^+ = \\{B, C, V, K, M\\}$ (qua $B \\to C, CV \\to M$), $\\{CVK\\}^+ = \\{C, V, K, M, B\\}$ (qua $CV \\to M, MK \\to B$) và $\\{VKM\\}^+ = \\{V, K, M, B, C\\}$ (qua $MK \\to B, B \\to C$). Do cả ba đều tối tiểu nên tập khóa là $\\{BVK, CVK, VKM\\}$.",
         "source_page": 49
       }
     },
@@ -3812,7 +3841,7 @@
       "confidence_score": 1,
       "source_page": 50,
       "content_json": {
-        "question_markdown": "Xét R(A,B,C) với tập phụ thuộc hàm F={A->BC; A->C; B->C}. Phụ thuộc hàm nào trrong F là dư thừa?",
+        "question_markdown": "Xét $R(A,B,C)$ với tập phụ thuộc hàm $F = \\{A \\to BC;\\ A \\to C;\\ B \\to C\\}$. Phụ thuộc hàm nào trong $F$ là dư thừa?",
         "options": [
           "A->BC",
           "A->C",
@@ -3820,7 +3849,7 @@
           "Lựa chọn khác"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Thử loại bỏ $A \\to C$, tập còn lại là $F' = \\{A \\to BC, B \\to C\\}$; khi đó $\\{A\\}^+_{F'} = \\{A, B, C\\}$ vẫn chứa $C$ nên $A \\to C$ dư thừa. Ngược lại, bỏ $A \\to BC$ thì $\\{A\\}^+ = \\{A, C\\} \\not\\ni B$, còn bỏ $B \\to C$ thì $\\{B\\}^+ = \\{B\\} \\not\\ni C$ nên hai phụ thuộc này không dư thừa.",
         "source_page": 50
       }
     },
@@ -3833,7 +3862,7 @@
       "confidence_score": 1,
       "source_page": 50,
       "content_json": {
-        "question_markdown": "Xét R(E,J,C,Q,G). Phụ thuộc hàm sau đây trong tập F= {E -> J; E Q -> C; Q J -> G; J -> C} là dư thừa:",
+        "question_markdown": "Xét $R(E,J,C,Q,G)$. Phụ thuộc hàm nào sau đây trong tập $F = \\{E \\to J;\\ EQ \\to C;\\ QJ \\to G;\\ J \\to C\\}$ là dư thừa?",
         "options": [
           "J -> C",
           "Q J -> G",
@@ -3841,7 +3870,7 @@
           "E -> J"
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Khi bỏ $EQ \\to C$, xét bao đóng $\\{EQ\\}^+$ trên tập $F' = \\{E \\to J, QJ \\to G, J \\to C\\}$: từ $E \\to J$ có $J$, từ $J \\to C$ có $C$, nên $\\{EQ\\}^+_{F'} = \\{E, Q, J, C, G\\} \\ni C$, chứng tỏ $EQ \\to C$ dư thừa. Ba phụ thuộc còn lại đều thiết yếu vì bỏ $E \\to J$ mất $J$ từ $\\{E\\}^+$, bỏ $QJ \\to G$ mất $G$, và bỏ $J \\to C$ mất $C$ từ $\\{J\\}^+$.",
         "source_page": 50
       }
     },
@@ -3854,7 +3883,7 @@
       "confidence_score": 1,
       "source_page": 50,
       "content_json": {
-        "question_markdown": "Xét R(K,G,B,H,Z,C) Với tập phụ thuộc hàm F={K -> G, K -> B, B H -> Z, B H -> C, G -> Z}. Phụ thuộc hàm nào sau đây không được suy ra từ F?",
+        "question_markdown": "Xét $R(K,G,B,H,Z,C)$ với tập phụ thuộc hàm $F = \\{K \\to G,\\ K \\to B,\\ BH \\to Z,\\ BH \\to C,\\ G \\to Z\\}$. Phụ thuộc hàm nào sau đây không được suy ra từ $F$?",
         "options": [
           "K -> Z",
           "B H -> Z C",
@@ -3862,7 +3891,7 @@
           "G -> B H"
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Tính bao đóng vế trái trên $F$: $\\{G\\}^+ = \\{G, Z\\}$ không chứa $B$ hay $H$, nên $G \\to BH$ không thể suy diễn từ $F$. Trong khi đó $\\{K\\}^+ = \\{K, G, B, Z\\} \\ni Z$ (suy ra $K \\to Z$), $\\{BH\\}^+ = \\{B, H, Z, C\\} \\supseteq ZC$ (suy ra $BH \\to ZC$), và $\\{KH\\}^+ = \\{K, H, G, B, Z, C\\} \\ni C$ (suy ra $KH \\to C$).",
         "source_page": 50
       }
     },
@@ -3875,7 +3904,7 @@
       "confidence_score": 1,
       "source_page": 51,
       "content_json": {
-        "question_markdown": "Cho lược đồ quan hệ R(B,F,D,H,I) và tập phụ thuộc hàm T={B->HI,H->FD,BD->F}. Tìm bao đóng cuả tập thuộc tính {BH}.",
+        "question_markdown": "Cho lược đồ quan hệ $R(B,F,D,H,I)$ và tập phụ thuộc hàm $T = \\{B \\to HI,\\ H \\to FD,\\ BD \\to F\\}$. Tìm bao đóng của tập thuộc tính $\\{B, H\\}$.",
         "options": [
           "{FDHI}",
           "{BFDH}",
@@ -3883,7 +3912,7 @@
           "{BFHI}"
         ],
         "correct_answer": 2,
-        "explanation": "",
+        "explanation": "Khởi tạo $X_0 = \\{B, H\\}$. Áp dụng $B \\to HI$ thu được $X_1 = \\{B, H, I\\}$; tiếp theo áp dụng $H \\to FD$ thu được $X_2 = \\{B, F, D, H, I\\} = R$. Do đó $\\{BH\\}^+ = \\{BFDHI\\}$, còn các phương án khác đều thiếu ít nhất một thuộc tính.",
         "source_page": 51
       }
     },
@@ -3896,7 +3925,7 @@
       "confidence_score": 1,
       "source_page": 51,
       "content_json": {
-        "question_markdown": "Cho lược đồ quan hệ R(B,P,V,L,H) và tập phụ thuộc hàm F={B->P, P->V, PV->B,B- >L,H->B, L->H}. Tập thuộc tính nào sau đây không phải là khoá?",
+        "question_markdown": "Cho lược đồ quan hệ $R(B,P,V,L,H)$ và tập phụ thuộc hàm $F = \\{B \\to P,\\ P \\to V,\\ PV \\to B,\\ B \\to L,\\ H \\to B,\\ L \\to H\\}$. Tập thuộc tính nào sau đây không phải là khóa?",
         "options": [
           "L",
           "B",
@@ -3904,7 +3933,7 @@
           "Tất cả các phương án trên đều là khoá."
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Tính bao đóng từng tập: $\\{B\\}^+ = \\{B, P, V, L, H\\} = R$ (qua $B \\to P$, $P \\to V$, $B \\to L$, $L \\to H$). Vì $L \\to H$ và $H \\to B$ nên cả $\\{L\\}^+$ lẫn $\\{H\\}^+$ đều sinh được $B$ và do đó bằng toàn bộ $R$; cả ba đều chỉ có 1 thuộc tính nên đều tối tiểu và đều là khóa dự tuyển.",
         "source_page": 51
       }
     },
@@ -3917,7 +3946,7 @@
       "confidence_score": 1,
       "source_page": 51,
       "content_json": {
-        "question_markdown": "Cho lược đồ quan hệ R(C,A,M,I,Z) và tập phụ thuộc hàm T={C->IZ,I->AM,CM->A}. Tìm bao đóng cuả tập thuộc tính {AIZ}.",
+        "question_markdown": "Cho lược đồ quan hệ $R(C,A,M,I,Z)$ và tập phụ thuộc hàm $T = \\{C \\to IZ,\\ I \\to AM,\\ CM \\to A\\}$. Tìm bao đóng của tập thuộc tính $\\{A, I, Z\\}$.",
         "options": [
           "{CAMI}",
           "{AMIZ}",
@@ -3925,7 +3954,7 @@
           "{ZIMC}"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Khởi tạo $X_0 = \\{A, I, Z\\}$. Áp dụng $I \\to AM$ thu được $X_1 = \\{A, M, I, Z\\}$; không còn phụ thuộc hàm nào khác áp dụng được vì thiếu thuộc tính $C$ ở vế trái của $C \\to IZ$ và $CM \\to A$. Vậy $\\{AIZ\\}^+ = \\{AMIZ\\}$, loại trừ ba phương án còn lại đều chứa $C$.",
         "source_page": 51
       }
     },
@@ -3938,7 +3967,7 @@
       "confidence_score": 1,
       "source_page": 52,
       "content_json": {
-        "question_markdown": "Cho lược đồ quan hệ R(E,S,J,W,N) và tập phụ thuộc hàm F={ES->JN, S->W, W- >E}. Phụ thuộc hàm nào sau đây không được suy diễn ra từ tập F?",
+        "question_markdown": "Cho lược đồ quan hệ $R(E,S,J,W,N)$ và tập phụ thuộc hàm $F = \\{ES \\to JN,\\ S \\to W,\\ W \\to E\\}$. Phụ thuộc hàm nào sau đây không được suy diễn ra từ tập $F$?",
         "options": [
           "SJ->WN",
           "S->N",
@@ -3946,7 +3975,7 @@
           "EW->JN"
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Xét bao đóng $\\{EW\\}^+$ trên $F$: không có phụ thuộc hàm nào có vế trái nằm trong $\\{E, W\\}$ (thiếu $S$), nên $\\{EW\\}^+ = \\{E, W\\}$ và không suy ra được $EW \\to JN$. Ngược lại, $\\{S\\}^+ = \\{S, W, E, J, N\\}$ chứng minh $S \\to N$ và $SJ \\to WN$ đúng, còn $ES \\to E$ đúng theo tiên đề phản xạ.",
         "source_page": 52
       }
     },
@@ -3959,7 +3988,7 @@
       "confidence_score": 1,
       "source_page": 52,
       "content_json": {
-        "question_markdown": "Cho lược đồ quan hệ R(F,B,K,C,I) và tập phụ thuộc hàm T={FB->KI, B->C, C->F}. Phụ thuộc hàm nào sau đây không được suy diễn ra từ tập T?",
+        "question_markdown": "Cho lược đồ quan hệ $R(F,B,K,C,I)$ và tập phụ thuộc hàm $T = \\{FB \\to KI,\\ B \\to C,\\ C \\to F\\}$. Phụ thuộc hàm nào sau đây không được suy diễn ra từ tập $T$?",
         "options": [
           "FC->KI",
           "B->I",
@@ -3967,7 +3996,7 @@
           "FB->F"
         ],
         "correct_answer": 0,
-        "explanation": "",
+        "explanation": "Tính $\\{FC\\}^+$ trên $T$: do thiếu $B$ nên không phụ thuộc hàm nào áp dụng được, suy ra $\\{FC\\}^+ = \\{F, C\\}$ không chứa $K$ và $I$, do đó $FC \\to KI$ không được suy diễn từ $T$. Ngược lại, $\\{B\\}^+ = \\{B, C, F, K, I\\}$ suy ra cả $B \\to I$ và $BK \\to CI$, còn $FB \\to F$ đúng theo tiên đề phản xạ.",
         "source_page": 52
       }
     },
@@ -3980,7 +4009,7 @@
       "confidence_score": 1,
       "source_page": 52,
       "content_json": {
-        "question_markdown": "Cho lược đồ quan hệ R(I,Q,N,C,H) và tập phụ thuộc hàm F={IQ->NH, Q->C, C->I}. Phụ thuộc hàm nào sau đây không được suy diễn ra từ tập F?",
+        "question_markdown": "Cho lược đồ quan hệ $R(I,Q,N,C,H)$ và tập phụ thuộc hàm $F = \\{IQ \\to NH,\\ Q \\to C,\\ C \\to I\\}$. Phụ thuộc hàm nào sau đây không được suy diễn ra từ tập $F$?",
         "options": [
           "QN->CH",
           "IC->NH",
@@ -3988,7 +4017,7 @@
           "Q->H"
         ],
         "correct_answer": 1,
-        "explanation": "",
+        "explanation": "Tính $\\{IC\\}^+$ trên $F$: vì thiếu thuộc tính $Q$ nên không thể áp dụng phụ thuộc hàm nào, dẫn đến $\\{IC\\}^+ = \\{I, C\\}$ không chứa $N$ hay $H$, suy ra $IC \\to NH$ không được suy ra từ $F$. Trong khi đó $\\{Q\\}^+ = \\{Q, C, I, N, H\\}$ kéo theo $Q \\to H$ và $QN \\to CH$, còn $IQ \\to I$ là phụ thuộc tầm thường (phản xạ).",
         "source_page": 52
       }
     },
@@ -4009,11 +4038,11 @@
           "Average"
         ],
         "correct_answer": 3,
-        "explanation": "",
+        "explanation": "Trong SQL chuẩn, các hàm thống kê nhóm (aggregate functions) gồm `MIN`, `MAX`, `COUNT`, `SUM` và `AVG`. Tên hàm `Average` không tồn tại trong SQL; muốn tính giá trị trung bình phải dùng từ khóa viết tắt `AVG`.",
         "source_page": 53
       }
     }
   ],
-  "compiled_at": "2026-12-04T10:43:12.477Z",
+  "compiled_at": "2026-12-21T18:55:39.583Z",
   "used_ai": false
 }

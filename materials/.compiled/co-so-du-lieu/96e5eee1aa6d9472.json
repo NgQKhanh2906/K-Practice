@@ -1,0 +1,290 @@
+{
+  "relative_path": "csdl-erd-chuan-hoa.items.json",
+  "title": "csdl-erd-chuan-hoa.items",
+  "source_type": "docx",
+  "content_hash": "96e5eee1aa6d947214884915846149aaa13c218780fbfc942054924a257a93ca",
+  "total_pages": 1,
+  "raw_markdown": "<!-- PAGE:1 -->\n# Bộ câu hỏi biên soạn: csdl-erd-chuan-hoa.items\n- [MCQ] Cho lược đồ `Person isa Student, Staff` (xem ảnh đính kèm). Quan hệ nào dưới đây thể hiện lược đồ trên?\n\n![Lược đồ ERD Person ISA](/images/csdl/erd-person-isa.jpg)\n- [MCQ] Cho lược đồ ERD 3 ngôi `Doctor — prescribes — Patient — Medication` kèm thuộc tính `Dose`, `Date` (xem ảnh đính kèm). Quan hệ nào dưới đây thể hiện lược đồ trên?\n\n![Lược đồ ERD Doctor prescribes Patient Medication](/images/csdl/erd-doctor-prescribes.jpg)\n- [MCQ] Cho lược đồ ERD `Suppliers — supplies — Parts` có thuộc tính mô tả `Price` (xem ảnh đính kèm). Quan hệ nào dưới đây thể hiện lược đồ trên?\n\n![Lược đồ ERD Suppliers supplies Parts](/images/csdl/erd-suppliers-parts.jpg)\n- [MCQ] Cho lược đồ ERD `Course ← has → Syllabus` (xem ảnh đính kèm). Quan hệ nào dưới đây thể hiện lược đồ trên?\n\n![Lược đồ ERD Course has Syllabus](/images/csdl/erd-course-syllabus.jpg)\n- [MCQ] Cho $R(A, B, C)$, $F = \\{A \\to B,\\ B \\to C\\}$ và giả sử $R$ đạt 1NF. Dạng chuẩn cao nhất của $R$ là:\n- [MCQ] Với tập phụ thuộc hàm $F = \\{X \\to Z,\\ XY \\to WP,\\ XY \\to ZWQ,\\ XZ \\to R\\}$, khẳng định nào đúng?\n- [MCQ] Tập thuộc tính $X$ là khóa dự bị (Candidate Key) của lược đồ $\\Omega$ khi và chỉ khi:\n- [MCQ] Cho $\\Omega = \\{A, B, C, D, E, F\\}$, phép tách $\\Omega_1 = \\{A, B, D, E\\}$, $\\Omega_2 = \\{A, C, D, F\\}$, $\\Omega_3 = \\{B, C, E, F\\}$ và $F = \\{A \\to B,\\ F \\to E\\}$. Kết luận nào đúng?\n- [MCQ] Cho $\\Omega = \\{A, B, C\\}$ và $F = \\{A \\to C,\\ A \\to B\\}$. Phát biểu nào đúng?\n- [MCQ] Ngôn ngữ SQL có thể sử dụng theo phương thức tương tác và:\n- [MCQ] Đánh giá tối ưu hóa biểu thức quan hệ dựa vào cây kết nối trái theo chiều sâu (left-deep join tree) có ưu điểm:\n- [MCQ] Câu lệnh cấp quyền tham chiếu `REFERENCES` cho người dùng `U` trên thuộc tính `branch-name` của quan hệ `BRANCH` là:",
+  "chunks": [
+    {
+      "chunk_index": 0,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-erd-chuan-hoa.items",
+      "content": "- [MCQ] Cho lược đồ `Person isa Student, Staff` (xem ảnh đính kèm). Quan hệ nào dưới đây thể hiện lược đồ trên?\n\n![Lược đồ ERD Person ISA](/images/csdl/erd-person-isa.jpg)\n- [MCQ] Cho lược đồ ERD 3 ngôi `Doctor — prescribes — Patient — Medication` kèm thuộc tính `Dose`, `Date` (xem ảnh đính kèm). Quan hệ nào dưới đây thể hiện lược đồ trên?\n\n![Lược đồ ERD Doctor prescribes Patient Medication](/images/csdl/erd-doctor-prescribes.jpg)\n- [MCQ] Cho lược đồ ERD `Suppliers — supplies — Parts` có thuộc tính mô tả `Price` (xem ảnh đính kèm). Quan hệ nào dưới đây thể hiện lược đồ trên?\n\n![Lược đồ ERD Suppliers supplies Parts](/images/csdl/erd-suppliers-parts.jpg)\n- [MCQ] Cho lược đồ ERD `Course ← has → Syllabus` (xem ảnh đính kèm). Quan hệ nào dưới đây thể hiện lược đồ trên?",
+      "token_count": 194,
+      "embedding": null
+    },
+    {
+      "chunk_index": 1,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-erd-chuan-hoa.items",
+      "content": "đồ ERD `Course ← has → Syllabus` (xem ảnh đính kèm). Quan hệ nào dưới đây thể hiện lược đồ trên?\n\n![Lược đồ ERD Course has Syllabus](/images/csdl/erd-course-syllabus.jpg)\n- [MCQ] Cho $R(A, B, C)$, $F = \\{A \\to B,\\ B \\to C\\}$ và giả sử $R$ đạt 1NF. Dạng chuẩn cao nhất của $R$ là:\n- [MCQ] Với tập phụ thuộc hàm $F = \\{X \\to Z,\\ XY \\to WP,\\ XY \\to ZWQ,\\ XZ \\to R\\}$, khẳng định nào đúng?\n- [MCQ] Tập thuộc tính $X$ là khóa dự bị (Candidate Key) của lược đồ $\\Omega$ khi và chỉ khi:\n- [MCQ] Cho $\\Omega = \\{A, B, C, D, E, F\\}$, phép tách $\\Omega_1 = \\{A, B, D, E\\}$, $\\Omega_2 = \\{A, C, D, F\\}$, $\\Omega_3 = \\{B, C, E, F\\}$ và $F = \\{A \\to B,\\ F \\to E\\}$. Kết luận nào đúng?\n- [MCQ] Cho $\\Omega = \\{A, B, C\\}$ và $F = \\{A \\to C,\\ A \\to B\\}$. Phát biểu nào đúng?",
+      "token_count": 190,
+      "embedding": null
+    },
+    {
+      "chunk_index": 2,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-erd-chuan-hoa.items",
+      "content": "nào đúng?\n- [MCQ] Cho $\\Omega = \\{A, B, C\\}$ và $F = \\{A \\to C,\\ A \\to B\\}$. Phát biểu nào đúng?\n- [MCQ] Ngôn ngữ SQL có thể sử dụng theo phương thức tương tác và:\n- [MCQ] Đánh giá tối ưu hóa biểu thức quan hệ dựa vào cây kết nối trái theo chiều sâu (left-deep join tree) có ưu điểm:\n- [MCQ] Câu lệnh cấp quyền tham chiếu `REFERENCES` cho người dùng `U` trên thuộc tính `branch-name` của quan hệ `BRANCH` là:",
+      "token_count": 102,
+      "embedding": null
+    }
+  ],
+  "items": [
+    {
+      "external_key": "co-so-du-lieu:csdl-erd-chuan-hoa.items.json:96e5eee1aa6d:mcq:0",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG III - Ánh xạ kế thừa ISA",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "question_markdown": "Cho lược đồ `Person isa Student, Staff` (xem ảnh đính kèm). Quan hệ nào dưới đây thể hiện lược đồ trên?\n\n![Lược đồ ERD Person ISA](/images/csdl/erd-person-isa.jpg)",
+        "options": [
+          "PERSON chứa tất cả cột của Student và Staff, bỏ hai bảng con",
+          "STUDENT(SID PK,...); STAFF(StaffID PK,...); không cần bảng PERSON",
+          "PERSON(PID PK,...); STUDENT(PID PK/FK→PERSON,...); STAFF(PID PK/FK→PERSON,...)",
+          "PERSON(PID PK,...); STUDENT(SID PK,...); STAFF(StaffID PK,...)"
+        ],
+        "correct_answer": 2,
+        "explanation": "Theo phương pháp ánh xạ kế thừa tách bảng cha-con (Class-Table Inheritance), ta giữ bảng cha `PERSON(PID PK, ...)` lưu thuộc tính chung và tạo hai bảng con `STUDENT`, `STAFF` dùng lại chính `PID` vừa làm khóa chính (PK) vừa làm khóa ngoại (FK) trỏ về `PERSON`. Phương án D tách riêng `SID`, `StaffID` làm mất ràng buộc định danh kế thừa, còn A gộp chung dễ sinh nhiều giá trị `NULL`.",
+        "source_page": 1
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-erd-chuan-hoa.items.json:96e5eee1aa6d:mcq:1",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG II - Liên kết 3 ngôi",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 2,
+      "content_json": {
+        "question_markdown": "Cho lược đồ ERD 3 ngôi `Doctor — prescribes — Patient — Medication` kèm thuộc tính `Dose`, `Date` (xem ảnh đính kèm). Quan hệ nào dưới đây thể hiện lược đồ trên?\n\n![Lược đồ ERD Doctor prescribes Patient Medication](/images/csdl/erd-doctor-prescribes.jpg)",
+        "options": [
+          "PRESC(DoctorID, PatientID, PK(DoctorID, PatientID)); MED(MedID PK)",
+          "MED(MedID PK, Dose, Date)",
+          "PRESC(DoctorID FK, PatientID FK, MedID FK, Dose, Date, PK(DoctorID, PatientID, MedID, Date))",
+          "DOCTOR_PATIENT(DoctorID, PatientID, PK(DoctorID, PatientID)); PRESC(MedID, Dose, Date)"
+        ],
+        "correct_answer": 2,
+        "explanation": "Một mối liên kết 3 ngôi (ternary relationship) có thuộc tính mô tả bắt buộc phải ánh xạ thành một bảng quan hệ trung gian chứa đủ cả 3 khóa ngoại (`DoctorID`, `PatientID`, `MedID`) cùng các thuộc tính mô tả của việc kê đơn (`Dose`, `Date`), với khóa chính ghép đảm bảo tính duy nhất theo thời điểm (`Date`). Các phương án còn lại đều làm mất mối liên hệ đồng thời giữa ba thực thể.",
+        "source_page": 2
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-erd-chuan-hoa.items.json:96e5eee1aa6d:mcq:2",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG II - Liên kết N-N có thuộc tính",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 3,
+      "content_json": {
+        "question_markdown": "Cho lược đồ ERD `Suppliers — supplies — Parts` có thuộc tính mô tả `Price` (xem ảnh đính kèm). Quan hệ nào dưới đây thể hiện lược đồ trên?\n\n![Lược đồ ERD Suppliers supplies Parts](/images/csdl/erd-suppliers-parts.jpg)",
+        "options": [
+          "SUPPLIER(SID PK); PART(PID PK); SUPPLY(SID FK, PID FK, Price, PK(SID, PID))",
+          "SUPPLIER(SID PK, PID FK, Price); PART(PID PK)",
+          "SUPPLIER_PART(SID PK, PID PK, Price)",
+          "PART(PID PK, SID FK, Price); SUPPLIER(SID PK)"
+        ],
+        "correct_answer": 0,
+        "explanation": "Trong liên kết nhiều-nhiều (N-N) có thuộc tính mô tả `Price`, phải tách thành hai bảng thực thể độc lập `SUPPLIER(SID PK)` và `PART(PID PK)` cùng một bảng trung gian `SUPPLY(SID FK, PID FK, Price)` có khóa chính ghép `(SID, PID)`. Phương án B và D nhầm sang cách ánh xạ quan hệ 1-N, còn C thiếu bảng thực thể cha để tham chiếu khóa ngoại.",
+        "source_page": 3
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-erd-chuan-hoa.items.json:96e5eee1aa6d:mcq:3",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG III - Ánh xạ quan hệ 1-1",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 4,
+      "content_json": {
+        "question_markdown": "Cho lược đồ ERD `Course ← has → Syllabus` (xem ảnh đính kèm). Quan hệ nào dưới đây thể hiện lược đồ trên?\n\n![Lược đồ ERD Course has Syllabus](/images/csdl/erd-course-syllabus.jpg)",
+        "options": [
+          "COURSE(SID UNIQUE/FK→SYLLABUS)",
+          "COURSE_SYLLABUS(CID, SID) PK(CID, SID)",
+          "COURSE(CID PK) và SYLLABUS(SID PK) không ràng buộc",
+          "SYLLABUS(CID UNIQUE/FK→COURSE)"
+        ],
+        "correct_answer": 3,
+        "explanation": "Đối với mối quan hệ 1-1, cách ánh xạ chặt chẽ là đặt khóa ngoại của bảng chính (`COURSE`) sang bảng phụ thuộc (`SYLLABUS`) kèm ràng buộc `UNIQUE` trên cột `CID` để đảm bảo mỗi khóa học chỉ gắn tối đa một đề cương. Phương án B tạo bảng trung gian dành cho N-N sẽ dư thừa, còn C bỏ trống ràng buộc khiến hai bảng mất liên kết.",
+        "source_page": 4
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-erd-chuan-hoa.items.json:96e5eee1aa6d:mcq:4",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG V - Dạng chuẩn cao nhất",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 5,
+      "content_json": {
+        "question_markdown": "Cho $R(A, B, C)$, $F = \\{A \\to B,\\ B \\to C\\}$ và giả sử $R$ đạt 1NF. Dạng chuẩn cao nhất của $R$ là:",
+        "options": [
+          "BCNF",
+          "3NF",
+          "2NF",
+          "Chỉ 1NF"
+        ],
+        "correct_answer": 2,
+        "explanation": "Bao đóng $A^+ = \\{A, B, C\\}$ nên khóa duy nhất là $A$ (gồm 1 thuộc tính đơn lẻ nên không có phụ thuộc bộ phận, tự động đạt 2NF). Tuy nhiên tồn tại phụ thuộc bắc cầu $A \\to B \\to C$ trong đó $B$ không phải siêu khóa và $C$ là thuộc tính không khóa, nên $R$ vi phạm 3NF; dạng chuẩn cao nhất là 2NF.",
+        "source_page": 5
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-erd-chuan-hoa.items.json:96e5eee1aa6d:mcq:5",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG IV - Thuộc tính dư thừa",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 6,
+      "content_json": {
+        "question_markdown": "Với tập phụ thuộc hàm $F = \\{X \\to Z,\\ XY \\to WP,\\ XY \\to ZWQ,\\ XZ \\to R\\}$, khẳng định nào đúng?",
+        "options": [
+          "Vế trái của X → Z có chứa thuộc tính dư thừa",
+          "Vế trái của XY → WP có chứa thuộc tính dư thừa",
+          "Vế trái của XZ → R có chứa thuộc tính dư thừa",
+          "Không có phụ thuộc hàm nào chứa thuộc tính dư thừa"
+        ],
+        "correct_answer": 2,
+        "explanation": "Xét phụ thuộc hàm $XZ \\to R$: thử bỏ thuộc tính $Z$ khỏi vế trái, tính bao đóng $X^+$ dưới $F$ ta có $X \\to Z$ nên $X^+ = \\{X, Z, R\\}$ đã chứa sẵn $R$. Do đó $Z$ là thuộc tính dư thừa ở vế trái của $XZ \\to R$ và có thể rút gọn thành $X \\to R$.",
+        "source_page": 6
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-erd-chuan-hoa.items.json:96e5eee1aa6d:mcq:6",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG IV - Định nghĩa khóa dự bị",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 7,
+      "content_json": {
+        "question_markdown": "Tập thuộc tính $X$ là khóa dự bị (Candidate Key) của lược đồ $\\Omega$ khi và chỉ khi:",
+        "options": [
+          "$X^+ = \\Omega$ và với mọi $A \\in X$ thì $(X - A)^+ = \\Omega$",
+          "$X^+ = \\Omega$ và với mọi $A \\in X$ thì $(X - A)^+ \\neq \\Omega$",
+          "$X^+ \\subset \\Omega$ và với mọi $A \\in X$ thì $(X - A)^+ \\neq \\Omega$",
+          "Chỉ cần $X^+ = \\Omega$"
+        ],
+        "correct_answer": 1,
+        "explanation": "Một khóa dự bị (Candidate Key) phải thỏa mãn đồng thời hai tính chất: đầy đủ ($X^+ = \\Omega$, xác định toàn bộ lược đồ) và tối tiểu (bỏ bất kỳ thuộc tính $A \\in X$ nào thì $(X - A)^+ \\neq \\Omega$). Chỉ cần $X^+ = \\Omega$ mới là định nghĩa của siêu khóa (Superkey). (Đính chính D16: một số bản in file 356 câu ghi nhầm dấu `=` thay vì `≠` ở $(X - A)^+ \\neq \\Omega$.)",
+        "source_page": 7
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-erd-chuan-hoa.items.json:96e5eee1aa6d:mcq:7",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG V - Kiểm tra Lossless Join (Chase)",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 8,
+      "content_json": {
+        "question_markdown": "Cho $\\Omega = \\{A, B, C, D, E, F\\}$, phép tách $\\Omega_1 = \\{A, B, D, E\\}$, $\\Omega_2 = \\{A, C, D, F\\}$, $\\Omega_3 = \\{B, C, E, F\\}$ và $F = \\{A \\to B,\\ F \\to E\\}$. Kết luận nào đúng?",
+        "options": [
+          "Không tồn tại hàng chứa toàn ký hiệu a",
+          "Phép tách tổn thất thông tin",
+          "Phép tách không tổn thất thông tin",
+          "Không xác định được"
+        ],
+        "correct_answer": 2,
+        "explanation": "Lập bảng Chase (tableau) cho 3 lược đồ con: hàng $\\Omega_2$ ban đầu có $a_A, a_C, a_D, a_F$ và thiếu $B, E$. Áp dụng $A \\to B$ (đồng nhất với $\\Omega_1$ tại $A$) ta thay ô $(\\Omega_2, B)$ thành $a_B$; tiếp tục áp dụng $F \\to E$ (đồng nhất với $\\Omega_3$ tại $F$) ta thay ô $(\\Omega_2, E)$ thành $a_E$. Hàng $\\Omega_2$ lúc này toàn ký hiệu $a$ nên phép tách không tổn thất thông tin (Lossless Join).",
+        "source_page": 8
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-erd-chuan-hoa.items.json:96e5eee1aa6d:mcq:8",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG IV - Thuộc tính khóa vs không khóa",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 9,
+      "content_json": {
+        "question_markdown": "Cho $\\Omega = \\{A, B, C\\}$ và $F = \\{A \\to C,\\ A \\to B\\}$. Phát biểu nào đúng?",
+        "options": [
+          "Không tồn tại các thuộc tính không khóa",
+          "{A, C}, {B, E} là khóa của quan hệ trên",
+          "Quan hệ trên không đạt 2NF",
+          "Tồn tại các thuộc tính không khóa (là B và C)"
+        ],
+        "correct_answer": 3,
+        "explanation": "Bao đóng $A^+ = \\{A, B, C\\} = \\Omega$ và không có thuộc tính nào khác chỉ xuất hiện vế trái nên khóa dự bị duy nhất của $\\Omega$ là $\\{A\\}$. Do đó $B$ và $C$ không nằm trong bất kỳ khóa dự bị nào nên là các thuộc tính không khóa. (Đính chính D16: bản PDF gốc 356 câu tô đỏ nhầm phương án A.)",
+        "source_page": 9
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-erd-chuan-hoa.items.json:96e5eee1aa6d:mcq:9",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG IX - Phương thức sử dụng SQL",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 10,
+      "content_json": {
+        "question_markdown": "Ngôn ngữ SQL có thể sử dụng theo phương thức tương tác và:",
+        "options": [
+          "Nhúng vào một ngôn ngữ chủ",
+          "Nhúng vào một cơ sở dữ liệu khác",
+          "Nhúng vào hệ điều hành",
+          "Nhúng vào một hệ quản trị cơ sở dữ liệu khác"
+        ],
+        "correct_answer": 0,
+        "explanation": "SQL được sử dụng theo hai phương thức chính: SQL tương tác (Interactive SQL) cho phép gõ lệnh trực tiếp trên giao diện quản trị và SQL nhúng (Embedded SQL) tích hợp các câu lệnh truy vấn vào bên trong ngôn ngữ lập trình chủ (host language) như C, C++, Java hoặc Python. Các phương án nhúng vào hệ điều hành hay CSDL khác là không đúng khái niệm.",
+        "source_page": 10
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-erd-chuan-hoa.items.json:96e5eee1aa6d:mcq:10",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG IX - Tối ưu hóa truy vấn",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 11,
+      "content_json": {
+        "question_markdown": "Đánh giá tối ưu hóa biểu thức quan hệ dựa vào cây kết nối trái theo chiều sâu (left-deep join tree) có ưu điểm:",
+        "options": [
+          "Chi phí thời gian nhỏ",
+          "Chi phí tính theo chiều sâu của cây",
+          "Không cần chỉ mục",
+          "Chi phí bằng chi phí biểu thức ban đầu"
+        ],
+        "correct_answer": 0,
+        "explanation": "Cây kết nối trái theo chiều sâu (left-deep join tree) giữ toán hạng phải luôn là bảng cơ sở, giúp bộ tối ưu hóa triển khai kỹ thuật đường ống (pipelining) mà không phải ghi toàn bộ kết quả trung gian ra đĩa, từ đó giảm đáng kể chi phí thời gian thực thi. Tuy nhiên hệ thống vẫn kết hợp chỉ mục để tăng tốc đọc bảng.",
+        "source_page": 11
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-erd-chuan-hoa.items.json:96e5eee1aa6d:mcq:11",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG IX - Phân quyền SQL (GRANT/REVOKE)",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 12,
+      "content_json": {
+        "question_markdown": "Câu lệnh cấp quyền tham chiếu `REFERENCES` cho người dùng `U` trên thuộc tính `branch-name` của quan hệ `BRANCH` là:",
+        "options": [
+          "GRANT REFERENCE (branch-name) TO U",
+          "GRANT REFERENCE ON BRANCH TO U",
+          "GRANT REFERENCES (branch-name) ON BRANCH TO U",
+          "GRANT REFERENCES (branch-name) ON BRANCH"
+        ],
+        "correct_answer": 2,
+        "explanation": "Cú pháp chuẩn của lệnh cấp quyền SQL DCL là `GRANT <quyền> [(danh_sách_cột)] ON <tên_bảng> TO <người_dùng>;`, và tên quyền đúng phải ở dạng số nhiều `REFERENCES`. Các phương án A, B viết sai từ khóa `REFERENCE` (hoặc thiếu `ON BRANCH`), còn D thiếu mệnh đề `TO U` chỉ định người nhận quyền.",
+        "source_page": 12
+      }
+    }
+  ],
+  "compiled_at": "2026-12-21T18:55:39.651Z",
+  "used_ai": false
+}

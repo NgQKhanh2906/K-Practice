@@ -1,0 +1,889 @@
+{
+  "relative_path": "csdl-trung-ptit.items.json",
+  "title": "csdl-trung-ptit.items",
+  "source_type": "docx",
+  "content_hash": "1d5815b6f39043b841427cc45373a7c8a25fa47f85df73d5be76d7fe9207140f",
+  "total_pages": 1,
+  "raw_markdown": "<!-- PAGE:1 -->\n# Bộ câu hỏi biên soạn: csdl-trung-ptit.items\n- [MCQ] Trong mô hình CSDL quan hệ, các quan hệ thể hiện:\n- [MCQ] Mô hình quan hệ có đặc điểm:\n- [MCQ] Một tập các giá trị dữ liệu có thể có được gọi là:\n- [MCQ] Vì sao nên sử dụng kiểu dữ liệu thích hợp cho các thuộc tính?\n- [MCQ] Các liên kết trong mô hình quan hệ thực thể có thể có những loại ràng buộc nào?\n- [MCQ] Phát biểu nào đúng khi nói về tổng quát hóa trong thiết kế mô hình quan hệ thực thể?\n- [MCQ] Phát biểu nào dưới đây là đúng?\n- [MCQ] Mệnh đề `AS` trong SQL dùng để thể hiện:\n- [MCQ] Phát biểu nào đúng khi thực hiện câu lệnh sau: `SELECT Employee_id, DISTINCT emp_name FROM Employees WHERE salary > 5000;`\n- [MCQ] Phát biểu nào đúng khi nói về câu lệnh truy vấn con?\n- [MCQ] Phát biểu nào sau đây là đúng khi nói về mệnh đề `HAVING`?\n- [MCQ] So sánh với phép tích Đề các, các bản ghi là kết quả trả về của truy vấn SQL sử dụng phép `JOIN` là các bản ghi ...\n- [MCQ] Phát biểu nào đúng khi nói về toán tử hợp trong ngôn ngữ truy vấn SQL?\n- [MCQ] Sự khác nhau giữa `INNER JOIN` và `OUTER JOIN` trong ngôn ngữ truy vấn SQL là gì?\n- [MCQ] Trong các hàm tổng hợp dưới đây của ngôn ngữ SQL, hàm tổng hợp nào cho phép thực hiện trên nhiều trường?\n- [MCQ] Cho hai bảng `Users(UserId, UserName)` và `ClassUsers(ClassId, UserId)`, câu lệnh nào liệt kê `UserName, ClassId, UserId` cho tất cả các sinh viên đã nhập học?\n- [MCQ] Cho hai bảng `Users(UserId, UserName)` và `ClassUsers(ClassId, UserId)`, câu lệnh nào liệt kê `UserName, ClassId, UserId` cho tất cả các sinh viên kể cả những sinh viên chưa nhập học?\n- [MCQ] Cho `Person(pid, name)`, `Team(gid, name, age)`, `AssignedIn(pid, gid)`. Chọn câu SQL đúng: Đếm số người theo mỗi độ tuổi, chỉ đếm các độ tuổi < 15.\n- [MCQ] Cho `Author(aid, fname, lname)`, `Book(title, year, author, pages, genre, series, seriesnum)`, `Type(name, description)`. Liệt kê các cuốn sách thể loại `'tech'` và là cuốn đầu trong series (`seriesnum = 1`), trả về tên sách, năm XB, tên tác giả.\n- [MCQ] Cho `MOVIE(mid, name, year, revenue)`. Câu lệnh SQL nào tìm các bộ phim có doanh thu cao hơn bộ phim có doanh thu cao nhất năm 2000?\n- [MCQ] Cho `DIRECTORS(did, fname, lname)`, `MOVIE_DIRECTORS(did, mid)`. Liệt kê tất cả các đạo diễn đã thực hiện ít nhất 200 bộ phim, giảm dần theo số lượng phim.\n- [MCQ] Những phụ thuộc hàm nào cần thiết cho việc chuẩn hóa?\n- [MCQ] Phát biểu nào đúng khi nói về phụ thuộc hàm $A \\to B$?\n- [MCQ] Bao đóng của tập con các thuộc tính $X$ của quan hệ $R$ là gì?\n- [MCQ] Đâu không phải là bước cần thiết trong quá trình tìm bao đóng $X^+$ của một tập thuộc tính $X$ của quan hệ $R$?\n- [MCQ] Xác định khóa của quan hệ $R = (A, B, C, D, E, G)$ với tập phụ thuộc hàm $F = \\{B \\to C,\\ C \\to B,\\ A \\to GD\\}$.\n- [MCQ] Một bảng đạt chuẩn 3NF nếu nó đáp ứng yêu cầu của chuẩn 2NF và thỏa mãn điều kiện nào?\n- [MCQ] Cho quan hệ $R = (A, B, C, D, E, G, H)$ và tập phụ thuộc hàm $F = \\{C \\to AB,\\ D \\to E,\\ B \\to G\\}$, phát biểu nào đúng?\n- [MCQ] Cho quan hệ $R(A, B, C, D, E)$ và các phụ thuộc hàm: $A \\to C,\\ BD \\to A,\\ D \\to E$. Tách $R$ thành các quan hệ theo chuẩn BCNF bắt đầu từ phụ thuộc hàm $A \\to C$ có kết quả là:\n- [MCQ] Cho quan hệ $R(A, B, C, D, E, F)$ với $F = \\{A \\to CDE,\\ F \\to ABD,\\ D \\to E\\}$. Phân rã $R$ theo chuẩn BCNF bắt đầu từ $D \\to E$ cho kết quả là:\n- [MCQ] Cho quan hệ $R(A, B, C, D, E, F)$ với các phụ thuộc hàm: $A \\to CDE,\\ F \\to ABD,\\ D \\to E$. Bao đóng của $AB$ ($AB^+$) là:\n- [MCQ] Khi chuyển đổi lược đồ quan hệ thực thể (E-R diagram) thành các bảng trong mô hình quan hệ, loại quan hệ nào được chuyển thành 1 bảng riêng?\n- [MCQ] Khi một thuộc tính của một thực thể trong lược đồ E-R là thuộc tính đa trị (multi-value) thì cách xử lý đúng là gì?\n- [MCQ] Đâu không phải là ràng buộc có thể được ấn định trên CSDL quan hệ?\n- [MCQ] Để ấn định cách xử lý khi xảy ra vi phạm ràng buộc toàn vẹn tham chiếu khi xóa hoặc sửa dữ liệu, sử dụng mệnh đề nào trong câu lệnh SQL?\n- [MCQ] Thiết kế E-R cho CSDL về các bộ phim (diễn viên tham gia đóng phim, phim thực hiện bởi đạo diễn). Đâu là phát biểu đúng về 'Đóng phim'?\n- [MCQ] Trong cùng hệ thống CSDL về các bộ phim, đâu là phát biểu đúng về 'Đạo diễn'?\n- [MCQ] Thiết kế CSDL quan hệ về các bộ phim (diễn viên đóng nhiều phim, mỗi phim do đạo diễn thực hiện). Lược đồ nào đúng nhất?\n- [MCQ] Một trường ĐH xây dựng CSDL về sinh viên, các khóa học, các kỳ thực tập của sinh viên tại các công ty (một khóa học có thể là thực hành hoặc lý thuyết). Danh sách các thực thể mạnh là:",
+  "chunks": [
+    {
+      "chunk_index": 0,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-trung-ptit.items",
+      "content": "- [MCQ] Trong mô hình CSDL quan hệ, các quan hệ thể hiện:\n- [MCQ] Mô hình quan hệ có đặc điểm:\n- [MCQ] Một tập các giá trị dữ liệu có thể có được gọi là:\n- [MCQ] Vì sao nên sử dụng kiểu dữ liệu thích hợp cho các thuộc tính?\n- [MCQ] Các liên kết trong mô hình quan hệ thực thể có thể có những loại ràng buộc nào?\n- [MCQ] Phát biểu nào đúng khi nói về tổng quát hóa trong thiết kế mô hình quan hệ thực thể?\n- [MCQ] Phát biểu nào dưới đây là đúng?\n- [MCQ] Mệnh đề `AS` trong SQL dùng để thể hiện:\n- [MCQ] Phát biểu nào đúng khi thực hiện câu lệnh sau: `SELECT Employee_id, DISTINCT emp_name FROM Employees WHERE salary > 5000;`\n- [MCQ] Phát biểu nào đúng khi nói về câu lệnh truy vấn con?\n- [MCQ] Phát biểu nào sau đây là đúng khi nói về mệnh đề `HAVING`?",
+      "token_count": 188,
+      "embedding": null
+    },
+    {
+      "chunk_index": 1,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-trung-ptit.items",
+      "content": "nói về câu lệnh truy vấn con?\n- [MCQ] Phát biểu nào sau đây là đúng khi nói về mệnh đề `HAVING`?\n- [MCQ] So sánh với phép tích Đề các, các bản ghi là kết quả trả về của truy vấn SQL sử dụng phép `JOIN` là các bản ghi ...\n- [MCQ] Phát biểu nào đúng khi nói về toán tử hợp trong ngôn ngữ truy vấn SQL?\n- [MCQ] Sự khác nhau giữa `INNER JOIN` và `OUTER JOIN` trong ngôn ngữ truy vấn SQL là gì?\n- [MCQ] Trong các hàm tổng hợp dưới đây của ngôn ngữ SQL, hàm tổng hợp nào cho phép thực hiện trên nhiều trường?\n- [MCQ] Cho hai bảng `Users(UserId, UserName)` và `ClassUsers(ClassId, UserId)`, câu lệnh nào liệt kê `UserName, ClassId, UserId` cho tất cả các sinh viên đã nhập học?",
+      "token_count": 168,
+      "embedding": null
+    },
+    {
+      "chunk_index": 2,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-trung-ptit.items",
+      "content": "UserId)`, câu lệnh nào liệt kê `UserName, ClassId, UserId` cho tất cả các sinh viên đã nhập học?\n- [MCQ] Cho hai bảng `Users(UserId, UserName)` và `ClassUsers(ClassId, UserId)`, câu lệnh nào liệt kê `UserName, ClassId, UserId` cho tất cả các sinh viên kể cả những sinh viên chưa nhập học?\n- [MCQ] Cho `Person(pid, name)`, `Team(gid, name, age)`, `AssignedIn(pid, gid)`. Chọn câu SQL đúng: Đếm số người theo mỗi độ tuổi, chỉ đếm các độ tuổi < 15.\n- [MCQ] Cho `Author(aid, fname, lname)`, `Book(title, year, author, pages, genre, series, seriesnum)`, `Type(name, description)`. Liệt kê các cuốn sách thể loại `'tech'` và là cuốn đầu trong series (`seriesnum = 1`), trả về tên sách, năm XB, tên tác giả.",
+      "token_count": 175,
+      "embedding": null
+    },
+    {
+      "chunk_index": 3,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-trung-ptit.items",
+      "content": "loại `'tech'` và là cuốn đầu trong series (`seriesnum = 1`), trả về tên sách, năm XB, tên tác giả.\n- [MCQ] Cho `MOVIE(mid, name, year, revenue)`. Câu lệnh SQL nào tìm các bộ phim có doanh thu cao hơn bộ phim có doanh thu cao nhất năm 2000?\n- [MCQ] Cho `DIRECTORS(did, fname, lname)`, `MOVIE_DIRECTORS(did, mid)`. Liệt kê tất cả các đạo diễn đã thực hiện ít nhất 200 bộ phim, giảm dần theo số lượng phim.\n- [MCQ] Những phụ thuộc hàm nào cần thiết cho việc chuẩn hóa?\n- [MCQ] Phát biểu nào đúng khi nói về phụ thuộc hàm $A \\to B$?\n- [MCQ] Bao đóng của tập con các thuộc tính $X$ của quan hệ $R$ là gì?\n- [MCQ] Đâu không phải là bước cần thiết trong quá trình tìm bao đóng $X^+$ của một tập thuộc tính $X$ của quan hệ $R$?",
+      "token_count": 180,
+      "embedding": null
+    },
+    {
+      "chunk_index": 4,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-trung-ptit.items",
+      "content": "là bước cần thiết trong quá trình tìm bao đóng $X^+$ của một tập thuộc tính $X$ của quan hệ $R$?\n- [MCQ] Xác định khóa của quan hệ $R = (A, B, C, D, E, G)$ với tập phụ thuộc hàm $F = \\{B \\to C,\\ C \\to B,\\ A \\to GD\\}$.\n- [MCQ] Một bảng đạt chuẩn 3NF nếu nó đáp ứng yêu cầu của chuẩn 2NF và thỏa mãn điều kiện nào?\n- [MCQ] Cho quan hệ $R = (A, B, C, D, E, G, H)$ và tập phụ thuộc hàm $F = \\{C \\to AB,\\ D \\to E,\\ B \\to G\\}$, phát biểu nào đúng?\n- [MCQ] Cho quan hệ $R(A, B, C, D, E)$ và các phụ thuộc hàm: $A \\to C,\\ BD \\to A,\\ D \\to E$. Tách $R$ thành các quan hệ theo chuẩn BCNF bắt đầu từ phụ thuộc hàm $A \\to C$ có kết quả là:\n- [MCQ] Cho quan hệ $R(A, B, C, D, E, F)$ với $F = \\{A \\to CDE,\\ F \\to ABD,\\ D \\to E\\}$. Phân rã $R$ theo chuẩn BCNF bắt đầu từ $D \\to E$ cho kết quả là:",
+      "token_count": 196,
+      "embedding": null
+    },
+    {
+      "chunk_index": 5,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-trung-ptit.items",
+      "content": "\\to CDE,\\ F \\to ABD,\\ D \\to E\\}$. Phân rã $R$ theo chuẩn BCNF bắt đầu từ $D \\to E$ cho kết quả là:\n- [MCQ] Cho quan hệ $R(A, B, C, D, E, F)$ với các phụ thuộc hàm: $A \\to CDE,\\ F \\to ABD,\\ D \\to E$. Bao đóng của $AB$ ($AB^+$) là:\n- [MCQ] Khi chuyển đổi lược đồ quan hệ thực thể (E-R diagram) thành các bảng trong mô hình quan hệ, loại quan hệ nào được chuyển thành 1 bảng riêng?\n- [MCQ] Khi một thuộc tính của một thực thể trong lược đồ E-R là thuộc tính đa trị (multi-value) thì cách xử lý đúng là gì?\n- [MCQ] Đâu không phải là ràng buộc có thể được ấn định trên CSDL quan hệ?\n- [MCQ] Để ấn định cách xử lý khi xảy ra vi phạm ràng buộc toàn vẹn tham chiếu khi xóa hoặc sửa dữ liệu, sử dụng mệnh đề nào trong câu lệnh SQL?",
+      "token_count": 181,
+      "embedding": null
+    },
+    {
+      "chunk_index": 6,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-trung-ptit.items",
+      "content": "ràng buộc toàn vẹn tham chiếu khi xóa hoặc sửa dữ liệu, sử dụng mệnh đề nào trong câu lệnh SQL?\n- [MCQ] Thiết kế E-R cho CSDL về các bộ phim (diễn viên tham gia đóng phim, phim thực hiện bởi đạo diễn). Đâu là phát biểu đúng về 'Đóng phim'?\n- [MCQ] Trong cùng hệ thống CSDL về các bộ phim, đâu là phát biểu đúng về 'Đạo diễn'?\n- [MCQ] Thiết kế CSDL quan hệ về các bộ phim (diễn viên đóng nhiều phim, mỗi phim do đạo diễn thực hiện). Lược đồ nào đúng nhất?\n- [MCQ] Một trường ĐH xây dựng CSDL về sinh viên, các khóa học, các kỳ thực tập của sinh viên tại các công ty (một khóa học có thể là thực hành hoặc lý thuyết). Danh sách các thực thể mạnh là:",
+      "token_count": 162,
+      "embedding": null
+    }
+  ],
+  "items": [
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:0",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG III - Mô hình dữ liệu quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "question_markdown": "Trong mô hình CSDL quan hệ, các quan hệ thể hiện:",
+        "options": [
+          "Các bộ",
+          "Các khóa ngoại",
+          "Các thuộc tính",
+          "Các bảng"
+        ],
+        "correct_answer": 3,
+        "explanation": "Trong mô hình dữ liệu quan hệ (Relational Model), mỗi quan hệ (relation) được biểu diễn trực quan bằng một bảng hai chiều (table) gồm các hàng và các cột. Các bộ (tuple) tương ứng với các hàng, thuộc tính (attribute) tương ứng với các cột, còn khóa ngoại (Foreign Key) chỉ là ràng buộc tham chiếu liên kết giữa các bảng.",
+        "source_page": 1
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:1",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG III - Mô hình dữ liệu quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 2,
+      "content_json": {
+        "question_markdown": "Mô hình quan hệ có đặc điểm:",
+        "options": [
+          "Các bảng đa chiều",
+          "Không cần khóa chính",
+          "Quan hệ rõ ràng giữa các bản ghi",
+          "Nhiều phụ thuộc dữ liệu hơn các mô hình khác"
+        ],
+        "correct_answer": 2,
+        "explanation": "Ưu điểm nổi bật của mô hình quan hệ là biểu diễn mối liên kết rõ ràng giữa các bản ghi thông qua giá trị của khóa chính (Primary Key) và khóa ngoại (Foreign Key). Ngược lại, mô hình quan hệ chỉ dùng bảng hai chiều (không phải đa chiều), luôn cần khóa để định danh bộ dữ liệu, và giúp giảm phụ thuộc dữ liệu so với mô hình phân cấp hay mạng.",
+        "source_page": 2
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:2",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG III - Mô hình dữ liệu quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 3,
+      "content_json": {
+        "question_markdown": "Một tập các giá trị dữ liệu có thể có được gọi là:",
+        "options": [
+          "Bộ giá trị",
+          "Miền giá trị",
+          "Mức độ giá trị",
+          "Giá trị của thuộc tính"
+        ],
+        "correct_answer": 1,
+        "explanation": "Miền giá trị (Domain) là tập hợp tất cả các giá trị nguyên tử hợp lệ mà một thuộc tính được phép nhận (ví dụ miền giá trị của cột `Tuoi` là các số nguyên dương). Bộ giá trị (tuple) là một dòng dữ liệu cụ thể, còn giá trị của thuộc tính là một phần tử đơn lẻ trong miền đó.",
+        "source_page": 3
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:3",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG VII - Kiểu dữ liệu & Ràng buộc",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 4,
+      "content_json": {
+        "question_markdown": "Vì sao nên sử dụng kiểu dữ liệu thích hợp cho các thuộc tính?",
+        "options": [
+          "Vì kiểu dữ liệu bảo vệ không cho phép lặp",
+          "Vì kiểu dữ liệu qui định miền giá trị hợp lệ",
+          "Vì kiểu dữ liệu bảo vệ không cho phép giá trị NULL",
+          "Vì kiểu dữ liệu của thuộc tính cho phép điều khiển định dạng của các giá trị"
+        ],
+        "correct_answer": 1,
+        "explanation": "Kiểu dữ liệu (Data Type) xác định miền giá trị (domain) hợp lệ mà cột được phép lưu trữ cũng như các phép toán có thể thực hiện trên cột đó, từ đó bảo đảm tính toàn vẹn dữ liệu và tối ưu bộ nhớ. Chống lặp giá trị do `UNIQUE`/`PRIMARY KEY` đảm nhận, còn cấm `NULL` do ràng buộc `NOT NULL` đảm nhận.",
+        "source_page": 4
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:4",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG II - Mô hình E-R",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 5,
+      "content_json": {
+        "question_markdown": "Các liên kết trong mô hình quan hệ thực thể có thể có những loại ràng buộc nào?",
+        "options": [
+          "Ràng buộc về số lượng thực thể tham gia vào mỗi quan hệ",
+          "Ràng buộc ánh xạ lực lượng liên kết giữa các tập thực thể trong mỗi mối quan hệ",
+          "Ràng buộc ánh xạ quan hệ liên kết giữa các tập thực thể trong mỗi quan hệ",
+          "Ràng buộc về số lượng quan hệ tham gia vào các quan hệ khác"
+        ],
+        "correct_answer": 1,
+        "explanation": "Trong mô hình thực thể liên kết (E-R), mối liên kết được kiểm soát bởi ràng buộc tỷ số lực lượng (Mapping Cardinality: 1-1, 1-N, N-1, N-M) và ràng buộc tham gia (Participation: toàn phần hay bộ phận). Các phát biểu nhắc tới \"số lượng quan hệ tham gia vào các quan hệ khác\" là sai vì liên kết nối giữa các tập thực thể chứ không nối trực tiếp giữa các mối quan hệ.",
+        "source_page": 5
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:5",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG II - Mô hình EER (Tổng quát hóa)",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 6,
+      "content_json": {
+        "question_markdown": "Phát biểu nào đúng khi nói về tổng quát hóa trong thiết kế mô hình quan hệ thực thể?",
+        "options": [
+          "Tổng quát hóa làm tăng dung lượng lưu trữ",
+          "Nhiều tập thực thể được đồng bộ vào một thực thể ở mức thấp hơn trên cơ sở các thuộc tính chung",
+          "Nhiều tập thực thể được đồng bộ vào một thực thể ở mức cao hơn trên cơ sở các thuộc tính chung",
+          "Tổng quát hóa là cách tiếp cận từ trên xuống dưới"
+        ],
+        "correct_answer": 2,
+        "explanation": "Tổng quát hóa (Generalization) là quá trình tiếp cận từ dưới lên (bottom-up): gom các tập thực thể mức thấp có chung một số thuộc tính thành một thực thể cha (superclass) ở mức cao hơn. Ngược lại, chuyên biệt hóa (Specialization) mới là cách tiếp cận từ trên xuống (top-down) tách từ thực thể cha xuống các lớp con.",
+        "source_page": 6
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:6",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG III - Mô hình dữ liệu quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 7,
+      "content_json": {
+        "question_markdown": "Phát biểu nào dưới đây là đúng?",
+        "options": [
+          "SQL và đại số quan hệ là các ngôn ngữ khai báo (declarative language)",
+          "Nếu một bảng có khóa chính là (A, B) thì giá trị của A phải là duy nhất",
+          "Tất cả các bảng trong CSDL phải có 1 cấu trúc (schema)",
+          "Chỉ có thể có nhiều nhất một khóa ngoại trong bảng"
+        ],
+        "correct_answer": 2,
+        "explanation": "Mọi bảng trong CSDL quan hệ đều phải có một lược đồ (schema) xác định rõ tên bảng, tập cột và miền giá trị của từng cột. Các phương án còn lại sai vì: đại số quan hệ là ngôn ngữ thủ tục (procedural), khóa chính ghép $(A, B)$ chỉ yêu cầu cặp $(A, B)$ duy nhất chứ không bắt buộc $A$ duy nhất riêng lẻ, và một bảng có thể có nhiều khóa ngoại.",
+        "source_page": 7
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:7",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG VII - SQL cơ bản",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 8,
+      "content_json": {
+        "question_markdown": "Mệnh đề `AS` trong SQL dùng để thể hiện:",
+        "options": [
+          "Phép kết nối",
+          "Phép chọn",
+          "Phép đổi tên",
+          "Phép chiếu"
+        ],
+        "correct_answer": 2,
+        "explanation": "Từ khóa `AS` trong SQL dùng để đặt bí danh (alias) cho cột hoặc bảng, tương đương phép đổi tên $\\rho$ (rename) trong Đại số quan hệ. Phép kết nối tương ứng `JOIN`, phép chọn $\\sigma$ tương ứng `WHERE`, và phép chiếu $\\pi$ tương ứng danh sách cột trong mệnh đề `SELECT`.",
+        "source_page": 8
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:8",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG VII - SQL cơ bản (DISTINCT)",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 9,
+      "content_json": {
+        "question_markdown": "Phát biểu nào đúng khi thực hiện câu lệnh sau: `SELECT Employee_id, DISTINCT emp_name FROM Employees WHERE salary > 5000;`",
+        "options": [
+          "Câu lệnh hiển thị các bản ghi của những nhân viên có mức lương trên 5000",
+          "Nên thay mệnh đề DISTINCT bằng mệnh đề UNIQUE",
+          "Câu lệnh sẽ thông báo lỗi",
+          "Câu lệnh hiển thị tên duy nhất của những nhân viên có mức lương trên 5000"
+        ],
+        "correct_answer": 2,
+        "explanation": "Trong cú pháp SQL chuẩn, từ khóa `DISTINCT` bắt buộc phải đứng ngay sau `SELECT` (ví dụ `SELECT DISTINCT Employee_id, emp_name ...`) vì nó áp dụng cho toàn bộ bộ giá trị dòng kết quả. Đặt `DISTINCT` ở giữa danh sách cột như câu lệnh trên sẽ gây lỗi cú pháp ngay khi biên dịch truy vấn.",
+        "source_page": 9
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:9",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG VIII - Subquery",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 10,
+      "content_json": {
+        "question_markdown": "Phát biểu nào đúng khi nói về câu lệnh truy vấn con?",
+        "options": [
+          "Câu lệnh truy vấn con được thực hiện đồng thời với câu lệnh chính",
+          "Câu lệnh truy vấn con không được phép thao tác trên bảng của câu lệnh truy vấn chính",
+          "Câu lệnh truy vấn con có thể phải thực hiện nhiều lần khi chạy truy vấn chính",
+          "Câu lệnh truy vấn con không được phép trả về tập các bản ghi"
+        ],
+        "correct_answer": 2,
+        "explanation": "Với truy vấn con tương quan (correlated subquery) có tham chiếu cột của truy vấn ngoài, hệ quản trị CSDL về mặt logic phải đánh giá lại truy vấn con cho từng dòng của truy vấn chính. Truy vấn con hoàn toàn có thể thao tác trên cùng bảng với truy vấn chính (ví dụ tự so sánh lương với lương trung bình) và có thể trả về nhiều dòng (dùng với `IN`, `EXISTS`, `ANY`, `ALL`).",
+        "source_page": 10
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:10",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG VIII - GROUP BY & HAVING",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 11,
+      "content_json": {
+        "question_markdown": "Phát biểu nào sau đây là đúng khi nói về mệnh đề `HAVING`?",
+        "options": [
+          "Tương tự như WHERE nhưng áp dụng cho các cột thay vì các nhóm",
+          "Tương tự như WHERE nhưng áp dụng cho các nhóm thay vì các hàng",
+          "Tương tự như WHERE nhưng áp dụng cho các hàng thay vì các cột",
+          "Áp dụng tương tự như WHERE"
+        ],
+        "correct_answer": 1,
+        "explanation": "Mệnh đề `WHERE` lọc từng bản ghi (hàng) trước khi gom nhóm, trong khi `HAVING` lọc các nhóm dữ liệu sau khi đã thực hiện `GROUP BY` và cho phép sử dụng các hàm tổng hợp (`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`). Không thể thay thế trực tiếp `HAVING` bằng `WHERE` khi điều kiện phụ thuộc kết quả gom nhóm.",
+        "source_page": 11
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:11",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG VIII - JOIN",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 12,
+      "content_json": {
+        "question_markdown": "So sánh với phép tích Đề các, các bản ghi là kết quả trả về của truy vấn SQL sử dụng phép `JOIN` là các bản ghi ...",
+        "options": [
+          "Được trừ đi",
+          "Đáp ứng các điều kiện lọc",
+          "Không đáp ứng các điều kiện lọc",
+          "Lồng nhau"
+        ],
+        "correct_answer": 1,
+        "explanation": "Về mặt logic trong mô hình quan hệ, phép `JOIN` (tích kết nối) tương đương với việc lấy tích Descartes (Cartesian Product) giữa hai bảng rồi thực hiện phép chọn giữ lại các bộ thỏa mãn điều kiện kết nối trong mệnh đề `ON` (hoặc `WHERE`). Vì vậy, các bản ghi trả về chính là các cặp bản ghi đáp ứng điều kiện lọc kết nối.",
+        "source_page": 12
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:12",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG VIII - Toán tử tập hợp (UNION)",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 13,
+      "content_json": {
+        "question_markdown": "Phát biểu nào đúng khi nói về toán tử hợp trong ngôn ngữ truy vấn SQL?",
+        "options": [
+          "Cấu trúc các bảng truy vấn phải giống nhau để đảm bảo tính khả hợp của các thuộc tính",
+          "Sử dụng phép chiếu để đảm bảo tính khả hợp của các thuộc tính",
+          "Chỉ cần thực hiện phép kết nối tự nhiên sẽ cho kết quả tương đương với toán tử hợp",
+          "Hầu hết các hệ quản trị CSDL không hỗ trợ toán tử hợp"
+        ],
+        "correct_answer": 0,
+        "explanation": "Hai tập kết quả tham gia toán tử hợp `UNION` (hoặc `UNION ALL`) phải đảm bảo tính khả hợp (union-compatible): có cùng số lượng cột và các cột ở cùng vị trí có kiểu dữ liệu tương thích. Kết nối tự nhiên (`NATURAL JOIN`) ghép ngang theo cột chung chứ không gộp dọc như `UNION`, và hầu hết mọi RDBMS đều hỗ trợ `UNION`.",
+        "source_page": 13
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:13",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG VIII - INNER JOIN vs OUTER JOIN",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 14,
+      "content_json": {
+        "question_markdown": "Sự khác nhau giữa `INNER JOIN` và `OUTER JOIN` trong ngôn ngữ truy vấn SQL là gì?",
+        "options": [
+          "INNER JOIN chỉ thực hiện nối khi đã lọc qua mệnh đề WHERE; OUTER JOIN thực hiện nối kể cả khi chưa lọc qua mệnh đề WHERE",
+          "INNER JOIN chỉ trả về các bản ghi có sự khớp giữa các bảng nối; OUTER JOIN trả về cả các bản ghi kể cả không có sự khớp",
+          "INNER JOIN trả về cả các bản ghi kể cả không có sự khớp; OUTER JOIN chỉ trả về các bản ghi có sự khớp giữa các bảng nối",
+          "INNER JOIN thực hiện nối từ bảng bên trong ra bảng bên ngoài; OUTER JOIN thực hiện nối từ bảng bên ngoài vào bảng ở trong"
+        ],
+        "correct_answer": 1,
+        "explanation": "`INNER JOIN` chỉ trả về những dòng thỏa mãn điều kiện khớp nối ở cả hai bảng. Ngược lại, `OUTER JOIN` (`LEFT`, `RIGHT`, `FULL`) vẫn giữ lại các dòng không tìm thấy bản ghi khớp ở bảng tương ứng và điền `NULL` vào các cột bị thiếu của bảng còn lại.",
+        "source_page": 14
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:14",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG VIII - Hàm tổng hợp",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 15,
+      "content_json": {
+        "question_markdown": "Trong các hàm tổng hợp dưới đây của ngôn ngữ SQL, hàm tổng hợp nào cho phép thực hiện trên nhiều trường?",
+        "options": [
+          "AVG()",
+          "MAX()",
+          "SUM()",
+          "COUNT()"
+        ],
+        "correct_answer": 3,
+        "explanation": "Hàm `COUNT(*)` cho phép đếm số lượng bản ghi dựa trên toàn bộ các cột của dòng kết quả, trong khi `AVG()`, `MAX()` và `SUM()` chỉ nhận một biểu thức đơn trị (một trường) làm tham số. Lưu ý thực hành: đề gốc viết tắt `COUNT()`, khi viết SQL thực tế bắt buộc ghi rõ `COUNT(*)` hoặc `COUNT(ten_cot)`.",
+        "source_page": 15
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:15",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG VIII - INNER JOIN",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 16,
+      "content_json": {
+        "question_markdown": "Cho hai bảng `Users(UserId, UserName)` và `ClassUsers(ClassId, UserId)`, câu lệnh nào liệt kê `UserName, ClassId, UserId` cho tất cả các sinh viên đã nhập học?",
+        "options": [
+          "SELECT U.UserName, CU.* FROM Users U RIGHT JOIN ClassUsers CU ON U.UserId=CU.UserId",
+          "SELECT U.*, CU.* FROM Users U INNER JOIN ClassUsers CU ON U.UserId=CU.UserId",
+          "SELECT U.UserName, CU.* FROM Users U INNER JOIN ClassUsers CU ON U.UserId=CU.UserId",
+          "SELECT * FROM Users INNER JOIN ClassUsers ON Users.UserId=ClassUsers.UserId"
+        ],
+        "correct_answer": 2,
+        "explanation": "Sinh viên đã nhập học là những người có bản ghi xuất hiện ở cả `Users` và `ClassUsers`, nên cần dùng `INNER JOIN` theo `UserId`. Kết hợp phép chiếu `SELECT U.UserName, CU.*` sẽ trả về đúng 3 cột `UserName, ClassId, UserId` mà không bị dư thừa cột `U.UserId` như hai phương án `U.*, CU.*` và `SELECT *`.",
+        "source_page": 16
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:16",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG VIII - LEFT JOIN",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 17,
+      "content_json": {
+        "question_markdown": "Cho hai bảng `Users(UserId, UserName)` và `ClassUsers(ClassId, UserId)`, câu lệnh nào liệt kê `UserName, ClassId, UserId` cho tất cả các sinh viên kể cả những sinh viên chưa nhập học?",
+        "options": [
+          "SELECT U.UserName, CU.* FROM Users U LEFT JOIN ClassUsers CU ON U.UserId=CU.UserId",
+          "SELECT U.UserName, CU.* FROM Users U FULL JOIN ClassUsers CU ON U.UserId=CU.UserId",
+          "SELECT U.UserName, CU.* FROM Users U RIGHT JOIN ClassUsers CU ON U.UserId=CU.UserId",
+          "SELECT * FROM Users LEFT JOIN ClassUsers ON Users.UserId=ClassUsers.UserId"
+        ],
+        "correct_answer": 0,
+        "explanation": "Để giữ lại toàn bộ sinh viên (kể cả chưa có lớp trong `ClassUsers`), đặt `Users` ở bên trái và thực hiện `LEFT JOIN ClassUsers`, đồng thời chọn đúng các cột `U.UserName, CU.*`. Phương án `RIGHT JOIN` sẽ bỏ mất sinh viên chưa nhập học, còn `SELECT *` trả thừa cột `U.UserId`.",
+        "source_page": 17
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:17",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG VIII - WHERE vs HAVING",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 18,
+      "content_json": {
+        "question_markdown": "Cho `Person(pid, name)`, `Team(gid, name, age)`, `AssignedIn(pid, gid)`. Chọn câu SQL đúng: Đếm số người theo mỗi độ tuổi, chỉ đếm các độ tuổi < 15.",
+        "options": [
+          "SELECT T.age, COUNT(A.pid) FROM Team T LEFT OUTER JOIN AssignedIn A ON A.gid = T.gid WHERE T.age < 15 GROUP BY T.id",
+          "SELECT T.age, COUNT(A.pid) FROM Team T LEFT OUTER JOIN AssignedIn A ON A.gid = T.gid GROUP BY T.age HAVING T.age < 15",
+          "SELECT T.age, COUNT(A.pid) FROM Team T LEFT OUTER JOIN AssignedIn A ON A.gid = T.gid WHERE T.age > 15 GROUP BY T.age",
+          "SELECT T.age, COUNT(A.pid) FROM Team T LEFT OUTER JOIN AssignedIn A ON A.gid = T.gid GROUP BY T.id HAVING T.age < 15"
+        ],
+        "correct_answer": 0,
+        "explanation": "Điều kiện `T.age < 15` là điều kiện lọc trên từng dòng (không dùng hàm tổng hợp), nên về tối ưu truy vấn nên đặt ở mệnh đề `WHERE` để loại sớm dữ liệu trước khi gom nhóm. (Lưu ý: đề gốc hệ thống PTIT tích đáp án A dù gõ nhầm `GROUP BY T.id` thay vì `GROUP BY T.age`; khi viết SQL thực tế trên MySQL 8.0 phải ghi đúng `GROUP BY T.age`.)",
+        "source_page": 18
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:18",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG VII - SQL JOIN nhiều bảng",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 19,
+      "content_json": {
+        "question_markdown": "Cho `Author(aid, fname, lname)`, `Book(title, year, author, pages, genre, series, seriesnum)`, `Type(name, description)`. Liệt kê các cuốn sách thể loại `'tech'` và là cuốn đầu trong series (`seriesnum = 1`), trả về tên sách, năm XB, tên tác giả.",
+        "options": [
+          "SELECT b.title, b.year, a.fname, a.lname FROM Book b JOIN Author a ON aid WHERE b.genre = 'tech' AND b.seriesnum = 1;",
+          "SELECT b.title, b.year, a.fname, a.lname FROM Book b, Author a WHERE b.genre = 'tech' AND b.seriesnum = 1 AND b.author = a.aid;",
+          "SELECT b.title, b.year, a.fname, a.lname FROM Book b, Author a WHERE b.genre = 'tech' AND b.seriesnum != NULL AND b.author = a.aid;",
+          "SELECT b.title, b.year, a.fname, a.lname FROM Book b, Author a, Type t WHERE b.seriesnum = 1 AND t.name = 'tech';"
+        ],
+        "correct_answer": 1,
+        "explanation": "Phương án B kết nối đúng khóa ngoại `b.author = a.aid` và lọc đủ hai điều kiện `b.genre = 'tech'` và `b.seriesnum = 1`. Các phương án còn lại sai vì: A viết `ON aid` thiếu vế so sánh, C dùng sai `!= NULL` (trong SQL phải dùng `IS NOT NULL`), còn D thiếu điều kiện nối bảng nên sinh tích Descartes.",
+        "source_page": 19
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:19",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG VIII - Subquery ALL",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 20,
+      "content_json": {
+        "question_markdown": "Cho `MOVIE(mid, name, year, revenue)`. Câu lệnh SQL nào tìm các bộ phim có doanh thu cao hơn bộ phim có doanh thu cao nhất năm 2000?",
+        "options": [
+          "SELECT m1.name, m1.revenue FROM Movie m1 WHERE m1.revenue > ALL (SELECT m2.revenue FROM Movie m2 WHERE m2.year = 2000)",
+          "SELECT m1.name, m1.revenue FROM Movie m1 WHERE m1.revenue > ANY (SELECT m2.revenue FROM Movie m2 WHERE m2.year = 2000)",
+          "SELECT name, revenue, MAX(revenue) as max_revenue FROM Movie WHERE revenue > max_revenue and year = 2000",
+          "SELECT m1.name, m1.revenue FROM Movie m1 WHERE m1.revenue = (SELECT MAX(m2.revenue) FROM Movie m2) AND m1.year = 2000"
+        ],
+        "correct_answer": 0,
+        "explanation": "Toán tử `> ALL (...)` yêu cầu doanh thu phải lớn hơn mọi bộ phim năm 2000, tương đương lớn hơn bộ phim có doanh thu cao nhất năm 2000 (thực tế nên thêm `AND m2.revenue IS NOT NULL` để tránh bẫy logic 3 giá trị `UNKNOWN`). Phương án `> ANY` chỉ cần lớn hơn phim thấp nhất năm 2000, còn C sai cú pháp vì dùng alias hàm tổng hợp trong `WHERE`.",
+        "source_page": 20
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:20",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG VIII - GROUP BY & HAVING",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 21,
+      "content_json": {
+        "question_markdown": "Cho `DIRECTORS(did, fname, lname)`, `MOVIE_DIRECTORS(did, mid)`. Liệt kê tất cả các đạo diễn đã thực hiện ít nhất 200 bộ phim, giảm dần theo số lượng phim.",
+        "options": [
+          "SELECT x.fname, x.lname, COUNT(x.did) AS c FROM Directors x, Movie_Directors y WHERE x.did = y.did HAVING COUNT(*) >= 200 GROUP BY x.did, x.fname, x.lname ORDER BY c DESC;",
+          "SELECT x.fname, x.lname, SUM(y.mid) AS c FROM Directors x, Movie_Directors y WHERE x.did = y.did GROUP BY x.did, x.fname, x.lname HAVING COUNT(*) >= 200 ORDER BY c DESC;",
+          "SELECT x.fname, x.lname, COUNT(*) AS c FROM Directors x, Movie_Directors y WHERE x.did = y.did AND COUNT(*) >= 200 GROUP BY x.did, x.fname, x.lname ORDER BY c DESC;",
+          "SELECT x.fname, x.lname, COUNT(*) AS c FROM Directors x, Movie_Directors y WHERE x.did = y.did GROUP BY x.did, x.fname, x.lname HAVING COUNT(*) >= 200 ORDER BY c DESC;"
+        ],
+        "correct_answer": 3,
+        "explanation": "Thứ tự viết mệnh đề SQL chuẩn là `FROM` -> `WHERE` -> `GROUP BY` -> `HAVING` -> `ORDER BY`, kết hợp `COUNT(*)` để đếm số lượng phim. Phương án A đặt `HAVING` trước `GROUP BY` sai cú pháp, B dùng nhầm `SUM(y.mid)` cộng mã phim thay vì đếm số phim, còn C đặt sai `COUNT(*) >= 200` trong mệnh đề `WHERE`.",
+        "source_page": 21
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:21",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG IV - Phụ thuộc hàm",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 22,
+      "content_json": {
+        "question_markdown": "Những phụ thuộc hàm nào cần thiết cho việc chuẩn hóa?",
+        "options": [
+          "Phụ thuộc hàm suy dẫn",
+          "Phụ thuộc hàm hiển nhiên (tầm thường)",
+          "Phụ thuộc hàm không hiển nhiên (không tầm thường)",
+          "Phụ thuộc hàm bắc cầu"
+        ],
+        "correct_answer": 2,
+        "explanation": "Quá trình chuẩn hóa chỉ xét các phụ thuộc hàm không hiển nhiên (non-trivial functional dependency), tức $X \\to Y$ mà $Y \\not\\subseteq X$, vì phụ thuộc hàm hiển nhiên luôn đúng trên mọi quan hệ và không mang thông tin ràng buộc mới. Phụ thuộc hàm bắc cầu chỉ là một dạng vi phạm khi xét chuẩn 3NF, không đại diện cho mọi phụ thuộc dùng khi chuẩn hóa.",
+        "source_page": 22
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:22",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG IV - Phụ thuộc hàm",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 23,
+      "content_json": {
+        "question_markdown": "Phát biểu nào đúng khi nói về phụ thuộc hàm $A \\to B$?",
+        "options": [
+          "Với mỗi giá trị của A xác định duy nhất một giá trị của B tại mọi thời điểm",
+          "Với mỗi giá trị của B xác định duy nhất một giá trị của A",
+          "Với mỗi giá trị của A xác định duy nhất một giá trị của B tại một số thời điểm",
+          "Với mỗi giá trị của B không thể xác định giá trị của A"
+        ],
+        "correct_answer": 0,
+        "explanation": "Theo định nghĩa, phụ thuộc hàm $A \\to B$ có nghĩa là trên mọi thể hiện hợp lệ của quan hệ tại mọi thời điểm, nếu hai bộ có cùng giá trị thuộc tính $A$ thì bắt buộc phải có cùng giá trị thuộc tính $B$. Quan hệ này không đối xứng ($B$ có thể xác định hoặc không xác định $A$) và không chỉ đúng ở một vài thời điểm ngẫu nhiên.",
+        "source_page": 23
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:23",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG IV - Bao đóng",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 24,
+      "content_json": {
+        "question_markdown": "Bao đóng của tập con các thuộc tính $X$ của quan hệ $R$ là gì?",
+        "options": [
+          "Là tập các thuộc tính mà có thể xác định (suy ra) từ X",
+          "Là tập thuộc tính bao gồm X và bổ sung thêm khóa",
+          "Là tập thuộc tính còn lại (All Attributes - X)",
+          "Là tập thuộc tính xác định ra X"
+        ],
+        "correct_answer": 0,
+        "explanation": "Bao đóng $X^+$ của tập thuộc tính $X$ dưới tập phụ thuộc hàm $F$ là tập hợp tất cả các thuộc tính $A$ sao cho $X \\to A$ được suy dẫn logic từ $F$ (bao gồm cả chính $X$ theo luật phản xạ). Các phương án khác nhầm lẫn giữa tập được suy ra từ $X$ với tập suy ra $X$ hoặc phần bù thuộc tính.",
+        "source_page": 24
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:24",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG IV - Thuật toán bao đóng",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 25,
+      "content_json": {
+        "question_markdown": "Đâu không phải là bước cần thiết trong quá trình tìm bao đóng $X^+$ của một tập thuộc tính $X$ của quan hệ $R$?",
+        "options": [
+          "Xác định và loại bỏ các phụ thuộc hàm hiển nhiên (tầm thường) ra khỏi tập phụ thuộc hàm",
+          "Xác định phụ thuộc hàm F có vế phải chỉ gồm các thuộc tính thuộc X+ tại bước hiện tại",
+          "Bổ sung vế phải của phụ thuộc hàm F vào X+ nếu vế trái của F chỉ gồm các thuộc tính nằm trong X+ tại bước hiện tại",
+          "Xác định phụ thuộc hàm F có vế trái chỉ gồm các thuộc tính thuộc X+ tại bước hiện tại"
+        ],
+        "correct_answer": 1,
+        "explanation": "Thuật toán tìm bao đóng $X^+$ khởi tạo $X^+ = X$, sau đó lặp tìm phụ thuộc hàm $U \\to V \\in F$ có **vế trái** $U \\subseteq X^+$ để bổ sung **vế phải** $V$ vào $X^+$. Việc kiểm tra vế phải nằm trong $X^+$ là ngược chiều suy dẫn nên không phải bước của thuật toán.",
+        "source_page": 25
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:25",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG IV - Tìm khóa dự bị",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 26,
+      "content_json": {
+        "question_markdown": "Xác định khóa của quan hệ $R = (A, B, C, D, E, G)$ với tập phụ thuộc hàm $F = \\{B \\to C,\\ C \\to B,\\ A \\to GD\\}$.",
+        "options": [
+          "ABC",
+          "ACE",
+          "AB",
+          "AC"
+        ],
+        "correct_answer": 1,
+        "explanation": "Ta phân loại thuộc tính: tập chỉ xuất hiện vế trái $L = \\{A\\}$, tập không xuất hiện $N = \\{E\\}$ nên mọi khóa đều phải chứa lõi $AE$. Tập trung gian $M = \\{B, C\\}$, kiểm tra bao đóng $(ACE)^+ = \\{A, C, E, B, G, D\\} = R$ và $(ABE)^+ = R$. Trong 4 phương án chỉ có `ACE` là khóa dự bị tối tiểu.",
+        "source_page": 26
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:26",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG V - Dạng chuẩn 3NF",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 27,
+      "content_json": {
+        "question_markdown": "Một bảng đạt chuẩn 3NF nếu nó đáp ứng yêu cầu của chuẩn 2NF và thỏa mãn điều kiện nào?",
+        "options": [
+          "Không tồn tại các giá trị trùng lặp cho bất kỳ thuộc tính nào",
+          "Không tồn tại phụ thuộc hàm bắc cầu của thuộc tính không khóa vào thuộc tính khóa",
+          "Tất cả các thuộc tính không khóa phụ thuộc hàm vào toàn bộ các thuộc tính khóa của bảng",
+          "Các thuộc tính của khóa chính được phép nhận giá trị NULL"
+        ],
+        "correct_answer": 1,
+        "explanation": "Định nghĩa chuẩn 3NF yêu cầu lược đồ quan hệ đã đạt 2NF và không tồn tại phụ thuộc hàm bắc cầu nào của thuộc tính không khóa vào khóa dự bị (tức mọi phụ thuộc hàm không tầm thường $X \\to A$ thì $X$ là siêu khóa hoặc $A$ là thuộc tính khóa). Điều kiện \"phụ thuộc đầy đủ vào toàn bộ khóa\" là yêu cầu của 2NF, còn khóa chính tuyệt đối không được nhận `NULL`.",
+        "source_page": 27
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:27",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG IV - Tìm khóa dự bị",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 28,
+      "content_json": {
+        "question_markdown": "Cho quan hệ $R = (A, B, C, D, E, G, H)$ và tập phụ thuộc hàm $F = \\{C \\to AB,\\ D \\to E,\\ B \\to G\\}$, phát biểu nào đúng?",
+        "options": [
+          "ABC là khóa của quan hệ R",
+          "ABD là khóa của quan hệ R",
+          "CDH là khóa của quan hệ R",
+          "Quan hệ R có dạng chuẩn 3NF"
+        ],
+        "correct_answer": 2,
+        "explanation": "Phân hoạch thuộc tính: $L = \\{C, D\\}$, $N = \\{H\\}$ nên lõi bắt buộc là $CDH$. Tính bao đóng $(CDH)^+ = \\{C, D, H, A, B, E, G\\} = R$, do đó `CDH` là khóa dự bị duy nhất. Lược đồ không đạt 2NF (chứ chưa nói tới 3NF) vì $C \\to AB$ và $D \\to E$ là các phụ thuộc bộ phận vào khóa.",
+        "source_page": 28
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:28",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG V - Tách BCNF",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 29,
+      "content_json": {
+        "question_markdown": "Cho quan hệ $R(A, B, C, D, E)$ và các phụ thuộc hàm: $A \\to C,\\ BD \\to A,\\ D \\to E$. Tách $R$ thành các quan hệ theo chuẩn BCNF bắt đầu từ phụ thuộc hàm $A \\to C$ có kết quả là:",
+        "options": [
+          "(A, C), R2(B, D), R3(D, E, A)",
+          "R1(AC), R2(ABDE)",
+          "(A, C), R2(D, A, B), R3(D, E)",
+          "R1(A, C), R2(B, D, A), R3(D, E)"
+        ],
+        "correct_answer": 3,
+        "explanation": "Bước 1: $A \\to C$ vi phạm BCNF ($A^+ = AC$), tách $R$ thành $R_1(A, C)$ và $R'(A, B, D, E)$. Bước 2: trên $R'$, phụ thuộc $D \\to E$ vi phạm BCNF ($D^+ = DE$ không chứa $A, B$), nên tách tiếp thành $R_2(B, D, A)$ và $R_3(D, E)$. Phương án B dừng sớm khi $R'$ chưa đạt BCNF; lưu ý C cũng có tập thuộc tính tương đương nhưng đề chuẩn hóa chọn phương án D.",
+        "source_page": 29
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:29",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG V - Tách BCNF",
+      "taxonomy_tag": null,
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 30,
+      "content_json": {
+        "question_markdown": "Cho quan hệ $R(A, B, C, D, E, F)$ với $F = \\{A \\to CDE,\\ F \\to ABD,\\ D \\to E\\}$. Phân rã $R$ theo chuẩn BCNF bắt đầu từ $D \\to E$ cho kết quả là:",
+        "options": [
+          "R1(DE), R2(ABDF)",
+          "R1(DE), R21(AC), R22(CBF)",
+          "R1(DE), R21(ACD), R22(ABF)",
+          "R1(DE), R2(ABEF)"
+        ],
+        "correct_answer": 2,
+        "explanation": "Bước 1: tách theo $D \\to E$ ($D^+ = DE$) thu được $R_1(D, E)$ và $R_2(A, B, C, D, F)$. Bước 2: trên $R_2$ còn các phụ thuộc $A \\to CD$ và $F \\to ABD$, do $A^+ \\cap R_2 = \\{A, C, D\\} \\neq R_2$ nên $A \\to CD$ vi phạm BCNF; tách $R_2$ thành $R_{21}(A, C, D)$ và $R_{22}(A, B, F)$ đều đạt BCNF.",
+        "source_page": 30
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:30",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG IV - Bao đóng",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 31,
+      "content_json": {
+        "question_markdown": "Cho quan hệ $R(A, B, C, D, E, F)$ với các phụ thuộc hàm: $A \\to CDE,\\ F \\to ABD,\\ D \\to E$. Bao đóng của $AB$ ($AB^+$) là:",
+        "options": [
+          "{ABCD}",
+          "{ABCDE}",
+          "{ABC}",
+          "{ABDE}"
+        ],
+        "correct_answer": 1,
+        "explanation": "Khởi tạo $X^+ = \\{A, B\\}$. Áp dụng $A \\to CDE$ ta thêm $C, D, E$ được $X^+ = \\{A, B, C, D, E\\}$; phụ thuộc $D \\to E$ không thêm thuộc tính mới và không thể suy ra $F$ vì $F$ không xuất hiện ở vế phải nào.",
+        "source_page": 31
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:31",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG III - Ánh xạ E-R sang Quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 32,
+      "content_json": {
+        "question_markdown": "Khi chuyển đổi lược đồ quan hệ thực thể (E-R diagram) thành các bảng trong mô hình quan hệ, loại quan hệ nào được chuyển thành 1 bảng riêng?",
+        "options": [
+          "Quan hệ One-Many",
+          "Quan hệ IS-A",
+          "Quan hệ Many-Many",
+          "Quan hệ Many-One"
+        ],
+        "correct_answer": 2,
+        "explanation": "Mối liên kết nhiều-nhiều (Many-Many) bắt buộc phải tách thành một bảng quan hệ trung gian mới có khóa chính ghép từ khóa chính của hai bảng thực thể tham gia (kèm các thuộc tính mô tả của liên kết nếu có). Với liên kết 1-N hoặc N-1, ta chỉ cần đặt khóa ngoại của bên 1 sang bảng bên N.",
+        "source_page": 32
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:32",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG III - Ánh xạ E-R sang Quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 33,
+      "content_json": {
+        "question_markdown": "Khi một thuộc tính của một thực thể trong lược đồ E-R là thuộc tính đa trị (multi-value) thì cách xử lý đúng là gì?",
+        "options": [
+          "Giữ nguyên không phải làm gì",
+          "Tách thuộc tính ra thành thực thể mới",
+          "Tách thuộc tính ra thành quan hệ",
+          "Tách thuộc tính ra làm nhiều thuộc tính"
+        ],
+        "correct_answer": 2,
+        "explanation": "Để tuân thủ dạng chuẩn 1 (1NF) yêu cầu mọi giá trị ô phải nguyên tử, thuộc tính đa trị trong E-R được ánh xạ thành một quan hệ (bảng) phụ riêng gồm khóa chính của thực thể gốc làm khóa ngoại và cột lưu từng giá trị của thuộc tính đa trị. Cách gộp vào 1 cột hoặc nhân bản thành nhiều cột cố định đều gây dư thừa và khó truy vấn.",
+        "source_page": 33
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:33",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG III - Ràng buộc toàn vẹn",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 34,
+      "content_json": {
+        "question_markdown": "Đâu không phải là ràng buộc có thể được ấn định trên CSDL quan hệ?",
+        "options": [
+          "Ràng buộc toàn vẹn tham chiếu",
+          "Ràng buộc số lượng quan hệ",
+          "Ràng buộc bộ dữ liệu (bản ghi)",
+          "Ràng buộc thuộc tính"
+        ],
+        "correct_answer": 1,
+        "explanation": "Trong SQL và mô hình quan hệ có ràng buộc miền/thuộc tính (`CHECK`, `NOT NULL`), ràng buộc bộ dữ liệu (liên hệ giữa các cột trong cùng dòng hoặc `UNIQUE`/`PRIMARY KEY`), và ràng buộc toàn vẹn tham chiếu (`FOREIGN KEY`). Không tồn tại khái niệm \"ràng buộc số lượng quan hệ\" trong CSDL quan hệ.",
+        "source_page": 34
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:34",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG VII - Toàn vẹn tham chiếu",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 35,
+      "content_json": {
+        "question_markdown": "Để ấn định cách xử lý khi xảy ra vi phạm ràng buộc toàn vẹn tham chiếu khi xóa hoặc sửa dữ liệu, sử dụng mệnh đề nào trong câu lệnh SQL?",
+        "options": [
+          "ON DELETE/ON UPDATE",
+          "ON DELETE/ON MODIFY",
+          "WHEN DELETE/WHEN UPDATE",
+          "WHEN DELETE/WHEN CHANGE"
+        ],
+        "correct_answer": 0,
+        "explanation": "Chuẩn SQL định nghĩa hành vi lan truyền khi xóa hoặc cập nhật khóa được tham chiếu bằng cặp mệnh đề `ON DELETE` và `ON UPDATE` (kèm tùy chọn `CASCADE`, `SET NULL`, `SET DEFAULT`, `RESTRICT` hoặc `NO ACTION`). Các từ khóa `ON MODIFY`, `WHEN DELETE` hay `WHEN CHANGE` không hợp lệ trong định nghĩa khóa ngoại.",
+        "source_page": 35
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:35",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG II - Thiết kế E-R",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 36,
+      "content_json": {
+        "question_markdown": "Thiết kế E-R cho CSDL về các bộ phim (diễn viên tham gia đóng phim, phim thực hiện bởi đạo diễn). Đâu là phát biểu đúng về 'Đóng phim'?",
+        "options": [
+          "Đóng phim là một thuộc tính của phim",
+          "Đóng phim là một thực thể với các thuộc tính là tên diễn viên, tên phim",
+          "Đóng phim là một thuộc tính của diễn viên",
+          "Đóng phim là một quan hệ giữa diễn viên và phim với thuộc tính có thể là vai diễn"
+        ],
+        "correct_answer": 3,
+        "explanation": "'Đóng phim' (Cast) mô tả sự tương tác nhiều-nhiều giữa hai tập thực thể `Diễn viên` và `Phim`, do đó trong E-R nó là một mối liên kết (quan hệ) và có thể mang thuộc tính mô tả như `vai diễn` (`role`). Lưu nó thành thuộc tính đơn của `Phim` hoặc `Diễn viên` sẽ làm phát sinh giá trị đa trị vi phạm 1NF.",
+        "source_page": 36
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:36",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG II - Thiết kế E-R",
+      "taxonomy_tag": null,
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 37,
+      "content_json": {
+        "question_markdown": "Trong cùng hệ thống CSDL về các bộ phim, đâu là phát biểu đúng về 'Đạo diễn'?",
+        "options": [
+          "Đạo diễn là một thực thể với các thuộc tính có thể là id, tên, tuổi, tên phim",
+          "Đạo diễn là một thực thể với các thuộc tính có thể là id, tên, hãng phim",
+          "Đạo diễn là một quan hệ với các thuộc tính có thể là id, tên, tuổi, danh sách phim",
+          "Đạo diễn là một quan hệ với các thuộc tính có thể là id, tên, tuổi, tên phim"
+        ],
+        "correct_answer": 1,
+        "explanation": "`Đạo diễn` là một đối tượng độc lập cần quản lý thông tin nên là một tập thực thể (entity set), không phải mối quan hệ. Thiết kế chuẩn không lưu lặp `tên phim` hay `danh sách phim` làm thuộc tính bên trong `Đạo diễn`, mà biểu diễn thông qua mối liên kết với thực thể `Phim`.",
+        "source_page": 37
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:37",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG III - Ánh xạ E-R sang Quan hệ",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 38,
+      "content_json": {
+        "question_markdown": "Thiết kế CSDL quan hệ về các bộ phim (diễn viên đóng nhiều phim, mỗi phim do đạo diễn thực hiện). Lược đồ nào đúng nhất?",
+        "options": [
+          "Actor(aid, fname, lname, agency), Movie(mid, name, year, did), Director(did, fname, lname, studio), Cast(aid, mid, role)",
+          "Actor(aid, fname, lname, agency), Movie(mid, name, year, aid), Director(did, fname, lname, studio), Direct(did, mid)",
+          "Actor(aid, fname, lname, mid), Movie(mid, name, year), Director(did, fname, lname, studio), Direct(did, mid)",
+          "Actor(aid, fname, lname, agency, movie_role), Movie(mid, name, year), Director(did, fname, lname, studio), Cast(aid, mid)"
+        ],
+        "correct_answer": 0,
+        "explanation": "Lược đồ A ánh xạ chuẩn xác: liên kết N-M giữa `Actor` và `Movie` tách thành `Cast(aid, mid, role)` (đặt đúng thuộc tính `role` vào bảng trung gian), còn liên kết 1-N từ `Director` sang `Movie` đặt khóa ngoại `did` trong `Movie`. Các phương án còn lại sai khi đặt `aid`/`mid`/`movie_role` trực tiếp vào bảng thực thể đơn.",
+        "source_page": 38
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-trung-ptit.items.json:1d5815b6f390:mcq:38",
+      "item_type": "mcq",
+      "topic_tag": "CHƯƠNG II - Thực thể mạnh vs yếu",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 39,
+      "content_json": {
+        "question_markdown": "Một trường ĐH xây dựng CSDL về sinh viên, các khóa học, các kỳ thực tập của sinh viên tại các công ty (một khóa học có thể là thực hành hoặc lý thuyết). Danh sách các thực thể mạnh là:",
+        "options": [
+          "Sinh viên, Khóa học, Đăng ký học, Thực tập, Công ty",
+          "Sinh viên, Khóa học, Công ty",
+          "Sinh viên, Khóa học, Khóa học thực hành, Khóa học lý thuyết, Công ty",
+          "Sinh viên, Khóa học, Thực tập, Công ty"
+        ],
+        "correct_answer": 1,
+        "explanation": "Thực thể mạnh (Strong Entity) là các đối tượng tồn tại độc lập và có khóa chính riêng, gồm `Sinh viên`, `Khóa học` và `Công ty`. Trong khi đó `Đăng ký học` và `Thực tập` là các mối quan hệ / thực thể kết hợp phụ thuộc vào khóa của các thực thể mạnh, còn `Khóa học thực hành` và `Khóa học lý thuyết` là các lớp con (subclass) kế thừa từ `Khóa học`.",
+        "source_page": 39
+      }
+    }
+  ],
+  "compiled_at": "2026-12-21T18:55:40.451Z",
+  "used_ai": false
+}

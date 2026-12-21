@@ -2,7 +2,7 @@
   "relative_path": "csdl-lythuyet-1-p2.items.json",
   "title": "csdl-lythuyet-1-p2.items",
   "source_type": "docx",
-  "content_hash": "e0f3856cfddb316a18e5cb190689b2b78087c5b2548a5e43819e06d25cd569b8",
+  "content_hash": "d5cabeac7bdc5255c2edcbfc788b48df5708f651fb0b28990c58a4cfc93d3b63",
   "total_pages": 1,
   "raw_markdown": "<!-- PAGE:1 -->\n# Bộ câu hỏi biên soạn: csdl-lythuyet-1-p2.items\n- [MCQ] CSDL quản lý một công ty có nhiều phòng ban với các ràng buộc: mỗi phòng ban có một trưởng phòng và mỗi nhân viên chỉ làm trưởng phòng tối đa một phòng; một phòng có nhiều nhân viên làm việc và mỗi nhân viên làm việc tại một phòng. Thiết kế nào gần đúng nhất?\n- [MCQ] Nếu mọi nhân viên (`EMP`) bắt buộc thuộc một phòng ban (`DEPT`), thiết kế quan hệ đúng cần gì?\n- [MCQ] Một công ty triển khai các Dự án lớn, mỗi dự án chia thành nhiều Hạng mục; mỗi hạng mục giao cho một chi nhánh quản lý; nhân viên tham gia nhiều hạng mục; mỗi nhân viên thuộc một chi nhánh; các hạng mục sử dụng các Tài nguyên chung. Thiết kế nào phù hợp?\n- [MCQ] Cho $R(A,B,C,D,E,F)$, $F=\\{AC \\to D, D \\to E, E \\to B, B \\to F\\}$. Bao đóng $(AC)^+$ là:\n- [MCQ] Cho $R(A,B,C,D,E)$, $F=\\{A \\to C, C \\to E, BE \\to D\\}$. Bao đóng $A^+$ là:\n- [MCQ] Cho $R(A,B,C,D,E,F)$, $F=\\{AB \\to C, C \\to D, D \\to E, E \\to A, C \\to F\\}$. Bao đóng $(AB)^+$ là:\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{AB \\to C, C \\to D, D \\to E\\}$. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{AB \\to D, D \\to E, C \\to A\\}$. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho $R(A,B,C,D,E)$ với tập phụ thuộc hàm $F = \\{A \\to BC, B \\to C, CD \\to E, E \\to A\\}$. Phụ thuộc hàm không tầm thường nào sau đây được suy ra từ $F$?\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{A \\to BC, B \\to D, CD \\to E\\}$. Phụ thuộc hàm không tầm thường nào suy ra được?\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{A \\to B, B \\to C, C \\to D, AD \\to E\\}$. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho $R(A,B,C)$, $F = \\{A \\to B, B \\to C\\}$. Bao đóng $B^+$ là:\n- [MCQ] Cho $R(A,B,C,D,E,F)$, $F = \\{A \\to BC, B \\to D, DE \\to F\\}$. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho $R(A,B,C,D,E,F)$, $F=\\{A \\to BC, C \\to D, E \\to F\\}$. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{ABC \\to D, AB \\to D, D \\to E\\}$. Thuộc tính nào thừa ở vế trái (có thể bỏ mà vẫn tương đương)?\n- [MCQ] Cho $R(A,B,C,D,E)$, $F=\\{A \\to B, B \\to C, C \\to D, AD \\to E\\}$. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho $R(A,B,C,D,E,F)$, $F=\\{F \\to A, A \\to B, B \\to C, CD \\to E\\}$. Bao đóng $F^+$ (của thuộc tính F) là:\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{AB \\to D, D \\to E, C \\to A\\}$. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho $R(A,B,C,D,E)$, $F=\\{AB \\to C, C \\to A, A \\to D, D \\to E\\}$. Bao đóng $C^+$ là:\n- [MCQ] Cho $R(A,B,C,D)$, $F = \\{A \\to B, B \\to C, CD \\to A\\}$. Bao đóng $(CD)^+$ là:\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{A \\to B, BC \\to D, D \\to E\\}$. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho $R(A,B,C,D,E)$ với $F = \\{AB \\to C, C \\to D, DE \\to A, B \\to E\\}$. Bao đóng $(AB)^+$ là:\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{AB \\to C, A \\to C, C \\to D, AD \\to E, E \\to B\\}$. Tập phụ thuộc hàm tương đương (loại bỏ thừa ở $AB \\to C$) là:\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{AB \\to C, C \\to A, A \\to D, D \\to E\\}$. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{A \\to B, B \\to C, CD \\to E\\}$. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho $R(A,B,C,D)$, $F_1 = \\{A \\to B, B \\to C, C \\to D\\}$ và $F_2 = \\{A \\to BC, B \\to C, C \\to D\\}$. Khẳng định đúng là:\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{A \\to B, B \\to A, AC \\to D, D \\to E\\}$. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho `STUDENT(SID, Name, Major, GPA)`. Lấy `(SID, Name)` của sinh viên có `Major` là `'CS'`. Biểu thức đại số quan hệ nào đúng?\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{A \\to BC, C \\to D, D \\to E\\}$. Phân rã nào sau đây là đúng về BCNF (lossless) và bảo toàn phụ thuộc hàm?\n- [MCQ] Cho $R(A,B,C,D)$, $F = \\{AB \\to C, C \\to A\\}$. Phân rã BCNF (lossless) đúng là:\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{A \\to B, B \\to C, CD \\to E\\}$. Phân rã BCNF (lossless) đúng là:\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{AB \\to C, C \\to D, D \\to B\\}$. Phương án phân rã nào sau đây bảo toàn kết nối không mất thông tin (lossless) nhất trong các lựa chọn?\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{A \\to B, B \\to C, C \\to D\\}$. Phân rã BCNF (lossless) đúng là:\n- [MCQ] Cho quan hệ `R(StudentID, CourseID, Grade, StudentName)` với các phụ thuộc hàm: `(StudentID, CourseID) -> Grade` và `StudentID -> StudentName`. Giả sử R ở 1NF. Dạng chuẩn cao nhất của R là:\n- [MCQ] Cho quan hệ `R(StudentID, CourseID, Instructor, InstructorOffice)` với các FD: `(StudentID, CourseID) -> Instructor` và `Instructor -> InstructorOffice`. Giả sử R ở 1NF. Dạng chuẩn cao nhất của R là gì?\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{A \\to B, B \\to C, AC \\to D, D \\to E\\}$. Giả sử R ở 1NF. Dạng chuẩn cao nhất là:\n- [MCQ] Cho $R(A,B,C,D)$ với $F = \\{A \\to B, B \\to C\\}$. Phương án nào sau đây là một phép phân rã đúng về chuẩn BCNF?\n- [MCQ] Cho $R(A,B,C,D,E,F)$, $F = \\{A \\to B, B \\to C, CD \\to E, E \\to F\\}$. Khóa ứng viên (khóa dự bị) của R là:\n- [MCQ] Cho $R(A,B,C,D,E,F)$, $F = \\{AB \\to C, AC \\to D, D \\to E, E \\to F\\}$. Khóa ứng viên (khóa dự bị) của R là:\n- [MCQ] Cho $R(A,B,C,D)$, $F = \\{A \\to B, B \\to A, C \\to D, D \\to C\\}$. Giả sử R ở 1NF. Dạng chuẩn cao nhất là:\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{AB \\to C, C \\to D, D \\to A\\}$. Khóa ứng viên (khóa dự bị) trong các phương án sau của R là:",
   "chunks": [
@@ -320,7 +320,7 @@
           "{A, B, C}"
         ],
         "correct_answer": 2,
-        "explanation": "Từ $B$ chỉ suy ra được $C$, nên $B^+ = \\{B, C\\}$.",
+        "explanation": "Khởi tạo bao đóng $B^+ = \\{B\\}$. Áp dụng phụ thuộc hàm $B \\to C$ thêm được $C$, thu được $B^+ = \\{B, C\\}$; không có phụ thuộc hàm nào khác có vế trái nằm trong $\\{B, C\\}$ nên không suy ra được $A$.",
         "source_page": 57
       }
     },
@@ -388,6 +388,27 @@
       }
     },
     {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:15",
+      "item_type": "mcq",
+      "topic_tag": "Phụ thuộc hàm và Bao đóng",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 61,
+      "content_json": {
+        "question_markdown": "Cho $R(A,B,C,D,E)$, $F=\\{A \\to B, B \\to C, C \\to D, AD \\to E\\}$. Phụ thuộc hàm nào suy ra được?",
+        "options": [
+          "$B \\to E$",
+          "$C \\to E$",
+          "$A \\to E$",
+          "$D \\to E$"
+        ],
+        "correct_answer": 2,
+        "explanation": "Tính bao đóng $A^+$: bắt đầu từ $\\{A\\}$, lần lượt áp dụng $A \\to B$, $B \\to C$, $C \\to D$, và $AD \\to E$ thu được $A^+ = \\{A, B, C, D, E\\}$. Vì $E \\in A^+$ nên phụ thuộc hàm $A \\to E$ được suy dẫn logic từ $F$.",
+        "source_page": 61
+      }
+    },
+    {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:16",
       "item_type": "mcq",
       "topic_tag": "Phụ thuộc hàm và Bao đóng",
@@ -406,6 +427,27 @@
         "correct_answer": 1,
         "explanation": "$F \\to A \\to B \\to C$; không có $D$ nên dừng lại ở $\\{A, B, C, F\\}$.",
         "source_page": 62
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:17",
+      "item_type": "mcq",
+      "topic_tag": "Phụ thuộc hàm và Bao đóng",
+      "taxonomy_tag": null,
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 65,
+      "content_json": {
+        "question_markdown": "Cho $R(A,B,C,D,E)$, $F = \\{AB \\to D, D \\to E, C \\to A\\}$. Phụ thuộc hàm nào suy ra được?",
+        "options": [
+          "$AC \\to D$",
+          "$C \\to E$",
+          "$BC \\to E$",
+          "$B \\to E$"
+        ],
+        "correct_answer": 2,
+        "explanation": "Tính bao đóng $(BC)^+$: từ $\\{B, C\\}$ áp dụng $C \\to A$ được $\\{A, B, C\\}$, áp dụng $AB \\to D$ được $\\{A, B, C, D\\}$, rồi $D \\to E$ thu được $(BC)^+ = \\{A, B, C, D, E\\}$. Do đó $BC \\to E$ là hệ quả suy dẫn hợp lệ từ $F$.",
+        "source_page": 65
       }
     },
     {
@@ -446,7 +488,7 @@
           "{C, D}"
         ],
         "correct_answer": 2,
-        "explanation": "$CD \\to A \\to B \\to C$, suy ra $(CD)^+ = \\{A, B, C, D\\}$.",
+        "explanation": "Khởi tạo $(CD)^+ = \\{C, D\\}$. Lần lượt áp dụng $CD \\to A$, $A \\to B$ thu được $(CD)^+ = \\{A, B, C, D\\}$ phủ kín toàn bộ lược đồ $R$, nên $CD$ là một siêu khóa (và cũng là khóa dự bị tối tiểu).",
         "source_page": 71
       }
     },
@@ -530,7 +572,7 @@
           "$C \\to E$"
         ],
         "correct_answer": 3,
-        "explanation": "$C \\to A \\to D \\to E$, suy ra $C \\to E$.",
+        "explanation": "Theo tính chất bắc cầu của hệ tiên đề Armstrong: từ $C \\to A$, $A \\to D$ và $D \\to E$ ta suy ra trực tiếp phụ thuộc hàm $C \\to E$. Bao đóng $C^+ = \\{A, C, D, E\\}$ không chứa $B$.",
         "source_page": 75
       }
     },
@@ -892,6 +934,6 @@
       }
     }
   ],
-  "compiled_at": "2026-12-04T10:43:12.597Z",
+  "compiled_at": "2026-12-21T18:55:39.712Z",
   "used_ai": false
 }

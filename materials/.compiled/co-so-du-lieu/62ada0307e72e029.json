@@ -1,0 +1,814 @@
+{
+  "relative_path": "csdl-sql-lab.items.json",
+  "title": "csdl-sql-lab.items",
+  "source_type": "docx",
+  "content_hash": "62ada0307e72e0290fb4c05dae43d08930de731ef88b56bdccfca3b5eeada2be",
+  "total_pages": 1,
+  "raw_markdown": "<!-- PAGE:1 -->\n# Bộ câu hỏi biên soạn: csdl-sql-lab.items\n- [SQL] SQL-PRAC-01: Chỉnh sửa cấu trúc bảng LoyaltyPoints bằng ALTER TABLE\n- [SQL] SQL-PRAC-02: Sao chép sinh viên đã tốt nghiệp sang bảng ALUMNI\n- [SQL] SQL-PRAC-03: Xóa khách hàng lưu trữ có ít hơn 2 đơn hàng\n- [SQL] SQL-PRAC-04: Tổng doanh thu theo thành phố từ 2 kênh Online và Store\n- [SQL] SQL-PRAC-05: Nhà cung cấp có nhiều sản phẩm Electronics nhất\n- [SQL] SQL-PRAC-06: Tỉnh có diện tích lớn hơn tất cả tỉnh láng giềng\n- [SQL] SQL-PRAC-07: Tìm sinh viên đã tham dự tất cả các môn học\n- [SQL] SQL-PRAC-08: Tìm các cặp PC có cùng cấu hình CPU và RAM\n- [SQL] SQL-PRAC-09: Tính tỷ lệ xác nhận tài khoản (Confirmation Rate)\n- [SQL] SQL-PRAC-10: Top 3 mức lương cao nhất theo từng phòng ban\n- [SQL] SQL-PRAC-11: Đếm số lần thi của từng sinh viên trên từng môn học\n- [SQL] SQL-PRAC-12: Tìm số xuất hiện ít nhất 3 lần liên tiếp",
+  "chunks": [
+    {
+      "chunk_index": 0,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-sql-lab.items",
+      "content": "- [SQL] SQL-PRAC-01: Chỉnh sửa cấu trúc bảng LoyaltyPoints bằng ALTER TABLE\n- [SQL] SQL-PRAC-02: Sao chép sinh viên đã tốt nghiệp sang bảng ALUMNI\n- [SQL] SQL-PRAC-03: Xóa khách hàng lưu trữ có ít hơn 2 đơn hàng\n- [SQL] SQL-PRAC-04: Tổng doanh thu theo thành phố từ 2 kênh Online và Store\n- [SQL] SQL-PRAC-05: Nhà cung cấp có nhiều sản phẩm Electronics nhất\n- [SQL] SQL-PRAC-06: Tỉnh có diện tích lớn hơn tất cả tỉnh láng giềng\n- [SQL] SQL-PRAC-07: Tìm sinh viên đã tham dự tất cả các môn học\n- [SQL] SQL-PRAC-08: Tìm các cặp PC có cùng cấu hình CPU và RAM\n- [SQL] SQL-PRAC-09: Tính tỷ lệ xác nhận tài khoản (Confirmation Rate)\n- [SQL] SQL-PRAC-10: Top 3 mức lương cao nhất theo từng phòng ban\n- [SQL] SQL-PRAC-11: Đếm số lần thi của từng sinh viên trên từng môn học",
+      "token_count": 192,
+      "embedding": null
+    },
+    {
+      "chunk_index": 1,
+      "page_number": 1,
+      "heading_path": "Bộ câu hỏi biên soạn: csdl-sql-lab.items",
+      "content": "nhất theo từng phòng ban\n- [SQL] SQL-PRAC-11: Đếm số lần thi của từng sinh viên trên từng môn học\n- [SQL] SQL-PRAC-12: Tìm số xuất hiện ít nhất 3 lần liên tiếp",
+      "token_count": 40,
+      "embedding": null
+    }
+  ],
+  "items": [
+    {
+      "external_key": "co-so-du-lieu:csdl-sql-lab.items.json:62ada0307e72:sql:0",
+      "item_type": "sql",
+      "topic_tag": "CHƯƠNG VIII - DDL & ALTER TABLE",
+      "taxonomy_tag": "01_modification",
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "title": "SQL-PRAC-01: Chỉnh sửa cấu trúc bảng LoyaltyPoints bằng ALTER TABLE",
+        "prompt_markdown": "Cho bảng `LoyaltyPoints` đã tồn tại với cấu trúc ban đầu: `(record_id INT, customer_id VARCHAR(50), points INT, created_at VARCHAR(50))`.\n\nHãy viết câu lệnh `ALTER TABLE` chuẩn **MySQL 8.0** để:\n- Đặt `record_id` làm khóa chính (`INT NOT NULL PRIMARY KEY`).\n- Đổi `customer_id` từ `VARCHAR(50)` sang `INT NOT NULL`.\n- Đổi `created_at` sang `DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP`.\n- Thêm ràng buộc kiểm tra `CHECK (points >= 0)` (đặt tên `chk_points`).",
+        "grading_mode": "ddl",
+        "check_order": false,
+        "strict_column_names": true,
+        "target_tables": [
+          "LoyaltyPoints"
+        ],
+        "setup_ddl_sql": "CREATE TABLE LoyaltyPoints (record_id INT, customer_id VARCHAR(50), points INT, created_at VARCHAR(50));",
+        "seed_dml_sql": "",
+        "ddl_assertions": {
+          "expected_tables": [
+            "LoyaltyPoints"
+          ],
+          "valid_inserts": [
+            "INSERT INTO LoyaltyPoints (record_id, customer_id, points) VALUES (1, 100, 50);",
+            "INSERT INTO LoyaltyPoints (record_id, customer_id, points, created_at) VALUES (2, 101, 0, '2026-12-01 10:00:00');"
+          ],
+          "invalid_inserts_must_fail": [
+            "INSERT INTO LoyaltyPoints (record_id, customer_id, points) VALUES (1, 102, 20);",
+            "INSERT INTO LoyaltyPoints (record_id, customer_id, points) VALUES (3, NULL, 10);",
+            "INSERT INTO LoyaltyPoints (record_id, customer_id, points) VALUES (4, 103, -5);"
+          ]
+        },
+        "reference_sql": "ALTER TABLE LoyaltyPoints\n  MODIFY COLUMN record_id INT NOT NULL,\n  ADD PRIMARY KEY (record_id),\n  MODIFY COLUMN customer_id INT NOT NULL,\n  MODIFY COLUMN created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  ADD CONSTRAINT chk_points CHECK (points >= 0);",
+        "faded_template": "ALTER TABLE LoyaltyPoints\n  ___ COLUMN record_id INT NOT NULL,\n  ADD ___ (record_id),\n  MODIFY COLUMN customer_id ___ NOT NULL,\n  MODIFY COLUMN created_at DATETIME NOT NULL DEFAULT ___,\n  ADD CONSTRAINT chk_points ___ (points >= 0);",
+        "parsons_blocks": [
+          {
+            "id": "b1",
+            "code": "ALTER TABLE LoyaltyPoints",
+            "order_index": 1,
+            "is_distractor": false
+          },
+          {
+            "id": "b2",
+            "code": "MODIFY COLUMN record_id INT NOT NULL,",
+            "order_index": 2,
+            "is_distractor": false
+          },
+          {
+            "id": "b3",
+            "code": "ADD PRIMARY KEY (record_id),",
+            "order_index": 3,
+            "is_distractor": false
+          },
+          {
+            "id": "b4",
+            "code": "MODIFY COLUMN customer_id INT NOT NULL,",
+            "order_index": 4,
+            "is_distractor": false
+          },
+          {
+            "id": "b5",
+            "code": "MODIFY COLUMN created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,",
+            "order_index": 5,
+            "is_distractor": false
+          },
+          {
+            "id": "b6",
+            "code": "ADD CONSTRAINT chk_points CHECK (points >= 0);",
+            "order_index": 6,
+            "is_distractor": false
+          },
+          {
+            "id": "d1",
+            "code": "ALTER COLUMN customer_id INT NOT NULL,",
+            "order_index": null,
+            "is_distractor": true
+          },
+          {
+            "id": "d2",
+            "code": "ADD CONSTRAINT chk_points CHECK (points > 0);",
+            "order_index": null,
+            "is_distractor": true
+          }
+        ],
+        "explanation": "Trong MySQL 8.0, lệnh `MODIFY COLUMN` cho phép thay đổi kiểu dữ liệu, ràng buộc `NOT NULL` và `DEFAULT CURRENT_TIMESTAMP` ngay trong một câu lệnh `ALTER TABLE` duy nhất, sau đó dùng `ADD PRIMARY KEY` và `ADD CONSTRAINT ... CHECK (points >= 0)`. Lưu ý khác biệt với SQL Server: SQL Server dùng `ALTER COLUMN` và hàm `GETDATE()` cho giá trị thời gian mặc định.",
+        "sandbox_verified": true
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-sql-lab.items.json:62ada0307e72:sql:1",
+      "item_type": "sql",
+      "topic_tag": "CHƯƠNG VIII - INSERT ... SELECT",
+      "taxonomy_tag": "01_modification",
+      "difficulty_level": 1,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "title": "SQL-PRAC-02: Sao chép sinh viên đã tốt nghiệp sang bảng ALUMNI",
+        "prompt_markdown": "Cho hai bảng:\n- `STUDENT(SID, FullName, Graduated)` trong đó `Graduated = 1` là đã tốt nghiệp, `0` là chưa tốt nghiệp.\n- `ALUMNI(SID, FullName)` hiện đang trống.\n\nViết câu lệnh `INSERT INTO ... SELECT` để thêm tất cả sinh viên đã tốt nghiệp (`Graduated = 1`) từ `STUDENT` vào bảng `ALUMNI`.",
+        "grading_mode": "dml",
+        "check_order": false,
+        "strict_column_names": true,
+        "target_tables": [
+          "ALUMNI"
+        ],
+        "setup_ddl_sql": "CREATE TABLE STUDENT (SID INT PRIMARY KEY, FullName VARCHAR(100) NOT NULL, Graduated TINYINT(1) NOT NULL);\nCREATE TABLE ALUMNI (SID INT PRIMARY KEY, FullName VARCHAR(100) NOT NULL);",
+        "seed_dml_sql": "INSERT INTO STUDENT (SID, FullName, Graduated) VALUES\n  (1, 'Nguyen Van An', 1),\n  (2, 'Tran Thi Binh', 0),\n  (3, 'Le Hoang Cuong', 1),\n  (4, 'Pham Thu Ha', 0);",
+        "ddl_assertions": null,
+        "reference_sql": "INSERT INTO ALUMNI (SID, FullName)\nSELECT SID, FullName\nFROM STUDENT\nWHERE Graduated = 1;",
+        "faded_template": "INSERT INTO ALUMNI (___, ___)\nSELECT SID, FullName\nFROM STUDENT\nWHERE ___ = 1;",
+        "parsons_blocks": [
+          {
+            "id": "b1",
+            "code": "INSERT INTO ALUMNI (SID, FullName)",
+            "order_index": 1,
+            "is_distractor": false
+          },
+          {
+            "id": "b2",
+            "code": "SELECT SID, FullName",
+            "order_index": 2,
+            "is_distractor": false
+          },
+          {
+            "id": "b3",
+            "code": "FROM STUDENT",
+            "order_index": 3,
+            "is_distractor": false
+          },
+          {
+            "id": "b4",
+            "code": "WHERE Graduated = 1;",
+            "order_index": 4,
+            "is_distractor": false
+          },
+          {
+            "id": "d1",
+            "code": "SELECT * FROM STUDENT",
+            "order_index": null,
+            "is_distractor": true
+          }
+        ],
+        "explanation": "Cú pháp `INSERT INTO <bảng_đích> (danh_sách_cột) SELECT ... FROM <bảng_nguồn> WHERE ...` (chuẩn ANSI SQL, giống hệt trên MySQL 8.0 và SQL Server) yêu cầu số lượng, thứ tự và kiểu dữ liệu các cột ở mệnh đề `SELECT` khớp chính xác với danh sách cột đích. Không dùng `SELECT *` vì bảng `STUDENT` có 3 cột trong khi `ALUMNI` chỉ có 2 cột.",
+        "sandbox_verified": true
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-sql-lab.items.json:62ada0307e72:sql:2",
+      "item_type": "sql",
+      "topic_tag": "CHƯƠNG VIII - DELETE với Subquery & LEFT JOIN",
+      "taxonomy_tag": "01_modification",
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "title": "SQL-PRAC-03: Xóa khách hàng lưu trữ có ít hơn 2 đơn hàng",
+        "prompt_markdown": "Cho 3 bảng: `Customer(CustID, CustomerName, City)`, `SaleOrder(OrderID, CustID, OrderDate, TotalAmount)` và `CustomerArchive(ArchiveID, CustID, ArchivedAt)`.\n\nHãy viết câu lệnh `DELETE` xóa khỏi `CustomerArchive` các khách hàng có tổng số đơn hàng trong `SaleOrder` **nhỏ hơn 2** (tính cả những khách hàng chưa có đơn hàng nào).",
+        "grading_mode": "dml",
+        "check_order": false,
+        "strict_column_names": true,
+        "target_tables": [
+          "CustomerArchive"
+        ],
+        "setup_ddl_sql": "CREATE TABLE Customer (CustID INT PRIMARY KEY, CustomerName VARCHAR(100) NOT NULL, City VARCHAR(50));\nCREATE TABLE SaleOrder (OrderID INT PRIMARY KEY, CustID INT NOT NULL, OrderDate DATE, TotalAmount DECIMAL(12, 2));\nCREATE TABLE CustomerArchive (ArchiveID INT PRIMARY KEY, CustID INT NOT NULL, ArchivedAt DATE);",
+        "seed_dml_sql": "INSERT INTO Customer (CustID, CustomerName, City) VALUES\n  (1, 'An', 'Hanoi'),\n  (2, 'Binh', 'Danang'),\n  (3, 'Cuong', 'HCM'),\n  (4, 'Dung', 'Hanoi');\nINSERT INTO SaleOrder (OrderID, CustID, OrderDate, TotalAmount) VALUES\n  (101, 2, '2026-01-10', 100000.00),\n  (102, 3, '2026-01-12', 200000.00),\n  (103, 3, '2026-02-01', 300000.00),\n  (104, 4, '2026-02-05', 150000.00),\n  (105, 4, '2026-02-08', 250000.00),\n  (106, 4, '2026-02-12', 50000.00);\nINSERT INTO CustomerArchive (ArchiveID, CustID, ArchivedAt) VALUES\n  (1, 1, '2026-03-01'),\n  (2, 2, '2026-03-01'),\n  (3, 3, '2026-03-01'),\n  (4, 4, '2026-03-01');",
+        "ddl_assertions": null,
+        "reference_sql": "DELETE FROM CustomerArchive\nWHERE CustID IN (\n  SELECT c.CustID\n  FROM Customer c\n  LEFT JOIN SaleOrder o ON c.CustID = o.CustID\n  GROUP BY c.CustID\n  HAVING COUNT(o.OrderID) < 2\n);",
+        "faded_template": "DELETE FROM CustomerArchive\nWHERE CustID IN (\n  SELECT c.CustID\n  FROM Customer c\n  ___ JOIN SaleOrder o ON c.CustID = o.CustID\n  GROUP BY c.CustID\n  HAVING ___ < 2\n);",
+        "parsons_blocks": [
+          {
+            "id": "b1",
+            "code": "DELETE FROM CustomerArchive",
+            "order_index": 1,
+            "is_distractor": false
+          },
+          {
+            "id": "b2",
+            "code": "WHERE CustID IN (",
+            "order_index": 2,
+            "is_distractor": false
+          },
+          {
+            "id": "b3",
+            "code": "SELECT c.CustID FROM Customer c",
+            "order_index": 3,
+            "is_distractor": false
+          },
+          {
+            "id": "b4",
+            "code": "LEFT JOIN SaleOrder o ON c.CustID = o.CustID",
+            "order_index": 4,
+            "is_distractor": false
+          },
+          {
+            "id": "b5",
+            "code": "GROUP BY c.CustID HAVING COUNT(o.OrderID) < 2",
+            "order_index": 5,
+            "is_distractor": false
+          },
+          {
+            "id": "b6",
+            "code": ");",
+            "order_index": 6,
+            "is_distractor": false
+          },
+          {
+            "id": "d1",
+            "code": "GROUP BY c.CustID HAVING COUNT(*) < 2",
+            "order_index": null,
+            "is_distractor": true
+          },
+          {
+            "id": "d2",
+            "code": "INNER JOIN SaleOrder o ON c.CustID = o.CustID",
+            "order_index": null,
+            "is_distractor": true
+          }
+        ],
+        "explanation": "Bắt buộc dùng `LEFT JOIN` để giữ lại cả khách hàng có 0 đơn (ví dụ `CustID = 1`), và đếm bằng `COUNT(o.OrderID)` thay vì `COUNT(*)` vì `COUNT(*)` vẫn trả về 1 cho dòng không khớp có cột `o.OrderID IS NULL`. Truy vấn con đọc từ `Customer` và `SaleOrder` (không tự đọc `CustomerArchive`) nên chạy an toàn trên cả MySQL 8.0 và SQL Server.",
+        "sandbox_verified": true
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-sql-lab.items.json:62ada0307e72:sql:3",
+      "item_type": "sql",
+      "topic_tag": "CHƯƠNG VIII - UNION ALL & CTE",
+      "taxonomy_tag": "05_set_operations",
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "title": "SQL-PRAC-04: Tổng doanh thu theo thành phố từ 2 kênh Online và Store",
+        "prompt_markdown": "Cho hai bảng bán hàng:\n- `OnlineOrder(OnlineID, City, OrderDate, Amount)`\n- `StoreOrder(StoreID, City, SaleDate, Amount)`\n\nViết câu lệnh SQL tính tổng doanh thu theo từng thành phố từ cả hai kênh. Kết quả trả về 2 cột `City`, `TotalRevenue`, sắp xếp **giảm dần** theo `TotalRevenue`.",
+        "grading_mode": "dql",
+        "check_order": true,
+        "strict_column_names": true,
+        "target_tables": [
+          "OnlineOrder",
+          "StoreOrder"
+        ],
+        "setup_ddl_sql": "CREATE TABLE OnlineOrder (OnlineID INT PRIMARY KEY, City VARCHAR(50) NOT NULL, OrderDate DATE, Amount DECIMAL(12, 2) NOT NULL);\nCREATE TABLE StoreOrder (StoreID INT PRIMARY KEY, City VARCHAR(50) NOT NULL, SaleDate DATE, Amount DECIMAL(12, 2) NOT NULL);",
+        "seed_dml_sql": "INSERT INTO OnlineOrder (OnlineID, City, OrderDate, Amount) VALUES\n  (1, 'Hanoi', '2026-01-05', 500000.00),\n  (2, 'Hanoi', '2026-01-06', 200000.00),\n  (3, 'HCM', '2026-01-07', 400000.00);\nINSERT INTO StoreOrder (StoreID, City, SaleDate, Amount) VALUES\n  (10, 'Hanoi', '2026-01-05', 500000.00),\n  (11, 'HCM', '2026-01-08', 400000.00),\n  (12, 'Danang', '2026-01-09', 350000.00);",
+        "ddl_assertions": null,
+        "reference_sql": "WITH AllOrders AS (\n  SELECT City, Amount FROM OnlineOrder\n  UNION ALL\n  SELECT City, Amount FROM StoreOrder\n)\nSELECT City, SUM(Amount) AS TotalRevenue\nFROM AllOrders\nGROUP BY City\nORDER BY TotalRevenue DESC;",
+        "faded_template": "WITH AllOrders AS (\n  SELECT City, Amount FROM OnlineOrder\n  ___\n  SELECT City, Amount FROM StoreOrder\n)\nSELECT City, ___(Amount) AS TotalRevenue\nFROM AllOrders\nGROUP BY City\nORDER BY TotalRevenue ___;",
+        "parsons_blocks": [
+          {
+            "id": "b1",
+            "code": "WITH AllOrders AS (",
+            "order_index": 1,
+            "is_distractor": false
+          },
+          {
+            "id": "b2",
+            "code": "SELECT City, Amount FROM OnlineOrder",
+            "order_index": 2,
+            "is_distractor": false
+          },
+          {
+            "id": "b3",
+            "code": "UNION ALL",
+            "order_index": 3,
+            "is_distractor": false
+          },
+          {
+            "id": "b4",
+            "code": "SELECT City, Amount FROM StoreOrder )",
+            "order_index": 4,
+            "is_distractor": false
+          },
+          {
+            "id": "b5",
+            "code": "SELECT City, SUM(Amount) AS TotalRevenue FROM AllOrders",
+            "order_index": 5,
+            "is_distractor": false
+          },
+          {
+            "id": "b6",
+            "code": "GROUP BY City ORDER BY TotalRevenue DESC;",
+            "order_index": 6,
+            "is_distractor": false
+          },
+          {
+            "id": "d1",
+            "code": "UNION",
+            "order_index": null,
+            "is_distractor": true
+          }
+        ],
+        "explanation": "Bắt buộc dùng `UNION ALL` thay vì `UNION` khi gộp hai kênh bán hàng. Trong dữ liệu mẫu có giao dịch trùng cả `City` lẫn `Amount` (`Hanoi, 500000` và `HCM, 400000`), nếu dùng `UNION` hệ thống sẽ tự loại bỏ dòng trùng làm hụt doanh thu. Cú pháp CTE (`WITH ...`) tương thích chuẩn cả MySQL 8.0 và SQL Server 2012+.",
+        "sandbox_verified": true
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-sql-lab.items.json:62ada0307e72:sql:4",
+      "item_type": "sql",
+      "topic_tag": "CHƯƠNG VIII - JOIN + GROUP BY + HAVING >= ALL",
+      "taxonomy_tag": "03_grouping_having",
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "title": "SQL-PRAC-05: Nhà cung cấp có nhiều sản phẩm Electronics nhất",
+        "prompt_markdown": "Cho 4 bảng: `Category(CatID, CatName)`, `Product(PID, Title, Price, CatID)`, `Supplier(SID, SName)` và `Supply(SID, PID, Price)`.\n\nTìm nhà cung cấp (hiển thị `SID`, `SName`, `total_electronics`) cung cấp nhiều sản phẩm khác nhau thuộc danh mục `'Electronics'` nhất (lấy đầy đủ nếu có đồng hạng).",
+        "grading_mode": "dql",
+        "check_order": false,
+        "strict_column_names": true,
+        "target_tables": [
+          "Category",
+          "Product",
+          "Supplier",
+          "Supply"
+        ],
+        "setup_ddl_sql": "CREATE TABLE Category (CatID INT PRIMARY KEY, CatName VARCHAR(50) NOT NULL);\nCREATE TABLE Product (PID INT PRIMARY KEY, Title VARCHAR(100) NOT NULL, Price DECIMAL(12, 2), CatID INT NOT NULL);\nCREATE TABLE Supplier (SID INT PRIMARY KEY, SName VARCHAR(100) NOT NULL);\nCREATE TABLE Supply (SID INT NOT NULL, PID INT NOT NULL, Price DECIMAL(12, 2), PRIMARY KEY (SID, PID));",
+        "seed_dml_sql": "INSERT INTO Category (CatID, CatName) VALUES (1, 'Electronics'), (2, 'Books');\nINSERT INTO Product (PID, Title, Price, CatID) VALUES\n  (10, 'Phone', 500.00, 1),\n  (11, 'Laptop', 1200.00, 1),\n  (12, 'Headset', 100.00, 1),\n  (20, 'SQL Book', 30.00, 2),\n  (21, 'DB Book', 40.00, 2);\nINSERT INTO Supplier (SID, SName) VALUES\n  (1, 'Alpha Corp'),\n  (2, 'Beta Tech'),\n  (3, 'Gamma Supply');\nINSERT INTO Supply (SID, PID, Price) VALUES\n  (1, 10, 480.00), (1, 11, 1150.00),\n  (2, 10, 490.00), (2, 12, 95.00),\n  (3, 10, 495.00), (3, 20, 25.00), (3, 21, 35.00);",
+        "ddl_assertions": null,
+        "reference_sql": "SELECT sp.SID, sp.SName, COUNT(DISTINCT p.PID) AS total_electronics\nFROM Supplier sp\nJOIN Supply su ON sp.SID = su.SID\nJOIN Product p ON su.PID = p.PID\nJOIN Category c ON p.CatID = c.CatID\nWHERE c.CatName = 'Electronics'\nGROUP BY sp.SID, sp.SName\nHAVING COUNT(DISTINCT p.PID) >= ALL (\n  SELECT COUNT(DISTINCT p2.PID)\n  FROM Supply su2\n  JOIN Product p2 ON su2.PID = p2.PID\n  JOIN Category c2 ON p2.CatID = c2.CatID\n  WHERE c2.CatName = 'Electronics'\n  GROUP BY su2.SID\n);",
+        "faded_template": "SELECT sp.SID, sp.SName, COUNT(DISTINCT p.PID) AS total_electronics\nFROM Supplier sp\nJOIN Supply su ON sp.SID = su.SID\nJOIN Product p ON su.PID = p.PID\nJOIN Category c ON p.CatID = c.CatID\nWHERE c.CatName = 'Electronics'\nGROUP BY sp.SID, sp.SName\nHAVING COUNT(DISTINCT p.PID) ___ (\n  SELECT COUNT(DISTINCT p2.PID) FROM Supply su2\n  JOIN Product p2 ON su2.PID = p2.PID\n  JOIN Category c2 ON p2.CatID = c2.CatID\n  WHERE c2.CatName = 'Electronics' GROUP BY su2.SID\n);",
+        "parsons_blocks": [
+          {
+            "id": "b1",
+            "code": "SELECT sp.SID, sp.SName, COUNT(DISTINCT p.PID) AS total_electronics",
+            "order_index": 1,
+            "is_distractor": false
+          },
+          {
+            "id": "b2",
+            "code": "FROM Supplier sp JOIN Supply su ON sp.SID = su.SID JOIN Product p ON su.PID = p.PID JOIN Category c ON p.CatID = c.CatID",
+            "order_index": 2,
+            "is_distractor": false
+          },
+          {
+            "id": "b3",
+            "code": "WHERE c.CatName = 'Electronics'",
+            "order_index": 3,
+            "is_distractor": false
+          },
+          {
+            "id": "b4",
+            "code": "GROUP BY sp.SID, sp.SName",
+            "order_index": 4,
+            "is_distractor": false
+          },
+          {
+            "id": "b5",
+            "code": "HAVING COUNT(DISTINCT p.PID) >= ALL ( SELECT COUNT(DISTINCT p2.PID) FROM Supply su2 JOIN Product p2 ON su2.PID = p2.PID JOIN Category c2 ON p2.CatID = c2.CatID WHERE c2.CatName = 'Electronics' GROUP BY su2.SID );",
+            "order_index": 5,
+            "is_distractor": false
+          },
+          {
+            "id": "d1",
+            "code": "ORDER BY total_electronics DESC LIMIT 1;",
+            "order_index": null,
+            "is_distractor": true
+          }
+        ],
+        "explanation": "Dùng `HAVING COUNT(DISTINCT p.PID) >= ALL (...)` theo chuẩn ANSI SQL giúp trả về đầy đủ cả `Alpha Corp` và `Beta Tech` khi cả hai cùng đồng hạng cao nhất (2 sản phẩm Electronics). Không dùng `LIMIT 1` vì sẽ bỏ sót nhà cung cấp đồng hạng.",
+        "sandbox_verified": true
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-sql-lab.items.json:62ada0307e72:sql:5",
+      "item_type": "sql",
+      "topic_tag": "CHƯƠNG VIII - NOT EXISTS (Tất cả / Mọi)",
+      "taxonomy_tag": "08_filtering",
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "title": "SQL-PRAC-06: Tỉnh có diện tích lớn hơn tất cả tỉnh láng giềng",
+        "prompt_markdown": "Cho 3 bảng: `MIEN(MaM, TenM)`, `TINH(MaT, DienTich, DanSo, TenT, MaM)` và `LANGGIENG(MaT, MaTLG)`.\n\nTìm tên các tỉnh (`TenT`) có ít nhất 1 tỉnh láng giềng và có diện tích lớn hơn **tất cả** các tỉnh láng giềng của nó.",
+        "grading_mode": "dql",
+        "check_order": false,
+        "strict_column_names": true,
+        "target_tables": [
+          "MIEN",
+          "TINH",
+          "LANGGIENG"
+        ],
+        "setup_ddl_sql": "CREATE TABLE MIEN (MaM VARCHAR(10) PRIMARY KEY, TenM VARCHAR(50) NOT NULL);\nCREATE TABLE TINH (MaT VARCHAR(10) PRIMARY KEY, DienTich DECIMAL(12, 2) NOT NULL, DanSo INT NOT NULL, TenT VARCHAR(80) NOT NULL, MaM VARCHAR(10) NOT NULL);\nCREATE TABLE LANGGIENG (MaT VARCHAR(10) NOT NULL, MaTLG VARCHAR(10) NOT NULL, PRIMARY KEY (MaT, MaTLG));",
+        "seed_dml_sql": "INSERT INTO MIEN (MaM, TenM) VALUES ('MB', 'Mien Bac'), ('MT', 'Mien Trung'), ('MN', 'Mien Nam');\nINSERT INTO TINH (MaT, DienTich, DanSo, TenT, MaM) VALUES\n  ('NA', 16490.00, 3400000, 'Nghe An', 'MT'),\n  ('TH', 11114.00, 3700000, 'Thanh Hoa', 'MT'),\n  ('HT', 5990.00, 1300000, 'Ha Tinh', 'MT'),\n  ('NB', 1387.00, 1000000, 'Ninh Binh', 'MB'),\n  ('PQ', 589.00, 180000, 'Dao Phu Quoc', 'MN');\nINSERT INTO LANGGIENG (MaT, MaTLG) VALUES\n  ('NA', 'TH'), ('TH', 'NA'),\n  ('NA', 'HT'), ('HT', 'NA'),\n  ('TH', 'NB'), ('NB', 'TH');",
+        "ddl_assertions": null,
+        "reference_sql": "SELECT t.TenT\nFROM TINH t\nWHERE EXISTS (SELECT 1 FROM LANGGIENG lg WHERE lg.MaT = t.MaT)\n  AND NOT EXISTS (\n    SELECT 1\n    FROM LANGGIENG lg\n    JOIN TINH tlg ON lg.MaTLG = tlg.MaT\n    WHERE lg.MaT = t.MaT AND tlg.DienTich >= t.DienTich\n  );",
+        "faded_template": "SELECT t.TenT\nFROM TINH t\nWHERE ___ (SELECT 1 FROM LANGGIENG lg WHERE lg.MaT = t.MaT)\n  AND NOT EXISTS (\n    SELECT 1 FROM LANGGIENG lg\n    JOIN TINH tlg ON lg.MaTLG = tlg.MaT\n    WHERE lg.MaT = t.MaT AND tlg.DienTich ___ t.DienTich\n  );",
+        "parsons_blocks": [
+          {
+            "id": "b1",
+            "code": "SELECT t.TenT FROM TINH t",
+            "order_index": 1,
+            "is_distractor": false
+          },
+          {
+            "id": "b2",
+            "code": "WHERE EXISTS (SELECT 1 FROM LANGGIENG lg WHERE lg.MaT = t.MaT)",
+            "order_index": 2,
+            "is_distractor": false
+          },
+          {
+            "id": "b3",
+            "code": "AND NOT EXISTS ( SELECT 1 FROM LANGGIENG lg JOIN TINH tlg ON lg.MaTLG = tlg.MaT",
+            "order_index": 3,
+            "is_distractor": false
+          },
+          {
+            "id": "b4",
+            "code": "WHERE lg.MaT = t.MaT AND tlg.DienTich >= t.DienTich );",
+            "order_index": 4,
+            "is_distractor": false
+          },
+          {
+            "id": "d1",
+            "code": "WHERE lg.MaT = t.MaT AND tlg.DienTich > t.DienTich );",
+            "order_index": null,
+            "is_distractor": true
+          }
+        ],
+        "explanation": "Lượng từ 'lớn hơn tất cả' được chuyển thành phủ định: 'có ít nhất một láng giềng (`EXISTS`) VÀ không tồn tại láng giềng nào có diện tích lớn hơn hoặc bằng (`tlg.DienTich >= t.DienTich`)'. Điều kiện `EXISTS` rất quan trọng để không lọt các tỉnh đảo không có láng giềng như `Dao Phu Quoc`.",
+        "sandbox_verified": true
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-sql-lab.items.json:62ada0307e72:sql:6",
+      "item_type": "sql",
+      "topic_tag": "CHƯƠNG VIII - Phép chia trong SQL",
+      "taxonomy_tag": "06_relational_division",
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "title": "SQL-PRAC-07: Tìm sinh viên đã tham dự tất cả các môn học",
+        "prompt_markdown": "Cho 4 bảng: `SV(MaSV, TenSV, NamNhapHoc, Khoa)`, `Mon(MaM, TenM, SoTinChi, Khoa)`, `KeHoach(MaKH, MaMH, HocKy, Nam, TenGV)` và `KQ(MaSV, MaKH, Diem)`.\n\nTìm thông tin (`MaSV`, `TenSV`) các sinh viên đã tham dự **TẤT CẢ** các môn học trong bảng `Mon`.",
+        "grading_mode": "dql",
+        "check_order": false,
+        "strict_column_names": true,
+        "target_tables": [
+          "SV",
+          "Mon",
+          "KeHoach",
+          "KQ"
+        ],
+        "setup_ddl_sql": "CREATE TABLE SV (MaSV VARCHAR(10) PRIMARY KEY, TenSV VARCHAR(80) NOT NULL, NamNhapHoc INT, Khoa VARCHAR(20));\nCREATE TABLE Mon (MaM VARCHAR(10) PRIMARY KEY, TenM VARCHAR(80) NOT NULL, SoTinChi INT, Khoa VARCHAR(20));\nCREATE TABLE KeHoach (MaKH VARCHAR(10) PRIMARY KEY, MaMH VARCHAR(10) NOT NULL, HocKy INT, Nam INT, TenGV VARCHAR(80));\nCREATE TABLE KQ (MaSV VARCHAR(10) NOT NULL, MaKH VARCHAR(10) NOT NULL, Diem DECIMAL(4, 2), PRIMARY KEY (MaSV, MaKH));",
+        "seed_dml_sql": "INSERT INTO SV VALUES\n  ('SV1', 'Nguyen An', 2024, 'CNTT'),\n  ('SV2', 'Tran Binh', 2024, 'CNTT'),\n  ('SV3', 'Le Cuong', 2024, 'CNTT');\nINSERT INTO Mon VALUES\n  ('M1', 'CSDL', 3, 'CNTT'),\n  ('M2', 'MMT', 3, 'CNTT');\nINSERT INTO KeHoach VALUES\n  ('KH1', 'M1', 1, 2026, 'GV A'),\n  ('KH2', 'M1', 2, 2026, 'GV A'),\n  ('KH3', 'M2', 1, 2026, 'GV B');\nINSERT INTO KQ VALUES\n  ('SV1', 'KH1', 8.0), ('SV1', 'KH3', 7.5),\n  ('SV2', 'KH1', 4.0), ('SV2', 'KH2', 7.0);",
+        "ddl_assertions": null,
+        "reference_sql": "SELECT s.MaSV, s.TenSV\nFROM SV s\nWHERE NOT EXISTS (\n  SELECT 1 FROM Mon m\n  WHERE NOT EXISTS (\n    SELECT 1\n    FROM KQ k\n    JOIN KeHoach kh ON k.MaKH = kh.MaKH\n    WHERE k.MaSV = s.MaSV AND kh.MaMH = m.MaM\n  )\n);",
+        "faded_template": "SELECT s.MaSV, s.TenSV\nFROM SV s\nWHERE ___ (\n  SELECT 1 FROM Mon m\n  WHERE NOT EXISTS (\n    SELECT 1 FROM KQ k\n    JOIN KeHoach kh ON k.MaKH = kh.MaKH\n    WHERE k.MaSV = s.MaSV AND kh.MaMH = ___\n  )\n);",
+        "parsons_blocks": [
+          {
+            "id": "b1",
+            "code": "SELECT s.MaSV, s.TenSV FROM SV s",
+            "order_index": 1,
+            "is_distractor": false
+          },
+          {
+            "id": "b2",
+            "code": "WHERE NOT EXISTS ( SELECT 1 FROM Mon m",
+            "order_index": 2,
+            "is_distractor": false
+          },
+          {
+            "id": "b3",
+            "code": "WHERE NOT EXISTS ( SELECT 1 FROM KQ k JOIN KeHoach kh ON k.MaKH = kh.MaKH",
+            "order_index": 3,
+            "is_distractor": false
+          },
+          {
+            "id": "b4",
+            "code": "WHERE k.MaSV = s.MaSV AND kh.MaMH = m.MaM ) );",
+            "order_index": 4,
+            "is_distractor": false
+          },
+          {
+            "id": "d1",
+            "code": "WHERE EXISTS ( SELECT 1 FROM Mon m",
+            "order_index": null,
+            "is_distractor": true
+          }
+        ],
+        "explanation": "Đây là mẫu phép chia quan hệ (Relational Division): 'không tồn tại môn học nào mà sinh viên đó chưa có kết quả học'. Cách `NOT EXISTS` kép rất an toàn chuẩn giáo trình. Cách thứ hai dùng `GROUP BY s.MaSV, s.TenSV HAVING COUNT(DISTINCT kh.MaMH) = (SELECT COUNT(*) FROM Mon)` — lưu ý bắt buộc có `DISTINCT` để sinh viên học lại `M1` hai lần (`SV2`) không bị đếm nhầm là học đủ 2 môn.",
+        "sandbox_verified": true
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-sql-lab.items.json:62ada0307e72:sql:7",
+      "item_type": "sql",
+      "topic_tag": "CHƯƠNG VIII - Self-Join cặp duy nhất",
+      "taxonomy_tag": "07_complex_join",
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "title": "SQL-PRAC-08: Tìm các cặp PC có cùng cấu hình CPU và RAM",
+        "prompt_markdown": "Cho bảng `PC(maSP, CPU, RAM, HD, gia)` (cùng `SP(nhaSX, maSP, loai)` và `Laptop`).\n\nTìm tất cả các cặp mã PC (`PC1`, `PC2`) có cùng tốc độ `CPU` và dung lượng `RAM`. Mỗi cặp chỉ liệt kê đúng 1 lần theo thứ tự `PC1 < PC2`.",
+        "grading_mode": "dql",
+        "check_order": false,
+        "strict_column_names": true,
+        "target_tables": [
+          "SP",
+          "PC",
+          "Laptop"
+        ],
+        "setup_ddl_sql": "CREATE TABLE SP (nhaSX VARCHAR(20), maSP VARCHAR(10) PRIMARY KEY, loai VARCHAR(20));\nCREATE TABLE PC (maSP VARCHAR(10) PRIMARY KEY, CPU DECIMAL(4, 2), RAM INT, HD INT, gia DECIMAL(10, 2));\nCREATE TABLE Laptop (maSP VARCHAR(10) PRIMARY KEY, CPU DECIMAL(4, 2), RAM INT, HD INT, ManHinh DECIMAL(4, 1), gia DECIMAL(10, 2));",
+        "seed_dml_sql": "INSERT INTO SP VALUES ('Dell', 'P1', 'PC'), ('HP', 'P2', 'PC'), ('Asus', 'P3', 'PC'), ('Dell', 'P4', 'PC');\nINSERT INTO PC VALUES\n  ('P1', 3.20, 16, 512, 1000.00),\n  ('P2', 3.20, 16, 1024, 1200.00),\n  ('P3', 3.20, 16, 256, 900.00),\n  ('P4', 2.80, 8, 512, 700.00);",
+        "ddl_assertions": null,
+        "reference_sql": "SELECT p1.maSP AS PC1, p2.maSP AS PC2\nFROM PC p1\nJOIN PC p2\n  ON p1.CPU = p2.CPU AND p1.RAM = p2.RAM AND p1.maSP < p2.maSP;",
+        "faded_template": "SELECT p1.maSP AS PC1, p2.maSP AS PC2\nFROM PC p1\nJOIN PC p2\n  ON p1.CPU = p2.CPU AND p1.RAM = p2.RAM AND p1.maSP ___ p2.maSP;",
+        "parsons_blocks": [
+          {
+            "id": "b1",
+            "code": "SELECT p1.maSP AS PC1, p2.maSP AS PC2",
+            "order_index": 1,
+            "is_distractor": false
+          },
+          {
+            "id": "b2",
+            "code": "FROM PC p1 JOIN PC p2",
+            "order_index": 2,
+            "is_distractor": false
+          },
+          {
+            "id": "b3",
+            "code": "ON p1.CPU = p2.CPU AND p1.RAM = p2.RAM AND p1.maSP < p2.maSP;",
+            "order_index": 3,
+            "is_distractor": false
+          },
+          {
+            "id": "d1",
+            "code": "ON p1.CPU = p2.CPU AND p1.RAM = p2.RAM AND p1.maSP <> p2.maSP;",
+            "order_index": null,
+            "is_distractor": true
+          }
+        ],
+        "explanation": "Kỹ thuật tự nối (Self-Join) bảng `PC` với chính nó bằng 2 bí danh `p1` và `p2`. Điều kiện `p1.maSP < p2.maSP` vừa loại bỏ cặp tự ghép `(P1, P1)` vừa loại bỏ cặp đối xứng `(P2, P1)` — khác với `<>` vốn vẫn in ra cả `(P1, P2)` và `(P2, P1)`.",
+        "sandbox_verified": true
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-sql-lab.items.json:62ada0307e72:sql:8",
+      "item_type": "sql",
+      "topic_tag": "CHƯƠNG VIII - CASE WHEN, COALESCE & NULLIF",
+      "taxonomy_tag": "02_aggregation",
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "title": "SQL-PRAC-09: Tính tỷ lệ xác nhận tài khoản (Confirmation Rate)",
+        "prompt_markdown": "Cho hai bảng: `Signups(user_id)` và `Confirmations(user_id, action)` (`action` nhận `'confirmed'` hoặc `'timeout'`).\n\nTính tỷ lệ xác nhận (`confirmation_rate`, làm tròn 2 chữ số thập phân) của mỗi người dùng. Trả về `user_id`, `confirmation_rate`; người dùng chưa có yêu cầu nào có tỷ lệ là `0`.",
+        "grading_mode": "dql",
+        "check_order": false,
+        "strict_column_names": true,
+        "target_tables": [
+          "Signups",
+          "Confirmations"
+        ],
+        "setup_ddl_sql": "CREATE TABLE Signups (user_id INT PRIMARY KEY);\nCREATE TABLE Confirmations (conf_id INT PRIMARY KEY, user_id INT NOT NULL, action VARCHAR(20) NOT NULL);",
+        "seed_dml_sql": "INSERT INTO Signups VALUES (1), (2), (3);\nINSERT INTO Confirmations VALUES\n  (1, 2, 'confirmed'), (2, 2, 'timeout'),\n  (3, 3, 'timeout'), (4, 3, 'timeout');",
+        "ddl_assertions": null,
+        "reference_sql": "SELECT s.user_id,\n  ROUND(\n    COALESCE(\n      SUM(CASE WHEN c.action = 'confirmed' THEN 1 ELSE 0 END) * 1.0\n      / NULLIF(COUNT(c.user_id), 0),\n      0\n    ), 2\n  ) AS confirmation_rate\nFROM Signups s\nLEFT JOIN Confirmations c ON s.user_id = c.user_id\nGROUP BY s.user_id;",
+        "faded_template": "SELECT s.user_id,\n  ROUND(COALESCE(SUM(CASE WHEN c.action = 'confirmed' THEN 1 ELSE 0 END) * 1.0 / ___(COUNT(c.user_id), 0), 0), 2) AS confirmation_rate\nFROM Signups s\n___ JOIN Confirmations c ON s.user_id = c.user_id\nGROUP BY s.user_id;",
+        "parsons_blocks": [
+          {
+            "id": "b1",
+            "code": "SELECT s.user_id, ROUND(COALESCE(",
+            "order_index": 1,
+            "is_distractor": false
+          },
+          {
+            "id": "b2",
+            "code": "SUM(CASE WHEN c.action = 'confirmed' THEN 1 ELSE 0 END) * 1.0",
+            "order_index": 2,
+            "is_distractor": false
+          },
+          {
+            "id": "b3",
+            "code": "/ NULLIF(COUNT(c.user_id), 0), 0), 2) AS confirmation_rate",
+            "order_index": 3,
+            "is_distractor": false
+          },
+          {
+            "id": "b4",
+            "code": "FROM Signups s LEFT JOIN Confirmations c ON s.user_id = c.user_id GROUP BY s.user_id;",
+            "order_index": 4,
+            "is_distractor": false
+          },
+          {
+            "id": "d1",
+            "code": "/ COUNT(c.user_id), 0), 2) AS confirmation_rate",
+            "order_index": null,
+            "is_distractor": true
+          }
+        ],
+        "explanation": "Kết hợp ba xử lý an toàn chuẩn ANSI SQL (tương thích cả MySQL 8.0 và SQL Server): `LEFT JOIN` để giữ người dùng 0 yêu cầu (`user_id = 1`), nhân `1.0` tránh phép chia nguyên, `NULLIF(COUNT(c.user_id), 0)` trả về `NULL` thay vì lỗi chia cho 0, và `COALESCE(..., 0)` đổi kết quả `NULL` thành `0`.",
+        "sandbox_verified": true
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-sql-lab.items.json:62ada0307e72:sql:9",
+      "item_type": "sql",
+      "topic_tag": "CHƯƠNG VIII - Window Functions (DENSE_RANK)",
+      "taxonomy_tag": "10_complex",
+      "difficulty_level": 3,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "title": "SQL-PRAC-10: Top 3 mức lương cao nhất theo từng phòng ban",
+        "prompt_markdown": "Cho hai bảng: `Department(Id, Name)` và `Employee(Id, Name, Salary, DepartmentId)`.\n\nTìm các nhân viên nằm trong **Top 3 mức lương phân biệt cao nhất** (lấy đủ nếu có đồng hạng) của từng phòng ban. Trả về `Department`, `Employee`, `Salary`.",
+        "grading_mode": "dql",
+        "check_order": false,
+        "strict_column_names": true,
+        "target_tables": [
+          "Department",
+          "Employee"
+        ],
+        "setup_ddl_sql": "CREATE TABLE Department (Id INT PRIMARY KEY, Name VARCHAR(50) NOT NULL);\nCREATE TABLE Employee (Id INT PRIMARY KEY, Name VARCHAR(50) NOT NULL, Salary INT NOT NULL, DepartmentId INT NOT NULL);",
+        "seed_dml_sql": "INSERT INTO Department VALUES (1, 'IT'), (2, 'Sales');\nINSERT INTO Employee VALUES\n  (1, 'An', 90000, 1),\n  (2, 'Binh', 85000, 1),\n  (3, 'Cuong', 85000, 1),\n  (4, 'Dung', 70000, 1),\n  (5, 'Em', 60000, 1),\n  (6, 'Phuc', 80000, 2),\n  (7, 'Giang', 60000, 2);",
+        "ddl_assertions": null,
+        "reference_sql": "WITH RankedEmp AS (\n  SELECT d.Name AS Department, e.Name AS Employee, e.Salary,\n    DENSE_RANK() OVER (PARTITION BY e.DepartmentId ORDER BY e.Salary DESC) AS rnk\n  FROM Employee e\n  JOIN Department d ON e.DepartmentId = d.Id\n)\nSELECT Department, Employee, Salary\nFROM RankedEmp\nWHERE rnk <= 3;",
+        "faded_template": "WITH RankedEmp AS (\n  SELECT d.Name AS Department, e.Name AS Employee, e.Salary,\n    ___() OVER (PARTITION BY e.DepartmentId ORDER BY e.Salary ___) AS rnk\n  FROM Employee e\n  JOIN Department d ON e.DepartmentId = d.Id\n)\nSELECT Department, Employee, Salary\nFROM RankedEmp\nWHERE rnk <= 3;",
+        "parsons_blocks": [
+          {
+            "id": "b1",
+            "code": "WITH RankedEmp AS (",
+            "order_index": 1,
+            "is_distractor": false
+          },
+          {
+            "id": "b2",
+            "code": "SELECT d.Name AS Department, e.Name AS Employee, e.Salary,",
+            "order_index": 2,
+            "is_distractor": false
+          },
+          {
+            "id": "b3",
+            "code": "DENSE_RANK() OVER (PARTITION BY e.DepartmentId ORDER BY e.Salary DESC) AS rnk",
+            "order_index": 3,
+            "is_distractor": false
+          },
+          {
+            "id": "b4",
+            "code": "FROM Employee e JOIN Department d ON e.DepartmentId = d.Id )",
+            "order_index": 4,
+            "is_distractor": false
+          },
+          {
+            "id": "b5",
+            "code": "SELECT Department, Employee, Salary FROM RankedEmp WHERE rnk <= 3;",
+            "order_index": 5,
+            "is_distractor": false
+          },
+          {
+            "id": "d1",
+            "code": "ROW_NUMBER() OVER (PARTITION BY e.DepartmentId ORDER BY e.Salary DESC) AS rnk",
+            "order_index": null,
+            "is_distractor": true
+          },
+          {
+            "id": "d2",
+            "code": "RANK() OVER (PARTITION BY e.DepartmentId ORDER BY e.Salary DESC) AS rnk",
+            "order_index": null,
+            "is_distractor": true
+          }
+        ],
+        "explanation": "Phải dùng `DENSE_RANK()` vì phòng `IT` có hai người đồng hạng 2 (`85000`). Nếu dùng `ROW_NUMBER()` sẽ cắt mất người thứ 4 (`Dung`), còn dùng `RANK()` sẽ nhảy hạng từ 2 lên 4 khiến bỏ sót mức lương cao thứ 3 (`70000`). Tương thích cả MySQL 8.0 và SQL Server 2012+.",
+        "sandbox_verified": true
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-sql-lab.items.json:62ada0307e72:sql:10",
+      "item_type": "sql",
+      "topic_tag": "CHƯƠNG VIII - CROSS JOIN + LEFT JOIN",
+      "taxonomy_tag": "07_complex_join",
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "title": "SQL-PRAC-11: Đếm số lần thi của từng sinh viên trên từng môn học",
+        "prompt_markdown": "Cho 3 bảng: `Students(student_id, student_name)`, `Subjects(subject_name)` và `Examinations(student_id, subject_name)`.\n\nLiệt kê `student_id`, `student_name`, `subject_name`, `attended_exams` (số lần tham gia thi của mỗi sinh viên đối với **TỪNG** môn học, kể cả 0 lần). Sắp xếp theo `student_id`, `subject_name` tăng dần.",
+        "grading_mode": "dql",
+        "check_order": true,
+        "strict_column_names": true,
+        "target_tables": [
+          "Students",
+          "Subjects",
+          "Examinations"
+        ],
+        "setup_ddl_sql": "CREATE TABLE Students (student_id INT PRIMARY KEY, student_name VARCHAR(50) NOT NULL);\nCREATE TABLE Subjects (subject_name VARCHAR(50) PRIMARY KEY);\nCREATE TABLE Examinations (student_id INT NOT NULL, subject_name VARCHAR(50) NOT NULL);",
+        "seed_dml_sql": "INSERT INTO Students VALUES (1, 'Alice'), (2, 'Bob');\nINSERT INTO Subjects VALUES ('Math'), ('Physics'), ('Programming');\nINSERT INTO Examinations VALUES\n  (1, 'Math'), (1, 'Math'), (1, 'Physics'),\n  (2, 'Programming');",
+        "ddl_assertions": null,
+        "reference_sql": "SELECT s.student_id, s.student_name, sub.subject_name,\n  COUNT(e.student_id) AS attended_exams\nFROM Students s\nCROSS JOIN Subjects sub\nLEFT JOIN Examinations e\n  ON s.student_id = e.student_id AND sub.subject_name = e.subject_name\nGROUP BY s.student_id, s.student_name, sub.subject_name\nORDER BY s.student_id, sub.subject_name;",
+        "faded_template": "SELECT s.student_id, s.student_name, sub.subject_name,\n  COUNT(___) AS attended_exams\nFROM Students s\n___ JOIN Subjects sub\nLEFT JOIN Examinations e\n  ON s.student_id = e.student_id AND sub.subject_name = e.subject_name\nGROUP BY s.student_id, s.student_name, sub.subject_name\nORDER BY s.student_id, sub.subject_name;",
+        "parsons_blocks": [
+          {
+            "id": "b1",
+            "code": "SELECT s.student_id, s.student_name, sub.subject_name, COUNT(e.student_id) AS attended_exams",
+            "order_index": 1,
+            "is_distractor": false
+          },
+          {
+            "id": "b2",
+            "code": "FROM Students s CROSS JOIN Subjects sub",
+            "order_index": 2,
+            "is_distractor": false
+          },
+          {
+            "id": "b3",
+            "code": "LEFT JOIN Examinations e ON s.student_id = e.student_id AND sub.subject_name = e.subject_name",
+            "order_index": 3,
+            "is_distractor": false
+          },
+          {
+            "id": "b4",
+            "code": "GROUP BY s.student_id, s.student_name, sub.subject_name ORDER BY s.student_id, sub.subject_name;",
+            "order_index": 4,
+            "is_distractor": false
+          },
+          {
+            "id": "d1",
+            "code": "SELECT s.student_id, s.student_name, sub.subject_name, COUNT(*) AS attended_exams",
+            "order_index": null,
+            "is_distractor": true
+          }
+        ],
+        "explanation": "Trước tiên tạo đầy đủ lưới tổ hợp `(Sinh viên x Môn học)` bằng `CROSS JOIN`, sau đó `LEFT JOIN` với bảng `Examinations` theo cả hai khóa `student_id` và `subject_name`. Đếm bằng `COUNT(e.student_id)` (không dùng `COUNT(*)`) để những cặp chưa từng thi trả về đúng `0`.",
+        "sandbox_verified": true
+      }
+    },
+    {
+      "external_key": "co-so-du-lieu:csdl-sql-lab.items.json:62ada0307e72:sql:11",
+      "item_type": "sql",
+      "topic_tag": "CHƯƠNG VIII - Self-Join chuỗi liên tiếp",
+      "taxonomy_tag": "07_complex_join",
+      "difficulty_level": 2,
+      "confidence_score": 1,
+      "source_page": 1,
+      "content_json": {
+        "title": "SQL-PRAC-12: Tìm số xuất hiện ít nhất 3 lần liên tiếp",
+        "prompt_markdown": "Cho bảng `Logs(id, num)` với `id` là số nguyên tăng dần.\n\nTìm tất cả các số (`ConsecutiveNums`) xuất hiện ít nhất **3 lần liên tiếp** theo `id` (mỗi số chỉ hiển thị 1 lần).",
+        "grading_mode": "dql",
+        "check_order": false,
+        "strict_column_names": true,
+        "target_tables": [
+          "Logs"
+        ],
+        "setup_ddl_sql": "CREATE TABLE Logs (id INT PRIMARY KEY, num INT NOT NULL);",
+        "seed_dml_sql": "INSERT INTO Logs VALUES\n  (1, 1), (2, 1), (3, 1),\n  (4, 2), (5, 1), (6, 2), (7, 2),\n  (8, 5), (9, 5), (10, 5), (11, 5);",
+        "ddl_assertions": null,
+        "reference_sql": "SELECT DISTINCT l1.num AS ConsecutiveNums\nFROM Logs l1\nJOIN Logs l2 ON l1.id = l2.id - 1 AND l1.num = l2.num\nJOIN Logs l3 ON l2.id = l3.id - 1 AND l2.num = l3.num;",
+        "faded_template": "SELECT ___ l1.num AS ConsecutiveNums\nFROM Logs l1\nJOIN Logs l2 ON l1.id = l2.id - 1 AND l1.num = l2.num\nJOIN Logs l3 ON l2.id = ___ - 1 AND l2.num = l3.num;",
+        "parsons_blocks": [
+          {
+            "id": "b1",
+            "code": "SELECT DISTINCT l1.num AS ConsecutiveNums",
+            "order_index": 1,
+            "is_distractor": false
+          },
+          {
+            "id": "b2",
+            "code": "FROM Logs l1",
+            "order_index": 2,
+            "is_distractor": false
+          },
+          {
+            "id": "b3",
+            "code": "JOIN Logs l2 ON l1.id = l2.id - 1 AND l1.num = l2.num",
+            "order_index": 3,
+            "is_distractor": false
+          },
+          {
+            "id": "b4",
+            "code": "JOIN Logs l3 ON l2.id = l3.id - 1 AND l2.num = l3.num;",
+            "order_index": 4,
+            "is_distractor": false
+          },
+          {
+            "id": "d1",
+            "code": "SELECT l1.num AS ConsecutiveNums",
+            "order_index": null,
+            "is_distractor": true
+          }
+        ],
+        "explanation": "Tự nối 3 bản sao của `Logs` sao cho `id` liền kề (`l1.id = l2.id - 1`, `l2.id = l3.id - 1`) và `num` giống nhau. Bắt buộc thêm `DISTINCT` để số `5` xuất hiện 4 lần liên tiếp không bị in lặp 2 lần (tương thích chuẩn ANSI SQL, MySQL 8.0 và SQL Server).",
+        "sandbox_verified": true
+      }
+    }
+  ],
+  "compiled_at": "2026-12-21T18:55:40.441Z",
+  "used_ai": false
+}

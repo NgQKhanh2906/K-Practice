@@ -393,6 +393,18 @@ function stripCalloutMarkerFromNode(
 }
 
 const MARKDOWN_COMPONENTS: NonNullable<ReactMarkdownOptions["components"]> = {
+  img({ src, alt, ...props }) {
+    return (
+      /* eslint-disable-next-line @next/next/no-img-element */
+      <img
+        {...props}
+        src={src}
+        alt={alt ?? "Hình minh họa câu hỏi"}
+        loading="lazy"
+        className="my-3 max-h-[380px] max-w-full rounded-[12px] border border-[var(--border-default)] bg-white object-contain p-1.5 shadow-2xs"
+      />
+    );
+  },
   table({ children, ...props }) {
     return (
       <div className="my-3 w-full overflow-x-auto rounded-[16px] border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-2xs">

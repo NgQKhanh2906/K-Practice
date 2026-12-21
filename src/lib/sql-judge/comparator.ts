@@ -1022,6 +1022,9 @@ export async function judgeSqlSubmission({
 
   const runUserDdl = () =>
     withSandboxSchema(async (ctx) => {
+      if (combinedInitSql) {
+        await ctx.runTimedQuery(combinedInitSql, timeoutMs);
+      }
       const execRes = await ctx.runTimedQuery(userSql, timeoutMs);
       const meta = await queryDdlMetadata(ctx);
       const assertionOutcome = await runDdlConstraintAssertions(
@@ -1038,6 +1041,9 @@ export async function judgeSqlSubmission({
 
   const runRefDdl = () =>
     withSandboxSchema(async (ctx) => {
+      if (combinedInitSql) {
+        await ctx.runTimedQuery(combinedInitSql, timeoutMs);
+      }
       await ctx.runTimedQuery(content.reference_sql, timeoutMs);
       return queryDdlMetadata(ctx);
     }, sandboxOpts);
