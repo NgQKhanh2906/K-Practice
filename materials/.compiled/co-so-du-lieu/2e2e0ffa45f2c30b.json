@@ -2,7 +2,7 @@
   "relative_path": "csdl-sql-lab.items.json",
   "title": "csdl-sql-lab.items",
   "source_type": "docx",
-  "content_hash": "62ada0307e72e0290fb4c05dae43d08930de731ef88b56bdccfca3b5eeada2be",
+  "content_hash": "2e2e0ffa45f2c30bed4199ba7c1250de074cc7fde49dbd9a47389dec950f0e71",
   "total_pages": 1,
   "raw_markdown": "<!-- PAGE:1 -->\n# Bộ câu hỏi biên soạn: csdl-sql-lab.items\n- [SQL] SQL-PRAC-01: Chỉnh sửa cấu trúc bảng LoyaltyPoints bằng ALTER TABLE\n- [SQL] SQL-PRAC-02: Sao chép sinh viên đã tốt nghiệp sang bảng ALUMNI\n- [SQL] SQL-PRAC-03: Xóa khách hàng lưu trữ có ít hơn 2 đơn hàng\n- [SQL] SQL-PRAC-04: Tổng doanh thu theo thành phố từ 2 kênh Online và Store\n- [SQL] SQL-PRAC-05: Nhà cung cấp có nhiều sản phẩm Electronics nhất\n- [SQL] SQL-PRAC-06: Tỉnh có diện tích lớn hơn tất cả tỉnh láng giềng\n- [SQL] SQL-PRAC-07: Tìm sinh viên đã tham dự tất cả các môn học\n- [SQL] SQL-PRAC-08: Tìm các cặp PC có cùng cấu hình CPU và RAM\n- [SQL] SQL-PRAC-09: Tính tỷ lệ xác nhận tài khoản (Confirmation Rate)\n- [SQL] SQL-PRAC-10: Top 3 mức lương cao nhất theo từng phòng ban\n- [SQL] SQL-PRAC-11: Đếm số lần thi của từng sinh viên trên từng môn học\n- [SQL] SQL-PRAC-12: Tìm số xuất hiện ít nhất 3 lần liên tiếp",
   "chunks": [
@@ -27,7 +27,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-sql-lab.items.json:62ada0307e72:sql:0",
       "item_type": "sql",
-      "topic_tag": "CHƯƠNG VIII - DDL & ALTER TABLE",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": "01_modification",
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -116,7 +116,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-sql-lab.items.json:62ada0307e72:sql:1",
       "item_type": "sql",
-      "topic_tag": "CHƯƠNG VIII - INSERT ... SELECT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": "01_modification",
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -174,7 +174,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-sql-lab.items.json:62ada0307e72:sql:2",
       "item_type": "sql",
-      "topic_tag": "CHƯƠNG VIII - DELETE với Subquery & LEFT JOIN",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": "01_modification",
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -250,7 +250,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-sql-lab.items.json:62ada0307e72:sql:3",
       "item_type": "sql",
-      "topic_tag": "CHƯƠNG VIII - UNION ALL & CTE",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": "05_set_operations",
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -321,7 +321,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-sql-lab.items.json:62ada0307e72:sql:4",
       "item_type": "sql",
-      "topic_tag": "CHƯƠNG VIII - JOIN + GROUP BY + HAVING >= ALL",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": "03_grouping_having",
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -388,7 +388,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-sql-lab.items.json:62ada0307e72:sql:5",
       "item_type": "sql",
-      "topic_tag": "CHƯƠNG VIII - NOT EXISTS (Tất cả / Mọi)",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": "08_filtering",
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -448,7 +448,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-sql-lab.items.json:62ada0307e72:sql:6",
       "item_type": "sql",
-      "topic_tag": "CHƯƠNG VIII - Phép chia trong SQL",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": "06_relational_division",
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -509,7 +509,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-sql-lab.items.json:62ada0307e72:sql:7",
       "item_type": "sql",
-      "topic_tag": "CHƯƠNG VIII - Self-Join cặp duy nhất",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": "07_complex_join",
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -563,7 +563,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-sql-lab.items.json:62ada0307e72:sql:8",
       "item_type": "sql",
-      "topic_tag": "CHƯƠNG VIII - CASE WHEN, COALESCE & NULLIF",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": "02_aggregation",
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -622,7 +622,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-sql-lab.items.json:62ada0307e72:sql:9",
       "item_type": "sql",
-      "topic_tag": "CHƯƠNG VIII - Window Functions (DENSE_RANK)",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": "10_complex",
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -693,7 +693,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-sql-lab.items.json:62ada0307e72:sql:10",
       "item_type": "sql",
-      "topic_tag": "CHƯƠNG VIII - CROSS JOIN + LEFT JOIN",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": "07_complex_join",
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -753,7 +753,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-sql-lab.items.json:62ada0307e72:sql:11",
       "item_type": "sql",
-      "topic_tag": "CHƯƠNG VIII - Self-Join chuỗi liên tiếp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": "07_complex_join",
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -809,6 +809,6 @@
       }
     }
   ],
-  "compiled_at": "2026-12-21T18:55:40.441Z",
+  "compiled_at": "2026-12-22T09:05:40.854Z",
   "used_ai": false
 }

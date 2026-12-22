@@ -2,7 +2,7 @@
   "relative_path": "csdl-lythuyet-1-p2.items.json",
   "title": "csdl-lythuyet-1-p2.items",
   "source_type": "docx",
-  "content_hash": "d5cabeac7bdc5255c2edcbfc788b48df5708f651fb0b28990c58a4cfc93d3b63",
+  "content_hash": "a49f6a6d7994a8bce8f8e9f65c3922fc4304ccd54c1ee647d29eb39f79ea3b5d",
   "total_pages": 1,
   "raw_markdown": "<!-- PAGE:1 -->\n# Bộ câu hỏi biên soạn: csdl-lythuyet-1-p2.items\n- [MCQ] CSDL quản lý một công ty có nhiều phòng ban với các ràng buộc: mỗi phòng ban có một trưởng phòng và mỗi nhân viên chỉ làm trưởng phòng tối đa một phòng; một phòng có nhiều nhân viên làm việc và mỗi nhân viên làm việc tại một phòng. Thiết kế nào gần đúng nhất?\n- [MCQ] Nếu mọi nhân viên (`EMP`) bắt buộc thuộc một phòng ban (`DEPT`), thiết kế quan hệ đúng cần gì?\n- [MCQ] Một công ty triển khai các Dự án lớn, mỗi dự án chia thành nhiều Hạng mục; mỗi hạng mục giao cho một chi nhánh quản lý; nhân viên tham gia nhiều hạng mục; mỗi nhân viên thuộc một chi nhánh; các hạng mục sử dụng các Tài nguyên chung. Thiết kế nào phù hợp?\n- [MCQ] Cho $R(A,B,C,D,E,F)$, $F=\\{AC \\to D, D \\to E, E \\to B, B \\to F\\}$. Bao đóng $(AC)^+$ là:\n- [MCQ] Cho $R(A,B,C,D,E)$, $F=\\{A \\to C, C \\to E, BE \\to D\\}$. Bao đóng $A^+$ là:\n- [MCQ] Cho $R(A,B,C,D,E,F)$, $F=\\{AB \\to C, C \\to D, D \\to E, E \\to A, C \\to F\\}$. Bao đóng $(AB)^+$ là:\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{AB \\to C, C \\to D, D \\to E\\}$. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{AB \\to D, D \\to E, C \\to A\\}$. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho $R(A,B,C,D,E)$ với tập phụ thuộc hàm $F = \\{A \\to BC, B \\to C, CD \\to E, E \\to A\\}$. Phụ thuộc hàm không tầm thường nào sau đây được suy ra từ $F$?\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{A \\to BC, B \\to D, CD \\to E\\}$. Phụ thuộc hàm không tầm thường nào suy ra được?\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{A \\to B, B \\to C, C \\to D, AD \\to E\\}$. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho $R(A,B,C)$, $F = \\{A \\to B, B \\to C\\}$. Bao đóng $B^+$ là:\n- [MCQ] Cho $R(A,B,C,D,E,F)$, $F = \\{A \\to BC, B \\to D, DE \\to F\\}$. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho $R(A,B,C,D,E,F)$, $F=\\{A \\to BC, C \\to D, E \\to F\\}$. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{ABC \\to D, AB \\to D, D \\to E\\}$. Thuộc tính nào thừa ở vế trái (có thể bỏ mà vẫn tương đương)?\n- [MCQ] Cho $R(A,B,C,D,E)$, $F=\\{A \\to B, B \\to C, C \\to D, AD \\to E\\}$. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho $R(A,B,C,D,E,F)$, $F=\\{F \\to A, A \\to B, B \\to C, CD \\to E\\}$. Bao đóng $F^+$ (của thuộc tính F) là:\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{AB \\to D, D \\to E, C \\to A\\}$. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho $R(A,B,C,D,E)$, $F=\\{AB \\to C, C \\to A, A \\to D, D \\to E\\}$. Bao đóng $C^+$ là:\n- [MCQ] Cho $R(A,B,C,D)$, $F = \\{A \\to B, B \\to C, CD \\to A\\}$. Bao đóng $(CD)^+$ là:\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{A \\to B, BC \\to D, D \\to E\\}$. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho $R(A,B,C,D,E)$ với $F = \\{AB \\to C, C \\to D, DE \\to A, B \\to E\\}$. Bao đóng $(AB)^+$ là:\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{AB \\to C, A \\to C, C \\to D, AD \\to E, E \\to B\\}$. Tập phụ thuộc hàm tương đương (loại bỏ thừa ở $AB \\to C$) là:\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{AB \\to C, C \\to A, A \\to D, D \\to E\\}$. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{A \\to B, B \\to C, CD \\to E\\}$. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho $R(A,B,C,D)$, $F_1 = \\{A \\to B, B \\to C, C \\to D\\}$ và $F_2 = \\{A \\to BC, B \\to C, C \\to D\\}$. Khẳng định đúng là:\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{A \\to B, B \\to A, AC \\to D, D \\to E\\}$. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho `STUDENT(SID, Name, Major, GPA)`. Lấy `(SID, Name)` của sinh viên có `Major` là `'CS'`. Biểu thức đại số quan hệ nào đúng?\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{A \\to BC, C \\to D, D \\to E\\}$. Phân rã nào sau đây là đúng về BCNF (lossless) và bảo toàn phụ thuộc hàm?\n- [MCQ] Cho $R(A,B,C,D)$, $F = \\{AB \\to C, C \\to A\\}$. Phân rã BCNF (lossless) đúng là:\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{A \\to B, B \\to C, CD \\to E\\}$. Phân rã BCNF (lossless) đúng là:\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{AB \\to C, C \\to D, D \\to B\\}$. Phương án phân rã nào sau đây bảo toàn kết nối không mất thông tin (lossless) nhất trong các lựa chọn?\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{A \\to B, B \\to C, C \\to D\\}$. Phân rã BCNF (lossless) đúng là:\n- [MCQ] Cho quan hệ `R(StudentID, CourseID, Grade, StudentName)` với các phụ thuộc hàm: `(StudentID, CourseID) -> Grade` và `StudentID -> StudentName`. Giả sử R ở 1NF. Dạng chuẩn cao nhất của R là:\n- [MCQ] Cho quan hệ `R(StudentID, CourseID, Instructor, InstructorOffice)` với các FD: `(StudentID, CourseID) -> Instructor` và `Instructor -> InstructorOffice`. Giả sử R ở 1NF. Dạng chuẩn cao nhất của R là gì?\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{A \\to B, B \\to C, AC \\to D, D \\to E\\}$. Giả sử R ở 1NF. Dạng chuẩn cao nhất là:\n- [MCQ] Cho $R(A,B,C,D)$ với $F = \\{A \\to B, B \\to C\\}$. Phương án nào sau đây là một phép phân rã đúng về chuẩn BCNF?\n- [MCQ] Cho $R(A,B,C,D,E,F)$, $F = \\{A \\to B, B \\to C, CD \\to E, E \\to F\\}$. Khóa ứng viên (khóa dự bị) của R là:\n- [MCQ] Cho $R(A,B,C,D,E,F)$, $F = \\{AB \\to C, AC \\to D, D \\to E, E \\to F\\}$. Khóa ứng viên (khóa dự bị) của R là:\n- [MCQ] Cho $R(A,B,C,D)$, $F = \\{A \\to B, B \\to A, C \\to D, D \\to C\\}$. Giả sử R ở 1NF. Dạng chuẩn cao nhất là:\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{AB \\to C, C \\to D, D \\to A\\}$. Khóa ứng viên (khóa dự bị) trong các phương án sau của R là:",
   "chunks": [
@@ -75,7 +75,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:0",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -96,7 +96,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:1",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -117,7 +117,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:2",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -138,7 +138,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:3",
       "item_type": "mcq",
-      "topic_tag": "Phụ thuộc hàm và Bao đóng",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -159,7 +159,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:4",
       "item_type": "mcq",
-      "topic_tag": "Phụ thuộc hàm và Bao đóng",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -180,7 +180,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:5",
       "item_type": "mcq",
-      "topic_tag": "Phụ thuộc hàm và Bao đóng",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -201,7 +201,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:6",
       "item_type": "mcq",
-      "topic_tag": "Phụ thuộc hàm và Bao đóng",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -222,7 +222,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:7",
       "item_type": "mcq",
-      "topic_tag": "Phụ thuộc hàm và Bao đóng",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -243,7 +243,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:8",
       "item_type": "mcq",
-      "topic_tag": "Phụ thuộc hàm và Bao đóng",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -264,7 +264,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:9",
       "item_type": "mcq",
-      "topic_tag": "Phụ thuộc hàm và Bao đóng",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -285,7 +285,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:10",
       "item_type": "mcq",
-      "topic_tag": "Phụ thuộc hàm và Bao đóng",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -306,7 +306,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:11",
       "item_type": "mcq",
-      "topic_tag": "Phụ thuộc hàm và Bao đóng",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -327,7 +327,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:12",
       "item_type": "mcq",
-      "topic_tag": "Phụ thuộc hàm và Bao đóng",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -348,7 +348,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:13",
       "item_type": "mcq",
-      "topic_tag": "Phụ thuộc hàm và Bao đóng",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -369,7 +369,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:14",
       "item_type": "mcq",
-      "topic_tag": "Phủ tối thiểu (Canonical Cover)",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -390,7 +390,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:15",
       "item_type": "mcq",
-      "topic_tag": "Phụ thuộc hàm và Bao đóng",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -411,7 +411,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:16",
       "item_type": "mcq",
-      "topic_tag": "Phụ thuộc hàm và Bao đóng",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -432,7 +432,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:17",
       "item_type": "mcq",
-      "topic_tag": "Phụ thuộc hàm và Bao đóng",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -453,7 +453,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:18",
       "item_type": "mcq",
-      "topic_tag": "Phụ thuộc hàm và Bao đóng",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -474,7 +474,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:19",
       "item_type": "mcq",
-      "topic_tag": "Phụ thuộc hàm và Bao đóng",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -495,7 +495,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:20",
       "item_type": "mcq",
-      "topic_tag": "Phụ thuộc hàm và Bao đóng",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -516,7 +516,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:21",
       "item_type": "mcq",
-      "topic_tag": "Phụ thuộc hàm và Bao đóng",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -537,7 +537,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:22",
       "item_type": "mcq",
-      "topic_tag": "Phủ tối thiểu (Canonical Cover)",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -558,7 +558,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:23",
       "item_type": "mcq",
-      "topic_tag": "Phụ thuộc hàm và Bao đóng",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -579,7 +579,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:24",
       "item_type": "mcq",
-      "topic_tag": "Phụ thuộc hàm và Bao đóng",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -600,7 +600,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:25",
       "item_type": "mcq",
-      "topic_tag": "Tương đương tập phụ thuộc hàm",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -621,7 +621,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:26",
       "item_type": "mcq",
-      "topic_tag": "Phụ thuộc hàm và Bao đóng",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -642,7 +642,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:27",
       "item_type": "mcq",
-      "topic_tag": "Đại số quan hệ",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -663,7 +663,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:28",
       "item_type": "mcq",
-      "topic_tag": "Phân rã BCNF và Chuẩn hóa",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -684,7 +684,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:29",
       "item_type": "mcq",
-      "topic_tag": "Phân rã BCNF và Chuẩn hóa",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -705,7 +705,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:30",
       "item_type": "mcq",
-      "topic_tag": "Phân rã BCNF và Chuẩn hóa",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -726,7 +726,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:31",
       "item_type": "mcq",
-      "topic_tag": "Phân rã BCNF và Chuẩn hóa",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -747,7 +747,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:32",
       "item_type": "mcq",
-      "topic_tag": "Phân rã BCNF và Chuẩn hóa",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -768,7 +768,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:33",
       "item_type": "mcq",
-      "topic_tag": "Dạng chuẩn (1NF, 2NF, 3NF, BCNF)",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -789,7 +789,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:34",
       "item_type": "mcq",
-      "topic_tag": "Dạng chuẩn (1NF, 2NF, 3NF, BCNF)",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -810,7 +810,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:35",
       "item_type": "mcq",
-      "topic_tag": "Dạng chuẩn (1NF, 2NF, 3NF, BCNF)",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -831,7 +831,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:36",
       "item_type": "mcq",
-      "topic_tag": "Phân rã BCNF và Chuẩn hóa",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -852,7 +852,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:37",
       "item_type": "mcq",
-      "topic_tag": "Tìm khóa ứng viên",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -873,7 +873,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:38",
       "item_type": "mcq",
-      "topic_tag": "Tìm khóa ứng viên",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -894,7 +894,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:39",
       "item_type": "mcq",
-      "topic_tag": "Dạng chuẩn (1NF, 2NF, 3NF, BCNF)",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -915,7 +915,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p2.items.json:e0f3856cfddb:mcq:40",
       "item_type": "mcq",
-      "topic_tag": "Tìm khóa ứng viên",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -934,6 +934,6 @@
       }
     }
   ],
-  "compiled_at": "2026-12-21T18:55:39.712Z",
+  "compiled_at": "2026-12-22T09:05:40.200Z",
   "used_ai": false
 }

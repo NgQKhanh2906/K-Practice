@@ -2,7 +2,7 @@
   "relative_path": "csdl-lythuyet-2-p1.items.json",
   "title": "csdl-lythuyet-2-p1.items",
   "source_type": "docx",
-  "content_hash": "2eb2aecf2348e1f714b3f91d8fd1100821d7d43fde7c400cc5fe0850459c8451",
+  "content_hash": "bfca08defc0308da0545610c7e8c8b986fae257b71d523ed9965e66c1642e95d",
   "total_pages": 1,
   "raw_markdown": "<!-- PAGE:1 -->\n# Bộ câu hỏi biên soạn: csdl-lythuyet-2-p1.items\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {AB->C, C->A, A->D, D->E}`. Bao đóng `C+` là:\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {AB->C, C->D, D->E, E->C}`. Giả sử `R` ở 1NF. Dạng chuẩn cao nhất là:\n- [MCQ] Cho `R(A,B,C,D)`, `F = {AB->C, C->A}`. Phân rã BCNF (lossless) đúng là:\n- [MCQ] Cho `R(A,B,C,D,E,F)`, `F = {AB->D, D->E, E->B, C->F}`. Bao đóng `(AC)+` là:\n- [MCQ] Cho `R(A,B,C)`, `F = {A->B, B->C}` và giả sử `R` ở 1NF. Dạng chuẩn cao nhất của `R` là:\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->BC, A->B, B->D, D->E}`. Phụ thuộc hàm nào dư thừa?\n- [MCQ] Cho `R(A,B,C,D)`, `F1 = {A->B, B->C, C->D}` và `F2 = {A->BC, C->D}`. Khẳng định đúng là:\n- [MCQ] `R(A,B,C,D,E)`, `F = {AB->C, C->A, A->D, D->E}`. Bao đóng `C+` là:\n- [MCQ] Cho `R(A,B,C,D)`, `F = {A->B, B->A, AB->C}`. Giả sử `R` ở 1NF. Dạng chuẩn cao nhất là:\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {AB->C, A->C, C->D, D->E}`. Phụ thuộc hàm nào dư thừa?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->B, B->C, A->C, AC->D}`. Phụ thuộc hàm nào dư thừa?\n- [MCQ] Cho `R(A,B,C,D,E,F)`, `F = {AB->C, C->A, A->D, D->E, E->F}`. Bao đóng `(BC)+` là:\n- [MCQ] Cho quan hệ `R(A,B,C,D)`, `F = {A->B, B->C, C->D}`. Khóa ứng viên là?\n- [MCQ] Cho `R(A,B,C,D)`, `F = {AB->C, C->D}`. Khóa ứng viên của `R` là:\n- [MCQ] `F = {AB->C, C->A}`. Phụ thuộc nào đúng?\n- [MCQ] Cho `R(A,B,C,D,E,F)`, `F = {AD->B, B->C, C->E, E->F}`. Bao đóng `(AD)+` là:\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->B, B->C, C->D, AD->E}`. Phụ thuộc hàm nào suy ra được?\n- [MCQ] `R(A,B,C,D,E,F)`, `F = {A->B, B->D, CD->E, E->F}`. Bao đóng `(AC)+` là:\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {CD->E, E->A, A->B}`. Khóa ứng viên (khóa dự bị) của `R` là:\n- [MCQ] Cho `R(A,B,C,D,E,F)`, `F = {A->BC, B->D, DE->F}`. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho `R(A,B,C)`, `F = {AB->C, C->A}`. Một khóa ứng viên của `R` là:\n- [MCQ] Cho `R(A,B,C,D,E,F)`, `F = {A->B, B->D, CD->E, E->F}`. Bao đóng `(AC)+` là:\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {AB->C, C->D, D->B}`. Phân rã BCNF (lossless) đúng là:\n- [MCQ] Cho quan hệ `R(A,B,C)`, `F = {A->B}`. Khóa là?\n- [MCQ] `R(A,B,C,D,E)`, `F = {A->B, B->C, C->D, AD->E}`. FD nào suy ra được?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->B, B->C, CD->E}`. Phân rã BCNF (lossless) đúng là:\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {AB->C, C->A, A->D, D->E}`. Bao đóng `C+` là:\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->B, B->A, C->D, D->E}`. Khóa ứng viên (khoá dự bị) của `R` là:\n- [MCQ] Cho quan hệ `R(A,B,C)`, `F = {AB->C, C->A}`. Khóa là?\n- [MCQ] Cho `R(A,B,C,D,E,F)`, `F = {A->B, B->C, CD->E, E->F}`. Bao đóng `A+` là:\n- [MCQ] Cho `R(A,B,C,D,E,F)`, `F = {AB->C, AC->D, D->E, E->F}`. Khóa ứng viên (khoá dự bị) của `R` là:\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {BD->A, A->C, C->E, E->B}`. Bao đóng `(BD)+` là:\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {AB->C, A->C, C->D, AD->E, E->B}`. Phủ tối thiểu (canonical cover) tương đương là:\n- [MCQ] Cho `R(A,B,C,D,E,F)`, `F = {AB->C, C->A, A->D, D->E, E->F}`. Bao đóng `(BC)+` là:\n- [MCQ] Cho quan hệ `R(A,B,C)`, `F = {A->B, B->C}`. Quan hệ vi phạm dạng chuẩn nào?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->B, B->C, C->D, D->E}`. Khóa ứng viên (khoá dự bị) của `R` là:\n- [MCQ] Cho `R(A,B,C,D,E,F)`, `F = {F->A, A->B, B->C, CD->E}`. Bao đóng `F+` là:\n- [MCQ] `R(A,B,C,D,E)`, `F = {A->BC, B->D, CD->E}`. FD không tầm thường suy ra được?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {AB->C, C->A, A->D, D->E}`. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {AB->D, D->E, C->A}`. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->B, B->C, AC->D, D->E}`. Bao đóng `A+` là:\n- [MCQ] `R(A,B,C,D,E)`, `F = {A->C, C->E, BE->D}`. Bao đóng `A+` là:\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->BC, CD->E}`. Giả sử `R` ở 1NF. Dạng chuẩn cao nhất là:\n- [MCQ] Cho `R(A,B,C,D)`, `F = {A->B, B->C}`. Giả sử `R` đang ở 1NF. Dạng chuẩn cao nhất của `R` là:\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->B, B->C, C->D, AD->E}`. Phụ thuộc hàm nào suy ra được?\n- [MCQ] `R(A,B,C,D,E,F)`, `F = {F->A, A->B, B->C, CD->E}`. Bao đóng `F+` là:\n- [MCQ] Cho `R(A,B,C,D,E,F)`, `F = {AB->C, C->D, D->E, E->A, C->F}`. Bao đóng `(AB)+` là:\n- [MCQ] Cho `R(A,B,C,D)`, `F = {A->B, B->C, C->A}`. Giả sử `R` ở 1NF. Dạng chuẩn cao nhất là:\n- [MCQ] Cho `R(A,B,C)`, `F = {A->B, B->C}` và giả sử `R` ở 1NF. Dạng chuẩn cao nhất của `R` là:\n- [MCQ] `F = {A->B, B->C}`. Bao đóng `BC+` là?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {BC->A, A->B, D->E}`. Khóa ứng viên (khóa dự bị) của `R` là:\n- [MCQ] Cho `R(A,B,C,D,E,F)`, `F = {A->BC, B->D, DE->F}`. Phụ thuộc hàm nào suy ra được?\n- [MCQ] Cho `R(A,B,C,D,E)` với `F = {E->A, A->BC, CD->E}`. Tập thuộc tính nào sau đây là một khóa ứng viên của `R`?\n- [MCQ] Cho `R(A,B,C,D,E)`, `F = {A->B, B->A, AC->D, D->E}`. Phụ thuộc hàm nào suy ra được?",
   "chunks": [
@@ -67,7 +67,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:0",
       "item_type": "mcq",
-      "topic_tag": "Bao đóng tập thuộc tính",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -88,7 +88,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:1",
       "item_type": "mcq",
-      "topic_tag": "Dạng chuẩn và BCNF",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -109,7 +109,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:2",
       "item_type": "mcq",
-      "topic_tag": "Phân rã BCNF và Lossless Join",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -130,7 +130,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:3",
       "item_type": "mcq",
-      "topic_tag": "Bao đóng tập thuộc tính",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -151,7 +151,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:4",
       "item_type": "mcq",
-      "topic_tag": "Dạng chuẩn và BCNF",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -172,7 +172,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:5",
       "item_type": "mcq",
-      "topic_tag": "Phủ tối thiểu và Tương đương FD",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -193,7 +193,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:6",
       "item_type": "mcq",
-      "topic_tag": "Phủ tối thiểu và Tương đương FD",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -214,7 +214,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:7",
       "item_type": "mcq",
-      "topic_tag": "Bao đóng tập thuộc tính",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -235,7 +235,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:8",
       "item_type": "mcq",
-      "topic_tag": "Dạng chuẩn và BCNF",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -256,7 +256,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:9",
       "item_type": "mcq",
-      "topic_tag": "Phủ tối thiểu và Tương đương FD",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -277,7 +277,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:10",
       "item_type": "mcq",
-      "topic_tag": "Phủ tối thiểu và Tương đương FD",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -298,7 +298,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:11",
       "item_type": "mcq",
-      "topic_tag": "Bao đóng tập thuộc tính",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -319,7 +319,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:12",
       "item_type": "mcq",
-      "topic_tag": "Khóa ứng viên",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -340,7 +340,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:13",
       "item_type": "mcq",
-      "topic_tag": "Khóa ứng viên",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -361,7 +361,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:14",
       "item_type": "mcq",
-      "topic_tag": "Hệ tiên đề Armstrong và Suy diễn FD",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -382,7 +382,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:15",
       "item_type": "mcq",
-      "topic_tag": "Bao đóng tập thuộc tính",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -403,7 +403,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:16",
       "item_type": "mcq",
-      "topic_tag": "Hệ tiên đề Armstrong và Suy diễn FD",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -424,7 +424,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:17",
       "item_type": "mcq",
-      "topic_tag": "Bao đóng tập thuộc tính",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -445,7 +445,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:18",
       "item_type": "mcq",
-      "topic_tag": "Khóa ứng viên",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -466,7 +466,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:19",
       "item_type": "mcq",
-      "topic_tag": "Hệ tiên đề Armstrong và Suy diễn FD",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -487,7 +487,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:20",
       "item_type": "mcq",
-      "topic_tag": "Khóa ứng viên",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -508,7 +508,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:21",
       "item_type": "mcq",
-      "topic_tag": "Bao đóng tập thuộc tính",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -529,7 +529,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:22",
       "item_type": "mcq",
-      "topic_tag": "Phân rã BCNF và Lossless Join",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -550,7 +550,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:23",
       "item_type": "mcq",
-      "topic_tag": "Khóa ứng viên",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -571,7 +571,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:24",
       "item_type": "mcq",
-      "topic_tag": "Hệ tiên đề Armstrong và Suy diễn FD",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -592,7 +592,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:25",
       "item_type": "mcq",
-      "topic_tag": "Phân rã BCNF và Lossless Join",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -613,7 +613,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:26",
       "item_type": "mcq",
-      "topic_tag": "Bao đóng tập thuộc tính",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -634,7 +634,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:27",
       "item_type": "mcq",
-      "topic_tag": "Khóa ứng viên",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -655,7 +655,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:28",
       "item_type": "mcq",
-      "topic_tag": "Khóa ứng viên",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -676,7 +676,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:29",
       "item_type": "mcq",
-      "topic_tag": "Bao đóng tập thuộc tính",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -697,7 +697,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:30",
       "item_type": "mcq",
-      "topic_tag": "Khóa ứng viên",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -718,7 +718,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:31",
       "item_type": "mcq",
-      "topic_tag": "Bao đóng tập thuộc tính",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -739,7 +739,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:32",
       "item_type": "mcq",
-      "topic_tag": "Phủ tối thiểu và Tương đương FD",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -760,7 +760,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:33",
       "item_type": "mcq",
-      "topic_tag": "Bao đóng tập thuộc tính",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -781,7 +781,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:34",
       "item_type": "mcq",
-      "topic_tag": "Dạng chuẩn và BCNF",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -802,7 +802,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:35",
       "item_type": "mcq",
-      "topic_tag": "Khóa ứng viên",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -823,7 +823,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:36",
       "item_type": "mcq",
-      "topic_tag": "Bao đóng tập thuộc tính",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -844,7 +844,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:37",
       "item_type": "mcq",
-      "topic_tag": "Hệ tiên đề Armstrong và Suy diễn FD",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -865,7 +865,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:38",
       "item_type": "mcq",
-      "topic_tag": "Hệ tiên đề Armstrong và Suy diễn FD",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -886,7 +886,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:39",
       "item_type": "mcq",
-      "topic_tag": "Hệ tiên đề Armstrong và Suy diễn FD",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -907,7 +907,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:40",
       "item_type": "mcq",
-      "topic_tag": "Bao đóng tập thuộc tính",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -928,7 +928,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:41",
       "item_type": "mcq",
-      "topic_tag": "Bao đóng tập thuộc tính",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -949,7 +949,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:42",
       "item_type": "mcq",
-      "topic_tag": "Dạng chuẩn và BCNF",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -970,7 +970,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:43",
       "item_type": "mcq",
-      "topic_tag": "Dạng chuẩn và BCNF",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -991,7 +991,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:44",
       "item_type": "mcq",
-      "topic_tag": "Hệ tiên đề Armstrong và Suy diễn FD",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1012,7 +1012,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:45",
       "item_type": "mcq",
-      "topic_tag": "Bao đóng tập thuộc tính",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -1033,7 +1033,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:46",
       "item_type": "mcq",
-      "topic_tag": "Bao đóng tập thuộc tính",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -1054,7 +1054,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:47",
       "item_type": "mcq",
-      "topic_tag": "Dạng chuẩn và BCNF",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -1075,7 +1075,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:48",
       "item_type": "mcq",
-      "topic_tag": "Dạng chuẩn và BCNF",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -1096,7 +1096,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:49",
       "item_type": "mcq",
-      "topic_tag": "Bao đóng tập thuộc tính",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -1117,7 +1117,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:50",
       "item_type": "mcq",
-      "topic_tag": "Khóa ứng viên",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -1138,7 +1138,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:51",
       "item_type": "mcq",
-      "topic_tag": "Hệ tiên đề Armstrong và Suy diễn FD",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1159,7 +1159,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:52",
       "item_type": "mcq",
-      "topic_tag": "Khóa ứng viên",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1180,7 +1180,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-2-p1.items.json:4a31fa0f6362:mcq:53",
       "item_type": "mcq",
-      "topic_tag": "Hệ tiên đề Armstrong và Suy diễn FD",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1199,6 +1199,6 @@
       }
     }
   ],
-  "compiled_at": "2026-12-21T18:55:39.728Z",
+  "compiled_at": "2026-12-22T09:05:40.219Z",
   "used_ai": false
 }

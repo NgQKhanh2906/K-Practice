@@ -2,7 +2,7 @@
   "relative_path": "csdl-lythuyet-1-p3.items.json",
   "title": "csdl-lythuyet-1-p3.items",
   "source_type": "docx",
-  "content_hash": "45e1f900bdc5f107b9f26e19d3e2eaa31838f7774db4ed8e3b5b22241d6451cb",
+  "content_hash": "b1e3c92e61f317bdeee23cc707dcb9d16336e09d00099bac68994b11db67524a",
   "total_pages": 2,
   "raw_markdown": "<!-- PAGE:1 -->\n# Bộ câu hỏi biên soạn: csdl-lythuyet-1-p3.items\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{AB \\to C, C \\to D, D \\to E, E \\to C\\}$. Phân rã BCNF (lossless) đúng là:\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{AB \\to C, C \\to B, B \\to D, D \\to E\\}$. Giả sử R ở 1NF. Dạng chuẩn cao nhất là:\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{A \\to BC, B \\to D, CE \\to A\\}$. Giả sử R ở 1NF. Dạng chuẩn cao nhất là:\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{BC \\to A, A \\to B, D \\to E\\}$. Khóa ứng viên (khóa dự bị) trong các phương án sau của R là:\n- [MCQ] Cho $R(A,B,C,D)$, $F = \\{A \\to B, B \\to C, C \\to A\\}$. Phân rã BCNF (lossless) với ít quan hệ nhất là:\n- [MCQ] Cho `R(StudentID, CourseID, Instructor, InstructorOffice)` với FD: `(StudentID,CourseID) -> Instructor` và `Instructor -> InstructorOffice`. Phân rã BCNF (lossless) đúng là:\n- [MCQ] Cho `R(StudentID, CourseID, Instructor, Office, Dept)` với FD: `(StudentID,CourseID) -> Instructor`, `Instructor -> Office`, `Instructor -> Dept`. Giả sử R ở 1NF. Dạng chuẩn cao nhất là:\n- [MCQ] Cho $R(A,B,C,D)$, $F = \\{A \\to B, B \\to A, B \\to C\\}$. Phân rã BCNF (lossless) đúng là:\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{A \\to C, C \\to A, BD \\to E\\}$. Khóa ứng viên (khóa dự bị) của R là:\n- [MCQ] Phát biểu nào sau đây mô tả đúng điều kiện của chuẩn BCNF?\n- [MCQ] Cho $R(A,B,C,D,E)$, $F = \\{AB \\to C, C \\to B, B \\to D, D \\to E\\}$. Phân rã BCNF (lossless) đúng là:\n- [MCQ] Cho ERD: `Student(SID PK, Name)` quan hệ 1-N với thực thể yếu `Transcript(Term khóa từng phần, GPA, thuộc tính đa trị NoteNo)`. Kết quả ánh xạ đúng là:\n- [MCQ] Cho lược đồ ER: `Driver(DID PK, Name)` có bội số `0..1` liên kết `assigned_to(AssignedDate)` với `1` `Vehicle(VID PK, Model)`. Ánh xạ nào phù hợp?\n- [MCQ] Cho ERD: `City(CityID PK, CityName)` (1) `Has` (N) thực thể yếu `District(DistrictNo nét đứt, DistrictName)` (1) `Contains` (M) `Address(AddressID PK, Location(Street, HouseNo))`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Course(CID PK, Title)` (N) và `Semester(SemID PK, Name)` (M) nối qua `Offering(Room)` với một `Instructor(IID PK, Name)` phụ trách (nhánh đơn). Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Flight(FlightID PK, Code)` (1) `has` (M) thực thể yếu `Seat(SeatNo nét đứt, Class)` liên kết 1-1 `For` với `Ticket(TicketID PK, Price)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: Quan hệ ba ngôi `ASSIGN(Hours)` giữa `Employee(EmpID, Name)` (N), `Machine(MachineID, Model)` (M), `Shift(ShiftID, ShiftName)` (P); đồng thời `Machine` tham gia toàn phần (N) vào `Belongs` (1) `Workshop(WorkshopID, Name)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Student(SID PK, Name)` (M) `Attends` (N) `Event(EID PK, Name)`, trong đó `Attends` có thuộc tính đa trị `AttendanceRecord`. Ánh xạ đúng là:\n- [MCQ] Cho ERD dây chuyền thực thể yếu: `Company(CompID)` (1) `employs` (N toàn phần) `Employee(EmpID nét đứt)` (1) `has` (N toàn phần) `Dependent(DepName nét đứt)` (1) `enrolls` (N toàn phần) `Insurance(InsuranceType nét đứt)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Vendor(VID, Name)` (N) `Signs(SignDate)` (M) `Contract(ConID, Title)` (N toàn phần) `Belongs` (1) `Country(CountryID, Name)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Professor(ProfID PK, Name)` (`0..1`) `chairs` (`1`) `Department(DeptID PK, DeptName)`. Ánh xạ nào phù hợp nhất?\n- [MCQ] Cho ERD: `Book(BookID PK, Title)` (1) `Has` (N) thực thể yếu `Chapter(ChapNo nét đứt, ChapTitle, thuộc tính đa trị Keywords)`. Ánh xạ đúng là:\n- [MCQ] `Building` có `Address` là thuộc tính phức hợp `(Street, City, Zip)` và có thuộc tính đa trị `FacilityName`. Mô hình quan hệ phù hợp là:\n- [MCQ] Cho ERD: `Order(OrderID PK, OrderDate)` (1) `Signs` (M) thực thể yếu `Line(LineNo nét đứt, Qty, UnitPrice)` (N toàn phần) `Belongs` (1) `Product(ProdID PK, ProdName)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: Quan hệ ba ngôi `Supply(Price)` giữa `Farmer(FarmerID, Name)` (N), `Market(MarketID, Name, thuộc tính đa trị PhoneNumber)` (M), `Crop(CropID, Name)` (P). Ánh xạ đúng là:\n- [MCQ] Cho ERD: Thực thể `Building(BuildingID PK)` có thuộc tính phức hợp `Address(Street, ZIPcode, City)` và thuộc tính đa trị `FacilityName`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Vendor(VID PK, Name)` (N) `signs(SignDate)` (M) `Contract(ConID PK, Title)` (N toàn phần) `belongs_to` (1) `Country(CountryID PK, Name)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Driver(DriverID PK, Name)` (M) `Delivers` (N) `Shipment(ShipmentID PK, Code)` (N toàn phần) `originated_from` (1) `Warehouse(WarehouseID PK, Location)`; quan hệ `Delivers` có thực thể kết hợp `DeliveryInfo(StartDate, VehicleType, EndDate)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Publisher(PubID PK, Name)` (1) `Publishes` (N toàn phần) `Book(BookID PK, Title, thuộc tính đa trị Keywords)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Asset(AssetID PK, Value, Type)` chuyên biệt hóa `ISA` thành `Vehicle(PlateNo)` và `Building(Address)`; `Asset` (N toàn phần) `Insures` (1) `InsuranceCompany(CompID PK, Name)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Hospital(HospitalID PK, Name)` (1) `admits` (N toàn phần) `Patient(PatientID PK, Name)` (M) `diagnosed_with` (N) `Disease(DiseaseID PK, Name)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Order(OrderID PK, OrderDate)` (1) `has` (N toàn phần) thực thể yếu `Line(LineNo nét đứt, Qty, UnitPrice)` (N toàn phần) `for` (1) `Product(ProdID PK, ProdName)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Project(ProjectID PK, StartDate, EndDate, Title, Cost, thuộc tính dẫn xuất Duration, thuộc tính đa trị ItemName)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Airline(AirLineID PK, Name)` (1) `Operates(Date)` (M toàn phần) `Flight(FlightID PK, Seats)`, và `Flight` có 2 mối quan hệ `Lands(Time)` (N-1 toàn phần) và `Departs(Time)` (M-1 toàn phần) tới `AirPort(AirPortID PK, Name)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Citizen(CID PK, Name)` (`0..1`) `owns(IssueDate)` (`1`) `Passport(PassportNo PK)`. Ánh xạ phù hợp nhất là:\n- [MCQ] Cho ERD: `Doctor(DID PK, Name)` (M) `Works at(Role, thuộc tính đa trị Schedule)` (N) `Clinic(ClinicID PK, Name)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Citizen(CID PK, Name)` (1) `Owns(IssueDate)` (1 toàn phần bên Passport) `Passport(PassportNo PK, Type)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD đệ qui: `Customer(CustID PK, Name)` liên kết 1 (bên người giới thiệu) - M toàn phần (bên được giới thiệu) qua `Refers`. Ánh xạ đúng là:\n- [MCQ] Cho ERD đệ qui: `COURSE(CID PK, Title, thuộc tính đa trị Topic)` (M) `PREREQ(MinGrade)` (N) `COURSE`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Student(SID PK, Name, Major, thuộc tính đa trị Email)` (N) `enroll(Semester, Grade)` (M) `Course(CID PK, Title)`. Ánh xạ phù hợp nhất là:\n- [MCQ] Cho ERD: `Person(PID PK, Name, Type)` chuyên biệt hóa `ISA` thành `Employee(Position)` và `Customer(Job)`; riêng `Customer` (N) `Purchases(PurchaseDate)` (M) `Product(ProdID PK, Name)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `Employee(EmpID PK, Name)` (M) `Works_On` với thực thể kết hợp `Assignment(StartDate, Role, EndDate)` (N) `Project(ProjectID PK, Title)` (N toàn phần) `located_in` (1) `Office(OfficeID PK, Location)`. Ánh xạ đúng là:\n- [MCQ] Cho ERD: `[Customer] — <places> —< [Order]` (quan hệ 1-N từ Customer sang Order). Hãy chọn lược đồ quan hệ tương ứng:\n\n<!-- PAGE:2 -->\n![Lược đồ ERD Customer places Order](/images/csdl/erd-customer-places-order.png)",
   "chunks": [
@@ -107,7 +107,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:0",
       "item_type": "mcq",
-      "topic_tag": "Phân rã BCNF và Chuẩn hóa",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -128,7 +128,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:1",
       "item_type": "mcq",
-      "topic_tag": "Dạng chuẩn (1NF, 2NF, 3NF, BCNF)",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -149,7 +149,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:2",
       "item_type": "mcq",
-      "topic_tag": "Dạng chuẩn (1NF, 2NF, 3NF, BCNF)",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -170,7 +170,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:3",
       "item_type": "mcq",
-      "topic_tag": "Tìm khóa ứng viên",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -191,7 +191,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:4",
       "item_type": "mcq",
-      "topic_tag": "Phân rã BCNF và Chuẩn hóa",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -212,7 +212,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:5",
       "item_type": "mcq",
-      "topic_tag": "Phân rã BCNF và Chuẩn hóa",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -233,7 +233,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:6",
       "item_type": "mcq",
-      "topic_tag": "Dạng chuẩn (1NF, 2NF, 3NF, BCNF)",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -254,7 +254,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:7",
       "item_type": "mcq",
-      "topic_tag": "Phân rã BCNF và Chuẩn hóa",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -275,7 +275,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:8",
       "item_type": "mcq",
-      "topic_tag": "Tìm khóa ứng viên",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -296,7 +296,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:9",
       "item_type": "mcq",
-      "topic_tag": "Dạng chuẩn (1NF, 2NF, 3NF, BCNF)",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -317,7 +317,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:10",
       "item_type": "mcq",
-      "topic_tag": "Phân rã BCNF và Chuẩn hóa",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -338,7 +338,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:11",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -359,7 +359,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:12",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -380,7 +380,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:13",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -401,7 +401,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:14",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -422,7 +422,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:15",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -443,7 +443,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:16",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -464,7 +464,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:17",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -485,7 +485,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:18",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -506,7 +506,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:19",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -527,7 +527,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:20",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -548,7 +548,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:21",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -569,7 +569,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:22",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -590,7 +590,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:23",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -611,7 +611,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:24",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -632,7 +632,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:25",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -653,7 +653,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:26",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -674,7 +674,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:27",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -695,7 +695,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:28",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -716,7 +716,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:29",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -737,7 +737,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:30",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -758,7 +758,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:31",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -779,7 +779,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:32",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -800,7 +800,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:33",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -821,7 +821,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:34",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -842,7 +842,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:35",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -863,7 +863,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:36",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -884,7 +884,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:37",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -905,7 +905,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:38",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -926,7 +926,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:39",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -947,7 +947,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:40",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -968,7 +968,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:41",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -989,7 +989,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p3.items.json:a186f612307d:mcq:42",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -1008,6 +1008,6 @@
       }
     }
   ],
-  "compiled_at": "2026-12-21T18:55:39.722Z",
+  "compiled_at": "2026-12-22T09:05:40.210Z",
   "used_ai": false
 }

@@ -2,7 +2,7 @@
   "relative_path": "csdl-250-marked.items.json",
   "title": "csdl-250-marked.items",
   "source_type": "docx",
-  "content_hash": "93568b13783633c231bfe0927d8c46ec3d072a64d1f96130b4d2dc8dcf928c33",
+  "content_hash": "7f478cb9868fede1e0beab72f08b9ef6bf16debd8e42300d180058befa0f0074",
   "total_pages": 1,
   "raw_markdown": "<!-- PAGE:1 -->\n# Bộ câu hỏi biên soạn: csdl-250-marked.items\n- [MCQ] Cho lược đồ Cơ Sở Dữ liệu sau: NhanVien ( MaNV, HoNV, TenNV, DiaChi, ThanhPho ) KhachHang( MaKH, TenKH, DiaChi, ThanhPho, SoDu, GioiHanTinDung) HoaDon( MaHD, NgayLapHoaDon, MaKH, MaNV) ChiTietHoaDon (MaHD, MaSP, SoLuong,GiaBan ) SanPham(MaSP,MoTa, NhomHang, KhoHang,GiaGoc) Dựa vào lược đồ Cơ Sở Dữ liệu trên, Tạo câu truy vấn để liệt kê danh sách các sản phẩm có giá từ 50000 đến 100000?\n- [MCQ] Cho lược đồ Cơ sở dữ liệu sau: SINHVIEN(MaSV, HoSV, TenSV, Phai, NgaySinh, DiaChi, DienThoai, MaLop) LOP(MaLop, TenLop, MaKhoa, GVCN) KETQUA(MaSV, MaMH, LanThi, Diem) MONHOC(MaMH, TenMH, SoTinChi) Liệt kê danh sách các sinh viên gồm (MaSV, HoSV, TenSV) có điểm thi môn CSDL cao nhất?\n- [MCQ] _____ của một thực thể trở thành các cột trong một bảng cơ sở dữ liệu.\n- [MCQ] _____ là sự ngăn chặn người dùng không có quyền được truy cập cơ sở dữ liệu.\n- [MCQ] _____ phổ biến bao gồm Access, Oracle, DB2, và SQL Server.\n- [MCQ] Ba loại quan hệ 2 ngôi là:\n- [MCQ] Bạn đang thiết kế một mô hình cơ sở dữ liệu để quản lý sinh viên. Mỗi sinh viên có thể học nhiều hơn một lớp, mỗi lớp có nhiều sinh viên nhưng chỉ được 1 giáo viên dạy. Bạn có 3 thực thể Lớp, Sinh viên, giáo viên trong cơ sở dữ liệu. Dạng quan hệ nào sau đây phải có trong quan hệ giữa Sinh viên và lớp học?\n- [MCQ] Các bảng tính, tài liệu, và trang Web được lưu trong _____.\n- [MCQ] Các bộ dữ liệu trong một quan hệ phải có tính chất:\n- [MCQ] Các yếu tố cơ bản nào được sử dụng trong mô hình E-R?\n- [MCQ] Các yếu tố liên quan đến thuộc tính của đối tượng là?\n- [MCQ] Cách nhanh nhất để xác định số dòng trong một bảng là:\n- [MCQ] Câu lệnh nào sau đây sẽ tước quyền của người dùng đối với cơ sở dữ liệu?\n- [MCQ] Câu lệnh SQL sau đây làm gì? Select * From Customer Where Cust_Type = \"Best\"\n- [MCQ] Câu lệnh truy vấn nào sau đây cho kết quả là cột ProductID trong Table Oder_detail, mỗi ProductID chỉ hiễn thị một lần?\n- [MCQ] Câu lệnh truy vấn nào sau đây dùng để xác định các Productname có ProductID là 10, 11 hoặc 42?\n- [MCQ] Câu lệnh truy vấn nào sau đây dùng để xác định standard prices nhỏ nhất trong table product_v\n- [MCQ] Câu lệnh truy vấn nào sau đây là sai cú pháp?\n- [MCQ] Câu lệnh truy vấn nào sau đây là sai?\n- [MCQ] Câu nào dưới đây đúng?\n- [MCQ] Câu nào sau đây dùng để xoá bảng KhachHang ra khỏi một lược đồ cơ sở dữ liệu?\n- [MCQ] Cấu trúc của một mô hình quan hệ được định nghĩa bởi:\n- [MCQ] Câu truy vấn nào sau đây chứa một lỗi?\n- [MCQ] Cho lược đồ quan hệ D(H, K, I, Y, Z) và tập phụ thuộc hàm C={H K->I Z, K->Y , Y->H }. Phụ thuộc hàm nào sau đây không được suy diễn từ C:\n- [MCQ] Cho bảng SanPham(MaSP, TenSP, DonGia) có khóa chính là [MaSP]. Tạo câu truy vấn để xem giá thấp nhất trong bảng SanPham là bao nhiêu?\n- [MCQ] Cho bảng sau: DonHang(MaDH,MaSP,SoLuong,GiaBan) Để tạo khoá chính cho bảng Donhang (khoá chính gồm 2 Field là MaDH và MaSP). Câu nào sau đây là đúng?\n- [MCQ] Cho bảng sau: SanPham(MaSP,MoTa, NhomHang, KhoHang,GiaGoc, SoLuongTon) Cho biết có bao nhiêu sản phẩm thuộc nhóm hàng 'HW'?\n- [MCQ] Cho bảng sau: SanPham(MaSP,MoTa, NhomHang, KhoHang,GiaGoc, SoLuongTon) Liệt kê danh sách các sản phẩm không chưá trong kho số 3?\n- [MCQ] Cho bảng sau: SinhVien(MaSV,MaKhoaHoc,SoDu) Liệt kê danh sách các sinh viên có số dư trong tài khoản lớn hơn bằng 100000 và nhỏ hơn bằng 500000?\n- [MCQ] Cho bảng SinhVien(MaSV,TenSV,ChuyenNganh) với khóa chính là [Masv, ChuyenNganh]. Các sinh viên có thể học nhiều chuyên ngành khác nhau. Tạo câu truy vấn liệt kê danh sách các sinh viên không thuộc chuyên ngành CNTT.\n- [MCQ] Cho bảng SinhVien(MaSV,TenSV,ThanhPho,ChuyenNganh) với khóa chính là [Masv, ChuyenNganh]. Các sinh viên có thể học nhiều chuyên ngành khác nhau. Cho câu lệnh SELECT của SQL sau: Select MaSV, ChuyenNganh From SinhVien GROUP BY MaSV, ChuyenNganh HAVING ThanhPho='VungTau' Chọn câu trả lời đúng?\n- [MCQ] Cho bảng T(P,O,C) và các phụ thuộc hàm sau: P->O, P->C, C->O. Loại phụ thuộc hàm tồn tại trong lược đồ CSDL trên:\n- [MCQ] Cho bảng TT {Q , I , C , E , B } và tập phụ thuộc hàm sau:Q -> E,B; E -> I,C; Q,C -> I; Bao đóng của {I E B} là:\n- [MCQ] Cho bảng TT {Q , K , J , U , H } và tập phụ thuộc hàm sau: Q -> U,H; U -> K,J; Q,J -> K; Bao đóng của {Q U} là:\n- [MCQ] Cho bảng TT {V , S , J , A , E , D , N } và tập phụ thuộc hàm sau: V, S -> D, N; E -> V , S, J; J, D -> A, N; A, N,J -> D; V, N, S -> E; Bao đóng của {V S} là:\n- [MCQ] Cho bảng Z(U, B, Q, T, A) và tập phụ thuộc hàm sau: H={ U->B Q; Q T->A; U Q->A; B->T; A->U B } Có 4 khóa dự tuyển trong Z là:\n- [MCQ] Cho bảng: NhanVien MaNV TenNV 1 An 2 Hoa Cho câu truy vấn sau SELECT * FROM NhanVien, thứ tự các dòng trả về sẽ dựa trên?\n- [MCQ] Cho biết kết quả của câu truy vấn bằng SQL sau ? Select customer_name, telephone from customers where city in (‘Boston’,’New York’,’Denver’);\n- [MCQ] Cho biết kết quả của câu truy vấn bằng SQL sau ? Select item_no, description from item where weight > 100 and weight < 200;\n- [MCQ] Cho biết kết quả của câu truy vấn bằng SQL sau ? Select min(MoTaSanPham) from SanPham;\n- [MCQ] Cho biết kết quả của câu truy vấn bằng SQL sau ? Select sum(DonGia) as TongDonGia from SanPham where LoaiSanPham = ‘Cotton’;\n- [MCQ] Cho các bảng sau: SinhVien(MaSV,TenSV,DiaChi,MaKhoaHoc) KetQua(MaSV,MaMH,Diem) MonHoc(MaMH,TenMH) Cho câu truy vấn SQL sau: SELECT TenSV, AVG(Diem) FROM SinhVien s,KetQua k WHERE s.MaSV=k.MaSV GROUP BY TenSV HAVING avg(Diem) >70 Kết quả nào sau đây là đúng cho câu truy vấn trên?\n- [MCQ] Cho các bảng sau: KhachHang (MaKH, TenKH, ThanhPho) SanPham(MaSP, TenSP, SoLuong, DonGia) DaiLy (MaDL, TenDL, ThanhPho, HueHong) DatHang (MaDH, NgayDH, MaKH, MaDL, MaSP, SoLuong, ThanhTien). Chọn câu lệnh SQL để giải quyết câu truy vấn sau: Tăng giá cuả mỗi sản phẩm trong bảng SanPham lên 10% cho tất cả các sản phẩm mà khách hàng 'C01' đặt mua.\n- [MCQ] Cho các bảng sau: KhachHang (MaKH, TenKH, ThanhPho) SanPham(MaSP, TenSP, SoLuong, DonGia) DaiLy (MaDL, TenDL, ThanhPho, HueHong) DatHang (MaDH, NgayDH, MaKH, MaDL, MaSP, SoLuong, ThanhTien) Chọn câu lệnh SQL để giải quyết câu query sau. Liệt kê danh sách tên các khách hàng đặt mua sản phẩm 'P02' hoặc đặt mua thông qua đaị lý 'A04'.\n- [MCQ] Cho các lựơc đồ quan hệ sau: NhaCungCap(MaNCC,TenNCC,ThanhPho) SanPham(MaSP,TenSP,Mau) CungCap(MaNCC,MaSP,SoLuong) Hãy cho biết ý nghĩa của lệnh truy vấn sau: Select TenNCC From NhaCungCap X Where Not Exists (Select * From CungCap Y Where X.MaNCC = Y.MaNCC)\n- [MCQ] Cho các phụ thuộc hàm (H I -> D, D -> P) của lược đồ quan hệ N(H I D P), phụ thuộc hàm H -> P có thể được suy ra nhờ vào:\n- [MCQ] Cho các phụ thuộc hàm sau F= (Z Q -> A N C, Z -> C), của lược đồ quan hệ B = (Z,Q,A,N,C) ta có thể suy ra:\n- [MCQ] Cho các phụ thuộc hàm{B Q -> L, L -> H} của lược đồ quan hệ S(B Q L H), phụ thuộc hàm B -> H có thể được suy ra nhờ vào:\n- [MCQ] Cho CSDL gồm các bảng sau: SinhVien(MaSV,TenSV,DiaChi,MaKhoaHoc) KetQua(MaSV,MaMH,Diem) MonHoc(MaMH,TenMH) Cho câu truy vấn SQL sau: SELECT TenMH FROM MonHoc s,KetQua k WHERE s.MaMH=k.MaMH GROUP BY TenMH HAVING Diem >70 Chọn câu trả lời đúng?\n- [MCQ] Cho CSDL gồm các bảng sau: KhachHang(MaKH, TenKH, ThanhPho) SanPham(MaSP, TenSP, SoLuong, DonGia) DaiLy (MaDL, TenDL, ThanhPho, HueHong) DatHang (MaDH, NgayDH, MaKH, MaDL, MaSP, SoLuong, ThanhTien) Chọn câu lệnh SQL để giải quyết câu truy vấn sau: Liệt kê danh sách tên các khách hàng mua sản phẩm 'P02'\n- [MCQ] Cho CSDL gồm các bảng sau: SinhVien(MaSV,TenSV,DiaChi,MaKhoaHoc) KetQua(MaSV,MaMH,Diem) MonHoc(MaMH,TenMH) Cho 2 câu truy vấn SQL sau: SELECT MaSV FROM SinhVien WHERE MaSV not in (Select MaSV from KetQua where MaMH='CSDL') SELECT MaSV FROM SinhVien s WHERE not exists (Select MaSV from KetQua d where MaMH='CSDL' and s.masv=d.masv) Chọn câu trả lời đúng?\n- [MCQ] Cho CSDL gồm các bảng sau: SinhVien(MaSV,TenSV,DiaChi,MaKhoaHoc) KetQua(MaSV,MaMH,Diem) MonHoc(MaMH,TenMH) Cho câu truy vấn SQL sau: SELECT TenSV FROM SinhVien s,KetQua k WHERE s.MaSV =k.MaSV and Diem is null Chọn câu trả lời đúng?\n- [MCQ] Cho CSDL gồm các bảng sau: SinhVien(MaSV,TenSV,DiaChi,MaKhoaHoc) KetQua(MaSV,MaMH,Diem) MonHoc(MaMH,TenMH) Cho câu truy vấn SQL sau: SELECT TenSV,Avg(Diem) FROM SinhVien s,KetQua k WHERE s.MaSV =k.MaSV Chọn câu trả lời đúng?\n- [MCQ] Cho CSDL gồm các bảng: SinhVien(MaSV,TenSV,DiaChi,MaKhoaHoc) KetQua(MaSV,MaMH,Diem) MonHoc(MaMH,TenMH) Cho 2 câu truy vấn SQL sau: SELECT MaSV FROM SinhVien WHERE MaSV not in (Select MaSV from KetQua where MaMH='CSDL') SELECT MaSV FROM SinhVien WHERE not exists (Select MaSV from KetQua where MaMH='CSDL' ) Chọn câu trả lời đúng?\n- [MCQ] Cho lược đồ B(P, Z, X, E) đạt BCNF, có khóa chính là P. Phụ thuộc hàm nào sau đây không là của B?\n- [MCQ] Cho lược đồ Cơ Sở Dữ liệu sau: NhanVien ( MaNV, HoNV, TenNV, DiaChi, ThanhPho ) KhachHang( MaKH, TenKH, DiaChi, ThanhPho, SoDu, GioiHanTinDung) HoaDon( MaHD, NgayLapHoaDon, MaKH, MaNV) ChiTietHoaDon (MaHD, MaSP, SoLuong,GiaBan ) SanPham(MaSP,MoTa, NhomHang, KhoHang,GiaGoc) Dựa vào lược đồ Cơ Sở Dữ liệu trên,Hãy liệt kê tất cả các thông tin Khách hàng có giới hạn tín dụng là 7500.\n- [MCQ] Cho lược đồ Cơ sở dữ liệu sau: SinhVien(MaSV, HoSV, TenSV, Phai, NgaySinh, DiaChi, DienThoai, MaLop) Lop(MaLop, TenLop, MaKhoa, GVCN) KetQua(MaSV, MaMH, LanThi, Diem) MonHoc(MaMH, TenMH, SoTinChi) Liệt kê danh sách các sinh viên có điểm điểm trung bình cao nhất. Danh sách gồm (MaSV, HoSV, TenSV,DiemTrungBinh)?\n- [MCQ] Cho lược đồ CSDL gồm các bảng sau: KhachHang(MaKH, TenKH, ThanhPho) SanPham(MaSP, TenSP, SoLuong, DonGia) DaiLy (MaDL, TenDL, ThanhPho, HueHong) DatHang(MaDH, NgayDH, MaKH, MaDL, MaSP, SoLuong, ThanhTien) Chọn câu lệnh SQL để giải quyết câu truy vấn sau. Liệt kê tên các sản phẩm mà có từ hai khách hàng trở lên đặt hàng.\n- [MCQ] Cho lược đồ CSDL sau: NhanVien ( MaNV, HoNV, TenNV, DiaChi, ThanhPho ) KhachHang( MaKH, TenKH, DiaChi, ThanhPho, SoDu, GioiHanTinDung) HoaDon( MaHD, NgayLapHoaDon, MaKH, MaNV) ChiTietHoaDon (MaHD, MaSP, SoLuong,GiaBan ) SanPham(MaSP,MoTa, NhomHang, KhoHang,GiaGoc) Dựa vào lược đồ Cơ Sở Dữ liệu trên, Liệt kê ra sản phẩm có giá lớn nhất?\n- [MCQ] Cho lược đồ quan hệ R(patient, consultant, hospital, address, date, time) với Khoa chính: (patient, consultant). Xác định dạng chuẩn cao nhất của R?\n- [MCQ] Cho lược đồ quan hệ gồm: NhaCungCap(MaNCC,TenNCC,ThanhPho) HangHoa(MaHang,TenHang,MauSac) CungUng(MaNCC,MaHang,SoLuong) Tạo câu truy vấn SQL để tìm các sản phẩm được cung ứng bởi tất cả các nhà cung cấp.\n- [MCQ] Cho lược đồ quan hệ gồm: NhaCungCap(MaNCC,TenNCC,ThanhPho) HangHoa(MaHang,TenHang,MauSac) CungUng(MaNCC,MaHang,SoLuong) Tạo câu truy vấn SQL để tính tổng số lượng của từng sản phẩm đã cung ứng?\n- [MCQ] Cho lược đồ quan hệ gồm: PhongBan(MaPB,TenPB,NganSach) NhanVien(MaNV,TenNV,ThanhPho,Luong,MaPB) Sùng SQL để tạo câu truy vấn sau: Liệt kê tên các phòng ban có ngân sách ít hơn tổng tiền lương cuả các nhân viên làm việc trong phòng ban đó?\n- [MCQ] Cho lược đồ quan hệ Q(A,B,C,D) và tập phụ thuộc hàm F={AB->CD, B->C,C->D}. Phụ thuộc hàm nào là dư thưà?\n- [MCQ] Cho lược đồ quan hệ R và tập các phụ thuộc hàm F={AB->E, AG->I, BE->I, E->G, GI->H}. Phụ thuộc hàm nào sau đây được suy ra từ F?\n- [MCQ] Cho lược đồ quan hệ R(A,B,C,D) và tập phụ thuộc hàm F={A->BC, B->D,AB->D}. Phụ thuộc hàm nào là dư thưà?\n- [MCQ] Cho lược đồ quan hệ R(B,K,Q,A,O) với tập phụ thuộc hàm F={BK->QO, K->A, A- >B}. Phụ thuộc hàm nào sau đây không được dẫn xuất ra từ F?\n- [MCQ] Cho lược đồ quan hệ R(Emp#,Dept#,City) và khóa K(Emp#,Dept#), tập phụ thuộc hàm F: F = {Emp# -> City, Emp# -> Dept#, Dept# -> City, Emp#,Dept# -> City}, Tập phụ thuộc hàm nào sau đây là phủ tối thiểu của F?\n- [MCQ] Cho lược đồ quan hệ R(I,V,H,P,O,F,M) với tập phụ thuộc hàm F={IV->FM, O->IVH, HF->PM, HPM->F, IVM->O}. Bao đóng của {I V} là:\n- [MCQ] Cho lược đồ quan hệ R(J, F, Z, G) với tập phụ thuộc hàm F={J F->Z G, F Z->J G}. Bao đóng của {J F} là:\n- [MCQ] Cho lược đồ quan hệ R(N,W,R,B,C) với tập phụ thuộc hàm F={N->W, W->R, N->B, C->N, B->C}. Tập thuộc tính nào sau đây không phải là khóa?\n- [MCQ] Cho lược đồ quan hệ R(P, G, I, F, O) với tập phụ thuộc hàm F={P->G, G->I, GI->P, P->F, O->P, F->O}. Tập thuộc tính nào sau đây không phải là khóa?\n- [MCQ] Cho lược đồ quan hệ R(V,Z,W,Y,F) với tập phụ thuộc hàm F={UX->VB, X->N, N->U}. Phụ thuộc hàm nào sau đây không được suy diễn từ F:\n- [MCQ] Cho lược đồ quan hệ R(W,B,F,K,A) với tập phụ thuộc hàm F={WB->F, FK->A, F->W, A->K}. Bao đóng của tập thuộc tính {W, B, A} đối với F là:\n- [MCQ] Cho lược đồ quan hệ sau: Sach(TenSach,TacGia,NamXB,NhaXB) Chúng ta có thể suy ra phụ thuộc hàm:\n- [MCQ] Cho quan hệ student(sno, sname, cname, cno) với tập các khóa của student K={ (sno, cno),(sname, cname)}. Xác định dạng chuẩn cao nhất của student:\n- [MCQ] Cho quan hệ (A,B,C), nếu A -> B, A -> C, và B -> C , câu nào sau đây đúng?\n- [MCQ] Cho quan hệ CungUng(MaNCC,MaHang,SoLuong) câu truy vấn SQL nào sao đây tương đương với phép chiếu (project) trong đại số quan hệ dựa trên cột MaNCC?\n- [MCQ] Cho quan hệ CungUng(MaNCC,MaHang,SoLuong) Câu truy vấn SQL nào sao đây tương ứng với phép chiếu (project) và phép chọn (selection) trong đại số quan hệ ?\n- [MCQ] Cho quan hệ R([F,Z],C,K,S) ít nhất là đạt dạng chuẩn 3. Phụ thuộc hàm nào sau đây bị vi phạm?\n- [MCQ] Để giới hạn số dòng bị trùng trong câu truy vấn, Từ khóa nào nào sao đây được sử dụng trong câu lệnh Select?\n- [MCQ] Để lấy tất cả các dòng trong hai Table A và B ta dùng toán tử?\n- [MCQ] Để sửa đổi cấu trúc của bảng ta sử dụng lệnh:\n- [MCQ] Để thay đổi dữ liệu hiện thời trong một bảng, bạn sẽ sử dụng lệnh _____.\n- [MCQ] Đếm (Count), Tổng (Sum), Trung bình (Avg), Tối đa (Max), và Tối thiểu (Min) là một số trong các hàm thống kê (statistics) sẵn có hoặc các hàm _____ có thể được sử dụng trong một truy vấn.\n- [MCQ] Điều kiện nào sau đây trong một quan hệ luôn luôn đạt dạng chuẩn 2 (2NF)\n- [MCQ] Điều kiện để 2 bảng có thể kết (join) với nhau là:\n- [MCQ] Dữ liệu mô tả đầy đủ về một đối tượng gọi là?\n- [MCQ] Gỉa sử lược đồ quan hệ R(A,B,C,D) đạt 3NF. Phụ thuộc hàm nào sau đây là không thuộc tâp phụ thuộc hàm F của R?\n- [MCQ] Gỉa sử quan hệ R([K, W], U ,I, Z) đạt 3NF. Phụ thuộc hàm nào sau đây là sai?\n- [MCQ] Hàm dùng để tính tổng các giá trị của cột kiểu number là:\n- [MCQ] Hàm nào sau đây dùng để tính tổng các giá trị của cột thuộc kiểu number?\n- [MCQ] Họ tên, ngày sinh, số CMND của một người là ví dụ cho:\n- [MCQ] Khi hai hoặc nhiều bảng kết với nhau thì có bao nhiêu lần từ khóa WHERE được dùng?\n- [MCQ] Khi mỗi một thuộc tính không khoá đều được xác định bởi cả khoá chính, thì quan hệ này ít nhất cũng thuộc dạng chuẩn sau:\n- [MCQ] Khi ta nói đến một quan hệ gồm có n-bộ (tuple), n ở đây có nghĩa là:\n- [MCQ] Khi tạo một khóa ngoại, chúng ta cũng tạo một?\n- [MCQ] Khi thực hiện câu lệnh SQL để xóa cấu trúc của một bảng, điều gì xảy ra đối với dữ liệu chứa trong bảng đó?\n- [MCQ] Khoá _____ của một bảng là cột hoặc một tập hợp các cột mà các cột này chỉ xác định một dòng đã cho trong bảng đó.\n- [MCQ] Khoá được định nghiã trên một thuộc tính hoặc một tập thuộc tính như sau:\n- [MCQ] Không có mệnh đề Where trong một câu lệnh Delete có ảnh hưởng gì?\n- [MCQ] Ký hiệu X->Y được đọc là?\n- [MCQ] Lệnh nào sau đây được dùng để thiết lập khóa ngoại:\n- [MCQ] Cho bảng NhanVien(MaNV, HoTenNV, MaPB, Luong). Liệt kê danh sách tất cả các nhân viên và được sắp xếp giảm dần theo lương?\n- [MCQ] Lược đồ ER giúp chúng ta trong việc?\n- [MCQ] Lược đồ quan hệ (Relation Schema) là:\n- [MCQ] Lược đồ quan hệ R đạt dạng chuẩn 3 nếu:\n- [MCQ] Mệnh đề FROM trong ngôn ngữ truy vấn dữ liệu SQL có tác dụng:\n- [MCQ] Mệnh đề nào sau đây được dùng để nhập dữ liệu vào bảng publishers\n- [MCQ] Mệnh đề nào trong câu truy vấn giới hạn số cột sẽ trả về?\n- [MCQ] Mệnh đề Order By trong câu lệnh SQL dùng để sắp sếp dữ liệu kết quả truy vấn. Ta có những phương pháp sắp xếp nào?\n- [MCQ] Mô hình dữ liệu sử dụng trong các hệ quản trị cơ sở dữ liệu là mô hình nào?\n- [MCQ] Mối kết hợp giữa hai thực thể SINH VIÊN và MÔN HỌC được diễn giải như sau: mỗi sinh viên phải đăng ký ít nhất một môn học và có thể đăng ký nhiều môn. Mỗi môn học có thể có nhiều sinh viên đăng ký, nhưng có thể không có sinh viên nào đăng ký. Như vậy mối kết hợp giữa SINH VIÊN và MÔN HỌC là ?\n- [MCQ] Một lược đồ quan hệ đạt BCNF thì sẽ đạt chuẩn:\n- [MCQ] Một _____ có thể gán các mật khẩu cho những người dùng có quyền, và chỉ những người dùng đó mới có thể truy cập cơ sở dữ liệu khi nhập mật khẩu được chấp nhận.\n- [MCQ] Một bảng có một khoá duy nhất (unique key). Một câu truy vấn thực hiện một phép kết bằng trên bảng này với chính nó thông qua khoá này. Bảng này có n dòng. Một dòng có giá trị khoá là rỗng (null). Kết quả cuả câu truy vấn trả về bao nhiêu dòng?\n- [MCQ] Một bảng có một khoá duy nhất. Một câu truy vấn thực hiện thao tác kết trên bảng sử dụng khoá này. Bảng có n hàng. Một hàng có 1 giá trị cuả khoá là rỗng ('null') . Query trả về kết quả là bao nhiêu dòng?\n- [MCQ] Một bảng đạt dạng chuẩn 1 (1NF):\n- [MCQ] Một bảng đạt dạng chuẩn 3 (3NF):\n- [MCQ] Một bảng đạt dạng chuẩn BC (BCNF) nếu:\n- [MCQ] Một bảng đạt dạng chuẩn thứ nhất (1NF) nếu _____.\n- [MCQ] Một bảng mà không có sự lặp lại ở một nhóm trị, với khoá chính chỉ có một thuộc tính, và có một phụ thuộc bắc cầu vi phạm. Vậy bảng này ở dạng chuẩn nào?\n- [MCQ] Một cơ sở dữ liệu có _____ nếu dữ liệu trong nó thoả mãn tất cả các ràng buộc về tính nguyên vẹn nhất định.\n- [MCQ] Một field dùng để định danh 1 dòng dữ liệu trong bảng gọi là?\n- [MCQ] Một giá trị 'null' được gán vào một thuộc tính nào đó hàm ý là:\n- [MCQ] Một hệ quản trị cơ sở dữ liệu là phần mềm:\n- [MCQ] Một kết hợp giữa các thực thể được gọi là một _____.\n- [MCQ] Một khoá tối tiểu mà có thể thay thế cho khoá chính của một bảng được gọi là gì?\n- [MCQ] Một loại query được đặc trong mệnh đề WHERE hoặc HAVING cuả một câu Query khác được gọi là:\n- [MCQ] Một lược đồ quan hệ đạt 2NF thì sẽ đạt chuẩn:\n- [MCQ] Một lược đồ quan hệ đạt 3NF thì sẽ đạt chuẩn:\n- [MCQ] Một lược đồ quan hệ gồm:\n- [MCQ] Một nhân viên quản lý một nhân viên khác là ví dụ tốt nhất của?\n- [MCQ] Một nhược điểm của một hệ thống cơ sở dữ liệu là _____.\n- [MCQ] Nếu có các phụ thuộc hàm sau ($A \\to B$, $B \\to C$) trong lược đồ CSDL $R(A,B)$ và $S(B,C)$ thì phép kết giữa $R$ và $S$ sẽ:\n- [MCQ] Nếu không có thuộc tính không khóa nào là không phụ thuộc vào một phần của khóa chính, thì quan hệ đó phải ở dạng chuẩn:\n- [MCQ] Nếu $NK \\to ME$ là một phụ thuộc hàm của lược đồ quan hệ $H(N,K,M,E)$, thì:\n- [MCQ] Nếu quan hệ $R$ được phân rã thành $\\{R_1, R_2, R_3, \\dots, R_n\\}$ và sự phân rã này bảo toàn thông tin thì:\n- [MCQ] Người sử dụng có thể hiểu được một cơ sở dữ liệu thông qua một tập hợp các bảng, đó gọi là mô hình gì?\n- [MCQ] Nguyên tắc chỉ đạo trong thiết kế CSDL là:\n- [MCQ] Nguyên tắc chỉ đạo trong việc chuẩn hoá CSDL:\n- [MCQ] Những đặc tính cơ bản để phân biệt DBMS với các hệ thống lập trình khác?\n- [MCQ] Nơi có thể lưu trữ dữ liệu của các ứng dụng. Trong hệ thống CSDL gọi là:\n- [MCQ] Phát biểu nào sau đây không phải là một lược đồ quan hệ?\n- [MCQ] Phép toán nào sau đây trong đại số quan hệ yêu cầu tất cả các bảng phải có cùng tập thuộc tính?\n- [MCQ] Phép toán nào trong đại số học (algebra) bao gồm từ OVER, tiếp đó là một danh sách các cột?\n- [MCQ] Phép toán nào trong đại số học quan hệ lấy một tập hợp con dọc của một bảng?\n- [MCQ] Phép toán nào trong đại số quan hệ được sử dụng để lấy một tập kết hợp gồm mọi dòng trong bảng thứ nhất với mọi dòng trong bảng thứ hai.\n- [MCQ] Quan hệ (Relation), bộ (Tuple), thuộc tính (Attribute) thì đồng nghĩa tương ứng theo thứ tự sau:\n- [MCQ] Quan hệ nhiều-nhiều (n-n) trong lược đồ ERD có thể được trình bày trong mô hình quan hệ bởi:\n- [MCQ] Ràng buộc CHECK có thể được cài đặt trong câu lệnh nào sau đây?\n- [MCQ] Ràng buộc tòan vẹn nào sao đây sẽ tự động tạo ra một chỉ mục (index) khi được định nghĩa?\n- [MCQ] SinhVien (MaSV, HoSV, TenSV, DiaChi, ThanhPho,MaVung) Dựa vào lược đồ quan hệ trên, Liệt kê danh sách các sinh viên có tên bắt đầu là N?\n- [MCQ] SinhVien (MaSV, HoSV, TenSV, DiaChi, ThanhPho,MaVung) Dựa vào lược đồ quan hệ trên, thay đổi mã vùng cuả của sinh viên ở Tp.HCM thành 08?\n- [MCQ] Sự phân biệt giữa dữ liệu và thông tin nào sau đây là chính xác nhất?\n- [MCQ] Tạo lập một Cơ Sở dữ liệu là quá trình:\n- [MCQ] Tất cả các hàm sau đây được xây dựng sẳn trong SQL, ngoại trừ:\n- [MCQ] Phép toán nào sau đây, chỉ có hiệu lực khi thực hiện trên các quan hệ trong cùng lược đồ CSDL\n- [MCQ] Thuộc tính mà xác định duy nhất một bộ trong một quan hệ được gọi là:\n- [MCQ] Phép toán nào sau đây dùng để lấy các dòng dữ liệu có trong cả hai Table A và B.\n- [MCQ] Trong câu lệnh truy vấn dữ liệu, mệnh đề nào dùng để giới hạn số cột?\n- [MCQ] Trong lệnh cập nhật dữ liệu, nếu ta không dùng mệnh đề WHERE thì:\n- [MCQ] Trong mô hình dữ liệu quan hệ, các đặc trưng riêng của đối tượng được gọi là?\n- [MCQ] Trong SQL để định nghĩa một số DECIMAL có tối đa 7 số, có 4 chữ số thập phân. Ta khai báo:\n- [MCQ] Trong SQL, tên bảng (Table Name) phải duy nhất _______________________________.\n- [MCQ] Xét hai quan hệ R và S. Hãy cho biết kết quả của lệnh truy vấn sau: Select A From R Where B = ANY (Select B From S) R A B C ----------- a1 b1 c1 a1 b2 c2 a2 b1 c1 a2 b3 c2 a2 b3 c3 a4 b3 c3 S B C --------- b1 c1 b2 c2 b4 c3 b5 c2\n- [MCQ] Xét lược đồ quan hệ $R(T,V,X,P,K)$ với tập phụ thuộc hàm $F = \\{TV \\to X,\\ XP \\to K,\\ X \\to T,\\ K \\to P\\}$. Bao đóng của tập $\\{T, V, K\\}$ là:\n- [MCQ] Xét quan hệ $R$ với tập thuộc tính $\\{B, C, V, K, M\\}$ và tập phụ thuộc hàm $F = \\{B \\to C,\\ CV \\to M,\\ MK \\to B\\}$. Hãy xác định tất cả các khóa của $R$.\n- [MCQ] Xét $R(A,B,C)$ với tập phụ thuộc hàm $F = \\{A \\to BC;\\ A \\to C;\\ B \\to C\\}$. Phụ thuộc hàm nào trong $F$ là dư thừa?\n- [MCQ] Xét $R(E,J,C,Q,G)$. Phụ thuộc hàm nào sau đây trong tập $F = \\{E \\to J;\\ EQ \\to C;\\ QJ \\to G;\\ J \\to C\\}$ là dư thừa?\n- [MCQ] Xét $R(K,G,B,H,Z,C)$ với tập phụ thuộc hàm $F = \\{K \\to G,\\ K \\to B,\\ BH \\to Z,\\ BH \\to C,\\ G \\to Z\\}$. Phụ thuộc hàm nào sau đây không được suy ra từ $F$?\n- [MCQ] Cho lược đồ quan hệ $R(B,F,D,H,I)$ và tập phụ thuộc hàm $T = \\{B \\to HI,\\ H \\to FD,\\ BD \\to F\\}$. Tìm bao đóng của tập thuộc tính $\\{B, H\\}$.\n- [MCQ] Cho lược đồ quan hệ $R(B,P,V,L,H)$ và tập phụ thuộc hàm $F = \\{B \\to P,\\ P \\to V,\\ PV \\to B,\\ B \\to L,\\ H \\to B,\\ L \\to H\\}$. Tập thuộc tính nào sau đây không phải là khóa?\n- [MCQ] Cho lược đồ quan hệ $R(C,A,M,I,Z)$ và tập phụ thuộc hàm $T = \\{C \\to IZ,\\ I \\to AM,\\ CM \\to A\\}$. Tìm bao đóng của tập thuộc tính $\\{A, I, Z\\}$.\n- [MCQ] Cho lược đồ quan hệ $R(E,S,J,W,N)$ và tập phụ thuộc hàm $F = \\{ES \\to JN,\\ S \\to W,\\ W \\to E\\}$. Phụ thuộc hàm nào sau đây không được suy diễn ra từ tập $F$?\n- [MCQ] Cho lược đồ quan hệ $R(F,B,K,C,I)$ và tập phụ thuộc hàm $T = \\{FB \\to KI,\\ B \\to C,\\ C \\to F\\}$. Phụ thuộc hàm nào sau đây không được suy diễn ra từ tập $T$?\n- [MCQ] Cho lược đồ quan hệ $R(I,Q,N,C,H)$ và tập phụ thuộc hàm $F = \\{IQ \\to NH,\\ Q \\to C,\\ C \\to I\\}$. Phụ thuộc hàm nào sau đây không được suy diễn ra từ tập $F$?\n- [MCQ] SQL cung cấp một số các hàm thống kê theo nhóm. Hàm nào sau đây không có trong SQL?",
   "chunks": [
@@ -307,7 +307,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:0",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -328,7 +328,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:1",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -349,7 +349,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:2",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -370,7 +370,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:3",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -391,7 +391,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:4",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -412,7 +412,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:5",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -433,7 +433,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:6",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -454,7 +454,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:7",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -475,7 +475,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:8",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -496,7 +496,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:9",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -517,7 +517,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:10",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -538,7 +538,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:11",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -559,7 +559,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:12",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -580,7 +580,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:13",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -601,7 +601,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:14",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -622,7 +622,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:15",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -643,7 +643,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:16",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -664,7 +664,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:17",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -685,7 +685,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:18",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -706,7 +706,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:19",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -727,7 +727,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:20",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -748,7 +748,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:21",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -769,7 +769,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:22",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -790,7 +790,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:23",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -811,7 +811,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:24",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -832,7 +832,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:25",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -853,7 +853,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:26",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -874,7 +874,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:27",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -895,7 +895,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:28",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -916,7 +916,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:29",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -937,7 +937,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:30",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -958,7 +958,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:31",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -979,7 +979,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:32",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1000,7 +1000,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:33",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1021,7 +1021,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:34",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1042,7 +1042,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:35",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1063,7 +1063,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:36",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1084,7 +1084,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:37",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1105,7 +1105,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:38",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1126,7 +1126,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:39",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1147,7 +1147,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:40",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1168,7 +1168,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:41",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1189,7 +1189,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:42",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1210,7 +1210,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:43",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1231,7 +1231,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:44",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1252,7 +1252,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:45",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1273,7 +1273,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:46",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1294,7 +1294,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:47",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1315,7 +1315,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:48",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1336,7 +1336,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:49",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1357,7 +1357,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:50",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1378,7 +1378,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:51",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1399,7 +1399,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:52",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1420,7 +1420,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:53",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1441,7 +1441,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:54",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1462,7 +1462,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:55",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1483,7 +1483,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:56",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1504,7 +1504,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:57",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1525,7 +1525,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:58",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1546,7 +1546,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:59",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1567,7 +1567,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:60",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1588,7 +1588,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:61",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1609,7 +1609,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:62",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1630,7 +1630,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:63",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1651,7 +1651,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:64",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1672,7 +1672,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:65",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1693,7 +1693,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:66",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1714,7 +1714,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:67",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1735,7 +1735,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:68",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1756,7 +1756,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:69",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1777,7 +1777,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:70",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1798,7 +1798,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:71",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1819,7 +1819,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:72",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1840,7 +1840,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:73",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1861,7 +1861,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:74",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1882,7 +1882,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:75",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1903,7 +1903,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:76",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1924,7 +1924,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:77",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1945,7 +1945,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:78",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1966,7 +1966,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:79",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1987,7 +1987,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:80",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2008,7 +2008,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:81",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2029,7 +2029,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:82",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2050,7 +2050,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:83",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2071,7 +2071,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:84",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2092,7 +2092,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:85",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2113,7 +2113,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:86",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2134,7 +2134,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:87",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2155,7 +2155,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:88",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2176,7 +2176,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:89",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2197,7 +2197,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:90",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2218,7 +2218,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:91",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2239,7 +2239,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:92",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2260,7 +2260,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:93",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2281,7 +2281,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:94",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2302,7 +2302,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:95",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2323,7 +2323,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:96",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2344,7 +2344,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:97",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2365,7 +2365,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:98",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2386,7 +2386,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:99",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2407,7 +2407,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:100",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2428,7 +2428,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:101",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2449,7 +2449,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:102",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2470,7 +2470,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:103",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2491,7 +2491,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:104",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2512,7 +2512,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:105",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2533,7 +2533,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:106",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2554,7 +2554,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:107",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2575,7 +2575,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:108",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2596,7 +2596,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:109",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2617,7 +2617,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:110",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2638,7 +2638,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:111",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2659,7 +2659,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:112",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2680,7 +2680,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:113",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2701,7 +2701,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:114",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2722,7 +2722,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:115",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2743,7 +2743,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:116",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2764,7 +2764,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:117",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2785,7 +2785,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:118",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2806,7 +2806,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:119",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2827,7 +2827,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:120",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2848,7 +2848,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:121",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2869,7 +2869,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:122",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2890,7 +2890,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:123",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2911,7 +2911,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:124",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2932,7 +2932,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:125",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2953,7 +2953,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:126",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2974,7 +2974,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:127",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2995,7 +2995,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:128",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3016,7 +3016,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:129",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3037,7 +3037,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:130",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3058,7 +3058,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:131",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3079,7 +3079,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:132",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3100,7 +3100,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:133",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3121,7 +3121,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:134",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3142,7 +3142,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:135",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3163,7 +3163,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:136",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3184,7 +3184,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:137",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3205,7 +3205,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:138",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3226,7 +3226,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:139",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3247,7 +3247,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:140",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3268,7 +3268,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:141",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3289,7 +3289,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:142",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3310,7 +3310,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:143",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3331,7 +3331,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:144",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3352,7 +3352,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:145",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3373,7 +3373,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:146",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3394,7 +3394,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:147",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3415,7 +3415,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:148",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3436,7 +3436,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:149",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3457,7 +3457,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:150",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3478,7 +3478,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:151",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3499,7 +3499,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:152",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3520,7 +3520,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:153",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3541,7 +3541,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:154",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3562,7 +3562,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:155",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3583,7 +3583,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:156",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3604,7 +3604,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:157",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3625,7 +3625,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:158",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3646,7 +3646,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:159",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3667,7 +3667,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:160",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3688,7 +3688,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:161",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3709,7 +3709,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:162",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3730,7 +3730,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:163",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3751,7 +3751,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:164",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3772,7 +3772,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:165",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3793,7 +3793,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:166",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3814,7 +3814,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:167",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3835,7 +3835,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:168",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3856,7 +3856,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:169",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3877,7 +3877,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:170",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3898,7 +3898,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:171",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3919,7 +3919,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:172",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3940,7 +3940,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:173",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3961,7 +3961,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:174",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3982,7 +3982,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:175",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -4003,7 +4003,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:176",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -4024,7 +4024,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-250-marked.items.json:172ff43d766d:mcq:177",
       "item_type": "mcq",
-      "topic_tag": "Cơ sở dữ liệu tổng hợp",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -4043,6 +4043,6 @@
       }
     }
   ],
-  "compiled_at": "2026-12-21T18:55:39.583Z",
+  "compiled_at": "2026-12-22T09:05:40.055Z",
   "used_ai": false
 }

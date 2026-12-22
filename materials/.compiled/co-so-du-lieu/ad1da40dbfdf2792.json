@@ -2,7 +2,7 @@
   "relative_path": "csdl-essay-luyen-tap-sql.items.json",
   "title": "csdl-essay-luyen-tap-sql.items",
   "source_type": "docx",
-  "content_hash": "32295a7111a2759faf9303d9e49aa8297aadc0d242b11af34ad6763b46e1c4fb",
+  "content_hash": "ad1da40dbfdf279222eb2232bba24900955d9cbb81d8a70203530becfd870a2f",
   "total_pages": 12,
   "raw_markdown": "<!-- PAGE:1 -->\n# Bộ câu hỏi biên soạn: csdl-essay-luyen-tap-sql.items\n- [Tự luận] **[SQL94] Consecutive number**\n\nTìm tất cả các giá trị `num` xuất hiện **liên tiếp ít nhất 3 lần** trong bảng `Logs`, dựa trên thứ tự tăng liên tiếp của cột `id`. Kết quả trả về một cột đặt tên là `ConsecutiveNums` và không trùng lặp.\n\n**Lược đồ bảng (suy ra từ lời giải tham khảo):**\n- `Logs(id, num)` — trong đó `id` là định danh nguyên tăng liên tiếp từng đơn vị, `num` là giá trị cần kiểm tra chuỗi liên tiếp.\n- [Tự luận] **[SQL95] Big Countries**\n\nTìm tên quốc gia (`name`), dân số (`population`) và diện tích (`area`) của các quốc gia lớn trong bảng `World`. Một quốc gia được xem là lớn nếu có diện tích tối thiểu `3000000` **hoặc** dân số tối thiểu `25000000`.\n\n**Lược đồ bảng (suy ra từ lời giải tham khảo):**\n- `World(name, population, area)` — lưu thông tin tên quốc gia, dân số và diện tích.\n- [Tự luận] **[SQL96] Replace Employee ID with unique identify (SQL Server)**\n\nHiển thị mã định danh duy nhất (`unique_id`) và tên nhân viên (`name`) cho toàn bộ nhân viên trong bảng `Employees`. Nếu một nhân viên chưa có `unique_id` tương ứng trong bảng `EmployeeUNI`, vẫn phải giữ lại nhân viên đó và hiển thị `NULL` ở cột `unique_id`.\n\n**Lược đồ bảng (suy ra từ lời giải tham khảo):**\n- `Employees(id, name)` — danh sách nhân viên.\n- `EmployeeUNI(id, unique_id)` — ánh xạ từ `id` nhân viên sang mã định danh duy nhất `unique_id`.\n- [Tự luận] **[SQL97] Average time of process per machine**\n\nTính thời gian xử lý trung bình của mỗi máy (`machine_id`) trong bảng `Activity`, làm tròn đến 3 chữ số thập phân và đặt tên cột là `processing_time`. Mỗi tiến trình (`process_id`) trên một máy đều có một bản ghi `activity_type = 'start'` và một bản ghi `activity_type = 'end'`; thời gian xử lý một tiến trình bằng hiệu `timestamp` lúc `'end'` trừ đi `timestamp` lúc `'start'`.\n\n**Lược đồ bảng (suy ra từ lời giải tham khảo):**\n- `Activity(machine_id, process_id, activity_type, timestamp)` — ghi lại thời điểm bắt đầu (`'start'`) và kết thúc (`'end'`) của từng tiến trình trên từng máy.\n- [Tự luận] **[SQL98] Delete duplicate emails**\n\nXóa toàn bộ các bản ghi bị trùng lặp địa chỉ `email` trong bảng `Person`, chỉ **giữ lại duy nhất một bản ghi có `id` nhỏ nhất** cho mỗi địa chỉ `email`.\n\n**Lược đồ bảng (suy ra từ lời giải tham khảo):**\n- `Person(id, email)` — trong đó `id` là khóa chính định danh từng dòng, `email` là địa chỉ email có thể bị lặp lại.\n- [Tự luận] **[SQL99] Find custom referee**\n\nTìm tên (`name`) của tất cả khách hàng trong bảng `Customer` **không** được giới thiệu bởi khách hàng có `id = 2` (bao gồm cả những khách hàng không có người giới thiệu, tức `referee_id` là `NULL`).\n\n**Lược đồ bảng (suy ra từ lời giải tham khảo):**\n- `Customer(name, referee_id)` — lưu tên khách hàng và mã người giới thiệu (có thể nhận giá trị `NULL`).\n- [Tự luận] **[SQL100] Recycle and low fat product**\n\n<!-- PAGE:2 -->\nTìm mã sản phẩm (`product_id`) của những sản phẩm trong bảng `Products` **vừa** ít béo (`low_fats = 'Y'`) **vừa** có thể tái chế (`recyclable = 'Y'`).\n\n**Lược đồ bảng (suy ra từ lời giải tham khảo):**\n- `Products(product_id, low_fats, recyclable)` — trong đó `low_fats` và `recyclable` lưu cờ `'Y'` / `'N'`.\n- [Tự luận] **[SQL101] Not boring movie**\n\nLấy thông tin đầy đủ các bộ phim trong bảng `Cinema` có mã `id` là **số lẻ** và phần mô tả (`description`) **khác** `'boring'`. Kết quả sắp xếp theo điểm đánh giá (`rating`) **giảm dần**.\n\n**Lược đồ bảng (suy ra từ lời giải tham khảo):**\n- `Cinema(id, description, rating, ...)` — bảng lưu thông tin phim (lời giải dùng `SELECT *`).\n- [Tự luận] **[SQL102] Rising temperature**\n\nTìm tất cả các `id` trong bảng `Weather` có nhiệt độ (`temperature`) **cao hơn ngày liền kề trước đó** (cách đúng 1 ngày theo cột `recordDate`).\n\n**Lược đồ bảng (suy ra từ lời giải tham khảo):**\n- `Weather(id, recordDate, temperature)` — lưu mã bản ghi, ngày ghi nhận và nhiệt độ của ngày đó.\n- [Tự luận] **[SQL103] Liệt kê 2 khóa học theo tên giảng viên (sắp xếp theo tên giảm dần)**\n\nTruy vấn thông tin giảng dạy của **2 khóa học đầu tiên** khi sắp xếp theo tên/họ giảng viên (`I.lname`) theo thứ tự **giảm dần**.\n\n**Lược đồ bảng (suy ra từ lời giải tham khảo):**\n- `Teaches(username, dept, number, ...)` — bảng phân công giảng dạy.\n- `Class(dept, number, ...)` — bảng thông tin khóa học (khóa kép `dept`, `number`).\n- `Instructor(username, lname, ...)` — bảng thông tin giảng viên.\n- [Tự luận] **[SQL105] Liệt kê 2 khóa học theo tên giảng viên (sắp xếp tăng dần)**\n\nHiển thị `username` của giảng viên, mã khoa (`dept`), mã số lớp (`number`) và tiêu đề khóa học (`title`) của **2 khóa học đầu tiên** khi sắp xếp theo tên/họ giảng viên (`I.lname`) **tăng dần**.\n\n**Lược đồ bảng (suy ra từ lời giải tham khảo):**\n- `Instructor(username, lname, ...)` — bảng giảng viên.\n- `Teaches(username, dept, number, ...)` — bảng phân công giảng dạy.\n- `Class(dept, number, title, ...)` — bảng khóa học.\n- [Tự luận] **[SQL106] Tìm firstname của Instructor**\n\nTìm tên gọi (`fname`) của giảng viên có `username` bằng `'zahorjan'` trong bảng `Instructor`.\n\n**Lược đồ bảng (suy ra từ lời giải tham khảo):**\n- `Instructor(username, fname, ...)` — lưu tài khoản và tên của giảng viên.\n- [Tự luận] **[SQL107] Các khóa học cấp độ 400 (4xx) của CSE đang mở là gì**\n\nLiệt kê toàn bộ thông tin các khóa học trong bảng `Class` thuộc khoa `'CSE'` và có mã số môn (`number`) ở cấp độ 400 (từ `400` đến `499`).\n\n**Lược đồ bảng (suy ra từ lời giải tham khảo):**\n- `Class(dept, number, ...)` — lưu mã khoa (`dept`) và mã số khóa học (`number`).\n- [Tự luận] **[SQL108] Tìm lớp học của thầy Levy**\n\nTìm tất cả bản ghi lớp học trong bảng `Teaches` do giảng viên có mã tài khoản nằm trong tập `('djw', 'levy')` phụ trách.\n\n<!-- PAGE:3 -->\n**Lược đồ bảng (suy ra từ lời giải tham khảo):**\n- `Teaches(username, ...)` — lưu thông tin phân công lớp học theo `username` giảng viên.\n- [Tự luận] **[SQL110] Những khóa học nào có tên bắt đầu bằng \"Introduction\"**\n\nTìm tất cả các khóa học trong bảng `Class` có tiêu đề (`title`) bắt đầu bằng cụm từ `'Introduction'`.\n\n**Lược đồ bảng (suy ra từ lời giải tham khảo):**\n- `Class(title, ...)` — lưu danh sách các khóa học cùng tên khóa học `title`.\n- [Tự luận] **[SQL111] Sửa tiêu đề gõ sai**\n\nTìm tất cả các khóa học trong bảng `Class` có tiêu đề (`title`) bắt đầu bằng `'introduction'` **không phân biệt chữ hoa hay chữ thường** (ví dụ `'Introduction...'`, `'INTRODUCTION...'`, `'introduction...'`) để kiểm tra các tiêu đề gõ sai chữ hoa/thường.\n\n**Lược đồ bảng (suy ra từ lời giải tham khảo):**\n- `Class(title, ...)` — lưu danh sách các khóa học cùng tên khóa học `title`.\n- [Tự luận] **[SQL112] Hiển thị tên khóa học và độ dài của nó**\n\nHiển thị tên khóa học (`title`) cùng với độ dài chuỗi của tên đó (đặt tên cột là `length`) cho tất cả các bản ghi trong bảng `Class`.\n\n**Lược đồ bảng (suy ra từ lời giải tham khảo):**\n- `Class(title, ...)` — lưu danh sách và tên các khóa học.\n- [Tự luận] **[SQL113] Chuẩn hóa tên các khóa học**\n\nHiển thị mã khoa (`dept`), mã số môn (`number`) và **12 ký tự đầu tiên** của tên khóa học (`title`), đặt tên cột rút gọn là `short_title` từ bảng `Class`.\n\n**Lược đồ bảng (suy ra từ lời giải tham khảo):**\n- `Class(dept, number, title, ...)` — lưu thông tin mã khoa, mã số và tiêu đề khóa học.\n- [Tự luận] **[SQL114] Những instructors nào bắt đầu dạy trước 1990**\n\nTìm toàn bộ thông tin các giảng viên trong bảng `Instructor` bắt đầu giảng dạy (`started_on`) **trước năm 1990** (tức trước ngày `1990-01-01`). Kết quả sắp xếp theo `username` **giảm dần**.\n\n**Lược đồ bảng (suy ra từ lời giải tham khảo):**\n- `Instructor(username, started_on, ...)` — lưu tài khoản và ngày bắt đầu giảng dạy của giảng viên.\n- [Tự luận] **[SQL115] Những instructors nào bắt đầu dạy trước thời điểm hiện tại**\n\nLiệt kê toàn bộ thông tin các giảng viên trong bảng `Instructor` có ngày bắt đầu giảng dạy (`started_on`) **trước ngày hiện tại**.\n\n**Lược đồ bảng (suy ra từ lời giải tham khảo):**\n- `Instructor(started_on, ...)` — lưu ngày (hoặc ngày giờ) bắt đầu giảng dạy của giảng viên.\n- [Tự luận] **[SQL116] Những instructors bắt đầu dạy vào hoặc sau ngày 1 tháng 1 của 20 năm trước**\n\nTìm các giảng viên trong bảng `Instructor` thỏa mãn điều kiện thời gian bắt đầu giảng dạy (`started_on`) cách đây không quá 20 năm và theo lời giải tham khảo PTIT có kiểm tra mốc ngày 1 tháng 1 (`DAY(started_on) = 1`, `MONTH(started_on) = 1`).\n\n**Lược đồ bảng (suy ra từ lời giải tham khảo):**\n- `Instructor(started_on, ...)` — lưu ngày bắt đầu giảng dạy của giảng viên.\n- [Tự luận] **[SQL117] Sửa dữ liệu sai trong bảng**\n\nChỉnh sửa cấu trúc bảng `party_guests` để chuẩn hóa kiểu dữ liệu của hai cột `age` và `drinks_count` về kiểu số nguyên (`INT`).\n\n<!-- PAGE:4 -->\n**Lược đồ bảng (suy ra từ lời giải tham khảo):**\n- `party_guests(age, drinks_count, ...)` — bảng lưu thông tin khách dự tiệc.\n- [Tự luận] **[SQL118] Thiết kế cơ sở dữ liệu với bảng đăng ký khóa học**\n\nViết câu lệnh tạo bảng `Enrollments` lưu thông tin sinh viên đăng ký khóa học, gồm các cột: mã đăng ký `enrollment_id` (khóa chính, `INT`), mã sinh viên `student_id` (`INT`, khóa ngoại tham chiếu `Students(student_id)`), mã khóa học `course_id` (`INT`, khóa ngoại tham chiếu `Courses(course_id)`), và ngày đăng ký `enrollment_date` (`DATE`).\n\n**Các bảng cha đã tồn tại (suy ra từ lời giải tham khảo):**\n- `Students(student_id, ...)`\n- `Courses(course_id, ...)`\n- [Tự luận] **[SQL119] Chỉnh sửa bảng cơ sở dữ liệu với kiểu dữ liệu sai**\n\nSửa kiểu dữ liệu của cột `employee_id` trong bảng `Employees` sang kiểu số nguyên (`INT`).\n\n**Lược đồ bảng (suy ra từ lời giải tham khảo):**\n- `Employees(employee_id, ...)` — bảng thông tin nhân viên.\n- [Tự luận] **[SQL120] Tạo procedure lấy danh sách nhân viên**\n\nViết câu lệnh tạo một thủ tục lưu trữ (Stored Procedure) tên là `GetEmployeeById` nhận tham số đầu vào `employeeId` kiểu `INT` và truy vấn toàn bộ thông tin nhân viên có `id` khớp với `employeeId` trong bảng `Employees`.\n\n**Lược đồ bảng (suy ra từ lời giải tham khảo):**\n- `Employees(id, ...)` — bảng danh sách nhân viên.\n- [Tự luận] **[SQL125] Cập nhật kết quả sinh viên**\n\nCập nhật cột trạng thái (`TrangThai`) cho các sinh viên trong bảng `SinhVien` dựa vào điểm trung bình (`DiemTB`): nếu `DiemTB >= 5.0` thì gán `'Đạt'`, ngược lại gán `'Không đạt'`.\n\n**Lược đồ bảng (suy ra từ lời giải tham khảo):**\n- `SinhVien(DiemTB, TrangThai, ...)` — bảng lưu điểm trung bình và trạng thái kết quả học tập của sinh viên.\n- [Tự luận] **[SQL126] Confirmation Rate**\n\nCho hai bảng sau:\n- `Signups(user_id, time_stamp)`: lưu thông tin người dùng đã đăng ký hệ thống.\n- `Confirmations(user_id, time_stamp, action)`: lưu lịch sử yêu cầu xác nhận của người dùng, trong đó `action` nhận giá trị `'confirmed'` hoặc `'timeout'`.\n\n**Yêu cầu:** Viết câu lệnh SQL tính **tỷ lệ xác nhận (`confirmation_rate`)** cho **mỗi người dùng** có mặt trong bảng `Signups` (được làm tròn đến **2 chữ số thập phân**). Người dùng chưa từng gửi yêu cầu xác nhận nào phải có `confirmation_rate` bằng `0` (hoặc `0.00`).\n- [Tự luận] **[SQL127] Number of Unique Subject taught by each teacher**\n\nCho bảng:\n- `Teacher(teacher_id, subject_id, dept_id)`: lưu thông tin giảng viên (`teacher_id`) giảng dạy môn học (`subject_id`) tại khoa/bộ môn (`dept_id`). Một giảng viên có thể dạy cùng một môn học ở nhiều khoa khác nhau.\n\n**Yêu cầu:** Viết câu lệnh SQL đếm **số lượng môn học phân biệt (`cnt`)** mà mỗi giảng viên giảng dạy.\n- [Tự luận] **[SQL128] Class more than 5 student**\n\nCho bảng:\n- `Courses(student, class)`: lưu thông tin sinh viên (`student`) đăng ký lớp học (`class`), trong đó `(student, class)` là khóa chính.\n\n<!-- PAGE:5 -->\n**Yêu cầu:** Viết câu lệnh SQL liệt kê tất cả các lớp học (`class`) có **từ 5 sinh viên trở lên**.\n- [Tự luận] **[SQL129] Invalid Tweets**\n\nCho bảng:\n- `Tweets(tweet_id, content)`: lưu mã bài đăng (`tweet_id`) và nội dung văn bản (`content`).\n\n**Yêu cầu:** Viết câu lệnh SQL tìm mã bài đăng (`tweet_id`) của các tweet **không hợp lệ**, tức là có độ dài nội dung `content` **lớn hơn 15**.\n- [Tự luận] **[SQL130] Product Sales Anaysis**\n\nCho hai bảng:\n- `Sales(sale_id, product_id, year, quantity, price)`: lưu các giao dịch bán hàng theo năm và giá bán.\n- `Product(product_id, product_name)`: lưu danh mục sản phẩm (`product_id` là khóa chính, được tham chiếu bởi `Sales.product_id`).\n\n**Yêu cầu:** Viết câu lệnh SQL hiển thị `product_name`, `year` và `price` của mỗi giao dịch bán hàng trong bảng `Sales`.\n- [Tự luận] **[SQL131] Customer who bought all product**\n\nCho hai bảng:\n- `Customer(customer_id, product_key)`: lưu lịch sử mua sản phẩm của khách hàng (có thể có bản ghi trùng lặp; `product_key` là khóa ngoại tham chiếu `Product.product_key`).\n- `Product(product_key)`: lưu toàn bộ các mã sản phẩm hiện có.\n\n**Yêu cầu:** Viết câu lệnh SQL tìm mã khách hàng (`customer_id`) của những khách hàng đã mua **tất cả** các sản phẩm có trong bảng `Product` (dạng bài **phép chia quan hệ** - Relational Division).\n- [Tự luận] **[SQL132] Làm quen với LearnSQL**\n\nCho bảng `learnsql` lưu thông tin dữ liệu khởi động trên hệ thống luyện tập.\n\n**Yêu cầu:** Viết câu lệnh SQL cơ bản nhất để lấy toàn bộ các cột và toàn bộ các dòng dữ liệu từ bảng `learnsql`.\n- [Tự luận] **[SQL133] Average Selling Price**\n\nCho hai bảng:\n- `Prices(product_id, start_date, end_date, price)`: lưu giá bán của từng sản phẩm theo khoảng thời gian áp dụng (các khoảng ngày của cùng một `product_id` không chồng lấp).\n- `UnitsSold(product_id, purchase_date, units)`: lưu số lượng sản phẩm bán ra theo ngày mua.\n\n**Yêu cầu:** Viết câu lệnh SQL tính **giá bán trung bình có trọng số (`average_price`)** của mỗi sản phẩm có trong bảng `Prices`, làm tròn đến **2 chữ số thập phân**. Nếu sản phẩm chưa bán được đơn vị nào, cần xử lý trả về `0` (xem cả 2 cách giải trong tài liệu).\n- [Tự luận] **[SQL134] Movie rating**\n\nCho ba bảng:\n- `Movies(movie_id, title)`: danh sách phim.\n- `Users(user_id, name)`: danh sách người dùng.\n- `MovieRating(movie_id, user_id, rating, created_at)`: lượt đánh giá phim của người dùng (khóa chính `(movie_id, user_id)`).\n\n**Yêu cầu:** Viết câu lệnh SQL trả về một cột duy nhất tên `results` gồm đúng 2 dòng:\n1. Tên người dùng (`name`) đã đánh giá **nhiều phim nhất**; nếu hòa, chọn tên đứng trước theo thứ tự từ điển.\n2. Tên bộ phim (`title`) có **điểm đánh giá trung bình cao nhất** trong **tháng 02 năm 2020**; nếu hòa, chọn tên đứng trước theo thứ tự từ điển.\n- [Tự luận] **[SQL136] Students and examinations**\n\n<!-- PAGE:6 -->\nCho ba bảng:\n- `Students(student_id, student_name)`: danh sách sinh viên.\n- `Subjects(subject_name)`: danh sách môn học.\n- `Examinations(student_id, subject_name)`: lịch sử tham dự kỳ thi (không có khóa chính, một sinh viên có thể thi một môn nhiều lần).\n\n**Yêu cầu:** Viết câu lệnh SQL đếm **số lần mỗi sinh viên tham dự kỳ thi của từng môn học** (`attended_exams`), bao gồm cả những môn sinh viên chưa tham dự lần nào (kết quả bằng `0`). Sắp xếp theo `student_id`, rồi `subject_name` tăng dần.\n- [Tự luận] **[SQL137] Managers with at least 5 direction report**\n\nCho bảng:\n- `Employee(id, name, department, managerId)`: lưu thông tin nhân viên, trong đó `managerId` là `id` của người quản lý trực tiếp (bằng `NULL` nếu nhân viên đó không có quản lý).\n\n**Yêu cầu:** Viết câu lệnh SQL tìm tên (`name`) của những người quản lý có **ít nhất 5 nhân viên báo cáo trực tiếp**.\n- [Tự luận] **[SQL138] Fix name in a table**\n\nCho bảng:\n- `Users(user_id, name)`: lưu mã người dùng và tên (`name`) có thể bị viết hoa/thường không đồng nhất (ví dụ: `'aLice'`, `'bOB'`).\n\n**Yêu cầu:** Viết câu lệnh SQL (`UPDATE`) chuẩn hóa cột `name` sao cho **chỉ ký tự đầu tiên viết hoa**, tất cả các ký tự còn lại viết thường.\n- [Tự luận] **[SQL139] Empoyee bonus**\n\nCho hai bảng:\n- `Employee(empId, name, supervisor, salary)`: danh sách nhân viên.\n- `Bonus(empId, bonus)`: mức thưởng của nhân viên (không phải nhân viên nào cũng có bản ghi trong bảng này).\n\n**Yêu cầu:** Viết câu lệnh SQL liệt kê tên (`name`) và mức thưởng (`bonus`) của những nhân viên có tiền thưởng **nhỏ hơn 1000** (bao gồm cả những nhân viên **chưa có tiền thưởng / `NULL`**).\n- [Tự luận] **[SQL143] Các bạn có muốn có 1 diễn đàn để trao đổi khum ?**\n\nĐây là câu hỏi khảo sát/khởi động trên hệ thống LearnSQL sử dụng bảng dữ liệu mẫu `learnsql`.\n\n**Yêu cầu:** Viết câu lệnh SQL cơ bản truy vấn toàn bộ dữ liệu từ bảng `learnsql` để hoàn thành bài kiểm tra hệ thống.\n- [Tự luận] **[SQL147] Danh sách các đối tác cung cấp hàng cho công ty**\n\nCho bảng:\n- `NHACUNGCAP(MACONGTY, TENCONGTY, TENGIAODICH, DIACHI, DIENTHOAI, FAX, EMAIL)`: lưu thông tin các nhà cung cấp.\n\n**Yêu cầu:** Viết câu lệnh SQL liệt kê danh sách các đối tác cung cấp hàng cho công ty gồm đầy đủ các cột với bí danh dễ đọc (`MaCongTy`, `TenCongTy`, `TenGiaoDich`, `DiaChi`, `DienThoai`, `FAX`, `EMAIL`).\n- [Tự luận] **[SQL148] Mã hàng, tên hàng và số lượng của các mặt hàng hiện có trong công ty**\n\nCho bảng:\n- `MATHANG(MAHANG, TENHANG, MACONGTY, MALOAIHANG, SOLUONG, DONVITINH, GIAHANG)`: lưu thông tin các mặt hàng.\n\n**Yêu cầu:** Viết câu lệnh SQL hiển thị mã hàng (`MaHang`), tên hàng (`TenHang`) và số lượng (`SoLuong`) của các mặt hàng hiện có trong công ty.\n- [Tự luận] **[SQL149] Họ tên, địa chỉ và năm bắt đầu làm việc của các nhân viên trong cty**\n\nCho bảng:\n- `NHANVIEN(MANHANVIEN, HO, TEN, NGAYSINH, NGAYLAMVIEC, DIACHI, DIENTHOAI, LUONGCOBAN, PHUCAP)`: lưu thông tin nhân viên.\n\n<!-- PAGE:7 -->\n**Yêu cầu:** Viết câu lệnh SQL hiển thị họ (`ho`), tên (`ten`), địa chỉ (`diachi`) và **năm bắt đầu làm việc** (trích xuất từ cột `NGAYLAMVIEC`) của tất cả nhân viên.\n- [Tự luận] **[SQL150] Cho biết mỗi mặt hàng trong công ty do ai cung cấp**\n\nCho hai bảng:\n- `MATHANG(MAHANG, TENHANG, MACONGTY, MALOAIHANG, SOLUONG, DONVITINH, GIAHANG)`: thông tin mặt hàng.\n- `NHACUNGCAP(MACONGTY, TENCONGTY, TENGIAODICH, DIACHI, DIENTHOAI, FAX, EMAIL)`: thông tin nhà cung cấp.\n\n**Yêu cầu:** Viết câu lệnh SQL cho biết tên hàng (`tenhang`), mã công ty (`macongty`) và tên công ty (`tencongty`) cung cấp từng mặt hàng, sắp xếp theo tên hàng tăng dần.\n- [Tự luận] **[SQL151] Loại hàng \"furniture\" do những công ty nào cung cấp, địa chỉ của công ty đó**\n\nCho ba bảng:\n- `MATHANG(MAHANG, TENHANG, MACONGTY, MALOAIHANG, ...)`\n- `LOAIHANG(MALOAIHANG, TENLOAIHANG)`\n- `NHACUNGCAP(MACONGTY, TENCONGTY, DIACHI, ...)`\n\n**Yêu cầu:** Viết câu lệnh SQL liệt kê tên loại hàng (`TenLoaiHang`), tên công ty cung cấp (`TenCongTy`) và địa chỉ công ty (`DiaChi`) cho các mặt hàng thuộc loại hàng `'furniture'`.\n- [Tự luận] **[SQL152] Những khách hàng nào (tên giao dịch) đã đặt mua mặt hàng \"chair\" của công ty**\n\nCho bốn bảng:\n- `KHACHHANG(MAKHACHHANG, TENCONGTY, TENGIAODICH, ...)`\n- `DONDATHANG(SOHOADON, MAKHACHHANG, MANHANVIEN, ...)`\n- `CHITIETDATHANG(SOHOADON, MAHANG, GIABAN, SOLUONG, MUCGIAMGIA)`\n- `MATHANG(MAHANG, TENHANG, ...)`\n\n**Yêu cầu:** Viết câu lệnh SQL hiển thị tên giao dịch khách hàng (`TenGiaoDich`) và tên mặt hàng (`TenHang`) đối với những khách hàng đã đặt mua mặt hàng ghế (trong dữ liệu mẫu của lời giải gốc là `'office chair'`).\n- [Tự luận] **[SQL153] Đơn đặt hàng số 1001 do ai đặt và do nhân viên nào lập, thời gian và địa điểm giao hàng là ở đâu**\n\nCho ba bảng:\n- `DONDATHANG(SOHOADON, MAKHACHHANG, MANHANVIEN, NGAYDATHANG, NGAYGIAOHANG, NOIGIAOHANG, ...)`\n- `KHACHHANG(MAKHACHHANG, TENGIAODICH, ...)`\n- `NHANVIEN(MANHANVIEN, HO, TEN, ...)`\n\n**Yêu cầu:** Viết câu lệnh SQL tra cứu thông tin của đơn đặt hàng có `SOHOADON = 1001` gồm: số hóa đơn, tên giao dịch khách hàng đặt, tên nhân viên lập đơn, ngày đặt hàng, ngày giao hàng và nơi giao hàng.\n- [Tự luận] **[SQL155] Hãy cho biết số tiền lương mà công ty phải trả cho mỗi nhân viên là bao nhiêu**\n\nCho bảng:\n- `NHANVIEN(MANHANVIEN, HO, TEN, LUONGCOBAN, PHUCAP, ...)`: lưu lương cơ bản và phụ cấp của từng nhân viên.\n\n**Yêu cầu:** Viết câu lệnh SQL hiển thị mã nhân viên (`MaNhanVien`) và tổng tiền lương phải trả (`Luong = LUONGCOBAN + PHUCAP`) cho mỗi nhân viên.\n- [Tự luận] **[SQL156] số tiền mà khách hàng phải trả cho mỗi mặt hàng**\n\nCho hai bảng:\n- `CHITIETDATHANG(SOHOADON, MAHANG, GIABAN, SOLUONG, MUCGIAMGIA)`: lưu chi tiết từng dòng hàng của hóa đơn (`MUCGIAMGIA` tính theo phần trăm từ `0` đến `100`).\n- `MATHANG(MAHANG, TENHANG, ...)`: lưu tên mặt hàng.\n\n<!-- PAGE:8 -->\n**Yêu cầu:** Viết câu lệnh SQL tính số tiền khách hàng phải trả (`SOTIENPHAITRA`) cho từng mặt hàng trong hóa đơn số `1002`, hiển thị kèm `SOHOADON`, `TENHANG`, `GIABAN`, `SOLUONG`, `MUCGIAMGIA`.\n- [Tự luận] **[LeetCode 1148] Article Views I**\n\nCho bảng:\n- `Views(article_id, author_id, viewer_id, view_date)`: lưu lịch sử lượt xem bài viết (bảng không có khóa chính nên có thể chứa các dòng trùng lặp hoàn toàn).\n\n**Yêu cầu:** Viết câu lệnh SQL tìm tất cả các tác giả (`author_id`) đã xem ít nhất một bài viết của **chính mình**. Kết quả trả về cột `id`, **không trùng lặp**, sắp xếp **tăng dần** theo `id`.\n- [Tự luận] **[LeetCode 1581] Customer Who Visited but Did Not Make Any Transactions**\n\nCho hai bảng:\n- `Visits(visit_id, customer_id)`: lưu các lượt ghé thăm trung tâm thương mại của khách hàng.\n- `Transactions(transaction_id, visit_id, amount)`: lưu các giao dịch phát sinh trong từng lượt ghé thăm.\n\n**Yêu cầu:** Viết câu lệnh SQL tìm mã khách hàng (`customer_id`) và **số lần họ ghé thăm nhưng không thực hiện giao dịch nào** (`count_no_trans`). Chỉ liệt kê những khách hàng có ít nhất 1 lần ghé thăm không giao dịch.\n- [Tự luận] **[LeetCode 1075] Project Employees I**\n\nCho hai bảng:\n- `Project(project_id, employee_id)`: lưu danh sách nhân viên tham gia từng dự án.\n- `Employee(employee_id, name, experience_years)`: lưu số năm kinh nghiệm của từng nhân viên (`experience_years` không `NULL`, `employee_id` là khóa chính).\n\n**Yêu cầu:** Viết câu lệnh SQL tính **số năm kinh nghiệm trung bình** (`average_years`) của các nhân viên tham gia vào mỗi dự án, làm tròn đến **2 chữ số thập phân**.\n- [Tự luận] **[LeetCode 1633] Percentage of Users Attended a Contest**\n\nCho hai bảng:\n- `Users(user_id, user_name)`: khóa chính `user_id`, lưu thông tin người dùng.\n- `Register(contest_id, user_id)`: khóa chính `(contest_id, user_id)`, lưu danh sách người dùng đăng ký từng cuộc thi.\n\n**Yêu cầu:** Viết truy vấn SQL tính tỷ lệ phần trăm số người dùng đã đăng ký tham gia từng cuộc thi so với tổng số người dùng trong bảng `Users`, làm tròn đến 2 chữ số thập phân (cột `percentage`). Sắp xếp kết quả theo `percentage` giảm dần; nếu bằng nhau thì sắp xếp theo `contest_id` tăng dần.\n- [Tự luận] **[LeetCode 1211] Queries Quality and Percentage**\n\nCho bảng:\n- `Queries(query_name, result, position, rating)`: không có khóa chính (có thể chứa dòng trùng lặp hoặc `query_name` nhận giá trị `NULL`). Cột `position` có giá trị từ 1 đến 500, cột `rating` có giá trị từ 1 đến 5.\n\nĐịnh nghĩa:\n- `quality`: giá trị trung bình của tỷ lệ `rating / position`.\n- `poor_query_percentage`: tỷ lệ phần trăm các truy vấn có `rating < 3`.\n\n**Yêu cầu:** Viết truy vấn SQL tìm `query_name`, `quality` và `poor_query_percentage` (cả hai đều làm tròn 2 chữ số thập phân). Loại bỏ các dòng có `query_name IS NULL`.\n- [Tự luận] **[LeetCode 1193] Monthly Transactions I**\n\n<!-- PAGE:9 -->\nCho bảng:\n- `Transactions(id, country, state, amount, trans_date)`: khóa chính `id`. Cột `state` nhận giá trị `'approved'` hoặc `'declined'`; cột `country` có thể chứa `NULL`.\n\n**Yêu cầu:** Với mỗi tháng (định dạng `YYYY-MM`) và mỗi quốc gia `country`, hãy viết truy vấn SQL thống kê:\n- `trans_count`: tổng số giao dịch.\n- `approved_count`: số giao dịch được duyệt (`state = 'approved'`).\n- `trans_total_amount`: tổng giá trị tất cả giao dịch.\n- `approved_total_amount`: tổng giá trị các giao dịch được duyệt.\n- [Tự luận] **[LeetCode 1174] Immediate Food Delivery II**\n\nCho bảng:\n- `Delivery(delivery_id, customer_id, order_date, customer_pref_delivery_date)`: khóa chính `delivery_id`.\n\nMột đơn hàng được gọi là giao ngay (`immediate`) nếu `order_date = customer_pref_delivery_date`; ngược lại là đơn đặt trước (`scheduled`). Đơn hàng đầu tiên của mỗi khách hàng là đơn có `order_date` nhỏ nhất (đề bài đảm bảo duy nhất).\n\n**Yêu cầu:** Viết truy vấn SQL tính tỷ lệ phần trăm đơn hàng giao ngay trên tập các đơn hàng đầu tiên của tất cả khách hàng, làm tròn 2 chữ số thập phân (tên cột `immediate_percentage`).\n- [Tự luận] **[LeetCode 550] Game Play Analysis IV**\n\nCho bảng:\n- `Activity(player_id, device_id, event_date, games_played)`: khóa chính `(player_id, event_date)`.\n\n**Yêu cầu:** Viết truy vấn SQL tính tỷ lệ (`fraction`, làm tròn 2 chữ số thập phân) số người chơi đăng nhập lại đúng vào **ngày liền sau ngày đăng nhập đầu tiên** của họ trên tổng số người chơi duy nhất trong bảng `Activity`.\n- [Tự luận] **[LeetCode 1141] User Activity for the Past 30 Days I**\n\nCho bảng:\n- `Activity(user_id, session_id, activity_date, activity_type)`: không có khóa chính, một người dùng có thể phát sinh nhiều hoạt động trong cùng một ngày.\n\n**Yêu cầu:** Viết truy vấn SQL tìm số người dùng hoạt động duy nhất (`active_users`) theo từng ngày (`day`) trong khoảng **30 ngày kết thúc vào và bao gồm `2019-07-27`** (tức từ `2019-06-28` đến hết `2019-07-27`). Chỉ trả về các ngày có ít nhất 1 người dùng hoạt động.\n- [Tự luận] **[LeetCode 1070] Product Sales Analysis III**\n\nCho bảng:\n- `Sales(sale_id, product_id, year, quantity, price)`: khóa chính `(sale_id, year)`. Một sản phẩm có thể có nhiều giao dịch trong cùng năm đầu tiên mở bán.\n- `Product(product_id, product_name)`: bảng danh mục sản phẩm (không cần JOIN nếu truy vấn không yêu cầu tên).\n\n**Yêu cầu:** Viết truy vấn SQL trả về `product_id`, `first_year`, `quantity`, và `price` cho **mọi giao dịch** phát sinh trong năm đầu tiên mỗi sản phẩm được bán.\n- [Tự luận] **[LeetCode 1729] Find Followers Count**\n\nCho bảng:\n- `Followers(user_id, follower_id)`: khóa chính `(user_id, follower_id)`, biểu diễn quan hệ `follower_id` đang theo dõi `user_id`.\n\n**Yêu cầu:** Viết truy vấn SQL trả về số lượng người theo dõi (`followers_count`) của mỗi `user_id`, sắp xếp kết quả theo `user_id` tăng dần.\n- [Tự luận] **[LeetCode 619] Biggest Single Number**\n\nCho bảng:\n- `MyNumbers(num)`: không có khóa chính, có thể chứa các số trùng lặp.\n\n<!-- PAGE:10 -->\nMột *single number* là số chỉ xuất hiện đúng 1 lần trong bảng `MyNumbers`.\n\n**Yêu cầu:** Viết truy vấn SQL tìm số *single number* lớn nhất. Nếu không tồn tại số nào thỏa mãn, trả về đúng 1 dòng với giá trị `NULL` (cột `num`).\n- [Tự luận] **[LeetCode 1731] The Number of Employees Which Report to Each Employee**\n\nCho bảng:\n- `Employees(employee_id, name, reports_to, age)`: khóa chính `employee_id`, `reports_to` là mã quản lý trực tiếp (có thể `NULL`).\n\nMột nhân viên được coi là quản lý (*manager*) nếu có ít nhất 1 nhân viên khác báo cáo cho họ.\n\n**Yêu cầu:** Viết truy vấn SQL trả về `employee_id`, `name`, số nhân viên báo cáo trực tiếp (`reports_count`), và tuổi trung bình của các nhân viên đó làm tròn đến số nguyên gần nhất (`average_age`). Sắp xếp theo `employee_id` tăng dần.\n- [Tự luận] **[LeetCode 1789] Primary Department for Each Employee**\n\nCho bảng:\n- `Employee(employee_id, department_id, primary_flag)`: khóa chính `(employee_id, department_id)`, `primary_flag` nhận `'Y'` hoặc `'N'`.\n\nQuy tắc:\n- Nhân viên thuộc nhiều phòng ban sẽ có đúng 1 phòng ban gắn `primary_flag = 'Y'`.\n- Nhân viên chỉ thuộc 1 phòng ban duy nhất sẽ có `primary_flag = 'N'` ở phòng ban đó.\n\n**Yêu cầu:** Viết truy vấn SQL lấy ra phòng ban chính (`employee_id`, `department_id`) của tất cả nhân viên.\n- [Tự luận] **[LeetCode 610] Triangle Judgement**\n\nCho bảng:\n- `Triangle(x, y, z)`: khóa chính `(x, y, z)`, mỗi dòng chứa độ dài 3 đoạn thẳng.\n\n**Yêu cầu:** Viết truy vấn SQL kiểm tra 3 đoạn thẳng `(x, y, z)` có tạo thành một tam giác hợp lệ hay không. Trả về tất cả các cột gốc kèm cột `triangle` mang giá trị `'Yes'` hoặc `'No'`.\n- [Tự luận] **[LeetCode 1164] Product Price at a Given Date**\n\nCho bảng:\n- `Products(product_id, new_price, change_date)`: khóa chính `(product_id, change_date)`, ghi lại lịch sử đổi giá của sản phẩm kể từ `change_date`.\n\nGiả sử giá khởi điểm của mọi sản phẩm trước bất kỳ lần thay đổi nào đều là `10`.\n\n**Yêu cầu:** Viết truy vấn SQL tìm giá bán (`price`) của tất cả sản phẩm vào ngày `2019-08-16`.\n- [Tự luận] **[LeetCode 1204] Last Person to Fit in the Bus**\n\nCho bảng:\n- `Queue(person_id, person_name, weight, turn)`: khóa chính `person_id`, `turn` nhận giá trị duy nhất từ `1` đến `n` biểu thị thứ tự lên xe buýt.\n\nXe buýt có tải trọng tối đa `1000` kg.\n\n**Yêu cầu:** Viết truy vấn SQL tìm `person_name` của **người cuối cùng** có thể lên xe buýt mà tổng cân nặng lũy kế không vượt quá `1000`. Đề bài đảm bảo người có `turn = 1` luôn lên được xe.\n- [Tự luận] **[LeetCode 1907] Count Salary Categories**\n\nCho bảng:\n- `Accounts(account_id, income)`: khóa chính `account_id`.\n\nPhân loại thu nhập thành đúng 3 nhóm:\n- `'Low Salary'`: `income < 20000`.\n- `'Average Salary'`: `20000 <= income <= 50000`.\n- `'High Salary'`: `income > 50000`.\n\n<!-- PAGE:11 -->\n**Yêu cầu:** Viết truy vấn SQL trả về số lượng tài khoản (`accounts_count`) thuộc từng nhóm `category`. Kết quả **bắt buộc đủ cả 3 nhóm**; nhóm nào không có tài khoản phải hiển thị `0`.\n- [Tự luận] **[LeetCode 1978] Employees Whose Manager Left the Company**\n\nCho bảng:\n- `Employees(employee_id, name, manager_id, salary)`: khóa chính `employee_id`. Nếu nhân viên không có quản lý thì `manager_id IS NULL`. Khi một quản lý rời công ty, dòng của họ bị xóa khỏi bảng `Employees`, nhưng cột `manager_id` của cấp dưới vẫn giữ nguyên mã cũ.\n\n**Yêu cầu:** Viết truy vấn SQL tìm `employee_id` của các nhân viên có lương **nhỏ hơn 30000** và quản lý của họ **đã rời công ty**. Sắp xếp kết quả theo `employee_id` tăng dần.\n- [Tự luận] **[LeetCode 626] Exchange Seats**\n\nCho bảng:\n- `Seat(id, student)`: khóa chính `id` là các số nguyên liên tiếp bắt đầu từ `1` đến `n`.\n\n**Yêu cầu:** Viết truy vấn SQL hoán đổi chỗ ngồi của từng cặp học sinh liên tiếp: `1 <-> 2`, `3 <-> 4`, ... Nếu tổng số học sinh `n` là **số lẻ**, học sinh cuối cùng (mang `id = n`) giữ nguyên vị trí. Sắp xếp kết quả theo `id` tăng dần.\n- [Tự luận] **[LeetCode 1321] Restaurant Growth**\n\nCho bảng:\n- `Customer(customer_id, name, visited_on, amount)`: khóa chính `(customer_id, visited_on)`. Mỗi ngày nhà hàng luôn có ít nhất 1 khách hàng ghé thăm.\n\n**Yêu cầu:** Tính tổng doanh thu (`amount`) và doanh thu trung bình mỗi ngày (`average_amount`, làm tròn 2 chữ số thập phân) trong **cửa sổ trượt 7 ngày** (ngày hiện tại và 6 ngày liền trước đó). Chỉ trả về các ngày có đủ 7 ngày dữ liệu liên tiếp và sắp xếp theo `visited_on` tăng dần.\n- [Tự luận] **[LeetCode 602] Friend Requests II: Who Has the Most Friends**\n\nCho bảng:\n- `RequestAccepted(requester_id, accepter_id, accept_date)`: khóa chính `(requester_id, accepter_id)`.\n\nQuan hệ bạn bè là hai chiều: khi một lời mời được chấp nhận, cả `requester_id` lẫn `accepter_id` đều tăng thêm 1 người bạn.\n\n**Yêu cầu:** Viết truy vấn SQL tìm người dùng (`id`) có nhiều bạn nhất và tổng số bạn của người đó (`num`).\n- [Tự luận] **[LeetCode 585] Investments in 2016**\n\nCho bảng:\n- `Insurance(pid, tiv_2015, tiv_2016, lat, lon)`: khóa chính `pid`. Cặp tọa độ `(lat, lon)` không chứa `NULL`.\n\n**Yêu cầu:** Viết truy vấn SQL tính tổng `tiv_2016` (làm tròn 2 chữ số thập phân) của tất cả hợp đồng bảo hiểm thỏa mãn đồng thời hai điều kiện:\n1. Có cùng giá trị `tiv_2015` với ít nhất một hợp đồng khác.\n2. Không nằm ở cùng thành phố (cùng cặp tọa độ `lat, lon`) với bất kỳ hợp đồng nào khác.\n- [Tự luận] **[LeetCode 185] Department Top Three Salaries**\n\nCho hai bảng:\n- `Employee(id, name, salary, departmentId)`: khóa chính `id`.\n- `Department(id, name)`: khóa chính `id`.\n\nMột nhân viên được gọi là có mức lương cao (high earner) nếu lương của họ nằm trong **3 mức lương phân biệt cao nhất** của phòng ban đó.\n\n<!-- PAGE:12 -->\n**Yêu cầu:** Viết truy vấn SQL trả về `Department`, `Employee`, và `Salary` của tất cả nhân viên thỏa mãn điều kiện trên (không bắt buộc thứ tự).\n- [Tự luận] **[LeetCode 1527] Patients With a Condition**\n\nCho bảng:\n- `Patients(patient_id, patient_name, conditions)`: khóa chính `patient_id`. Cột `conditions` chứa 0 hoặc nhiều mã bệnh phân cách nhau bởi dấu cách.\n\n**Yêu cầu:** Viết truy vấn SQL lấy thông tin tất cả bệnh nhân mắc tiểu đường loại 1 — tức có ít nhất một mã bệnh **bắt đầu bằng tiền tố `DIAB1`**.\n- [Tự luận] **[LeetCode 1484] Group Sold Products By The Date**\n\nCho bảng:\n- `Activities(sell_date, product)`: không có khóa chính, một sản phẩm có thể xuất hiện nhiều lần trong cùng một ngày bán.\n\n**Yêu cầu:** Với mỗi `sell_date`, viết truy vấn SQL tìm:\n- `num_sold`: số lượng sản phẩm **khác nhau** đã bán.\n- `products`: danh sách tên các sản phẩm khác nhau đó, sắp xếp theo thứ tự từ điển tăng dần và nối nhau bằng dấu phẩy `','` (không có khoảng trắng sau dấu phẩy).\n\nSắp xếp kết quả theo `sell_date` tăng dần.\n- [Tự luận] **[LeetCode 1327] List the Products Ordered in a Period**\n\nCho hai bảng:\n- `Products(product_id, product_name, product_category)`: khóa chính `product_id`.\n- `Orders(product_id, order_date, unit)`: có thể có dòng trùng lặp, `product_id` là khóa ngoại tham chiếu `Products`.\n\n**Yêu cầu:** Viết truy vấn SQL lấy `product_name` và tổng số lượng bán (`unit`) của những sản phẩm bán được **từ 100 đơn vị trở lên** trong **tháng 2 năm 2020**.\n- [Tự luận] **[LeetCode 1517] Find Users With Valid E-Mails**\n\nCho bảng:\n- `Users(user_id, name, mail)`: khóa chính `user_id`.\n\nMột email hợp lệ phải thỏa mãn đồng thời hai quy tắc:\n- **Tiền tố (prefix):** bắt đầu bằng một chữ cái tiếng Anh (`A-Z` hoặc `a-z`); các ký tự tiếp theo chỉ được phép gồm chữ cái, chữ số (`0-9`), dấu gạch dưới (`_`), dấu chấm (`.`), hoặc dấu gạch ngang (`-`).\n- **Tên miền (domain):** chính xác là `@leetcode.com`.\n\n**Yêu cầu:** Viết truy vấn SQL lấy toàn bộ thông tin các người dùng có địa chỉ email hợp lệ.",
   "chunks": [
@@ -475,7 +475,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:0",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -507,7 +507,7 @@
           }
         ],
         "question_code": "DOCX-SQL94",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Self-join cho phép so sánh nhiều hàng khác nhau trong cùng một bảng theo quan hệ khóa.",
           "Luôn cân nhắc DISTINCT khi một chuỗi dài >= 4 phần tử có thể sinh ra nhiều bộ 3 trùng giá trị.",
@@ -519,7 +519,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:1",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -551,7 +551,7 @@
           }
         ],
         "question_code": "DOCX-SQL95",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Phân biệt chính xác > và >= với các yêu cầu 'tối thiểu' hoặc 'ít nhất'.",
           "Chỉ cần thỏa một trong nhiều điều kiện phải dùng OR, tránh nhầm sang AND."
@@ -562,7 +562,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:2",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -594,7 +594,7 @@
           }
         ],
         "question_code": "DOCX-SQL96",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Dùng LEFT JOIN khi yêu cầu 'hiển thị NULL nếu không tìm thấy bản ghi tương ứng'.",
           "Thứ tự bảng trong LEFT JOIN quyết định tập bản ghi gốc nào được bảo toàn."
@@ -605,7 +605,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:3",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -644,7 +644,7 @@
           }
         ],
         "question_code": "DOCX-SQL97",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Kỹ thuật đổi dấu trong SUM(CASE WHEN ...) giúp tránh self-join khi dữ liệu tồn tại theo cặp start/end đầy đủ.",
           "Với phép chia trong COUNT(DISTINCT process_id), cần chắc chắn mỗi tiến trình có đủ hai mốc thời gian."
@@ -655,7 +655,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:4",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -687,7 +687,7 @@
           }
         ],
         "question_code": "DOCX-SQL98",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Bất đẳng thức p1.id > p2.id là mẹo chuẩn để xác định mọi bản ghi thừa khi muốn giữ dòng có id nhỏ nhất.",
           "Luôn kiểm thử bằng SELECT p1.* trước khi thay thế bằng DELETE p1 trên dữ liệu thật."
@@ -698,7 +698,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:5",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -730,7 +730,7 @@
           }
         ],
         "question_code": "DOCX-SQL99",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "So sánh != với cột có thể NULL luôn loại bỏ cả dòng NULL do logic 3 giá trị (TRUE/FALSE/UNKNOWN).",
           "Phải dùng IS NULL / IS NOT NULL để kiểm tra giá trị NULL theo chuẩn SQL."
@@ -741,7 +741,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:6",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -773,7 +773,7 @@
           }
         ],
         "question_code": "DOCX-SQL100",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Luôn đặt hằng ký tự/chuỗi trong nháy đơn '...' để đảm bảo tính tương thích giữa các hệ quản trị CSDL.",
           "Dùng AND cho yêu cầu 'vừa ... vừa ...' hoặc 'đồng thời thỏa mãn'."
@@ -784,7 +784,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:7",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -816,7 +816,7 @@
           }
         ],
         "question_code": "DOCX-SQL101",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Ưu tiên nháy đơn '...' cho hằng chuỗi vì nháy kép \"...\" là định danh cột/bảng trong ANSI SQL và SQL Server.",
           "Toán tử % (hoặc hàm MOD) là cách chuẩn để kiểm tra tính chẵn/lẻ của số nguyên."
@@ -827,7 +827,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:8",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -859,7 +859,7 @@
           }
         ],
         "question_code": "DOCX-SQL102",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Luôn dùng hàm ngày (DATE_ADD / DATEADD / DATEDIFF) thay vì phép trừ trực tiếp trên giá trị DATE.",
           "Cẩn thận hướng gán bí danh: W1 là ngày sau, W2 là ngày trước thì W1.recordDate = W2.recordDate + 1 ngày."
@@ -870,7 +870,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:9",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -909,7 +909,7 @@
           }
         ],
         "question_code": "DOCX-SQL103",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Khi bảng có khóa chính ghép (composite PK), điều kiện JOIN phải khớp đủ toàn bộ các cột của khóa.",
           "LIMIT 2 là cú pháp MySQL/PostgreSQL; SQL Server sử dụng TOP 2 ngay sau từ khóa SELECT."
@@ -920,7 +920,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:10",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -952,7 +952,7 @@
           }
         ],
         "question_code": "DOCX-SQL105",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Bảng trung gian (Teaches) kết nối quan hệ nhiều-nhiều cần nối bằng đúng khóa chính từng phía.",
           "Nêu rõ bí danh bảng cho từng cột giúp truy vấn dễ đọc và không lỗi khi tên cột trùng giữa các bảng."
@@ -963,7 +963,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:11",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -995,7 +995,7 @@
           }
         ],
         "question_code": "DOCX-SQL106",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Luôn ưu tiên dùng nháy đơn cho chuỗi giá trị để câu lệnh SQL chạy đúng trên mọi hệ quản trị CSDL."
         ],
@@ -1005,7 +1005,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:12",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -1037,7 +1037,7 @@
           }
         ],
         "question_code": "DOCX-SQL107",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "BETWEEN a AND b luôn bao gồm cả cận dưới a và cận trên b.",
           "Ưu tiên so sánh khoảng số trực tiếp thay vì LIKE trên cột kiểu số nguyên."
@@ -1048,7 +1048,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:13",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -1080,7 +1080,7 @@
           }
         ],
         "question_code": "DOCX-SQL108",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Dùng IN (...) thay cho nhiều điều kiện OR trên cùng một cột để câu lệnh ngắn gọn và ít sai sót hơn.",
           "Chú ý bẫy NOT IN khi danh sách có chứa phần tử NULL."
@@ -1091,7 +1091,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:14",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -1123,7 +1123,7 @@
           }
         ],
         "question_code": "DOCX-SQL110",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Ký tự % khớp 0 hoặc nhiều ký tự bất kỳ; ký tự _ khớp đúng 1 ký tự bất kỳ.",
           "Mẫu LIKE 'prefix%' giữ được khả năng sử dụng B-Tree index trên cột văn bản."
@@ -1134,7 +1134,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:15",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -1166,7 +1166,7 @@
           }
         ],
         "question_code": "DOCX-SQL111",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Khi dùng LOWER(col) ở vế trái, mẫu so sánh ở vế phải bắt buộc phải viết chữ thường hoàn toàn.",
           "Tránh bọc hàm quanh cột đã đánh index trên bảng lớn nếu collation hiện tại vốn đã không phân biệt hoa/thường."
@@ -1177,7 +1177,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:16",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -1209,7 +1209,7 @@
           }
         ],
         "question_code": "DOCX-SQL112",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Trong MySQL UTF-8, LENGTH() đếm theo byte còn CHAR_LENGTH() đếm theo ký tự.",
           "Trên SQL Server dùng LEN() thay vì LENGTH()."
@@ -1220,7 +1220,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:17",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -1252,7 +1252,7 @@
           }
         ],
         "question_code": "DOCX-SQL113",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Chỉ số vị trí trong hàm chuỗi SQL (SUBSTRING) luôn bắt đầu từ 1.",
           "LEFT(str, n) an toàn khi độ dài chuỗi gốc nhỏ hơn n (không gây lỗi ngoài biên)."
@@ -1263,7 +1263,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:18",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -1295,7 +1295,7 @@
           }
         ],
         "question_code": "DOCX-SQL114",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Luôn viết hằng ngày theo chuẩn ISO-8601 'YYYY-MM-DD' và đặt trong nháy đơn.",
           "So sánh trực tiếp started_on < '1990-01-01' tối ưu hơn YEAR(started_on) < 1990 nhờ tận dụng được index."
@@ -1306,7 +1306,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:19",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -1338,7 +1338,7 @@
           }
         ],
         "question_code": "DOCX-SQL115",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "CURDATE() trả về ngày hiện tại (DATE), khác NOW() trả về cả ngày và giờ (DATETIME).",
           "So sánh started_on < CURDATE() tránh bọc hàm quanh cột để không mất index."
@@ -1349,7 +1349,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:20",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1381,7 +1381,7 @@
           }
         ],
         "question_code": "DOCX-SQL116",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "DATE_SUB(date, INTERVAL n YEAR) trong MySQL tương đương DATEADD(year, -n, date) trong SQL Server.",
           "Cẩn thận kiểm tra lại yêu cầu 'vào hoặc sau ngày 01/01 của X năm trước' với điều kiện lọc cứng DAY = 1 AND MONTH = 1."
@@ -1392,7 +1392,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:21",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -1424,7 +1424,7 @@
           }
         ],
         "question_code": "DOCX-SQL117",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "MODIFY trong MySQL ghi đè thuộc tính cột (NOT NULL, DEFAULT) nếu không khai báo lại.",
           "Phân biệt tên gọi bài: yêu cầu này là DDL đổi kiểu cột (ALTER TABLE), không phải DML sửa giá trị dòng (UPDATE)."
@@ -1435,7 +1435,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:22",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1467,7 +1467,7 @@
           }
         ],
         "question_code": "DOCX-SQL118",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Bảng con chứa khóa ngoại luôn phải được tạo sau các bảng cha mà nó tham chiếu.",
           "Kiểu dữ liệu của khóa ngoại phải khớp tuyệt đối với cột khóa chính/khóa duy nhất ở bảng cha."
@@ -1478,7 +1478,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:23",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -1510,7 +1510,7 @@
           }
         ],
         "question_code": "DOCX-SQL119",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Khi đổi kiểu cột trong MySQL bằng MODIFY, luôn ghi lại đầy đủ các ràng buộc cột như NOT NULL hoặc AUTO_INCREMENT nếu muốn giữ nguyên.",
           "Cú pháp đổi kiểu cột khác nhau giữa MySQL (MODIFY COLUMN), SQL Server (ALTER COLUMN) và PostgreSQL (ALTER COLUMN ... TYPE)."
@@ -1521,7 +1521,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:24",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1553,7 +1553,7 @@
           }
         ],
         "question_code": "DOCX-SQL120",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Không đặt tên tham số trùng với tên cột trong WHERE để tránh lỗi so sánh cột với chính nó (luôn đúng).",
           "Trong MySQL client/Workbench cần đổi DELIMITER khi tạo thủ tục có dấu chấm phẩy bên trong thân."
@@ -1564,7 +1564,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:25",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1596,7 +1596,7 @@
           }
         ],
         "question_code": "DOCX-SQL125",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Dùng CASE WHEN trong một lệnh UPDATE duy nhất để tránh quét bảng nhiều lần.",
           "Nhánh ELSE trong CASE WHEN bắt luôn cả các dòng có giá trị NULL, nên kiểm tra kỹ khi điểm có thể trống."
@@ -1607,7 +1607,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:26",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1646,7 +1646,7 @@
           }
         ],
         "question_code": "DOCX-SQL126",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Khi cần giữ cả bản ghi gốc chưa có phát sinh ở bảng phụ, phải dùng LEFT JOIN kết hợp hàm xử lý NULL (COALESCE/IFNULL).",
           "COUNT(c.cot_khong_null) khác với COUNT(*) sau LEFT JOIN: COUNT(*) vẫn đếm 1 cho dòng không khớp, còn COUNT(c.user_id) trả về 0."
@@ -1657,7 +1657,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:27",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -1689,7 +1689,7 @@
           }
         ],
         "question_code": "DOCX-SQL127",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Luôn kết hợp DISTINCT bên trong COUNT(...) khi đề bài yêu cầu đếm số thực thể phân biệt trên bảng có khả năng lặp theo thuộc tính phụ (như dept_id).",
           "Composite index (teacher_id, subject_id) hỗ trợ tối ưu hóa trực tiếp cho truy vấn GROUP BY + COUNT(DISTINCT)."
@@ -1700,7 +1700,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:28",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -1732,7 +1732,7 @@
           }
         ],
         "question_code": "DOCX-SQL128",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Thứ tự thực thi logic trong SQL: FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY -> LIMIT.",
           "Dùng COUNT(DISTINCT student) khi không chắc chắn bảng có khóa duy nhất (student, class)."
@@ -1743,7 +1743,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:29",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -1775,7 +1775,7 @@
           }
         ],
         "question_code": "DOCX-SQL129",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Trong MySQL với bảng mã utf8mb4, ưu tiên CHAR_LENGTH() khi cần đếm số ký tự tiếng Việt hoặc Unicode; LENGTH() chỉ đếm số byte.",
           "Đọc kỹ từ khóa biên trong đề bài: \"lớn hơn 15\" tương ứng > 15, khác với \"từ 15 trở lên\" (>= 15)."
@@ -1786,7 +1786,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:30",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -1818,7 +1818,7 @@
           }
         ],
         "question_code": "DOCX-SQL130",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Khi chiếu cột từ nhiều bảng, luôn kèm tiền tố alias bảng để câu lệnh dễ đọc và không lỗi khi schema mở rộng thêm cột trùng tên.",
           "Đặt index trên cột khóa ngoại Sales(product_id) giúp tăng tốc đáng kể phép JOIN giữa bảng giao dịch lớn và bảng danh mục."
@@ -1829,7 +1829,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:31",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -1861,7 +1861,7 @@
           }
         ],
         "question_code": "DOCX-SQL131",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Trong bài thi lý thuyết CSDL (PTIT), dạng câu \"mua tất cả / tham gia tất cả\" thường được giải chuẩn bằng hai lần NOT EXISTS (phép chia quan hệ).",
           "Trong thực tế SQL có ràng buộc FK chặt, GROUP BY + HAVING COUNT(DISTINCT ...) ngắn gọn và dễ tối ưu hơn, nhưng cần kiểm tra điều kiện dữ liệu sạch (không có mã ngoại lai hoặc NULL)."
@@ -1872,7 +1872,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:32",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -1904,7 +1904,7 @@
           }
         ],
         "question_code": "DOCX-SQL132",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "SELECT * tiện cho việc kiểm tra dữ liệu nhanh ở môi trường học tập nhưng không khuyến khích dùng trực tiếp trong truy vấn production.",
           "Luôn chỉ định rõ danh sách cột cần dùng và bổ sung WHERE / LIMIT khi thao tác với bảng có số lượng bản ghi lớn."
@@ -1915,7 +1915,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:33",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1954,7 +1954,7 @@
           }
         ],
         "question_code": "DOCX-SQL133",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Khi lọc bảng bên phải của LEFT JOIN, đặt điều kiện trong ON để bảo toàn dòng chưa khớp; đặt trong WHERE sẽ vô tình biến thành INNER JOIN.",
           "Ưu tiên COALESCE(..., 0) thay cho IFNULL(..., 0) để mã SQL tương thích đa hệ quản trị (MySQL, PostgreSQL, SQL Server)."
@@ -1965,7 +1965,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:34",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -2004,7 +2004,7 @@
           }
         ],
         "question_code": "DOCX-SQL134",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Dùng UNION ALL khi hai nhánh truy vấn đại diện cho hai đại lượng độc lập và cần giữ nguyên kể cả khi giá trị chuỗi trùng nhau.",
           "Tránh bọc hàm (YEAR, MONTH, EXTRACT) quanh cột ngày trong WHERE nếu muốn DBMS sử dụng index; thay bằng điều kiện khoảng >= và <."
@@ -2015,7 +2015,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:35",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -2054,7 +2054,7 @@
           }
         ],
         "question_code": "DOCX-SQL136",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Mẫu CROSS JOIN + LEFT JOIN là kỹ thuật chuẩn để xây dựng bảng thống kê ma trận đầy đủ không bị khuyết tổ hợp có giá trị 0.",
           "Tuyệt đối không dùng COUNT(*) sau LEFT JOIN khi cần đếm số bản ghi thực sự tồn tại ở bảng bên phải."
@@ -2065,7 +2065,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:36",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2097,7 +2097,7 @@
           }
         ],
         "question_code": "DOCX-SQL137",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Khi gom nhóm theo thực thể người/vật mà chỉ cần hiển thị tên, luôn đưa khóa chính (e1.id) vào GROUP BY để tránh gom nhầm người trùng tên.",
           "Self-Join là mẫu truy vấn cốt lõi cho mọi dữ liệu phân cấp dạng cây (nhân viên - quản lý, danh mục cha - con)."
@@ -2108,7 +2108,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:37",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2140,7 +2140,7 @@
           }
         ],
         "question_code": "DOCX-SQL138",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Hàm chuỗi SUBSTRING trong SQL đánh số bắt đầu từ 1, không phải từ 0.",
           "SQL Server yêu cầu đủ 3 tham số cho SUBSTRING và nối chuỗi bằng +; MySQL dùng CONCAT() và cho phép bỏ tham số độ dài thứ 3."
@@ -2151,7 +2151,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:38",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -2183,7 +2183,7 @@
           }
         ],
         "question_code": "DOCX-SQL139",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Mọi phép so sánh =, !=, <, > với NULL đều trả về UNKNOWN; luôn phải kiểm tra bằng IS NULL hoặc IS NOT NULL.",
           "Điều kiện lọc < 1000 trên cột của bảng bên phải sau LEFT JOIN sẽ tự động loại dòng NULL nếu quên nhánh OR ... IS NULL."
@@ -2194,7 +2194,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:39",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -2226,7 +2226,7 @@
           }
         ],
         "question_code": "DOCX-SQL143",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Trong sản phẩm thực tế, liệt kê tên cột tường minh giúp câu lệnh an toàn khi bảng thay đổi schema và tối ưu hóa covering index.",
           "Đừng bao giờ chạy SELECT * không có WHERE/LIMIT trên bảng hàng triệu dòng ở môi trường production."
@@ -2237,7 +2237,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:40",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -2269,7 +2269,7 @@
           }
         ],
         "question_code": "DOCX-SQL147",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Liệt kê cột tường minh kết hợp AS giúp đầu ra ổn định khi schema mở rộng và tuân thủ chuẩn đọc mã tốt hơn so với SELECT *.",
           "Luôn giữ nguyên cách viết hoa/thường tên bảng theo schema để tránh lỗi khi chuyển mã nguồn giữa Windows và Linux."
@@ -2280,7 +2280,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:41",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -2312,7 +2312,7 @@
           }
         ],
         "question_code": "DOCX-SQL148",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Phép chiếu đúng số cột cần thiết giúp giảm lượng dữ liệu truyền tải và dễ mở rộng chỉ mục bao phủ (covering index).",
           "Với các cụm từ nghiệp vụ như \"hiện có\", luôn đối chiếu yêu cầu xem có cần thêm điều kiện lọc SOLUONG > 0 hay không."
@@ -2323,7 +2323,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:42",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -2355,7 +2355,7 @@
           }
         ],
         "question_code": "DOCX-SQL149",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Luôn nên đặt bí danh (AS) cho các cột sinh từ hàm hoặc biểu thức tính toán (như YEAR(NGAYLAMVIEC)).",
           "EXTRACT(YEAR FROM col) là cú pháp chuẩn ANSI SQL hoạt động trên nhiều DBMS hơn YEAR(col)."
@@ -2366,7 +2366,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:43",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2398,7 +2398,7 @@
           }
         ],
         "question_code": "DOCX-SQL150",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Khi cả hai bảng đều có cột cùng tên (MACONGTY), bắt buộc ghi rõ tiền tố bí danh bảng trong SELECT và ON.",
           "Đổi sang LEFT JOIN nếu muốn giữ cả các mặt hàng chưa được gán nhà cung cấp."
@@ -2409,7 +2409,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:44",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2441,7 +2441,7 @@
           }
         ],
         "question_code": "DOCX-SQL151",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Trước khi viết JOIN nhiều bảng, xác định bảng cầu nối chứa đồng thời các khóa ngoại liên kết hai thực thể cần tra cứu.",
           "Cân nhắc dùng SELECT DISTINCT khi câu hỏi hướng đến danh sách công ty/khách hàng duy nhất thay vì từng mặt hàng."
@@ -2452,7 +2452,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:45",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -2491,7 +2491,7 @@
           }
         ],
         "question_code": "DOCX-SQL152",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Luôn vẽ sơ đồ quan hệ (ERD) ngắn gọn trước khi viết truy vấn nhiều hơn 3 bảng để không bỏ sót bảng trung gian N-N (CHITIETDATHANG).",
           "Kiểm tra giá trị dữ liệu thực tế trong bảng trước khi lọc so sánh bằng (=) hay tìm gần đúng (LIKE)."
@@ -2502,7 +2502,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:46",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2534,7 +2534,7 @@
           }
         ],
         "question_code": "DOCX-SQL153",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Bảng sự kiện trung tâm (DONDATHANG) thường nối trực tiếp tới nhiều bảng danh mục (KHACHHANG, NHANVIEN) qua từng khóa ngoại độc lập.",
           "Nên dùng LEFT JOIN với bảng phụ có khả năng cho phép khóa ngoại NULL (như đơn hàng chưa phân công nhân viên)."
@@ -2545,7 +2545,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:47",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -2577,7 +2577,7 @@
           }
         ],
         "question_code": "DOCX-SQL155",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Mọi phép toán số học có chứa NULL đều trả về NULL; luôn bọc COALESCE(cot, 0) khi tính tổng các thành phần tài chính có thể rỗng.",
           "Sử dụng kiểu DECIMAL cho các cột lưu tiền tệ để đảm bảo độ chính xác tuyệt đối."
@@ -2588,7 +2588,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:48",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2627,7 +2627,7 @@
           }
         ],
         "question_code": "DOCX-SQL156",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Khi chia phần trăm (MUCGIAMGIA / 100), dùng 100.0 và COALESCE(..., 0) để tránh lỗi chia nguyên và lây nhiễm NULL trên mọi RDBMS.",
           "Có thể kiểm chứng nhanh kết quả bằng công thức rút gọn SOLUONG * GIABAN * (1 - MUCGIAMGIA / 100.0)."
@@ -2638,7 +2638,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:49",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -2670,7 +2670,7 @@
           }
         ],
         "question_code": "DOCX-LC-1148",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Khi bảng nhật ký không có khóa chính và cho phép bản ghi trùng lặp, luôn kiểm tra xem đầu ra có yêu cầu DISTINCT hay không.",
           "ORDER BY được thực thi sau SELECT trong thứ tự logic SQL nên có thể tham chiếu trực tiếp đến bí danh cột (id)."
@@ -2681,7 +2681,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:50",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2713,7 +2713,7 @@
           }
         ],
         "question_code": "DOCX-LC-1581",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "LEFT JOIN ... WHERE right_pk IS NULL (Anti-Join) là một trong những mẫu SQL quan trọng nhất để tìm bản ghi ở bảng cha không có phát sinh ở bảng con.",
           "Cũng có thể thay thế bằng NOT EXISTS (an toàn hơn NOT IN khi cột bảng con có thể chứa NULL)."
@@ -2724,7 +2724,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:51",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL PTIT",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2756,7 +2756,7 @@
           }
         ],
         "question_code": "DOCX-LC-1075",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Hàm AVG() trong SQL tự động bỏ qua giá trị NULL cả ở tử số lẫn mẫu số.",
           "Trong PostgreSQL hoặc SQL Server, nếu cột experience_years là INT, nên ép kiểu số thực trước khi tính AVG (ví dụ e.experience_years::numeric) để tránh cắt phần thập phân."
@@ -2767,7 +2767,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:52",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL LeetCode",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -2799,7 +2799,7 @@
           }
         ],
         "question_code": "DOCX-LC-1633",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Luôn nhân 100.0 trước khi chia để tránh integer division trên các hệ CSDL khác MySQL.",
           "Dùng scalar subquery hoặc CTE tính tổng mẫu số thay vì JOIN không cần thiết để giữ truy vấn gọn gàng."
@@ -2810,7 +2810,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:53",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL LeetCode",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2842,7 +2842,7 @@
           }
         ],
         "question_code": "DOCX-LC-1211",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Ưu tiên CASE WHEN thay cho IF() của MySQL khi cần câu lệnh tương thích chuẩn ANSI SQL.",
           "Luôn kiểm tra khả năng xuất hiện NULL ở cột nhóm (query_name) và cột điều kiện (rating)."
@@ -2853,7 +2853,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:54",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL LeetCode",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2885,7 +2885,7 @@
           }
         ],
         "question_code": "DOCX-LC-1193",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Không đặt điều kiện state = 'approved' ở WHERE vì sẽ làm biến mất các nhóm không có giao dịch được duyệt.",
           "Luôn có nhánh ELSE 0 trong SUM(CASE WHEN ...) để tránh kết quả NULL ngoài ý muốn."
@@ -2896,7 +2896,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:55",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL LeetCode",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2928,7 +2928,7 @@
           }
         ],
         "question_code": "DOCX-LC-1174",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "So sánh bộ (customer_id, order_date) IN (...) gọn gàng trong MySQL/PostgreSQL, còn ROW_NUMBER() OVER (PARTITION BY ...) linh hoạt và chuẩn hơn trên mọi hệ.",
           "Nên dùng CASE WHEN ... THEN 100.0 ELSE 0.0 END thay vì phụ thuộc vào ép kiểu boolean của MySQL."
@@ -2939,7 +2939,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:56",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL LeetCode",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2971,7 +2971,7 @@
           }
         ],
         "question_code": "DOCX-LC-550",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Mẫu số luôn là tổng số người chơi duy nhất trong toàn bảng Activity, không phải số người thỏa điều kiện WHERE.",
           "Cách dùng MIN() OVER (PARTITION BY player_id) chỉ quét bảng 1 lần và không phụ thuộc cú pháp tuple IN."
@@ -2982,7 +2982,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:57",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL LeetCode",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -3014,7 +3014,7 @@
           }
         ],
         "question_code": "DOCX-LC-1141",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Khoảng 30 ngày tính cả ngày cuối là hiệu số trong [0, 29], không phải [0, 30].",
           "Tránh bọc cột ngày trong hàm DATEDIFF ở mệnh đề WHERE khi muốn tận dụng index."
@@ -3025,7 +3025,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:58",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL LeetCode",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3057,7 +3057,7 @@
           }
         ],
         "question_code": "DOCX-LC-1070",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Không bao giờ dùng SELECT col_other, MIN(year) GROUP BY id để lấy dòng chứa giá trị nhỏ nhất.",
           "Dùng RANK() thay vì ROW_NUMBER() khi cần giữ lại toàn bộ bản ghi đồng hạng năm đầu tiên."
@@ -3068,7 +3068,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:59",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL LeetCode",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -3100,7 +3100,7 @@
           }
         ],
         "question_code": "DOCX-LC-1729",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Luôn đối chiếu yêu cầu sắp xếp đầu ra (ORDER BY) của đề bài với câu lệnh mẫu.",
           "Chú ý tính phân biệt hoa/thường tên bảng khi triển khai MySQL trên môi trường Linux."
@@ -3111,7 +3111,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:60",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL LeetCode",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -3143,7 +3143,7 @@
           }
         ],
         "question_code": "DOCX-LC-619",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Hàm tổng hợp MAX() trên tập rỗng luôn trả về 1 dòng NULL, khác với ORDER BY ... LIMIT 1 trả về 0 dòng.",
           "Mọi bảng dẫn xuất (derived table) trong MySQL đều phải có alias."
@@ -3154,7 +3154,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:61",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL LeetCode",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3186,7 +3186,7 @@
           }
         ],
         "question_code": "DOCX-LC-1731",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Khi Self-Join, luôn gắn tiền tố alias (mgr., emp.) cho mọi cột ở SELECT, GROUP BY và ORDER BY để tránh lỗi 1052.",
           "Luôn liệt kê mgr.name trong GROUP BY để tương thích nghiêm ngặt với ONLY_FULL_GROUP_BY và PostgreSQL/SQL Server."
@@ -3197,7 +3197,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:62",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL LeetCode",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -3229,7 +3229,7 @@
           }
         ],
         "question_code": "DOCX-LC-1789",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Nếu dùng UNION giữa hai nhánh, hãy dùng UNION (không phải UNION ALL) để tránh trùng khi nhân viên 1 phòng ban có cờ 'Y'.",
           "Window Function COUNT(*) OVER (PARTITION BY ...) tránh quét bảng Employee hai lần."
@@ -3240,7 +3240,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:63",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL LeetCode",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -3272,7 +3272,7 @@
           }
         ],
         "question_code": "DOCX-LC-610",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Luôn dùng nháy đơn cho literal chuỗi trong SQL để tránh lỗi ở chế độ ANSI_QUOTES.",
           "Ba bất đẳng thức nghiêm ngặt đã bao hàm điều kiện cả ba cạnh đều lớn hơn 0."
@@ -3283,7 +3283,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:64",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL LeetCode",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3315,7 +3315,7 @@
           }
         ],
         "question_code": "DOCX-LC-1164",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Luôn cẩn trọng với NOT IN (SELECT ...) vì chỉ 1 giá trị NULL trong subquery sẽ khiến toàn bộ truy vấn trả về rỗng.",
           "Mẫu LEFT JOIN kết hợp COALESCE(new_price, 10) và ROW_NUMBER() giải quyết bài toán snapshot giá rất sạch và dễ bảo trì."
@@ -3326,7 +3326,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:65",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL LeetCode",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3358,7 +3358,7 @@
           }
         ],
         "question_code": "DOCX-LC-1204",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Bài toán tổng lũy kế (running total) nên ưu tiên SUM() OVER (ORDER BY ...) thay vì Self-Join O(n^2).",
           "Khi muốn tìm 'người cuối cùng theo thứ tự', hãy sắp xếp theo turn DESC thay vì theo tổng cân nặng."
@@ -3369,7 +3369,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:66",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL LeetCode",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3401,7 +3401,7 @@
           }
         ],
         "question_code": "DOCX-LC-1907",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Khi báo cáo bắt buộc hiển thị cả nhãn có giá trị 0, không dùng GROUP BY trực tiếp trên dữ liệu thô.",
           "COALESCE(..., 0) hữu ích khi bảng Accounts rỗng vì SUM() trên tập rỗng trả về NULL còn COUNT(*) trả về 0."
@@ -3412,7 +3412,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:67",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL LeetCode",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -3444,7 +3444,7 @@
           }
         ],
         "question_code": "DOCX-LC-1978",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Trong bài toán Anti-Join phân cấp, phải kiểm tra manager_id IS NOT NULL để không nhầm CEO với người có quản lý đã nghỉ việc.",
           "Ưu tiên NOT EXISTS thay cho NOT IN khi kiểm tra sự không tồn tại."
@@ -3455,7 +3455,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:68",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL LeetCode",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3487,7 +3487,7 @@
           }
         ],
         "question_code": "DOCX-LC-626",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Luôn kiểm tra tường minh trường hợp biên n lẻ với điều kiện id = MAX(id) hoặc dùng COALESCE(LEAD(student), student).",
           "Không dựa vào ROW_NUMBER() OVER () rỗng đi kèm ORDER BY bên ngoài trên hệ CSDL production."
@@ -3498,7 +3498,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:69",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL LeetCode",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -3530,7 +3530,7 @@
           }
         ],
         "question_code": "DOCX-LC-1321",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Luôn tiền tổng hợp theo ngày trước khi áp dụng moving average khi bảng có nhiều giao dịch mỗi ngày.",
           "Phân biệt ROWS BETWEEN 6 PRECEDING (7 dòng liên tiếp) và RANGE BETWEEN INTERVAL 6 DAY PRECEDING (7 ngày lịch)."
@@ -3541,7 +3541,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:70",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL LeetCode",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3573,7 +3573,7 @@
           }
         ],
         "question_code": "DOCX-LC-602",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Trong bài toán đếm bậc đỉnh đồ thị hai chiều, UNION ALL là bắt buộc; dùng UNION sẽ phá hỏng toàn bộ kết quả đếm.",
           "Khi có thể xảy ra đồng hạng cao nhất, dùng RANK() = 1 thay vì LIMIT 1."
@@ -3584,7 +3584,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:71",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL LeetCode",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -3616,7 +3616,7 @@
           }
         ],
         "question_code": "DOCX-LC-585",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Luôn loại trừ chính bản ghi hiện tại (PID <> a.PID) khi dùng EXISTS/NOT EXISTS tự tham chiếu trên cùng bảng.",
           "COUNT(*) OVER (PARTITION BY ...) thay thế rất hiệu quả cho cặp điều kiện kiểm tra trùng lặp và duy nhất."
@@ -3627,7 +3627,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:72",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL LeetCode",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -3659,7 +3659,7 @@
           }
         ],
         "question_code": "DOCX-LC-185",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Bài toán 'Top K giá trị phân biệt mỗi nhóm' luôn tương ứng với DENSE_RANK() OVER (PARTITION BY ... ORDER BY ... DESC) <= K.",
           "CTE + DENSE_RANK() giảm độ phức tạp từ O(n^2) của correlated subquery xuống O(n log n)."
@@ -3670,7 +3670,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:73",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL LeetCode",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -3702,7 +3702,7 @@
           }
         ],
         "question_code": "DOCX-LC-1527",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Khi tìm tiền tố của một token trong chuỗi cách nhau bởi khoảng trắng, luôn kiểm tra cả vị trí đầu chuỗi lẫn sau khoảng trắng.",
           "Sử dụng REGEXP_LIKE(..., 'c') khi cần khớp chính xác chữ hoa/thường trên MySQL 8.0."
@@ -3713,7 +3713,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:74",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL LeetCode",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -3745,7 +3745,7 @@
           }
         ],
         "question_code": "DOCX-LC-1484",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Luôn đặt cả DISTINCT và ORDER BY bên trong GROUP_CONCAT để đầu ra xác định và không trùng lặp.",
           "Trong hệ thống production MySQL, chú ý biến group_concat_max_len mặc định 1024 bytes."
@@ -3756,7 +3756,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:75",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL LeetCode",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -3788,7 +3788,7 @@
           }
         ],
         "question_code": "DOCX-LC-1327",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Khoảng nửa mở (>= '2020-02-01' AND < '2020-03-01') vừa tận dụng được index, vừa tránh nhầm năm nhuận 28/29 ngày.",
           "Nhóm theo product_id (thay vì chỉ product_name) để không gộp nhầm hai sản phẩm khác mã cùng tên."
@@ -3799,7 +3799,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-luyen-tap-sql.items.json:32295a7111a2:essay:76",
       "item_type": "essay",
-      "topic_tag": "Luyện tập truy vấn SQL LeetCode",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -3831,7 +3831,7 @@
           }
         ],
         "question_code": "DOCX-LC-1517",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Luôn neo `^` và `$` khi validate toàn bộ định dạng chuỗi email bằng `REGEXP`.",
           "Trên MySQL 8.0, dùng `REGEXP_LIKE(col, pattern, 'c')` thay cho `REGEXP` khi cần khớp chính xác domain chữ thường `@leetcode.com`."
@@ -3840,6 +3840,6 @@
       }
     }
   ],
-  "compiled_at": "2026-12-21T18:55:39.685Z",
+  "compiled_at": "2026-12-22T09:05:40.170Z",
   "used_ai": false
 }
