@@ -2,7 +2,7 @@
   "relative_path": "csdl-essay-bt-sql-dsqh.items.json",
   "title": "csdl-essay-bt-sql-dsqh.items",
   "source_type": "docx",
-  "content_hash": "2e3e2ce37277da108a4f31ea4e54c0dc841be56ae2771e11f61aea3c2de83ef9",
+  "content_hash": "21f0cb07dca0f3f2908bf979f56eaca3d6184c4c1202ebad4d0b0e06945e0ccf",
   "total_pages": 6,
   "raw_markdown": "<!-- PAGE:1 -->\n# Bộ câu hỏi biên soạn: csdl-essay-bt-sql-dsqh.items\n- [Tự luận] In ra tên các tỉnh có diện tích tối thiểu là $5{,}000\\ \\text{km}^2$.\n\n**Lược đồ cơ sở dữ liệu:**\n- `MIEN(MaM, TenM)`\n- `TINH(MaT, DienTich, DanSo, TenT, MaM)`\n- `BIENGIOI(NUOC, MaT)`\n- `LANGGIENG(MaT, MaTLG)`\n- [Tự luận] In ra tên và dân số các tỉnh thuộc miền Bắc.\n\n**Lược đồ cơ sở dữ liệu:**\n- `MIEN(MaM, TenM)`\n- `TINH(MaT, DienTich, DanSo, TenT, MaM)`\n- `BIENGIOI(NUOC, MaT)`\n- `LANGGIENG(MaT, MaTLG)`\n- [Tự luận] In ra tên và diện tích các tỉnh biên giới thuộc miền Trung.\n\n**Lược đồ cơ sở dữ liệu:**\n- `MIEN(MaM, TenM)`\n- `TINH(MaT, DienTich, DanSo, TenT, MaM)`\n- `BIENGIOI(NUOC, MaT)`\n- `LANGGIENG(MaT, MaTLG)`\n- [Tự luận] Cho biết tên các nước biên giới của các tỉnh miền Nam.\n\n**Lược đồ cơ sở dữ liệu:**\n- `MIEN(MaM, TenM)`\n- `TINH(MaT, DienTich, DanSo, TenT, MaM)`\n- `BIENGIOI(NUOC, MaT)`\n- `LANGGIENG(MaT, MaTLG)`\n- [Tự luận] Cho biết mã các miền và tổng diện tích của các tỉnh trong từng miền đó.\n\n**Lược đồ cơ sở dữ liệu:**\n- `MIEN(MaM, TenM)`\n- `TINH(MaT, DienTich, DanSo, TenT, MaM)`\n- `BIENGIOI(NUOC, MaT)`\n- `LANGGIENG(MaT, MaTLG)`\n- [Tự luận] Cho biết mật độ dân số (`DanSo/DienTich`) cùng với tên của các tỉnh miền Nam.\n\n**Lược đồ cơ sở dữ liệu:**\n- `MIEN(MaM, TenM)`\n- `TINH(MaT, DienTich, DanSo, TenT, MaM)`\n- `BIENGIOI(NUOC, MaT)`\n- `LANGGIENG(MaT, MaTLG)`\n- [Tự luận] Cho biết tên các miền và mật độ dân số trung bình của các tỉnh trong từng miền đó.\n\n**Lược đồ cơ sở dữ liệu:**\n- `MIEN(MaM, TenM)`\n- `TINH(MaT, DienTich, DanSo, TenT, MaM)`\n- `BIENGIOI(NUOC, MaT)`\n- `LANGGIENG(MaT, MaTLG)`\n- [Tự luận] Liệt kê tên các tỉnh cùng với số lượng các tỉnh láng giềng của từng tỉnh đó.\n\n**Lược đồ cơ sở dữ liệu:**\n- `MIEN(MaM, TenM)`\n- `TINH(MaT, DienTich, DanSo, TenT, MaM)`\n- `BIENGIOI(NUOC, MaT)`\n- `LANGGIENG(MaT, MaTLG)`\n- [Tự luận] Cho biết tên các miền và tên những tỉnh có diện tích lớn nhất trong từng miền đó.\n\n**Lược đồ cơ sở dữ liệu:**\n- `MIEN(MaM, TenM)`\n- `TINH(MaT, DienTich, DanSo, TenT, MaM)`\n- `BIENGIOI(NUOC, MaT)`\n- `LANGGIENG(MaT, MaTLG)`\n- [Tự luận] Cho biết tên các miền và tên các tỉnh có mật độ dân số nhỏ nhất trong từng miền đó.\n\n**Lược đồ cơ sở dữ liệu:**\n- `MIEN(MaM, TenM)`\n- `TINH(MaT, DienTich, DanSo, TenT, MaM)`\n- `BIENGIOI(NUOC, MaT)`\n- `LANGGIENG(MaT, MaTLG)`\n- [Tự luận] Cho biết tên những tỉnh giáp với ít nhất hai nước biên giới.\n\n**Lược đồ cơ sở dữ liệu:**\n- `MIEN(MaM, TenM)`\n- `TINH(MaT, DienTich, DanSo, TenT, MaM)`\n- `BIENGIOI(NUOC, MaT)`\n- `LANGGIENG(MaT, MaTLG)`\n- [Tự luận] Cho biết tên và số tỉnh láng giềng của những tỉnh có nhiều láng giềng nhất.\n\n**Lược đồ cơ sở dữ liệu:**\n- `MIEN(MaM, TenM)`\n- `TINH(MaT, DienTich, DanSo, TenT, MaM)`\n- `BIENGIOI(NUOC, MaT)`\n- `LANGGIENG(MaT, MaTLG)`\n- [Tự luận] Liệt kê tên các nước biên giới giáp với nhiều tỉnh miền Trung nhất.\n\n<!-- PAGE:2 -->\n**Lược đồ cơ sở dữ liệu:**\n- `MIEN(MaM, TenM)`\n- `TINH(MaT, DienTich, DanSo, TenT, MaM)`\n- `BIENGIOI(NUOC, MaT)`\n- `LANGGIENG(MaT, MaTLG)`\n- [Tự luận] Cho biết tên những tỉnh miền Trung giáp với nhiều nước biên giới nhất.\n\n**Lược đồ cơ sở dữ liệu:**\n- `MIEN(MaM, TenM)`\n- `TINH(MaT, DienTich, DanSo, TenT, MaM)`\n- `BIENGIOI(NUOC, MaT)`\n- `LANGGIENG(MaT, MaTLG)`\n- [Tự luận] Cho biết tên các miền và tên những tỉnh có nhiều tỉnh láng giềng nhất trong từng miền đó.\n\n**Lược đồ cơ sở dữ liệu:**\n- `MIEN(MaM, TenM)`\n- `TINH(MaT, DienTich, DanSo, TenT, MaM)`\n- `BIENGIOI(NUOC, MaT)`\n- `LANGGIENG(MaT, MaTLG)`\n- [Tự luận] Cho biết tên những tỉnh có diện tích nhỏ hơn diện tích trung bình của tất cả tỉnh trong miền của tỉnh đó.\n\n**Lược đồ cơ sở dữ liệu:**\n- `MIEN(MaM, TenM)`\n- `TINH(MaT, DienTich, DanSo, TenT, MaM)`\n- `BIENGIOI(NUOC, MaT)`\n- `LANGGIENG(MaT, MaTLG)`\n- [Tự luận] Liệt kê tên các tỉnh thuộc miền Trung mà không phải tỉnh biên giới.\n\n**Lược đồ cơ sở dữ liệu:**\n- `MIEN(MaM, TenM)`\n- `TINH(MaT, DienTich, DanSo, TenT, MaM)`\n- `BIENGIOI(NUOC, MaT)`\n- `LANGGIENG(MaT, MaTLG)`\n- [Tự luận] Cho biết tên và dân số các tỉnh chỉ giáp với các tỉnh miền Trung.\n\n**Lược đồ cơ sở dữ liệu:**\n- `MIEN(MaM, TenM)`\n- `TINH(MaT, DienTich, DanSo, TenT, MaM)`\n- `BIENGIOI(NUOC, MaT)`\n- `LANGGIENG(MaT, MaTLG)`\n- [Tự luận] Cho biết tên những tỉnh không phải ở miền Trung và giáp với các tỉnh miền Trung.\n\n**Lược đồ cơ sở dữ liệu:**\n- `MIEN(MaM, TenM)`\n- `TINH(MaT, DienTich, DanSo, TenT, MaM)`\n- `BIENGIOI(NUOC, MaT)`\n- `LANGGIENG(MaT, MaTLG)`\n- [Tự luận] Cho biết tên những tỉnh có diện tích lớn hơn diện tích tất cả các tỉnh láng giềng của nó.\n\n**Lược đồ cơ sở dữ liệu:**\n- `MIEN(MaM, TenM)`\n- `TINH(MaT, DienTich, DanSo, TenT, MaM)`\n- `BIENGIOI(NUOC, MaT)`\n- `LANGGIENG(MaT, MaTLG)`\n- [Tự luận] Cho biết tên tất cả những tỉnh cách Hà Nội 2 tỉnh khác.\n\n**Lược đồ cơ sở dữ liệu:**\n- `MIEN(MaM, TenM)`\n- `TINH(MaT, DienTich, DanSo, TenT, MaM)`\n- `BIENGIOI(NUOC, MaT)`\n- `LANGGIENG(MaT, MaTLG)`\n- [Tự luận] Cho lược đồ cơ sở dữ liệu Quản lý Sinh viên:\n\n- `SV(MaSV, TenSV, NamNhapHoc, Khoa)`\n- `Mon(MaM, TenM, SoTinChi, Khoa)`\n- `DieuKien(MaM, MaMTRUOC)`\n- `KeHoach(MaKH, MaMH, HocKy, Nam, TenGV)` (trong đó `KeHoach.MaMH` tham chiếu `Mon.MaM`)\n- `KQ(MaSV, MaKH, Diem)`\n\n**Yêu cầu:** In ra mã sinh viên và tên của các sinh viên khoa `CNTT`.\n- [Tự luận] Cho lược đồ cơ sở dữ liệu Quản lý Sinh viên:\n\n- `SV(MaSV, TenSV, NamNhapHoc, Khoa)`\n- `Mon(MaM, TenM, SoTinChi, Khoa)`\n- `DieuKien(MaM, MaMTRUOC)`\n- `KeHoach(MaKH, MaMH, HocKy, Nam, TenGV)` (trong đó `KeHoach.MaMH` tham chiếu `Mon.MaM`)\n- `KQ(MaSV, MaKH, Diem)`\n\n**Yêu cầu:** In ra năm nhập học của các sinh viên đã học một môn nào đó.\n- [Tự luận] Cho lược đồ cơ sở dữ liệu Quản lý Sinh viên:\n\n- `SV(MaSV, TenSV, NamNhapHoc, Khoa)`\n- `Mon(MaM, TenM, SoTinChi, Khoa)`\n- `DieuKien(MaM, MaMTRUOC)`\n- `KeHoach(MaKH, MaMH, HocKy, Nam, TenGV)` (trong đó `KeHoach.MaMH` tham chiếu `Mon.MaM`)\n- `KQ(MaSV, MaKH, Diem)`\n\n<!-- PAGE:3 -->\n**Yêu cầu:** In ra tên các sinh viên đã học môn `CSDL`.\n- [Tự luận] Cho lược đồ cơ sở dữ liệu Quản lý Sinh viên:\n\n- `SV(MaSV, TenSV, NamNhapHoc, Khoa)`\n- `Mon(MaM, TenM, SoTinChi, Khoa)`\n- `DieuKien(MaM, MaMTRUOC)`\n- `KeHoach(MaKH, MaMH, HocKy, Nam, TenGV)` (trong đó `KeHoach.MaMH` tham chiếu `Mon.MaM`)\n- `KQ(MaSV, MaKH, Diem)`\n\n**Yêu cầu:** Liệt kê tên các sinh viên đã học các môn học không thuộc khoa mình quản lý.\n- [Tự luận] Cho lược đồ cơ sở dữ liệu Quản lý Sinh viên:\n\n- `SV(MaSV, TenSV, NamNhapHoc, Khoa)`\n- `Mon(MaM, TenM, SoTinChi, Khoa)`\n- `DieuKien(MaM, MaMTRUOC)`\n- `KeHoach(MaKH, MaMH, HocKy, Nam, TenGV)` (trong đó `KeHoach.MaMH` tham chiếu `Mon.MaM`)\n- `KQ(MaSV, MaKH, Diem)`\n\n**Yêu cầu:** Liệt kê tên các môn học phải được học ngay trước môn `'CSDL'`.\n- [Tự luận] Cho lược đồ cơ sở dữ liệu Quản lý Sinh viên:\n\n- `SV(MaSV, TenSV, NamNhapHoc, Khoa)`\n- `Mon(MaM, TenM, SoTinChi, Khoa)`\n- `DieuKien(MaM, MaMTRUOC)`\n- `KeHoach(MaKH, MaMH, HocKy, Nam, TenGV)` (trong đó `KeHoach.MaMH` tham chiếu `Mon.MaM`)\n- `KQ(MaSV, MaKH, Diem)`\n\n**Yêu cầu:** Liệt kê tên các Khoa và số sinh viên trong từng khoa đó.\n- [Tự luận] Cho lược đồ cơ sở dữ liệu Quản lý Sinh viên:\n\n- `SV(MaSV, TenSV, NamNhapHoc, Khoa)`\n- `Mon(MaM, TenM, SoTinChi, Khoa)`\n- `DieuKien(MaM, MaMTRUOC)`\n- `KeHoach(MaKH, MaMH, HocKy, Nam, TenGV)` (trong đó `KeHoach.MaMH` tham chiếu `Mon.MaM`)\n- `KQ(MaSV, MaKH, Diem)`\n\n**Yêu cầu:** Liệt kê tên các sinh viên và số lần đăng ký học của từng sinh viên đó.\n- [Tự luận] Cho lược đồ cơ sở dữ liệu Quản lý Sinh viên:\n\n- `SV(MaSV, TenSV, NamNhapHoc, Khoa)`\n- `Mon(MaM, TenM, SoTinChi, Khoa)`\n- `DieuKien(MaM, MaMTRUOC)`\n- `KeHoach(MaKH, MaMH, HocKy, Nam, TenGV)` (trong đó `KeHoach.MaMH` tham chiếu `Mon.MaM`)\n- `KQ(MaSV, MaKH, Diem)`\n\n**Yêu cầu:** Cho biết tên sinh viên và tên các môn học mà sinh viên đó tham gia với kết quả cuối khóa trên 7 điểm.\n- [Tự luận] Cho lược đồ cơ sở dữ liệu Quản lý Sinh viên:\n\n- `SV(MaSV, TenSV, NamNhapHoc, Khoa)`\n- `Mon(MaM, TenM, SoTinChi, Khoa)`\n- `DieuKien(MaM, MaMTRUOC)`\n- `KeHoach(MaKH, MaMH, HocKy, Nam, TenGV)` (trong đó `KeHoach.MaMH` tham chiếu `Mon.MaM`)\n- `KQ(MaSV, MaKH, Diem)`\n\n**Yêu cầu:** Liệt kê tên các sinh viên cùng với tổng số môn học mà từng sinh viên đó đã học.\n- [Tự luận] Cho lược đồ cơ sở dữ liệu Quản lý Sinh viên:\n\n- `SV(MaSV, TenSV, NamNhapHoc, Khoa)`\n- `Mon(MaM, TenM, SoTinChi, Khoa)`\n- `DieuKien(MaM, MaMTRUOC)`\n- `KeHoach(MaKH, MaMH, HocKy, Nam, TenGV)` (trong đó `KeHoach.MaMH` tham chiếu `Mon.MaM`)\n- `KQ(MaSV, MaKH, Diem)`\n\n**Yêu cầu:** Cho biết thông tin của các sinh viên đã tham dự tất cả các môn học.\n- [Tự luận] Cho lược đồ cơ sở dữ liệu Quản lý Sinh viên:\n\n- `SV(MaSV, TenSV, NamNhapHoc, Khoa)`\n- `Mon(MaM, TenM, SoTinChi, Khoa)`\n- `DieuKien(MaM, MaMTRUOC)`\n- `KeHoach(MaKH, MaMH, HocKy, Nam, TenGV)` (trong đó `KeHoach.MaMH` tham chiếu `Mon.MaM`)\n- `KQ(MaSV, MaKH, Diem)`\n\n<!-- PAGE:4 -->\n**Yêu cầu:** Cho biết tên sinh viên và tổng số môn học của sinh viên đó trong từng học kỳ của từng năm học.\n- [Tự luận] Cho lược đồ cơ sở dữ liệu Quản lý Sinh viên:\n\n- `SV(MaSV, TenSV, NamNhapHoc, Khoa)`\n- `Mon(MaM, TenM, SoTinChi, Khoa)`\n- `DieuKien(MaM, MaMTRUOC)`\n- `KeHoach(MaKH, MaMH, HocKy, Nam, TenGV)` (trong đó `KeHoach.MaMH` tham chiếu `Mon.MaM`)\n- `KQ(MaSV, MaKH, Diem)`\n\n**Yêu cầu:** Cho biết tên các sinh viên chỉ có nhiều nhất hai môn học có điểm dưới `2.5`.\n- [Tự luận] Cho lược đồ cơ sở dữ liệu Quản lý Sinh viên:\n\n- `SV(MaSV, TenSV, NamNhapHoc, Khoa)`\n- `Mon(MaM, TenM, SoTinChi, Khoa)`\n- `DieuKien(MaM, MaMTRUOC)`\n- `KeHoach(MaKH, MaMH, HocKy, Nam, TenGV)` (trong đó `KeHoach.MaMH` tham chiếu `Mon.MaM`)\n- `KQ(MaSV, MaKH, Diem)`\n\n**Yêu cầu:** Cho biết tên các sinh viên đạt điểm cao nhất (môn bất kỳ) trong số các sinh viên học năm thứ tư.\n- [Tự luận] Cho lược đồ cơ sở dữ liệu Quản lý Sinh viên:\n\n- `SV(MaSV, TenSV, NamNhapHoc, Khoa)`\n- `Mon(MaM, TenM, SoTinChi, Khoa)`\n- `DieuKien(MaM, MaMTRUOC)`\n- `KeHoach(MaKH, MaMH, HocKy, Nam, TenGV)` (trong đó `KeHoach.MaMH` tham chiếu `Mon.MaM`)\n- `KQ(MaSV, MaKH, Diem)`\n\n**Yêu cầu:** Hiện tên và mã của các sinh viên có điểm cao nhất của những môn học trong năm học có nhiều khóa học nhất.\n- [Tự luận] Cho lược đồ cơ sở dữ liệu Quản lý Sinh viên:\n\n- `SV(MaSV, TenSV, NamNhapHoc, Khoa)`\n- `Mon(MaM, TenM, SoTinChi, Khoa)`\n- `DieuKien(MaM, MaMTRUOC)`\n- `KeHoach(MaKH, MaMH, HocKy, Nam, TenGV)` (trong đó `KeHoach.MaMH` tham chiếu `Mon.MaM`)\n- `KQ(MaSV, MaKH, Diem)`\n\n**Yêu cầu:** Trong từng năm học, hãy hiển thị học kỳ nào có số môn nhiều nhất: `(NAM, HOCKY, SOMON_NN)`.\n- [Tự luận] Cho lược đồ cơ sở dữ liệu Quản lý Sinh viên:\n\n- `SV(MaSV, TenSV, NamNhapHoc, Khoa)`\n- `Mon(MaM, TenM, SoTinChi, Khoa)`\n- `DieuKien(MaM, MaMTRUOC)`\n- `KeHoach(MaKH, MaMH, HocKy, Nam, TenGV)` (trong đó `KeHoach.MaMH` tham chiếu `Mon.MaM`)\n- `KQ(MaSV, MaKH, Diem)`\n\n**Yêu cầu:** Liệt kê tên các sinh viên và điểm trung bình (tính trên điểm cao nhất từng môn có trọng số số tín chỉ).\n- [Tự luận] Cho lược đồ cơ sở dữ liệu Quản lý Sinh viên:\n\n- `SV(MaSV, TenSV, NamNhapHoc, Khoa)`\n- `Mon(MaM, TenM, SoTinChi, Khoa)`\n- `DieuKien(MaM, MaMTRUOC)`\n- `KeHoach(MaKH, MaMH, HocKy, Nam, TenGV)` (trong đó `KeHoach.MaMH` tham chiếu `Mon.MaM`)\n- `KQ(MaSV, MaKH, Diem)`\n\n**Yêu cầu:** Nêu tên các Khoa và tên các sinh viên có điểm trung bình cao nhất toàn trường thuộc khoa đó.\n- [Tự luận] Cho lược đồ cơ sở dữ liệu quản lý giao hàng:\n\n- `NHA_CUNG_CAP(MSNCC, TenNCC)`\n- `PHIEU_GIAO(MSPG, NgayGiao, MSNCC)`\n- `CHI_TIET_PHIEU_GIAO(MSPG, MSSP, SoLuong, DonGia)`\n\n**Yêu cầu (viết cả Đại số quan hệ và SQL):** Thống kê số lượng hàng giao của mỗi sản phẩm trong tháng 9/2025, hiển thị `(MSSP, tổng số lượng giao)`.\n- [Tự luận] Cho lược đồ cơ sở dữ liệu quản lý giao hàng:\n\n- `NHA_CUNG_CAP(MSNCC, TenNCC)`\n- `PHIEU_GIAO(MSPG, NgayGiao, MSNCC)`\n- `CHI_TIET_PHIEU_GIAO(MSPG, MSSP, SoLuong, DonGia)`\n\n<!-- PAGE:5 -->\n**Yêu cầu (viết cả Đại số quan hệ và SQL):** Liệt kê mã và tên của 3 nhà cung cấp có tổng trị giá hàng giao lớn nhất từ đầu năm đến nay.\n- [Tự luận] Cho lược đồ cơ sở dữ liệu quản lý giao hàng:\n\n- `NHA_CUNG_CAP(MSNCC, TenNCC)`\n- `PHIEU_GIAO(MSPG, NgayGiao, MSNCC)`\n- `CHI_TIET_PHIEU_GIAO(MSPG, MSSP, SoLuong, DonGia)`\n\n**Yêu cầu (viết cả Đại số quan hệ và SQL):** Liệt kê mã và tên các nhà cung cấp không có giao hàng từ đầu năm đến nay.\n- [Tự luận] Cho lược đồ cơ sở dữ liệu quản lý giao hàng:\n\n- `NHA_CUNG_CAP(MSNCC, TenNCC)`\n- `PHIEU_GIAO(MSPG, NgayGiao, MSNCC)`\n- `CHI_TIET_PHIEU_GIAO(MSPG, MSSP, SoLuong, DonGia)`\n\n**Yêu cầu (viết cả Đại số quan hệ và SQL):** Liệt kê các phiếu giao có giao đồng thời cả hai sản phẩm `'SP1'` và `'SP2'` (mã phiếu giao, ngày giao).\n- [Tự luận] Cho lược đồ cơ sở dữ liệu quản lý sản phẩm máy tính:\n\n- `SP(nhaSX, maSP, loai)`\n- `PC(maSP, CPU, RAM, HD, gia)`\n- `Laptop(maSP, CPU, RAM, HD, ManHinh, gia)`\n- `MayIn(maSP, mau, loai, gia)`\n\n**Yêu cầu (viết cả Đại số quan hệ và SQL):** Tìm nhà sản xuất của các máy laptop có dung lượng ổ cứng ít nhất là 100GB.\n- [Tự luận] Cho lược đồ cơ sở dữ liệu quản lý sản phẩm máy tính:\n\n- `SP(nhaSX, maSP, loai)`\n- `PC(maSP, CPU, RAM, HD, gia)`\n- `Laptop(maSP, CPU, RAM, HD, ManHinh, gia)`\n- `MayIn(maSP, mau, loai, gia)`\n\n**Yêu cầu (viết cả Đại số quan hệ và SQL):** Tìm mã sản phẩm và giá của tất cả các sản phẩm của nhà sản xuất `'B'`.\n- [Tự luận] Cho lược đồ cơ sở dữ liệu quản lý sản phẩm máy tính:\n\n- `SP(nhaSX, maSP, loai)`\n- `PC(maSP, CPU, RAM, HD, gia)`\n- `Laptop(maSP, CPU, RAM, HD, ManHinh, gia)`\n- `MayIn(maSP, mau, loai, gia)`\n\n**Yêu cầu (viết cả Đại số quan hệ và SQL):** Tìm tên của các nhà sản xuất chỉ sản xuất Laptop mà không sản xuất PC.\n- [Tự luận] Cho lược đồ cơ sở dữ liệu quản lý sản phẩm máy tính:\n\n- `SP(nhaSX, maSP, loai)`\n- `PC(maSP, CPU, RAM, HD, gia)`\n- `Laptop(maSP, CPU, RAM, HD, ManHinh, gia)`\n- `MayIn(maSP, mau, loai, gia)`\n\n**Yêu cầu (viết cả Đại số quan hệ và SQL):** Tìm dung lượng của các ổ cứng có cùng dung lượng trên ít nhất hai PC.\n- [Tự luận] Cho lược đồ cơ sở dữ liệu quản lý sản phẩm máy tính:\n\n- `SP(nhaSX, maSP, loai)`\n- `PC(maSP, CPU, RAM, HD, gia)`\n- `Laptop(maSP, CPU, RAM, HD, ManHinh, gia)`\n- `MayIn(maSP, mau, loai, gia)`\n\n**Yêu cầu (viết cả Đại số quan hệ và SQL):** Tìm tất cả các cặp PC có cùng tốc độ CPU và dung lượng RAM (mỗi cặp chỉ liệt kê 1 lần).\n- [Tự luận] Cho lược đồ cơ sở dữ liệu quản lý sản phẩm máy tính:\n\n- `SP(nhaSX, maSP, loai)`\n- `PC(maSP, CPU, RAM, HD, gia)`\n- `Laptop(maSP, CPU, RAM, HD, ManHinh, gia)`\n- `MayIn(maSP, mau, loai, gia)`\n\n**Yêu cầu (viết cả Đại số quan hệ và SQL):** Tìm các nhà sản xuất có ít nhất 2 máy tính khác nhau (PC hoặc Laptop) có tốc độ CPU tối thiểu 2.80GHz.\n- [Tự luận] Cho lược đồ cơ sở dữ liệu quản lý sản phẩm máy tính:\n\n- `SP(nhaSX, maSP, loai)`\n- `PC(maSP, CPU, RAM, HD, gia)`\n- `Laptop(maSP, CPU, RAM, HD, ManHinh, gia)`\n- `MayIn(maSP, mau, loai, gia)`\n\n<!-- PAGE:6 -->\n**Yêu cầu (viết cả Đại số quan hệ và SQL):** Tìm các nhà sản xuất của các máy tính (PC hoặc Laptop) có tốc độ CPU lớn nhất.\n- [Tự luận] Cho lược đồ cơ sở dữ liệu quản lý sản phẩm máy tính:\n\n- `SP(nhaSX, maSP, loai)`\n- `PC(maSP, CPU, RAM, HD, gia)`\n- `Laptop(maSP, CPU, RAM, HD, ManHinh, gia)`\n- `MayIn(maSP, mau, loai, gia)`\n\n**Yêu cầu (viết cả Đại số quan hệ và SQL):** Tìm các nhà sản xuất có PC với ít nhất 3 tốc độ CPU khác nhau.\n- [Tự luận] Cho lược đồ cơ sở dữ liệu quản lý sản phẩm máy tính:\n\n- `SP(nhaSX, maSP, loai)`\n- `PC(maSP, CPU, RAM, HD, gia)`\n- `Laptop(maSP, CPU, RAM, HD, ManHinh, gia)`\n- `MayIn(maSP, mau, loai, gia)`\n\n**Yêu cầu (viết cả Đại số quan hệ và SQL):** Tìm các nhà sản xuất có chính xác 3 mã sản phẩm PC khác nhau.",
   "chunks": [
@@ -211,7 +211,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:0",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - MIEN/TINH",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -243,7 +243,7 @@
           }
         ],
         "question_code": "BT-SQL1-01",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "\"Tối thiểu\" nghĩa là lớn hơn hoặc bằng (>=); \"tối đa\" nghĩa là nhỏ hơn hoặc bằng (<=).",
           "Trong SQL không đặt dấu phẩy phân cách hàng nghìn bên trong hằng số."
@@ -254,7 +254,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:1",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - MIEN/TINH",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -286,7 +286,7 @@
           }
         ],
         "question_code": "BT-SQL1-02",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Luôn kiểm tra tên miền lưu trong dữ liệu mẫu (ví dụ 'Miền Bắc' hay 'Bắc') khi viết điều kiện so sánh chuỗi.",
           "Ưu tiên cú pháp INNER JOIN ... ON ... chuẩn ANSI thay cho phép tích Đề-các trong mệnh đề FROM."
@@ -297,7 +297,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:2",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - MIEN/TINH",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -329,7 +329,7 @@
           }
         ],
         "question_code": "BT-SQL1-03",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Khi JOIN với bảng quan hệ 1-N như BIENGIOI chỉ để lọc sự tồn tại, luôn phải dùng DISTINCT hoặc chuyển sang EXISTS.",
           "EXISTS không chỉ tránh nhân bản dòng mà còn an toàn hơn DISTINCT khi hai thực thể khác khóa chính có cùng giá trị hiển thị."
@@ -340,7 +340,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:3",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - MIEN/TINH",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -372,7 +372,7 @@
           }
         ],
         "question_code": "BT-SQL1-04",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Luôn đặt câu hỏi liệu kết quả JOIN có tạo dòng trùng theo cột đang SELECT hay không để bổ sung DISTINCT.",
           "Truy vấn giữa bảng BIENGIOI và MIEN luôn phải đi qua bảng cầu nối TINH."
@@ -383,7 +383,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:4",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - MIEN/TINH",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -415,7 +415,7 @@
           }
         ],
         "question_code": "BT-SQL1-05",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Khi thống kê \"theo từng X\" (từng miền, từng khoa, từng tỉnh), hãy cân nhắc LEFT JOIN từ bảng danh mục X để không mất nhóm có giá trị 0.",
           "COALESCE(SUM(...), 0) giúp biến kết quả NULL của nhóm rỗng thành 0."
@@ -426,7 +426,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:5",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - MIEN/TINH",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -458,7 +458,7 @@
           }
         ],
         "question_code": "BT-SQL1-06",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Thói quen nhân 1.0 khi chia hai cột số nguyên giúp truy vấn an toàn khi chuyển đổi giữa MySQL, PostgreSQL và SQL Server.",
           "Dùng NULLIF(mau_so, 0) để phòng lỗi chia cho 0 trong các biểu thức tính tỷ lệ."
@@ -469,7 +469,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:6",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - MIEN/TINH",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -508,7 +508,7 @@
           }
         ],
         "question_code": "BT-SQL1-07",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Trong thống kê, trung bình của các tỷ số AVG(A/B) khác với tỷ số của các tổng SUM(A)/SUM(B).",
           "Luôn gom nhóm kèm khóa chính (GROUP BY m.MaM, m.TenM) dù SELECT chỉ hiển thị tên m.TenM."
@@ -519,7 +519,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:7",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - MIEN/TINH",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -551,7 +551,7 @@
           }
         ],
         "question_code": "BT-SQL1-08",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Khi kết hợp LEFT JOIN với đếm số lượng bản ghi ở bảng phải, luôn dùng COUNT(cot_bang_phai) thay cho COUNT(*).",
           "Nếu có khả năng dữ liệu trùng lặp cặp (MaT, MaTLG), có thể dùng COUNT(DISTINCT lg.MaTLG)."
@@ -562,7 +562,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:8",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - MIEN/TINH",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -601,7 +601,7 @@
           }
         ],
         "question_code": "BT-SQL1-09",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Tránh dùng LIMIT 1 cho bài toán tìm giá trị lớn nhất/nhỏ nhất vì có thể làm mất các bản ghi đồng hạng.",
           "Với toán tử ALL/NOT IN, luôn loại bỏ NULL trong truy vấn con để tránh kết quả bị rỗng bất ngờ."
@@ -612,7 +612,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:9",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - MIEN/TINH",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -651,7 +651,7 @@
           }
         ],
         "question_code": "BT-SQL1-10",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Khi so sánh giá trị tính toán như mật độ dân số, phép chia nguyên có thể tạo ra các giá trị đồng hạng giả.",
           "DENSE_RANK() OVER (PARTITION BY ... ORDER BY ...) giúp biểu diễn bài toán cực trị theo nhóm rất rõ ràng trong MySQL 8.0."
@@ -662,7 +662,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:10",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - MIEN/TINH",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -694,7 +694,7 @@
           }
         ],
         "question_code": "BT-SQL1-11",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "WHERE lọc dòng trước khi gom nhóm; HAVING lọc nhóm sau khi tính các hàm gộp như COUNT, SUM, AVG.",
           "COUNT(DISTINCT ...) giúp kết quả đếm chính xác ngay cả khi bảng dữ liệu có bản ghi lặp."
@@ -705,7 +705,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:11",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - MIEN/TINH",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -744,7 +744,7 @@
           }
         ],
         "question_code": "BT-SQL1-12",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "SQL không cho phép lồng trực tiếp hai hàm gộp như MAX(COUNT(...)); hãy dùng CTE hoặc truy vấn con.",
           "Sử dụng >= ALL (hoặc = (SELECT MAX(...)) trên CTE) để xử lý đúng trường hợp nhiều tỉnh đồng hạng."
@@ -755,7 +755,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:12",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - MIEN/TINH",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -787,7 +787,7 @@
           }
         ],
         "question_code": "BT-SQL1-13",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Luôn lọc điều kiện phạm vi (miền Trung) trước khi thực hiện COUNT và GROUP BY.",
           "COUNT(DISTINCT t.MaT) luôn an toàn hơn COUNT(*) khi đếm số thực thể liên kết."
@@ -798,7 +798,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:13",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - MIEN/TINH",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -830,7 +830,7 @@
           }
         ],
         "question_code": "BT-SQL1-14",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Đọc kỹ đối tượng cần thống kê để đặt đúng cột trong GROUP BY (nước hay tỉnh).",
           "Trong bài toán tìm max có thể đồng hạng, tránh dùng LIMIT 1."
@@ -841,7 +841,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:14",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - MIEN/TINH",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -880,7 +880,7 @@
           }
         ],
         "question_code": "BT-SQL1-15",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Bài toán \"nhiều nhất theo từng nhóm\" gồm hai bước tách bạch: (1) tính COUNT cho từng phần tử trong CTE, (2) lọc cực đại theo từng nhóm.",
           "Nhớ kiểm tra điều kiện tương quan tk2.MaM = tk1.MaM; thiếu điều kiện này sẽ biến bài toán thành tìm cực đại toàn quốc."
@@ -891,7 +891,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:15",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - MIEN/TINH",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -923,7 +923,7 @@
           }
         ],
         "question_code": "BT-SQL1-16",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Khi cần so sánh một dòng với giá trị thống kê của nhóm chứa dòng đó, dùng truy vấn con tương quan hoặc window function.",
           "Trong bảng lớn, phương án JOIN derived table hoặc window function thường nhanh hơn correlated subquery vì chỉ quét dữ liệu một lượt."
@@ -934,7 +934,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:16",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - MIEN/TINH",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -966,7 +966,7 @@
           }
         ],
         "question_code": "BT-SQL1-17",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Trong các bài toán phép hiệu tập hợp (\"A mà không thuộc B\"), ưu tiên NOT EXISTS hoặc LEFT JOIN ... IS NULL.",
           "Tuyệt đối không viết điều kiện phủ định bằng JOIN với dấu khác (<>)."
@@ -977,7 +977,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:17",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - MIEN/TINH",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -1016,7 +1016,7 @@
           }
         ],
         "question_code": "BT-SQL1-18",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Mệnh đề lượng từ \"chỉ gồm / tất cả đều là P\" luôn chuyển thành: EXISTS (có ít nhất 1) AND NOT EXISTS (có phần tử không phải P).",
           "Kiểm tra điều kiện biên tỉnh không có láng giềng và giá trị NULL khi viết NOT EXISTS."
@@ -1027,7 +1027,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:18",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - MIEN/TINH",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -1059,7 +1059,7 @@
           }
         ],
         "question_code": "BT-SQL1-19",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Khi một câu truy vấn cần kiểm tra thuộc tính của cả thực thể A lẫn láng giềng B cùng bảng, phải đặt bí danh riêng cho hai bản sao của bảng TINH và MIEN.",
           "Phân biệt rõ ba cụm từ: \"giáp miền Trung\" (EXISTS / JOIN), \"chỉ giáp miền Trung\" (EXISTS + NOT EXISTS), và \"giáp tất cả tỉnh miền Trung\" (phép chia)."
@@ -1070,7 +1070,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:19",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - MIEN/TINH",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -1109,7 +1109,7 @@
           }
         ],
         "question_code": "BT-SQL1-20",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Mệnh đề x > ALL (tập rỗng) luôn đúng trong SQL (vacuous truth); luôn kiểm tra xem có cần thêm EXISTS hay không.",
           "Phải phân biệt rõ \"> ALL\" (lớn hơn chặt) với \">= ALL\" (lớn hơn hoặc bằng, dùng khi tìm cực trị)."
@@ -1120,7 +1120,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:20",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - MIEN/TINH",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -1159,7 +1159,7 @@
           }
         ],
         "question_code": "BT-SQL1-21",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Bài toán khoảng cách trên đồ thị láng giềng bắt buộc loại bỏ các đỉnh có khoảng cách ngắn hơn (theo đúng tinh thần BFS).",
           "Trong các đề bài có thể hiểu 2 nghĩa (\"2 tỉnh trung gian\" = 3 cạnh so với \"2 bước\" = 2 cạnh), luôn ghi rõ giả định ngay trong phần giải thích."
@@ -1170,7 +1170,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:21",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - Quản lý Sinh viên",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -1202,7 +1202,7 @@
           }
         ],
         "question_code": "BT-SQL2-01",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Truy vấn chỉ một bảng thì không nối thêm bảng khác để tránh phát sinh bản ghi trùng hoặc tốn chi phí thực thi.",
           "Chuỗi ký tự hằng trong ANSI SQL / MySQL chuẩn luôn bọc bằng dấu nháy đơn."
@@ -1213,7 +1213,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:22",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - Quản lý Sinh viên",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -1245,7 +1245,7 @@
           }
         ],
         "question_code": "BT-SQL2-02",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Khi câu hỏi có cụm 'đã học một môn nào đó', ưu tiên INNER JOIN hoặc EXISTS với bảng KQ.",
           "Luôn kiểm tra cần DISTINCT hay không khi chiếu thuộc tính không phải khóa chính sau phép JOIN 1-N."
@@ -1256,7 +1256,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:23",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - Quản lý Sinh viên",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -1288,7 +1288,7 @@
           }
         ],
         "question_code": "BT-SQL2-03",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Luôn đối chiếu đúng tên cột khác biệt giữa các bảng: KeHoach.MaMH nối với Mon.MaM.",
           "Đưa thêm khóa chính MaSV vào SELECT DISTINCT giúp phân biệt các sinh viên trùng họ tên."
@@ -1299,7 +1299,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:24",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - Quản lý Sinh viên",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -1331,7 +1331,7 @@
           }
         ],
         "question_code": "BT-SQL2-04",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Khi nhiều bảng có cùng tên cột (như Khoa), bắt buộc định danh rõ bằng bí danh bảng.",
           "Toán tử <> trong SQL tuân thủ logic 3 giá trị và không trả về TRUE nếu một vế là NULL."
@@ -1342,7 +1342,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:25",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - Quản lý Sinh viên",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -1374,7 +1374,7 @@
           }
         ],
         "question_code": "BT-SQL2-05",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Quan hệ đệ quy N-N (như DieuKien) luôn đòi hỏi gọi bảng thực thể gốc 2 lần với 2 bí danh khi cần thông tin hai đầu.",
           "Phải kiểm tra kỹ chiều mũi tên của cặp khóa ngoại MaM -> MaMTRUOC để không lấy ngược môn học sau."
@@ -1385,7 +1385,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:26",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - Quản lý Sinh viên",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1417,7 +1417,7 @@
           }
         ],
         "question_code": "BT-SQL2-06",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Mọi cột không nằm trong hàm tổng hợp ở SELECT đều phải có mặt trong GROUP BY theo chuẩn ANSI SQL / ONLY_FULL_GROUP_BY.",
           "COUNT(cột_khóa_bảng_phải) luôn an toàn hơn COUNT(*) khi kết hợp với LEFT JOIN."
@@ -1428,7 +1428,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:27",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - Quản lý Sinh viên",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1460,7 +1460,7 @@
           }
         ],
         "question_code": "BT-SQL2-07",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Luôn kết hợp bộ đôi LEFT JOIN + COUNT(cột_bảng_phải) khi thống kê số lượng tính cả đối tượng có giá trị 0.",
           "Phân biệt rõ 'số lần đăng ký' (COUNT(kq.MaKH)) và 'số môn học khác nhau' (COUNT(DISTINCT kh.MaMH))."
@@ -1471,7 +1471,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:28",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - Quản lý Sinh viên",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1503,7 +1503,7 @@
           }
         ],
         "question_code": "BT-SQL2-08",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Đọc kỹ từ khóa biên trong đề bài: 'trên 7' là > 7, còn 'từ 7 trở lên' hoặc 'ít nhất 7' mới là >= 7.",
           "Thêm DISTINCT khi sinh viên có thể đăng ký cùng một môn ở nhiều kế hoạch học tập khác nhau."
@@ -1514,7 +1514,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:29",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - Quản lý Sinh viên",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1546,7 +1546,7 @@
           }
         ],
         "question_code": "BT-SQL2-09",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Khi đã mở đầu bằng LEFT JOIN, mọi phép nối tiếp theo dựa trên bảng bên phải cũng phải là LEFT JOIN.",
           "Luôn dùng COUNT(DISTINCT kh.MaMH) khi câu hỏi yêu cầu tổng số môn học (không phải số lần đăng ký)."
@@ -1557,7 +1557,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:30",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - Quản lý Sinh viên",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1589,7 +1589,7 @@
           }
         ],
         "question_code": "BT-SQL2-10",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Mọi bài toán 'tất cả' (phép chia quan hệ) đều có mẫu giải chuẩn và tổng quát nhất bằng NOT EXISTS kép.",
           "Nếu dùng COUNT để thay thế phép chia, luôn bắt buộc dùng COUNT(DISTINCT ...) và đảm bảo dữ liệu tham chiếu sạch."
@@ -1600,7 +1600,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:31",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - Quản lý Sinh viên",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1632,7 +1632,7 @@
           }
         ],
         "question_code": "BT-SQL2-11",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Thống kê theo từng học kỳ của từng năm học luôn bắt buộc nhóm theo cả cặp (Nam, HocKy).",
           "GROUP BY theo khóa chính MaSV giúp giữ tách biệt sinh viên trùng tên khi gom nhóm."
@@ -1643,7 +1643,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:32",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - Quản lý Sinh viên",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1675,7 +1675,7 @@
           }
         ],
         "question_code": "BT-SQL2-12",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Mọi điều kiện 'nhiều nhất k' (<= k) đều bao hàm trường hợp bằng 0; tuyệt đối không đặt điều kiện lọc dòng vào WHERE làm mất nhóm 0.",
           "COUNT(DISTINCT CASE WHEN điều_kiện THEN cột END) là mẫu đếm có điều kiện chuẩn ANSI SQL trong MySQL 8.0."
@@ -1686,7 +1686,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:33",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - Quản lý Sinh viên",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -1725,7 +1725,7 @@
           }
         ],
         "question_code": "BT-SQL2-13",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Luôn lọc IS NOT NULL trước khi đưa cột vào truy vấn con của toán tử >= ALL / <= ALL.",
           "Dùng >= ALL hoặc DENSE_RANK() thay cho LIMIT 1 để bảo toàn toàn bộ kết quả đồng hạng."
@@ -1736,7 +1736,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:34",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - Quản lý Sinh viên",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -1768,7 +1768,7 @@
           }
         ],
         "question_code": "BT-SQL2-14",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Tách bài toán lồng nhiều tầng thành chuỗi CTE giúp tránh lỗi phạm vi bí danh và dễ kiểm chứng từng bước.",
           "DENSE_RANK() OVER (PARTITION BY ... ORDER BY ... DESC) giải quyết gọn mọi yêu cầu cực trị theo từng nhóm và giữ đủ đồng hạng."
@@ -1779,7 +1779,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:35",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - Quản lý Sinh viên",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -1811,7 +1811,7 @@
           }
         ],
         "question_code": "BT-SQL2-15",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Luôn dùng COUNT(DISTINCT MaMH) khi đề hỏi số lượng môn trên bảng KeHoach.",
           "Dùng bí danh cột đúng hệt đặc tả đầu ra của đề bài: (NAM, HOCKY, SOMON_NN)."
@@ -1822,7 +1822,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:36",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - Quản lý Sinh viên",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -1854,7 +1854,7 @@
           }
         ],
         "question_code": "BT-SQL2-16",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Luôn gom điểm cao nhất theo từng (MaSV, MaMH) trước khi nhân trọng số SoTinChi để tránh tính trùng môn học lại.",
           "Lọc WHERE kq.Diem IS NOT NULL trước khi cộng tổng tín chỉ mẫu số và dùng NULLIF(..., 0) để tránh chia cho 0."
@@ -1865,7 +1865,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:37",
       "item_type": "essay",
-      "topic_tag": "BT Thực hành SQL - Quản lý Sinh viên",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -1897,7 +1897,7 @@
           }
         ],
         "question_code": "BT-SQL2-17",
-        "chapter": "CHƯƠNG VIII",
+        "chapter": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
         "key_takeaways": [
           "Đọc kỹ phạm vi cực trị trong đề bài: 'cao nhất toàn trường' khác hoàn toàn 'cao nhất trong từng khoa'.",
           "Luôn thực hiện so sánh cực đại trên giá trị gốc chưa làm tròn, chỉ áp dụng ROUND() ở bước hiển thị cuối cùng."
@@ -1908,7 +1908,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:38",
       "item_type": "essay",
-      "topic_tag": "Đại số quan hệ & SQL - Phiếu giao hàng",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1947,7 +1947,7 @@
           }
         ],
         "question_code": "BT-DSQH3-01",
-        "chapter": "CHƯƠNG VI",
+        "chapter": "Chương 1: Tổng quan & Mô hình quan hệ",
         "key_takeaways": [
           "Luôn ưu tiên khoảng ngày nửa mở [đầu tháng, đầu tháng sau) thay vì bọc hàm MONTH()/YEAR() quanh cột để tận dụng index.",
           "Phép chọn (WHERE) thực hiện trước phép gom nhóm (GROUP BY), giúp giảm số bộ phải xử lý và tránh lỗi cú pháp SQL."
@@ -1958,7 +1958,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:39",
       "item_type": "essay",
-      "topic_tag": "Đại số quan hệ & SQL - Phiếu giao hàng",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1997,7 +1997,7 @@
           }
         ],
         "question_code": "BT-DSQH3-02",
-        "chapter": "CHƯƠNG VI",
+        "chapter": "Chương 1: Tổng quan & Mô hình quan hệ",
         "key_takeaways": [
           "Tránh viết SUM(SoLuong) * SUM(DonGia); phép nhân phải nằm bên trong SUM(SoLuong * DonGia).",
           "Dùng RANK() <= 3 hoặc phép đếm số phần tử lớn hơn hẳn trong ĐSQH để không bỏ sót bản ghi đồng hạng như LIMIT 3."
@@ -2008,7 +2008,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:40",
       "item_type": "essay",
-      "topic_tag": "Đại số quan hệ & SQL - Phiếu giao hàng",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2047,7 +2047,7 @@
           }
         ],
         "question_code": "BT-DSQH3-03",
-        "chapter": "CHƯƠNG VI",
+        "chapter": "Chương 1: Tổng quan & Mô hình quan hệ",
         "key_takeaways": [
           "Khi dùng LEFT JOIN để tìm bản ghi không tồn tại kèm điều kiện lọc trên bảng phải, điều kiện đó bắt buộc đặt trong ON, không đặt trong WHERE.",
           "Ưu tiên NOT EXISTS thay vì NOT IN để tránh lỗi trả về rỗng khi cột khóa ngoại trong bảng con có thể nhận NULL."
@@ -2058,7 +2058,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:41",
       "item_type": "essay",
-      "topic_tag": "Đại số quan hệ & SQL - Phiếu giao hàng",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2097,7 +2097,7 @@
           }
         ],
         "question_code": "BT-DSQH3-04",
-        "chapter": "CHƯƠNG VI",
+        "chapter": "Chương 1: Tổng quan & Mô hình quan hệ",
         "key_takeaways": [
           "Điều kiện đồng thời trên nhiều dòng của cùng một nhóm luôn dùng phép giao trong ĐSQH và GROUP BY ... HAVING COUNT(DISTINCT ...) hoặc nhiều EXISTS trong SQL.",
           "Với MySQL dưới 8.0.31 không hỗ trợ INTERSECT, nên ưu tiên GROUP BY + HAVING hoặc EXISTS."
@@ -2108,7 +2108,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:42",
       "item_type": "essay",
-      "topic_tag": "Đại số quan hệ & SQL - Thiết bị máy tính",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -2147,7 +2147,7 @@
           }
         ],
         "question_code": "BT-DSQH4-01",
-        "chapter": "CHƯƠNG VI",
+        "chapter": "Chương 1: Tổng quan & Mô hình quan hệ",
         "key_takeaways": [
           "Luôn đối chiếu ngữ nghĩa tập hợp của phép chiếu trong ĐSQH với từ khóa DISTINCT trong SQL.",
           "Cụm từ 'ít nhất là 100' luôn tương ứng toán tử >= 100."
@@ -2158,7 +2158,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:43",
       "item_type": "essay",
-      "topic_tag": "Đại số quan hệ & SQL - Thiết bị máy tính",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -2197,7 +2197,7 @@
           }
         ],
         "question_code": "BT-DSQH4-02",
-        "chapter": "CHƯƠNG VI",
+        "chapter": "Chương 1: Tổng quan & Mô hình quan hệ",
         "key_takeaways": [
           "Trước khi dùng kết nối tự nhiên trong ĐSQH, luôn kiểm tra xem hai bảng có trùng tên thuộc tính ngoài khóa hay không (ở đây là cột loai trong SP và MayIn).",
           "Mọi toán hạng của phép hợp (UNION) bắt buộc tương thích về số cột và miền kiểu dữ liệu."
@@ -2208,7 +2208,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:44",
       "item_type": "essay",
-      "topic_tag": "Đại số quan hệ & SQL - Thiết bị máy tính",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2240,7 +2240,7 @@
           }
         ],
         "question_code": "BT-DSQH4-03",
-        "chapter": "CHƯƠNG VI",
+        "chapter": "Chương 1: Tổng quan & Mô hình quan hệ",
         "key_takeaways": [
           "Điều kiện phủ định trên một nhóm thực thể ('có A nhưng không có B') bắt buộc dùng phép trừ trong ĐSQH và NOT EXISTS trong SQL.",
           "Không bao giờ viết WHERE loai = 'Laptop' AND loai <> 'PC' vì điều kiện sau bị thừa trên từng dòng."
@@ -2251,7 +2251,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:45",
       "item_type": "essay",
-      "topic_tag": "Đại số quan hệ & SQL - Thiết bị máy tính",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2283,7 +2283,7 @@
           }
         ],
         "question_code": "BT-DSQH4-04",
-        "chapter": "CHƯƠNG VI",
+        "chapter": "Chương 1: Tổng quan & Mô hình quan hệ",
         "key_takeaways": [
           "Bài toán 'có ít nhất 2 phần tử thỏa cùng thuộc tính' có thể giải thuần ĐSQH bằng Self-Join mà không cần hàm gộp.",
           "Trong Self-Join SQL, kết hợp SELECT DISTINCT khi chiếu một thuộc tính và dùng điều kiện p1.maSP < p2.maSP."
@@ -2294,7 +2294,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:46",
       "item_type": "essay",
-      "topic_tag": "Đại số quan hệ & SQL - Thiết bị máy tính",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2326,7 +2326,7 @@
           }
         ],
         "question_code": "BT-DSQH4-05",
-        "chapter": "CHƯƠNG VI",
+        "chapter": "Chương 1: Tổng quan & Mô hình quan hệ",
         "key_takeaways": [
           "Trong mọi bài toán tìm cặp phần tử không phân biệt thứ tự, luôn dùng điều kiện khóa p1.maSP < p2.maSP để loại cả tự ghép lẫn cặp đối xứng.",
           "Đặt bí danh cột rõ ràng (maSP1, maSP2) trong SQL để tránh hai cột đầu ra trùng tên maSP."
@@ -2337,7 +2337,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:47",
       "item_type": "essay",
-      "topic_tag": "Đại số quan hệ & SQL - Thiết bị máy tính",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -2376,7 +2376,7 @@
           }
         ],
         "question_code": "BT-DSQH4-06",
-        "chapter": "CHƯƠNG VI",
+        "chapter": "Chương 1: Tổng quan & Mô hình quan hệ",
         "key_takeaways": [
           "Khi yêu cầu tính tổng hợp trên tập hợp gồm nhiều bảng con (PC hoặc Laptop), luôn UNION trước rồi mới GROUP BY/đếm.",
           "Trường hợp biên điển hình cần tự kiểm tra: 1 PC + 1 Laptop thỏa điều kiện phải cho kết quả là 2 máy."
@@ -2387,7 +2387,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:48",
       "item_type": "essay",
-      "topic_tag": "Đại số quan hệ & SQL - Thiết bị máy tính",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -2426,7 +2426,7 @@
           }
         ],
         "question_code": "BT-DSQH4-07",
-        "chapter": "CHƯƠNG VI",
+        "chapter": "Chương 1: Tổng quan & Mô hình quan hệ",
         "key_takeaways": [
           "Mẫu tìm cực đại thuần ĐSQH: Tập tất cả trừ đi Tập phần tử tồn tại phần tử khác lớn hơn nó.",
           "Trong SQL tìm giá trị lớn nhất/nhỏ nhất có thể đồng hạng, luôn dùng subquery MAX()/MIN() hoặc DENSE_RANK(), tránh LIMIT 1."
@@ -2437,7 +2437,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:49",
       "item_type": "essay",
-      "topic_tag": "Đại số quan hệ & SQL - Thiết bị máy tính",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -2476,7 +2476,7 @@
           }
         ],
         "question_code": "BT-DSQH4-08",
-        "chapter": "CHƯƠNG VI",
+        "chapter": "Chương 1: Tổng quan & Mô hình quan hệ",
         "key_takeaways": [
           "Luôn kiểm tra kỹ danh từ sau chữ 'ít nhất N': N tốc độ khác nhau (COUNT DISTINCT CPU) khác hoàn toàn N máy (COUNT maSP).",
           "Trong ĐSQH thuần, biểu diễn 'ít nhất k giá trị phân biệt' bằng phép tự kết nối k bản sao với chuỗi bất đẳng thức nghiêm ngặt."
@@ -2487,7 +2487,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-essay-bt-sql-dsqh.items.json:2e3e2ce37277:essay:50",
       "item_type": "essay",
-      "topic_tag": "Đại số quan hệ & SQL - Thiết bị máy tính",
+      "topic_tag": "Chương 1: Tổng quan & Mô hình quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -2526,7 +2526,7 @@
           }
         ],
         "question_code": "BT-DSQH4-09",
-        "chapter": "CHƯƠNG VI",
+        "chapter": "Chương 1: Tổng quan & Mô hình quan hệ",
         "key_takeaways": [
           "Mọi truy vấn 'có chính xác k phần tử' trong Đại số quan hệ thuần đều quy về hiệu: ItNhat(k) - ItNhat(k + 1).",
           "Trong SQL, ràng buộc 'chính xác 3' được thể hiện trực tiếp bằng HAVING COUNT(DISTINCT maSP) = 3."
@@ -2535,6 +2535,6 @@
       }
     }
   ],
-  "compiled_at": "2026-12-21T18:55:39.676Z",
+  "compiled_at": "2026-12-22T09:05:40.157Z",
   "used_ai": false
 }

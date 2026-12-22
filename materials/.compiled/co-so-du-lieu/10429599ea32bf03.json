@@ -2,7 +2,7 @@
   "relative_path": "csdl-lythuyet-1-p1.items.json",
   "title": "csdl-lythuyet-1-p1.items",
   "source_type": "docx",
-  "content_hash": "0b40a18df771d0210912f069cc351ed968e5a7a2bc2e49bb5c65d907dbbbbcf5",
+  "content_hash": "10429599ea32bf0359abe2261e7f364c5e9aec68f9d0a8b25692b7487761ef07",
   "total_pages": 2,
   "raw_markdown": "<!-- PAGE:1 -->\n# Bộ câu hỏi biên soạn: csdl-lythuyet-1-p1.items\n- [MCQ] Trong lược đồ quan hệ, thuộc tính dẫn xuất của ER thường được xử lý thế nào khi ánh xạ sang quan hệ?\n- [MCQ] Trong mô hình quan hệ, một 'thuộc tính đa trị' từ ER khi ánh xạ sang lược đồ quan hệ thường được biểu diễn bằng:\n- [MCQ] Cho lược đồ ERD tổng quát hóa `Vehicle(VID)` liên kết `isa` xuống hai thực thể con `Car(Seats)` và `Truck(Capacity)`. Quan hệ nào dưới đây thể hiện lược đồ trên (theo chuẩn tách bảng cha-con)?\n\n![Lược đồ ERD Vehicle ISA](/images/csdl/erd-vehicle-isa.png)\n- [MCQ] Ta có thực thể `Order` và `Customer`, mỗi đơn hàng thuộc về đúng 1 khách hàng, một khách hàng có nhiều đơn. Kiểu quan hệ và cách triển khai nào sau đây là đúng?\n- [MCQ] Một sinh viên có thể học nhiều môn học, và mỗi môn học có thể được nhiều sinh viên đăng ký. Mối quan hệ giữa `SinhVien` và `MonHoc` là gì?\n- [MCQ] Cho lược đồ ERD mô tả: \"Một khách hàng có thể có nhiều đơn hàng; mỗi đơn hàng thuộc về đúng một khách hàng.\" Quan hệ nào đúng?\n- [MCQ] Cho hình ERD `NHANVIEN — <thamgia> — DUAN`. Hỏi đây là loại mối quan hệ nào?\n\n<!-- PAGE:2 -->\n![Lược đồ ERD NHANVIEN tham gia DUAN](/images/csdl/erd-nhanvien-duan.png)\n- [MCQ] Nếu thực thể `NHÂN_VIÊN` có thuộc tính `PhụThuộc` (chứa thông tin người thân của nhân viên), mô hình đúng là:\n- [MCQ] Trong lược đồ ERD, thuộc tính `Số CMND` của thực thể `Giảng viên` là duy nhất cho mỗi giảng viên. `Số CMND` được biểu diễn là loại thuộc tính gì?\n- [MCQ] Thuộc tính \"Tuổi\" được tính từ \"Ngày sinh\" là loại thuộc tính gì trong ERD?\n- [MCQ] Trong mô hình ERD, thuộc tính đa trị được biểu diễn bằng:\n- [MCQ] Mối quan hệ \"Khoa - Trưởng khoa\" (một khoa có đúng một trưởng khoa, một giảng viên chỉ có thể làm trưởng cho một khoa) là loại quan hệ gì?\n- [MCQ] Trong mô hình ERD, thực thể yếu (weak entity) được xác định bởi:\n- [MCQ] Cho mô tả: \"Một khoa có nhiều lớp học, mỗi lớp học thuộc một khoa\". Khi chuyển sang mô hình quan hệ, khóa ngoại sẽ đặt ở đâu?\n- [MCQ] `Dependent` là thực thể yếu của `Employee`. Ánh xạ đúng sang mô hình quan hệ là:\n- [MCQ] `Library(1) — has — Book(N)`. Ánh xạ đúng sang mô hình quan hệ là:\n- [MCQ] `Product` có thuộc tính đa trị `Tag`. Cách ánh xạ đúng là:\n- [MCQ] Quan hệ N-N `Enroll` giữa `Student` và `Course`, có thuộc tính `Grade`. Ánh xạ đúng là:\n- [MCQ] `Person(PID, Name)` là thực thể tổng quát, `Student` là thực thể con với thuộc tính `Major`. Lược đồ quan hệ nào sau đây là đúng?\n- [MCQ] Cho kịch bản quản lý Sinh viên tham gia Câu lạc bộ. Mỗi sinh viên có thể tham gia nhiều Câu lạc bộ, mỗi Câu lạc bộ có nhiều Sinh viên tham gia. Thiết kế nào sau đây đúng?\n- [MCQ] Chọn phát biểu đúng về khóa ngoại (FK): Nếu bảng `CHILD` chứa FK trỏ đến bảng `PARENT`, điều nào sau đây đúng?\n- [MCQ] Kịch bản về một công ty cần quản lý Nhân viên và Dự án. Một nhân viên có thể tham gia nhiều dự án, mỗi dự án có nhiều nhân viên thực hiện. Một nhân viên cũng có thể quản lý các dự án. Mỗi dự án do một nhân viên quản lý. Thiết kế nào sau đây là đúng?\n- [MCQ] Ràng buộc duy nhất cho quan hệ 1-1: Nếu chọn đặt FK trong bảng A trỏ sang B, cần gì để đảm bảo ràng buộc 1-1?\n- [MCQ] `Dependent(BirthDate, DepName)` là thực thể yếu phụ thuộc `Employee(EmpID)`. Ký hiệu lược đồ ER nào phù hợp nhất?\n- [MCQ] Cho kịch bản mua bán hàng hóa: Quan hệ `CUSTOMER-ORDER`: mỗi `ORDER` bắt buộc thuộc đúng một `CUSTOMER`; `CUSTOMER` có thể có nhiều `ORDERS`. Phát biểu nào sau đây đúng?\n- [MCQ] `Customer` có thuộc tính đa trị dạng phức `Phone = {(CountryCode, PhoneNo)}`. Ánh xạ đúng sang quan hệ là gì?\n- [MCQ] Trong hệ thống quản lý hồ sơ, mỗi người dùng (`User`) có thể có nhiều hồ sơ (`Profile`) và hồ sơ luôn thuộc về một người dùng nào đó. Ký hiệu ERD nào đúng?\n- [MCQ] Cho quan hệ `ENROLL` có `PK(SID, CID)`. Phát biểu nào đúng?\n- [MCQ] Quản lý dự án: Mỗi `Employee` có thể làm việc cho nhiều `Project`, và một `Project` có thể có nhiều `Employee`, quan hệ có thuộc tính `Role`, `Hours`. Cách biểu diễn ERD nào phù hợp nhất?\n- [MCQ] Mỗi đơn hàng `Order(OrderID)` có nhiều chi tiết đơn hàng `OrderDetail(LineNo)`, để xác định chi tiết đơn hàng cần biết mã đơn hàng. Lược đồ ERD nào thể hiện đúng?\n- [MCQ] Mỗi sinh viên (`Student`) có thể đăng ký nhiều học phần (`Course`), mỗi học phần có nhiều sinh viên. Kết thúc khóa học, điểm (`Grade`) của SV được lưu theo thông tin đăng ký. Lược đồ ER nào phù hợp nhất?\n- [MCQ] Cho quan hệ ba ngôi `PRESCRIBE` (`DOCTOR` kê `DRUG` cho `PATIENT`, có thuộc tính `Dose`). Mỗi `DOCTOR` kê nhiều `DRUGS` cho nhiều `PATIENTS`. Mỗi `PATIENT` chỉ được kê đơn từ một `DOCTOR`. Thiết kế khóa chính bảng `PRESCRIBE` nào sau đây đúng?\n- [MCQ] CSDL quản lý dạy và học với ràng buộc: mỗi Sinh viên có thể học nhiều môn học, mỗi môn học có nhiều sinh viên học, mỗi sinh viên có thể học một môn nhiều lần. Mỗi môn học có một sinh viên làm trợ giảng trong mỗi lần được học; mỗi sinh viên chỉ làm trợ giảng tối đa cho một môn học trong tối đa một lần học. Thiết kế nào đúng?\n- [MCQ] Trong quản lý người dùng, một `ROLE(RID, NAME)` có thể là `ADMIN(FUNC)` hoặc `USER(INTEREST)`. Ký hiệu ERD nào thể hiện quan hệ chuyên biệt hóa trên?\n- [MCQ] Một khách sạn `Hotel(HotelID)` có nhiều phòng `Room(RoomNo)`, phòng được xác định qua số phòng và khách sạn. Ký hiệu ERD nào thể hiện đúng?\n- [MCQ] Thiết kế cho quan hệ 1-1 khi cả hai tập thực thể đều tham gia toàn phần và có cùng ngữ nghĩa (mỗi A có đúng 1 B và mỗi B có đúng 1 A, A và B bản chất mô tả cùng một đối tượng). Cách thiết kế gọn nhất là:\n- [MCQ] `STUDENT(Major)` và `EMPLOYEE(Salary)` đều là `PERSON(PID, Name)`. Lược đồ ERD nào thể hiện quan hệ kế thừa này?\n- [MCQ] Cho quan hệ ba ngôi `SPJ`: `SUPPLIER` cung cấp `PART` cho `PROJECT`, có thuộc tính `Qty`. Mỗi `PROJECT` được cung cấp nhiều `PARTS` từ nhiều `SUPPLIERS`; mỗi `SUPPLIER` cung cấp nhiều `PARTS` cho nhiều `PROJECTS`. Lược đồ bảng `SPJ` nào đúng?\n- [MCQ] Trong mạng xã hội, người dùng kết bạn với người dùng khác và thời gian kết bạn được xác định qua thuộc tính `SinceDate`. ERD nào mô tả đúng?\n- [MCQ] Cho một tập thực thể mạnh `STUDENT` có thuộc tính khóa ứng viên `SID`, và một thuộc tính `Email` chứa các giá trị không trùng lặp. Phát biểu nào sau đây đúng?\n- [MCQ] Nếu chọn đặt khóa ngoại `FK` trong bảng `A` trỏ sang `B`, cần điều kiện gì để đảm bảo đúng quan hệ 1-1?\n- [MCQ] Trong hệ thống quản lý xe, `CAR(Seats)` và `TRUCK(Payload)` đều là `VEHICLE(VID, Brand)`. Thiết kế ERD nào phù hợp?\n- [MCQ] Cho kịch bản quản lý đào tạo theo tín chỉ: Mỗi Sinh viên học nhiều Môn học, mỗi Môn học được học bởi nhiều Sinh viên. Một Sinh viên có thể học một Môn học nhiều lần. Thiết kế nào sau đây phù hợp nhất?\n- [MCQ] Trong hệ thống quản lý trường quay, một diễn viên (`Actor`) có thể đóng nhiều phim (`Movie`), một phim có nhiều diễn viên, diễn viên sẽ có vai trò (`Role`) khác nhau trong mỗi phim mình đóng. Thiết kế ERD nào thể hiện đúng?\n- [MCQ] Thuộc tính dẫn xuất: `Age` của `PERSON` tính từ `BirthDate`. Khi ánh xạ sang mô hình quan hệ, cách đúng là gì?",
   "chunks": [
@@ -99,7 +99,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:0",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -120,7 +120,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:1",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -141,7 +141,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:2",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -162,7 +162,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:3",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -183,7 +183,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:4",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -204,7 +204,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:5",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -225,7 +225,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:6",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -246,7 +246,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:7",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -267,7 +267,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:8",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -288,7 +288,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:9",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -309,7 +309,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:10",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -330,7 +330,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:11",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -351,7 +351,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:12",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -372,7 +372,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:13",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -393,7 +393,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:14",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -414,7 +414,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:15",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -435,7 +435,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:16",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -456,7 +456,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:17",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -477,7 +477,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:18",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -498,7 +498,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:19",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -519,7 +519,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:20",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -540,7 +540,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:21",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -561,7 +561,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:22",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -582,7 +582,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:23",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -603,7 +603,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:24",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -624,7 +624,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:25",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -645,7 +645,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:26",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -666,7 +666,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:27",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -687,7 +687,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:28",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -708,7 +708,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:29",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -729,7 +729,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:30",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -750,7 +750,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:31",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -771,7 +771,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:32",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -792,7 +792,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:33",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -813,7 +813,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:34",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -834,7 +834,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:35",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -855,7 +855,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:36",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -876,7 +876,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:37",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -897,7 +897,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:38",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -918,7 +918,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:39",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -939,7 +939,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:40",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -960,7 +960,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:41",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -981,7 +981,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:42",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -1002,7 +1002,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:43",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -1023,7 +1023,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-lythuyet-1-p1.items.json:d62aae55e0ed:mcq:44",
       "item_type": "mcq",
-      "topic_tag": "Mô hình ER và Ánh xạ quan hệ",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -1042,6 +1042,6 @@
       }
     }
   ],
-  "compiled_at": "2026-12-21T18:55:39.693Z",
+  "compiled_at": "2026-12-22T09:05:40.181Z",
   "used_ai": false
 }

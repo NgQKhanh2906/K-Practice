@@ -27,117 +27,117 @@
       "compiled_at": "2026-12-04T10:43:12.449Z"
     },
     "csdl-250-marked.items.json": {
-      "sha256": "93568b13783633c231bfe0927d8c46ec3d072a64d1f96130b4d2dc8dcf928c33",
-      "artifact_file": "93568b13783633c2.json",
+      "sha256": "7f478cb9868fede1e0beab72f08b9ef6bf16debd8e42300d180058befa0f0074",
+      "artifact_file": "7f478cb9868fede1.json",
       "source_type": "docx",
       "chunks_count": 37,
       "items_count": 178,
-      "compiled_at": "2026-12-21T18:55:39.583Z"
+      "compiled_at": "2026-12-22T09:05:40.055Z"
     },
     "csdl-250-resolved.items.json": {
-      "sha256": "29a541404617da4be3075cd3b65a9b1410a361b204ddc2a0c62259c3e488d1c2",
-      "artifact_file": "29a541404617da4b.json",
+      "sha256": "15a52668af708ef4f7a5989a4cc78ba7c7f3a4b4b0a4f7fd32261d58a6eafcd6",
+      "artifact_file": "15a52668af708ef4.json",
       "source_type": "docx",
       "chunks_count": 15,
       "items_count": 72,
-      "compiled_at": "2026-12-21T18:55:39.597Z"
+      "compiled_at": "2026-12-22T09:05:40.068Z"
     },
     "csdl-356-marked.items.json": {
-      "sha256": "3cca25a63eb8f690ac5b47ebb1a4797e85ff86505d8070139ab17217d3d942df",
-      "artifact_file": "3cca25a63eb8f690.json",
+      "sha256": "aa4d556bde12e260eb15f6f1d5e98c34fb78c01bfe1c527e64e97e9ac258da41",
+      "artifact_file": "aa4d556bde12e260.json",
       "source_type": "docx",
       "chunks_count": 45,
       "items_count": 336,
-      "compiled_at": "2026-12-21T18:55:39.640Z"
+      "compiled_at": "2026-12-22T09:05:40.112Z"
     },
     "csdl-356-resolved.items.json": {
-      "sha256": "cbb12d2422fca170e47203a4e85025eaf4e621ac3389f74f2582bca91d0814a4",
-      "artifact_file": "cbb12d2422fca170.json",
+      "sha256": "27ebc7b555cfc371f732b6a923854952115844633d99f28dad0fc1b4e2178205",
+      "artifact_file": "27ebc7b555cfc371.json",
       "source_type": "docx",
       "chunks_count": 3,
       "items_count": 19,
-      "compiled_at": "2026-12-04T10:43:12.552Z"
+      "compiled_at": "2026-12-22T09:05:40.121Z"
     },
     "csdl-lythuyet-1-p1.items.json": {
-      "sha256": "0b40a18df771d0210912f069cc351ed968e5a7a2bc2e49bb5c65d907dbbbbcf5",
-      "artifact_file": "0b40a18df771d021.json",
+      "sha256": "10429599ea32bf0359abe2261e7f364c5e9aec68f9d0a8b25692b7487761ef07",
+      "artifact_file": "10429599ea32bf03.json",
       "source_type": "docx",
       "chunks_count": 11,
       "items_count": 45,
-      "compiled_at": "2026-12-21T18:55:39.693Z"
+      "compiled_at": "2026-12-22T09:05:40.181Z"
     },
     "csdl-lythuyet-1-p2.items.json": {
-      "sha256": "d5cabeac7bdc5255c2edcbfc788b48df5708f651fb0b28990c58a4cfc93d3b63",
-      "artifact_file": "d5cabeac7bdc5255.json",
+      "sha256": "a49f6a6d7994a8bce8f8e9f65c3922fc4304ccd54c1ee647d29eb39f79ea3b5d",
+      "artifact_file": "a49f6a6d7994a8bc.json",
       "source_type": "docx",
       "chunks_count": 8,
       "items_count": 41,
-      "compiled_at": "2026-12-21T18:55:39.712Z"
+      "compiled_at": "2026-12-22T09:05:40.200Z"
     },
     "csdl-lythuyet-1-p3.items.json": {
-      "sha256": "45e1f900bdc5f107b9f26e19d3e2eaa31838f7774db4ed8e3b5b22241d6451cb",
-      "artifact_file": "45e1f900bdc5f107.json",
+      "sha256": "b1e3c92e61f317bdeee23cc707dcb9d16336e09d00099bac68994b11db67524a",
+      "artifact_file": "b1e3c92e61f317bd.json",
       "source_type": "docx",
       "chunks_count": 12,
       "items_count": 43,
-      "compiled_at": "2026-12-21T18:55:39.722Z"
+      "compiled_at": "2026-12-22T09:05:40.210Z"
     },
     "csdl-lythuyet-2-p1.items.json": {
-      "sha256": "2eb2aecf2348e1f714b3f91d8fd1100821d7d43fde7c400cc5fe0850459c8451",
-      "artifact_file": "2eb2aecf2348e1f7.json",
+      "sha256": "bfca08defc0308da0545610c7e8c8b986fae257b71d523ed9965e66c1642e95d",
+      "artifact_file": "bfca08defc0308da.json",
       "source_type": "docx",
       "chunks_count": 7,
       "items_count": 54,
-      "compiled_at": "2026-12-21T18:55:39.728Z"
+      "compiled_at": "2026-12-22T09:05:40.219Z"
     },
     "csdl-lythuyet-2-p2.items.json": {
-      "sha256": "02fa0c1f6825dfaa1a4af6af9c8956942f676384a7778806ff14a59ad952f317",
-      "artifact_file": "02fa0c1f6825dfaa.json",
+      "sha256": "60bbfa7d664cc780b9ce33fd0825f16b8164c2816c588e6c29513180bfdc7300",
+      "artifact_file": "60bbfa7d664cc780.json",
       "source_type": "docx",
       "chunks_count": 8,
       "items_count": 53,
-      "compiled_at": "2026-12-21T18:55:39.734Z"
+      "compiled_at": "2026-12-22T09:05:40.226Z"
     },
     "csdl-erd-chuan-hoa.items.json": {
-      "sha256": "96e5eee1aa6d947214884915846149aaa13c218780fbfc942054924a257a93ca",
-      "artifact_file": "96e5eee1aa6d9472.json",
+      "sha256": "72805bf206f83d2f8c79335700d8ece378fe642cabeb4aa2e2a4a7244a49a11a",
+      "artifact_file": "72805bf206f83d2f.json",
       "source_type": "docx",
       "chunks_count": 3,
       "items_count": 12,
-      "compiled_at": "2026-12-21T18:55:39.651Z"
+      "compiled_at": "2026-12-22T09:05:40.129Z"
     },
     "csdl-essay-bt-sql-dsqh.items.json": {
-      "sha256": "2e3e2ce37277da108a4f31ea4e54c0dc841be56ae2771e11f61aea3c2de83ef9",
-      "artifact_file": "2e3e2ce37277da10.json",
+      "sha256": "21f0cb07dca0f3f2908bf979f56eaca3d6184c4c1202ebad4d0b0e06945e0ccf",
+      "artifact_file": "21f0cb07dca0f3f2.json",
       "source_type": "docx",
       "chunks_count": 25,
       "items_count": 51,
-      "compiled_at": "2026-12-21T18:55:39.676Z"
+      "compiled_at": "2026-12-22T09:05:40.157Z"
     },
     "csdl-essay-luyen-tap-sql.items.json": {
-      "sha256": "32295a7111a2759faf9303d9e49aa8297aadc0d242b11af34ad6763b46e1c4fb",
-      "artifact_file": "32295a7111a2759f.json",
+      "sha256": "ad1da40dbfdf279222eb2232bba24900955d9cbb81d8a70203530becfd870a2f",
+      "artifact_file": "ad1da40dbfdf2792.json",
       "source_type": "docx",
       "chunks_count": 58,
       "items_count": 77,
-      "compiled_at": "2026-12-21T18:55:39.685Z"
+      "compiled_at": "2026-12-22T09:05:40.170Z"
     },
     "csdl-sql-lab.items.json": {
-      "sha256": "62ada0307e72e0290fb4c05dae43d08930de731ef88b56bdccfca3b5eeada2be",
-      "artifact_file": "62ada0307e72e029.json",
+      "sha256": "2e2e0ffa45f2c30bed4199ba7c1250de074cc7fde49dbd9a47389dec950f0e71",
+      "artifact_file": "2e2e0ffa45f2c30b.json",
       "source_type": "docx",
       "chunks_count": 2,
       "items_count": 12,
-      "compiled_at": "2026-12-21T18:55:40.441Z"
+      "compiled_at": "2026-12-22T09:05:40.854Z"
     },
     "csdl-trung-ptit.items.json": {
-      "sha256": "1d5815b6f39043b841427cc45373a7c8a25fa47f85df73d5be76d7fe9207140f",
-      "artifact_file": "1d5815b6f39043b8.json",
+      "sha256": "c785691dd3ca7eb92ac646b2c6f28d1b2acfdece9ffe2d6110c945fcb7551864",
+      "artifact_file": "c785691dd3ca7eb9.json",
       "source_type": "docx",
       "chunks_count": 7,
       "items_count": 39,
-      "compiled_at": "2026-12-21T18:55:40.451Z"
+      "compiled_at": "2026-12-22T09:05:40.866Z"
     }
   },
-  "updated_at": "2026-12-21T18:55:40.454Z"
+  "updated_at": "2026-12-22T09:05:40.869Z"
 }

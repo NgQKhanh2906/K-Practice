@@ -2,7 +2,7 @@
   "relative_path": "csdl-erd-chuan-hoa.items.json",
   "title": "csdl-erd-chuan-hoa.items",
   "source_type": "docx",
-  "content_hash": "96e5eee1aa6d947214884915846149aaa13c218780fbfc942054924a257a93ca",
+  "content_hash": "72805bf206f83d2f8c79335700d8ece378fe642cabeb4aa2e2a4a7244a49a11a",
   "total_pages": 1,
   "raw_markdown": "<!-- PAGE:1 -->\n# Bộ câu hỏi biên soạn: csdl-erd-chuan-hoa.items\n- [MCQ] Cho lược đồ `Person isa Student, Staff` (xem ảnh đính kèm). Quan hệ nào dưới đây thể hiện lược đồ trên?\n\n![Lược đồ ERD Person ISA](/images/csdl/erd-person-isa.jpg)\n- [MCQ] Cho lược đồ ERD 3 ngôi `Doctor — prescribes — Patient — Medication` kèm thuộc tính `Dose`, `Date` (xem ảnh đính kèm). Quan hệ nào dưới đây thể hiện lược đồ trên?\n\n![Lược đồ ERD Doctor prescribes Patient Medication](/images/csdl/erd-doctor-prescribes.jpg)\n- [MCQ] Cho lược đồ ERD `Suppliers — supplies — Parts` có thuộc tính mô tả `Price` (xem ảnh đính kèm). Quan hệ nào dưới đây thể hiện lược đồ trên?\n\n![Lược đồ ERD Suppliers supplies Parts](/images/csdl/erd-suppliers-parts.jpg)\n- [MCQ] Cho lược đồ ERD `Course ← has → Syllabus` (xem ảnh đính kèm). Quan hệ nào dưới đây thể hiện lược đồ trên?\n\n![Lược đồ ERD Course has Syllabus](/images/csdl/erd-course-syllabus.jpg)\n- [MCQ] Cho $R(A, B, C)$, $F = \\{A \\to B,\\ B \\to C\\}$ và giả sử $R$ đạt 1NF. Dạng chuẩn cao nhất của $R$ là:\n- [MCQ] Với tập phụ thuộc hàm $F = \\{X \\to Z,\\ XY \\to WP,\\ XY \\to ZWQ,\\ XZ \\to R\\}$, khẳng định nào đúng?\n- [MCQ] Tập thuộc tính $X$ là khóa dự bị (Candidate Key) của lược đồ $\\Omega$ khi và chỉ khi:\n- [MCQ] Cho $\\Omega = \\{A, B, C, D, E, F\\}$, phép tách $\\Omega_1 = \\{A, B, D, E\\}$, $\\Omega_2 = \\{A, C, D, F\\}$, $\\Omega_3 = \\{B, C, E, F\\}$ và $F = \\{A \\to B,\\ F \\to E\\}$. Kết luận nào đúng?\n- [MCQ] Cho $\\Omega = \\{A, B, C\\}$ và $F = \\{A \\to C,\\ A \\to B\\}$. Phát biểu nào đúng?\n- [MCQ] Ngôn ngữ SQL có thể sử dụng theo phương thức tương tác và:\n- [MCQ] Đánh giá tối ưu hóa biểu thức quan hệ dựa vào cây kết nối trái theo chiều sâu (left-deep join tree) có ưu điểm:\n- [MCQ] Câu lệnh cấp quyền tham chiếu `REFERENCES` cho người dùng `U` trên thuộc tính `branch-name` của quan hệ `BRANCH` là:",
   "chunks": [
@@ -35,7 +35,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-erd-chuan-hoa.items.json:96e5eee1aa6d:mcq:0",
       "item_type": "mcq",
-      "topic_tag": "CHƯƠNG III - Ánh xạ kế thừa ISA",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -56,7 +56,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-erd-chuan-hoa.items.json:96e5eee1aa6d:mcq:1",
       "item_type": "mcq",
-      "topic_tag": "CHƯƠNG II - Liên kết 3 ngôi",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -77,7 +77,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-erd-chuan-hoa.items.json:96e5eee1aa6d:mcq:2",
       "item_type": "mcq",
-      "topic_tag": "CHƯƠNG II - Liên kết N-N có thuộc tính",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -98,7 +98,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-erd-chuan-hoa.items.json:96e5eee1aa6d:mcq:3",
       "item_type": "mcq",
-      "topic_tag": "CHƯƠNG III - Ánh xạ quan hệ 1-1",
+      "topic_tag": "Chương 2: Mô hình E-R & Ánh xạ quan hệ",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -119,7 +119,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-erd-chuan-hoa.items.json:96e5eee1aa6d:mcq:4",
       "item_type": "mcq",
-      "topic_tag": "CHƯƠNG V - Dạng chuẩn cao nhất",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -140,7 +140,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-erd-chuan-hoa.items.json:96e5eee1aa6d:mcq:5",
       "item_type": "mcq",
-      "topic_tag": "CHƯƠNG IV - Thuộc tính dư thừa",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -161,7 +161,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-erd-chuan-hoa.items.json:96e5eee1aa6d:mcq:6",
       "item_type": "mcq",
-      "topic_tag": "CHƯƠNG IV - Định nghĩa khóa dự bị",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -182,7 +182,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-erd-chuan-hoa.items.json:96e5eee1aa6d:mcq:7",
       "item_type": "mcq",
-      "topic_tag": "CHƯƠNG V - Kiểm tra Lossless Join (Chase)",
+      "topic_tag": "Chương 4: Chuẩn hóa dữ liệu (1NF–BCNF & Phân rã)",
       "taxonomy_tag": null,
       "difficulty_level": 3,
       "confidence_score": 1,
@@ -203,7 +203,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-erd-chuan-hoa.items.json:96e5eee1aa6d:mcq:8",
       "item_type": "mcq",
-      "topic_tag": "CHƯƠNG IV - Thuộc tính khóa vs không khóa",
+      "topic_tag": "Chương 3: Phụ thuộc hàm, Bao đóng & Khóa",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -224,7 +224,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-erd-chuan-hoa.items.json:96e5eee1aa6d:mcq:9",
       "item_type": "mcq",
-      "topic_tag": "CHƯƠNG IX - Phương thức sử dụng SQL",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 1,
       "confidence_score": 1,
@@ -245,7 +245,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-erd-chuan-hoa.items.json:96e5eee1aa6d:mcq:10",
       "item_type": "mcq",
-      "topic_tag": "CHƯƠNG IX - Tối ưu hóa truy vấn",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -266,7 +266,7 @@
     {
       "external_key": "co-so-du-lieu:csdl-erd-chuan-hoa.items.json:96e5eee1aa6d:mcq:11",
       "item_type": "mcq",
-      "topic_tag": "CHƯƠNG IX - Phân quyền SQL (GRANT/REVOKE)",
+      "topic_tag": "Chương 5: Ngôn ngữ SQL & Quản trị CSDL",
       "taxonomy_tag": null,
       "difficulty_level": 2,
       "confidence_score": 1,
@@ -285,6 +285,6 @@
       }
     }
   ],
-  "compiled_at": "2026-12-21T18:55:39.651Z",
+  "compiled_at": "2026-12-22T09:05:40.129Z",
   "used_ai": false
 }
